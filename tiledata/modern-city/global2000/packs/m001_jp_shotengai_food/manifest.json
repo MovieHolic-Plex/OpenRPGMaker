@@ -1,0 +1,3758 @@
+{
+  "packId": "m001_jp_shotengai_food",
+  "packCode": "m001",
+  "region": "jp",
+  "title": "일본 쇼와 상점가·식당가 20종",
+  "count": 20,
+  "uniqueTilesInPack": 154,
+  "buildings": [
+    {
+      "id": "m001_ramen_shop",
+      "packId": "m001_jp_shotengai_food",
+      "packCode": "m001",
+      "region": "jp",
+      "nameKo": "쇼와 라멘집",
+      "nameEn": "Showa Ramen Shop",
+      "category": "commercial",
+      "style": "jp-shotengai",
+      "interior": "restaurant",
+      "width": 6,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m001_jp_shotengai_food",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "food",
+        "dining",
+        "ramen",
+        "shotengai",
+        "라멘",
+        "식당",
+        "상점가"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "jp_deck_conc_nw",
+          "n": "jp_deck_conc_n",
+          "ne": "jp_deck_conc_ne",
+          "w_edge": "jp_deck_conc_w",
+          "e_edge": "jp_deck_conc_e",
+          "sw": "jp_deck_conc_sw",
+          "s": "jp_deck_conc_s",
+          "se": "jp_deck_conc_se",
+          "center": [
+            "jp_deck_conc_cA",
+            "jp_deck_conc_cB"
+          ]
+        },
+        {
+          "part": "jp_prop_billboard_2x1",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "m001_prop_exhaust_1x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "jp_wall_tile_gf_l",
+          "mids": [
+            "jp_wall_tile_gf_m"
+          ],
+          "right": "jp_wall_tile_gf_r"
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jp_sign_neon_v_1x2",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "m001_sign_ramen_bowl_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_awning_red_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_prop_lanterns_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jp_prop_vending_1x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "m001_door_ramen_noren_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 3,
+          "y": 5
+        }
+      ],
+      "dualCells": 19,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m001_jp_shotengai_food/assembled/m001_ramen_shop.png"
+    },
+    {
+      "id": "m001_izakaya",
+      "packId": "m001_jp_shotengai_food",
+      "packCode": "m001",
+      "region": "jp",
+      "nameKo": "뒷골목 이자카야",
+      "nameEn": "Alleyway Izakaya",
+      "category": "commercial",
+      "style": "jp-machiya",
+      "interior": "tavern",
+      "width": 7,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m001_jp_shotengai_food",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "food",
+        "dining",
+        "izakaya",
+        "bar",
+        "이자카야",
+        "선술집",
+        "상점가"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "jp_roof_kawara_ridge_l",
+          "mids": [
+            "jp_roof_kawara_ridge_m"
+          ],
+          "right": "jp_roof_kawara_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "jp_roof_kawara_eave_l",
+          "mids": [
+            "jp_roof_kawara_eave_m"
+          ],
+          "right": "jp_roof_kawara_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA",
+            "jp_wall_machiya_mB"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA",
+            "jp_wall_machiya_mB"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA",
+            "jp_wall_machiya_mB"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "jp_wall_machiya_gf_l",
+          "mids": [
+            "jp_wall_machiya_gf_m"
+          ],
+          "right": "jp_wall_machiya_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 2,
+          "w": 2,
+          "h": 2,
+          "nw": "jp_deck_metal_nw",
+          "n": "jp_deck_metal_n",
+          "ne": "jp_deck_metal_ne",
+          "w_edge": "jp_deck_metal_w",
+          "e_edge": "jp_deck_metal_e",
+          "sw": "jp_deck_metal_sw",
+          "s": "jp_deck_metal_s",
+          "se": "jp_deck_metal_se",
+          "center": [
+            "jp_deck_metal_cA",
+            "jp_deck_metal_cB"
+          ]
+        },
+        {
+          "part": "m001_prop_exhaust_1x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 2,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA",
+            "jp_wall_machiya_mB"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 2,
+          "left": "jp_wall_machiya_gf_l",
+          "mids": [
+            "jp_wall_machiya_gf_m"
+          ],
+          "right": "jp_wall_machiya_gf_r"
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jp_sign_neon_v_1x2",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "jp_sign_horiz_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_prop_lanterns_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_prop_lanterns_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m001_door_izakaya_chochin_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m001_win_sushi_counter_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jp_prop_vending_1x1",
+          "x": 5,
+          "y": 5
+        }
+      ],
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m001_jp_shotengai_food/assembled/m001_izakaya.png"
+    },
+    {
+      "id": "m001_sushi_bar",
+      "packId": "m001_jp_shotengai_food",
+      "packCode": "m001",
+      "region": "jp",
+      "nameKo": "히노키 스시바",
+      "nameEn": "Hinoki Sushi Bar",
+      "category": "commercial",
+      "style": "jp-traditional",
+      "interior": "restaurant",
+      "width": 6,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m001_jp_shotengai_food",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "food",
+        "dining",
+        "sushi",
+        "스시",
+        "초밥",
+        "일식당"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "jp_roof_copper_ridge_l",
+          "mids": [
+            "jp_roof_copper_ridge_m"
+          ],
+          "right": "jp_roof_copper_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "jp_roof_copper_slope_l",
+          "mids": [
+            "jp_roof_copper_slope_mA",
+            "jp_roof_copper_slope_mB"
+          ],
+          "right": "jp_roof_copper_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "jp_roof_copper_eave_l",
+          "mids": [
+            "jp_roof_copper_eave_m"
+          ],
+          "right": "jp_roof_copper_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA",
+            "jp_wall_machiya_mB"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA",
+            "jp_wall_machiya_mB"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "jp_wall_machiya_gf_l",
+          "mids": [
+            "jp_wall_machiya_gf_m"
+          ],
+          "right": "jp_wall_machiya_gf_r"
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jp_awning_navy_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_awning_navy_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jp_door_noren_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m001_win_sushi_counter_2x1",
+          "x": 3,
+          "y": 5
+        }
+      ],
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m001_jp_shotengai_food/assembled/m001_sushi_bar.png"
+    },
+    {
+      "id": "m001_udon_soba",
+      "packId": "m001_jp_shotengai_food",
+      "packCode": "m001",
+      "region": "jp",
+      "nameKo": "전통 우동·소바집",
+      "nameEn": "Traditional Udon & Soba House",
+      "category": "commercial",
+      "style": "jp-machiya",
+      "interior": "restaurant",
+      "width": 7,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m001_jp_shotengai_food",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "food",
+        "dining",
+        "udon",
+        "soba",
+        "우동",
+        "소바",
+        "면요리"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "jp_roof_kawara_ridge_l",
+          "mids": [
+            "jp_roof_kawara_ridge_m"
+          ],
+          "right": "jp_roof_kawara_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "jp_roof_kawara_slope_l",
+          "mids": [
+            "jp_roof_kawara_slope_mA",
+            "jp_roof_kawara_slope_mB"
+          ],
+          "right": "jp_roof_kawara_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "jp_roof_kawara_eave_l",
+          "mids": [
+            "jp_roof_kawara_eave_m"
+          ],
+          "right": "jp_roof_kawara_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA",
+            "jp_wall_stucco_mB"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA",
+            "jp_wall_stucco_mB"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA",
+            "jp_wall_machiya_mB"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "jp_wall_machiya_gf_l",
+          "mids": [
+            "jp_wall_machiya_gf_m"
+          ],
+          "right": "jp_wall_machiya_gf_r"
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m001_sign_ramen_bowl_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jp_awning_navy_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_prop_lanterns_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jp_door_noren_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m001_win_sushi_counter_2x1",
+          "x": 4,
+          "y": 6
+        }
+      ],
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m001_jp_shotengai_food/assembled/m001_udon_soba.png"
+    },
+    {
+      "id": "m001_yakitori_shop",
+      "packId": "m001_jp_shotengai_food",
+      "packCode": "m001",
+      "region": "jp",
+      "nameKo": "숯불 야키토리집",
+      "nameEn": "Charcoal Yakitori Shop",
+      "category": "commercial",
+      "style": "jp-shotengai",
+      "interior": "tavern",
+      "width": 5,
+      "height": 5,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m001_jp_shotengai_food",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "food",
+        "dining",
+        "yakitori",
+        "alley",
+        "야키토리",
+        "꼬치구이"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "jp_deck_metal_nw",
+          "n": "jp_deck_metal_n",
+          "ne": "jp_deck_metal_ne",
+          "w_edge": "jp_deck_metal_w",
+          "e_edge": "jp_deck_metal_e",
+          "sw": "jp_deck_metal_sw",
+          "s": "jp_deck_metal_s",
+          "se": "jp_deck_metal_se",
+          "center": [
+            "jp_deck_metal_cA",
+            "jp_deck_metal_cB"
+          ]
+        },
+        {
+          "part": "m001_prop_exhaust_1x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "jp_wall_brick_l",
+          "mids": [
+            "jp_wall_brick_mA",
+            "jp_wall_brick_mB"
+          ],
+          "right": "jp_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "jp_wall_brick_l",
+          "mids": [
+            "jp_wall_brick_mA",
+            "jp_wall_brick_mB"
+          ],
+          "right": "jp_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "jp_wall_brick_gf_l",
+          "mids": [
+            "jp_wall_brick_gf_m"
+          ],
+          "right": "jp_wall_brick_gf_r"
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jp_sign_neon_v_1x2",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "jp_prop_lanterns_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m001_door_izakaya_chochin_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 3,
+          "y": 4
+        }
+      ],
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m001_jp_shotengai_food/assembled/m001_yakitori_shop.png"
+    },
+    {
+      "id": "m001_takoyaki_shop",
+      "packId": "m001_jp_shotengai_food",
+      "packCode": "m001",
+      "region": "jp",
+      "nameKo": "타코야키 코너점",
+      "nameEn": "Takoyaki Corner Shop",
+      "category": "commercial",
+      "style": "jp-shotengai",
+      "interior": "shop",
+      "width": 5,
+      "height": 5,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m001_jp_shotengai_food",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "food",
+        "streetfood",
+        "takoyaki",
+        "타코야키",
+        "분식",
+        "간식"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "jp_roof_blue_ridge_l",
+          "mids": [
+            "jp_roof_blue_ridge_m"
+          ],
+          "right": "jp_roof_blue_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "jp_roof_blue_eave_l",
+          "mids": [
+            "jp_roof_blue_eave_m"
+          ],
+          "right": "jp_roof_blue_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA",
+            "jp_wall_stucco_mB"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA",
+            "jp_wall_stucco_mB"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "jp_wall_stucco_gf_l",
+          "mids": [
+            "jp_wall_stucco_gf_m"
+          ],
+          "right": "jp_wall_stucco_gf_r"
+        },
+        {
+          "part": "jp_sign_horiz_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jp_awning_red_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_awning_red_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_door_sliding_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 2,
+          "y": 4
+        }
+      ],
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m001_jp_shotengai_food/assembled/m001_takoyaki_shop.png"
+    },
+    {
+      "id": "m001_kissaten_cafe",
+      "packId": "m001_jp_shotengai_food",
+      "packCode": "m001",
+      "region": "jp",
+      "nameKo": "레트로 킷사텐 다방",
+      "nameEn": "Retro Kissaten Cafe",
+      "category": "commercial",
+      "style": "jp-showa-brick",
+      "interior": "cafe",
+      "width": 6,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m001_jp_shotengai_food",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "food",
+        "cafe",
+        "coffee",
+        "kissaten",
+        "킷사텐",
+        "카페",
+        "다방"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "jp_deck_conc_nw",
+          "n": "jp_deck_conc_n",
+          "ne": "jp_deck_conc_ne",
+          "w_edge": "jp_deck_conc_w",
+          "e_edge": "jp_deck_conc_e",
+          "sw": "jp_deck_conc_sw",
+          "s": "jp_deck_conc_s",
+          "se": "jp_deck_conc_se",
+          "center": [
+            "jp_deck_conc_cA",
+            "jp_deck_conc_cB"
+          ]
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_antenna",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "jp_wall_brick_l",
+          "mids": [
+            "jp_wall_brick_mA",
+            "jp_wall_brick_mB"
+          ],
+          "right": "jp_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "jp_wall_brick_l",
+          "mids": [
+            "jp_wall_brick_mA",
+            "jp_wall_brick_mB"
+          ],
+          "right": "jp_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "jp_wall_brick_l",
+          "mids": [
+            "jp_wall_brick_mA",
+            "jp_wall_brick_mB"
+          ],
+          "right": "jp_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "jp_wall_brick_l",
+          "mids": [
+            "jp_wall_brick_mA",
+            "jp_wall_brick_mB"
+          ],
+          "right": "jp_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "jp_wall_brick_gf_l",
+          "mids": [
+            "jp_wall_brick_gf_m"
+          ],
+          "right": "jp_wall_brick_gf_r"
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jp_sign_neon_v2_1x2",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jp_awning_green_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_awning_green_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jp_door_sliding_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 4,
+          "y": 6
+        }
+      ],
+      "dualCells": 18,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m001_jp_shotengai_food/assembled/m001_kissaten_cafe.png"
+    },
+    {
+      "id": "m001_wagashi_shop",
+      "packId": "m001_jp_shotengai_food",
+      "packCode": "m001",
+      "region": "jp",
+      "nameKo": "화과자 노포",
+      "nameEn": "Wagashi Sweets Shop",
+      "category": "commercial",
+      "style": "jp-machiya",
+      "interior": "shop",
+      "width": 7,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m001_jp_shotengai_food",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "food",
+        "sweets",
+        "wagashi",
+        "화과자",
+        "디저트",
+        "전통과자"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "jp_roof_blue_ridge_l",
+          "mids": [
+            "jp_roof_blue_ridge_m"
+          ],
+          "right": "jp_roof_blue_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "jp_roof_blue_slope_l",
+          "mids": [
+            "jp_roof_blue_slope_mA",
+            "jp_roof_blue_slope_mB"
+          ],
+          "right": "jp_roof_blue_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "jp_roof_blue_eave_l",
+          "mids": [
+            "jp_roof_blue_eave_m"
+          ],
+          "right": "jp_roof_blue_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA",
+            "jp_wall_machiya_mB"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA",
+            "jp_wall_machiya_mB"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "jp_wall_machiya_gf_l",
+          "mids": [
+            "jp_wall_machiya_gf_m"
+          ],
+          "right": "jp_wall_machiya_gf_r"
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jp_awning_green_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_awning_green_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jp_door_noren_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m001_win_sushi_counter_2x1",
+          "x": 4,
+          "y": 5
+        }
+      ],
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m001_jp_shotengai_food/assembled/m001_wagashi_shop.png"
+    },
+    {
+      "id": "m001_tonkatsu_eatery",
+      "packId": "m001_jp_shotengai_food",
+      "packCode": "m001",
+      "region": "jp",
+      "nameKo": "돈카츠 전문점",
+      "nameEn": "Tonkatsu Eatery",
+      "category": "commercial",
+      "style": "jp-shotengai",
+      "interior": "restaurant",
+      "width": 6,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m001_jp_shotengai_food",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "food",
+        "dining",
+        "tonkatsu",
+        "돈카츠",
+        "돈가스",
+        "정식"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "jp_deck_conc_nw",
+          "n": "jp_deck_conc_n",
+          "ne": "jp_deck_conc_ne",
+          "w_edge": "jp_deck_conc_w",
+          "e_edge": "jp_deck_conc_e",
+          "sw": "jp_deck_conc_sw",
+          "s": "jp_deck_conc_s",
+          "se": "jp_deck_conc_se",
+          "center": [
+            "jp_deck_conc_cA",
+            "jp_deck_conc_cB"
+          ]
+        },
+        {
+          "part": "jp_prop_tank",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_billboard_2x1",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "m001_prop_exhaust_1x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA",
+            "jp_wall_stucco_mB"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA",
+            "jp_wall_stucco_mB"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA",
+            "jp_wall_stucco_mB"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "jp_wall_stucco_gf_l",
+          "mids": [
+            "jp_wall_stucco_gf_m"
+          ],
+          "right": "jp_wall_stucco_gf_r"
+        },
+        {
+          "part": "jp_win_balc",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jp_win_balc",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "m001_sign_ramen_bowl_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jp_awning_navy_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_awning_navy_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m001_door_ramen_noren_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 3,
+          "y": 5
+        }
+      ],
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m001_jp_shotengai_food/assembled/m001_tonkatsu_eatery.png"
+    },
+    {
+      "id": "m001_curry_house",
+      "packId": "m001_jp_shotengai_food",
+      "packCode": "m001",
+      "region": "jp",
+      "nameKo": "쇼와 카레하우스",
+      "nameEn": "Showa Curry House",
+      "category": "commercial",
+      "style": "jp-shotengai",
+      "interior": "restaurant",
+      "width": 6,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m001_jp_shotengai_food",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "food",
+        "dining",
+        "curry",
+        "카레",
+        "경양식",
+        "식당"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "jp_deck_metal_nw",
+          "n": "jp_deck_metal_n",
+          "ne": "jp_deck_metal_ne",
+          "w_edge": "jp_deck_metal_w",
+          "e_edge": "jp_deck_metal_e",
+          "sw": "jp_deck_metal_sw",
+          "s": "jp_deck_metal_s",
+          "se": "jp_deck_metal_se",
+          "center": [
+            "jp_deck_metal_cA",
+            "jp_deck_metal_cB"
+          ]
+        },
+        {
+          "part": "jp_prop_solar_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m001_prop_exhaust_1x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "jp_wall_brick_l",
+          "mids": [
+            "jp_wall_brick_mA",
+            "jp_wall_brick_mB"
+          ],
+          "right": "jp_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "jp_wall_brick_l",
+          "mids": [
+            "jp_wall_brick_mA",
+            "jp_wall_brick_mB"
+          ],
+          "right": "jp_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "jp_wall_brick_l",
+          "mids": [
+            "jp_wall_brick_mA",
+            "jp_wall_brick_mB"
+          ],
+          "right": "jp_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA",
+            "jp_wall_stucco_mB"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "jp_wall_stucco_gf_l",
+          "mids": [
+            "jp_wall_stucco_gf_m"
+          ],
+          "right": "jp_wall_stucco_gf_r"
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_sign_neon_v_1x2",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "jp_sign_horiz_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m001_awning_bakery_cream_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m001_awning_bakery_cream_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jp_door_sliding_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jp_prop_vending_1x1",
+          "x": 4,
+          "y": 6
+        }
+      ],
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m001_jp_shotengai_food/assembled/m001_curry_house.png"
+    },
+    {
+      "id": "m001_bakery",
+      "packId": "m001_jp_shotengai_food",
+      "packCode": "m001",
+      "region": "jp",
+      "nameKo": "상점가 베이커리",
+      "nameEn": "Shotengai Bakery",
+      "category": "commercial",
+      "style": "jp-western",
+      "interior": "bakery",
+      "width": 7,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m001_jp_shotengai_food",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "food",
+        "bakery",
+        "bread",
+        "빵집",
+        "베이커리",
+        "제과점"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "gl_roof_terra_ridge_l",
+          "mids": [
+            "gl_roof_terra_ridge_m"
+          ],
+          "right": "gl_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "gl_roof_terra_eave_l",
+          "mids": [
+            "gl_roof_terra_eave_m"
+          ],
+          "right": "gl_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA",
+            "jp_wall_stucco_mB"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA",
+            "jp_wall_stucco_mB"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA",
+            "jp_wall_stucco_mB"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "jp_wall_stucco_gf_l",
+          "mids": [
+            "jp_wall_stucco_gf_m"
+          ],
+          "right": "jp_wall_stucco_gf_r"
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "jp_sign_horiz_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "m001_awning_bakery_cream_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m001_awning_bakery_cream_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 4,
+          "y": 5
+        }
+      ],
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m001_jp_shotengai_food/assembled/m001_bakery.png"
+    },
+    {
+      "id": "m001_okonomiyaki_grill",
+      "packId": "m001_jp_shotengai_food",
+      "packCode": "m001",
+      "region": "jp",
+      "nameKo": "철판 오코노미야키집",
+      "nameEn": "Teppan Okonomiyaki Grill",
+      "category": "commercial",
+      "style": "jp-shotengai",
+      "interior": "restaurant",
+      "width": 7,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m001_jp_shotengai_food",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "food",
+        "dining",
+        "okonomiyaki",
+        "teppan",
+        "오코노미야키",
+        "철판요리"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "jp_deck_conc_nw",
+          "n": "jp_deck_conc_n",
+          "ne": "jp_deck_conc_ne",
+          "w_edge": "jp_deck_conc_w",
+          "e_edge": "jp_deck_conc_e",
+          "sw": "jp_deck_conc_sw",
+          "s": "jp_deck_conc_s",
+          "se": "jp_deck_conc_se",
+          "center": [
+            "jp_deck_conc_cA",
+            "jp_deck_conc_cB"
+          ]
+        },
+        {
+          "part": "jp_prop_billboard_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m001_prop_exhaust_1x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "jp_wall_tile_gf_l",
+          "mids": [
+            "jp_wall_tile_gf_m"
+          ],
+          "right": "jp_wall_tile_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 2,
+          "w": 2,
+          "h": 2,
+          "nw": "jp_deck_conc_nw",
+          "n": "jp_deck_conc_n",
+          "ne": "jp_deck_conc_ne",
+          "w_edge": "jp_deck_conc_w",
+          "e_edge": "jp_deck_conc_e",
+          "sw": "jp_deck_conc_sw",
+          "s": "jp_deck_conc_s",
+          "se": "jp_deck_conc_se",
+          "center": [
+            "jp_deck_conc_cA",
+            "jp_deck_conc_cB"
+          ]
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 2,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 2,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 2,
+          "left": "jp_wall_tile_gf_l",
+          "mids": [
+            "jp_wall_tile_gf_m"
+          ],
+          "right": "jp_wall_tile_gf_r"
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jp_sign_neon_v_1x2",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "jp_win_balc",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_win_balc",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jp_sign_neon_v2_1x2",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "jp_awning_red_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_prop_lanterns_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m001_door_ramen_noren_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jp_prop_vending_1x1",
+          "x": 5,
+          "y": 6
+        }
+      ],
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m001_jp_shotengai_food/assembled/m001_okonomiyaki_grill.png"
+    },
+    {
+      "id": "m001_matcha_teahouse",
+      "packId": "m001_jp_shotengai_food",
+      "packCode": "m001",
+      "region": "jp",
+      "nameKo": "말차 찻집",
+      "nameEn": "Matcha Teahouse",
+      "category": "commercial",
+      "style": "jp-traditional",
+      "interior": "cafe",
+      "width": 8,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m001_jp_shotengai_food",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "food",
+        "tea",
+        "matcha",
+        "cafe",
+        "말차",
+        "찻집",
+        "다실"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "jp_roof_copper_ridge_l",
+          "mids": [
+            "jp_roof_copper_ridge_m"
+          ],
+          "right": "jp_roof_copper_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "jp_roof_copper_slope_l",
+          "mids": [
+            "jp_roof_copper_slope_mA",
+            "jp_roof_copper_slope_mB"
+          ],
+          "right": "jp_roof_copper_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "jp_roof_copper_eave_l",
+          "mids": [
+            "jp_roof_copper_eave_m"
+          ],
+          "right": "jp_roof_copper_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA",
+            "jp_wall_machiya_mB"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA",
+            "jp_wall_machiya_mB"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA",
+            "jp_wall_machiya_mB"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "jp_wall_machiya_gf_l",
+          "mids": [
+            "jp_wall_machiya_gf_m"
+          ],
+          "right": "jp_wall_machiya_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "nw": "jp_deck_garden_nw",
+          "n": "jp_deck_garden_n",
+          "ne": "jp_deck_garden_ne",
+          "w_edge": "jp_deck_garden_w",
+          "e_edge": "jp_deck_garden_e",
+          "sw": "jp_deck_garden_sw",
+          "s": "jp_deck_garden_s",
+          "se": "jp_deck_garden_se",
+          "center": [
+            "jp_deck_garden_cA",
+            "jp_deck_garden_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 3,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA",
+            "jp_wall_machiya_mB"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 3,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA",
+            "jp_wall_machiya_mB"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 3,
+          "left": "jp_wall_machiya_gf_l",
+          "mids": [
+            "jp_wall_machiya_gf_m"
+          ],
+          "right": "jp_wall_machiya_gf_r"
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "jp_awning_green_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_awning_green_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jp_door_noren_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m001_win_sushi_counter_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 6,
+          "y": 6
+        }
+      ],
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m001_jp_shotengai_food/assembled/m001_matcha_teahouse.png"
+    },
+    {
+      "id": "m001_bento_shop",
+      "packId": "m001_jp_shotengai_food",
+      "packCode": "m001",
+      "region": "jp",
+      "nameKo": "도시락 전문점",
+      "nameEn": "Daily Bento Shop",
+      "category": "commercial",
+      "style": "jp-modern",
+      "interior": "shop",
+      "width": 5,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m001_jp_shotengai_food",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "food",
+        "bento",
+        "takeout",
+        "도시락",
+        "벤또",
+        "반찬"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "jp_deck_conc_nw",
+          "n": "jp_deck_conc_n",
+          "ne": "jp_deck_conc_ne",
+          "w_edge": "jp_deck_conc_w",
+          "e_edge": "jp_deck_conc_e",
+          "sw": "jp_deck_conc_sw",
+          "s": "jp_deck_conc_s",
+          "se": "jp_deck_conc_se",
+          "center": [
+            "jp_deck_conc_cA",
+            "jp_deck_conc_cB"
+          ]
+        },
+        {
+          "part": "jp_prop_tank",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "jp_wall_tile_gf_l",
+          "mids": [
+            "jp_wall_tile_gf_m"
+          ],
+          "right": "jp_wall_tile_gf_r"
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jp_sign_horiz_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_awning_green_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_door_konbini_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_prop_vending_1x1",
+          "x": 3,
+          "y": 5
+        }
+      ],
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m001_jp_shotengai_food/assembled/m001_bento_shop.png"
+    },
+    {
+      "id": "m001_sake_bar",
+      "packId": "m001_jp_shotengai_food",
+      "packCode": "m001",
+      "region": "jp",
+      "nameKo": "크래프트 사케바",
+      "nameEn": "Craft Sake Bar",
+      "category": "commercial",
+      "style": "jp-modern-fusion",
+      "interior": "tavern",
+      "width": 6,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m001_jp_shotengai_food",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "food",
+        "bar",
+        "sake",
+        "craft",
+        "사케바",
+        "주점",
+        "양조"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "jp_deck_metal_nw",
+          "n": "jp_deck_metal_n",
+          "ne": "jp_deck_metal_ne",
+          "w_edge": "jp_deck_metal_w",
+          "e_edge": "jp_deck_metal_e",
+          "sw": "jp_deck_metal_sw",
+          "s": "jp_deck_metal_s",
+          "se": "jp_deck_metal_se",
+          "center": [
+            "jp_deck_metal_cA",
+            "jp_deck_metal_cB"
+          ]
+        },
+        {
+          "part": "jp_prop_antenna",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "jp_wall_glass_l",
+          "mids": [
+            "jp_wall_glass_mA",
+            "jp_wall_glass_mB"
+          ],
+          "right": "jp_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "jp_wall_glass_l",
+          "mids": [
+            "jp_wall_glass_mA",
+            "jp_wall_glass_mB"
+          ],
+          "right": "jp_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA",
+            "jp_wall_machiya_mB"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA",
+            "jp_wall_machiya_mB"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "jp_wall_machiya_gf_l",
+          "mids": [
+            "jp_wall_machiya_gf_m"
+          ],
+          "right": "jp_wall_machiya_gf_r"
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jp_win_balc",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_win_balc",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_sign_neon_v2_1x2",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "jp_prop_lanterns_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_awning_navy_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m001_door_izakaya_chochin_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m001_win_sushi_counter_2x1",
+          "x": 3,
+          "y": 6
+        }
+      ],
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m001_jp_shotengai_food/assembled/m001_sake_bar.png"
+    },
+    {
+      "id": "m001_gyoza_diner",
+      "packId": "m001_jp_shotengai_food",
+      "packCode": "m001",
+      "region": "jp",
+      "nameKo": "야키교자 식당",
+      "nameEn": "Yaki-Gyoza Diner",
+      "category": "commercial",
+      "style": "jp-shotengai",
+      "interior": "restaurant",
+      "width": 6,
+      "height": 5,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m001_jp_shotengai_food",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "food",
+        "dining",
+        "gyoza",
+        "교자",
+        "만두",
+        "중화식당"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "jp_roof_kawara_ridge_l",
+          "mids": [
+            "jp_roof_kawara_ridge_m"
+          ],
+          "right": "jp_roof_kawara_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "jp_roof_kawara_eave_l",
+          "mids": [
+            "jp_roof_kawara_eave_m"
+          ],
+          "right": "jp_roof_kawara_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA",
+            "jp_wall_stucco_mB"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA",
+            "jp_wall_stucco_mB"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "jp_wall_stucco_gf_l",
+          "mids": [
+            "jp_wall_stucco_gf_m"
+          ],
+          "right": "jp_wall_stucco_gf_r"
+        },
+        {
+          "part": "m001_sign_ramen_bowl_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_sign_horiz_2x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jp_awning_red_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_prop_lanterns_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m001_door_ramen_noren_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 3,
+          "y": 4
+        }
+      ],
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m001_jp_shotengai_food/assembled/m001_gyoza_diner.png"
+    },
+    {
+      "id": "m001_tempura_house",
+      "packId": "m001_jp_shotengai_food",
+      "packCode": "m001",
+      "region": "jp",
+      "nameKo": "덴푸라 정식집",
+      "nameEn": "Tempura House",
+      "category": "commercial",
+      "style": "jp-traditional",
+      "interior": "restaurant",
+      "width": 7,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m001_jp_shotengai_food",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "food",
+        "dining",
+        "tempura",
+        "덴푸라",
+        "튀김",
+        "정식"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "jp_roof_kawara_ridge_l",
+          "mids": [
+            "jp_roof_kawara_ridge_m"
+          ],
+          "right": "jp_roof_kawara_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "jp_roof_kawara_eave_l",
+          "mids": [
+            "jp_roof_kawara_eave_m"
+          ],
+          "right": "jp_roof_kawara_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA",
+            "jp_wall_machiya_mB"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA",
+            "jp_wall_machiya_mB"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA",
+            "jp_wall_machiya_mB"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "jp_wall_machiya_gf_l",
+          "mids": [
+            "jp_wall_machiya_gf_m"
+          ],
+          "right": "jp_wall_machiya_gf_r"
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jp_awning_navy_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_awning_navy_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_door_noren_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m001_win_sushi_counter_2x1",
+          "x": 4,
+          "y": 5
+        }
+      ],
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m001_jp_shotengai_food/assembled/m001_tempura_house.png"
+    },
+    {
+      "id": "m001_oyakodon_shop",
+      "packId": "m001_jp_shotengai_food",
+      "packCode": "m001",
+      "region": "jp",
+      "nameKo": "오야코동 덮밥집",
+      "nameEn": "Oyakodon Rice Bowl Shop",
+      "category": "commercial",
+      "style": "jp-machiya",
+      "interior": "restaurant",
+      "width": 5,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m001_jp_shotengai_food",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "food",
+        "dining",
+        "oyakodon",
+        "donburi",
+        "오야코동",
+        "덮밥"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "jp_roof_copper_ridge_l",
+          "mids": [
+            "jp_roof_copper_ridge_m"
+          ],
+          "right": "jp_roof_copper_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "jp_roof_copper_eave_l",
+          "mids": [
+            "jp_roof_copper_eave_m"
+          ],
+          "right": "jp_roof_copper_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA",
+            "jp_wall_stucco_mB"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA",
+            "jp_wall_stucco_mB"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA",
+            "jp_wall_machiya_mB"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "jp_wall_machiya_gf_l",
+          "mids": [
+            "jp_wall_machiya_gf_m"
+          ],
+          "right": "jp_wall_machiya_gf_r"
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "m001_sign_ramen_bowl_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_prop_lanterns_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_door_noren_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 3,
+          "y": 5
+        }
+      ],
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m001_jp_shotengai_food/assembled/m001_oyakodon_shop.png"
+    },
+    {
+      "id": "m001_patisserie",
+      "packId": "m001_jp_shotengai_food",
+      "packCode": "m001",
+      "region": "jp",
+      "nameKo": "양과자 파티스리",
+      "nameEn": "Japanese Patisserie",
+      "category": "commercial",
+      "style": "jp-western",
+      "interior": "bakery",
+      "width": 8,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m001_jp_shotengai_food",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "food",
+        "sweets",
+        "patisserie",
+        "cake",
+        "파티스리",
+        "케이크",
+        "양과자"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "gl_roof_teal_ridge_l",
+          "mids": [
+            "gl_roof_teal_ridge_m"
+          ],
+          "right": "gl_roof_teal_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "gl_roof_teal_eave_l",
+          "mids": [
+            "gl_roof_teal_eave_m"
+          ],
+          "right": "gl_roof_teal_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "jp_wall_brick_l",
+          "mids": [
+            "jp_wall_brick_mA",
+            "jp_wall_brick_mB"
+          ],
+          "right": "jp_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "jp_wall_brick_l",
+          "mids": [
+            "jp_wall_brick_mA",
+            "jp_wall_brick_mB"
+          ],
+          "right": "jp_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "jp_wall_brick_l",
+          "mids": [
+            "jp_wall_brick_mA",
+            "jp_wall_brick_mB"
+          ],
+          "right": "jp_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "jp_wall_brick_l",
+          "mids": [
+            "jp_wall_brick_mA",
+            "jp_wall_brick_mB"
+          ],
+          "right": "jp_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "jp_wall_brick_gf_l",
+          "mids": [
+            "jp_wall_brick_gf_m"
+          ],
+          "right": "jp_wall_brick_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "nw": "jp_deck_garden_nw",
+          "n": "jp_deck_garden_n",
+          "ne": "jp_deck_garden_ne",
+          "w_edge": "jp_deck_garden_w",
+          "e_edge": "jp_deck_garden_e",
+          "sw": "jp_deck_garden_sw",
+          "s": "jp_deck_garden_s",
+          "se": "jp_deck_garden_se",
+          "center": [
+            "jp_deck_garden_cA",
+            "jp_deck_garden_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 3,
+          "left": "jp_wall_glass_l",
+          "mids": [
+            "jp_wall_glass_mA",
+            "jp_wall_glass_mB"
+          ],
+          "right": "jp_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 3,
+          "left": "jp_wall_glass_l",
+          "mids": [
+            "jp_wall_glass_mA",
+            "jp_wall_glass_mB"
+          ],
+          "right": "jp_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 3,
+          "left": "jp_wall_glass_gf_l",
+          "mids": [
+            "jp_wall_glass_gf_m"
+          ],
+          "right": "jp_wall_glass_gf_r"
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jp_win_balc",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_win_balc",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "m001_awning_bakery_cream_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m001_awning_bakery_cream_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 5,
+          "y": 6
+        }
+      ],
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m001_jp_shotengai_food/assembled/m001_patisserie.png"
+    },
+    {
+      "id": "m001_corner_food_arcade",
+      "packId": "m001_jp_shotengai_food",
+      "packCode": "m001",
+      "region": "jp",
+      "nameKo": "3층 코너 먹자 아케이드",
+      "nameEn": "3F Corner Food Arcade",
+      "category": "commercial",
+      "style": "jp-shotengai",
+      "interior": "food-hall",
+      "width": 10,
+      "height": 9,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m001_jp_shotengai_food",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "food",
+        "arcade",
+        "yokocho",
+        "foodhall",
+        "먹자골목",
+        "아케이드",
+        "상가"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "h": 3,
+          "nw": "jp_deck_conc_nw",
+          "n": "jp_deck_conc_n",
+          "ne": "jp_deck_conc_ne",
+          "w_edge": "jp_deck_conc_w",
+          "e_edge": "jp_deck_conc_e",
+          "sw": "jp_deck_conc_sw",
+          "s": "jp_deck_conc_s",
+          "se": "jp_deck_conc_se",
+          "center": [
+            "jp_deck_conc_cA",
+            "jp_deck_conc_cB"
+          ]
+        },
+        {
+          "part": "jp_prop_penthouse_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_billboard_2x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_tank",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_antenna",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "m001_prop_exhaust_1x1",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "jp_wall_glass_l",
+          "mids": [
+            "jp_wall_glass_mA",
+            "jp_wall_glass_mB"
+          ],
+          "right": "jp_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "jp_wall_glass_l",
+          "mids": [
+            "jp_wall_glass_mA",
+            "jp_wall_glass_mB"
+          ],
+          "right": "jp_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
+          "left": "jp_wall_tile_gf_l",
+          "mids": [
+            "jp_wall_tile_gf_m"
+          ],
+          "right": "jp_wall_tile_gf_r"
+        },
+        {
+          "part": "jp_sign_neon_v_1x2",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "jp_sign_neon_v2_1x2",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "jp_win_balc",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_win_balc",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jp_win_balc",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jp_win_balc",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "m001_sign_ramen_bowl_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_sign_horiz_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "jp_prop_lanterns_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "jp_awning_red_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jp_awning_navy_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "m001_awning_bakery_cream_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "m001_door_ramen_noren_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "jp_door_konbini_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "m001_win_sushi_counter_2x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "jp_prop_vending_1x1",
+          "x": 9,
+          "y": 8
+        }
+      ],
+      "dualCells": 50,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m001_jp_shotengai_food/assembled/m001_corner_food_arcade.png"
+    }
+  ]
+}

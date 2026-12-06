@@ -1,0 +1,7457 @@
+{
+  "packId": "m093_gl_dubai_supertalls",
+  "packCode": "m093",
+  "region": "global",
+  "title": "두바이·도하·아부다비 은빛/청록 유리 초고층 마천루·럭셔리 호텔·대형몰 20종",
+  "count": 20,
+  "uniqueTilesInPack": 126,
+  "buildings": [
+    {
+      "id": "m093_burj_tapered_supertall",
+      "packId": "m093_gl_dubai_supertalls",
+      "packCode": "m093",
+      "region": "global",
+      "nameKo": "버즈풍 은빛 청록 테이퍼링 초고층 마천루",
+      "nameEn": "Burj-Style Tapered Silver-Turquoise Supertall",
+      "category": "office",
+      "style": "dubai-supertall",
+      "interior": "skyscraper_lobby",
+      "width": 12,
+      "height": 14,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 13,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 13,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 13,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:office",
+        "pack:m093_gl_dubai_supertalls",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "country:ae",
+        "country:mena",
+        "두바이",
+        "버즈",
+        "초고층",
+        "마천루",
+        "은빛유리",
+        "청록유리",
+        "오피스",
+        "dubai",
+        "burj",
+        "supertall",
+        "skyscraper",
+        "silver-glass",
+        "turquoise",
+        "office"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 9,
+          "w": 12,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 12,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 12,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
+          "w": 12,
+          "left": "gl_wall_glass_dubai_gf_l",
+          "mids": [
+            "gl_wall_glass_dubai_gf_m"
+          ],
+          "right": "gl_wall_glass_dubai_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 4,
+          "w": 8,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 8,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 9,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 10,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 11,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 12,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 13,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_gf_l",
+          "mids": [
+            "gl_wall_glass_dubai_gf_m"
+          ],
+          "right": "gl_wall_glass_dubai_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 10,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 11,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 12,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 13,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_gf_l",
+          "mids": [
+            "gl_wall_glass_dubai_gf_m"
+          ],
+          "right": "gl_wall_glass_dubai_gf_r"
+        },
+        {
+          "part": "m093_crown_dubai_spire_2x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 0,
+          "y": 9
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 11,
+          "y": 9
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 5,
+          "y": 11
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 9,
+          "y": 11
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 1,
+          "y": 13
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 5,
+          "y": 13
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 9,
+          "y": 13
+        }
+      ],
+      "dualCells": 28,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_burj_tapered_supertall.png"
+    },
+    {
+      "id": "m093_arabian_sail_luxury_hotel",
+      "packId": "m093_gl_dubai_supertalls",
+      "packCode": "m093",
+      "region": "global",
+      "nameKo": "아라비안 돛단배형 7성급 럭셔리 호텔",
+      "nameEn": "Arabian Sail-Fin 7-Star Luxury Hotel",
+      "category": "hotel",
+      "style": "dubai-sail-hotel",
+      "interior": "luxury_hotel",
+      "width": 11,
+      "height": 14,
+      "tier": "xlarge",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 13,
+          "w": 3,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:xlarge",
+        "xlarge",
+        "cat:hotel",
+        "pack:m093_gl_dubai_supertalls",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "country:ae",
+        "country:mena",
+        "두바이",
+        "버즈알아랍",
+        "럭셔리호텔",
+        "돛단배호텔",
+        "스카이풀",
+        "초고층호텔",
+        "dubai",
+        "sail-hotel",
+        "luxury-hotel",
+        "skypool",
+        "seven-star",
+        "waterfront"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 8,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 9,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "part": "m093_crown_sail_parapet_3x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_antenna",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_antenna",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 9,
+          "w": 11,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 11,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 11,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
+          "w": 11,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "m093_prop_skypool_3x1",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 4,
+          "y": 11
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 8,
+          "y": 11
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 1,
+          "y": 13
+        },
+        {
+          "part": "m093_door_hotel_portico_3x1",
+          "x": 4,
+          "y": 13
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 8,
+          "y": 13
+        }
+      ],
+      "dualCells": 32,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_arabian_sail_luxury_hotel.png"
+    },
+    {
+      "id": "m093_dubai_grand_megamall",
+      "packId": "m093_gl_dubai_supertalls",
+      "packCode": "m093",
+      "region": "global",
+      "nameKo": "두바이 그랜드 사막 대형 쇼핑몰",
+      "nameEn": "Dubai Grand Desert Megamall",
+      "category": "commercial",
+      "style": "dubai-megamall",
+      "interior": "shopping_mall",
+      "width": 15,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 9,
+          "w": 3,
+          "h": 1
+        },
+        {
+          "x": 12,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m093_gl_dubai_supertalls",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "country:ae",
+        "country:mena",
+        "두바이몰",
+        "대형몰",
+        "쇼핑몰",
+        "아트리움",
+        "럭셔리쇼핑",
+        "dubai-mall",
+        "megamall",
+        "shopping-mall",
+        "atrium",
+        "luxury-retail",
+        "commercial"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "h": 2,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 11,
+          "y": 3,
+          "w": 4,
+          "h": 2,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 8,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 9,
+          "w": 4,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 0,
+          "w": 7,
+          "h": 3,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_gf_l",
+          "mids": [
+            "gl_wall_glass_dubai_gf_m"
+          ],
+          "right": "gl_wall_glass_dubai_gf_r"
+        },
+        {
+          "part": "gl_prop_dome_2x2",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "gl_prop_solar_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_prop_solar_2x1",
+          "x": 12,
+          "y": 3
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "m093_door_hotel_portico_3x1",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 12,
+          "y": 9
+        }
+      ],
+      "dualCells": 36,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_dubai_grand_megamall.png"
+    },
+    {
+      "id": "m093_difc_financial_gate_tower",
+      "packId": "m093_gl_dubai_supertalls",
+      "packCode": "m093",
+      "region": "global",
+      "nameKo": "두바이 국제금융센터 게이트 타워",
+      "nameEn": "DIFC Financial Gate Arch Tower",
+      "category": "office",
+      "style": "dubai-financial-gate",
+      "interior": "financial_center",
+      "width": 13,
+      "height": 13,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 12,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 12,
+          "w": 3,
+          "h": 1
+        },
+        {
+          "x": 10,
+          "y": 12,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:office",
+        "pack:m093_gl_dubai_supertalls",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "country:ae",
+        "country:mena",
+        "두바이",
+        "금융센터",
+        "DIFC",
+        "게이트빌딩",
+        "오피스",
+        "마천루",
+        "dubai",
+        "difc",
+        "financial-center",
+        "gate-tower",
+        "corporate",
+        "office"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 13,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 13,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 13,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 13,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 13,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 4,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 8,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 9,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 10,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 11,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 12,
+          "w": 4,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 10,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 11,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 12,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_gf_l",
+          "mids": [
+            "gl_wall_glass_dubai_gf_m"
+          ],
+          "right": "gl_wall_glass_dubai_gf_r"
+        },
+        {
+          "part": "m093_crown_sail_parapet_3x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_cooling_tower_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_cooling_tower_2x2",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 11,
+          "y": 9
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 1,
+          "y": 12
+        },
+        {
+          "part": "m093_door_hotel_portico_3x1",
+          "x": 5,
+          "y": 12
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 10,
+          "y": 12
+        }
+      ],
+      "dualCells": 45,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_difc_financial_gate_tower.png"
+    },
+    {
+      "id": "m093_doha_westbay_diagrid_tower",
+      "packId": "m093_gl_dubai_supertalls",
+      "packCode": "m093",
+      "region": "global",
+      "nameKo": "도하 웨스트베이 다이아그리드 초고층 타워",
+      "nameEn": "Doha West Bay Diagrid Supertall",
+      "category": "office",
+      "style": "doha-diagrid-tower",
+      "interior": "skyscraper_lobby",
+      "width": 9,
+      "height": 14,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 13,
+          "w": 3,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:office",
+        "pack:m093_gl_dubai_supertalls",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "country:ae",
+        "country:mena",
+        "country:qa",
+        "도하",
+        "카타르",
+        "웨스트베이",
+        "다이아그리드",
+        "초고층",
+        "마천루",
+        "doha",
+        "qatar",
+        "west-bay",
+        "diagrid",
+        "supertall",
+        "skyscraper",
+        "office"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 1,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 2,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 5,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 6,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 7,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 8,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 9,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 10,
+          "w": 9,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 9,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
+          "w": 9,
+          "left": "gl_wall_glass_dubai_gf_l",
+          "mids": [
+            "gl_wall_glass_dubai_gf_m"
+          ],
+          "right": "gl_wall_glass_dubai_gf_r"
+        },
+        {
+          "part": "m093_crown_dubai_spire_2x2",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_sat_dish",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 6,
+          "y": 10
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 12
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 3,
+          "y": 12
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 12
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 1,
+          "y": 13
+        },
+        {
+          "part": "m093_door_hotel_portico_3x1",
+          "x": 3,
+          "y": 13
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 6,
+          "y": 13
+        }
+      ],
+      "dualCells": 31,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_doha_westbay_diagrid_tower.png"
+    },
+    {
+      "id": "m093_palm_skypool_resort_hotel",
+      "packId": "m093_gl_dubai_supertalls",
+      "packCode": "m093",
+      "region": "global",
+      "nameKo": "팜 아일랜드 인피니티 스카이풀 리조트 호텔",
+      "nameEn": "Palm Island Infinity Skypool Resort Hotel",
+      "category": "hotel",
+      "style": "dubai-resort-hotel",
+      "interior": "luxury_hotel",
+      "width": 14,
+      "height": 11,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 10,
+          "w": 3,
+          "h": 1
+        },
+        {
+          "x": 11,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:hotel",
+        "pack:m093_gl_dubai_supertalls",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "country:ae",
+        "country:mena",
+        "팜주메이라",
+        "두바이",
+        "리조트호텔",
+        "인피니티풀",
+        "스카이풀",
+        "럭셔리호텔",
+        "palm-jumeirah",
+        "dubai",
+        "resort-hotel",
+        "infinity-pool",
+        "skypool",
+        "luxury-hotel"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 4,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 10,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 2,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 3,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 8,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 9,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 10,
+          "w": 4,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 3,
+          "w": 6,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 6,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 6,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 6,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
+          "w": 6,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 10,
+          "w": 6,
+          "left": "gl_wall_glass_dubai_gf_l",
+          "mids": [
+            "gl_wall_glass_dubai_gf_m"
+          ],
+          "right": "gl_wall_glass_dubai_gf_r"
+        },
+        {
+          "part": "gl_prop_dome_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_dome_2x2",
+          "x": 11,
+          "y": 0
+        },
+        {
+          "part": "m093_prop_skypool_3x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 12,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "part": "gl_win_mashrabiya",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "gl_win_mashrabiya",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "gl_win_mashrabiya",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "gl_win_mashrabiya",
+          "x": 12,
+          "y": 7
+        },
+        {
+          "part": "gl_door_souq_2x1",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "m093_door_hotel_portico_3x1",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "part": "gl_door_souq_2x1",
+          "x": 11,
+          "y": 10
+        }
+      ],
+      "dualCells": 33,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_palm_skypool_resort_hotel.png"
+    },
+    {
+      "id": "m093_abu_dhabi_etihad_twin_towers",
+      "packId": "m093_gl_dubai_supertalls",
+      "packCode": "m093",
+      "region": "global",
+      "nameKo": "아부다비 에티하드풍 쌍둥이 은빛 유리 타워",
+      "nameEn": "Abu Dhabi Etihad-Style Twin Glass Towers",
+      "category": "office",
+      "style": "abudhabi-twin-supertalls",
+      "interior": "skyscraper_lobby",
+      "width": 13,
+      "height": 14,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 13,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 13,
+          "w": 3,
+          "h": 1
+        },
+        {
+          "x": 10,
+          "y": 13,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:office",
+        "pack:m093_gl_dubai_supertalls",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "country:ae",
+        "country:mena",
+        "아부다비",
+        "에티하드타워",
+        "쌍둥이빌딩",
+        "초고층",
+        "은빛유리",
+        "마천루",
+        "abu-dhabi",
+        "etihad-towers",
+        "twin-towers",
+        "supertall",
+        "glass-tower",
+        "office"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 1,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 2,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 5,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 6,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 7,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 8,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 9,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 7,
+          "y": 2,
+          "w": 5,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 8,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 9,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "part": "m093_crown_dubai_spire_2x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "m093_crown_sail_parapet_3x2",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 9,
+          "w": 13,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 13,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 13,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
+          "w": 13,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "m093_prop_skypool_3x1",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 5,
+          "y": 11
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 10,
+          "y": 11
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 1,
+          "y": 13
+        },
+        {
+          "part": "m093_door_hotel_portico_3x1",
+          "x": 5,
+          "y": 13
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 10,
+          "y": 13
+        }
+      ],
+      "dualCells": 38,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_abu_dhabi_etihad_twin_towers.png"
+    },
+    {
+      "id": "m093_marina_waterfront_residence",
+      "packId": "m093_gl_dubai_supertalls",
+      "packCode": "m093",
+      "region": "global",
+      "nameKo": "두바이 마리나 워터프론트 초고층 레지던스",
+      "nameEn": "Dubai Marina Waterfront Luxury Residence",
+      "category": "residential",
+      "style": "dubai-marina-residence",
+      "interior": "luxury_apartment",
+      "width": 9,
+      "height": 13,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 12,
+          "w": 3,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:residential",
+        "pack:m093_gl_dubai_supertalls",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "country:ae",
+        "country:mena",
+        "두바이마리나",
+        "워터프론트",
+        "초고층레지던스",
+        "럭셔리아파트",
+        "주거타워",
+        "스카이풀",
+        "dubai-marina",
+        "waterfront",
+        "residence",
+        "luxury-condo",
+        "residential",
+        "tower"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 1,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 2,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 5,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 6,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 7,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 8,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 9,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "part": "m093_prop_skypool_3x1",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_sat_dish",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 9,
+          "w": 9,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 9,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 9,
+          "left": "gl_wall_glass_dubai_gf_l",
+          "mids": [
+            "gl_wall_glass_dubai_gf_m"
+          ],
+          "right": "gl_wall_glass_dubai_gf_r"
+        },
+        {
+          "part": "gl_prop_solar_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "gl_prop_solar_2x1",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 1,
+          "y": 12
+        },
+        {
+          "part": "m093_door_hotel_portico_3x1",
+          "x": 3,
+          "y": 12
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 6,
+          "y": 12
+        }
+      ],
+      "dualCells": 25,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_marina_waterfront_residence.png"
+    },
+    {
+      "id": "m093_lusail_crescent_luxury_hotel",
+      "packId": "m093_gl_dubai_supertalls",
+      "packCode": "m093",
+      "region": "global",
+      "nameKo": "도하 루사일 크레센트 럭셔리 호텔",
+      "nameEn": "Doha Lusail Crescent Waterfront Luxury Hotel",
+      "category": "hotel",
+      "style": "doha-lusail-hotel",
+      "interior": "luxury_hotel",
+      "width": 14,
+      "height": 12,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 11,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 11,
+          "w": 3,
+          "h": 1
+        },
+        {
+          "x": 11,
+          "y": 11,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:hotel",
+        "pack:m093_gl_dubai_supertalls",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "country:ae",
+        "country:mena",
+        "country:qa",
+        "도하",
+        "루사일",
+        "카타르",
+        "크레센트호텔",
+        "럭셔리호텔",
+        "해변호텔",
+        "doha",
+        "lusail",
+        "qatar",
+        "crescent-hotel",
+        "luxury-hotel",
+        "waterfront"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_gf_l",
+          "mids": [
+            "gl_wall_glass_dubai_gf_m"
+          ],
+          "right": "gl_wall_glass_dubai_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 9,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 2,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 3,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 4,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 5,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 6,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 7,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 8,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 9,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 10,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 11,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_gf_l",
+          "mids": [
+            "gl_wall_glass_dubai_gf_m"
+          ],
+          "right": "gl_wall_glass_dubai_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 4,
+          "w": 4,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 9,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 10,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 11,
+          "w": 4,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "m093_crown_sail_parapet_3x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m093_crown_sail_parapet_3x2",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "part": "m093_prop_skypool_3x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 11,
+          "y": 9
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "m093_door_hotel_portico_3x1",
+          "x": 5,
+          "y": 11
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 11,
+          "y": 11
+        }
+      ],
+      "dualCells": 38,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_lusail_crescent_luxury_hotel.png"
+    },
+    {
+      "id": "m093_gulf_helipad_executive_tower",
+      "packId": "m093_gl_dubai_supertalls",
+      "packCode": "m093",
+      "region": "global",
+      "nameKo": "걸프 헬리패드 이그제큐티브 본사 마천루",
+      "nameEn": "Gulf Helipad Executive Corporate Supertall",
+      "category": "office",
+      "style": "dubai-helipad-tower",
+      "interior": "corporate_hq",
+      "width": 10,
+      "height": 14,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 13,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 4,
+          "y": 13,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 13,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:office",
+        "pack:m093_gl_dubai_supertalls",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "country:ae",
+        "country:mena",
+        "두바이",
+        "헬리패드",
+        "본사타워",
+        "초고층",
+        "오피스빌딩",
+        "은빛유리",
+        "dubai",
+        "helipad",
+        "executive-tower",
+        "corporate-hq",
+        "supertall",
+        "office"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 1,
+          "y": 0,
+          "w": 8,
+          "h": 3,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 5,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 6,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 7,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 8,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 9,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "part": "gl_prop_helipad_3x3",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_antenna",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_antenna",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 10,
+          "w": 10,
+          "h": 2,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
+          "w": 10,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 7,
+          "y": 10
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 12
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 12
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 12
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 12
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 4,
+          "y": 12
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 1,
+          "y": 13
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 4,
+          "y": 13
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 7,
+          "y": 13
+        }
+      ],
+      "dualCells": 37,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_gulf_helipad_executive_tower.png"
+    },
+    {
+      "id": "m093_desert_oasis_luxury_galleria",
+      "packId": "m093_gl_dubai_supertalls",
+      "packCode": "m093",
+      "region": "global",
+      "nameKo": "아부다비 사막 오아시스 럭셔리 갤러리아 몰",
+      "nameEn": "Abu Dhabi Desert Oasis Luxury Galleria Mall",
+      "category": "commercial",
+      "style": "abudhabi-galleria-mall",
+      "interior": "shopping_mall",
+      "width": 13,
+      "height": 8,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 7,
+          "w": 3,
+          "h": 1
+        },
+        {
+          "x": 10,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m093_gl_dubai_supertalls",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "country:ae",
+        "country:mena",
+        "아부다비",
+        "갤러리아",
+        "대형몰",
+        "사막오아시스",
+        "럭셔리몰",
+        "돔아트리움",
+        "abu-dhabi",
+        "galleria",
+        "megamall",
+        "desert-oasis",
+        "luxury-mall",
+        "dome"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 13,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 13,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 13,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 13,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 13,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_gf_l",
+          "mids": [
+            "gl_wall_glass_dubai_gf_m"
+          ],
+          "right": "gl_wall_glass_dubai_gf_r"
+        },
+        {
+          "part": "gl_prop_dome_2x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "gl_win_mashrabiya",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_win_mashrabiya",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "gl_win_mashrabiya",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "gl_win_mashrabiya",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "gl_door_souq_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m093_door_hotel_portico_3x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "gl_door_souq_2x1",
+          "x": 10,
+          "y": 7
+        }
+      ],
+      "dualCells": 26,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_desert_oasis_luxury_galleria.png"
+    },
+    {
+      "id": "m093_sheikh_zayed_emerald_tower",
+      "packId": "m093_gl_dubai_supertalls",
+      "packCode": "m093",
+      "region": "global",
+      "nameKo": "셰이크 자이드 로드 청록 유리 슬림 마천루",
+      "nameEn": "Sheikh Zayed Road Slender Emerald Supertall",
+      "category": "office",
+      "style": "dubai-pencil-supertall",
+      "interior": "skyscraper_lobby",
+      "width": 7,
+      "height": 14,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 13,
+          "w": 3,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:office",
+        "pack:m093_gl_dubai_supertalls",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "country:ae",
+        "country:mena",
+        "셰이크자이드로드",
+        "두바이",
+        "슬림마천루",
+        "청록유리",
+        "초고층",
+        "오피스",
+        "sheikh-zayed-road",
+        "dubai",
+        "slender-tower",
+        "supertall",
+        "turquoise-glass",
+        "office"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_gf_l",
+          "mids": [
+            "gl_wall_glass_dubai_gf_m"
+          ],
+          "right": "gl_wall_glass_dubai_gf_r"
+        },
+        {
+          "part": "m093_crown_sail_parapet_3x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_antenna",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_antenna",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 2,
+          "y": 11
+        },
+        {
+          "part": "m093_door_hotel_portico_3x1",
+          "x": 2,
+          "y": 13
+        }
+      ],
+      "dualCells": 25,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_sheikh_zayed_emerald_tower.png"
+    },
+    {
+      "id": "m093_doha_pearl_marina_condo",
+      "packId": "m093_gl_dubai_supertalls",
+      "packCode": "m093",
+      "region": "global",
+      "nameKo": "도하 더 펄 마리나 럭셔리 콘도미니엄",
+      "nameEn": "Doha The Pearl Marina Luxury Condominium",
+      "category": "residential",
+      "style": "doha-pearl-condo",
+      "interior": "luxury_apartment",
+      "width": 11,
+      "height": 11,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m093_gl_dubai_supertalls",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "country:ae",
+        "country:mena",
+        "country:qa",
+        "도하",
+        "더펄카타르",
+        "마리나콘도",
+        "고급주거",
+        "워터프론트",
+        "스카이풀",
+        "doha",
+        "the-pearl",
+        "qatar",
+        "marina-condo",
+        "waterfront",
+        "residential"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 11,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 11,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 11,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 11,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 11,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 11,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 11,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 11,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "part": "m093_prop_skypool_3x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "gl_win_mashrabiya",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "gl_win_mashrabiya",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 6,
+          "y": 10
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 8,
+          "y": 10
+        }
+      ],
+      "dualCells": 27,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_doha_pearl_marina_condo.png"
+    },
+    {
+      "id": "m093_abu_dhabi_sovereign_wealth_hq",
+      "packId": "m093_gl_dubai_supertalls",
+      "packCode": "m093",
+      "region": "global",
+      "nameKo": "아부다비 국부펀드 은빛 유리 본사 타워",
+      "nameEn": "Abu Dhabi Sovereign Wealth Fund Glass HQ",
+      "category": "office",
+      "style": "abudhabi-sovereign-hq",
+      "interior": "corporate_hq",
+      "width": 12,
+      "height": 13,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 12,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 12,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 12,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:office",
+        "pack:m093_gl_dubai_supertalls",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "country:ae",
+        "country:mena",
+        "아부다비",
+        "국부펀드",
+        "금융본사",
+        "마천루",
+        "은빛유리",
+        "오피스",
+        "abu-dhabi",
+        "sovereign-fund",
+        "financial-hq",
+        "supertall",
+        "silver-glass",
+        "office"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 8,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 8,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "part": "m093_crown_sail_parapet_3x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_antenna",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_antenna",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 8,
+          "w": 12,
+          "h": 2,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 12,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "gl_prop_solar_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "gl_prop_solar_2x1",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 9,
+          "y": 10
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 1,
+          "y": 12
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 5,
+          "y": 12
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 9,
+          "y": 12
+        }
+      ],
+      "dualCells": 35,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_abu_dhabi_sovereign_wealth_hq.png"
+    },
+    {
+      "id": "m093_dubai_creek_observation_tower",
+      "packId": "m093_gl_dubai_supertalls",
+      "packCode": "m093",
+      "region": "global",
+      "nameKo": "두바이 크릭 전망대 초고층 스카이타워",
+      "nameEn": "Dubai Creek Observation Sky-Tower",
+      "category": "landmark",
+      "style": "dubai-observation-tower",
+      "interior": "observation_deck",
+      "width": 9,
+      "height": 14,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 13,
+          "w": 3,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:landmark",
+        "pack:m093_gl_dubai_supertalls",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "country:ae",
+        "country:mena",
+        "두바이크릭",
+        "전망대",
+        "스카이타워",
+        "초고층",
+        "랜드마크",
+        "첨탑",
+        "dubai-creek",
+        "observation-tower",
+        "skytower",
+        "landmark",
+        "supertall",
+        "spire"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 10,
+          "w": 9,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 9,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
+          "w": 9,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 8,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 9,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 10,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 11,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 1,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 2,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 5,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "part": "m093_crown_dubai_spire_2x2",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_antenna",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_antenna",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "gl_win_mashrabiya",
+          "x": 1,
+          "y": 12
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 4,
+          "y": 12
+        },
+        {
+          "part": "gl_win_mashrabiya",
+          "x": 7,
+          "y": 12
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 1,
+          "y": 13
+        },
+        {
+          "part": "m093_door_hotel_portico_3x1",
+          "x": 3,
+          "y": 13
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 7,
+          "y": 13
+        }
+      ],
+      "dualCells": 23,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_dubai_creek_observation_tower.png"
+    },
+    {
+      "id": "m093_gulf_fashion_avenue_mall",
+      "packId": "m093_gl_dubai_supertalls",
+      "packCode": "m093",
+      "region": "global",
+      "nameKo": "걸프 패션 애비뉴 프리미엄 대형몰",
+      "nameEn": "Gulf Fashion Avenue Premium Megamall",
+      "category": "commercial",
+      "style": "dubai-fashion-mall",
+      "interior": "shopping_mall",
+      "width": 15,
+      "height": 9,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 8,
+          "w": 3,
+          "h": 1
+        },
+        {
+          "x": 12,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m093_gl_dubai_supertalls",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "country:ae",
+        "country:mena",
+        "패션애비뉴",
+        "두바이",
+        "프리미엄몰",
+        "대형몰",
+        "명품관",
+        "쇼핑센터",
+        "fashion-avenue",
+        "dubai",
+        "megamall",
+        "luxury-boutique",
+        "commercial",
+        "mall"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 15,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 15,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 15,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 15,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 15,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 15,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 0,
+          "w": 7,
+          "left": "gl_roof_steel_ridge_l",
+          "mids": [
+            "gl_roof_steel_ridge_m"
+          ],
+          "right": "gl_roof_steel_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 1,
+          "w": 7,
+          "left": "gl_roof_steel_eave_l",
+          "mids": [
+            "gl_roof_steel_eave_m"
+          ],
+          "right": "gl_roof_steel_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_gf_l",
+          "mids": [
+            "gl_wall_glass_dubai_gf_m"
+          ],
+          "right": "gl_wall_glass_dubai_gf_r"
+        },
+        {
+          "part": "m093_prop_skypool_3x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 12,
+          "y": 2
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 12,
+          "y": 7
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "m093_door_hotel_portico_3x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 12,
+          "y": 8
+        }
+      ],
+      "dualCells": 31,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_gulf_fashion_avenue_mall.png"
+    },
+    {
+      "id": "m093_doha_corniche_boutique_hotel",
+      "packId": "m093_gl_dubai_supertalls",
+      "packCode": "m093",
+      "region": "global",
+      "nameKo": "도하 코르니쉬 부티크 럭셔리 호텔",
+      "nameEn": "Doha Corniche Boutique Luxury Hotel",
+      "category": "hotel",
+      "style": "doha-boutique-hotel",
+      "interior": "luxury_hotel",
+      "width": 8,
+      "height": 11,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 10,
+          "w": 3,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:hotel",
+        "pack:m093_gl_dubai_supertalls",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "country:ae",
+        "country:mena",
+        "country:qa",
+        "도하",
+        "코르니쉬",
+        "부티크호텔",
+        "럭셔리호텔",
+        "사암",
+        "스카이풀",
+        "doha",
+        "corniche",
+        "qatar",
+        "boutique-hotel",
+        "luxury-hotel",
+        "skypool"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 8,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "m093_prop_skypool_3x1",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "gl_win_mashrabiya",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "gl_win_mashrabiya",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "m093_door_hotel_portico_3x1",
+          "x": 2,
+          "y": 10
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 6,
+          "y": 10
+        }
+      ],
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_doha_corniche_boutique_hotel.png"
+    },
+    {
+      "id": "m093_dubai_tech_hub_glass_campus",
+      "packId": "m093_gl_dubai_supertalls",
+      "packCode": "m093",
+      "region": "global",
+      "nameKo": "두바이 테크 허브 유리 오피스 캠퍼스",
+      "nameEn": "Dubai Tech Hub Glass Innovation Campus",
+      "category": "office",
+      "style": "dubai-tech-campus",
+      "interior": "tech_office",
+      "width": 12,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:office",
+        "pack:m093_gl_dubai_supertalls",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "country:ae",
+        "country:mena",
+        "두바이인터넷시티",
+        "테크허브",
+        "오피스캠퍼스",
+        "유리빌딩",
+        "스마트시티",
+        "dubai",
+        "tech-hub",
+        "innovation-campus",
+        "glass-office",
+        "smart-city",
+        "office"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_gf_l",
+          "mids": [
+            "gl_wall_glass_dubai_gf_m"
+          ],
+          "right": "gl_wall_glass_dubai_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 7,
+          "y": 2,
+          "w": 5,
+          "h": 2,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 8,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 9,
+          "w": 5,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_solar_2x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_solar_2x1",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "gl_prop_sat_dish",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 8,
+          "y": 9
+        }
+      ],
+      "dualCells": 27,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_dubai_tech_hub_glass_campus.png"
+    },
+    {
+      "id": "m093_arabian_gold_plaza_hotel",
+      "packId": "m093_gl_dubai_supertalls",
+      "packCode": "m093",
+      "region": "global",
+      "nameKo": "아라비안 골드 플라자 로열 스위트 호텔",
+      "nameEn": "Arabian Gold Plaza Royal Suite Hotel",
+      "category": "hotel",
+      "style": "abudhabi-royal-hotel",
+      "interior": "luxury_hotel",
+      "width": 10,
+      "height": 12,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 11,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 4,
+          "y": 11,
+          "w": 3,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 11,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:hotel",
+        "pack:m093_gl_dubai_supertalls",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "country:ae",
+        "country:mena",
+        "아부다비",
+        "로열호텔",
+        "스위트호텔",
+        "청록돔",
+        "럭셔리호텔",
+        "골드포르티코",
+        "abu-dhabi",
+        "royal-hotel",
+        "suite-hotel",
+        "turquoise-dome",
+        "luxury-hotel"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 10,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 10,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 10,
+          "left": "gl_wall_glass_dubai_gf_l",
+          "mids": [
+            "gl_wall_glass_dubai_gf_m"
+          ],
+          "right": "gl_wall_glass_dubai_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 6,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 6,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "part": "gl_prop_dome_2x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_antenna",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_antenna",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "m093_door_hotel_portico_3x1",
+          "x": 4,
+          "y": 11
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 7,
+          "y": 11
+        }
+      ],
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_arabian_gold_plaza_hotel.png"
+    },
+    {
+      "id": "m093_gulf_skybridge_residences",
+      "packId": "m093_gl_dubai_supertalls",
+      "packCode": "m093",
+      "region": "global",
+      "nameKo": "걸프 스카이브릿지 트윈 초고층 레지던스",
+      "nameEn": "Gulf Skybridge Twin Luxury Residences",
+      "category": "residential",
+      "style": "dubai-skybridge-residences",
+      "interior": "luxury_apartment",
+      "width": 14,
+      "height": 13,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 12,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 12,
+          "w": 3,
+          "h": 1
+        },
+        {
+          "x": 11,
+          "y": 12,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m093_gl_dubai_supertalls",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "country:ae",
+        "country:mena",
+        "두바이",
+        "스카이브릿지",
+        "트윈타워",
+        "초고층레지던스",
+        "인피니티풀",
+        "럭셔리주거",
+        "dubai",
+        "skybridge",
+        "twin-residences",
+        "infinity-pool",
+        "supertall",
+        "residential"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_gf_l",
+          "mids": [
+            "gl_wall_glass_dubai_gf_m"
+          ],
+          "right": "gl_wall_glass_dubai_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 9,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 2,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 3,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 4,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 5,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 6,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 7,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 8,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 9,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 10,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 11,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 12,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_gf_l",
+          "mids": [
+            "gl_wall_glass_dubai_gf_m"
+          ],
+          "right": "gl_wall_glass_dubai_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 8,
+          "w": 4,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 10,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 11,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 12,
+          "w": 4,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "m093_crown_dubai_spire_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_penthouse_2x2",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "part": "m093_prop_skypool_3x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m093_win_skylounge_2x1",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "m093_win_diagrid_bay_2x1",
+          "x": 11,
+          "y": 9
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 6,
+          "y": 10
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 1,
+          "y": 12
+        },
+        {
+          "part": "m093_door_hotel_portico_3x1",
+          "x": 5,
+          "y": 12
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 11,
+          "y": 12
+        }
+      ],
+      "dualCells": 34,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_gulf_skybridge_residences.png"
+    }
+  ]
+}

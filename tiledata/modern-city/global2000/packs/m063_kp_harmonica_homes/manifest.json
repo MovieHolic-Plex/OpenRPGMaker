@@ -1,0 +1,4124 @@
+{
+  "packId": "m063_kp_harmonica_homes",
+  "packCode": "m063",
+  "region": "kp",
+  "title": "북한 지방 하모니카집·기와 민가 20종",
+  "count": 20,
+  "uniqueTilesInPack": 124,
+  "buildings": [
+    {
+      "id": "m063_harmonica_4unit_slate",
+      "packId": "m063_kp_harmonica_homes",
+      "packCode": "m063",
+      "region": "kp",
+      "nameKo": "백회 슬레이트 4세대 하모니카집",
+      "nameEn": "Classic 4-Unit Whitewashed Harmonica Rowhouse",
+      "category": "residential",
+      "style": "kp-harmonica",
+      "interior": "house",
+      "width": 12,
+      "height": 5,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 10,
+          "y": 4,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m063_kp_harmonica_homes",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "harmonica-house",
+        "hamonika-jip",
+        "rowhouse",
+        "slate-roof",
+        "whitewash",
+        "하모니카집",
+        "연립주택",
+        "슬레이트지붕",
+        "백회벽"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "left": "kp_roof_slate_ridge_l",
+          "mids": [
+            "kp_roof_slate_ridge_m"
+          ],
+          "right": "kp_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "left": "kp_roof_slate_eave_l",
+          "mids": [
+            "kp_roof_slate_eave_m"
+          ],
+          "right": "kp_roof_slate_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 12,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "kp_wall_rural_gf_l",
+          "mids": [
+            "kp_wall_rural_gf_m"
+          ],
+          "right": "kp_wall_rural_gf_r"
+        },
+        {
+          "part": "m063_prop_coal_chimney_1x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "m063_prop_coal_chimney_1x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "m063_prop_coal_chimney_1x1",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "m063_prop_coal_chimney_1x1",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "part": "m063_win_harmonica_twin_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m063_win_harmonica_twin_2x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "m063_win_harmonica_twin_2x1",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "m063_win_harmonica_twin_2x1",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "m063_door_harmonica_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m063_win_rural_timber_1x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "m063_door_harmonica_1x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m063_door_harmonica_1x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "m063_win_rural_timber_1x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "m063_door_harmonica_1x1",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "m063_prop_woodstack_niche_1x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m063_prop_woodstack_niche_1x1",
+          "x": 6,
+          "y": 4
+        }
+      ],
+      "dualCells": 21,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_harmonica_4unit_slate.png"
+    },
+    {
+      "id": "m063_giwa_provincial_home",
+      "packId": "m063_kp_harmonica_homes",
+      "packCode": "m063",
+      "region": "kp",
+      "nameKo": "지방 단층 기와 민가",
+      "nameEn": "Single-Story Giwa-Roof Provincial Home",
+      "category": "residential",
+      "style": "kp-rural-giwa",
+      "interior": "house",
+      "width": 6,
+      "height": 5,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 4,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m063_kp_harmonica_homes",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "giwa",
+        "tiled-roof",
+        "rural-home",
+        "provincial",
+        "기와민가",
+        "단층주택",
+        "농촌가옥"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "kp_roof_giwa_ridge_l",
+          "mids": [
+            "kp_roof_giwa_ridge_m"
+          ],
+          "right": "kp_roof_giwa_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "kp_roof_giwa_slope_l",
+          "mids": [
+            "kp_roof_giwa_slope_mA",
+            "kp_roof_giwa_slope_mB"
+          ],
+          "right": "kp_roof_giwa_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "kp_roof_giwa_eave_l",
+          "mids": [
+            "kp_roof_giwa_eave_m"
+          ],
+          "right": "kp_roof_giwa_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "kp_wall_rural_gf_l",
+          "mids": [
+            "kp_wall_rural_gf_m"
+          ],
+          "right": "kp_wall_rural_gf_r"
+        },
+        {
+          "part": "kp_prop_chimney",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "m063_win_rural_timber_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m063_win_rural_timber_1x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "kp_door_rural_1x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "m063_prop_woodstack_niche_1x1",
+          "x": 4,
+          "y": 4
+        }
+      ],
+      "dualCells": 6,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_giwa_provincial_home.png"
+    },
+    {
+      "id": "m063_county_2f_townhouse",
+      "packId": "m063_kp_harmonica_homes",
+      "packCode": "m063",
+      "region": "kp",
+      "nameKo": "군청소재지 2층 백회 살림집",
+      "nameEn": "2F Whitewashed County Townhouse",
+      "category": "residential",
+      "style": "kp-county-town",
+      "interior": "house",
+      "width": 7,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m063_kp_harmonica_homes",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "county",
+        "townhouse",
+        "2f",
+        "whitewash",
+        "살림집",
+        "군소재지",
+        "2층민가"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "kp_roof_slate_ridge_l",
+          "mids": [
+            "kp_roof_slate_ridge_m"
+          ],
+          "right": "kp_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "kp_roof_slate_eave_l",
+          "mids": [
+            "kp_roof_slate_eave_m"
+          ],
+          "right": "kp_roof_slate_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "part": "kp_prop_solar_2x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "kp_prop_antenna",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "m063_win_harmonica_twin_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m063_win_harmonica_twin_2x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m063_win_rural_timber_1x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "kp_awning_teal_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m063_prop_woodstack_niche_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "kp_door_apt_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "m063_prop_woodstack_niche_1x1",
+          "x": 5,
+          "y": 6
+        }
+      ],
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_county_2f_townhouse.png"
+    },
+    {
+      "id": "m063_hillside_stepped_harmonica",
+      "packId": "m063_kp_harmonica_homes",
+      "packCode": "m063",
+      "region": "kp",
+      "nameKo": "비탈길 계단식 농촌 하모니카동",
+      "nameEn": "Hillside Stepped Rural Harmonica Block",
+      "category": "residential",
+      "style": "kp-harmonica",
+      "interior": "house",
+      "width": 11,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m063_kp_harmonica_homes",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "hillside",
+        "stepped",
+        "harmonica",
+        "slope-village",
+        "비탈마을",
+        "계단식주택",
+        "하모니카동"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 2,
+          "w": 6,
+          "left": "kp_roof_slate_ridge_l",
+          "mids": [
+            "kp_roof_slate_ridge_m"
+          ],
+          "right": "kp_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 6,
+          "left": "kp_roof_slate_eave_l",
+          "mids": [
+            "kp_roof_slate_eave_m"
+          ],
+          "right": "kp_roof_slate_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 6,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 6,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 6,
+          "left": "kp_wall_rural_gf_l",
+          "mids": [
+            "kp_wall_rural_gf_m"
+          ],
+          "right": "kp_wall_rural_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "kp_roof_slate_ridge_l",
+          "mids": [
+            "kp_roof_slate_ridge_m"
+          ],
+          "right": "kp_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "kp_roof_slate_eave_l",
+          "mids": [
+            "kp_roof_slate_eave_m"
+          ],
+          "right": "kp_roof_slate_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "kp_wall_rural_gf_l",
+          "mids": [
+            "kp_wall_rural_gf_m"
+          ],
+          "right": "kp_wall_rural_gf_r"
+        },
+        {
+          "part": "m063_prop_coal_chimney_1x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "m063_prop_coal_chimney_1x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "m063_win_harmonica_twin_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "m063_win_rural_timber_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m063_win_harmonica_twin_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m063_win_harmonica_twin_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "m063_door_harmonica_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m063_win_rural_timber_1x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "m063_door_harmonica_1x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m063_prop_woodstack_niche_1x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "m063_door_harmonica_1x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 9,
+          "y": 6
+        }
+      ],
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_hillside_stepped_harmonica.png"
+    },
+    {
+      "id": "m063_coal_chimney_winter_cottage",
+      "packId": "m063_kp_harmonica_homes",
+      "packCode": "m063",
+      "region": "kp",
+      "nameKo": "연탄 굴뚝 겨울 민가",
+      "nameEn": "Coal-Chimney Winter Cottage",
+      "category": "residential",
+      "style": "kp-rural-giwa",
+      "interior": "house",
+      "width": 5,
+      "height": 5,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 4,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m063_kp_harmonica_homes",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "winter",
+        "coal-chimney",
+        "cottage",
+        "rural",
+        "연탄굴뚝",
+        "겨울민가",
+        "시골집"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "kp_roof_giwa_ridge_l",
+          "mids": [
+            "kp_roof_giwa_ridge_m"
+          ],
+          "right": "kp_roof_giwa_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "kp_roof_giwa_eave_l",
+          "mids": [
+            "kp_roof_giwa_eave_m"
+          ],
+          "right": "kp_roof_giwa_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "part": "m063_prop_coal_chimney_1x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "kp_prop_chimney",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "m063_win_rural_timber_1x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "m063_prop_woodstack_niche_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m063_door_harmonica_1x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "m063_prop_woodstack_niche_1x1",
+          "x": 3,
+          "y": 4
+        }
+      ],
+      "dualCells": 7,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_coal_chimney_winter_cottage.png"
+    },
+    {
+      "id": "m063_fishing_village_slate_house",
+      "packId": "m063_kp_harmonica_homes",
+      "packCode": "m063",
+      "region": "kp",
+      "nameKo": "어촌 슬레이트 지붕 살림집",
+      "nameEn": "Fishing-Village Slate-Roof House",
+      "category": "residential",
+      "style": "kp-coastal-rural",
+      "interior": "house",
+      "width": 7,
+      "height": 5,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m063_kp_harmonica_homes",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "fishing-village",
+        "coastal",
+        "slate-roof",
+        "shed",
+        "어촌민가",
+        "해안가옥",
+        "슬레이트집"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 1,
+          "w": 3,
+          "left": "kp_roof_slate_ridge_l",
+          "mids": [
+            "kp_roof_slate_ridge_m"
+          ],
+          "right": "kp_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 3,
+          "left": "kp_roof_slate_eave_l",
+          "mids": [
+            "kp_roof_slate_eave_m"
+          ],
+          "right": "kp_roof_slate_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 3,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 3,
+          "left": "kp_wall_panel_gf_l",
+          "mids": [
+            "kp_wall_panel_gf_m"
+          ],
+          "right": "kp_wall_panel_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "kp_roof_slate_ridge_l",
+          "mids": [
+            "kp_roof_slate_ridge_m"
+          ],
+          "right": "kp_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "kp_roof_slate_eave_l",
+          "mids": [
+            "kp_roof_slate_eave_m"
+          ],
+          "right": "kp_roof_slate_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "kp_wall_rural_gf_l",
+          "mids": [
+            "kp_wall_rural_gf_m"
+          ],
+          "right": "kp_wall_rural_gf_r"
+        },
+        {
+          "part": "kp_prop_tank",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "m063_prop_coal_chimney_1x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "m063_win_harmonica_twin_2x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "kp_door_rural_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m063_door_harmonica_1x1",
+          "x": 5,
+          "y": 4
+        }
+      ],
+      "dualCells": 7,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_fishing_village_slate_house.png"
+    },
+    {
+      "id": "m063_green_roof_model_2f",
+      "packId": "m063_kp_harmonica_homes",
+      "packCode": "m063",
+      "region": "kp",
+      "nameKo": "청기와 문화마을 2층 살림집",
+      "nameEn": "Green-Roof Model-Village 2F House",
+      "category": "residential",
+      "style": "kp-model-village",
+      "interior": "house",
+      "width": 8,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m063_kp_harmonica_homes",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "model-village",
+        "green-roof",
+        "2f",
+        "rural-modern",
+        "문화주택",
+        "청기와",
+        "모범농촌"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "kp_roof_green_ridge_l",
+          "mids": [
+            "kp_roof_green_ridge_m"
+          ],
+          "right": "kp_roof_green_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "kp_roof_green_slope_l",
+          "mids": [
+            "kp_roof_green_slope_mA",
+            "kp_roof_green_slope_mB"
+          ],
+          "right": "kp_roof_green_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "kp_roof_green_eave_l",
+          "mids": [
+            "kp_roof_green_eave_m"
+          ],
+          "right": "kp_roof_green_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "kp_wall_rural_gf_l",
+          "mids": [
+            "kp_wall_rural_gf_m"
+          ],
+          "right": "kp_wall_rural_gf_r"
+        },
+        {
+          "part": "kp_prop_solar_2x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "kp_prop_chimney",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m063_win_veranda_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m063_win_rural_timber_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kp_awning_teal_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m063_win_rural_timber_1x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "m063_prop_woodstack_niche_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "kp_door_apt_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "m063_prop_woodstack_niche_1x1",
+          "x": 6,
+          "y": 6
+        }
+      ],
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_green_roof_model_2f.png"
+    },
+    {
+      "id": "m063_cream_rural_duplex",
+      "packId": "m063_kp_harmonica_homes",
+      "packCode": "m063",
+      "region": "kp",
+      "nameKo": "미색 2세대 농촌 쌍둥이 주택",
+      "nameEn": "Twin-Family Cream Rural Duplex",
+      "category": "residential",
+      "style": "kp-rural-duplex",
+      "interior": "house",
+      "width": 9,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m063_kp_harmonica_homes",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "duplex",
+        "twin-family",
+        "cream-wall",
+        "rural",
+        "2세대주택",
+        "농촌연립",
+        "미색민가"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "left": "kp_roof_giwa_ridge_l",
+          "mids": [
+            "kp_roof_giwa_ridge_m"
+          ],
+          "right": "kp_roof_giwa_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 9,
+          "left": "kp_roof_giwa_eave_l",
+          "mids": [
+            "kp_roof_giwa_eave_m"
+          ],
+          "right": "kp_roof_giwa_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 9,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "part": "m063_prop_coal_chimney_1x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "kp_prop_solar_2x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "m063_prop_coal_chimney_1x1",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "m063_win_harmonica_twin_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "m063_win_harmonica_twin_2x1",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "m063_prop_woodstack_niche_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m063_door_harmonica_1x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m063_win_rural_timber_1x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m063_door_harmonica_1x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "m063_prop_woodstack_niche_1x1",
+          "x": 7,
+          "y": 5
+        }
+      ],
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_cream_rural_duplex.png"
+    },
+    {
+      "id": "m063_mountain_stone_plinth_house",
+      "packId": "m063_kp_harmonica_homes",
+      "packCode": "m063",
+      "region": "kp",
+      "nameKo": "산간 석축 기단 기와집",
+      "nameEn": "Stone-Plinth Mountain Village House",
+      "category": "residential",
+      "style": "kp-mountain-rural",
+      "interior": "house",
+      "width": 7,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m063_kp_harmonica_homes",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "mountain-village",
+        "stone-plinth",
+        "giwa",
+        "highland",
+        "산간민가",
+        "석축기단",
+        "산골집"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "kp_roof_giwa_ridge_l",
+          "mids": [
+            "kp_roof_giwa_ridge_m"
+          ],
+          "right": "kp_roof_giwa_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "kp_roof_giwa_slope_l",
+          "mids": [
+            "kp_roof_giwa_slope_mA",
+            "kp_roof_giwa_slope_mB"
+          ],
+          "right": "kp_roof_giwa_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "kp_roof_giwa_eave_l",
+          "mids": [
+            "kp_roof_giwa_eave_m"
+          ],
+          "right": "kp_roof_giwa_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "kp_prop_chimney",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "m063_prop_coal_chimney_1x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "m063_win_rural_timber_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m063_win_harmonica_twin_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m063_prop_woodstack_niche_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kp_door_rural_1x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m063_prop_woodstack_niche_1x1",
+          "x": 5,
+          "y": 5
+        }
+      ],
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_mountain_stone_plinth_house.png"
+    },
+    {
+      "id": "m063_solar_rural_farmhouse",
+      "packId": "m063_kp_harmonica_homes",
+      "packCode": "m063",
+      "region": "kp",
+      "nameKo": "태양광 패널 농촌 살림집",
+      "nameEn": "Solar-Panel Rural Farmhouse",
+      "category": "residential",
+      "style": "kp-rural-modern",
+      "interior": "house",
+      "width": 8,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m063_kp_harmonica_homes",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "solar-panel",
+        "farmhouse",
+        "rural",
+        "slate-roof",
+        "태양광주택",
+        "농가",
+        "지방살림집"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "kp_roof_slate_ridge_l",
+          "mids": [
+            "kp_roof_slate_ridge_m"
+          ],
+          "right": "kp_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "kp_roof_slate_slope_l",
+          "mids": [
+            "kp_roof_slate_slope_mA",
+            "kp_roof_slate_slope_mB"
+          ],
+          "right": "kp_roof_slate_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "kp_roof_slate_eave_l",
+          "mids": [
+            "kp_roof_slate_eave_m"
+          ],
+          "right": "kp_roof_slate_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "kp_wall_rural_gf_l",
+          "mids": [
+            "kp_wall_rural_gf_m"
+          ],
+          "right": "kp_wall_rural_gf_r"
+        },
+        {
+          "part": "kp_prop_solar_2x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "kp_prop_solar_2x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "kp_prop_antenna",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "m063_win_harmonica_twin_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m063_win_rural_timber_1x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m063_win_harmonica_twin_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kp_door_rural_1x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m063_win_rural_timber_1x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m063_prop_woodstack_niche_1x1",
+          "x": 6,
+          "y": 5
+        }
+      ],
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_solar_rural_farmhouse.png"
+    },
+    {
+      "id": "m063_corner_courtyard_home",
+      "packId": "m063_kp_harmonica_homes",
+      "packCode": "m063",
+      "region": "kp",
+      "nameKo": "마을 모퉁이 안마당 기와집",
+      "nameEn": "Corner Village Courtyard Home",
+      "category": "residential",
+      "style": "kp-rural-giwa",
+      "interior": "house",
+      "width": 8,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m063_kp_harmonica_homes",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "courtyard",
+        "corner-house",
+        "giwa",
+        "village",
+        "모퉁이집",
+        "마당주택",
+        "지방기와집"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 4,
+          "left": "kp_roof_giwa_ridge_l",
+          "mids": [
+            "kp_roof_giwa_ridge_m"
+          ],
+          "right": "kp_roof_giwa_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 4,
+          "left": "kp_roof_giwa_eave_l",
+          "mids": [
+            "kp_roof_giwa_eave_m"
+          ],
+          "right": "kp_roof_giwa_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 4,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 4,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 4,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "kp_roof_giwa_ridge_l",
+          "mids": [
+            "kp_roof_giwa_ridge_m"
+          ],
+          "right": "kp_roof_giwa_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "kp_roof_giwa_eave_l",
+          "mids": [
+            "kp_roof_giwa_eave_m"
+          ],
+          "right": "kp_roof_giwa_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "kp_wall_rural_gf_l",
+          "mids": [
+            "kp_wall_rural_gf_m"
+          ],
+          "right": "kp_wall_rural_gf_r"
+        },
+        {
+          "part": "m063_prop_coal_chimney_1x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "kp_prop_tank",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m063_win_rural_timber_1x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "m063_win_harmonica_twin_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kp_door_rural_1x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "m063_win_rural_timber_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m063_win_rural_timber_1x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "m063_door_harmonica_1x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "m063_prop_woodstack_niche_1x1",
+          "x": 6,
+          "y": 6
+        }
+      ],
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_corner_courtyard_home.png"
+    },
+    {
+      "id": "m063_terraced_3unit_rowhouse",
+      "packId": "m063_kp_harmonica_homes",
+      "packCode": "m063",
+      "region": "kp",
+      "nameKo": "평지붕 3세대 저층 연립주택",
+      "nameEn": "Terraced 3-Unit Low-Rise Rowhouse",
+      "category": "residential",
+      "style": "kp-county-terrace",
+      "interior": "apartment",
+      "width": 10,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m063_kp_harmonica_homes",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "terraced",
+        "3-unit",
+        "rowhouse",
+        "low-rise",
+        "flat-roof",
+        "저층연립",
+        "3세대주택",
+        "지방아파트"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "h": 2,
+          "nw": "kp_deck_conc_nw",
+          "n": "kp_deck_conc_n",
+          "ne": "kp_deck_conc_ne",
+          "w_edge": "kp_deck_conc_w",
+          "center": [
+            "kp_deck_conc_cA",
+            "kp_deck_conc_cB"
+          ],
+          "e_edge": "kp_deck_conc_e",
+          "sw": "kp_deck_conc_sw",
+          "s": "kp_deck_conc_s",
+          "se": "kp_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 10,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "kp_wall_panel_gf_l",
+          "mids": [
+            "kp_wall_panel_gf_m"
+          ],
+          "right": "kp_wall_panel_gf_r"
+        },
+        {
+          "part": "kp_prop_solar_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_chimney",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_chimney",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_antenna",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "m063_win_harmonica_twin_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m063_win_harmonica_twin_2x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "m063_win_harmonica_twin_2x1",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "m063_win_rural_timber_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m063_door_harmonica_1x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m063_win_rural_timber_1x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m063_door_harmonica_1x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m063_win_rural_timber_1x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "m063_door_harmonica_1x1",
+          "x": 8,
+          "y": 5
+        }
+      ],
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_terraced_3unit_rowhouse.png"
+    },
+    {
+      "id": "m063_pastel_mint_cottage",
+      "packId": "m063_kp_harmonica_homes",
+      "packCode": "m063",
+      "region": "kp",
+      "nameKo": "연두 파스텔 지방 문화주택",
+      "nameEn": "Pastel-Mint Provincial Modern Cottage",
+      "category": "residential",
+      "style": "kp-model-village",
+      "interior": "house",
+      "width": 6,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m063_kp_harmonica_homes",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "pastel-mint",
+        "cottage",
+        "modern-rural",
+        "green-roof",
+        "파스텔민가",
+        "연두색주택",
+        "문화주택"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "kp_roof_green_ridge_l",
+          "mids": [
+            "kp_roof_green_ridge_m"
+          ],
+          "right": "kp_roof_green_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "kp_roof_green_eave_l",
+          "mids": [
+            "kp_roof_green_eave_m"
+          ],
+          "right": "kp_roof_green_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "kp_wall_mint_gf_l",
+          "mids": [
+            "kp_wall_mint_gf_m"
+          ],
+          "right": "kp_wall_mint_gf_r"
+        },
+        {
+          "part": "kp_prop_solar_2x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "m063_win_veranda_2x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "kp_door_apt_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m063_prop_woodstack_niche_1x1",
+          "x": 4,
+          "y": 5
+        }
+      ],
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_pastel_mint_cottage.png"
+    },
+    {
+      "id": "m063_brick_chimney_valley_home",
+      "packId": "m063_kp_harmonica_homes",
+      "packCode": "m063",
+      "region": "kp",
+      "nameKo": "붉은 굴뚝 산골 골짜기 민가",
+      "nameEn": "Brick-Chimney Valley Home",
+      "category": "residential",
+      "style": "kp-valley-rural",
+      "interior": "house",
+      "width": 7,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m063_kp_harmonica_homes",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "brick-chimney",
+        "valley",
+        "terracotta-roof",
+        "farmhouse",
+        "골짜기민가",
+        "벽돌굴뚝",
+        "농촌주택"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "gl_roof_terra_ridge_l",
+          "mids": [
+            "gl_roof_terra_ridge_m"
+          ],
+          "right": "gl_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "gl_roof_terra_slope_l",
+          "mids": [
+            "gl_roof_terra_slope_mA",
+            "gl_roof_terra_slope_mB"
+          ],
+          "right": "gl_roof_terra_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "gl_roof_terra_eave_l",
+          "mids": [
+            "gl_roof_terra_eave_m"
+          ],
+          "right": "gl_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "part": "kp_prop_chimney",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "m063_prop_coal_chimney_1x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "kp_prop_chimney",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "m063_win_rural_timber_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m063_win_rural_timber_1x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m063_win_harmonica_twin_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kp_door_rural_1x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m063_prop_woodstack_niche_1x1",
+          "x": 5,
+          "y": 5
+        }
+      ],
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_brick_chimney_valley_home.png"
+    },
+    {
+      "id": "m063_township_multifamily_flat",
+      "packId": "m063_kp_harmonica_homes",
+      "packCode": "m063",
+      "region": "kp",
+      "nameKo": "읍내 3층 다세대 살림집",
+      "nameEn": "Small Township Multi-Family Flat",
+      "category": "residential",
+      "style": "kp-township-flat",
+      "interior": "apartment",
+      "width": 9,
+      "height": 8,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:residential",
+        "pack:m063_kp_harmonica_homes",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "township",
+        "multi-family",
+        "flat",
+        "coral-pastel",
+        "3f",
+        "읍내아파트",
+        "다세대주택",
+        "저층살림집"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "h": 2,
+          "nw": "kp_deck_teal_nw",
+          "n": "kp_deck_teal_n",
+          "ne": "kp_deck_teal_ne",
+          "w_edge": "kp_deck_teal_w",
+          "center": [
+            "kp_deck_teal_cA",
+            "kp_deck_teal_cB"
+          ],
+          "e_edge": "kp_deck_teal_e",
+          "sw": "kp_deck_teal_sw",
+          "s": "kp_deck_teal_s",
+          "se": "kp_deck_teal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 9,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
+          "left": "kp_wall_coral_gf_l",
+          "mids": [
+            "kp_wall_coral_gf_m"
+          ],
+          "right": "kp_wall_coral_gf_r"
+        },
+        {
+          "part": "kp_prop_penthouse_2x2",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_tank",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_solar_2x1",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m063_win_veranda_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "kp_prop_mosaic_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "kp_door_apt_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 7,
+          "y": 7
+        }
+      ],
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_township_multifamily_flat.png"
+    },
+    {
+      "id": "m063_lplan_rural_family_house",
+      "packId": "m063_kp_harmonica_homes",
+      "packCode": "m063",
+      "region": "kp",
+      "nameKo": "ㄱ자형 농촌 대가족 기와집",
+      "nameEn": "L-Plan Rural Family House",
+      "category": "residential",
+      "style": "kp-rural-giwa",
+      "interior": "house",
+      "width": 9,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m063_kp_harmonica_homes",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "l-plan",
+        "giwa",
+        "family-house",
+        "rural",
+        "ㄱ자집",
+        "농촌한옥풍",
+        "기와살림집"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 0,
+          "w": 6,
+          "left": "kp_roof_giwa_ridge_l",
+          "mids": [
+            "kp_roof_giwa_ridge_m"
+          ],
+          "right": "kp_roof_giwa_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 1,
+          "w": 6,
+          "left": "kp_roof_giwa_slope_l",
+          "mids": [
+            "kp_roof_giwa_slope_mA",
+            "kp_roof_giwa_slope_mB"
+          ],
+          "right": "kp_roof_giwa_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 6,
+          "left": "kp_roof_giwa_eave_l",
+          "mids": [
+            "kp_roof_giwa_eave_m"
+          ],
+          "right": "kp_roof_giwa_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 6,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 6,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 6,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 6,
+          "left": "kp_wall_rural_gf_l",
+          "mids": [
+            "kp_wall_rural_gf_m"
+          ],
+          "right": "kp_wall_rural_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "kp_roof_giwa_ridge_l",
+          "mids": [
+            "kp_roof_giwa_ridge_m"
+          ],
+          "right": "kp_roof_giwa_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "kp_roof_giwa_eave_l",
+          "mids": [
+            "kp_roof_giwa_eave_m"
+          ],
+          "right": "kp_roof_giwa_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "kp_wall_rural_gf_l",
+          "mids": [
+            "kp_wall_rural_gf_m"
+          ],
+          "right": "kp_wall_rural_gf_r"
+        },
+        {
+          "part": "m063_prop_coal_chimney_1x1",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "kp_prop_chimney",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m063_win_harmonica_twin_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "kp_door_rural_1x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "m063_prop_woodstack_niche_1x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "m063_win_rural_timber_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "m063_door_harmonica_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m063_win_rural_timber_1x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "m063_prop_woodstack_niche_1x1",
+          "x": 3,
+          "y": 6
+        }
+      ],
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_lplan_rural_family_house.png"
+    },
+    {
+      "id": "m063_riverside_county_cottage",
+      "packId": "m063_kp_harmonica_homes",
+      "packCode": "m063",
+      "region": "kp",
+      "nameKo": "강변 군내 석기단 민가",
+      "nameEn": "Riverside County Cottage",
+      "category": "residential",
+      "style": "kp-county-town",
+      "interior": "house",
+      "width": 6,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m063_kp_harmonica_homes",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "riverside",
+        "cottage",
+        "county",
+        "slate-roof",
+        "강변민가",
+        "군내주택",
+        "석기단집"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "kp_roof_slate_ridge_l",
+          "mids": [
+            "kp_roof_slate_ridge_m"
+          ],
+          "right": "kp_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "kp_roof_slate_slope_l",
+          "mids": [
+            "kp_roof_slate_slope_mA",
+            "kp_roof_slate_slope_mB"
+          ],
+          "right": "kp_roof_slate_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "kp_roof_slate_eave_l",
+          "mids": [
+            "kp_roof_slate_eave_m"
+          ],
+          "right": "kp_roof_slate_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "kp_wall_panel_gf_l",
+          "mids": [
+            "kp_wall_panel_gf_m"
+          ],
+          "right": "kp_wall_panel_gf_r"
+        },
+        {
+          "part": "kp_prop_antenna",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "m063_prop_coal_chimney_1x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "m063_win_veranda_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m063_prop_woodstack_niche_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m063_door_harmonica_1x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m063_win_rural_timber_1x1",
+          "x": 4,
+          "y": 5
+        }
+      ],
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_riverside_county_cottage.png"
+    },
+    {
+      "id": "m063_renovated_model_townhouse",
+      "packId": "m063_kp_harmonica_homes",
+      "packCode": "m063",
+      "region": "kp",
+      "nameKo": "개건 현대화 농촌 연립 문화주택",
+      "nameEn": "Renovated Rural Model Townhouse",
+      "category": "residential",
+      "style": "kp-model-village",
+      "interior": "house",
+      "width": 10,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m063_kp_harmonica_homes",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "renovated",
+        "model-townhouse",
+        "green-roof",
+        "mint-wall",
+        "문화주택",
+        "개건주택",
+        "농촌연립"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "left": "kp_roof_green_ridge_l",
+          "mids": [
+            "kp_roof_green_ridge_m"
+          ],
+          "right": "kp_roof_green_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "kp_roof_green_eave_l",
+          "mids": [
+            "kp_roof_green_eave_m"
+          ],
+          "right": "kp_roof_green_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "kp_wall_mint_gf_l",
+          "mids": [
+            "kp_wall_mint_gf_m"
+          ],
+          "right": "kp_wall_mint_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 1,
+          "w": 4,
+          "left": "kp_roof_green_ridge_l",
+          "mids": [
+            "kp_roof_green_ridge_m"
+          ],
+          "right": "kp_roof_green_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 2,
+          "w": 4,
+          "left": "kp_roof_green_eave_l",
+          "mids": [
+            "kp_roof_green_eave_m"
+          ],
+          "right": "kp_roof_green_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 3,
+          "w": 4,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 4,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 4,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 4,
+          "left": "kp_wall_mint_gf_l",
+          "mids": [
+            "kp_wall_mint_gf_m"
+          ],
+          "right": "kp_wall_mint_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 0,
+          "w": 4,
+          "left": "kp_roof_green_ridge_l",
+          "mids": [
+            "kp_roof_green_ridge_m"
+          ],
+          "right": "kp_roof_green_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 1,
+          "w": 4,
+          "left": "kp_roof_green_eave_l",
+          "mids": [
+            "kp_roof_green_eave_m"
+          ],
+          "right": "kp_roof_green_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 4,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 4,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 4,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 4,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 4,
+          "left": "kp_wall_rural_gf_l",
+          "mids": [
+            "kp_wall_rural_gf_m"
+          ],
+          "right": "kp_wall_rural_gf_r"
+        },
+        {
+          "part": "m063_prop_coal_chimney_1x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "kp_prop_solar_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "kp_prop_solar_2x1",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "m063_win_veranda_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "kp_prop_mosaic_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "kp_door_apt_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m063_win_harmonica_twin_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m063_win_harmonica_twin_2x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "m063_door_harmonica_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m063_prop_woodstack_niche_1x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "m063_prop_woodstack_niche_1x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "m063_door_harmonica_1x1",
+          "x": 8,
+          "y": 6
+        }
+      ],
+      "dualCells": 19,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_renovated_model_townhouse.png"
+    },
+    {
+      "id": "m063_harmonica_5bay_terrace",
+      "packId": "m063_kp_harmonica_homes",
+      "packCode": "m063",
+      "region": "kp",
+      "nameKo": "장방형 5칸 하모니카 연립동",
+      "nameEn": "Long 5-Bay Harmonica Terrace",
+      "category": "residential",
+      "style": "kp-harmonica",
+      "interior": "house",
+      "width": 12,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 3,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m063_kp_harmonica_homes",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "harmonica-house",
+        "5-bay",
+        "terrace",
+        "rowhouse",
+        "long-block",
+        "5세대하모니카",
+        "장방형연립",
+        "슬레이트연립"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "left": "kp_roof_slate_ridge_l",
+          "mids": [
+            "kp_roof_slate_ridge_m"
+          ],
+          "right": "kp_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "left": "kp_roof_slate_eave_l",
+          "mids": [
+            "kp_roof_slate_eave_m"
+          ],
+          "right": "kp_roof_slate_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 12,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "kp_wall_rural_gf_l",
+          "mids": [
+            "kp_wall_rural_gf_m"
+          ],
+          "right": "kp_wall_rural_gf_r"
+        },
+        {
+          "part": "m063_prop_coal_chimney_1x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "m063_prop_coal_chimney_1x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "kp_prop_solar_2x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "m063_prop_coal_chimney_1x1",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "m063_prop_coal_chimney_1x1",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "part": "m063_win_harmonica_twin_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m063_win_harmonica_twin_2x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "m063_win_harmonica_twin_2x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "m063_win_harmonica_twin_2x1",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "m063_win_harmonica_twin_2x1",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "m063_door_harmonica_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m063_win_rural_timber_1x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m063_door_harmonica_1x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m063_door_harmonica_1x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m063_win_rural_timber_1x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "m063_door_harmonica_1x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "m063_door_harmonica_1x1",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "m063_prop_woodstack_niche_1x1",
+          "x": 10,
+          "y": 5
+        }
+      ],
+      "dualCells": 26,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_harmonica_5bay_terrace.png"
+    },
+    {
+      "id": "m063_county_residential_cluster",
+      "packId": "m063_kp_harmonica_homes",
+      "packCode": "m063",
+      "region": "kp",
+      "nameKo": "군내 복합 주거 단지형 살림집",
+      "nameEn": "County Residential Cluster House",
+      "category": "residential",
+      "style": "kp-county-cluster",
+      "interior": "apartment",
+      "width": 10,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m063_kp_harmonica_homes",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "county",
+        "cluster-house",
+        "compound",
+        "mixed-roof",
+        "복합살림집",
+        "군내주거",
+        "연립단지"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 2,
+          "w": 5,
+          "left": "kp_roof_green_ridge_l",
+          "mids": [
+            "kp_roof_green_ridge_m"
+          ],
+          "right": "kp_roof_green_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 5,
+          "left": "kp_roof_green_eave_l",
+          "mids": [
+            "kp_roof_green_eave_m"
+          ],
+          "right": "kp_roof_green_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 5,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 5,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 5,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 5,
+          "left": "kp_wall_rural_gf_l",
+          "mids": [
+            "kp_wall_rural_gf_m"
+          ],
+          "right": "kp_wall_rural_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "kp_deck_cream_nw",
+          "n": "kp_deck_cream_n",
+          "ne": "kp_deck_cream_ne",
+          "w_edge": "kp_deck_cream_w",
+          "center": [
+            "kp_deck_cream_cA",
+            "kp_deck_cream_cB"
+          ],
+          "e_edge": "kp_deck_cream_e",
+          "sw": "kp_deck_cream_sw",
+          "s": "kp_deck_cream_s",
+          "se": "kp_deck_cream_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "part": "kp_prop_solar_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_tank",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "m063_prop_coal_chimney_1x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "m063_win_veranda_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "kp_awning_teal_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "m063_win_rural_timber_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "kp_door_apt_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "m063_win_harmonica_twin_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "m063_door_harmonica_1x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "m063_prop_woodstack_niche_1x1",
+          "x": 8,
+          "y": 7
+        }
+      ],
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_county_residential_cluster.png"
+    }
+  ]
+}

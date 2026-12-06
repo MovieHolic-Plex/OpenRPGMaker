@@ -1,0 +1,4301 @@
+{
+  "packId": "m015_kr_hanok_modern",
+  "packCode": "m015",
+  "region": "kr",
+  "title": "한국 현대 한옥 카페·북촌·익선동 20종",
+  "count": 20,
+  "uniqueTilesInPack": 84,
+  "buildings": [
+    {
+      "id": "m015_hanok_coffee_cafe",
+      "packId": "m015_kr_hanok_modern",
+      "packCode": "m015",
+      "region": "kr",
+      "nameKo": "익선동 통유리 한옥 커피 카페",
+      "nameEn": "Ikseon Glass-Walled Hanok Coffee Cafe",
+      "category": "commercial",
+      "style": "kr-hanok-modern",
+      "interior": "cafe",
+      "width": 8,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m015_kr_hanok_modern",
+        "country:kr",
+        "region:kr",
+        "한국",
+        "서울",
+        "korea",
+        "seoul",
+        "korean",
+        "hanok",
+        "cafe",
+        "coffee",
+        "ikseon-dong",
+        "한옥",
+        "한옥카페",
+        "익선동",
+        "통유리"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "kr_roof_hanok_ridge_l",
+          "mids": [
+            "kr_roof_hanok_ridge_m"
+          ],
+          "right": "kr_roof_hanok_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "kr_roof_hanok_slope_l",
+          "mids": [
+            "kr_roof_hanok_slope_mA",
+            "kr_roof_hanok_slope_mB"
+          ],
+          "right": "kr_roof_hanok_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "kr_roof_hanok_eave_l",
+          "mids": [
+            "kr_roof_hanok_eave_m"
+          ],
+          "right": "kr_roof_hanok_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "kr_wall_hanok_gf_l",
+          "mids": [
+            "kr_wall_hanok_gf_m"
+          ],
+          "right": "kr_wall_hanok_gf_r"
+        },
+        {
+          "part": "m015_prop_skylight_2x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "m015_sign_hanok_wood_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "kr_win_hanok_lattice",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kr_win_hanok_lattice",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m015_win_glass_hanok_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m015_win_glass_hanok_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m015_prop_hanok_lantern_1x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m015_prop_hanok_lantern_1x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m015_door_hanok_glass_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m015_prop_bamboo_planter_1x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "m015_prop_bamboo_planter_1x1",
+          "x": 7,
+          "y": 5
+        }
+      ],
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_hanok_coffee_cafe.png"
+    },
+    {
+      "id": "m015_hanok_bakery",
+      "packId": "m015_kr_hanok_modern",
+      "packCode": "m015",
+      "region": "kr",
+      "nameKo": "익선동 천창 한옥 베이커리",
+      "nameEn": "Ikseon Skylight Hanok Bakery",
+      "category": "commercial",
+      "style": "kr-hanok-modern",
+      "interior": "bakery",
+      "width": 9,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m015_kr_hanok_modern",
+        "country:kr",
+        "region:kr",
+        "한국",
+        "서울",
+        "korea",
+        "seoul",
+        "korean",
+        "hanok",
+        "bakery",
+        "skylight",
+        "ikseon-dong",
+        "한옥",
+        "베이커리",
+        "빵집",
+        "천창"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "left": "kr_roof_hanok_ridge_l",
+          "mids": [
+            "kr_roof_hanok_ridge_m"
+          ],
+          "right": "kr_roof_hanok_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 9,
+          "left": "kr_roof_hanok_slope_l",
+          "mids": [
+            "kr_roof_hanok_slope_mA",
+            "kr_roof_hanok_slope_mB"
+          ],
+          "right": "kr_roof_hanok_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 9,
+          "left": "kr_roof_hanok_eave_l",
+          "mids": [
+            "kr_roof_hanok_eave_m"
+          ],
+          "right": "kr_roof_hanok_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "kr_wall_hanok_gf_l",
+          "mids": [
+            "kr_wall_hanok_gf_m"
+          ],
+          "right": "kr_wall_hanok_gf_r"
+        },
+        {
+          "part": "m015_prop_skylight_2x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "m015_prop_skylight_2x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "m015_sign_hanok_wood_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "kr_awning_red_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kr_awning_red_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "kr_win_shop_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m015_win_glass_hanok_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "m015_door_hanok_glass_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m015_prop_hanok_lantern_1x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m015_prop_bamboo_planter_1x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "m015_prop_bamboo_planter_1x1",
+          "x": 8,
+          "y": 5
+        }
+      ],
+      "dualCells": 21,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_hanok_bakery.png"
+    },
+    {
+      "id": "m015_bukchon_hanok_l_house",
+      "packId": "m015_kr_hanok_modern",
+      "packCode": "m015",
+      "region": "kr",
+      "nameKo": "북촌 ㄱ자 모던 한옥 주택",
+      "nameEn": "Bukchon L-Shaped Modern Hanok Residence",
+      "category": "residential",
+      "style": "kr-hanok-modern",
+      "interior": "house",
+      "width": 9,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m015_kr_hanok_modern",
+        "country:kr",
+        "region:kr",
+        "한국",
+        "서울",
+        "korea",
+        "seoul",
+        "korean",
+        "hanok",
+        "bukchon",
+        "residence",
+        "l-shaped",
+        "북촌",
+        "한옥주택",
+        "ㄱ자한옥"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 2,
+          "w": 4,
+          "left": "kr_roof_hanok_ridge_l",
+          "mids": [
+            "kr_roof_hanok_ridge_m"
+          ],
+          "right": "kr_roof_hanok_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 4,
+          "left": "kr_roof_hanok_eave_l",
+          "mids": [
+            "kr_roof_hanok_eave_m"
+          ],
+          "right": "kr_roof_hanok_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 4,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 4,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 4,
+          "left": "kr_wall_hanok_gf_l",
+          "mids": [
+            "kr_wall_hanok_gf_m"
+          ],
+          "right": "kr_wall_hanok_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "kr_roof_hanok_ridge_l",
+          "mids": [
+            "kr_roof_hanok_ridge_m"
+          ],
+          "right": "kr_roof_hanok_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "kr_roof_hanok_slope_l",
+          "mids": [
+            "kr_roof_hanok_slope_mA",
+            "kr_roof_hanok_slope_mB"
+          ],
+          "right": "kr_roof_hanok_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "kr_roof_hanok_eave_l",
+          "mids": [
+            "kr_roof_hanok_eave_m"
+          ],
+          "right": "kr_roof_hanok_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "kr_wall_hanok_gf_l",
+          "mids": [
+            "kr_wall_hanok_gf_m"
+          ],
+          "right": "kr_wall_hanok_gf_r"
+        },
+        {
+          "part": "kr_prop_chimney",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "kr_win_hanok_lattice",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kr_win_hanok_lattice",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "kr_win_hanok_lattice",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "m015_win_glass_hanok_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "m015_prop_hanok_lantern_1x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "m015_prop_hanok_lantern_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kr_door_hanok_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "m015_prop_bamboo_planter_1x1",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "m015_prop_bamboo_planter_1x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "m015_prop_bamboo_planter_1x1",
+          "x": 8,
+          "y": 6
+        }
+      ],
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_bukchon_hanok_l_house.png"
+    },
+    {
+      "id": "m015_hanok_stay_courtyard",
+      "packId": "m015_kr_hanok_modern",
+      "packCode": "m015",
+      "region": "kr",
+      "nameKo": "북촌 ㄷ자 중정 한옥 스테이",
+      "nameEn": "Bukchon U-Courtyard Hanok Stay Guesthouse",
+      "category": "hospitality",
+      "style": "kr-hanok-modern",
+      "interior": "inn",
+      "width": 12,
+      "height": 8,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:hospitality",
+        "pack:m015_kr_hanok_modern",
+        "country:kr",
+        "region:kr",
+        "한국",
+        "서울",
+        "korea",
+        "seoul",
+        "korean",
+        "hanok",
+        "guesthouse",
+        "stay",
+        "courtyard",
+        "bukchon",
+        "한옥스테이",
+        "게스트하우스",
+        "ㄷ자한옥"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 0,
+          "w": 10,
+          "left": "kr_roof_hanok_ridge_l",
+          "mids": [
+            "kr_roof_hanok_ridge_m"
+          ],
+          "right": "kr_roof_hanok_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 1,
+          "w": 10,
+          "left": "kr_roof_hanok_slope_l",
+          "mids": [
+            "kr_roof_hanok_slope_mA",
+            "kr_roof_hanok_slope_mB"
+          ],
+          "right": "kr_roof_hanok_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 2,
+          "w": 10,
+          "left": "kr_roof_hanok_eave_l",
+          "mids": [
+            "kr_roof_hanok_eave_m"
+          ],
+          "right": "kr_roof_hanok_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 10,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 10,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 5,
+          "w": 10,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 6,
+          "w": 10,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 7,
+          "w": 10,
+          "left": "kr_wall_hanok_gf_l",
+          "mids": [
+            "kr_wall_hanok_gf_m"
+          ],
+          "right": "kr_wall_hanok_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "kr_roof_hanok_ridge_l",
+          "mids": [
+            "kr_roof_hanok_ridge_m"
+          ],
+          "right": "kr_roof_hanok_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "kr_roof_hanok_eave_l",
+          "mids": [
+            "kr_roof_hanok_eave_m"
+          ],
+          "right": "kr_roof_hanok_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "kr_wall_hanok_gf_l",
+          "mids": [
+            "kr_wall_hanok_gf_m"
+          ],
+          "right": "kr_wall_hanok_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 3,
+          "w": 4,
+          "left": "kr_roof_hanok_ridge_l",
+          "mids": [
+            "kr_roof_hanok_ridge_m"
+          ],
+          "right": "kr_roof_hanok_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 4,
+          "w": 4,
+          "left": "kr_roof_hanok_eave_l",
+          "mids": [
+            "kr_roof_hanok_eave_m"
+          ],
+          "right": "kr_roof_hanok_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 4,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 4,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 7,
+          "w": 4,
+          "left": "kr_wall_hanok_gf_l",
+          "mids": [
+            "kr_wall_hanok_gf_m"
+          ],
+          "right": "kr_wall_hanok_gf_r"
+        },
+        {
+          "part": "m015_prop_skylight_2x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "m015_sign_hanok_wood_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "kr_win_hanok_lattice",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "kr_win_hanok_lattice",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "m015_win_glass_hanok_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m015_prop_hanok_lantern_1x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m015_prop_hanok_lantern_1x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "kr_door_hanok_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "m015_prop_bamboo_planter_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m015_prop_bamboo_planter_1x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "m015_prop_bamboo_planter_1x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "m015_prop_bamboo_planter_1x1",
+          "x": 10,
+          "y": 7
+        }
+      ],
+      "dualCells": 26,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_hanok_stay_courtyard.png"
+    },
+    {
+      "id": "m015_hanok_craft_brewery",
+      "packId": "m015_kr_hanok_modern",
+      "packCode": "m015",
+      "region": "kr",
+      "nameKo": "익선동 수제맥주 한옥 펍",
+      "nameEn": "Ikseon Hanok Craft Brewery Pub",
+      "category": "commercial",
+      "style": "kr-hanok-modern",
+      "interior": "tavern",
+      "width": 8,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m015_kr_hanok_modern",
+        "country:kr",
+        "region:kr",
+        "한국",
+        "서울",
+        "korea",
+        "seoul",
+        "korean",
+        "hanok",
+        "brewery",
+        "pub",
+        "bar",
+        "ikseon-dong",
+        "수제맥주",
+        "한옥펍",
+        "브루어리"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "kr_roof_hanok_ridge_l",
+          "mids": [
+            "kr_roof_hanok_ridge_m"
+          ],
+          "right": "kr_roof_hanok_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "kr_roof_hanok_slope_l",
+          "mids": [
+            "kr_roof_hanok_slope_mA",
+            "kr_roof_hanok_slope_mB"
+          ],
+          "right": "kr_roof_hanok_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "kr_roof_hanok_eave_l",
+          "mids": [
+            "kr_roof_hanok_eave_m"
+          ],
+          "right": "kr_roof_hanok_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA",
+            "kr_wall_brick_mB"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "kr_wall_brick_gf_l",
+          "mids": [
+            "kr_wall_brick_gf_m"
+          ],
+          "right": "kr_wall_brick_gf_r"
+        },
+        {
+          "part": "kr_prop_chimney",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "kr_sign_sangga_red_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m015_sign_hanok_wood_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "m015_win_glass_hanok_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m015_prop_hanok_lantern_1x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m015_prop_hanok_lantern_1x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m015_door_hanok_glass_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m015_prop_bamboo_planter_1x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "m015_prop_bamboo_planter_1x1",
+          "x": 7,
+          "y": 5
+        }
+      ],
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_hanok_craft_brewery.png"
+    },
+    {
+      "id": "m015_hanok_bookshop",
+      "packId": "m015_kr_hanok_modern",
+      "packCode": "m015",
+      "region": "kr",
+      "nameKo": "서촌 한옥 독립서점",
+      "nameEn": "Seochon Hanok Independent Bookshop",
+      "category": "commercial",
+      "style": "kr-hanok-modern",
+      "interior": "shop",
+      "width": 7,
+      "height": 5,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 4,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m015_kr_hanok_modern",
+        "country:kr",
+        "region:kr",
+        "한국",
+        "서울",
+        "korea",
+        "seoul",
+        "korean",
+        "hanok",
+        "bookshop",
+        "bookstore",
+        "seochon",
+        "독립서점",
+        "한옥서점",
+        "서촌"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "kr_roof_hanok_ridge_l",
+          "mids": [
+            "kr_roof_hanok_ridge_m"
+          ],
+          "right": "kr_roof_hanok_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "kr_roof_hanok_eave_l",
+          "mids": [
+            "kr_roof_hanok_eave_m"
+          ],
+          "right": "kr_roof_hanok_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "kr_wall_hanok_gf_l",
+          "mids": [
+            "kr_wall_hanok_gf_m"
+          ],
+          "right": "kr_wall_hanok_gf_r"
+        },
+        {
+          "part": "m015_sign_hanok_wood_2x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "kr_win_hanok_lattice",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "kr_win_hanok_lattice",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "m015_win_glass_hanok_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m015_prop_hanok_lantern_1x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "kr_door_hanok_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m015_prop_bamboo_planter_1x1",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "m015_prop_bamboo_planter_1x1",
+          "x": 2,
+          "y": 4
+        }
+      ],
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_hanok_bookshop.png"
+    },
+    {
+      "id": "m015_hanok_teahouse",
+      "packId": "m015_kr_hanok_modern",
+      "packCode": "m015",
+      "region": "kr",
+      "nameKo": "인사동 한옥 전통 찻집",
+      "nameEn": "Insadong Hanok Traditional Teahouse",
+      "category": "commercial",
+      "style": "kr-hanok-modern",
+      "interior": "cafe",
+      "width": 8,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m015_kr_hanok_modern",
+        "country:kr",
+        "region:kr",
+        "한국",
+        "서울",
+        "korea",
+        "seoul",
+        "korean",
+        "hanok",
+        "teahouse",
+        "tea",
+        "insadong",
+        "전통찻집",
+        "한옥찻집",
+        "인사동"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "kr_roof_hanok_ridge_l",
+          "mids": [
+            "kr_roof_hanok_ridge_m"
+          ],
+          "right": "kr_roof_hanok_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "kr_roof_hanok_slope_l",
+          "mids": [
+            "kr_roof_hanok_slope_mA",
+            "kr_roof_hanok_slope_mB"
+          ],
+          "right": "kr_roof_hanok_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "kr_roof_hanok_eave_l",
+          "mids": [
+            "kr_roof_hanok_eave_m"
+          ],
+          "right": "kr_roof_hanok_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "kr_wall_hanok_gf_l",
+          "mids": [
+            "kr_wall_hanok_gf_m"
+          ],
+          "right": "kr_wall_hanok_gf_r"
+        },
+        {
+          "part": "m015_sign_hanok_wood_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "kr_win_hanok_lattice",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kr_win_hanok_lattice",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "kr_win_hanok_lattice",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "kr_win_hanok_lattice",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "m015_prop_hanok_lantern_1x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m015_prop_hanok_lantern_1x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "kr_door_hanok_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m015_prop_bamboo_planter_1x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "m015_prop_bamboo_planter_1x1",
+          "x": 7,
+          "y": 5
+        }
+      ],
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_hanok_teahouse.png"
+    },
+    {
+      "id": "m015_neo_hanok_culture_ctr",
+      "packId": "m015_kr_hanok_modern",
+      "packCode": "m015",
+      "region": "kr",
+      "nameKo": "2층 신한옥 문화센터",
+      "nameEn": "2F Neo-Hanok Cultural Center",
+      "category": "civic",
+      "style": "kr-hanok-modern",
+      "interior": "museum",
+      "width": 11,
+      "height": 9,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "pack:m015_kr_hanok_modern",
+        "country:kr",
+        "region:kr",
+        "한국",
+        "서울",
+        "korea",
+        "seoul",
+        "korean",
+        "hanok",
+        "neo-hanok",
+        "cultural-center",
+        "2f",
+        "신한옥",
+        "문화센터",
+        "2층한옥"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 0,
+          "w": 7,
+          "left": "kr_roof_hanok_ridge_l",
+          "mids": [
+            "kr_roof_hanok_ridge_m"
+          ],
+          "right": "kr_roof_hanok_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 1,
+          "w": 7,
+          "left": "kr_roof_hanok_slope_l",
+          "mids": [
+            "kr_roof_hanok_slope_mA",
+            "kr_roof_hanok_slope_mB"
+          ],
+          "right": "kr_roof_hanok_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 7,
+          "left": "kr_roof_hanok_eave_l",
+          "mids": [
+            "kr_roof_hanok_eave_m"
+          ],
+          "right": "kr_roof_hanok_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 7,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 7,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 7,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 11,
+          "left": "kr_roof_hanok_ridge_l",
+          "mids": [
+            "kr_roof_hanok_ridge_m"
+          ],
+          "right": "kr_roof_hanok_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 11,
+          "left": "kr_roof_hanok_eave_l",
+          "mids": [
+            "kr_roof_hanok_eave_m"
+          ],
+          "right": "kr_roof_hanok_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 11,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 11,
+          "left": "kr_wall_hanok_gf_l",
+          "mids": [
+            "kr_wall_hanok_gf_m"
+          ],
+          "right": "kr_wall_hanok_gf_r"
+        },
+        {
+          "part": "m015_prop_skylight_2x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "kr_win_hanok_lattice",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m015_sign_hanok_wood_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "kr_win_hanok_lattice",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "m015_win_glass_hanok_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m015_win_glass_hanok_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "m015_win_glass_hanok_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m015_win_glass_hanok_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "m015_win_glass_hanok_2x1",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "kr_door_hanok_2x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "m015_door_hanok_glass_2x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "m015_prop_hanok_lantern_1x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "m015_prop_bamboo_planter_1x1",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "m015_prop_bamboo_planter_1x1",
+          "x": 10,
+          "y": 8
+        }
+      ],
+      "dualCells": 30,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_neo_hanok_culture_ctr.png"
+    },
+    {
+      "id": "m015_hanok_dining_house",
+      "packId": "m015_kr_hanok_modern",
+      "packCode": "m015",
+      "region": "kr",
+      "nameKo": "전주 한옥 한정식당",
+      "nameEn": "Jeonju Hanok Korean Dining House",
+      "category": "commercial",
+      "style": "kr-hanok-modern",
+      "interior": "restaurant",
+      "width": 10,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m015_kr_hanok_modern",
+        "country:kr",
+        "region:kr",
+        "한국",
+        "서울",
+        "korea",
+        "seoul",
+        "korean",
+        "hanok",
+        "restaurant",
+        "korean-dining",
+        "jeonju",
+        "한정식",
+        "한옥식당",
+        "전주한옥마을"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 2,
+          "w": 4,
+          "left": "kr_roof_hanok_ridge_l",
+          "mids": [
+            "kr_roof_hanok_ridge_m"
+          ],
+          "right": "kr_roof_hanok_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 3,
+          "w": 4,
+          "left": "kr_roof_hanok_eave_l",
+          "mids": [
+            "kr_roof_hanok_eave_m"
+          ],
+          "right": "kr_roof_hanok_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 4,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 4,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 4,
+          "left": "kr_wall_hanok_gf_l",
+          "mids": [
+            "kr_wall_hanok_gf_m"
+          ],
+          "right": "kr_wall_hanok_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "kr_roof_hanok_ridge_l",
+          "mids": [
+            "kr_roof_hanok_ridge_m"
+          ],
+          "right": "kr_roof_hanok_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "kr_roof_hanok_slope_l",
+          "mids": [
+            "kr_roof_hanok_slope_mA",
+            "kr_roof_hanok_slope_mB"
+          ],
+          "right": "kr_roof_hanok_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "kr_roof_hanok_eave_l",
+          "mids": [
+            "kr_roof_hanok_eave_m"
+          ],
+          "right": "kr_roof_hanok_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "kr_wall_hanok_gf_l",
+          "mids": [
+            "kr_wall_hanok_gf_m"
+          ],
+          "right": "kr_wall_hanok_gf_r"
+        },
+        {
+          "part": "m015_sign_hanok_wood_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "kr_win_hanok_lattice",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kr_win_hanok_lattice",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m015_win_glass_hanok_2x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "m015_prop_hanok_lantern_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m015_prop_hanok_lantern_1x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m015_prop_hanok_lantern_1x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "kr_door_hanok_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "kr_sign_vert_1x2",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "m015_prop_bamboo_planter_1x1",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "m015_prop_bamboo_planter_1x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "m015_prop_bamboo_planter_1x1",
+          "x": 8,
+          "y": 6
+        }
+      ],
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_hanok_dining_house.png"
+    },
+    {
+      "id": "m015_hanok_ceramic_studio",
+      "packId": "m015_kr_hanok_modern",
+      "packCode": "m015",
+      "region": "kr",
+      "nameKo": "북촌 한옥 도자기 공방",
+      "nameEn": "Bukchon Hanok Ceramic Craft Studio",
+      "category": "craft",
+      "style": "kr-hanok-modern",
+      "interior": "workshop",
+      "width": 7,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:craft",
+        "pack:m015_kr_hanok_modern",
+        "country:kr",
+        "region:kr",
+        "한국",
+        "서울",
+        "korea",
+        "seoul",
+        "korean",
+        "hanok",
+        "ceramic",
+        "pottery",
+        "studio",
+        "bukchon",
+        "도자기공방",
+        "한옥공방",
+        "북촌"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "kr_roof_hanok_ridge_l",
+          "mids": [
+            "kr_roof_hanok_ridge_m"
+          ],
+          "right": "kr_roof_hanok_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "kr_roof_hanok_slope_l",
+          "mids": [
+            "kr_roof_hanok_slope_mA",
+            "kr_roof_hanok_slope_mB"
+          ],
+          "right": "kr_roof_hanok_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "kr_roof_hanok_eave_l",
+          "mids": [
+            "kr_roof_hanok_eave_m"
+          ],
+          "right": "kr_roof_hanok_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "kr_wall_brick_gf_l",
+          "mids": [
+            "kr_wall_brick_gf_m"
+          ],
+          "right": "kr_wall_brick_gf_r"
+        },
+        {
+          "part": "kr_prop_chimney",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "m015_sign_hanok_wood_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "kr_win_hanok_lattice",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m015_win_glass_hanok_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m015_door_hanok_glass_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m015_prop_hanok_lantern_1x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m015_prop_bamboo_planter_1x1",
+          "x": 6,
+          "y": 5
+        }
+      ],
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_hanok_ceramic_studio.png"
+    },
+    {
+      "id": "m015_hanok_hanbok_boutique",
+      "packId": "m015_kr_hanok_modern",
+      "packCode": "m015",
+      "region": "kr",
+      "nameKo": "경복궁 한옥 한복 대여점",
+      "nameEn": "Gyeongbokgung Hanok Hanbok Rental Boutique",
+      "category": "commercial",
+      "style": "kr-hanok-modern",
+      "interior": "shop",
+      "width": 8,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m015_kr_hanok_modern",
+        "country:kr",
+        "region:kr",
+        "한국",
+        "서울",
+        "korea",
+        "seoul",
+        "korean",
+        "hanok",
+        "hanbok",
+        "boutique",
+        "rental",
+        "gyeongbokgung",
+        "한복대여",
+        "한옥상점",
+        "경복궁"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "kr_roof_hanok_ridge_l",
+          "mids": [
+            "kr_roof_hanok_ridge_m"
+          ],
+          "right": "kr_roof_hanok_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "kr_roof_hanok_slope_l",
+          "mids": [
+            "kr_roof_hanok_slope_mA",
+            "kr_roof_hanok_slope_mB"
+          ],
+          "right": "kr_roof_hanok_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "kr_roof_hanok_eave_l",
+          "mids": [
+            "kr_roof_hanok_eave_m"
+          ],
+          "right": "kr_roof_hanok_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "kr_wall_hanok_gf_l",
+          "mids": [
+            "kr_wall_hanok_gf_m"
+          ],
+          "right": "kr_wall_hanok_gf_r"
+        },
+        {
+          "part": "m015_sign_hanok_wood_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "kr_awning_red_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kr_awning_red_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "kr_win_shop_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m015_win_glass_hanok_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "kr_door_hanok_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m015_prop_hanok_lantern_1x1",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "m015_prop_hanok_lantern_1x1",
+          "x": 7,
+          "y": 4
+        }
+      ],
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_hanok_hanbok_boutique.png"
+    },
+    {
+      "id": "m015_hanok_art_gallery",
+      "packId": "m015_kr_hanok_modern",
+      "packCode": "m015",
+      "region": "kr",
+      "nameKo": "삼청동 한옥 현대 미술관",
+      "nameEn": "Samcheong Hanok Modern Art Gallery",
+      "category": "cultural",
+      "style": "kr-hanok-modern",
+      "interior": "museum",
+      "width": 10,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:cultural",
+        "pack:m015_kr_hanok_modern",
+        "country:kr",
+        "region:kr",
+        "한국",
+        "서울",
+        "korea",
+        "seoul",
+        "korean",
+        "hanok",
+        "gallery",
+        "art",
+        "samcheong-dong",
+        "한옥미술관",
+        "갤러리",
+        "삼청동"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "left": "kr_roof_hanok_ridge_l",
+          "mids": [
+            "kr_roof_hanok_ridge_m"
+          ],
+          "right": "kr_roof_hanok_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 10,
+          "left": "kr_roof_hanok_slope_l",
+          "mids": [
+            "kr_roof_hanok_slope_mA",
+            "kr_roof_hanok_slope_mB"
+          ],
+          "right": "kr_roof_hanok_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 10,
+          "left": "kr_roof_hanok_eave_l",
+          "mids": [
+            "kr_roof_hanok_eave_m"
+          ],
+          "right": "kr_roof_hanok_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "kr_wall_apt_l",
+          "mids": [
+            "kr_wall_apt_mA",
+            "kr_wall_apt_mB"
+          ],
+          "right": "kr_wall_apt_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "kr_wall_apt_l",
+          "mids": [
+            "kr_wall_apt_mA",
+            "kr_wall_apt_mB"
+          ],
+          "right": "kr_wall_apt_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "kr_wall_glass_l",
+          "mids": [
+            "kr_wall_glass_mA",
+            "kr_wall_glass_mB"
+          ],
+          "right": "kr_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "kr_wall_glass_gf_l",
+          "mids": [
+            "kr_wall_glass_gf_m"
+          ],
+          "right": "kr_wall_glass_gf_r"
+        },
+        {
+          "part": "m015_prop_skylight_2x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "m015_prop_skylight_2x1",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "m015_sign_hanok_wood_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "kr_win_ribbon",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kr_win_ribbon",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "kr_win_ribbon",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "kr_win_ribbon",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "m015_win_glass_hanok_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m015_win_glass_hanok_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "kr_door_sangga_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m015_prop_bamboo_planter_1x1",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "m015_prop_bamboo_planter_1x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "m015_prop_bamboo_planter_1x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "m015_prop_bamboo_planter_1x1",
+          "x": 9,
+          "y": 6
+        }
+      ],
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_hanok_art_gallery.png"
+    },
+    {
+      "id": "m015_ikseon_dessert_hanok",
+      "packId": "m015_kr_hanok_modern",
+      "packCode": "m015",
+      "region": "kr",
+      "nameKo": "익선동 코너 한옥 디저트샵",
+      "nameEn": "Corner Ikseon-dong Dessert Hanok",
+      "category": "commercial",
+      "style": "kr-hanok-modern",
+      "interior": "bakery",
+      "width": 6,
+      "height": 5,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m015_kr_hanok_modern",
+        "country:kr",
+        "region:kr",
+        "한국",
+        "서울",
+        "korea",
+        "seoul",
+        "korean",
+        "hanok",
+        "dessert",
+        "cafe",
+        "corner",
+        "ikseon-dong",
+        "디저트",
+        "익선동",
+        "코너한옥"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "kr_roof_hanok_ridge_l",
+          "mids": [
+            "kr_roof_hanok_ridge_m"
+          ],
+          "right": "kr_roof_hanok_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "kr_roof_hanok_eave_l",
+          "mids": [
+            "kr_roof_hanok_eave_m"
+          ],
+          "right": "kr_roof_hanok_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "kr_wall_hanok_gf_l",
+          "mids": [
+            "kr_wall_hanok_gf_m"
+          ],
+          "right": "kr_wall_hanok_gf_r"
+        },
+        {
+          "part": "m015_sign_hanok_wood_2x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "kr_awning_orange_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m015_win_glass_hanok_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m015_door_hanok_glass_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m015_prop_hanok_lantern_1x1",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "m015_prop_hanok_lantern_1x1",
+          "x": 5,
+          "y": 3
+        }
+      ],
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_ikseon_dessert_hanok.png"
+    },
+    {
+      "id": "m015_hanok_perfume_boutique",
+      "packId": "m015_kr_hanok_modern",
+      "packCode": "m015",
+      "region": "kr",
+      "nameKo": "서촌 한옥 향수·편집샵",
+      "nameEn": "Seochon Hanok Perfume & Boutique Shop",
+      "category": "commercial",
+      "style": "kr-hanok-modern",
+      "interior": "shop",
+      "width": 7,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m015_kr_hanok_modern",
+        "country:kr",
+        "region:kr",
+        "한국",
+        "서울",
+        "korea",
+        "seoul",
+        "korean",
+        "hanok",
+        "perfume",
+        "boutique",
+        "select-shop",
+        "seochon",
+        "향수샵",
+        "편집샵",
+        "서촌"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "kr_roof_hanok_ridge_l",
+          "mids": [
+            "kr_roof_hanok_ridge_m"
+          ],
+          "right": "kr_roof_hanok_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "kr_roof_hanok_slope_l",
+          "mids": [
+            "kr_roof_hanok_slope_mA",
+            "kr_roof_hanok_slope_mB"
+          ],
+          "right": "kr_roof_hanok_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "kr_roof_hanok_eave_l",
+          "mids": [
+            "kr_roof_hanok_eave_m"
+          ],
+          "right": "kr_roof_hanok_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "kr_wall_sangga_l",
+          "mids": [
+            "kr_wall_sangga_mA",
+            "kr_wall_sangga_mB"
+          ],
+          "right": "kr_wall_sangga_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "kr_wall_hanok_gf_l",
+          "mids": [
+            "kr_wall_hanok_gf_m"
+          ],
+          "right": "kr_wall_hanok_gf_r"
+        },
+        {
+          "part": "m015_prop_skylight_2x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m015_sign_hanok_wood_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m015_win_glass_hanok_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m015_prop_hanok_lantern_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m015_door_hanok_glass_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m015_prop_bamboo_planter_1x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "m015_prop_bamboo_planter_1x1",
+          "x": 6,
+          "y": 5
+        }
+      ],
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_hanok_perfume_boutique.png"
+    },
+    {
+      "id": "m015_hanok_wine_bar",
+      "packId": "m015_kr_hanok_modern",
+      "packCode": "m015",
+      "region": "kr",
+      "nameKo": "익선동 한옥 와인바",
+      "nameEn": "Ikseon Hanok Wine Bar",
+      "category": "commercial",
+      "style": "kr-hanok-modern",
+      "interior": "tavern",
+      "width": 8,
+      "height": 5,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 4,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m015_kr_hanok_modern",
+        "country:kr",
+        "region:kr",
+        "한국",
+        "서울",
+        "korea",
+        "seoul",
+        "korean",
+        "hanok",
+        "wine-bar",
+        "bar",
+        "lounge",
+        "ikseon-dong",
+        "와인바",
+        "한옥바",
+        "익선동"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "kr_roof_hanok_ridge_l",
+          "mids": [
+            "kr_roof_hanok_ridge_m"
+          ],
+          "right": "kr_roof_hanok_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "kr_roof_hanok_eave_l",
+          "mids": [
+            "kr_roof_hanok_eave_m"
+          ],
+          "right": "kr_roof_hanok_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA",
+            "kr_wall_brick_mB"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA",
+            "kr_wall_brick_mB"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "kr_wall_brick_gf_l",
+          "mids": [
+            "kr_wall_brick_gf_m"
+          ],
+          "right": "kr_wall_brick_gf_r"
+        },
+        {
+          "part": "m015_sign_hanok_wood_2x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "m015_win_glass_hanok_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m015_win_glass_hanok_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m015_prop_hanok_lantern_1x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m015_prop_hanok_lantern_1x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m015_door_hanok_glass_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m015_prop_bamboo_planter_1x1",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "m015_prop_bamboo_planter_1x1",
+          "x": 7,
+          "y": 4
+        }
+      ],
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_hanok_wine_bar.png"
+    },
+    {
+      "id": "m015_brick_giwa_hybrid",
+      "packId": "m015_kr_hanok_modern",
+      "packCode": "m015",
+      "region": "kr",
+      "nameKo": "종로 벽돌·기와 하이브리드 하우스",
+      "nameEn": "Urban Brick-and-Giwa Hybrid House",
+      "category": "residential",
+      "style": "kr-hanok-modern",
+      "interior": "house",
+      "width": 8,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m015_kr_hanok_modern",
+        "country:kr",
+        "region:kr",
+        "한국",
+        "서울",
+        "korea",
+        "seoul",
+        "korean",
+        "hanok",
+        "brick",
+        "hybrid",
+        "jongno",
+        "도시한옥",
+        "벽돌기와",
+        "종로주택"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "h": 2,
+          "nw": "kr_deck_conc_nw",
+          "n": "kr_deck_conc_n",
+          "ne": "kr_deck_conc_ne",
+          "w_edge": "kr_deck_conc_w",
+          "center": [
+            "kr_deck_conc_cA",
+            "kr_deck_conc_cB"
+          ],
+          "e_edge": "kr_deck_conc_e",
+          "sw": "kr_deck_conc_sw",
+          "s": "kr_deck_conc_s",
+          "se": "kr_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 0,
+          "w": 6,
+          "left": "kr_roof_hanok_ridge_l",
+          "mids": [
+            "kr_roof_hanok_ridge_m"
+          ],
+          "right": "kr_roof_hanok_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 1,
+          "w": 6,
+          "left": "kr_roof_hanok_slope_l",
+          "mids": [
+            "kr_roof_hanok_slope_mA",
+            "kr_roof_hanok_slope_mB"
+          ],
+          "right": "kr_roof_hanok_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 6,
+          "left": "kr_roof_hanok_eave_l",
+          "mids": [
+            "kr_roof_hanok_eave_m"
+          ],
+          "right": "kr_roof_hanok_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 6,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 6,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA",
+            "kr_wall_brick_mB"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA",
+            "kr_wall_brick_mB"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "kr_wall_brick_gf_l",
+          "mids": [
+            "kr_wall_brick_gf_m"
+          ],
+          "right": "kr_wall_brick_gf_r"
+        },
+        {
+          "part": "kr_prop_chimney",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "kr_win_hanok_lattice",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "kr_win_hanok_lattice",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m015_win_glass_hanok_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "kr_door_villa_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m015_prop_hanok_lantern_1x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "m015_prop_bamboo_planter_1x1",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "m015_prop_bamboo_planter_1x1",
+          "x": 7,
+          "y": 7
+        }
+      ],
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_brick_giwa_hybrid.png"
+    },
+    {
+      "id": "m015_hanok_public_library",
+      "packId": "m015_kr_hanok_modern",
+      "packCode": "m015",
+      "region": "kr",
+      "nameKo": "종로 한옥 공공도서관",
+      "nameEn": "Jongno Hanok Public Library",
+      "category": "civic",
+      "style": "kr-hanok-modern",
+      "interior": "library",
+      "width": 12,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "pack:m015_kr_hanok_modern",
+        "country:kr",
+        "region:kr",
+        "한국",
+        "서울",
+        "korea",
+        "seoul",
+        "korean",
+        "hanok",
+        "library",
+        "civic",
+        "public",
+        "jongno",
+        "한옥도서관",
+        "공공도서관",
+        "청운문학도서관"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "kr_roof_hanok_ridge_l",
+          "mids": [
+            "kr_roof_hanok_ridge_m"
+          ],
+          "right": "kr_roof_hanok_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "kr_roof_hanok_eave_l",
+          "mids": [
+            "kr_roof_hanok_eave_m"
+          ],
+          "right": "kr_roof_hanok_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 3,
+          "w": 4,
+          "left": "kr_roof_hanok_ridge_l",
+          "mids": [
+            "kr_roof_hanok_ridge_m"
+          ],
+          "right": "kr_roof_hanok_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 4,
+          "w": 4,
+          "left": "kr_roof_hanok_eave_l",
+          "mids": [
+            "kr_roof_hanok_eave_m"
+          ],
+          "right": "kr_roof_hanok_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 0,
+          "w": 8,
+          "left": "kr_roof_hanok_ridge_l",
+          "mids": [
+            "kr_roof_hanok_ridge_m"
+          ],
+          "right": "kr_roof_hanok_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 1,
+          "w": 8,
+          "left": "kr_roof_hanok_slope_l",
+          "mids": [
+            "kr_roof_hanok_slope_mA",
+            "kr_roof_hanok_slope_mB"
+          ],
+          "right": "kr_roof_hanok_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 8,
+          "left": "kr_roof_hanok_eave_l",
+          "mids": [
+            "kr_roof_hanok_eave_m"
+          ],
+          "right": "kr_roof_hanok_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 8,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 8,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "left": "kr_wall_hanok_gf_l",
+          "mids": [
+            "kr_wall_hanok_gf_m"
+          ],
+          "right": "kr_wall_hanok_gf_r"
+        },
+        {
+          "part": "m015_prop_skylight_2x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "m015_prop_skylight_2x1",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "kr_win_hanok_lattice",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "kr_win_hanok_lattice",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "kr_win_ribbon",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "kr_win_ribbon",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "kr_win_ribbon",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "kr_win_ribbon",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "m015_win_glass_hanok_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m015_win_glass_hanok_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m015_win_glass_hanok_2x1",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "kr_win_hanok_lattice",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "kr_win_hanok_lattice",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "m015_door_hanok_glass_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "m015_door_hanok_glass_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "m015_prop_hanok_lantern_1x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "m015_prop_hanok_lantern_1x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "m015_prop_bamboo_planter_1x1",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "m015_prop_bamboo_planter_1x1",
+          "x": 11,
+          "y": 7
+        }
+      ],
+      "dualCells": 28,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_hanok_public_library.png"
+    },
+    {
+      "id": "m015_hanok_music_lounge",
+      "packId": "m015_kr_hanok_modern",
+      "packCode": "m015",
+      "region": "kr",
+      "nameKo": "북촌 한옥 음악 라운지",
+      "nameEn": "Bukchon Hanok Music Lounge",
+      "category": "commercial",
+      "style": "kr-hanok-modern",
+      "interior": "tavern",
+      "width": 9,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m015_kr_hanok_modern",
+        "country:kr",
+        "region:kr",
+        "한국",
+        "서울",
+        "korea",
+        "seoul",
+        "korean",
+        "hanok",
+        "music-lounge",
+        "lp-bar",
+        "lounge",
+        "bukchon",
+        "음악라운지",
+        "LP바",
+        "한옥라운지"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "nw": "kr_deck_tile_nw",
+          "n": "kr_deck_tile_n",
+          "ne": "kr_deck_tile_ne",
+          "w_edge": "kr_deck_tile_w",
+          "center": [
+            "kr_deck_tile_cA",
+            "kr_deck_tile_cB"
+          ],
+          "e_edge": "kr_deck_tile_e",
+          "sw": "kr_deck_tile_sw",
+          "s": "kr_deck_tile_s",
+          "se": "kr_deck_tile_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 4,
+          "left": "kr_wall_glass_l",
+          "mids": [
+            "kr_wall_glass_mA",
+            "kr_wall_glass_mB"
+          ],
+          "right": "kr_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 4,
+          "left": "kr_wall_glass_gf_l",
+          "mids": [
+            "kr_wall_glass_gf_m"
+          ],
+          "right": "kr_wall_glass_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "kr_roof_hanok_ridge_l",
+          "mids": [
+            "kr_roof_hanok_ridge_m"
+          ],
+          "right": "kr_roof_hanok_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "kr_roof_hanok_slope_l",
+          "mids": [
+            "kr_roof_hanok_slope_mA",
+            "kr_roof_hanok_slope_mB"
+          ],
+          "right": "kr_roof_hanok_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "kr_roof_hanok_eave_l",
+          "mids": [
+            "kr_roof_hanok_eave_m"
+          ],
+          "right": "kr_roof_hanok_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "kr_wall_hanok_gf_l",
+          "mids": [
+            "kr_wall_hanok_gf_m"
+          ],
+          "right": "kr_wall_hanok_gf_r"
+        },
+        {
+          "part": "m015_prop_skylight_2x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "m015_sign_hanok_wood_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m015_win_glass_hanok_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "m015_door_hanok_glass_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m015_prop_hanok_lantern_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m015_prop_hanok_lantern_1x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m015_prop_bamboo_planter_1x1",
+          "x": 8,
+          "y": 5
+        }
+      ],
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_hanok_music_lounge.png"
+    },
+    {
+      "id": "m015_twin_roof_hanok_complex",
+      "packId": "m015_kr_hanok_modern",
+      "packCode": "m015",
+      "region": "kr",
+      "nameKo": "익선동 쌍지붕 한옥 다이닝 콤플렉스",
+      "nameEn": "Twin-Roof Hanok Restaurant Complex",
+      "category": "commercial",
+      "style": "kr-hanok-modern",
+      "interior": "restaurant",
+      "width": 12,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m015_kr_hanok_modern",
+        "country:kr",
+        "region:kr",
+        "한국",
+        "서울",
+        "korea",
+        "seoul",
+        "korean",
+        "hanok",
+        "twin-roof",
+        "restaurant",
+        "complex",
+        "ikseon-dong",
+        "쌍지붕한옥",
+        "다이닝",
+        "복합공간"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 2,
+          "w": 4,
+          "h": 3,
+          "nw": "kr_deck_conc_nw",
+          "n": "kr_deck_conc_n",
+          "ne": "kr_deck_conc_ne",
+          "w_edge": "kr_deck_conc_w",
+          "center": [
+            "kr_deck_conc_cA",
+            "kr_deck_conc_cB"
+          ],
+          "e_edge": "kr_deck_conc_e",
+          "sw": "kr_deck_conc_sw",
+          "s": "kr_deck_conc_s",
+          "se": "kr_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 4,
+          "left": "kr_wall_glass_l",
+          "mids": [
+            "kr_wall_glass_mA",
+            "kr_wall_glass_mB"
+          ],
+          "right": "kr_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 4,
+          "left": "kr_wall_glass_gf_l",
+          "mids": [
+            "kr_wall_glass_gf_m"
+          ],
+          "right": "kr_wall_glass_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "kr_roof_hanok_ridge_l",
+          "mids": [
+            "kr_roof_hanok_ridge_m"
+          ],
+          "right": "kr_roof_hanok_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "kr_roof_hanok_slope_l",
+          "mids": [
+            "kr_roof_hanok_slope_mA",
+            "kr_roof_hanok_slope_mB"
+          ],
+          "right": "kr_roof_hanok_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "kr_roof_hanok_eave_l",
+          "mids": [
+            "kr_roof_hanok_eave_m"
+          ],
+          "right": "kr_roof_hanok_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "kr_wall_hanok_gf_l",
+          "mids": [
+            "kr_wall_hanok_gf_m"
+          ],
+          "right": "kr_wall_hanok_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 0,
+          "w": 5,
+          "left": "kr_roof_hanok_ridge_l",
+          "mids": [
+            "kr_roof_hanok_ridge_m"
+          ],
+          "right": "kr_roof_hanok_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 1,
+          "w": 5,
+          "left": "kr_roof_hanok_slope_l",
+          "mids": [
+            "kr_roof_hanok_slope_mA",
+            "kr_roof_hanok_slope_mB"
+          ],
+          "right": "kr_roof_hanok_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 2,
+          "w": 5,
+          "left": "kr_roof_hanok_eave_l",
+          "mids": [
+            "kr_roof_hanok_eave_m"
+          ],
+          "right": "kr_roof_hanok_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 3,
+          "w": 5,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 5,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 5,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 5,
+          "left": "kr_wall_hanok_gf_l",
+          "mids": [
+            "kr_wall_hanok_gf_m"
+          ],
+          "right": "kr_wall_hanok_gf_r"
+        },
+        {
+          "part": "m015_prop_skylight_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m015_sign_hanok_wood_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m015_sign_hanok_wood_2x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "kr_win_hanok_lattice",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m015_win_glass_hanok_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "kr_win_hanok_lattice",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "kr_door_hanok_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "m015_door_hanok_glass_2x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "m015_prop_hanok_lantern_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m015_prop_hanok_lantern_1x1",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "m015_prop_bamboo_planter_1x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "m015_prop_bamboo_planter_1x1",
+          "x": 6,
+          "y": 6
+        }
+      ],
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_twin_roof_hanok_complex.png"
+    },
+    {
+      "id": "m015_grand_hanok_pavilion",
+      "packId": "m015_kr_hanok_modern",
+      "packCode": "m015",
+      "region": "kr",
+      "nameKo": "대형 현대 한옥 컨벤션 홀",
+      "nameEn": "Grand Modern Hanok Pavilion Hall",
+      "category": "landmark",
+      "style": "kr-hanok-modern",
+      "interior": "museum",
+      "width": 13,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:landmark",
+        "pack:m015_kr_hanok_modern",
+        "country:kr",
+        "region:kr",
+        "한국",
+        "서울",
+        "korea",
+        "seoul",
+        "korean",
+        "hanok",
+        "pavilion",
+        "landmark",
+        "grand",
+        "convention",
+        "대형한옥",
+        "한옥전시관",
+        "랜드마크"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 0,
+          "w": 9,
+          "left": "kr_roof_hanok_ridge_l",
+          "mids": [
+            "kr_roof_hanok_ridge_m"
+          ],
+          "right": "kr_roof_hanok_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 1,
+          "w": 9,
+          "left": "kr_roof_hanok_slope_l",
+          "mids": [
+            "kr_roof_hanok_slope_mA",
+            "kr_roof_hanok_slope_mB"
+          ],
+          "right": "kr_roof_hanok_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 9,
+          "left": "kr_roof_hanok_eave_l",
+          "mids": [
+            "kr_roof_hanok_eave_m"
+          ],
+          "right": "kr_roof_hanok_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 9,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 9,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 9,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 13,
+          "left": "kr_roof_hanok_ridge_l",
+          "mids": [
+            "kr_roof_hanok_ridge_m"
+          ],
+          "right": "kr_roof_hanok_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 13,
+          "left": "kr_roof_hanok_eave_l",
+          "mids": [
+            "kr_roof_hanok_eave_m"
+          ],
+          "right": "kr_roof_hanok_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 13,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 13,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA",
+            "kr_wall_hanok_mB"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 13,
+          "left": "kr_wall_hanok_gf_l",
+          "mids": [
+            "kr_wall_hanok_gf_m"
+          ],
+          "right": "kr_wall_hanok_gf_r"
+        },
+        {
+          "part": "m015_prop_skylight_2x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "m015_prop_skylight_2x1",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "m015_sign_hanok_wood_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "kr_win_hanok_lattice",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "kr_win_hanok_lattice",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "m015_win_glass_hanok_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "m015_win_glass_hanok_2x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "m015_win_glass_hanok_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "kr_win_shop_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "m015_win_glass_hanok_2x1",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "kr_win_hanok_lattice",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "kr_win_hanok_lattice",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "kr_door_hanok_2x1",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "m015_door_hanok_glass_2x1",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "m015_prop_hanok_lantern_1x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "m015_prop_hanok_lantern_1x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "m015_prop_hanok_lantern_1x1",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "m015_prop_bamboo_planter_1x1",
+          "x": 0,
+          "y": 9
+        },
+        {
+          "part": "m015_prop_bamboo_planter_1x1",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "m015_prop_bamboo_planter_1x1",
+          "x": 12,
+          "y": 9
+        }
+      ],
+      "dualCells": 40,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_grand_hanok_pavilion.png"
+    }
+  ]
+}

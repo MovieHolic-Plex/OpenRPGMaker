@@ -1,0 +1,6160 @@
+{
+  "packId": "m094_gl_panelka_east",
+  "packCode": "m094",
+  "region": "global",
+  "title": "동유럽·중앙아시아·러시아 파넬카/흐루쇼프카 아파트·상점·문화회관 20종",
+  "count": 20,
+  "uniqueTilesInPack": 137,
+  "buildings": [
+    {
+      "id": "m094_khrushchevka_5f_slab",
+      "packId": "m094_gl_panelka_east",
+      "packCode": "m094",
+      "region": "global",
+      "nameKo": "5층 흐루쇼프카 파넬 아파트",
+      "nameEn": "5-Story Khrushchevka Precast Panel Slab",
+      "category": "residential",
+      "style": "eeu-khrushchevka",
+      "interior": "apartment",
+      "width": 12,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m094_gl_panelka_east",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "country:eeu",
+        "동유럽",
+        "중앙아시아",
+        "러시아",
+        "파넬카",
+        "흐루쇼프카",
+        "eastern-europe",
+        "central-asia",
+        "eurasia",
+        "panelka",
+        "아파트",
+        "주거",
+        "판상형",
+        "발코니",
+        "khrushchevka",
+        "apartment",
+        "slab",
+        "precast",
+        "residential"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 2,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 12,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "left": "gl_wall_panelka_gf_l",
+          "mids": [
+            "gl_wall_panelka_gf_m"
+          ],
+          "right": "gl_wall_panelka_gf_r"
+        },
+        {
+          "part": "gl_prop_sat_dish",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m094_prop_lift_aerial_2x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "m094_door_podezd_canopy_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "m094_door_podezd_canopy_2x1",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 11,
+          "y": 7
+        }
+      ],
+      "dualCells": 32,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_khrushchevka_5f_slab.png"
+    },
+    {
+      "id": "m094_brezhnevka_9f_tower",
+      "packId": "m094_gl_panelka_east",
+      "packCode": "m094",
+      "region": "global",
+      "nameKo": "9층 브레즈네프카 파넬카 타워",
+      "nameEn": "9-Story Brezhnevka Panelka Point Tower",
+      "category": "residential",
+      "style": "eeu-brezhnevka",
+      "interior": "apartment",
+      "width": 8,
+      "height": 12,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 11,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:residential",
+        "pack:m094_gl_panelka_east",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "country:eeu",
+        "동유럽",
+        "중앙아시아",
+        "러시아",
+        "파넬카",
+        "흐루쇼프카",
+        "eastern-europe",
+        "central-asia",
+        "eurasia",
+        "panelka",
+        "브레즈네프카",
+        "고층아파트",
+        "타워형",
+        "파넬아파트",
+        "brezhnevka",
+        "point-tower",
+        "highrise",
+        "apartment"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 2,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 8,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 8,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 8,
+          "left": "gl_wall_panelka_gf_l",
+          "mids": [
+            "gl_wall_panelka_gf_m"
+          ],
+          "right": "gl_wall_panelka_gf_r"
+        },
+        {
+          "part": "gl_prop_antenna",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m094_prop_lift_aerial_2x2",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 6,
+          "y": 10
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "m094_door_podezd_canopy_2x1",
+          "x": 3,
+          "y": 11
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 6,
+          "y": 11
+        }
+      ],
+      "dualCells": 34,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_brezhnevka_9f_tower.png"
+    },
+    {
+      "id": "m094_panelka_corner_gastronom",
+      "packId": "m094_gl_panelka_east",
+      "packCode": "m094",
+      "region": "global",
+      "nameKo": "파넬카 1층 코너 가스트로놈 식료품점",
+      "nameEn": "Panelka Ground-Floor Corner Gastronom",
+      "category": "commercial",
+      "style": "eeu-panelka-gastronom",
+      "interior": "grocery",
+      "width": 11,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m094_gl_panelka_east",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "country:eeu",
+        "동유럽",
+        "중앙아시아",
+        "러시아",
+        "파넬카",
+        "흐루쇼프카",
+        "eastern-europe",
+        "central-asia",
+        "eurasia",
+        "panelka",
+        "가스트로놈",
+        "식료품점",
+        "주상복합",
+        "코너상점",
+        "gastronom",
+        "grocery",
+        "corner-shop",
+        "mixed-use"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 2,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 8,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 8,
+          "y": 5,
+          "w": 3,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 7,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 9,
+          "w": 3,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "m094_prop_lift_aerial_2x2",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_sat_dish",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "gl_awning_red_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "m094_door_podezd_canopy_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "m094_win_gastronom_bay_2x1",
+          "x": 8,
+          "y": 9
+        }
+      ],
+      "dualCells": 29,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_panelka_corner_gastronom.png"
+    },
+    {
+      "id": "m094_house_of_culture_mosaic",
+      "packId": "m094_gl_panelka_east",
+      "packCode": "m094",
+      "region": "global",
+      "nameKo": "모자이크 프리즈 문화회관 (돔 쿨투리)",
+      "nameEn": "Mosaic-Frieze Concrete House of Culture",
+      "category": "cultural",
+      "style": "eeu-house-of-culture",
+      "interior": "cultural_center",
+      "width": 14,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 11,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:cultural",
+        "pack:m094_gl_panelka_east",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "country:eeu",
+        "동유럽",
+        "중앙아시아",
+        "러시아",
+        "파넬카",
+        "흐루쇼프카",
+        "eastern-europe",
+        "central-asia",
+        "eurasia",
+        "panelka",
+        "문화회관",
+        "돔쿨투리",
+        "모자이크",
+        "공연장",
+        "시민회관",
+        "house-of-culture",
+        "dom-kultury",
+        "mosaic",
+        "civic-hall"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 0,
+          "w": 6,
+          "h": 3,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
+          "w": 6,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
+          "left": "gl_wall_panelka_gf_l",
+          "mids": [
+            "gl_wall_panelka_gf_m"
+          ],
+          "right": "gl_wall_panelka_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 10,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 8,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 9,
+          "w": 4,
+          "left": "gl_wall_panelka_gf_l",
+          "mids": [
+            "gl_wall_panelka_gf_m"
+          ],
+          "right": "gl_wall_panelka_gf_r"
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 12,
+          "y": 2
+        },
+        {
+          "part": "m094_prop_mosaic_frieze_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m094_prop_mosaic_frieze_2x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 12,
+          "y": 7
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 11,
+          "y": 9
+        }
+      ],
+      "dualCells": 30,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_house_of_culture_mosaic.png"
+    },
+    {
+      "id": "m094_polyclinic_district",
+      "packId": "m094_gl_panelka_east",
+      "packCode": "m094",
+      "region": "global",
+      "nameKo": "지구 보건소·폴리클리니카 진료소",
+      "nameEn": "District Polyclinic & Medical Center",
+      "category": "civic",
+      "style": "eeu-polyclinic",
+      "interior": "clinic",
+      "width": 12,
+      "height": 9,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "pack:m094_gl_panelka_east",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "country:eeu",
+        "동유럽",
+        "중앙아시아",
+        "러시아",
+        "파넬카",
+        "흐루쇼프카",
+        "eastern-europe",
+        "central-asia",
+        "eurasia",
+        "panelka",
+        "보건소",
+        "진료소",
+        "폴리클리니카",
+        "병원",
+        "의원",
+        "polyclinic",
+        "clinic",
+        "hospital",
+        "medical"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 2,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 8,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
+          "w": 4,
+          "left": "gl_wall_panelka_gf_l",
+          "mids": [
+            "gl_wall_panelka_gf_m"
+          ],
+          "right": "gl_wall_panelka_gf_r"
+        },
+        {
+          "part": "gl_prop_penthouse_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "gl_sign_hospital_1x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 9,
+          "y": 8
+        }
+      ],
+      "dualCells": 32,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_polyclinic_district.png"
+    },
+    {
+      "id": "m094_khrushchevka_pitched_steel",
+      "packId": "m094_gl_panelka_east",
+      "packCode": "m094",
+      "region": "global",
+      "nameKo": "강판 박공지붕 흐루쇼프카 연립아파트",
+      "nameEn": "Pitched-Steel Roof Khrushchevka Walk-Up",
+      "category": "residential",
+      "style": "eeu-khrushchevka-pitched",
+      "interior": "apartment",
+      "width": 10,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m094_gl_panelka_east",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "country:eeu",
+        "동유럽",
+        "중앙아시아",
+        "러시아",
+        "파넬카",
+        "흐루쇼프카",
+        "eastern-europe",
+        "central-asia",
+        "eurasia",
+        "panelka",
+        "연립아파트",
+        "강판지붕",
+        "박공지붕",
+        "도머창",
+        "눈막이",
+        "khrushchevka",
+        "pitched-roof",
+        "dormer",
+        "walk-up"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "left": "gl_roof_steel_ridge_l",
+          "mids": [
+            "gl_roof_steel_ridge_m"
+          ],
+          "right": "gl_roof_steel_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 10,
+          "left": "gl_roof_steel_slope_l",
+          "mids": [
+            "gl_roof_steel_slope_mA",
+            "gl_roof_steel_slope_mB"
+          ],
+          "right": "gl_roof_steel_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 10,
+          "left": "gl_roof_steel_eave_l",
+          "mids": [
+            "gl_roof_steel_eave_m"
+          ],
+          "right": "gl_roof_steel_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "left": "gl_wall_panelka_gf_l",
+          "mids": [
+            "gl_wall_panelka_gf_m"
+          ],
+          "right": "gl_wall_panelka_gf_r"
+        },
+        {
+          "part": "m094_prop_dormer_vent_2x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "m094_prop_dormer_vent_2x1",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "m094_door_podezd_canopy_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "m094_door_podezd_canopy_2x1",
+          "x": 7,
+          "y": 7
+        }
+      ],
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_khrushchevka_pitched_steel.png"
+    },
+    {
+      "id": "m094_central_asia_seismic_panelka",
+      "packId": "m094_gl_panelka_east",
+      "packCode": "m094",
+      "region": "global",
+      "nameKo": "중앙아시아 내진 파넬카 아파트",
+      "nameEn": "Central Asian Seismic-Braced Panelka Block",
+      "category": "residential",
+      "style": "ca-seismic-panelka",
+      "interior": "apartment",
+      "width": 11,
+      "height": 11,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 10,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m094_gl_panelka_east",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "country:eeu",
+        "동유럽",
+        "중앙아시아",
+        "러시아",
+        "파넬카",
+        "흐루쇼프카",
+        "eastern-europe",
+        "central-asia",
+        "eurasia",
+        "panelka",
+        "알마티",
+        "타슈켄트",
+        "내진아파트",
+        "모자이크아파트",
+        "almaty",
+        "tashkent",
+        "seismic-panelka",
+        "sun-screen"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 11,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 11,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 11,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 11,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 11,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 11,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 11,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 11,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 11,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 11,
+          "left": "gl_wall_panelka_gf_l",
+          "mids": [
+            "gl_wall_panelka_gf_m"
+          ],
+          "right": "gl_wall_panelka_gf_r"
+        },
+        {
+          "part": "m094_prop_lift_aerial_2x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_solar_2x1",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "m094_prop_mosaic_frieze_2x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_win_mashrabiya",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_win_mashrabiya",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "m094_door_podezd_canopy_2x1",
+          "x": 2,
+          "y": 10
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "part": "gl_door_apt_1x1",
+          "x": 8,
+          "y": 10
+        }
+      ],
+      "dualCells": 29,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_central_asia_seismic_panelka.png"
+    },
+    {
+      "id": "m094_bulochaya_corner_bakery",
+      "packId": "m094_gl_panelka_east",
+      "packCode": "m094",
+      "region": "global",
+      "nameKo": "동유럽 골목 불로치나야 빵집·카페",
+      "nameEn": "Neighborhood Bulochnaya Corner Bakery",
+      "category": "cafe",
+      "style": "eeu-bakery-shop",
+      "interior": "bakery",
+      "width": 7,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:cafe",
+        "pack:m094_gl_panelka_east",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "country:eeu",
+        "동유럽",
+        "중앙아시아",
+        "러시아",
+        "파넬카",
+        "흐루쇼프카",
+        "eastern-europe",
+        "central-asia",
+        "eurasia",
+        "panelka",
+        "빵집",
+        "불로치나야",
+        "제과점",
+        "골목상점",
+        "카페",
+        "bulochnaya",
+        "bakery",
+        "cafe",
+        "corner-shop"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "gl_roof_teal_ridge_l",
+          "mids": [
+            "gl_roof_teal_ridge_m"
+          ],
+          "right": "gl_roof_teal_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "gl_roof_teal_eave_l",
+          "mids": [
+            "gl_roof_teal_eave_m"
+          ],
+          "right": "gl_roof_teal_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "m094_prop_dormer_vent_2x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_awning_red_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m094_win_gastronom_bay_2x1",
+          "x": 4,
+          "y": 5
+        }
+      ],
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_bulochaya_corner_bakery.png"
+    },
+    {
+      "id": "m094_dvor_courtyard_u_block",
+      "packId": "m094_gl_panelka_east",
+      "packCode": "m094",
+      "region": "global",
+      "nameKo": "드보르 중정형 ㄷ자 파넬카 단지동",
+      "nameEn": "Dvor U-Shaped Courtyard Panelka Block",
+      "category": "residential",
+      "style": "eeu-dvor-courtyard",
+      "interior": "apartment",
+      "width": 14,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 11,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m094_gl_panelka_east",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "country:eeu",
+        "동유럽",
+        "중앙아시아",
+        "러시아",
+        "파넬카",
+        "흐루쇼프카",
+        "eastern-europe",
+        "central-asia",
+        "eurasia",
+        "panelka",
+        "드보르",
+        "중정아파트",
+        "단지아파트",
+        "대단지",
+        "dvor",
+        "courtyard-block",
+        "microdistrict",
+        "apartment"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
+          "left": "gl_wall_panelka_gf_l",
+          "mids": [
+            "gl_wall_panelka_gf_m"
+          ],
+          "right": "gl_wall_panelka_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 10,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 2,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 3,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 8,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 9,
+          "w": 4,
+          "left": "gl_wall_panelka_gf_l",
+          "mids": [
+            "gl_wall_panelka_gf_m"
+          ],
+          "right": "gl_wall_panelka_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 2,
+          "w": 6,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
+          "w": 6,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "m094_prop_lift_aerial_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_penthouse_2x2",
+          "x": 11,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "m094_prop_mosaic_frieze_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "m094_door_podezd_canopy_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "m094_door_podezd_canopy_2x1",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "m094_door_podezd_canopy_2x1",
+          "x": 11,
+          "y": 9
+        }
+      ],
+      "dualCells": 38,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_dvor_courtyard_u_block.png"
+    },
+    {
+      "id": "m094_univermag_dept_store",
+      "packId": "m094_gl_panelka_east",
+      "packCode": "m094",
+      "region": "global",
+      "nameKo": "우니베르마그 시영 백화점",
+      "nameEn": "Univermag Municipal Department Store",
+      "category": "commercial",
+      "style": "eeu-univermag",
+      "interior": "department_store",
+      "width": 12,
+      "height": 9,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m094_gl_panelka_east",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "country:eeu",
+        "동유럽",
+        "중앙아시아",
+        "러시아",
+        "파넬카",
+        "흐루쇼프카",
+        "eastern-europe",
+        "central-asia",
+        "eurasia",
+        "panelka",
+        "우니베르마그",
+        "백화점",
+        "시영백화점",
+        "대형상가",
+        "univermag",
+        "department-store",
+        "modernist-retail"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 12,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "gl_prop_cooling_tower_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "m094_prop_mosaic_frieze_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "m094_win_gastronom_bay_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 8,
+          "y": 8
+        }
+      ],
+      "dualCells": 39,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_univermag_dept_store.png"
+    },
+    {
+      "id": "m094_kinoteatr_modernist_cinema",
+      "packId": "m094_gl_panelka_east",
+      "packCode": "m094",
+      "region": "global",
+      "nameKo": "키노테아트르 복고 현대식 영화관",
+      "nameEn": "Kinoteatr Retro Modernist Cinema",
+      "category": "cultural",
+      "style": "eeu-kinoteatr",
+      "interior": "cinema",
+      "width": 11,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:cultural",
+        "pack:m094_gl_panelka_east",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "country:eeu",
+        "동유럽",
+        "중앙아시아",
+        "러시아",
+        "파넬카",
+        "흐루쇼프카",
+        "eastern-europe",
+        "central-asia",
+        "eurasia",
+        "panelka",
+        "영화관",
+        "키노테아트르",
+        "극장",
+        "모자이크",
+        "kinoteatr",
+        "cinema",
+        "theater",
+        "retro-modernist"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "gl_wall_panelka_gf_l",
+          "mids": [
+            "gl_wall_panelka_gf_m"
+          ],
+          "right": "gl_wall_panelka_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 7,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_antenna",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "m094_prop_mosaic_frieze_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m094_prop_mosaic_frieze_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "gl_awning_red_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "gl_awning_red_2x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 8,
+          "y": 7
+        }
+      ],
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_kinoteatr_modernist_cinema.png"
+    },
+    {
+      "id": "m094_panelka_stepped_tower_13h",
+      "packId": "m094_gl_panelka_east",
+      "packCode": "m094",
+      "region": "global",
+      "nameKo": "12층 계단식 파넬카 고층 아파트",
+      "nameEn": "12-Story Stepped Precast High-Rise Slab",
+      "category": "residential",
+      "style": "eeu-panelka-highrise",
+      "interior": "apartment",
+      "width": 10,
+      "height": 13,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 12,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 12,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m094_gl_panelka_east",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "country:eeu",
+        "동유럽",
+        "중앙아시아",
+        "러시아",
+        "파넬카",
+        "흐루쇼프카",
+        "eastern-europe",
+        "central-asia",
+        "eurasia",
+        "panelka",
+        "고층파넬카",
+        "계단식아파트",
+        "초고층주거",
+        "P-44",
+        "highrise-panelka",
+        "stepped-tower",
+        "apartment"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 6,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 6,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 6,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 6,
+          "left": "gl_wall_panelka_gf_l",
+          "mids": [
+            "gl_wall_panelka_gf_m"
+          ],
+          "right": "gl_wall_panelka_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 6,
+          "y": 3,
+          "w": 4,
+          "h": 2,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 8,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 9,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 10,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 11,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 12,
+          "w": 4,
+          "left": "gl_wall_panelka_gf_l",
+          "mids": [
+            "gl_wall_panelka_gf_m"
+          ],
+          "right": "gl_wall_panelka_gf_r"
+        },
+        {
+          "part": "m094_prop_lift_aerial_2x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_sat_dish",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "gl_prop_antenna",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 7,
+          "y": 10
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 4,
+          "y": 11
+        },
+        {
+          "part": "m094_door_podezd_canopy_2x1",
+          "x": 2,
+          "y": 12
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 5,
+          "y": 12
+        },
+        {
+          "part": "m094_door_podezd_canopy_2x1",
+          "x": 7,
+          "y": 12
+        }
+      ],
+      "dualCells": 36,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_panelka_stepped_tower_13h.png"
+    },
+    {
+      "id": "m094_apteka_neighborhood_pharmacy",
+      "packId": "m094_gl_panelka_east",
+      "packCode": "m094",
+      "region": "global",
+      "nameKo": "아프테카 동네 약국·주거복합",
+      "nameEn": "Apteka Neighborhood Pharmacy & Flats",
+      "category": "commercial",
+      "style": "eeu-apteka",
+      "interior": "pharmacy",
+      "width": 6,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m094_gl_panelka_east",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "country:eeu",
+        "동유럽",
+        "중앙아시아",
+        "러시아",
+        "파넬카",
+        "흐루쇼프카",
+        "eastern-europe",
+        "central-asia",
+        "eurasia",
+        "panelka",
+        "아프테카",
+        "약국",
+        "동네약국",
+        "테라코타지붕",
+        "apteka",
+        "pharmacy",
+        "drugstore",
+        "corner-flats"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "gl_roof_terra_ridge_l",
+          "mids": [
+            "gl_roof_terra_ridge_m"
+          ],
+          "right": "gl_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "gl_roof_terra_eave_l",
+          "mids": [
+            "gl_roof_terra_eave_m"
+          ],
+          "right": "gl_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "m094_prop_dormer_vent_2x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "gl_sign_hospital_1x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m094_win_gastronom_bay_2x1",
+          "x": 3,
+          "y": 6
+        }
+      ],
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_apteka_neighborhood_pharmacy.png"
+    },
+    {
+      "id": "m094_central_asia_cultural_dom",
+      "packId": "m094_gl_panelka_east",
+      "packCode": "m094",
+      "region": "global",
+      "nameKo": "중앙아시아 돔 지붕 문화궁전",
+      "nameEn": "Central Asian Domed House of Culture",
+      "category": "cultural",
+      "style": "ca-dom-kultury",
+      "interior": "cultural_center",
+      "width": 12,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 9,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 10,
+          "y": 9,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:cultural",
+        "pack:m094_gl_panelka_east",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "country:eeu",
+        "동유럽",
+        "중앙아시아",
+        "러시아",
+        "파넬카",
+        "흐루쇼프카",
+        "eastern-europe",
+        "central-asia",
+        "eurasia",
+        "panelka",
+        "문화궁전",
+        "청록돔",
+        "중앙아시아건축",
+        "타슈켄트",
+        "비슈케크",
+        "domed-palace",
+        "central-asian-modernism",
+        "cultural-center"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 6,
+          "h": 3,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 9,
+          "w": 6,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "left": "gl_roof_teal_ridge_l",
+          "mids": [
+            "gl_roof_teal_ridge_m"
+          ],
+          "right": "gl_roof_teal_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "left": "gl_roof_teal_eave_l",
+          "mids": [
+            "gl_roof_teal_eave_m"
+          ],
+          "right": "gl_roof_teal_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 3,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 3,
+          "w": 3,
+          "left": "gl_roof_teal_ridge_l",
+          "mids": [
+            "gl_roof_teal_ridge_m"
+          ],
+          "right": "gl_roof_teal_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 4,
+          "w": 3,
+          "left": "gl_roof_teal_eave_l",
+          "mids": [
+            "gl_roof_teal_eave_m"
+          ],
+          "right": "gl_roof_teal_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 5,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 6,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 7,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 8,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 9,
+          "w": 3,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "gl_prop_dome_2x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "m094_prop_mosaic_frieze_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "gl_win_mashrabiya",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "gl_win_mashrabiya",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "gl_door_apt_1x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "gl_door_apt_1x1",
+          "x": 10,
+          "y": 9
+        }
+      ],
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_central_asia_cultural_dom.png"
+    },
+    {
+      "id": "m094_post_telegraph_office",
+      "packId": "m094_gl_panelka_east",
+      "packCode": "m094",
+      "region": "global",
+      "nameKo": "우체국·전신국 통신청사 (포치타)",
+      "nameEn": "District Post & Telegraph Office (Pochta)",
+      "category": "civic",
+      "style": "eeu-post-office",
+      "interior": "post_office",
+      "width": 9,
+      "height": 8,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:civic",
+        "pack:m094_gl_panelka_east",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "country:eeu",
+        "동유럽",
+        "중앙아시아",
+        "러시아",
+        "파넬카",
+        "흐루쇼프카",
+        "eastern-europe",
+        "central-asia",
+        "eurasia",
+        "panelka",
+        "우체국",
+        "포치타",
+        "전신국",
+        "통신청사",
+        "관공서",
+        "pochta",
+        "post-office",
+        "telegraph",
+        "civic"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
+          "left": "gl_wall_panelka_gf_l",
+          "mids": [
+            "gl_wall_panelka_gf_m"
+          ],
+          "right": "gl_wall_panelka_gf_r"
+        },
+        {
+          "part": "gl_prop_sat_dish",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_penthouse_2x2",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_antenna",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 6,
+          "y": 7
+        }
+      ],
+      "dualCells": 23,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_post_telegraph_office.png"
+    },
+    {
+      "id": "m094_stalinist_terra_apt",
+      "packId": "m094_gl_panelka_east",
+      "packCode": "m094",
+      "region": "global",
+      "nameKo": "테라코타 지붕 스탈린카 아파트",
+      "nameEn": "Terracotta-Roof Stalinka Apartment Block",
+      "category": "residential",
+      "style": "eeu-stalinka",
+      "interior": "apartment",
+      "width": 11,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m094_gl_panelka_east",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "country:eeu",
+        "동유럽",
+        "중앙아시아",
+        "러시아",
+        "파넬카",
+        "흐루쇼프카",
+        "eastern-europe",
+        "central-asia",
+        "eurasia",
+        "panelka",
+        "스탈린카",
+        "고전아파트",
+        "석조아파트",
+        "테라코타",
+        "stalinka",
+        "neoclassical-apt",
+        "masonry",
+        "apartment"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 11,
+          "left": "gl_roof_terra_ridge_l",
+          "mids": [
+            "gl_roof_terra_ridge_m"
+          ],
+          "right": "gl_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 11,
+          "left": "gl_roof_terra_slope_l",
+          "mids": [
+            "gl_roof_terra_slope_mA",
+            "gl_roof_terra_slope_mB"
+          ],
+          "right": "gl_roof_terra_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 11,
+          "left": "gl_roof_terra_eave_l",
+          "mids": [
+            "gl_roof_terra_eave_m"
+          ],
+          "right": "gl_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 11,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 11,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 11,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 11,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 11,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 11,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 11,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 11,
+          "left": "gl_wall_panelka_gf_l",
+          "mids": [
+            "gl_wall_panelka_gf_m"
+          ],
+          "right": "gl_wall_panelka_gf_r"
+        },
+        {
+          "part": "m094_prop_dormer_vent_2x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "m094_prop_dormer_vent_2x1",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "gl_awning_red_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "m094_win_gastronom_bay_2x1",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "m094_door_podezd_canopy_2x1",
+          "x": 8,
+          "y": 9
+        }
+      ],
+      "dualCells": 24,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_stalinist_terra_apt.png"
+    },
+    {
+      "id": "m094_panelka_kindergarten_school",
+      "packId": "m094_gl_panelka_east",
+      "packCode": "m094",
+      "region": "global",
+      "nameKo": "단지 내 유치원·초등 보육원",
+      "nameEn": "Microdistrict Panelka Kindergarten & School",
+      "category": "civic",
+      "style": "eeu-det-sad",
+      "interior": "school",
+      "width": 11,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:civic",
+        "pack:m094_gl_panelka_east",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "country:eeu",
+        "동유럽",
+        "중앙아시아",
+        "러시아",
+        "파넬카",
+        "흐루쇼프카",
+        "eastern-europe",
+        "central-asia",
+        "eurasia",
+        "panelka",
+        "유치원",
+        "보육원",
+        "초등학교",
+        "단지학교",
+        "kindergarten",
+        "det-sad",
+        "school",
+        "microdistrict"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 1,
+          "w": 6,
+          "h": 2,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 6,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_solar_2x1",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "m094_prop_mosaic_frieze_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "m094_door_podezd_canopy_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 9,
+          "y": 6
+        }
+      ],
+      "dualCells": 21,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_panelka_kindergarten_school.png"
+    },
+    {
+      "id": "m094_district_heating_banya",
+      "packId": "m094_gl_panelka_east",
+      "packCode": "m094",
+      "region": "global",
+      "nameKo": "지구 대중목욕탕·지역난방 보일러동 (바냐)",
+      "nameEn": "District Public Banya & Heating House",
+      "category": "service",
+      "style": "eeu-banya-boiler",
+      "interior": "bathhouse",
+      "width": 9,
+      "height": 8,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:service",
+        "pack:m094_gl_panelka_east",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "country:eeu",
+        "동유럽",
+        "중앙아시아",
+        "러시아",
+        "파넬카",
+        "흐루쇼프카",
+        "eastern-europe",
+        "central-asia",
+        "eurasia",
+        "panelka",
+        "바냐",
+        "대중목욕탕",
+        "지역난방",
+        "보일러실",
+        "banya",
+        "bathhouse",
+        "heating-plant",
+        "utility"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_industrial_gf_l",
+          "mids": [
+            "gl_wall_industrial_gf_m"
+          ],
+          "right": "gl_wall_industrial_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 5,
+          "left": "gl_roof_teal_ridge_l",
+          "mids": [
+            "gl_roof_teal_ridge_m"
+          ],
+          "right": "gl_roof_teal_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 5,
+          "left": "gl_roof_teal_eave_l",
+          "mids": [
+            "gl_roof_teal_eave_m"
+          ],
+          "right": "gl_roof_teal_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 5,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 5,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 5,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 5,
+          "left": "gl_wall_panelka_gf_l",
+          "mids": [
+            "gl_wall_panelka_gf_m"
+          ],
+          "right": "gl_wall_panelka_gf_r"
+        },
+        {
+          "part": "gl_prop_cooling_tower_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m094_prop_dormer_vent_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "m094_door_podezd_canopy_2x1",
+          "x": 6,
+          "y": 7
+        }
+      ],
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_district_heating_banya.png"
+    },
+    {
+      "id": "m094_panelka_terrace_duplex",
+      "packId": "m094_gl_panelka_east",
+      "packCode": "m094",
+      "region": "global",
+      "nameKo": "발코니 계단형 중소 파넬카 주택",
+      "nameEn": "Terraced Mid-Rise Precast Panelka Flats",
+      "category": "residential",
+      "style": "eeu-panelka-stepped",
+      "interior": "apartment",
+      "width": 8,
+      "height": 9,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m094_gl_panelka_east",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "country:eeu",
+        "동유럽",
+        "중앙아시아",
+        "러시아",
+        "파넬카",
+        "흐루쇼프카",
+        "eastern-europe",
+        "central-asia",
+        "eurasia",
+        "panelka",
+        "중소아파트",
+        "계단형파넬카",
+        "발코니주택",
+        "연립",
+        "midrise-panelka",
+        "terraced-flats",
+        "apartment"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "left": "gl_wall_panelka_gf_l",
+          "mids": [
+            "gl_wall_panelka_gf_m"
+          ],
+          "right": "gl_wall_panelka_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 3,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 3,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 3,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 3,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 3,
+          "left": "gl_wall_panelka_gf_l",
+          "mids": [
+            "gl_wall_panelka_gf_m"
+          ],
+          "right": "gl_wall_panelka_gf_r"
+        },
+        {
+          "part": "m094_prop_lift_aerial_2x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_sat_dish",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m094_win_loggia_panelka_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "m094_door_podezd_canopy_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "gl_door_apt_1x1",
+          "x": 6,
+          "y": 8
+        }
+      ],
+      "dualCells": 19,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_panelka_terrace_duplex.png"
+    },
+    {
+      "id": "m094_eurasian_trade_arcade",
+      "packId": "m094_gl_panelka_east",
+      "packCode": "m094",
+      "region": "global",
+      "nameKo": "유라시아 지구 종합상가·아케이드",
+      "nameEn": "Eurasian Microdistrict Trade Center & Arcade",
+      "category": "commercial",
+      "style": "eeu-trade-arcade",
+      "interior": "shopping_mall",
+      "width": 13,
+      "height": 9,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 10,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m094_gl_panelka_east",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "country:eeu",
+        "동유럽",
+        "중앙아시아",
+        "러시아",
+        "파넬카",
+        "흐루쇼프카",
+        "eastern-europe",
+        "central-asia",
+        "eurasia",
+        "panelka",
+        "종합상가",
+        "우니베르삼",
+        "지구상가",
+        "아케이드",
+        "쇼핑센터",
+        "universam",
+        "trade-center",
+        "arcade",
+        "commercial"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 13,
+          "h": 2,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 13,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 13,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 13,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 13,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 13,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 13,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 13,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "gl_prop_cooling_tower_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 11,
+          "y": 0
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m094_prop_mosaic_frieze_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "gl_awning_red_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "m094_win_gastronom_bay_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "m094_win_gastronom_bay_2x1",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 10,
+          "y": 8
+        }
+      ],
+      "dualCells": 41,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_eurasian_trade_arcade.png"
+    }
+  ]
+}

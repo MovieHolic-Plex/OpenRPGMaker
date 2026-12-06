@@ -1,0 +1,7333 @@
+{
+  "packId": "m041_eu_paris_haussmann",
+  "packCode": "m041",
+  "region": "eu",
+  "title": "유럽 파리 오스만·블랑제리 20종",
+  "count": 20,
+  "uniqueTilesInPack": 109,
+  "buildings": [
+    {
+      "id": "m041_01_haussmann_apt_5f",
+      "packId": "m041_eu_paris_haussmann",
+      "packCode": "m041",
+      "region": "eu",
+      "nameKo": "파리 클래식 5층 오스만 아파트",
+      "nameEn": "Classic 5F Parisian Haussmann Apartment",
+      "category": "residential",
+      "style": "eu_haussmann",
+      "interior": "apartment",
+      "width": 8,
+      "height": 10,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 9,
+          "w": 2,
+          "h": 1,
+          "label": "오스만 현관"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:residential",
+        "pack:m041_eu_paris_haussmann",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "파리",
+        "오스만",
+        "아파트",
+        "연철발코니",
+        "망사르드",
+        "paris",
+        "haussmann",
+        "apartment",
+        "mansard"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "eu_roof_mansard_ridge_l",
+          "mids": [
+            "eu_roof_mansard_ridge_m"
+          ],
+          "right": "eu_roof_mansard_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "eu_roof_mansard_slope_l",
+          "mids": [
+            "eu_roof_mansard_slope_mA",
+            "eu_roof_mansard_slope_mB"
+          ],
+          "right": "eu_roof_mansard_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "eu_roof_mansard_eave_l",
+          "mids": [
+            "eu_roof_mansard_eave_m"
+          ],
+          "right": "eu_roof_mansard_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 8,
+          "left": "eu_wall_haussmann_gf_l",
+          "mids": [
+            "eu_wall_haussmann_gf_m"
+          ],
+          "right": "eu_wall_haussmann_gf_r"
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "m041_prop_mansard_bullseye_1x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "m041_prop_mansard_bullseye_1x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "eu_door_haussmann_2x1",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 6,
+          "y": 9
+        }
+      ],
+      "dualCells": 34,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_01_haussmann_apt_5f.png"
+    },
+    {
+      "id": "m041_02_corner_boulangerie",
+      "packId": "m041_eu_paris_haussmann",
+      "packCode": "m041",
+      "region": "eu",
+      "nameKo": "파리 코너 블랑제리·파티세리",
+      "nameEn": "Parisian Corner Boulangerie & Patisserie",
+      "category": "commercial",
+      "style": "eu_haussmann",
+      "interior": "bakery",
+      "width": 8,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 7,
+          "w": 2,
+          "h": 1,
+          "label": "블랑제리 입구"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m041_eu_paris_haussmann",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "블랑제리",
+        "파티세리",
+        "빵집",
+        "파리카페",
+        "boulangerie",
+        "patisserie",
+        "bakery",
+        "paris"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "eu_roof_mansard_ridge_l",
+          "mids": [
+            "eu_roof_mansard_ridge_m"
+          ],
+          "right": "eu_roof_mansard_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "eu_roof_mansard_eave_l",
+          "mids": [
+            "eu_roof_mansard_eave_m"
+          ],
+          "right": "eu_roof_mansard_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "eu_wall_haussmann_gf_l",
+          "mids": [
+            "eu_wall_haussmann_gf_m"
+          ],
+          "right": "eu_wall_haussmann_gf_r"
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "m041_prop_mansard_bullseye_1x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "eu_awning_gelato_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m041_sign_patisserie_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "eu_awning_bistro_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "m041_win_boulangerie_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "eu_door_haussmann_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 5,
+          "y": 7
+        }
+      ],
+      "dualCells": 31,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_02_corner_boulangerie.png"
+    },
+    {
+      "id": "m041_03_leftbank_cafe",
+      "packId": "m041_eu_paris_haussmann",
+      "packCode": "m041",
+      "region": "eu",
+      "nameKo": "생제르맹 좌안 테라스 카페·비스트로",
+      "nameEn": "Left Bank Sidewalk Cafe & Bistro",
+      "category": "commercial",
+      "style": "eu_haussmann",
+      "interior": "cafe",
+      "width": 9,
+      "height": 8,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 7,
+          "w": 2,
+          "h": 1,
+          "label": "비스트로 입구"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "pack:m041_eu_paris_haussmann",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "좌안카페",
+        "생제르맹",
+        "비스트로",
+        "노천카페",
+        "left-bank",
+        "cafe",
+        "bistro",
+        "saint-germain"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "left": "eu_roof_mansard_ridge_l",
+          "mids": [
+            "eu_roof_mansard_ridge_m"
+          ],
+          "right": "eu_roof_mansard_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 9,
+          "left": "eu_roof_mansard_eave_l",
+          "mids": [
+            "eu_roof_mansard_eave_m"
+          ],
+          "right": "eu_roof_mansard_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 9,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
+          "left": "eu_wall_haussmann_gf_l",
+          "mids": [
+            "eu_wall_haussmann_gf_m"
+          ],
+          "right": "eu_wall_haussmann_gf_r"
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "m041_prop_mansard_bullseye_1x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "eu_awning_bistro_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_sign_bistro_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "eu_awning_bistro_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "eu_door_pub_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "m041_win_boulangerie_2x1",
+          "x": 6,
+          "y": 7
+        }
+      ],
+      "dualCells": 33,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_03_leftbank_cafe.png"
+    },
+    {
+      "id": "m041_04_fashion_boutique",
+      "packId": "m041_eu_paris_haussmann",
+      "packCode": "m041",
+      "region": "eu",
+      "nameKo": "생토노레 럭셔리 패션 부티크 메종",
+      "nameEn": "Luxury Parisian Fashion Boutique House",
+      "category": "commercial",
+      "style": "eu_haussmann",
+      "interior": "boutique",
+      "width": 9,
+      "height": 9,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 8,
+          "w": 2,
+          "h": 1,
+          "label": "메종 부티크 입구"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "pack:m041_eu_paris_haussmann",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "명품부티크",
+        "패션하우스",
+        "생토노레",
+        "파리쇼핑",
+        "boutique",
+        "fashion",
+        "luxury",
+        "maison"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "left": "eu_roof_mansard_ridge_l",
+          "mids": [
+            "eu_roof_mansard_ridge_m"
+          ],
+          "right": "eu_roof_mansard_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 9,
+          "left": "eu_roof_mansard_slope_l",
+          "mids": [
+            "eu_roof_mansard_slope_mA",
+            "eu_roof_mansard_slope_mB"
+          ],
+          "right": "eu_roof_mansard_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 9,
+          "left": "eu_roof_mansard_eave_l",
+          "mids": [
+            "eu_roof_mansard_eave_m"
+          ],
+          "right": "eu_roof_mansard_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mB",
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mB",
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mB",
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
+          "left": "eu_wall_haussmann_gf_l",
+          "mids": [
+            "eu_wall_haussmann_gf_m"
+          ],
+          "right": "eu_wall_haussmann_gf_r"
+        },
+        {
+          "part": "eu_prop_skylight_2x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "m041_prop_mansard_bullseye_1x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "m041_prop_mansard_bullseye_1x1",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "eu_awning_cafe_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "eu_sign_bistro_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "eu_awning_cafe_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "eu_door_glass_2x1",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 6,
+          "y": 8
+        }
+      ],
+      "dualCells": 32,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_04_fashion_boutique.png"
+    },
+    {
+      "id": "m041_05_bookshop_brasserie",
+      "packId": "m041_eu_paris_haussmann",
+      "packCode": "m041",
+      "region": "eu",
+      "nameKo": "파리 고서점·브라세리 연립 상가",
+      "nameEn": "Parisian Bookshop & Brasserie",
+      "category": "commercial",
+      "style": "eu_haussmann",
+      "interior": "shop",
+      "width": 10,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 1,
+          "h": 1,
+          "label": "고서점 입구"
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "w": 2,
+          "h": 1,
+          "label": "브라세리 입구"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m041_eu_paris_haussmann",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "고서점",
+        "책방",
+        "브라세리",
+        "파리상가",
+        "bookshop",
+        "librairie",
+        "brasserie",
+        "paris"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "eu_roof_slate_ridge_l",
+          "mids": [
+            "eu_roof_slate_ridge_m"
+          ],
+          "right": "eu_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "eu_roof_slate_eave_l",
+          "mids": [
+            "eu_roof_slate_eave_m"
+          ],
+          "right": "eu_roof_slate_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mB",
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mB",
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "eu_wall_ochre_gf_l",
+          "mids": [
+            "eu_wall_ochre_gf_m"
+          ],
+          "right": "eu_wall_ochre_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 0,
+          "w": 5,
+          "left": "eu_roof_mansard_ridge_l",
+          "mids": [
+            "eu_roof_mansard_ridge_m"
+          ],
+          "right": "eu_roof_mansard_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 1,
+          "w": 5,
+          "left": "eu_roof_mansard_eave_l",
+          "mids": [
+            "eu_roof_mansard_eave_m"
+          ],
+          "right": "eu_roof_mansard_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 2,
+          "w": 5,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 5,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 5,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 5,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 5,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 5,
+          "left": "eu_wall_haussmann_gf_l",
+          "mids": [
+            "eu_wall_haussmann_gf_m"
+          ],
+          "right": "eu_wall_haussmann_gf_r"
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "m041_prop_mansard_bullseye_1x1",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "eu_win_shutter",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "eu_win_shutter",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "eu_win_shutter",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "eu_win_shutter",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "eu_awning_cafe_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_sign_bistro_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "eu_door_med_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "eu_door_pub_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 8,
+          "y": 7
+        }
+      ],
+      "dualCells": 29,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_05_bookshop_brasserie.png"
+    },
+    {
+      "id": "m041_06_boulevard_hotel",
+      "packId": "m041_eu_paris_haussmann",
+      "packCode": "m041",
+      "region": "eu",
+      "nameKo": "그랑 불바르 오스만 그랜드 호텔",
+      "nameEn": "Grand Boulevard Haussmann Hotel",
+      "category": "commercial",
+      "style": "eu_haussmann",
+      "interior": "hotel",
+      "width": 11,
+      "height": 11,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 10,
+          "w": 2,
+          "h": 1,
+          "label": "그랜드 호텔 로비"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "pack:m041_eu_paris_haussmann",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "호텔",
+        "그랑불바르",
+        "오스만호텔",
+        "쿠폴라",
+        "hotel",
+        "grand-boulevard",
+        "haussmann",
+        "cupola"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 5,
+          "h": 3,
+          "nw": "eu_deck_zinc_nw",
+          "n": "eu_deck_zinc_n",
+          "ne": "eu_deck_zinc_ne",
+          "w_edge": "eu_deck_zinc_w",
+          "center": [
+            "eu_deck_zinc_cA",
+            "eu_deck_zinc_cB"
+          ],
+          "e_edge": "eu_deck_zinc_e",
+          "sw": "eu_deck_zinc_sw",
+          "s": "eu_deck_zinc_s",
+          "se": "eu_deck_zinc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 3,
+          "left": "eu_roof_mansard_ridge_l",
+          "mids": [
+            "eu_roof_mansard_ridge_m"
+          ],
+          "right": "eu_roof_mansard_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "left": "eu_roof_mansard_eave_l",
+          "mids": [
+            "eu_roof_mansard_eave_m"
+          ],
+          "right": "eu_roof_mansard_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 1,
+          "w": 3,
+          "left": "eu_roof_mansard_ridge_l",
+          "mids": [
+            "eu_roof_mansard_ridge_m"
+          ],
+          "right": "eu_roof_mansard_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 2,
+          "w": 3,
+          "left": "eu_roof_mansard_eave_l",
+          "mids": [
+            "eu_roof_mansard_eave_m"
+          ],
+          "right": "eu_roof_mansard_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 11,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 11,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 11,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 11,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 11,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 11,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 11,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 11,
+          "left": "eu_wall_haussmann_gf_l",
+          "mids": [
+            "eu_wall_haussmann_gf_m"
+          ],
+          "right": "eu_wall_haussmann_gf_r"
+        },
+        {
+          "part": "eu_prop_cupola_2x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "m041_prop_mansard_bullseye_1x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m041_prop_mansard_bullseye_1x1",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "eu_awning_cafe_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "m041_sign_patisserie_2x1",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "eu_awning_cafe_2x1",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "eu_door_haussmann_2x1",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 8,
+          "y": 10
+        }
+      ],
+      "dualCells": 58,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_06_boulevard_hotel.png"
+    },
+    {
+      "id": "m041_07_art_gallery_townhouse",
+      "packId": "m041_eu_paris_haussmann",
+      "packCode": "m041",
+      "region": "eu",
+      "nameKo": "마레 지구 아트 갤러리 타운하우스",
+      "nameEn": "Marais Art Gallery Townhouse",
+      "category": "commercial",
+      "style": "eu_haussmann",
+      "interior": "gallery",
+      "width": 7,
+      "height": 9,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 8,
+          "w": 2,
+          "h": 1,
+          "label": "갤러리 입구"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m041_eu_paris_haussmann",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "갤러리",
+        "미술관",
+        "마레지구",
+        "타운하우스",
+        "gallery",
+        "marais",
+        "art",
+        "townhouse"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 3,
+          "nw": "eu_deck_zinc_nw",
+          "n": "eu_deck_zinc_n",
+          "ne": "eu_deck_zinc_ne",
+          "w_edge": "eu_deck_zinc_w",
+          "center": [
+            "eu_deck_zinc_cA",
+            "eu_deck_zinc_cB"
+          ],
+          "e_edge": "eu_deck_zinc_e",
+          "sw": "eu_deck_zinc_sw",
+          "s": "eu_deck_zinc_s",
+          "se": "eu_deck_zinc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mB",
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mB",
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mB",
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
+          "left": "eu_wall_haussmann_gf_l",
+          "mids": [
+            "eu_wall_haussmann_gf_m"
+          ],
+          "right": "eu_wall_haussmann_gf_r"
+        },
+        {
+          "part": "eu_prop_skylight_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "m041_prop_terrace_parasol_2x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "eu_awning_cafe_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "eu_door_glass_2x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 4,
+          "y": 8
+        }
+      ],
+      "dualCells": 26,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_07_art_gallery_townhouse.png"
+    },
+    {
+      "id": "m041_08_perfumery_florist",
+      "packId": "m041_eu_paris_haussmann",
+      "packCode": "m041",
+      "region": "eu",
+      "nameKo": "파리 향수 공방·플로리스트 상가",
+      "nameEn": "Parisian Perfumery & Florist Block",
+      "category": "commercial",
+      "style": "eu_haussmann",
+      "interior": "shop",
+      "width": 8,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1,
+          "label": "파르퓌므리 입구"
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "w": 1,
+          "h": 1,
+          "label": "플로리스트 입구"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m041_eu_paris_haussmann",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "향수공방",
+        "파르퓌므리",
+        "꽃집",
+        "플로리스트",
+        "perfumery",
+        "florist",
+        "paris",
+        "flowers"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "eu_roof_mansard_ridge_l",
+          "mids": [
+            "eu_roof_mansard_ridge_m"
+          ],
+          "right": "eu_roof_mansard_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "eu_roof_mansard_eave_l",
+          "mids": [
+            "eu_roof_mansard_eave_m"
+          ],
+          "right": "eu_roof_mansard_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "eu_wall_haussmann_gf_l",
+          "mids": [
+            "eu_wall_haussmann_gf_m"
+          ],
+          "right": "eu_wall_haussmann_gf_r"
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "eu_awning_gelato_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m041_sign_patisserie_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "eu_door_haussmann_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m041_win_boulangerie_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "eu_door_med_1x1",
+          "x": 6,
+          "y": 6
+        }
+      ],
+      "dualCells": 25,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_08_perfumery_florist.png"
+    },
+    {
+      "id": "m041_09_cupola_brasserie",
+      "packId": "m041_eu_paris_haussmann",
+      "packCode": "m041",
+      "region": "eu",
+      "nameKo": "쿠폴라 코너 브라세리 빌딩",
+      "nameEn": "Corner Brasserie with Verdigris Cupola",
+      "category": "commercial",
+      "style": "eu_haussmann",
+      "interior": "restaurant",
+      "width": 9,
+      "height": 10,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 9,
+          "w": 2,
+          "h": 1,
+          "label": "코너 브라세리 입구"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "pack:m041_eu_paris_haussmann",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "코너브라세리",
+        "쿠폴라",
+        "돔지붕",
+        "파리레스토랑",
+        "brasserie",
+        "cupola",
+        "corner",
+        "paris"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 3,
+          "nw": "eu_deck_zinc_nw",
+          "n": "eu_deck_zinc_n",
+          "ne": "eu_deck_zinc_ne",
+          "w_edge": "eu_deck_zinc_w",
+          "center": [
+            "eu_deck_zinc_cA",
+            "eu_deck_zinc_cB"
+          ],
+          "e_edge": "eu_deck_zinc_e",
+          "sw": "eu_deck_zinc_sw",
+          "s": "eu_deck_zinc_s",
+          "se": "eu_deck_zinc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 1,
+          "w": 5,
+          "left": "eu_roof_mansard_ridge_l",
+          "mids": [
+            "eu_roof_mansard_ridge_m"
+          ],
+          "right": "eu_roof_mansard_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 5,
+          "left": "eu_roof_mansard_eave_l",
+          "mids": [
+            "eu_roof_mansard_eave_m"
+          ],
+          "right": "eu_roof_mansard_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 9,
+          "left": "eu_wall_haussmann_gf_l",
+          "mids": [
+            "eu_wall_haussmann_gf_m"
+          ],
+          "right": "eu_wall_haussmann_gf_r"
+        },
+        {
+          "part": "eu_prop_cupola_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "m041_prop_mansard_bullseye_1x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "eu_sign_bistro_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "eu_awning_bistro_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "eu_awning_bistro_2x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "eu_door_pub_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 6,
+          "y": 9
+        }
+      ],
+      "dualCells": 43,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_09_cupola_brasserie.png"
+    },
+    {
+      "id": "m041_10_montmartre_studio",
+      "packId": "m041_eu_paris_haussmann",
+      "packCode": "m041",
+      "region": "eu",
+      "nameKo": "몽마르트 언덕 화가 아틀리에",
+      "nameEn": "Montmartre Artist Studio Building",
+      "category": "residential",
+      "style": "eu_montmartre",
+      "interior": "studio",
+      "width": 7,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 1,
+          "h": 1,
+          "label": "아틀리에 현관"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m041_eu_paris_haussmann",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "몽마르트",
+        "화가아틀리에",
+        "작업실",
+        "파리언덕",
+        "montmartre",
+        "atelier",
+        "artist-studio",
+        "paris"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "eu_roof_slate_ridge_l",
+          "mids": [
+            "eu_roof_slate_ridge_m"
+          ],
+          "right": "eu_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "eu_roof_slate_slope_l",
+          "mids": [
+            "eu_roof_slate_slope_mA",
+            "eu_roof_slate_slope_mB"
+          ],
+          "right": "eu_roof_slate_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "eu_roof_slate_eave_l",
+          "mids": [
+            "eu_roof_slate_eave_m"
+          ],
+          "right": "eu_roof_slate_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mB",
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mB",
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "eu_wall_ochre_gf_l",
+          "mids": [
+            "eu_wall_ochre_gf_m"
+          ],
+          "right": "eu_wall_ochre_gf_r"
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_skylight_2x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "eu_win_shutter",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "eu_win_shutter",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_awning_gelato_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "eu_door_med_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 5,
+          "y": 7
+        }
+      ],
+      "dualCells": 21,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_10_montmartre_studio.png"
+    },
+    {
+      "id": "m041_11_winebar_fromagerie",
+      "packId": "m041_eu_paris_haussmann",
+      "packCode": "m041",
+      "region": "eu",
+      "nameKo": "파리 와인바·프로마주리 코너",
+      "nameEn": "Parisian Wine-Bar & Fromagerie Corner",
+      "category": "commercial",
+      "style": "eu_haussmann",
+      "interior": "bar",
+      "width": 8,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1,
+          "label": "와인바 입구"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m041_eu_paris_haussmann",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "와인바",
+        "프로마주리",
+        "치즈가게",
+        "파리술집",
+        "wine-bar",
+        "fromagerie",
+        "bistro",
+        "paris"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "eu_roof_mansard_ridge_l",
+          "mids": [
+            "eu_roof_mansard_ridge_m"
+          ],
+          "right": "eu_roof_mansard_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "eu_roof_mansard_eave_l",
+          "mids": [
+            "eu_roof_mansard_eave_m"
+          ],
+          "right": "eu_roof_mansard_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "eu_wall_haussmann_gf_l",
+          "mids": [
+            "eu_wall_haussmann_gf_m"
+          ],
+          "right": "eu_wall_haussmann_gf_r"
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m041_prop_mansard_bullseye_1x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "m041_prop_mansard_bullseye_1x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m041_sign_patisserie_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "eu_awning_cafe_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "eu_awning_bistro_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "eu_door_pub_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m041_win_boulangerie_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 5,
+          "y": 5
+        }
+      ],
+      "dualCells": 24,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_11_winebar_fromagerie.png"
+    },
+    {
+      "id": "m041_12_porte_cochere_res",
+      "packId": "m041_eu_paris_haussmann",
+      "packCode": "m041",
+      "region": "eu",
+      "nameKo": "오스만 중정 마차문 고급 저택",
+      "nameEn": "Haussmann Courtyard Carriage-Gate Residence",
+      "category": "residential",
+      "style": "eu_haussmann",
+      "interior": "mansion",
+      "width": 10,
+      "height": 9,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 8,
+          "w": 2,
+          "h": 1,
+          "label": "포르트 코셰르 중정문"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:residential",
+        "pack:m041_eu_paris_haussmann",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "마차문",
+        "포르트코셰르",
+        "오텔파르티퀼리에",
+        "파리저택",
+        "porte-cochere",
+        "courtyard",
+        "hotel-particulier"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "left": "eu_roof_mansard_ridge_l",
+          "mids": [
+            "eu_roof_mansard_ridge_m"
+          ],
+          "right": "eu_roof_mansard_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 10,
+          "left": "eu_roof_mansard_slope_l",
+          "mids": [
+            "eu_roof_mansard_slope_mA",
+            "eu_roof_mansard_slope_mB"
+          ],
+          "right": "eu_roof_mansard_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 10,
+          "left": "eu_roof_mansard_eave_l",
+          "mids": [
+            "eu_roof_mansard_eave_m"
+          ],
+          "right": "eu_roof_mansard_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
+          "left": "eu_wall_haussmann_gf_l",
+          "mids": [
+            "eu_wall_haussmann_gf_m"
+          ],
+          "right": "eu_wall_haussmann_gf_r"
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "m041_prop_mansard_bullseye_1x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "m041_prop_mansard_bullseye_1x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "m041_door_porte_cochere_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 8,
+          "y": 8
+        }
+      ],
+      "dualCells": 38,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_12_porte_cochere_res.png"
+    },
+    {
+      "id": "m041_13_historic_theater",
+      "packId": "m041_eu_paris_haussmann",
+      "packCode": "m041",
+      "region": "eu",
+      "nameKo": "파리 벨에포크 역사 극장",
+      "nameEn": "Historic Parisian Belle Epoque Theater",
+      "category": "cultural",
+      "style": "eu_beauxarts",
+      "interior": "theater",
+      "width": 11,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 9,
+          "w": 2,
+          "h": 1,
+          "label": "극장 중앙 로비"
+        },
+        {
+          "x": 6,
+          "y": 9,
+          "w": 2,
+          "h": 1,
+          "label": "매표소 입구"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:cultural",
+        "pack:m041_eu_paris_haussmann",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "극장",
+        "오페라극장",
+        "벨에포크",
+        "파리문화",
+        "theater",
+        "theatre",
+        "belle-epoque",
+        "paris"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 5,
+          "h": 3,
+          "nw": "eu_deck_zinc_nw",
+          "n": "eu_deck_zinc_n",
+          "ne": "eu_deck_zinc_ne",
+          "w_edge": "eu_deck_zinc_w",
+          "center": [
+            "eu_deck_zinc_cA",
+            "eu_deck_zinc_cB"
+          ],
+          "e_edge": "eu_deck_zinc_e",
+          "sw": "eu_deck_zinc_sw",
+          "s": "eu_deck_zinc_s",
+          "se": "eu_deck_zinc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 3,
+          "left": "eu_roof_mansard_ridge_l",
+          "mids": [
+            "eu_roof_mansard_ridge_m"
+          ],
+          "right": "eu_roof_mansard_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "left": "eu_roof_mansard_eave_l",
+          "mids": [
+            "eu_roof_mansard_eave_m"
+          ],
+          "right": "eu_roof_mansard_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 1,
+          "w": 3,
+          "left": "eu_roof_mansard_ridge_l",
+          "mids": [
+            "eu_roof_mansard_ridge_m"
+          ],
+          "right": "eu_roof_mansard_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 2,
+          "w": 3,
+          "left": "eu_roof_mansard_eave_l",
+          "mids": [
+            "eu_roof_mansard_eave_m"
+          ],
+          "right": "eu_roof_mansard_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 11,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 11,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 11,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 11,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 11,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 11,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 11,
+          "left": "eu_wall_haussmann_gf_l",
+          "mids": [
+            "eu_wall_haussmann_gf_m"
+          ],
+          "right": "eu_wall_haussmann_gf_r"
+        },
+        {
+          "part": "eu_prop_clock_2x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "m041_prop_mansard_bullseye_1x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m041_prop_mansard_bullseye_1x1",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "m041_sign_patisserie_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "m041_sign_patisserie_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "eu_awning_bistro_2x1",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "eu_awning_bistro_2x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "eu_door_haussmann_2x1",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "eu_door_glass_2x1",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 8,
+          "y": 9
+        }
+      ],
+      "dualCells": 50,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_13_historic_theater.png"
+    },
+    {
+      "id": "m041_14_champs_elysees_flagship",
+      "packId": "m041_eu_paris_haussmann",
+      "packCode": "m041",
+      "region": "eu",
+      "nameKo": "샹젤리제 플래그십 백화점·스토어",
+      "nameEn": "Champs-Elysees Luxury Flagship Store",
+      "category": "commercial",
+      "style": "eu_haussmann",
+      "interior": "department",
+      "width": 12,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 9,
+          "w": 2,
+          "h": 1,
+          "label": "좌측 플래그십 입구"
+        },
+        {
+          "x": 7,
+          "y": 9,
+          "w": 2,
+          "h": 1,
+          "label": "우측 플래그십 입구"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m041_eu_paris_haussmann",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "샹젤리제",
+        "플래그십",
+        "백화점",
+        "파리명품거리",
+        "champs-elysees",
+        "flagship",
+        "department-store"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "left": "eu_roof_mansard_ridge_l",
+          "mids": [
+            "eu_roof_mansard_ridge_m"
+          ],
+          "right": "eu_roof_mansard_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "left": "eu_roof_mansard_slope_l",
+          "mids": [
+            "eu_roof_mansard_slope_mA",
+            "eu_roof_mansard_slope_mB"
+          ],
+          "right": "eu_roof_mansard_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 12,
+          "left": "eu_roof_mansard_eave_l",
+          "mids": [
+            "eu_roof_mansard_eave_m"
+          ],
+          "right": "eu_roof_mansard_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mB",
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mB",
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mB",
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 12,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 12,
+          "left": "eu_wall_haussmann_gf_l",
+          "mids": [
+            "eu_wall_haussmann_gf_m"
+          ],
+          "right": "eu_wall_haussmann_gf_r"
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "part": "m041_prop_mansard_bullseye_1x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "eu_prop_skylight_2x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "eu_prop_skylight_2x1",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "m041_prop_mansard_bullseye_1x1",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "eu_awning_cafe_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "eu_awning_cafe_2x1",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "eu_sign_bistro_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "eu_awning_cafe_2x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "eu_awning_cafe_2x1",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "eu_door_glass_2x1",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "eu_door_glass_2x1",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 9,
+          "y": 9
+        }
+      ],
+      "dualCells": 60,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_14_champs_elysees_flagship.png"
+    },
+    {
+      "id": "m041_15_haussmann_office",
+      "packId": "m041_eu_paris_haussmann",
+      "packCode": "m041",
+      "region": "eu",
+      "nameKo": "오페라 오스만 오피스·은행 빌딩",
+      "nameEn": "Haussmann Office & Bank Building",
+      "category": "office",
+      "style": "eu_haussmann",
+      "interior": "office",
+      "width": 10,
+      "height": 10,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 9,
+          "w": 2,
+          "h": 1,
+          "label": "오스만 오피스 로비"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:office",
+        "pack:m041_eu_paris_haussmann",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "오피스",
+        "파리은행",
+        "오페라지구",
+        "오스만빌딩",
+        "office",
+        "bank",
+        "opera",
+        "haussmann"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "left": "eu_roof_mansard_ridge_l",
+          "mids": [
+            "eu_roof_mansard_ridge_m"
+          ],
+          "right": "eu_roof_mansard_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 10,
+          "left": "eu_roof_mansard_slope_l",
+          "mids": [
+            "eu_roof_mansard_slope_mA",
+            "eu_roof_mansard_slope_mB"
+          ],
+          "right": "eu_roof_mansard_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 10,
+          "left": "eu_roof_mansard_eave_l",
+          "mids": [
+            "eu_roof_mansard_eave_m"
+          ],
+          "right": "eu_roof_mansard_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 10,
+          "left": "eu_wall_haussmann_gf_l",
+          "mids": [
+            "eu_wall_haussmann_gf_m"
+          ],
+          "right": "eu_wall_haussmann_gf_r"
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "eu_prop_skylight_2x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 8,
+          "y": 9
+        }
+      ],
+      "dualCells": 46,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_15_haussmann_office.png"
+    },
+    {
+      "id": "m041_16_latin_quarter_walkup",
+      "packId": "m041_eu_paris_haussmann",
+      "packCode": "m041",
+      "region": "eu",
+      "nameKo": "카르티에 라탱 협소 워크업 빌딩",
+      "nameEn": "Narrow Latin Quarter Walkup",
+      "category": "residential",
+      "style": "eu_haussmann",
+      "interior": "apartment",
+      "width": 6,
+      "height": 9,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 1,
+          "h": 1,
+          "label": "라탱 워크업 현관"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m041_eu_paris_haussmann",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "라탱지구",
+        "카르티에라탱",
+        "협소주택",
+        "파리원룸",
+        "latin-quarter",
+        "walkup",
+        "narrow",
+        "paris"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "eu_roof_mansard_ridge_l",
+          "mids": [
+            "eu_roof_mansard_ridge_m"
+          ],
+          "right": "eu_roof_mansard_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "eu_roof_mansard_eave_l",
+          "mids": [
+            "eu_roof_mansard_eave_m"
+          ],
+          "right": "eu_roof_mansard_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
+          "left": "eu_wall_haussmann_gf_l",
+          "mids": [
+            "eu_wall_haussmann_gf_m"
+          ],
+          "right": "eu_wall_haussmann_gf_r"
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "eu_win_shutter",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "eu_win_shutter",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "eu_win_shutter",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_win_shutter",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "eu_awning_cafe_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "eu_door_med_1x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 3,
+          "y": 8
+        }
+      ],
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_16_latin_quarter_walkup.png"
+    },
+    {
+      "id": "m041_17_penthouse_terrace",
+      "packId": "m041_eu_paris_haussmann",
+      "packCode": "m041",
+      "region": "eu",
+      "nameKo": "파리 루프탑 테라스 펜트하우스",
+      "nameEn": "Parisian Rooftop-Terrace Penthouse Block",
+      "category": "residential",
+      "style": "eu_haussmann",
+      "interior": "penthouse",
+      "width": 9,
+      "height": 10,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 9,
+          "w": 2,
+          "h": 1,
+          "label": "펜트하우스 중정문"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:residential",
+        "pack:m041_eu_paris_haussmann",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "루프탑",
+        "펜트하우스",
+        "파리테라스",
+        "오스만레지던스",
+        "penthouse",
+        "rooftop-terrace",
+        "paris"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "h": 3,
+          "nw": "eu_deck_zinc_nw",
+          "n": "eu_deck_zinc_n",
+          "ne": "eu_deck_zinc_ne",
+          "w_edge": "eu_deck_zinc_w",
+          "center": [
+            "eu_deck_zinc_cA",
+            "eu_deck_zinc_cB"
+          ],
+          "e_edge": "eu_deck_zinc_e",
+          "sw": "eu_deck_zinc_sw",
+          "s": "eu_deck_zinc_s",
+          "se": "eu_deck_zinc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 9,
+          "left": "eu_wall_haussmann_gf_l",
+          "mids": [
+            "eu_wall_haussmann_gf_m"
+          ],
+          "right": "eu_wall_haussmann_gf_r"
+        },
+        {
+          "part": "eu_prop_skylight_2x1",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "m041_prop_terrace_parasol_2x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "m041_prop_terrace_parasol_2x1",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "m041_door_porte_cochere_2x1",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 7,
+          "y": 9
+        }
+      ],
+      "dualCells": 36,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_17_penthouse_terrace.png"
+    },
+    {
+      "id": "m041_18_antique_passage",
+      "packId": "m041_eu_paris_haussmann",
+      "packCode": "m041",
+      "region": "eu",
+      "nameKo": "파리 앤티크 파사주 아케이드",
+      "nameEn": "Parisian Antique Covered Arcade Passage",
+      "category": "commercial",
+      "style": "eu_haussmann",
+      "interior": "arcade",
+      "width": 11,
+      "height": 8,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 1,
+          "label": "파사주 중앙 아치"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "pack:m041_eu_paris_haussmann",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "파사주",
+        "앤티크아케이드",
+        "갤러리비비엔",
+        "파리상가",
+        "passage-couvert",
+        "arcade",
+        "antique",
+        "paris"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 3,
+          "left": "eu_roof_mansard_ridge_l",
+          "mids": [
+            "eu_roof_mansard_ridge_m"
+          ],
+          "right": "eu_roof_mansard_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 3,
+          "left": "eu_roof_mansard_eave_l",
+          "mids": [
+            "eu_roof_mansard_eave_m"
+          ],
+          "right": "eu_roof_mansard_eave_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "eu_deck_zinc_nw",
+          "n": "eu_deck_zinc_n",
+          "ne": "eu_deck_zinc_ne",
+          "w_edge": "eu_deck_zinc_w",
+          "center": [
+            "eu_deck_zinc_cA",
+            "eu_deck_zinc_cB"
+          ],
+          "e_edge": "eu_deck_zinc_e",
+          "sw": "eu_deck_zinc_sw",
+          "s": "eu_deck_zinc_s",
+          "se": "eu_deck_zinc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 0,
+          "w": 3,
+          "left": "eu_roof_mansard_ridge_l",
+          "mids": [
+            "eu_roof_mansard_ridge_m"
+          ],
+          "right": "eu_roof_mansard_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 1,
+          "w": 3,
+          "left": "eu_roof_mansard_eave_l",
+          "mids": [
+            "eu_roof_mansard_eave_m"
+          ],
+          "right": "eu_roof_mansard_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 11,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 11,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 11,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 11,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 11,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 11,
+          "left": "eu_wall_haussmann_gf_l",
+          "mids": [
+            "eu_wall_haussmann_gf_m"
+          ],
+          "right": "eu_wall_haussmann_gf_r"
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_skylight_2x1",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_skylight_2x1",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "part": "m041_prop_mansard_bullseye_1x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "m041_prop_mansard_bullseye_1x1",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "eu_awning_cafe_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_sign_bistro_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "eu_awning_gelato_2x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m041_door_porte_cochere_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "m041_win_boulangerie_2x1",
+          "x": 8,
+          "y": 7
+        }
+      ],
+      "dualCells": 38,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_18_antique_passage.png"
+    },
+    {
+      "id": "m041_19_twin_mansard_corner",
+      "packId": "m041_eu_paris_haussmann",
+      "packCode": "m041",
+      "region": "eu",
+      "nameKo": "파리 트윈 망사르드 코너 블록",
+      "nameEn": "Twin-Mansard Parisian Corner Block",
+      "category": "mixed",
+      "style": "eu_haussmann",
+      "interior": "apartment",
+      "width": 12,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 9,
+          "w": 2,
+          "h": 1,
+          "label": "좌측 오스만 입구"
+        },
+        {
+          "x": 8,
+          "y": 9,
+          "w": 2,
+          "h": 1,
+          "label": "우측 브라세리 입구"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:mixed",
+        "pack:m041_eu_paris_haussmann",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "트윈망사르드",
+        "코너블록",
+        "파리주상복합",
+        "오스만거리",
+        "twin-mansard",
+        "corner-block",
+        "mixed-use"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "eu_roof_mansard_ridge_l",
+          "mids": [
+            "eu_roof_mansard_ridge_m"
+          ],
+          "right": "eu_roof_mansard_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "eu_roof_mansard_slope_l",
+          "mids": [
+            "eu_roof_mansard_slope_mA",
+            "eu_roof_mansard_slope_mB"
+          ],
+          "right": "eu_roof_mansard_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "eu_roof_mansard_eave_l",
+          "mids": [
+            "eu_roof_mansard_eave_m"
+          ],
+          "right": "eu_roof_mansard_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 6,
+          "left": "eu_wall_haussmann_gf_l",
+          "mids": [
+            "eu_wall_haussmann_gf_m"
+          ],
+          "right": "eu_wall_haussmann_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 1,
+          "w": 6,
+          "left": "eu_roof_mansard_ridge_l",
+          "mids": [
+            "eu_roof_mansard_ridge_m"
+          ],
+          "right": "eu_roof_mansard_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 2,
+          "w": 6,
+          "left": "eu_roof_mansard_slope_l",
+          "mids": [
+            "eu_roof_mansard_slope_mA",
+            "eu_roof_mansard_slope_mB"
+          ],
+          "right": "eu_roof_mansard_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 3,
+          "w": 6,
+          "left": "eu_roof_mansard_eave_l",
+          "mids": [
+            "eu_roof_mansard_eave_m"
+          ],
+          "right": "eu_roof_mansard_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 6,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 6,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mB",
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 6,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 6,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mB",
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 8,
+          "w": 6,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 9,
+          "w": 6,
+          "left": "eu_wall_ochre_gf_l",
+          "mids": [
+            "eu_wall_ochre_gf_m"
+          ],
+          "right": "eu_wall_ochre_gf_r"
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "m041_prop_mansard_bullseye_1x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "m041_prop_mansard_bullseye_1x1",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "eu_win_shutter",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "eu_win_shutter",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "eu_win_shutter",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "eu_awning_cafe_2x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "m041_sign_patisserie_2x1",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "eu_door_haussmann_2x1",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "eu_door_pub_2x1",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 10,
+          "y": 9
+        }
+      ],
+      "dualCells": 47,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_19_twin_mansard_corner.png"
+    },
+    {
+      "id": "m041_20_palace_hotel_landmark",
+      "packId": "m041_eu_paris_haussmann",
+      "packCode": "m041",
+      "region": "eu",
+      "nameKo": "파리 방돔 랜드마크 팔라스 호텔",
+      "nameEn": "Grand Parisian Landmark Palace-Hotel",
+      "category": "commercial",
+      "style": "eu_beauxarts",
+      "interior": "palace_hotel",
+      "width": 13,
+      "height": 12,
+      "tier": "xlarge",
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 11,
+          "w": 2,
+          "h": 1,
+          "label": "팔라스 호텔 정문"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:xlarge",
+        "xlarge",
+        "cat:commercial",
+        "pack:m041_eu_paris_haussmann",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "팔라스호텔",
+        "방돔광장",
+        "파리랜드마크",
+        "최고급호텔",
+        "palace-hotel",
+        "vendome",
+        "landmark",
+        "paris"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 0,
+          "w": 5,
+          "h": 3,
+          "nw": "eu_deck_zinc_nw",
+          "n": "eu_deck_zinc_n",
+          "ne": "eu_deck_zinc_ne",
+          "w_edge": "eu_deck_zinc_w",
+          "center": [
+            "eu_deck_zinc_cA",
+            "eu_deck_zinc_cB"
+          ],
+          "e_edge": "eu_deck_zinc_e",
+          "sw": "eu_deck_zinc_sw",
+          "s": "eu_deck_zinc_s",
+          "se": "eu_deck_zinc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "left": "eu_roof_mansard_ridge_l",
+          "mids": [
+            "eu_roof_mansard_ridge_m"
+          ],
+          "right": "eu_roof_mansard_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "eu_roof_mansard_slope_l",
+          "mids": [
+            "eu_roof_mansard_slope_mA",
+            "eu_roof_mansard_slope_mB"
+          ],
+          "right": "eu_roof_mansard_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "eu_roof_mansard_eave_l",
+          "mids": [
+            "eu_roof_mansard_eave_m"
+          ],
+          "right": "eu_roof_mansard_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 1,
+          "w": 4,
+          "left": "eu_roof_mansard_ridge_l",
+          "mids": [
+            "eu_roof_mansard_ridge_m"
+          ],
+          "right": "eu_roof_mansard_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 2,
+          "w": 4,
+          "left": "eu_roof_mansard_slope_l",
+          "mids": [
+            "eu_roof_mansard_slope_mA",
+            "eu_roof_mansard_slope_mB"
+          ],
+          "right": "eu_roof_mansard_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 3,
+          "w": 4,
+          "left": "eu_roof_mansard_eave_l",
+          "mids": [
+            "eu_roof_mansard_eave_m"
+          ],
+          "right": "eu_roof_mansard_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 5,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 5,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 5,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 5,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 5,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 5,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
+          "w": 5,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 10,
+          "w": 5,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 11,
+          "w": 5,
+          "left": "eu_wall_haussmann_gf_l",
+          "mids": [
+            "eu_wall_haussmann_gf_m"
+          ],
+          "right": "eu_wall_haussmann_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 4,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 4,
+          "left": "eu_wall_haussmann_gf_l",
+          "mids": [
+            "eu_wall_haussmann_gf_m"
+          ],
+          "right": "eu_wall_haussmann_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 4,
+          "w": 4,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 5,
+          "w": 4,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 6,
+          "w": 4,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 7,
+          "w": 4,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 8,
+          "w": 4,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 9,
+          "w": 4,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 10,
+          "w": 4,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 11,
+          "w": 4,
+          "left": "eu_wall_haussmann_gf_l",
+          "mids": [
+            "eu_wall_haussmann_gf_m"
+          ],
+          "right": "eu_wall_haussmann_gf_r"
+        },
+        {
+          "part": "eu_prop_cupola_2x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 11,
+          "y": 1
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m041_prop_mansard_bullseye_1x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "m041_prop_mansard_bullseye_1x1",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 11,
+          "y": 2
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "m041_prop_balcony_2x1",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 11,
+          "y": 9
+        },
+        {
+          "part": "eu_awning_bistro_2x1",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 3,
+          "y": 10
+        },
+        {
+          "part": "m041_sign_patisserie_2x1",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 8,
+          "y": 10
+        },
+        {
+          "part": "eu_awning_bistro_2x1",
+          "x": 10,
+          "y": 10
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 3,
+          "y": 11
+        },
+        {
+          "part": "m041_door_porte_cochere_2x1",
+          "x": 5,
+          "y": 11
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 8,
+          "y": 11
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 10,
+          "y": 11
+        }
+      ],
+      "dualCells": 75,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_20_palace_hotel_landmark.png"
+    }
+  ]
+}

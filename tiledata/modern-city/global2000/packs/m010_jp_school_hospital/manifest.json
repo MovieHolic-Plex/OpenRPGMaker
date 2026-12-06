@@ -1,0 +1,7017 @@
+{
+  "packId": "m010_jp_school_hospital",
+  "packCode": "m010",
+  "region": "jp",
+  "title": "일본 학교·병원·관공서 20종",
+  "count": 20,
+  "uniqueTilesInPack": 236,
+  "buildings": [
+    {
+      "id": "m010_jp_high_school_block",
+      "packId": "m010_jp_school_hospital",
+      "packCode": "m010",
+      "region": "jp",
+      "nameKo": "일본 고등학교 본관",
+      "nameEn": "Classic Japanese 3F High School Block",
+      "category": "education",
+      "style": "jp_school",
+      "interior": "school",
+      "width": 16,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 11,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:education",
+        "pack:m010_jp_school_hospital",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "학교",
+        "고등학교",
+        "교사",
+        "본관",
+        "옥상",
+        "시계",
+        "school",
+        "high-school",
+        "classroom",
+        "anime-school",
+        "civic"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 16,
+          "h": 3,
+          "nw": "jp_deck_conc_nw",
+          "n": "jp_deck_conc_n",
+          "ne": "jp_deck_conc_ne",
+          "w_edge": "jp_deck_conc_w",
+          "center": [
+            "jp_deck_conc_cA",
+            "jp_deck_conc_cB"
+          ],
+          "e_edge": "jp_deck_conc_e",
+          "sw": "jp_deck_conc_sw",
+          "s": "jp_deck_conc_s",
+          "se": "jp_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 16,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 16,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 16,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 16,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 16,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "jp_prop_penthouse_2x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_tank",
+          "x": 13,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 11,
+          "y": 1
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 12,
+          "y": 1
+        },
+        {
+          "part": "jp_prop_solar_2x1",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_solar_2x1",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "m010_prop_rooftop_fence_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m010_prop_rooftop_fence_2x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "m010_prop_rooftop_fence_2x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "m010_prop_rooftop_fence_2x1",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "m010_prop_rooftop_fence_2x1",
+          "x": 11,
+          "y": 2
+        },
+        {
+          "part": "m010_prop_rooftop_fence_2x1",
+          "x": 13,
+          "y": 2
+        },
+        {
+          "part": "m010_prop_school_clock_2x1",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 12,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 13,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 14,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 12,
+          "y": 4
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 13,
+          "y": 4
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 14,
+          "y": 4
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 13,
+          "y": 5
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 14,
+          "y": 5
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 13,
+          "y": 6
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 14,
+          "y": 6
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 13,
+          "y": 7
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 14,
+          "y": 7
+        },
+        {
+          "part": "m010_door_school_genkan_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "m010_door_school_genkan_2x1",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "jp_prop_vending_1x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "jp_prop_vending_1x1",
+          "x": 8,
+          "y": 7
+        }
+      ],
+      "dualCells": 83,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_high_school_block.png"
+    },
+    {
+      "id": "m010_jp_school_gym",
+      "packId": "m010_jp_school_hospital",
+      "packCode": "m010",
+      "region": "jp",
+      "nameKo": "학교 체육관",
+      "nameEn": "Japanese School Gymnasium Hall",
+      "category": "education",
+      "style": "jp_school",
+      "interior": "gym",
+      "width": 14,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 6,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 11,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:education",
+        "pack:m010_jp_school_hospital",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "학교",
+        "체육관",
+        "강당",
+        "school",
+        "gymnasium",
+        "sports-hall",
+        "taiikukan"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 14,
+          "left": "gl_roof_steel_ridge_l",
+          "mids": [
+            "gl_roof_steel_ridge_m"
+          ],
+          "right": "gl_roof_steel_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 14,
+          "left": "gl_roof_steel_slope_l",
+          "mids": [
+            "gl_roof_steel_slope_mA",
+            "gl_roof_steel_slope_mB"
+          ],
+          "right": "gl_roof_steel_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 14,
+          "left": "gl_roof_steel_eave_l",
+          "mids": [
+            "gl_roof_steel_eave_m"
+          ],
+          "right": "gl_roof_steel_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 14,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA",
+            "jp_wall_stucco_mB"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 14,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA",
+            "jp_wall_stucco_mB"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 14,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA",
+            "jp_wall_stucco_mB"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 14,
+          "left": "jp_wall_stucco_gf_l",
+          "mids": [
+            "jp_wall_stucco_gf_m"
+          ],
+          "right": "jp_wall_stucco_gf_r"
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 12,
+          "y": 3
+        },
+        {
+          "part": "m010_prop_school_clock_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 12,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "m010_door_school_genkan_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "jp_door_shutter_2x1",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "jp_prop_vending_1x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 1,
+          "y": 6
+        }
+      ],
+      "dualCells": 30,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_school_gym.png"
+    },
+    {
+      "id": "m010_jp_school_clubhouse",
+      "packId": "m010_jp_school_hospital",
+      "packCode": "m010",
+      "region": "jp",
+      "nameKo": "학교 동아리 별관",
+      "nameEn": "School Clubroom Annex (Bukatsu-tou)",
+      "category": "education",
+      "style": "jp_school",
+      "interior": "school",
+      "width": 10,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:education",
+        "pack:m010_jp_school_hospital",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "학교",
+        "동아리",
+        "부실",
+        "별관",
+        "school",
+        "clubhouse",
+        "clubroom",
+        "bukatsu"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "h": 2,
+          "nw": "jp_deck_metal_nw",
+          "n": "jp_deck_metal_n",
+          "ne": "jp_deck_metal_ne",
+          "w_edge": "jp_deck_metal_w",
+          "center": [
+            "jp_deck_metal_cA",
+            "jp_deck_metal_cB"
+          ],
+          "e_edge": "jp_deck_metal_e",
+          "sw": "jp_deck_metal_sw",
+          "s": "jp_deck_metal_s",
+          "se": "jp_deck_metal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 10,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "jp_wall_tile_gf_l",
+          "mids": [
+            "jp_wall_tile_gf_m"
+          ],
+          "right": "jp_wall_tile_gf_r"
+        },
+        {
+          "part": "jp_prop_tank",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "m010_prop_rooftop_fence_2x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "m010_prop_rooftop_fence_2x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "jp_win_balc",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_win_balc",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jp_win_balc",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jp_win_balc",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "jp_win_balc",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "jp_win_balc",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "jp_sign_horiz_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m010_door_school_genkan_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jp_door_apt_1x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "jp_prop_vending_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_prop_vending_1x1",
+          "x": 2,
+          "y": 5
+        }
+      ],
+      "dualCells": 34,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_school_clubhouse.png"
+    },
+    {
+      "id": "m010_jp_kindergarten",
+      "packId": "m010_jp_school_hospital",
+      "packCode": "m010",
+      "region": "jp",
+      "nameKo": "일본 유치원",
+      "nameEn": "Japanese Kindergarten (Youchien)",
+      "category": "education",
+      "style": "jp_school",
+      "interior": "school",
+      "width": 12,
+      "height": 6,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:education",
+        "pack:m010_jp_school_hospital",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "유치원",
+        "보육원",
+        "어린이집",
+        "학교",
+        "kindergarten",
+        "preschool",
+        "youchien",
+        "education"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "left": "gl_roof_terra_ridge_l",
+          "mids": [
+            "gl_roof_terra_ridge_m"
+          ],
+          "right": "gl_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "left": "gl_roof_terra_slope_l",
+          "mids": [
+            "gl_roof_terra_slope_mA",
+            "gl_roof_terra_slope_mB"
+          ],
+          "right": "gl_roof_terra_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 12,
+          "left": "gl_roof_terra_eave_l",
+          "mids": [
+            "gl_roof_terra_eave_m"
+          ],
+          "right": "gl_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA",
+            "jp_wall_stucco_mB"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA",
+            "jp_wall_stucco_mB"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "jp_wall_stucco_gf_l",
+          "mids": [
+            "jp_wall_stucco_gf_m"
+          ],
+          "right": "jp_wall_stucco_gf_r"
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "m010_prop_school_clock_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jp_awning_red_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_awning_green_2x1",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "jp_sign_horiz_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m010_door_school_genkan_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 9,
+          "y": 5
+        }
+      ],
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_kindergarten.png"
+    },
+    {
+      "id": "m010_jp_cram_school",
+      "packId": "m010_jp_school_hospital",
+      "packCode": "m010",
+      "region": "jp",
+      "nameKo": "일본 입시 학원",
+      "nameEn": "Cram School Building (Juku)",
+      "category": "education",
+      "style": "jp_commercial",
+      "interior": "school",
+      "width": 8,
+      "height": 9,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:education",
+        "pack:m010_jp_school_hospital",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "학원",
+        "입시학원",
+        "주쿠",
+        "교육",
+        "cram-school",
+        "juku",
+        "academy",
+        "education"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 2,
+          "nw": "jp_deck_conc_nw",
+          "n": "jp_deck_conc_n",
+          "ne": "jp_deck_conc_ne",
+          "w_edge": "jp_deck_conc_w",
+          "center": [
+            "jp_deck_conc_cA",
+            "jp_deck_conc_cB"
+          ],
+          "e_edge": "jp_deck_conc_e",
+          "sw": "jp_deck_conc_sw",
+          "s": "jp_deck_conc_s",
+          "se": "jp_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
+          "left": "jp_wall_tile_gf_l",
+          "mids": [
+            "jp_wall_tile_gf_m"
+          ],
+          "right": "jp_wall_tile_gf_r"
+        },
+        {
+          "part": "jp_prop_billboard_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_antenna",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "jp_sign_neon_v2_1x2",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "jp_sign_neon_v_1x2",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "jp_sign_horiz_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "jp_sign_horiz_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "jp_prop_vending_1x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "jp_door_konbini_2x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 5,
+          "y": 8
+        }
+      ],
+      "dualCells": 42,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_cram_school.png"
+    },
+    {
+      "id": "m010_jp_univ_science_lab",
+      "packId": "m010_jp_school_hospital",
+      "packCode": "m010",
+      "region": "jp",
+      "nameKo": "대학교 이공학 연구동",
+      "nameEn": "University Science & Engineering Lab",
+      "category": "education",
+      "style": "jp_modern",
+      "interior": "lab",
+      "width": 14,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 6,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 11,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:education",
+        "pack:m010_jp_school_hospital",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "대학교",
+        "연구동",
+        "실험실",
+        "과학관",
+        "university",
+        "science-lab",
+        "laboratory",
+        "campus"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 5,
+          "w": 14,
+          "h": 2,
+          "nw": "jp_deck_conc_nw",
+          "n": "jp_deck_conc_n",
+          "ne": "jp_deck_conc_ne",
+          "w_edge": "jp_deck_conc_w",
+          "center": [
+            "jp_deck_conc_cA",
+            "jp_deck_conc_cB"
+          ],
+          "e_edge": "jp_deck_conc_e",
+          "sw": "jp_deck_conc_sw",
+          "s": "jp_deck_conc_s",
+          "se": "jp_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 14,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 14,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 14,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "h": 2,
+          "nw": "jp_deck_metal_nw",
+          "n": "jp_deck_metal_n",
+          "ne": "jp_deck_metal_ne",
+          "w_edge": "jp_deck_metal_w",
+          "center": [
+            "jp_deck_metal_cA",
+            "jp_deck_metal_cB"
+          ],
+          "e_edge": "jp_deck_metal_e",
+          "sw": "jp_deck_metal_sw",
+          "s": "jp_deck_metal_s",
+          "se": "jp_deck_metal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 10,
+          "left": "jp_wall_glass_l",
+          "mids": [
+            "jp_wall_glass_mA",
+            "jp_wall_glass_mB"
+          ],
+          "right": "jp_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "jp_wall_glass_l",
+          "mids": [
+            "jp_wall_glass_mA",
+            "jp_wall_glass_mB"
+          ],
+          "right": "jp_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "jp_wall_glass_l",
+          "mids": [
+            "jp_wall_glass_mA",
+            "jp_wall_glass_mB"
+          ],
+          "right": "jp_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "jp_wall_glass_l",
+          "mids": [
+            "jp_wall_glass_mA",
+            "jp_wall_glass_mB"
+          ],
+          "right": "jp_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "jp_wall_glass_l",
+          "mids": [
+            "jp_wall_glass_mA",
+            "jp_wall_glass_mB"
+          ],
+          "right": "jp_wall_glass_r"
+        },
+        {
+          "part": "gl_prop_cooling_tower_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_sat_dish",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_antenna",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_solar_2x1",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 12,
+          "y": 7
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "jp_door_shutter_2x1",
+          "x": 11,
+          "y": 9
+        },
+        {
+          "part": "jp_prop_vending_1x1",
+          "x": 4,
+          "y": 9
+        }
+      ],
+      "dualCells": 75,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_univ_science_lab.png"
+    },
+    {
+      "id": "m010_jp_univ_lecture_hall",
+      "packId": "m010_jp_school_hospital",
+      "packCode": "m010",
+      "region": "jp",
+      "nameKo": "대학교 대강당",
+      "nameEn": "University Lecture Hall (Koudou)",
+      "category": "education",
+      "style": "jp_classic",
+      "interior": "auditorium",
+      "width": 14,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:education",
+        "pack:m010_jp_school_hospital",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "대학교",
+        "강당",
+        "강의동",
+        "캠퍼스",
+        "university",
+        "lecture-hall",
+        "auditorium",
+        "koudou"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 14,
+          "left": "jp_roof_copper_ridge_l",
+          "mids": [
+            "jp_roof_copper_ridge_m"
+          ],
+          "right": "jp_roof_copper_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 14,
+          "left": "jp_roof_copper_slope_l",
+          "mids": [
+            "jp_roof_copper_slope_mA",
+            "jp_roof_copper_slope_mB"
+          ],
+          "right": "jp_roof_copper_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 14,
+          "left": "jp_roof_copper_eave_l",
+          "mids": [
+            "jp_roof_copper_eave_m"
+          ],
+          "right": "jp_roof_copper_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 14,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 14,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 14,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 14,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 14,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "m010_prop_school_clock_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 12,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 12,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 12,
+          "y": 7
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 8,
+          "y": 7
+        }
+      ],
+      "dualCells": 36,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_univ_lecture_hall.png"
+    },
+    {
+      "id": "m010_jp_univ_brick_library",
+      "packId": "m010_jp_school_hospital",
+      "packCode": "m010",
+      "region": "jp",
+      "nameKo": "대학교 적벽돌 도서관",
+      "nameEn": "Meiji Brick University Library",
+      "category": "education",
+      "style": "jp_brick",
+      "interior": "library",
+      "width": 12,
+      "height": 8,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:education",
+        "pack:m010_jp_school_hospital",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "대학교",
+        "도서관",
+        "적벽돌",
+        "메이지",
+        "university",
+        "library",
+        "brick",
+        "akarenga"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "left": "jp_roof_kawara_ridge_l",
+          "mids": [
+            "jp_roof_kawara_ridge_m"
+          ],
+          "right": "jp_roof_kawara_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "left": "jp_roof_kawara_slope_l",
+          "mids": [
+            "jp_roof_kawara_slope_mA",
+            "jp_roof_kawara_slope_mB"
+          ],
+          "right": "jp_roof_kawara_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 12,
+          "left": "jp_roof_kawara_eave_l",
+          "mids": [
+            "jp_roof_kawara_eave_m"
+          ],
+          "right": "jp_roof_kawara_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "left": "jp_wall_brick_l",
+          "mids": [
+            "jp_wall_brick_mA",
+            "jp_wall_brick_mB"
+          ],
+          "right": "jp_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "jp_wall_brick_l",
+          "mids": [
+            "jp_wall_brick_mA",
+            "jp_wall_brick_mB"
+          ],
+          "right": "jp_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "jp_wall_brick_l",
+          "mids": [
+            "jp_wall_brick_mA",
+            "jp_wall_brick_mB"
+          ],
+          "right": "jp_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "jp_wall_brick_l",
+          "mids": [
+            "jp_wall_brick_mA",
+            "jp_wall_brick_mB"
+          ],
+          "right": "jp_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "left": "jp_wall_brick_gf_l",
+          "mids": [
+            "jp_wall_brick_gf_m"
+          ],
+          "right": "jp_wall_brick_gf_r"
+        },
+        {
+          "part": "m010_prop_school_clock_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 5,
+          "y": 7
+        }
+      ],
+      "dualCells": 34,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_univ_brick_library.png"
+    },
+    {
+      "id": "m010_jp_ward_office",
+      "packId": "m010_jp_school_hospital",
+      "packCode": "m010",
+      "region": "jp",
+      "nameKo": "일본 구청 (쿠야쿠쇼)",
+      "nameEn": "Japanese City Ward Office (Kuyakusho)",
+      "category": "civic",
+      "style": "jp_civic",
+      "interior": "office",
+      "width": 14,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "pack:m010_jp_school_hospital",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "구청",
+        "관공서",
+        "쿠야쿠쇼",
+        "행정",
+        "ward-office",
+        "kuyakusho",
+        "civic",
+        "municipal"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 14,
+          "h": 3,
+          "nw": "jp_deck_conc_nw",
+          "n": "jp_deck_conc_n",
+          "ne": "jp_deck_conc_ne",
+          "w_edge": "jp_deck_conc_w",
+          "center": [
+            "jp_deck_conc_cA",
+            "jp_deck_conc_cB"
+          ],
+          "e_edge": "jp_deck_conc_e",
+          "sw": "jp_deck_conc_sw",
+          "s": "jp_deck_conc_s",
+          "se": "jp_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 14,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 14,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 14,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 14,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 14,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 14,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 14,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "jp_prop_penthouse_2x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_solar_2x1",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_solar_2x1",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_antenna",
+          "x": 12,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 11,
+          "y": 1
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 12,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 12,
+          "y": 4
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 12,
+          "y": 7
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "part": "jp_sign_horiz_2x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 11,
+          "y": 9
+        }
+      ],
+      "dualCells": 85,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_ward_office.png"
+    },
+    {
+      "id": "m010_jp_city_hall",
+      "packId": "m010_jp_school_hospital",
+      "packCode": "m010",
+      "region": "jp",
+      "nameKo": "일본 시청사 본관",
+      "nameEn": "Municipal City Hall (Shiyakusho)",
+      "category": "civic",
+      "style": "jp_civic",
+      "interior": "office",
+      "width": 16,
+      "height": 12,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 11,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 11,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:civic",
+        "pack:m010_jp_school_hospital",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "시청",
+        "시청사",
+        "관공서",
+        "시야쿠쇼",
+        "city-hall",
+        "shiyakusho",
+        "civic",
+        "municipal",
+        "landmark"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 6,
+          "w": 16,
+          "h": 2,
+          "nw": "jp_deck_garden_nw",
+          "n": "jp_deck_garden_n",
+          "ne": "jp_deck_garden_ne",
+          "w_edge": "jp_deck_garden_w",
+          "center": [
+            "jp_deck_garden_cA",
+            "jp_deck_garden_cB"
+          ],
+          "e_edge": "jp_deck_garden_e",
+          "sw": "jp_deck_garden_sw",
+          "s": "jp_deck_garden_s",
+          "se": "jp_deck_garden_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 16,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 16,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 16,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 16,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 0,
+          "w": 8,
+          "h": 3,
+          "nw": "jp_deck_conc_nw",
+          "n": "jp_deck_conc_n",
+          "ne": "jp_deck_conc_ne",
+          "w_edge": "jp_deck_conc_w",
+          "center": [
+            "jp_deck_conc_cA",
+            "jp_deck_conc_cB"
+          ],
+          "e_edge": "jp_deck_conc_e",
+          "sw": "jp_deck_conc_sw",
+          "s": "jp_deck_conc_s",
+          "se": "jp_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 8,
+          "left": "jp_wall_glass_l",
+          "mids": [
+            "jp_wall_glass_mA",
+            "jp_wall_glass_mB"
+          ],
+          "right": "jp_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 8,
+          "left": "jp_wall_glass_l",
+          "mids": [
+            "jp_wall_glass_mA",
+            "jp_wall_glass_mB"
+          ],
+          "right": "jp_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 8,
+          "left": "jp_wall_glass_l",
+          "mids": [
+            "jp_wall_glass_mA",
+            "jp_wall_glass_mB"
+          ],
+          "right": "jp_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 8,
+          "left": "jp_wall_glass_l",
+          "mids": [
+            "jp_wall_glass_mA",
+            "jp_wall_glass_mB"
+          ],
+          "right": "jp_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 8,
+          "left": "jp_wall_glass_l",
+          "mids": [
+            "jp_wall_glass_mA",
+            "jp_wall_glass_mB"
+          ],
+          "right": "jp_wall_glass_r"
+        },
+        {
+          "part": "jp_prop_penthouse_2x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_sat_dish",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_antenna",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "m010_prop_school_clock_2x1",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 13,
+          "y": 8
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 14,
+          "y": 8
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 11,
+          "y": 9
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 12,
+          "y": 9
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 13,
+          "y": 9
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 14,
+          "y": 9
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 2,
+          "y": 10
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 3,
+          "y": 10
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 11,
+          "y": 10
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 12,
+          "y": 10
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 13,
+          "y": 10
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 14,
+          "y": 10
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 5,
+          "y": 11
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 9,
+          "y": 11
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 13,
+          "y": 11
+        }
+      ],
+      "dualCells": 81,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_city_hall.png"
+    },
+    {
+      "id": "m010_jp_courthouse",
+      "packId": "m010_jp_school_hospital",
+      "packCode": "m010",
+      "region": "jp",
+      "nameKo": "지방재판소",
+      "nameEn": "Prefectural Courthouse (Saibansho)",
+      "category": "civic",
+      "style": "jp_civic",
+      "interior": "court",
+      "width": 14,
+      "height": 9,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 6,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:civic",
+        "pack:m010_jp_school_hospital",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "법원",
+        "재판소",
+        "관공서",
+        "사법",
+        "courthouse",
+        "saibansho",
+        "court",
+        "civic"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 14,
+          "h": 3,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ],
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 14,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 14,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 14,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 14,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 14,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 14,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 12,
+          "y": 1
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 12,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 12,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 12,
+          "y": 7
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 6,
+          "y": 8
+        }
+      ],
+      "dualCells": 48,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_courthouse.png"
+    },
+    {
+      "id": "m010_jp_general_hospital",
+      "packId": "m010_jp_school_hospital",
+      "packCode": "m010",
+      "region": "jp",
+      "nameKo": "종합병원 본관",
+      "nameEn": "General Hospital Tower with Helipad",
+      "category": "medical",
+      "style": "jp_medical",
+      "interior": "hospital",
+      "width": 16,
+      "height": 13,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 12,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 12,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:medical",
+        "pack:m010_jp_school_hospital",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "병원",
+        "종합병원",
+        "응급실",
+        "헬리패드",
+        "의료",
+        "hospital",
+        "general-hospital",
+        "helipad",
+        "emergency",
+        "medical"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 8,
+          "w": 16,
+          "h": 2,
+          "nw": "jp_deck_conc_nw",
+          "n": "jp_deck_conc_n",
+          "ne": "jp_deck_conc_ne",
+          "w_edge": "jp_deck_conc_w",
+          "center": [
+            "jp_deck_conc_cA",
+            "jp_deck_conc_cB"
+          ],
+          "e_edge": "jp_deck_conc_e",
+          "sw": "jp_deck_conc_sw",
+          "s": "jp_deck_conc_s",
+          "se": "jp_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 16,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 16,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 16,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 12,
+          "h": 3,
+          "nw": "jp_deck_conc_nw",
+          "n": "jp_deck_conc_n",
+          "ne": "jp_deck_conc_ne",
+          "w_edge": "jp_deck_conc_w",
+          "center": [
+            "jp_deck_conc_cA",
+            "jp_deck_conc_cB"
+          ],
+          "e_edge": "jp_deck_conc_e",
+          "sw": "jp_deck_conc_sw",
+          "s": "jp_deck_conc_s",
+          "se": "jp_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 8,
+          "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 9,
+          "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "part": "gl_prop_helipad_3x3",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_penthouse_2x2",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 11,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_antenna",
+          "x": 12,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_tank",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "part": "gl_sign_hospital_1x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "gl_sign_hospital_1x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 12,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 12,
+          "y": 4
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 12,
+          "y": 7
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 2,
+          "y": 10
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 3,
+          "y": 10
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 10,
+          "y": 10
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 11,
+          "y": 10
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 12,
+          "y": 10
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 13,
+          "y": 10
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 14,
+          "y": 10
+        },
+        {
+          "part": "m010_sign_clinic_cross_2x1",
+          "x": 7,
+          "y": 10
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 2,
+          "y": 11
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 4,
+          "y": 11
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 5,
+          "y": 11
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 10,
+          "y": 11
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 11,
+          "y": 11
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 13,
+          "y": 11
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 14,
+          "y": 11
+        },
+        {
+          "part": "gl_sign_hospital_1x1",
+          "x": 3,
+          "y": 11
+        },
+        {
+          "part": "gl_sign_hospital_1x1",
+          "x": 12,
+          "y": 11
+        },
+        {
+          "part": "m010_door_emergency_2x1",
+          "x": 2,
+          "y": 12
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 7,
+          "y": 12
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 11,
+          "y": 12
+        },
+        {
+          "part": "jp_prop_vending_1x1",
+          "x": 14,
+          "y": 12
+        }
+      ],
+      "dualCells": 105,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_general_hospital.png"
+    },
+    {
+      "id": "m010_jp_dental_clinic",
+      "packId": "m010_jp_school_hospital",
+      "packCode": "m010",
+      "region": "jp",
+      "nameKo": "동네 치과 의원",
+      "nameEn": "Neighborhood Dental Clinic (Shika)",
+      "category": "medical",
+      "style": "jp_medical",
+      "interior": "clinic",
+      "width": 7,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:medical",
+        "pack:m010_jp_school_hospital",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "치과",
+        "의원",
+        "병원",
+        "클리닉",
+        "dental",
+        "clinic",
+        "shika",
+        "medical"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "jp_deck_conc_nw",
+          "n": "jp_deck_conc_n",
+          "ne": "jp_deck_conc_ne",
+          "w_edge": "jp_deck_conc_w",
+          "center": [
+            "jp_deck_conc_cA",
+            "jp_deck_conc_cB"
+          ],
+          "e_edge": "jp_deck_conc_e",
+          "sw": "jp_deck_conc_sw",
+          "s": "jp_deck_conc_s",
+          "se": "jp_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_tank",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m010_sign_clinic_cross_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jp_door_konbini_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 4,
+          "y": 5
+        }
+      ],
+      "dualCells": 19,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_dental_clinic.png"
+    },
+    {
+      "id": "m010_jp_internal_clinic",
+      "packId": "m010_jp_school_hospital",
+      "packCode": "m010",
+      "region": "jp",
+      "nameKo": "내과 의원",
+      "nameEn": "Internal Medicine Clinic (Naika)",
+      "category": "medical",
+      "style": "jp_medical",
+      "interior": "clinic",
+      "width": 8,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:medical",
+        "pack:m010_jp_school_hospital",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "내과",
+        "의원",
+        "동네병원",
+        "클리닉",
+        "clinic",
+        "internal-medicine",
+        "naika",
+        "medical"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "jp_roof_blue_ridge_l",
+          "mids": [
+            "jp_roof_blue_ridge_m"
+          ],
+          "right": "jp_roof_blue_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "jp_roof_blue_slope_l",
+          "mids": [
+            "jp_roof_blue_slope_mA",
+            "jp_roof_blue_slope_mB"
+          ],
+          "right": "jp_roof_blue_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "jp_roof_blue_eave_l",
+          "mids": [
+            "jp_roof_blue_eave_m"
+          ],
+          "right": "jp_roof_blue_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA",
+            "jp_wall_stucco_mB"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA",
+            "jp_wall_stucco_mB"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA",
+            "jp_wall_stucco_mB"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "jp_wall_stucco_gf_l",
+          "mids": [
+            "jp_wall_stucco_gf_m"
+          ],
+          "right": "jp_wall_stucco_gf_r"
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "gl_sign_hospital_1x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "m010_sign_clinic_cross_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "jp_prop_vending_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_door_konbini_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 5,
+          "y": 6
+        }
+      ],
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_internal_clinic.png"
+    },
+    {
+      "id": "m010_jp_maternity_clinic",
+      "packId": "m010_jp_school_hospital",
+      "packCode": "m010",
+      "region": "jp",
+      "nameKo": "산부인과 병원",
+      "nameEn": "Maternity Clinic (Sanfujinka)",
+      "category": "medical",
+      "style": "jp_medical",
+      "interior": "clinic",
+      "width": 10,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:medical",
+        "pack:m010_jp_school_hospital",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "산부인과",
+        "여성병원",
+        "병원",
+        "클리닉",
+        "maternity",
+        "clinic",
+        "sanfujinka",
+        "medical"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "h": 2,
+          "nw": "jp_deck_garden_nw",
+          "n": "jp_deck_garden_n",
+          "ne": "jp_deck_garden_ne",
+          "w_edge": "jp_deck_garden_w",
+          "center": [
+            "jp_deck_garden_cA",
+            "jp_deck_garden_cB"
+          ],
+          "e_edge": "jp_deck_garden_e",
+          "sw": "jp_deck_garden_sw",
+          "s": "jp_deck_garden_s",
+          "se": "jp_deck_garden_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 10,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA",
+            "jp_wall_stucco_mB"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA",
+            "jp_wall_stucco_mB"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA",
+            "jp_wall_stucco_mB"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA",
+            "jp_wall_stucco_mB"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "jp_wall_stucco_gf_l",
+          "mids": [
+            "jp_wall_stucco_gf_m"
+          ],
+          "right": "jp_wall_stucco_gf_r"
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "jp_win_balc",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_win_balc",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jp_win_balc",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jp_win_balc",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "jp_win_balc",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "jp_win_balc",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "m010_sign_clinic_cross_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "jp_awning_red_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "m010_door_emergency_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_door_konbini_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 7,
+          "y": 6
+        }
+      ],
+      "dualCells": 32,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_maternity_clinic.png"
+    },
+    {
+      "id": "m010_jp_vet_clinic",
+      "packId": "m010_jp_school_hospital",
+      "packCode": "m010",
+      "region": "jp",
+      "nameKo": "동물병원",
+      "nameEn": "Veterinary Clinic (Doubutsu Byouin)",
+      "category": "medical",
+      "style": "jp_medical",
+      "interior": "clinic",
+      "width": 6,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:medical",
+        "pack:m010_jp_school_hospital",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "동물병원",
+        "수의사",
+        "병원",
+        "클리닉",
+        "veterinary",
+        "vet-clinic",
+        "animal-hospital",
+        "medical"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "gl_roof_teal_ridge_l",
+          "mids": [
+            "gl_roof_teal_ridge_m"
+          ],
+          "right": "gl_roof_teal_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "gl_roof_teal_slope_l",
+          "mids": [
+            "gl_roof_teal_slope_mA",
+            "gl_roof_teal_slope_mB"
+          ],
+          "right": "gl_roof_teal_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "gl_roof_teal_eave_l",
+          "mids": [
+            "gl_roof_teal_eave_m"
+          ],
+          "right": "gl_roof_teal_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA",
+            "jp_wall_machiya_mB"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA",
+            "jp_wall_machiya_mB"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "jp_wall_machiya_gf_l",
+          "mids": [
+            "jp_wall_machiya_gf_m"
+          ],
+          "right": "jp_wall_machiya_gf_r"
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m010_sign_clinic_cross_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jp_awning_green_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jp_door_sliding_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 3,
+          "y": 5
+        }
+      ],
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_vet_clinic.png"
+    },
+    {
+      "id": "m010_jp_public_library",
+      "packId": "m010_jp_school_hospital",
+      "packCode": "m010",
+      "region": "jp",
+      "nameKo": "시립 도서관",
+      "nameEn": "Municipal Public Library (Toshokan)",
+      "category": "civic",
+      "style": "jp_modern",
+      "interior": "library",
+      "width": 12,
+      "height": 8,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:civic",
+        "pack:m010_jp_school_hospital",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "도서관",
+        "시립도서관",
+        "공공도서관",
+        "문화시설",
+        "library",
+        "public-library",
+        "toshokan",
+        "civic"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 3,
+          "nw": "jp_deck_garden_nw",
+          "n": "jp_deck_garden_n",
+          "ne": "jp_deck_garden_ne",
+          "w_edge": "jp_deck_garden_w",
+          "center": [
+            "jp_deck_garden_cA",
+            "jp_deck_garden_cB"
+          ],
+          "e_edge": "jp_deck_garden_e",
+          "sw": "jp_deck_garden_sw",
+          "s": "jp_deck_garden_s",
+          "se": "jp_deck_garden_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "left": "jp_wall_glass_l",
+          "mids": [
+            "jp_wall_glass_mA",
+            "jp_wall_glass_mB"
+          ],
+          "right": "jp_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "jp_wall_glass_l",
+          "mids": [
+            "jp_wall_glass_mA",
+            "jp_wall_glass_mB"
+          ],
+          "right": "jp_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "jp_wall_glass_l",
+          "mids": [
+            "jp_wall_glass_mA",
+            "jp_wall_glass_mB"
+          ],
+          "right": "jp_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "jp_wall_brick_l",
+          "mids": [
+            "jp_wall_brick_mA",
+            "jp_wall_brick_mB"
+          ],
+          "right": "jp_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "left": "jp_wall_brick_gf_l",
+          "mids": [
+            "jp_wall_brick_gf_m"
+          ],
+          "right": "jp_wall_brick_gf_r"
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "jp_prop_solar_2x1",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 9,
+          "y": 7
+        }
+      ],
+      "dualCells": 49,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_public_library.png"
+    },
+    {
+      "id": "m010_jp_civic_arena",
+      "packId": "m010_jp_school_hospital",
+      "packCode": "m010",
+      "region": "jp",
+      "nameKo": "시민 체육관 아레나",
+      "nameEn": "Civic Sports Arena (Shimin Taiikukan)",
+      "category": "civic",
+      "style": "jp_modern",
+      "interior": "arena",
+      "width": 16,
+      "height": 9,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:civic",
+        "pack:m010_jp_school_hospital",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "체육관",
+        "아레나",
+        "스포츠센터",
+        "시민회관",
+        "sports-arena",
+        "gym",
+        "stadium",
+        "civic"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 16,
+          "h": 3,
+          "nw": "jp_deck_metal_nw",
+          "n": "jp_deck_metal_n",
+          "ne": "jp_deck_metal_ne",
+          "w_edge": "jp_deck_metal_w",
+          "center": [
+            "jp_deck_metal_cA",
+            "jp_deck_metal_cB"
+          ],
+          "e_edge": "jp_deck_metal_e",
+          "sw": "jp_deck_metal_sw",
+          "s": "jp_deck_metal_s",
+          "se": "jp_deck_metal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 16,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 16,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 16,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 16,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 16,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 16,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "gl_prop_cooling_tower_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "jp_prop_solar_2x1",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_solar_2x1",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 13,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 14,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_antenna",
+          "x": 14,
+          "y": 1
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 12,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 13,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 14,
+          "y": 3
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 13,
+          "y": 5
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 12,
+          "y": 7
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 13,
+          "y": 7
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 14,
+          "y": 7
+        },
+        {
+          "part": "jp_sign_horiz_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "jp_prop_vending_1x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "part": "jp_prop_vending_1x1",
+          "x": 14,
+          "y": 8
+        }
+      ],
+      "dualCells": 61,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_civic_arena.png"
+    },
+    {
+      "id": "m010_jp_senior_welfare",
+      "packId": "m010_jp_school_hospital",
+      "packCode": "m010",
+      "region": "jp",
+      "nameKo": "노인 복지관",
+      "nameEn": "Senior Welfare & Community Center",
+      "category": "civic",
+      "style": "jp_traditional_modern",
+      "interior": "community",
+      "width": 10,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "pack:m010_jp_school_hospital",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "복지관",
+        "노인복지관",
+        "주민센터",
+        "요양원",
+        "welfare-center",
+        "senior-center",
+        "community",
+        "civic"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "left": "jp_roof_kawara_ridge_l",
+          "mids": [
+            "jp_roof_kawara_ridge_m"
+          ],
+          "right": "jp_roof_kawara_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 10,
+          "left": "jp_roof_kawara_slope_l",
+          "mids": [
+            "jp_roof_kawara_slope_mA",
+            "jp_roof_kawara_slope_mB"
+          ],
+          "right": "jp_roof_kawara_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 10,
+          "left": "jp_roof_kawara_eave_l",
+          "mids": [
+            "jp_roof_kawara_eave_m"
+          ],
+          "right": "jp_roof_kawara_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA",
+            "jp_wall_machiya_mB"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA",
+            "jp_wall_machiya_mB"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA",
+            "jp_wall_stucco_mB"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "jp_wall_stucco_gf_l",
+          "mids": [
+            "jp_wall_stucco_gf_m"
+          ],
+          "right": "jp_wall_stucco_gf_r"
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "jp_win_balc",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_win_balc",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jp_win_balc",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jp_win_balc",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "m010_sign_clinic_cross_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jp_awning_green_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_door_konbini_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "jp_prop_vending_1x1",
+          "x": 8,
+          "y": 6
+        }
+      ],
+      "dualCells": 26,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_senior_welfare.png"
+    },
+    {
+      "id": "m010_jp_planetarium",
+      "packId": "m010_jp_school_hospital",
+      "packCode": "m010",
+      "region": "jp",
+      "nameKo": "과학관 플라네타리움",
+      "nameEn": "Science Museum & Planetarium Hall",
+      "category": "civic",
+      "style": "jp_modern",
+      "interior": "museum",
+      "width": 12,
+      "height": 9,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:civic",
+        "pack:m010_jp_school_hospital",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "과학관",
+        "플라네타리움",
+        "천문관",
+        "박물관",
+        "planetarium",
+        "science-museum",
+        "dome",
+        "civic"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 3,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ],
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "left": "jp_wall_glass_l",
+          "mids": [
+            "jp_wall_glass_mA",
+            "jp_wall_glass_mB"
+          ],
+          "right": "jp_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "jp_wall_glass_l",
+          "mids": [
+            "jp_wall_glass_mA",
+            "jp_wall_glass_mB"
+          ],
+          "right": "jp_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "jp_wall_glass_l",
+          "mids": [
+            "jp_wall_glass_mA",
+            "jp_wall_glass_mB"
+          ],
+          "right": "jp_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "jp_wall_glass_l",
+          "mids": [
+            "jp_wall_glass_mA",
+            "jp_wall_glass_mB"
+          ],
+          "right": "jp_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 12,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "m010_crown_planetarium_dome_4x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_solar_2x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_sat_dish",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "jp_prop_antenna",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "jp_sign_horiz_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 9,
+          "y": 8
+        }
+      ],
+      "dualCells": 62,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_planetarium.png"
+    }
+  ]
+}

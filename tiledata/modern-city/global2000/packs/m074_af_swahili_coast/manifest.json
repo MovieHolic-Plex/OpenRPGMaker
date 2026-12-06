@@ -1,0 +1,5108 @@
+{
+  "packId": "m074_af_swahili_coast",
+  "packCode": "m074",
+  "region": "af",
+  "title": "아프리카 잔지바르 스와힐리 해안 20종",
+  "count": 20,
+  "uniqueTilesInPack": 181,
+  "buildings": [
+    {
+      "id": "m074_stone_town_merchant_house",
+      "packId": "m074_af_swahili_coast",
+      "packCode": "m074",
+      "region": "af",
+      "nameKo": "잔지바르 스톤타운 조각문 상인 저택",
+      "nameEn": "Zanzibar Stone Town Carved-Door Merchant House",
+      "category": "residential",
+      "style": "swahili-stone-town",
+      "interior": "merchant_house",
+      "width": 8,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m074_af_swahili_coast",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "잔지바르",
+        "스톤타운",
+        "스와힐리",
+        "산호석",
+        "조각문",
+        "상인저택",
+        "zanzibar",
+        "stone-town",
+        "swahili",
+        "coral-stone",
+        "carved-door",
+        "merchant-house"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 3,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 6,
+          "y": 2,
+          "w": 2,
+          "h": 2,
+          "nw": "af_deck_white_nw",
+          "n": "af_deck_white_n",
+          "ne": "af_deck_white_ne",
+          "w_edge": "af_deck_white_w",
+          "e_edge": "af_deck_white_e",
+          "sw": "af_deck_white_sw",
+          "s": "af_deck_white_s",
+          "se": "af_deck_white_se",
+          "center": [
+            "af_deck_white_cA",
+            "af_deck_white_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 2,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 2,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 2,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 2,
+          "left": "af_wall_white_gf_l",
+          "mids": [
+            "af_wall_white_gf_m"
+          ],
+          "right": "af_wall_white_gf_r"
+        },
+        {
+          "part": "af_prop_crenel_2x1",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "m074_prop_makuti_pergola_2x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "af_prop_water_tank",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m074_win_zanzibar_balc_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "gl_win_mashrabiya",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_win_mashrabiya",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m074_win_turquoise_louver_1x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "m074_door_swahili_baraza_2x1",
+          "x": 2,
+          "y": 7
+        }
+      ],
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_stone_town_merchant_house.png"
+    },
+    {
+      "id": "m074_coral_verandah_townhouse",
+      "packId": "m074_af_swahili_coast",
+      "packCode": "m074",
+      "region": "af",
+      "nameKo": "산호석 베란다 중정 타운하우스",
+      "nameEn": "Coral-Stone Verandah Courtyard Townhouse",
+      "category": "residential",
+      "style": "swahili-stone-town",
+      "interior": "courtyard_townhouse",
+      "width": 7,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m074_af_swahili_coast",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "산호석",
+        "베란다",
+        "중정주택",
+        "타운하우스",
+        "잔지바르",
+        "라무",
+        "coral-stone",
+        "verandah",
+        "courtyard",
+        "townhouse",
+        "swahili",
+        "zanzibar"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "af_deck_white_nw",
+          "n": "af_deck_white_n",
+          "ne": "af_deck_white_ne",
+          "w_edge": "af_deck_white_w",
+          "e_edge": "af_deck_white_e",
+          "sw": "af_deck_white_sw",
+          "s": "af_deck_white_s",
+          "se": "af_deck_white_se",
+          "center": [
+            "af_deck_white_cA",
+            "af_deck_white_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "af_wall_white_gf_l",
+          "mids": [
+            "af_wall_white_gf_m"
+          ],
+          "right": "af_wall_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 2,
+          "w": 2,
+          "h": 2,
+          "nw": "af_deck_ochre_nw",
+          "n": "af_deck_ochre_n",
+          "ne": "af_deck_ochre_ne",
+          "w_edge": "af_deck_ochre_w",
+          "e_edge": "af_deck_ochre_e",
+          "sw": "af_deck_ochre_sw",
+          "s": "af_deck_ochre_s",
+          "se": "af_deck_ochre_se",
+          "center": [
+            "af_deck_ochre_cA",
+            "af_deck_ochre_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 2,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 2,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 2,
+          "left": "af_wall_adobe_gf_l",
+          "mids": [
+            "af_wall_adobe_gf_m"
+          ],
+          "right": "af_wall_adobe_gf_r"
+        },
+        {
+          "part": "m074_prop_makuti_pergola_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "af_prop_sat_dish",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m074_win_zanzibar_balc_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m074_win_turquoise_louver_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "af_win_louver",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "af_door_carved_2x1",
+          "x": 1,
+          "y": 6
+        }
+      ],
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_coral_verandah_townhouse.png"
+    },
+    {
+      "id": "m074_clove_spice_warehouse",
+      "packId": "m074_af_swahili_coast",
+      "packCode": "m074",
+      "region": "af",
+      "nameKo": "스와힐리 정향·향신료 창고",
+      "nameEn": "Swahili Clove & Spice Warehouse",
+      "category": "industrial",
+      "style": "swahili-harbor",
+      "interior": "spice_warehouse",
+      "width": 10,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "pack:m074_af_swahili_coast",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "정향창고",
+        "향신료창고",
+        "잔지바르",
+        "스와힐리",
+        "무역창고",
+        "함석지붕",
+        "clove",
+        "spice-warehouse",
+        "zanzibar",
+        "swahili",
+        "harbor",
+        "warehouse"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "af_roof_tin_rust_ridge_l",
+          "mids": [
+            "af_roof_tin_rust_ridge_m"
+          ],
+          "right": "af_roof_tin_rust_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "af_roof_tin_rust_slope_l",
+          "mids": [
+            "af_roof_tin_rust_slope_mA",
+            "af_roof_tin_rust_slope_mB"
+          ],
+          "right": "af_roof_tin_rust_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "af_roof_tin_rust_eave_l",
+          "mids": [
+            "af_roof_tin_rust_eave_m"
+          ],
+          "right": "af_roof_tin_rust_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 7,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 3,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 3,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 3,
+          "left": "af_wall_adobe_gf_l",
+          "mids": [
+            "af_wall_adobe_gf_m"
+          ],
+          "right": "af_wall_adobe_gf_r"
+        },
+        {
+          "part": "af_prop_water_tank",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "af_prop_antenna",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "af_win_louver",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m074_win_turquoise_louver_1x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "af_awning_yellow_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "af_awning_red_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m074_prop_spice_kanga_stall_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "af_door_arch_1x1",
+          "x": 8,
+          "y": 6
+        }
+      ],
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_clove_spice_warehouse.png"
+    },
+    {
+      "id": "m074_lamu_rooftop_guesthouse",
+      "packId": "m074_af_swahili_coast",
+      "packCode": "m074",
+      "region": "af",
+      "nameKo": "라무 옥상 테라스 게스트하우스",
+      "nameEn": "Lamu Rooftop-Terrace Guesthouse",
+      "category": "lodging",
+      "style": "swahili-lamu",
+      "interior": "lamu_guesthouse",
+      "width": 7,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:lodging",
+        "pack:m074_af_swahili_coast",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "라무",
+        "게스트하우스",
+        "옥상테라스",
+        "마쿠티",
+        "산호석",
+        "케냐해안",
+        "lamu",
+        "guesthouse",
+        "rooftop-terrace",
+        "makuti",
+        "swahili",
+        "kenya-coast"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 3,
+          "nw": "af_deck_white_nw",
+          "n": "af_deck_white_n",
+          "ne": "af_deck_white_ne",
+          "w_edge": "af_deck_white_w",
+          "e_edge": "af_deck_white_e",
+          "sw": "af_deck_white_sw",
+          "s": "af_deck_white_s",
+          "se": "af_deck_white_se",
+          "center": [
+            "af_deck_white_cA",
+            "af_deck_white_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "af_wall_white_gf_l",
+          "mids": [
+            "af_wall_white_gf_m"
+          ],
+          "right": "af_wall_white_gf_r"
+        },
+        {
+          "part": "m074_prop_makuti_pergola_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m074_prop_makuti_pergola_2x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "af_prop_water_tank",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "m074_win_turquoise_louver_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m074_win_turquoise_louver_1x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m074_win_zanzibar_balc_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "af_win_louver",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "af_win_louver",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m074_door_swahili_baraza_2x1",
+          "x": 2,
+          "y": 7
+        }
+      ],
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_lamu_rooftop_guesthouse.png"
+    },
+    {
+      "id": "m074_coastal_seafood_chai_cafe",
+      "packId": "m074_af_swahili_coast",
+      "packCode": "m074",
+      "region": "af",
+      "nameKo": "해안 해산물·차이 카페",
+      "nameEn": "Coastal Seafood & Chai Cafe",
+      "category": "dining",
+      "style": "swahili-coastal",
+      "interior": "seafood_chai_cafe",
+      "width": 8,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:dining",
+        "pack:m074_af_swahili_coast",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "해산물카페",
+        "차이카페",
+        "해안식당",
+        "마쿠티지붕",
+        "잔지바르",
+        "스와힐리",
+        "seafood-cafe",
+        "chai",
+        "coastal-dining",
+        "makuti",
+        "zanzibar",
+        "swahili"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "af_roof_thatch_ridge_l",
+          "mids": [
+            "af_roof_thatch_ridge_m"
+          ],
+          "right": "af_roof_thatch_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "af_roof_thatch_eave_l",
+          "mids": [
+            "af_roof_thatch_eave_m"
+          ],
+          "right": "af_roof_thatch_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "af_wall_white_gf_l",
+          "mids": [
+            "af_wall_white_gf_m"
+          ],
+          "right": "af_wall_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 1,
+          "w": 3,
+          "h": 2,
+          "nw": "af_deck_white_nw",
+          "n": "af_deck_white_n",
+          "ne": "af_deck_white_ne",
+          "w_edge": "af_deck_white_w",
+          "e_edge": "af_deck_white_e",
+          "sw": "af_deck_white_sw",
+          "s": "af_deck_white_s",
+          "se": "af_deck_white_se",
+          "center": [
+            "af_deck_white_cA",
+            "af_deck_white_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 3,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 3,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 3,
+          "left": "af_wall_bokaap_teal_gf_l",
+          "mids": [
+            "af_wall_bokaap_teal_gf_m"
+          ],
+          "right": "af_wall_bokaap_teal_gf_r"
+        },
+        {
+          "part": "af_prop_hvac",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "af_sign_market_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "af_awning_teal_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "af_awning_yellow_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "af_door_glass_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "af_door_arch_1x1",
+          "x": 6,
+          "y": 5
+        }
+      ],
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_coastal_seafood_chai_cafe.png"
+    },
+    {
+      "id": "m074_carved_balcony_hotel",
+      "packId": "m074_af_swahili_coast",
+      "packCode": "m074",
+      "region": "af",
+      "nameKo": "조각 발코니 부티크 호텔",
+      "nameEn": "Carved-Balcony Boutique Hotel",
+      "category": "lodging",
+      "style": "swahili-stone-town",
+      "interior": "boutique_hotel",
+      "width": 9,
+      "height": 9,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:lodging",
+        "pack:m074_af_swahili_coast",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "부티크호텔",
+        "조각발코니",
+        "스톤타운",
+        "잔지바르",
+        "산호석호텔",
+        "boutique-hotel",
+        "carved-balcony",
+        "stone-town",
+        "zanzibar",
+        "lodging"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 5,
+          "h": 3,
+          "nw": "af_deck_white_nw",
+          "n": "af_deck_white_n",
+          "ne": "af_deck_white_ne",
+          "w_edge": "af_deck_white_w",
+          "e_edge": "af_deck_white_e",
+          "sw": "af_deck_white_sw",
+          "s": "af_deck_white_s",
+          "se": "af_deck_white_se",
+          "center": [
+            "af_deck_white_cA",
+            "af_deck_white_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 8,
+          "w": 5,
+          "left": "af_wall_white_gf_l",
+          "mids": [
+            "af_wall_white_gf_m"
+          ],
+          "right": "af_wall_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 2,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 2,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 2,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 2,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 2,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 2,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 7,
+          "y": 2,
+          "w": 2,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 2,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 2,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 2,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 2,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 8,
+          "w": 2,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "m074_prop_makuti_pergola_2x1",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "af_prop_solar_2x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "m074_win_zanzibar_balc_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "m074_win_zanzibar_balc_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "m074_win_turquoise_louver_1x1",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "m074_win_turquoise_louver_1x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "m074_door_swahili_baraza_2x1",
+          "x": 3,
+          "y": 8
+        }
+      ],
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_carved_balcony_hotel.png"
+    },
+    {
+      "id": "m074_mombasa_customs_house",
+      "packId": "m074_af_swahili_coast",
+      "packCode": "m074",
+      "region": "af",
+      "nameKo": "몸바사 아치 해안 세관청",
+      "nameEn": "Mombasa Arched Seafront Customs House",
+      "category": "civic",
+      "style": "swahili-mombasa-civic",
+      "interior": "customs_house",
+      "width": 11,
+      "height": 8,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:civic",
+        "pack:m074_af_swahili_coast",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "몸바사",
+        "세관청",
+        "해안관청",
+        "아치회랑",
+        "케냐",
+        "스와힐리",
+        "mombasa",
+        "customs-house",
+        "seafront",
+        "arched-colonnade",
+        "civic",
+        "swahili"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 0,
+          "w": 5,
+          "left": "af_roof_terra_ridge_l",
+          "mids": [
+            "af_roof_terra_ridge_m"
+          ],
+          "right": "af_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 1,
+          "w": 5,
+          "left": "af_roof_terra_slope_l",
+          "mids": [
+            "af_roof_terra_slope_mA",
+            "af_roof_terra_slope_mB"
+          ],
+          "right": "af_roof_terra_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 5,
+          "left": "af_roof_terra_eave_l",
+          "mids": [
+            "af_roof_terra_eave_m"
+          ],
+          "right": "af_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 5,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "nw": "af_deck_white_nw",
+          "n": "af_deck_white_n",
+          "ne": "af_deck_white_ne",
+          "w_edge": "af_deck_white_w",
+          "e_edge": "af_deck_white_e",
+          "sw": "af_deck_white_sw",
+          "s": "af_deck_white_s",
+          "se": "af_deck_white_se",
+          "center": [
+            "af_deck_white_cA",
+            "af_deck_white_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 8,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "nw": "af_deck_white_nw",
+          "n": "af_deck_white_n",
+          "ne": "af_deck_white_ne",
+          "w_edge": "af_deck_white_w",
+          "e_edge": "af_deck_white_e",
+          "sw": "af_deck_white_sw",
+          "s": "af_deck_white_s",
+          "se": "af_deck_white_se",
+          "center": [
+            "af_deck_white_cA",
+            "af_deck_white_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 4,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 7,
+          "w": 3,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "af_prop_crenel_2x1",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "af_prop_crenel_2x1",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "af_prop_antenna",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "af_door_arch_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "af_door_arch_1x1",
+          "x": 9,
+          "y": 7
+        }
+      ],
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_mombasa_customs_house.png"
+    },
+    {
+      "id": "m074_dhow_builder_workshop",
+      "packId": "m074_af_swahili_coast",
+      "packCode": "m074",
+      "region": "af",
+      "nameKo": "회반죽 다우 조선소 공방",
+      "nameEn": "Whitewashed Dhow-Builder Workshop",
+      "category": "industrial",
+      "style": "swahili-harbor",
+      "interior": "dhow_workshop",
+      "width": 9,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "pack:m074_af_swahili_coast",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "다우조선소",
+        "목선공방",
+        "해안공방",
+        "회반죽",
+        "라무",
+        "잔지바르",
+        "dhow",
+        "boat-builder",
+        "workshop",
+        "whitewashed",
+        "harbor",
+        "swahili"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "af_roof_tin_blue_ridge_l",
+          "mids": [
+            "af_roof_tin_blue_ridge_m"
+          ],
+          "right": "af_roof_tin_blue_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "af_roof_tin_blue_slope_l",
+          "mids": [
+            "af_roof_tin_blue_slope_mA",
+            "af_roof_tin_blue_slope_mB"
+          ],
+          "right": "af_roof_tin_blue_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "af_roof_tin_blue_eave_l",
+          "mids": [
+            "af_roof_tin_blue_eave_m"
+          ],
+          "right": "af_roof_tin_blue_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "af_wall_white_gf_l",
+          "mids": [
+            "af_wall_white_gf_m"
+          ],
+          "right": "af_wall_white_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 1,
+          "w": 3,
+          "left": "af_roof_thatch_ridge_l",
+          "mids": [
+            "af_roof_thatch_ridge_m"
+          ],
+          "right": "af_roof_thatch_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 2,
+          "w": 3,
+          "left": "af_roof_thatch_eave_l",
+          "mids": [
+            "af_roof_thatch_eave_m"
+          ],
+          "right": "af_roof_thatch_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 3,
+          "w": 3,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 3,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 3,
+          "left": "af_wall_adobe_gf_l",
+          "mids": [
+            "af_wall_adobe_gf_m"
+          ],
+          "right": "af_wall_adobe_gf_r"
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "af_win_louver",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "af_win_louver",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "af_win_louver",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "af_awning_teal_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "af_door_arch_1x1",
+          "x": 7,
+          "y": 5
+        }
+      ],
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_dhow_builder_workshop.png"
+    },
+    {
+      "id": "m074_turquoise_alley_residence",
+      "packId": "m074_af_swahili_coast",
+      "packCode": "m074",
+      "region": "af",
+      "nameKo": "청록 덧문 골목 주택",
+      "nameEn": "Turquoise-Shutter Alley Residence",
+      "category": "residential",
+      "style": "swahili-stone-town",
+      "interior": "alley_residence",
+      "width": 5,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m074_af_swahili_coast",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "골목주택",
+        "청록덧문",
+        "스톤타운",
+        "잔지바르",
+        "산호석집",
+        "alley-house",
+        "turquoise-shutter",
+        "stone-town",
+        "zanzibar",
+        "residential"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "af_deck_white_nw",
+          "n": "af_deck_white_n",
+          "ne": "af_deck_white_ne",
+          "w_edge": "af_deck_white_w",
+          "e_edge": "af_deck_white_e",
+          "sw": "af_deck_white_sw",
+          "s": "af_deck_white_s",
+          "se": "af_deck_white_se",
+          "center": [
+            "af_deck_white_cA",
+            "af_deck_white_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "af_wall_white_gf_l",
+          "mids": [
+            "af_wall_white_gf_m"
+          ],
+          "right": "af_wall_white_gf_r"
+        },
+        {
+          "part": "af_prop_water_tank",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "af_prop_sat_dish",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "m074_win_turquoise_louver_1x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m074_win_turquoise_louver_1x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "gl_win_mashrabiya",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "af_win_louver",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "af_door_arch_1x1",
+          "x": 2,
+          "y": 6
+        }
+      ],
+      "dualCells": 7,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_turquoise_alley_residence.png"
+    },
+    {
+      "id": "m074_kanga_textile_shop",
+      "packId": "m074_af_swahili_coast",
+      "packCode": "m074",
+      "region": "af",
+      "nameKo": "인도양 캉가 직물 상점",
+      "nameEn": "Indian-Ocean Textile & Kanga Shop",
+      "category": "commercial",
+      "style": "swahili-bazaar",
+      "interior": "textile_shop",
+      "width": 7,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m074_af_swahili_coast",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "캉가상점",
+        "직물가게",
+        "인도양",
+        "스와힐리바자르",
+        "잔지바르",
+        "kanga",
+        "textile-shop",
+        "indian-ocean",
+        "bazaar",
+        "zanzibar",
+        "swahili"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "af_roof_tin_blue_ridge_l",
+          "mids": [
+            "af_roof_tin_blue_ridge_m"
+          ],
+          "right": "af_roof_tin_blue_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "af_roof_tin_blue_eave_l",
+          "mids": [
+            "af_roof_tin_blue_eave_m"
+          ],
+          "right": "af_roof_tin_blue_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "af_wall_bokaap_orange_gf_l",
+          "mids": [
+            "af_wall_bokaap_orange_gf_m"
+          ],
+          "right": "af_wall_bokaap_orange_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 1,
+          "w": 2,
+          "h": 2,
+          "nw": "af_deck_white_nw",
+          "n": "af_deck_white_n",
+          "ne": "af_deck_white_ne",
+          "w_edge": "af_deck_white_w",
+          "e_edge": "af_deck_white_e",
+          "sw": "af_deck_white_sw",
+          "s": "af_deck_white_s",
+          "se": "af_deck_white_se",
+          "center": [
+            "af_deck_white_cA",
+            "af_deck_white_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 2,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 2,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 2,
+          "left": "af_wall_white_gf_l",
+          "mids": [
+            "af_wall_white_gf_m"
+          ],
+          "right": "af_wall_white_gf_r"
+        },
+        {
+          "part": "m074_win_zanzibar_balc_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m074_win_turquoise_louver_1x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "af_awning_teal_2x1",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "af_awning_yellow_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "m074_prop_spice_kanga_stall_2x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "af_door_carved_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 5,
+          "y": 5
+        }
+      ],
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_kanga_textile_shop.png"
+    },
+    {
+      "id": "m074_swahili_woodcarving_gallery",
+      "packId": "m074_af_swahili_coast",
+      "packCode": "m074",
+      "region": "af",
+      "nameKo": "스와힐리 목각·미술 갤러리",
+      "nameEn": "Swahili Art & Woodcarving Gallery",
+      "category": "cultural",
+      "style": "swahili-stone-town",
+      "interior": "art_gallery",
+      "width": 8,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:cultural",
+        "pack:m074_af_swahili_coast",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "목각갤러리",
+        "미술관",
+        "스와힐리예술",
+        "조각공방",
+        "잔지바르",
+        "스톤타운",
+        "woodcarving",
+        "art-gallery",
+        "swahili-art",
+        "cultural",
+        "zanzibar",
+        "stone-town"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "af_deck_ochre_nw",
+          "n": "af_deck_ochre_n",
+          "ne": "af_deck_ochre_ne",
+          "w_edge": "af_deck_ochre_w",
+          "e_edge": "af_deck_ochre_e",
+          "sw": "af_deck_ochre_sw",
+          "s": "af_deck_ochre_s",
+          "se": "af_deck_ochre_se",
+          "center": [
+            "af_deck_ochre_cA",
+            "af_deck_ochre_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 1,
+          "w": 3,
+          "left": "af_roof_terra_ridge_l",
+          "mids": [
+            "af_roof_terra_ridge_m"
+          ],
+          "right": "af_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 2,
+          "w": 3,
+          "left": "af_roof_terra_eave_l",
+          "mids": [
+            "af_roof_terra_eave_m"
+          ],
+          "right": "af_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 3,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 3,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 3,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 3,
+          "left": "af_wall_white_gf_l",
+          "mids": [
+            "af_wall_white_gf_m"
+          ],
+          "right": "af_wall_white_gf_r"
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "m074_win_zanzibar_balc_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m074_win_turquoise_louver_1x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "af_awning_red_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m074_door_swahili_baraza_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "m074_prop_spice_kanga_stall_2x1",
+          "x": 5,
+          "y": 6
+        }
+      ],
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_swahili_woodcarving_gallery.png"
+    },
+    {
+      "id": "m074_stone_clock_tower_house",
+      "packId": "m074_af_swahili_coast",
+      "packCode": "m074",
+      "region": "af",
+      "nameKo": "고풍 석조 시계탑 하우스",
+      "nameEn": "Historic Stone Clock-Tower House",
+      "category": "landmark",
+      "style": "swahili-stone-town",
+      "interior": "clock_tower_house",
+      "width": 6,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:landmark",
+        "pack:m074_af_swahili_coast",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "시계탑",
+        "석조시계탑",
+        "스톤타운",
+        "잔지바르",
+        "랜드마크",
+        "역사건축",
+        "clock-tower",
+        "historic",
+        "stone-town",
+        "zanzibar",
+        "landmark",
+        "swahili"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 3,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 6,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "m074_prop_clock_cupola_2x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m074_win_zanzibar_balc_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "gl_win_mashrabiya",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "gl_win_mashrabiya",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "m074_door_swahili_baraza_2x1",
+          "x": 2,
+          "y": 9
+        }
+      ],
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_stone_clock_tower_house.png"
+    },
+    {
+      "id": "m074_palm_courtyard_teahouse",
+      "packId": "m074_af_swahili_coast",
+      "packCode": "m074",
+      "region": "af",
+      "nameKo": "야자 그늘 중정 찻집",
+      "nameEn": "Palm-Shaded Courtyard Tea House",
+      "category": "dining",
+      "style": "swahili-lamu",
+      "interior": "courtyard_teahouse",
+      "width": 8,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:dining",
+        "pack:m074_af_swahili_coast",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "중정찻집",
+        "야자그늘",
+        "티하우스",
+        "마쿠티",
+        "라무",
+        "잔지바르",
+        "tea-house",
+        "courtyard",
+        "palm-shaded",
+        "makuti",
+        "lamu",
+        "swahili"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "af_deck_white_nw",
+          "n": "af_deck_white_n",
+          "ne": "af_deck_white_ne",
+          "w_edge": "af_deck_white_w",
+          "e_edge": "af_deck_white_e",
+          "sw": "af_deck_white_sw",
+          "s": "af_deck_white_s",
+          "se": "af_deck_white_se",
+          "center": [
+            "af_deck_white_cA",
+            "af_deck_white_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 4,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 4,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 4,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 4,
+          "left": "af_wall_adobe_gf_l",
+          "mids": [
+            "af_wall_adobe_gf_m"
+          ],
+          "right": "af_wall_adobe_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 2,
+          "left": "af_roof_thatch_ridge_l",
+          "mids": [
+            "af_roof_thatch_ridge_m"
+          ],
+          "right": "af_roof_thatch_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 2,
+          "left": "af_roof_thatch_eave_l",
+          "mids": [
+            "af_roof_thatch_eave_m"
+          ],
+          "right": "af_roof_thatch_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 2,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 2,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 2,
+          "left": "af_wall_white_gf_l",
+          "mids": [
+            "af_wall_white_gf_m"
+          ],
+          "right": "af_wall_white_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 1,
+          "w": 2,
+          "left": "af_roof_thatch_ridge_l",
+          "mids": [
+            "af_roof_thatch_ridge_m"
+          ],
+          "right": "af_roof_thatch_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 2,
+          "w": 2,
+          "left": "af_roof_thatch_eave_l",
+          "mids": [
+            "af_roof_thatch_eave_m"
+          ],
+          "right": "af_roof_thatch_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 3,
+          "w": 2,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 2,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 2,
+          "left": "af_wall_white_gf_l",
+          "mids": [
+            "af_wall_white_gf_m"
+          ],
+          "right": "af_wall_white_gf_r"
+        },
+        {
+          "part": "m074_prop_makuti_pergola_2x1",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "m074_win_turquoise_louver_1x1",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "m074_win_turquoise_louver_1x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "af_awning_yellow_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "af_door_carved_2x1",
+          "x": 3,
+          "y": 5
+        }
+      ],
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_palm_courtyard_teahouse.png"
+    },
+    {
+      "id": "m074_modern_coral_ecovilla",
+      "packId": "m074_af_swahili_coast",
+      "packCode": "m074",
+      "region": "af",
+      "nameKo": "모던 산호석 에코 빌라",
+      "nameEn": "Modern Coral-Stone Eco-Villa",
+      "category": "residential",
+      "style": "swahili-modern-eco",
+      "interior": "eco_villa",
+      "width": 9,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m074_af_swahili_coast",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "에코빌라",
+        "모던산호석",
+        "해안빌라",
+        "태양광",
+        "잔지바르리조트",
+        "eco-villa",
+        "modern-coral",
+        "solar",
+        "coastal-villa",
+        "zanzibar",
+        "swahili"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "af_deck_white_nw",
+          "n": "af_deck_white_n",
+          "ne": "af_deck_white_ne",
+          "w_edge": "af_deck_white_w",
+          "e_edge": "af_deck_white_e",
+          "sw": "af_deck_white_sw",
+          "s": "af_deck_white_s",
+          "se": "af_deck_white_se",
+          "center": [
+            "af_deck_white_cA",
+            "af_deck_white_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "af_wall_white_gf_l",
+          "mids": [
+            "af_wall_white_gf_m"
+          ],
+          "right": "af_wall_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "nw": "af_deck_conc_nw",
+          "n": "af_deck_conc_n",
+          "ne": "af_deck_conc_ne",
+          "w_edge": "af_deck_conc_w",
+          "e_edge": "af_deck_conc_e",
+          "sw": "af_deck_conc_sw",
+          "s": "af_deck_conc_s",
+          "se": "af_deck_conc_se",
+          "center": [
+            "af_deck_conc_cA",
+            "af_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 4,
+          "left": "af_wall_glass_l",
+          "mids": [
+            "af_wall_glass_mA",
+            "af_wall_glass_mB"
+          ],
+          "right": "af_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 4,
+          "left": "af_wall_glass_l",
+          "mids": [
+            "af_wall_glass_mA",
+            "af_wall_glass_mB"
+          ],
+          "right": "af_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 4,
+          "left": "af_wall_glass_gf_l",
+          "mids": [
+            "af_wall_glass_gf_m"
+          ],
+          "right": "af_wall_glass_gf_r"
+        },
+        {
+          "part": "af_prop_solar_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m074_prop_makuti_pergola_2x1",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "af_win_louver",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "af_door_glass_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "af_door_glass_2x1",
+          "x": 6,
+          "y": 6
+        }
+      ],
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_modern_coral_ecovilla.png"
+    },
+    {
+      "id": "m074_diving_boat_charter",
+      "packId": "m074_af_swahili_coast",
+      "packCode": "m074",
+      "region": "af",
+      "nameKo": "해안 다이빙·보트 차터 하우스",
+      "nameEn": "Coastal Diving & Boat-Charter House",
+      "category": "commercial",
+      "style": "swahili-coastal",
+      "interior": "diving_center",
+      "width": 7,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m074_af_swahili_coast",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "다이빙센터",
+        "보트차터",
+        "해양레저",
+        "인도양",
+        "잔지바르",
+        "몸바사",
+        "diving",
+        "boat-charter",
+        "marine",
+        "coastal",
+        "zanzibar",
+        "mombasa"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "af_roof_tin_blue_ridge_l",
+          "mids": [
+            "af_roof_tin_blue_ridge_m"
+          ],
+          "right": "af_roof_tin_blue_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "af_roof_tin_blue_eave_l",
+          "mids": [
+            "af_roof_tin_blue_eave_m"
+          ],
+          "right": "af_roof_tin_blue_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "af_wall_bokaap_teal_gf_l",
+          "mids": [
+            "af_wall_bokaap_teal_gf_m"
+          ],
+          "right": "af_wall_bokaap_teal_gf_r"
+        },
+        {
+          "part": "af_sign_market_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "af_win_louver",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "af_awning_yellow_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "af_awning_teal_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "af_door_shutter_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "af_door_arch_1x1",
+          "x": 5,
+          "y": 5
+        }
+      ],
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_diving_boat_charter.png"
+    },
+    {
+      "id": "m074_stone_town_bazaar_row",
+      "packId": "m074_af_swahili_coast",
+      "packCode": "m074",
+      "region": "af",
+      "nameKo": "스톤타운 쌍둥이 바자르 열",
+      "nameEn": "Twin-Bay Stone Town Bazaar Row",
+      "category": "market",
+      "style": "swahili-bazaar",
+      "interior": "bazaar_row",
+      "width": 13,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 11,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:market",
+        "pack:m074_af_swahili_coast",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "바자르",
+        "스톤타운상가",
+        "시장열",
+        "향신료시장",
+        "캉가",
+        "잔지바르",
+        "bazaar",
+        "market-row",
+        "stone-town",
+        "zanzibar",
+        "swahili",
+        "shophouse"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "left": "af_roof_tin_rust_ridge_l",
+          "mids": [
+            "af_roof_tin_rust_ridge_m"
+          ],
+          "right": "af_roof_tin_rust_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "left": "af_roof_tin_rust_eave_l",
+          "mids": [
+            "af_roof_tin_rust_eave_m"
+          ],
+          "right": "af_roof_tin_rust_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "af_wall_adobe_gf_l",
+          "mids": [
+            "af_wall_adobe_gf_m"
+          ],
+          "right": "af_wall_adobe_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "af_deck_white_nw",
+          "n": "af_deck_white_n",
+          "ne": "af_deck_white_ne",
+          "w_edge": "af_deck_white_w",
+          "e_edge": "af_deck_white_e",
+          "sw": "af_deck_white_sw",
+          "s": "af_deck_white_s",
+          "se": "af_deck_white_se",
+          "center": [
+            "af_deck_white_cA",
+            "af_deck_white_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 5,
+          "left": "af_wall_white_gf_l",
+          "mids": [
+            "af_wall_white_gf_m"
+          ],
+          "right": "af_wall_white_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 0,
+          "w": 4,
+          "left": "af_roof_tin_blue_ridge_l",
+          "mids": [
+            "af_roof_tin_blue_ridge_m"
+          ],
+          "right": "af_roof_tin_blue_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 1,
+          "w": 4,
+          "left": "af_roof_tin_blue_eave_l",
+          "mids": [
+            "af_roof_tin_blue_eave_m"
+          ],
+          "right": "af_roof_tin_blue_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 2,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 3,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "af_prop_water_tank",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "af_prop_solar_2x1",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "m074_win_zanzibar_balc_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m074_win_zanzibar_balc_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m074_win_turquoise_louver_1x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "m074_win_turquoise_louver_1x1",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "af_awning_red_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "af_awning_yellow_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "af_awning_teal_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "af_awning_red_2x1",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "gl_door_souq_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "af_door_carved_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "m074_prop_spice_kanga_stall_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "m074_prop_spice_kanga_stall_2x1",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "af_door_arch_1x1",
+          "x": 11,
+          "y": 6
+        }
+      ],
+      "dualCells": 27,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_stone_town_bazaar_row.png"
+    },
+    {
+      "id": "m074_alley_spice_apothecary",
+      "packId": "m074_af_swahili_coast",
+      "packCode": "m074",
+      "region": "af",
+      "nameKo": "좁은 골목 향신료 약방",
+      "nameEn": "Narrow Alley Spice Apothecary",
+      "category": "commercial",
+      "style": "swahili-bazaar",
+      "interior": "spice_apothecary",
+      "width": 5,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m074_af_swahili_coast",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "향신료약방",
+        "골목상점",
+        "정향",
+        "허브가게",
+        "스톤타운",
+        "잔지바르",
+        "apothecary",
+        "spice-shop",
+        "narrow-alley",
+        "stone-town",
+        "zanzibar",
+        "swahili"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "af_roof_terra_ridge_l",
+          "mids": [
+            "af_roof_terra_ridge_m"
+          ],
+          "right": "af_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "af_roof_terra_eave_l",
+          "mids": [
+            "af_roof_terra_eave_m"
+          ],
+          "right": "af_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "gl_win_mashrabiya",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m074_win_turquoise_louver_1x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "af_awning_red_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m074_prop_spice_kanga_stall_2x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "af_door_arch_1x1",
+          "x": 3,
+          "y": 5
+        }
+      ],
+      "dualCells": 7,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_alley_spice_apothecary.png"
+    },
+    {
+      "id": "m074_seafront_palace_annex",
+      "packId": "m074_af_swahili_coast",
+      "packCode": "m074",
+      "region": "af",
+      "nameKo": "해안 석조 궁전 별관",
+      "nameEn": "Seafront Stone Palace Annex",
+      "category": "cultural",
+      "style": "swahili-sultanate",
+      "interior": "palace_annex",
+      "width": 10,
+      "height": 8,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:cultural",
+        "pack:m074_af_swahili_coast",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "술탄궁전",
+        "해안궁전",
+        "석조별관",
+        "돔지붕",
+        "잔지바르",
+        "오만양식",
+        "palace-annex",
+        "sultan-palace",
+        "seafront",
+        "dome",
+        "zanzibar",
+        "swahili"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "h": 3,
+          "nw": "af_deck_white_nw",
+          "n": "af_deck_white_n",
+          "ne": "af_deck_white_ne",
+          "w_edge": "af_deck_white_w",
+          "e_edge": "af_deck_white_e",
+          "sw": "af_deck_white_sw",
+          "s": "af_deck_white_s",
+          "se": "af_deck_white_se",
+          "center": [
+            "af_deck_white_cA",
+            "af_deck_white_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "af_prop_dome_2x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "af_prop_crenel_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "af_prop_crenel_2x1",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "m074_win_zanzibar_balc_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m074_win_zanzibar_balc_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "af_door_arch_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m074_door_swahili_baraza_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "af_door_arch_1x1",
+          "x": 8,
+          "y": 7
+        }
+      ],
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_seafront_palace_annex.png"
+    },
+    {
+      "id": "m074_oceanfront_rooftop_hotel",
+      "packId": "m074_af_swahili_coast",
+      "packCode": "m074",
+      "region": "af",
+      "nameKo": "루프탑 라운지 오션프론트 호텔",
+      "nameEn": "Rooftop-Lounge Oceanfront Hotel",
+      "category": "lodging",
+      "style": "swahili-resort",
+      "interior": "oceanfront_hotel",
+      "width": 10,
+      "height": 9,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:lodging",
+        "pack:m074_af_swahili_coast",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "오션프론트호텔",
+        "루프탑라운지",
+        "잔지바르리조트",
+        "해변호텔",
+        "마쿠티라운지",
+        "oceanfront-hotel",
+        "rooftop-lounge",
+        "resort",
+        "zanzibar",
+        "swahili",
+        "lodging"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 6,
+          "h": 3,
+          "nw": "af_deck_white_nw",
+          "n": "af_deck_white_n",
+          "ne": "af_deck_white_ne",
+          "w_edge": "af_deck_white_w",
+          "e_edge": "af_deck_white_e",
+          "sw": "af_deck_white_sw",
+          "s": "af_deck_white_s",
+          "se": "af_deck_white_se",
+          "center": [
+            "af_deck_white_cA",
+            "af_deck_white_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 6,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 6,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 6,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 6,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 6,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 8,
+          "w": 6,
+          "left": "af_wall_white_gf_l",
+          "mids": [
+            "af_wall_white_gf_m"
+          ],
+          "right": "af_wall_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 3,
+          "w": 2,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 2,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 2,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 2,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 2,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 8,
+          "y": 3,
+          "w": 2,
+          "h": 2,
+          "nw": "af_deck_white_nw",
+          "n": "af_deck_white_n",
+          "ne": "af_deck_white_ne",
+          "w_edge": "af_deck_white_w",
+          "e_edge": "af_deck_white_e",
+          "sw": "af_deck_white_sw",
+          "s": "af_deck_white_s",
+          "se": "af_deck_white_se",
+          "center": [
+            "af_deck_white_cA",
+            "af_deck_white_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 2,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 2,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 7,
+          "w": 2,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
+          "w": 2,
+          "left": "af_wall_bokaap_teal_gf_l",
+          "mids": [
+            "af_wall_bokaap_teal_gf_m"
+          ],
+          "right": "af_wall_bokaap_teal_gf_r"
+        },
+        {
+          "part": "m074_prop_makuti_pergola_2x1",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "m074_prop_makuti_pergola_2x1",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "af_prop_hvac",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "m074_win_zanzibar_balc_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "m074_win_turquoise_louver_1x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m074_win_zanzibar_balc_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "m074_win_turquoise_louver_1x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "af_awning_teal_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "af_door_glass_2x1",
+          "x": 4,
+          "y": 8
+        }
+      ],
+      "dualCells": 19,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_oceanfront_rooftop_hotel.png"
+    },
+    {
+      "id": "m074_house_of_wonders_landmark",
+      "packId": "m074_af_swahili_coast",
+      "packCode": "m074",
+      "region": "af",
+      "nameKo": "그랜드 잔지바르 경이의 집 랜드마크",
+      "nameEn": "Grand Zanzibar House-of-Wonders Inspired Landmark",
+      "category": "landmark",
+      "style": "swahili-sultanate-landmark",
+      "interior": "house_of_wonders",
+      "width": 12,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:landmark",
+        "pack:m074_af_swahili_coast",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "경이의집",
+        "베이트알아자이브",
+        "잔지바르랜드마크",
+        "스톤타운궁전",
+        "시계탑궁전",
+        "박물관",
+        "house-of-wonders",
+        "beit-al-ajaib",
+        "zanzibar",
+        "stone-town",
+        "landmark",
+        "palace",
+        "museum"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 6,
+          "h": 3,
+          "nw": "af_deck_white_nw",
+          "n": "af_deck_white_n",
+          "ne": "af_deck_white_ne",
+          "w_edge": "af_deck_white_w",
+          "e_edge": "af_deck_white_e",
+          "sw": "af_deck_white_sw",
+          "s": "af_deck_white_s",
+          "se": "af_deck_white_se",
+          "center": [
+            "af_deck_white_cA",
+            "af_deck_white_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 9,
+          "w": 6,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 3,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 9,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 4,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 5,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 6,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 7,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 8,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 9,
+          "w": 3,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "m074_prop_clock_cupola_2x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "af_prop_crenel_2x1",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "af_prop_crenel_2x1",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "af_prop_crenel_2x1",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "af_prop_crenel_2x1",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "m074_win_zanzibar_balc_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m074_win_zanzibar_balc_2x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "m074_win_zanzibar_balc_2x1",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "m074_win_turquoise_louver_1x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "m074_win_turquoise_louver_1x1",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "m074_win_zanzibar_balc_2x1",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "af_door_carved_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "m074_door_swahili_baraza_2x1",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "af_door_carved_2x1",
+          "x": 9,
+          "y": 9
+        }
+      ],
+      "dualCells": 32,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_house_of_wonders_landmark.png"
+    }
+  ]
+}

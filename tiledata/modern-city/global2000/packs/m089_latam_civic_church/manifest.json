@@ -1,0 +1,7262 @@
+{
+  "packId": "m089_latam_civic_church",
+  "packCode": "m089",
+  "region": "latam",
+  "title": "남미 광장 식민지 성당·시청·대학·병원·학교·박물관·극장·기차역 20종",
+  "count": 20,
+  "uniqueTilesInPack": 183,
+  "buildings": [
+    {
+      "id": "m089_plaza_metropolitan_cathedral",
+      "packId": "m089_latam_civic_church",
+      "packCode": "m089",
+      "region": "latam",
+      "nameKo": "아르마스 광장 바로크 대성당",
+      "nameEn": "Plaza de Armas Baroque Metropolitan Cathedral",
+      "category": "civic",
+      "style": "latam-baroque-cathedral",
+      "interior": "cathedral",
+      "width": 15,
+      "height": 11,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 12,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "pack:m089_latam_civic_church",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "성당",
+        "대성당",
+        "바로크성당",
+        "아르마스광장",
+        "쌍종탑",
+        "식민지건축",
+        "cathedral",
+        "church",
+        "baroque",
+        "plaza-de-armas",
+        "belltower",
+        "colonial"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 1,
+          "w": 7,
+          "left": "la_roof_terra_ridge_l",
+          "mids": [
+            "la_roof_terra_ridge_m"
+          ],
+          "right": "la_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 7,
+          "left": "la_roof_terra_slope_l",
+          "mids": [
+            "la_roof_terra_slope_mA",
+            "la_roof_terra_slope_mB"
+          ],
+          "right": "la_roof_terra_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 7,
+          "left": "la_roof_terra_eave_l",
+          "mids": [
+            "la_roof_terra_eave_m"
+          ],
+          "right": "la_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 7,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 7,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 7,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 7,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 7,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
+          "w": 7,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 10,
+          "w": 7,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "la_deck_terra_nw",
+          "n": "la_deck_terra_n",
+          "ne": "la_deck_terra_ne",
+          "w_edge": "la_deck_terra_w",
+          "e_edge": "la_deck_terra_e",
+          "sw": "la_deck_terra_sw",
+          "s": "la_deck_terra_s",
+          "se": "la_deck_terra_se",
+          "center": [
+            "la_deck_terra_cA",
+            "la_deck_terra_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 4,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 11,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "la_deck_terra_nw",
+          "n": "la_deck_terra_n",
+          "ne": "la_deck_terra_ne",
+          "w_edge": "la_deck_terra_w",
+          "e_edge": "la_deck_terra_e",
+          "sw": "la_deck_terra_sw",
+          "s": "la_deck_terra_s",
+          "se": "la_deck_terra_se",
+          "center": [
+            "la_deck_terra_cA",
+            "la_deck_terra_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 2,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 3,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 4,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 5,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 6,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 7,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 8,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 9,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 10,
+          "w": 4,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "m089_crown_belfry_cupola_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m089_crown_azulejo_dome_3x2",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "m089_crown_belfry_cupola_2x2",
+          "x": 12,
+          "y": 0
+        },
+        {
+          "part": "la_win_arched",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "la_win_arched",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "la_win_arched",
+          "x": 12,
+          "y": 3
+        },
+        {
+          "part": "la_win_arched",
+          "x": 13,
+          "y": 3
+        },
+        {
+          "part": "m089_prop_neoclassic_pediment_3x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "la_win_arched",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "la_win_arched",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "la_win_arched",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 13,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "la_win_arched",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "la_win_arched",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "la_win_arched",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "la_win_arched",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "la_win_arched",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "part": "la_win_arched",
+          "x": 13,
+          "y": 8
+        },
+        {
+          "part": "m089_door_courtyard_gate_2x1",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "la_win_arched",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "la_door_colonial_2x1",
+          "x": 6,
+          "y": 10
+        },
+        {
+          "part": "la_win_arched",
+          "x": 9,
+          "y": 10
+        },
+        {
+          "part": "m089_door_courtyard_gate_2x1",
+          "x": 12,
+          "y": 10
+        }
+      ],
+      "dualCells": 39,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_plaza_metropolitan_cathedral.png"
+    },
+    {
+      "id": "m089_talavera_dome_basilica",
+      "packId": "m089_latam_civic_church",
+      "packCode": "m089",
+      "region": "latam",
+      "nameKo": "푸에블라풍 아줄레주 돔 성당",
+      "nameEn": "Puebla Talavera-Dome Colonial Basilica",
+      "category": "civic",
+      "style": "latam-puebla-basilica",
+      "interior": "church",
+      "width": 13,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 10,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "pack:m089_latam_civic_church",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "성당",
+        "바실리카",
+        "아줄레주돔",
+        "푸에블라",
+        "식민지성당",
+        "분홍성당",
+        "basilica",
+        "church",
+        "azulejo-dome",
+        "talavera",
+        "puebla",
+        "colonial"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "la_deck_terra_nw",
+          "n": "la_deck_terra_n",
+          "ne": "la_deck_terra_ne",
+          "w_edge": "la_deck_terra_w",
+          "e_edge": "la_deck_terra_e",
+          "sw": "la_deck_terra_sw",
+          "s": "la_deck_terra_s",
+          "se": "la_deck_terra_se",
+          "center": [
+            "la_deck_terra_cA",
+            "la_deck_terra_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 5,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 5,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 5,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 5,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 5,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 5,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 5,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
+          "w": 5,
+          "left": "la_wall_brick_gf_l",
+          "mids": [
+            "la_wall_brick_gf_m"
+          ],
+          "right": "la_wall_brick_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "la_roof_terra_ridge_l",
+          "mids": [
+            "la_roof_terra_ridge_m"
+          ],
+          "right": "la_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "la_roof_terra_eave_l",
+          "mids": [
+            "la_roof_terra_eave_m"
+          ],
+          "right": "la_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
+          "left": "la_wall_brick_gf_l",
+          "mids": [
+            "la_wall_brick_gf_m"
+          ],
+          "right": "la_wall_brick_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 2,
+          "w": 4,
+          "left": "la_roof_terra_ridge_l",
+          "mids": [
+            "la_roof_terra_ridge_m"
+          ],
+          "right": "la_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 3,
+          "w": 4,
+          "left": "la_roof_terra_eave_l",
+          "mids": [
+            "la_roof_terra_eave_m"
+          ],
+          "right": "la_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 4,
+          "w": 4,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 5,
+          "w": 4,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 6,
+          "w": 4,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 7,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 8,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 9,
+          "w": 4,
+          "left": "la_wall_brick_gf_l",
+          "mids": [
+            "la_wall_brick_gf_m"
+          ],
+          "right": "la_wall_brick_gf_r"
+        },
+        {
+          "part": "m089_crown_azulejo_dome_3x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "la_win_arched",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "la_win_arched",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "la_win_arched",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "la_prop_bougainvillea_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "la_prop_bougainvillea_2x1",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "la_win_arched",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "la_win_arched",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "la_win_arched",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "la_win_arched",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "la_door_colonial_2x1",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "m089_door_courtyard_gate_2x1",
+          "x": 10,
+          "y": 9
+        }
+      ],
+      "dualCells": 24,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_talavera_dome_basilica.png"
+    },
+    {
+      "id": "m089_mission_espadana_parish",
+      "packId": "m089_latam_civic_church",
+      "packCode": "m089",
+      "region": "latam",
+      "nameKo": "에스파다냐 종탑 식민지 교구 성당",
+      "nameEn": "Colonial Mission Espadaña Parish Church",
+      "category": "civic",
+      "style": "latam-mission-church",
+      "interior": "church",
+      "width": 9,
+      "height": 9,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:civic",
+        "pack:m089_latam_civic_church",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "교구성당",
+        "에스파다냐",
+        "미션성당",
+        "흰색성당",
+        "종탑",
+        "parish-church",
+        "mission",
+        "espadana",
+        "bell-gable",
+        "church",
+        "colonial"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "la_deck_terra_nw",
+          "n": "la_deck_terra_n",
+          "ne": "la_deck_terra_ne",
+          "w_edge": "la_deck_terra_w",
+          "e_edge": "la_deck_terra_e",
+          "sw": "la_deck_terra_sw",
+          "s": "la_deck_terra_s",
+          "se": "la_deck_terra_se",
+          "center": [
+            "la_deck_terra_cA",
+            "la_deck_terra_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 3,
+          "w": 3,
+          "left": "la_roof_terra_ridge_l",
+          "mids": [
+            "la_roof_terra_ridge_m"
+          ],
+          "right": "la_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 3,
+          "left": "la_roof_terra_eave_l",
+          "mids": [
+            "la_roof_terra_eave_m"
+          ],
+          "right": "la_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 8,
+          "w": 3,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "la_prop_bellgable_2x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "la_win_arched",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "la_win_arched",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "la_win_arched",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "la_prop_bougainvillea_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "la_door_colonial_2x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "la_win_arched",
+          "x": 7,
+          "y": 8
+        }
+      ],
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_mission_espadana_parish.png"
+    },
+    {
+      "id": "m089_convent_cloister_chapel",
+      "packId": "m089_latam_civic_church",
+      "packCode": "m089",
+      "region": "latam",
+      "nameKo": "수도원 중정 회랑 소성당",
+      "nameEn": "Colonial Convent Cloister Chapel",
+      "category": "civic",
+      "style": "latam-convent-cloister",
+      "interior": "chapel",
+      "width": 11,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "pack:m089_latam_civic_church",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "수도원",
+        "회랑",
+        "소성당",
+        "중정",
+        "종탑",
+        "식민지건축",
+        "convent",
+        "cloister",
+        "chapel",
+        "courtyard",
+        "colonial",
+        "church"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "la_deck_terra_nw",
+          "n": "la_deck_terra_n",
+          "ne": "la_deck_terra_ne",
+          "w_edge": "la_deck_terra_w",
+          "e_edge": "la_deck_terra_e",
+          "sw": "la_deck_terra_sw",
+          "s": "la_deck_terra_s",
+          "se": "la_deck_terra_se",
+          "center": [
+            "la_deck_terra_cA",
+            "la_deck_terra_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "la_wall_yellow_gf_l",
+          "mids": [
+            "la_wall_yellow_gf_m"
+          ],
+          "right": "la_wall_yellow_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 7,
+          "left": "la_roof_terra_ridge_l",
+          "mids": [
+            "la_roof_terra_ridge_m"
+          ],
+          "right": "la_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 7,
+          "left": "la_roof_terra_eave_l",
+          "mids": [
+            "la_roof_terra_eave_m"
+          ],
+          "right": "la_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 7,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 7,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 7,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 7,
+          "left": "la_wall_yellow_gf_l",
+          "mids": [
+            "la_wall_yellow_gf_m"
+          ],
+          "right": "la_wall_yellow_gf_r"
+        },
+        {
+          "part": "m089_crown_belfry_cupola_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "la_win_arched",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "la_win_arched",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "la_win_arched",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "la_prop_bougainvillea_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "la_prop_bougainvillea_2x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "la_door_colonial_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "la_win_arched",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "m089_door_courtyard_gate_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "la_win_arched",
+          "x": 9,
+          "y": 7
+        }
+      ],
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_convent_cloister_chapel.png"
+    },
+    {
+      "id": "m089_cabildo_city_hall",
+      "packId": "m089_latam_civic_church",
+      "packCode": "m089",
+      "region": "latam",
+      "nameKo": "아르마스 광장 카빌도 식민지 시청사",
+      "nameEn": "Plaza de Armas Colonial Cabildo City Hall",
+      "category": "civic",
+      "style": "latam-cabildo-civic",
+      "interior": "city_hall",
+      "width": 15,
+      "height": 9,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 11,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "pack:m089_latam_civic_church",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "카빌도",
+        "시청",
+        "시청사",
+        "관공서",
+        "아르마스광장",
+        "시계탑",
+        "회랑",
+        "cabildo",
+        "city-hall",
+        "town-hall",
+        "civic",
+        "clock-tower",
+        "colonial"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "la_deck_terra_nw",
+          "n": "la_deck_terra_n",
+          "ne": "la_deck_terra_ne",
+          "w_edge": "la_deck_terra_w",
+          "e_edge": "la_deck_terra_e",
+          "sw": "la_deck_terra_sw",
+          "s": "la_deck_terra_s",
+          "se": "la_deck_terra_se",
+          "center": [
+            "la_deck_terra_cA",
+            "la_deck_terra_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 2,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 5,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "la_roof_terra_ridge_l",
+          "mids": [
+            "la_roof_terra_ridge_m"
+          ],
+          "right": "la_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "la_roof_terra_eave_l",
+          "mids": [
+            "la_roof_terra_eave_m"
+          ],
+          "right": "la_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 2,
+          "w": 5,
+          "left": "la_roof_terra_ridge_l",
+          "mids": [
+            "la_roof_terra_ridge_m"
+          ],
+          "right": "la_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 3,
+          "w": 5,
+          "left": "la_roof_terra_eave_l",
+          "mids": [
+            "la_roof_terra_eave_m"
+          ],
+          "right": "la_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 4,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 5,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 6,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 7,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 8,
+          "w": 5,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "m089_prop_cabildo_clock_3x1",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 13,
+          "y": 4
+        },
+        {
+          "part": "la_win_arched",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "la_win_arched",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "la_win_arched",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "la_win_arched",
+          "x": 13,
+          "y": 6
+        },
+        {
+          "part": "m089_door_courtyard_gate_2x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "m089_door_courtyard_gate_2x1",
+          "x": 11,
+          "y": 8
+        }
+      ],
+      "dualCells": 23,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_cabildo_city_hall.png"
+    },
+    {
+      "id": "m089_casa_rosada_palace",
+      "packId": "m089_latam_civic_church",
+      "packCode": "m089",
+      "region": "latam",
+      "nameKo": "카사 로사다풍 분홍 정부청사",
+      "nameEn": "Casa Rosada-Style Pink Government Palace",
+      "category": "civic",
+      "style": "latam-pink-palace",
+      "interior": "government_palace",
+      "width": 15,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 11,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "pack:m089_latam_civic_church",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "카사로사다",
+        "정부청사",
+        "대통령궁",
+        "시청사",
+        "분홍궁전",
+        "관공서",
+        "casa-rosada",
+        "government-palace",
+        "civic",
+        "palace",
+        "pink",
+        "beaux-arts"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "la_deck_terra_nw",
+          "n": "la_deck_terra_n",
+          "ne": "la_deck_terra_ne",
+          "w_edge": "la_deck_terra_w",
+          "e_edge": "la_deck_terra_e",
+          "sw": "la_deck_terra_sw",
+          "s": "la_deck_terra_s",
+          "se": "la_deck_terra_se",
+          "center": [
+            "la_deck_terra_cA",
+            "la_deck_terra_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 2,
+          "w": 5,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 5,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 5,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 5,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 5,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 9,
+          "w": 5,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "h": 2,
+          "nw": "la_deck_terra_nw",
+          "n": "la_deck_terra_n",
+          "ne": "la_deck_terra_ne",
+          "w_edge": "la_deck_terra_w",
+          "e_edge": "la_deck_terra_e",
+          "sw": "la_deck_terra_sw",
+          "s": "la_deck_terra_s",
+          "se": "la_deck_terra_se",
+          "center": [
+            "la_deck_terra_cA",
+            "la_deck_terra_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 5,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 10,
+          "y": 1,
+          "w": 5,
+          "h": 2,
+          "nw": "la_deck_terra_nw",
+          "n": "la_deck_terra_n",
+          "ne": "la_deck_terra_ne",
+          "w_edge": "la_deck_terra_w",
+          "e_edge": "la_deck_terra_e",
+          "sw": "la_deck_terra_sw",
+          "s": "la_deck_terra_s",
+          "se": "la_deck_terra_se",
+          "center": [
+            "la_deck_terra_cA",
+            "la_deck_terra_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 3,
+          "w": 5,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 4,
+          "w": 5,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 5,
+          "w": 5,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 6,
+          "w": 5,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 7,
+          "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 8,
+          "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 9,
+          "w": 5,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "gl_prop_dome_2x2",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 12,
+          "y": 1
+        },
+        {
+          "part": "m089_prop_neoclassic_pediment_3x1",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 13,
+          "y": 4
+        },
+        {
+          "part": "la_win_arched",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "la_win_arched",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "la_win_arched",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "la_win_arched",
+          "x": 13,
+          "y": 6
+        },
+        {
+          "part": "la_win_arched",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "la_win_arched",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "la_win_arched",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "la_win_arched",
+          "x": 13,
+          "y": 8
+        },
+        {
+          "part": "m089_door_courtyard_gate_2x1",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "m089_door_courtyard_gate_2x1",
+          "x": 11,
+          "y": 9
+        }
+      ],
+      "dualCells": 33,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_casa_rosada_palace.png"
+    },
+    {
+      "id": "m089_municipal_courthouse_archive",
+      "packId": "m089_latam_civic_church",
+      "packCode": "m089",
+      "region": "latam",
+      "nameKo": "식민지 시립 법원·공문서관",
+      "nameEn": "Colonial Municipal Courthouse & Archive",
+      "category": "civic",
+      "style": "latam-neoclassic-civic",
+      "interior": "courthouse",
+      "width": 11,
+      "height": 8,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:civic",
+        "pack:m089_latam_civic_church",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "법원",
+        "공문서관",
+        "시립법원",
+        "관공서",
+        "신고전주의",
+        "사법청사",
+        "courthouse",
+        "archive",
+        "municipal",
+        "civic",
+        "neoclassical"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 11,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 11,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 11,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 11,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 11,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 11,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 11,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "m089_prop_neoclassic_pediment_3x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "la_win_arched",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "la_win_arched",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "la_win_arched",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "la_win_arched",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "la_win_arched",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "la_win_arched",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "la_win_arched",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "la_win_arched",
+          "x": 9,
+          "y": 7
+        }
+      ],
+      "dualCells": 24,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_municipal_courthouse_archive.png"
+    },
+    {
+      "id": "m089_colonial_national_university",
+      "packId": "m089_latam_civic_church",
+      "packCode": "m089",
+      "region": "latam",
+      "nameKo": "식민지 국립대학교 본관",
+      "nameEn": "Historic Colonial National University Hall",
+      "category": "education",
+      "style": "latam-colonial-university",
+      "interior": "university",
+      "width": 15,
+      "height": 9,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 12,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:education",
+        "pack:m089_latam_civic_church",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "대학교",
+        "국립대학",
+        "대학본관",
+        "캠퍼스",
+        "식민지대학",
+        "교육",
+        "university",
+        "college",
+        "campus",
+        "colonial-university",
+        "education"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "la_deck_terra_nw",
+          "n": "la_deck_terra_n",
+          "ne": "la_deck_terra_ne",
+          "w_edge": "la_deck_terra_w",
+          "e_edge": "la_deck_terra_e",
+          "sw": "la_deck_terra_sw",
+          "s": "la_deck_terra_s",
+          "se": "la_deck_terra_se",
+          "center": [
+            "la_deck_terra_cA",
+            "la_deck_terra_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 2,
+          "w": 5,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 5,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 5,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 5,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 5,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "la_roof_terra_ridge_l",
+          "mids": [
+            "la_roof_terra_ridge_m"
+          ],
+          "right": "la_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "la_roof_terra_eave_l",
+          "mids": [
+            "la_roof_terra_eave_m"
+          ],
+          "right": "la_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 1,
+          "w": 5,
+          "left": "la_roof_terra_ridge_l",
+          "mids": [
+            "la_roof_terra_ridge_m"
+          ],
+          "right": "la_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 2,
+          "w": 5,
+          "left": "la_roof_terra_eave_l",
+          "mids": [
+            "la_roof_terra_eave_m"
+          ],
+          "right": "la_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 3,
+          "w": 5,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 4,
+          "w": 5,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 5,
+          "w": 5,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 6,
+          "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 7,
+          "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 8,
+          "w": 5,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "m089_prop_cabildo_clock_3x1",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "la_win_arched",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "la_win_arched",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 13,
+          "y": 4
+        },
+        {
+          "part": "la_prop_bougainvillea_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "la_prop_bougainvillea_2x1",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "part": "la_door_colonial_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "la_win_arched",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "m089_door_courtyard_gate_2x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "la_win_arched",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "la_door_colonial_2x1",
+          "x": 12,
+          "y": 8
+        }
+      ],
+      "dualCells": 23,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_colonial_national_university.png"
+    },
+    {
+      "id": "m089_modernist_university_faculty",
+      "packId": "m089_latam_civic_church",
+      "packCode": "m089",
+      "region": "latam",
+      "nameKo": "브라질리아풍 현대 대학 연구관",
+      "nameEn": "Modernist University Science & Arts Faculty",
+      "category": "education",
+      "style": "latam-brasilia-modernist",
+      "interior": "university",
+      "width": 12,
+      "height": 9,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:education",
+        "pack:m089_latam_civic_church",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "대학연구관",
+        "대학교",
+        "브라질리아",
+        "모더니즘",
+        "브리즈솔레이유",
+        "캠퍼스",
+        "university",
+        "modernist",
+        "brasilia",
+        "faculty",
+        "brise-soleil",
+        "education"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "la_deck_modern_nw",
+          "n": "la_deck_modern_n",
+          "ne": "la_deck_modern_ne",
+          "w_edge": "la_deck_modern_w",
+          "e_edge": "la_deck_modern_e",
+          "sw": "la_deck_modern_sw",
+          "s": "la_deck_modern_s",
+          "se": "la_deck_modern_se",
+          "center": [
+            "la_deck_modern_cA",
+            "la_deck_modern_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "left": "la_wall_modern_gf_l",
+          "mids": [
+            "la_wall_modern_gf_m"
+          ],
+          "right": "la_wall_modern_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 1,
+          "w": 7,
+          "h": 2,
+          "nw": "la_deck_modern_nw",
+          "n": "la_deck_modern_n",
+          "ne": "la_deck_modern_ne",
+          "w_edge": "la_deck_modern_w",
+          "e_edge": "la_deck_modern_e",
+          "sw": "la_deck_modern_sw",
+          "s": "la_deck_modern_s",
+          "se": "la_deck_modern_se",
+          "center": [
+            "la_deck_modern_cA",
+            "la_deck_modern_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 7,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 7,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 7,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 7,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 7,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 7,
+          "left": "la_wall_modern_gf_l",
+          "mids": [
+            "la_wall_modern_gf_m"
+          ],
+          "right": "la_wall_modern_gf_r"
+        },
+        {
+          "part": "la_prop_solar_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "la_prop_hvac",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "la_prop_sat_dish",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "part": "la_win_brise",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "la_win_brise",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "la_win_brise",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "la_win_brise",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "la_win_brise",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "la_win_brise",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "la_awning_teal_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "la_awning_teal_2x1",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "la_door_glass_2x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "la_win_shop_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "la_door_glass_2x1",
+          "x": 8,
+          "y": 8
+        }
+      ],
+      "dualCells": 26,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_modernist_university_faculty.png"
+    },
+    {
+      "id": "m089_plaza_public_primary_school",
+      "packId": "m089_latam_civic_church",
+      "packCode": "m089",
+      "region": "latam",
+      "nameKo": "광장 공립 초등학교 본관",
+      "nameEn": "Plaza Public Primary School",
+      "category": "education",
+      "style": "latam-public-school",
+      "interior": "school",
+      "width": 11,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:education",
+        "pack:m089_latam_civic_church",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "초등학교",
+        "공립학교",
+        "학교",
+        "에스쿠엘라",
+        "청록벽",
+        "교육",
+        "primary-school",
+        "public-school",
+        "school",
+        "escuela",
+        "education"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 0,
+          "w": 3,
+          "h": 2,
+          "nw": "la_deck_terra_nw",
+          "n": "la_deck_terra_n",
+          "ne": "la_deck_terra_ne",
+          "w_edge": "la_deck_terra_w",
+          "e_edge": "la_deck_terra_e",
+          "sw": "la_deck_terra_sw",
+          "s": "la_deck_terra_s",
+          "se": "la_deck_terra_se",
+          "center": [
+            "la_deck_terra_cA",
+            "la_deck_terra_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 3,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "left": "la_roof_terra_ridge_l",
+          "mids": [
+            "la_roof_terra_ridge_m"
+          ],
+          "right": "la_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "la_roof_terra_eave_l",
+          "mids": [
+            "la_roof_terra_eave_m"
+          ],
+          "right": "la_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "la_wall_teal_gf_l",
+          "mids": [
+            "la_wall_teal_gf_m"
+          ],
+          "right": "la_wall_teal_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 1,
+          "w": 4,
+          "left": "la_roof_terra_ridge_l",
+          "mids": [
+            "la_roof_terra_ridge_m"
+          ],
+          "right": "la_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 2,
+          "w": 4,
+          "left": "la_roof_terra_eave_l",
+          "mids": [
+            "la_roof_terra_eave_m"
+          ],
+          "right": "la_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 3,
+          "w": 4,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 4,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 4,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 4,
+          "left": "la_wall_teal_gf_l",
+          "mids": [
+            "la_wall_teal_gf_m"
+          ],
+          "right": "la_wall_teal_gf_r"
+        },
+        {
+          "part": "m089_prop_cabildo_clock_3x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "la_win_arched",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "la_awning_orange_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "la_awning_orange_2x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "la_win_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m089_door_courtyard_gate_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "la_door_colonial_2x1",
+          "x": 8,
+          "y": 6
+        }
+      ],
+      "dualCells": 18,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_plaza_public_primary_school.png"
+    },
+    {
+      "id": "m089_neighborhood_colegio_academy",
+      "packId": "m089_latam_civic_church",
+      "packCode": "m089",
+      "region": "latam",
+      "nameKo": "벽돌 회랑 중등학교 콜레히오",
+      "nameEn": "Brick-Cloister Neighborhood Colegio School",
+      "category": "education",
+      "style": "latam-brick-colegio",
+      "interior": "school",
+      "width": 9,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:education",
+        "pack:m089_latam_civic_church",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "중등학교",
+        "고등학교",
+        "콜레히오",
+        "학교",
+        "벽돌학교",
+        "교육",
+        "colegio",
+        "high-school",
+        "academy",
+        "school",
+        "brick",
+        "education"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 3,
+          "h": 2,
+          "nw": "la_deck_conc_nw",
+          "n": "la_deck_conc_n",
+          "ne": "la_deck_conc_ne",
+          "w_edge": "la_deck_conc_w",
+          "e_edge": "la_deck_conc_e",
+          "sw": "la_deck_conc_sw",
+          "s": "la_deck_conc_s",
+          "se": "la_deck_conc_se",
+          "center": [
+            "la_deck_conc_cA",
+            "la_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "la_wall_brick_gf_l",
+          "mids": [
+            "la_wall_brick_gf_m"
+          ],
+          "right": "la_wall_brick_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 1,
+          "w": 6,
+          "left": "la_roof_terra_ridge_l",
+          "mids": [
+            "la_roof_terra_ridge_m"
+          ],
+          "right": "la_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 6,
+          "left": "la_roof_terra_eave_l",
+          "mids": [
+            "la_roof_terra_eave_m"
+          ],
+          "right": "la_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 6,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 6,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 6,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 6,
+          "left": "la_wall_brick_gf_l",
+          "mids": [
+            "la_wall_brick_gf_m"
+          ],
+          "right": "la_wall_brick_gf_r"
+        },
+        {
+          "part": "la_prop_tinaco_1x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "la_win_casement",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "la_prop_bougainvillea_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "la_win_casement",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m089_door_courtyard_gate_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "la_win_arched",
+          "x": 7,
+          "y": 6
+        }
+      ],
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_neighborhood_colegio_academy.png"
+    },
+    {
+      "id": "m089_metropolitan_general_hospital",
+      "packId": "m089_latam_civic_church",
+      "packCode": "m089",
+      "region": "latam",
+      "nameKo": "남미 광역 종합병원 본관",
+      "nameEn": "Latin American Metropolitan General Hospital",
+      "category": "medical",
+      "style": "latam-modern-hospital",
+      "interior": "hospital",
+      "width": 15,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 12,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:medical",
+        "pack:m089_latam_civic_church",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "종합병원",
+        "병원",
+        "응급실",
+        "헬리패드",
+        "의료센터",
+        "현대병원",
+        "general-hospital",
+        "hospital",
+        "medical",
+        "clinic",
+        "helipad",
+        "emergency"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 0,
+          "w": 7,
+          "h": 3,
+          "nw": "la_deck_modern_nw",
+          "n": "la_deck_modern_n",
+          "ne": "la_deck_modern_ne",
+          "w_edge": "la_deck_modern_w",
+          "e_edge": "la_deck_modern_e",
+          "sw": "la_deck_modern_sw",
+          "s": "la_deck_modern_s",
+          "se": "la_deck_modern_se",
+          "center": [
+            "la_deck_modern_cA",
+            "la_deck_modern_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
+          "w": 7,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "nw": "la_deck_conc_nw",
+          "n": "la_deck_conc_n",
+          "ne": "la_deck_conc_ne",
+          "w_edge": "la_deck_conc_w",
+          "e_edge": "la_deck_conc_e",
+          "sw": "la_deck_conc_sw",
+          "s": "la_deck_conc_s",
+          "se": "la_deck_conc_se",
+          "center": [
+            "la_deck_conc_cA",
+            "la_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
+          "left": "la_wall_modern_gf_l",
+          "mids": [
+            "la_wall_modern_gf_m"
+          ],
+          "right": "la_wall_modern_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 11,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "nw": "la_deck_conc_nw",
+          "n": "la_deck_conc_n",
+          "ne": "la_deck_conc_ne",
+          "w_edge": "la_deck_conc_w",
+          "e_edge": "la_deck_conc_e",
+          "sw": "la_deck_conc_sw",
+          "s": "la_deck_conc_s",
+          "se": "la_deck_conc_se",
+          "center": [
+            "la_deck_conc_cA",
+            "la_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 4,
+          "w": 4,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 5,
+          "w": 4,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 6,
+          "w": 4,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 7,
+          "w": 4,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 8,
+          "w": 4,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 9,
+          "w": 4,
+          "left": "la_wall_modern_gf_l",
+          "mids": [
+            "la_wall_modern_gf_m"
+          ],
+          "right": "la_wall_modern_gf_r"
+        },
+        {
+          "part": "gl_prop_helipad_3x3",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "la_prop_hvac",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "la_prop_tinaco_1x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "la_prop_solar_2x1",
+          "x": 12,
+          "y": 2
+        },
+        {
+          "part": "la_win_brise",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "la_win_brise",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "la_win_brise",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "la_win_brise",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "gl_sign_hospital_1x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 13,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "la_win_brise",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "la_win_brise",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "gl_sign_hospital_1x1",
+          "x": 12,
+          "y": 7
+        },
+        {
+          "part": "la_win_brise",
+          "x": 13,
+          "y": 7
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "gl_awning_red_2x1",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "part": "la_door_glass_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 12,
+          "y": 9
+        }
+      ],
+      "dualCells": 40,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_metropolitan_general_hospital.png"
+    },
+    {
+      "id": "m089_historic_charity_hospital",
+      "packId": "m089_latam_civic_church",
+      "packCode": "m089",
+      "region": "latam",
+      "nameKo": "식민지 자선병원·산타클라라 의원",
+      "nameEn": "Historic Colonial Charity Hospital",
+      "category": "medical",
+      "style": "latam-colonial-hospital",
+      "interior": "hospital",
+      "width": 12,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:medical",
+        "pack:m089_latam_civic_church",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "자선병원",
+        "식민지병원",
+        "병원",
+        "의원",
+        "산타클라라",
+        "의료",
+        "charity-hospital",
+        "historic-hospital",
+        "hospital",
+        "colonial",
+        "medical"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "la_deck_terra_nw",
+          "n": "la_deck_terra_n",
+          "ne": "la_deck_terra_ne",
+          "w_edge": "la_deck_terra_w",
+          "e_edge": "la_deck_terra_e",
+          "sw": "la_deck_terra_sw",
+          "s": "la_deck_terra_s",
+          "se": "la_deck_terra_se",
+          "center": [
+            "la_deck_terra_cA",
+            "la_deck_terra_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "left": "la_roof_terra_ridge_l",
+          "mids": [
+            "la_roof_terra_ridge_m"
+          ],
+          "right": "la_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "la_roof_terra_eave_l",
+          "mids": [
+            "la_roof_terra_eave_m"
+          ],
+          "right": "la_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 1,
+          "w": 4,
+          "left": "la_roof_terra_ridge_l",
+          "mids": [
+            "la_roof_terra_ridge_m"
+          ],
+          "right": "la_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 2,
+          "w": 4,
+          "left": "la_roof_terra_eave_l",
+          "mids": [
+            "la_roof_terra_eave_m"
+          ],
+          "right": "la_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 3,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "gl_prop_dome_2x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "la_win_arched",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "la_win_arched",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_sign_hospital_1x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "gl_sign_hospital_1x1",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "la_awning_teal_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "la_win_shop_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m089_door_courtyard_gate_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "la_door_colonial_2x1",
+          "x": 9,
+          "y": 7
+        }
+      ],
+      "dualCells": 24,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_historic_charity_hospital.png"
+    },
+    {
+      "id": "m089_barrio_health_clinic",
+      "packId": "m089_latam_civic_church",
+      "packCode": "m089",
+      "region": "latam",
+      "nameKo": "동네 보건소·클리니카",
+      "nameEn": "Barrio Community Health Clinic",
+      "category": "medical",
+      "style": "latam-barrio-clinic",
+      "interior": "clinic",
+      "width": 7,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:medical",
+        "pack:m089_latam_civic_church",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "보건소",
+        "클리니카",
+        "동네의원",
+        "병원",
+        "진료소",
+        "의료",
+        "clinic",
+        "health-center",
+        "clinica",
+        "medical",
+        "barrio"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "la_deck_conc_nw",
+          "n": "la_deck_conc_n",
+          "ne": "la_deck_conc_ne",
+          "w_edge": "la_deck_conc_w",
+          "e_edge": "la_deck_conc_e",
+          "sw": "la_deck_conc_sw",
+          "s": "la_deck_conc_s",
+          "se": "la_deck_conc_se",
+          "center": [
+            "la_deck_conc_cA",
+            "la_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "la_prop_tinaco_1x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "la_prop_hvac",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "gl_sign_hospital_1x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "la_awning_teal_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "la_awning_teal_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "la_door_glass_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "la_win_shop_2x1",
+          "x": 4,
+          "y": 5
+        }
+      ],
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_barrio_health_clinic.png"
+    },
+    {
+      "id": "m089_fine_arts_palace_museum",
+      "packId": "m089_latam_civic_church",
+      "packCode": "m089",
+      "region": "latam",
+      "nameKo": "국립 미술관·벨라스 아르테스 궁전",
+      "nameEn": "Palace of Fine Arts Museum",
+      "category": "culture",
+      "style": "latam-bellas-artes",
+      "interior": "museum",
+      "width": 15,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 12,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:culture",
+        "pack:m089_latam_civic_church",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "미술관",
+        "박물관",
+        "벨라스아르테스",
+        "국립미술관",
+        "문화예술",
+        "돔궁전",
+        "fine-arts",
+        "museum",
+        "bellas-artes",
+        "art-gallery",
+        "palace",
+        "culture"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "la_deck_modern_nw",
+          "n": "la_deck_modern_n",
+          "ne": "la_deck_modern_ne",
+          "w_edge": "la_deck_modern_w",
+          "e_edge": "la_deck_modern_e",
+          "sw": "la_deck_modern_sw",
+          "s": "la_deck_modern_s",
+          "se": "la_deck_modern_se",
+          "center": [
+            "la_deck_modern_cA",
+            "la_deck_modern_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 7,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 7,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
+          "w": 7,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 11,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 8,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 9,
+          "w": 4,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "m089_crown_azulejo_dome_3x2",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 12,
+          "y": 2
+        },
+        {
+          "part": "m089_prop_neoclassic_pediment_3x1",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "la_win_arched",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "la_win_arched",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "la_win_arched",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "la_win_arched",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 13,
+          "y": 5
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "la_win_arched",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "la_win_arched",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "la_win_arched",
+          "x": 12,
+          "y": 7
+        },
+        {
+          "part": "la_win_arched",
+          "x": 13,
+          "y": 7
+        },
+        {
+          "part": "la_door_colonial_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "la_win_arched",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "la_win_arched",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "la_door_colonial_2x1",
+          "x": 12,
+          "y": 9
+        }
+      ],
+      "dualCells": 33,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_fine_arts_palace_museum.png"
+    },
+    {
+      "id": "m089_teatro_colon_opera_house",
+      "packId": "m089_latam_civic_church",
+      "packCode": "m089",
+      "region": "latam",
+      "nameKo": "테아트로 콜론풍 대극장·오페라하우스",
+      "nameEn": "Teatro Colón-Style Grand Opera Theater",
+      "category": "culture",
+      "style": "latam-opera-theater",
+      "interior": "theater",
+      "width": 15,
+      "height": 11,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 12,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:culture",
+        "pack:m089_latam_civic_church",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "오페라극장",
+        "대극장",
+        "테아트로콜론",
+        "공연장",
+        "극장",
+        "문화예술",
+        "opera-house",
+        "theater",
+        "teatro-colon",
+        "concert-hall",
+        "beaux-arts",
+        "culture"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 0,
+          "w": 9,
+          "left": "la_roof_tin_blue_ridge_l",
+          "mids": [
+            "la_roof_tin_blue_ridge_m"
+          ],
+          "right": "la_roof_tin_blue_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 1,
+          "w": 9,
+          "left": "la_roof_tin_blue_slope_l",
+          "mids": [
+            "la_roof_tin_blue_slope_mA",
+            "la_roof_tin_blue_slope_mB"
+          ],
+          "right": "la_roof_tin_blue_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 9,
+          "left": "la_roof_tin_blue_eave_l",
+          "mids": [
+            "la_roof_tin_blue_eave_m"
+          ],
+          "right": "la_roof_tin_blue_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 9,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 9,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 9,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 9,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 9,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
+          "w": 9,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 9,
+          "w": 9,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 10,
+          "w": 9,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "h": 2,
+          "nw": "la_deck_terra_nw",
+          "n": "la_deck_terra_n",
+          "ne": "la_deck_terra_ne",
+          "w_edge": "la_deck_terra_w",
+          "e_edge": "la_deck_terra_e",
+          "sw": "la_deck_terra_sw",
+          "s": "la_deck_terra_s",
+          "se": "la_deck_terra_se",
+          "center": [
+            "la_deck_terra_cA",
+            "la_deck_terra_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 3,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 12,
+          "y": 3,
+          "w": 3,
+          "h": 2,
+          "nw": "la_deck_terra_nw",
+          "n": "la_deck_terra_n",
+          "ne": "la_deck_terra_ne",
+          "w_edge": "la_deck_terra_w",
+          "e_edge": "la_deck_terra_e",
+          "sw": "la_deck_terra_sw",
+          "s": "la_deck_terra_s",
+          "se": "la_deck_terra_se",
+          "center": [
+            "la_deck_terra_cA",
+            "la_deck_terra_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 12,
+          "y": 5,
+          "w": 3,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 12,
+          "y": 6,
+          "w": 3,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 12,
+          "y": 7,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 12,
+          "y": 8,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 12,
+          "y": 9,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 12,
+          "y": 10,
+          "w": 3,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "m089_prop_neoclassic_pediment_3x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "la_win_arched",
+          "x": 13,
+          "y": 6
+        },
+        {
+          "part": "la_win_arched",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "la_win_arched",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "la_awning_red_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "la_awning_red_2x1",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "la_awning_red_2x1",
+          "x": 12,
+          "y": 9
+        },
+        {
+          "part": "la_door_colonial_2x1",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "la_win_arched",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 6,
+          "y": 10
+        },
+        {
+          "part": "la_win_arched",
+          "x": 10,
+          "y": 10
+        },
+        {
+          "part": "la_door_colonial_2x1",
+          "x": 12,
+          "y": 10
+        }
+      ],
+      "dualCells": 27,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_teatro_colon_opera_house.png"
+    },
+    {
+      "id": "m089_regional_history_museum",
+      "packId": "m089_latam_civic_church",
+      "packCode": "m089",
+      "region": "latam",
+      "nameKo": "식민지 향토사·고고학 박물관",
+      "nameEn": "Colonial Regional History & Archaeology Museum",
+      "category": "culture",
+      "style": "latam-colonial-museum",
+      "interior": "museum",
+      "width": 11,
+      "height": 8,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:culture",
+        "pack:m089_latam_civic_church",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "박물관",
+        "고고학박물관",
+        "향토사박물관",
+        "식민지저택",
+        "문화",
+        "museum",
+        "history-museum",
+        "archaeology",
+        "colonial",
+        "culture"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 11,
+          "left": "la_roof_terra_ridge_l",
+          "mids": [
+            "la_roof_terra_ridge_m"
+          ],
+          "right": "la_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 11,
+          "left": "la_roof_terra_eave_l",
+          "mids": [
+            "la_roof_terra_eave_m"
+          ],
+          "right": "la_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 11,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 11,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 11,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 11,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 11,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 11,
+          "left": "la_wall_brick_gf_l",
+          "mids": [
+            "la_wall_brick_gf_m"
+          ],
+          "right": "la_wall_brick_gf_r"
+        },
+        {
+          "part": "m089_prop_neoclassic_pediment_3x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "la_win_arched",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "la_win_arched",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "la_prop_bougainvillea_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "la_prop_bougainvillea_2x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "la_win_shop_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m089_door_courtyard_gate_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "la_win_shop_2x1",
+          "x": 8,
+          "y": 7
+        }
+      ],
+      "dualCells": 19,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_regional_history_museum.png"
+    },
+    {
+      "id": "m089_belle_epoque_central_station",
+      "packId": "m089_latam_civic_church",
+      "packCode": "m089",
+      "region": "latam",
+      "nameKo": "벨에포크 중앙 기차역 본관",
+      "nameEn": "Belle Époque Historic Central Train Station",
+      "category": "transit",
+      "style": "latam-belle-epoque-station",
+      "interior": "train_station",
+      "width": 15,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 12,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:transit",
+        "pack:m089_latam_civic_church",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "기차역",
+        "중앙역",
+        "철도역",
+        "벨에포크",
+        "유리캐노피",
+        "교통",
+        "train-station",
+        "central-station",
+        "railway",
+        "trainshed",
+        "belle-epoque",
+        "transit"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "la_deck_modern_nw",
+          "n": "la_deck_modern_n",
+          "ne": "la_deck_modern_ne",
+          "w_edge": "la_deck_modern_w",
+          "e_edge": "la_deck_modern_e",
+          "sw": "la_deck_modern_sw",
+          "s": "la_deck_modern_s",
+          "se": "la_deck_modern_se",
+          "center": [
+            "la_deck_modern_cA",
+            "la_deck_modern_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 7,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 7,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 7,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 7,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 7,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
+          "w": 7,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "left": "la_roof_tin_blue_ridge_l",
+          "mids": [
+            "la_roof_tin_blue_ridge_m"
+          ],
+          "right": "la_roof_tin_blue_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "la_roof_tin_blue_eave_l",
+          "mids": [
+            "la_roof_tin_blue_eave_m"
+          ],
+          "right": "la_roof_tin_blue_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 1,
+          "w": 4,
+          "left": "la_roof_tin_blue_ridge_l",
+          "mids": [
+            "la_roof_tin_blue_ridge_m"
+          ],
+          "right": "la_roof_tin_blue_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 2,
+          "w": 4,
+          "left": "la_roof_tin_blue_eave_l",
+          "mids": [
+            "la_roof_tin_blue_eave_m"
+          ],
+          "right": "la_roof_tin_blue_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 3,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 4,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 5,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 6,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 8,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 9,
+          "w": 4,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "m089_prop_trainshed_canopy_3x2",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "m089_prop_cabildo_clock_3x1",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "la_win_arched",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "la_win_arched",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "la_win_arched",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "la_win_arched",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "la_win_arched",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "la_win_arched",
+          "x": 12,
+          "y": 4
+        },
+        {
+          "part": "la_win_arched",
+          "x": 13,
+          "y": 4
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 13,
+          "y": 6
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "part": "m089_door_courtyard_gate_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "la_win_arched",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "la_win_arched",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "m089_door_courtyard_gate_2x1",
+          "x": 12,
+          "y": 9
+        }
+      ],
+      "dualCells": 33,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_belle_epoque_central_station.png"
+    },
+    {
+      "id": "m089_andean_heritage_rail_depot",
+      "packId": "m089_latam_civic_church",
+      "packCode": "m089",
+      "region": "latam",
+      "nameKo": "안데스 고원 식민지 철도역사",
+      "nameEn": "Andean Heritage Highland Rail Depot",
+      "category": "transit",
+      "style": "latam-andean-depot",
+      "interior": "train_station",
+      "width": 13,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:transit",
+        "pack:m089_latam_civic_church",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "기차역",
+        "철도역사",
+        "안데스",
+        "고원역",
+        "식민지역사",
+        "교통",
+        "rail-depot",
+        "train-station",
+        "andean",
+        "heritage-railway",
+        "transit"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "la_deck_terra_nw",
+          "n": "la_deck_terra_n",
+          "ne": "la_deck_terra_ne",
+          "w_edge": "la_deck_terra_w",
+          "e_edge": "la_deck_terra_e",
+          "sw": "la_deck_terra_sw",
+          "s": "la_deck_terra_s",
+          "se": "la_deck_terra_se",
+          "center": [
+            "la_deck_terra_cA",
+            "la_deck_terra_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 7,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 7,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 7,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 7,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 7,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 7,
+          "left": "la_wall_yellow_gf_l",
+          "mids": [
+            "la_wall_yellow_gf_m"
+          ],
+          "right": "la_wall_yellow_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "left": "la_roof_tin_red_ridge_l",
+          "mids": [
+            "la_roof_tin_red_ridge_m"
+          ],
+          "right": "la_roof_tin_red_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "left": "la_roof_tin_red_eave_l",
+          "mids": [
+            "la_roof_tin_red_eave_m"
+          ],
+          "right": "la_roof_tin_red_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "left": "la_wall_yellow_gf_l",
+          "mids": [
+            "la_wall_yellow_gf_m"
+          ],
+          "right": "la_wall_yellow_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 2,
+          "w": 3,
+          "left": "la_roof_tin_red_ridge_l",
+          "mids": [
+            "la_roof_tin_red_ridge_m"
+          ],
+          "right": "la_roof_tin_red_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 3,
+          "w": 3,
+          "left": "la_roof_tin_red_eave_l",
+          "mids": [
+            "la_roof_tin_red_eave_m"
+          ],
+          "right": "la_roof_tin_red_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 4,
+          "w": 3,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 5,
+          "w": 3,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 6,
+          "w": 3,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 7,
+          "w": 3,
+          "left": "la_wall_yellow_gf_l",
+          "mids": [
+            "la_wall_yellow_gf_m"
+          ],
+          "right": "la_wall_yellow_gf_r"
+        },
+        {
+          "part": "m089_prop_trainshed_canopy_3x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "la_win_arched",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "la_win_arched",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "la_win_arched",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "la_awning_red_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "la_awning_red_2x1",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "la_door_colonial_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "la_win_shop_2x1",
+          "x": 10,
+          "y": 7
+        }
+      ],
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_andean_heritage_rail_depot.png"
+    },
+    {
+      "id": "m089_metro_plaza_transit_station",
+      "packId": "m089_latam_civic_church",
+      "packCode": "m089",
+      "region": "latam",
+      "nameKo": "광장 지하철·트램 환승역사",
+      "nameEn": "Plaza Metro & Tramway Transit Pavilion",
+      "category": "transit",
+      "style": "latam-metro-pavilion",
+      "interior": "subway_station",
+      "width": 9,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:transit",
+        "pack:m089_latam_civic_church",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "지하철역",
+        "트램역",
+        "환승역",
+        "기차역",
+        "광장역사",
+        "교통",
+        "metro-station",
+        "tram-station",
+        "transit",
+        "train-station",
+        "pavilion"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "h": 2,
+          "nw": "la_deck_modern_nw",
+          "n": "la_deck_modern_n",
+          "ne": "la_deck_modern_ne",
+          "w_edge": "la_deck_modern_w",
+          "e_edge": "la_deck_modern_e",
+          "sw": "la_deck_modern_sw",
+          "s": "la_deck_modern_s",
+          "se": "la_deck_modern_se",
+          "center": [
+            "la_deck_modern_cA",
+            "la_deck_modern_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 9,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "la_wall_modern_gf_l",
+          "mids": [
+            "la_wall_modern_gf_m"
+          ],
+          "right": "la_wall_modern_gf_r"
+        },
+        {
+          "part": "m089_prop_trainshed_canopy_3x2",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "la_win_brise",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "la_win_brise",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "la_door_glass_2x1",
+          "x": 6,
+          "y": 5
+        }
+      ],
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_metro_plaza_transit_station.png"
+    }
+  ]
+}

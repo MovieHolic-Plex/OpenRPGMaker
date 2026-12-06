@@ -1,0 +1,7138 @@
+{
+  "packId": "m059_sea_civic_transit",
+  "packCode": "m059",
+  "region": "sea",
+  "title": "동남아 교통·관공서·병원·학교 20종",
+  "count": 20,
+  "uniqueTilesInPack": 258,
+  "buildings": [
+    {
+      "id": "m059_sea_bts_mrt_station",
+      "packId": "m059_sea_civic_transit",
+      "packCode": "m059",
+      "region": "sea",
+      "nameKo": "방콕 BTS·MRT 고가역",
+      "nameEn": "Bangkok BTS/MRT Elevated Transit Station",
+      "category": "transit",
+      "style": "sea_modern_transit",
+      "interior": "station",
+      "width": 14,
+      "height": 8,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 10,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:transit",
+        "pack:m059_sea_civic_transit",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "방콕",
+        "BTS",
+        "MRT",
+        "고가철도",
+        "스카이트레인",
+        "전철역",
+        "bangkok",
+        "skytrain",
+        "elevated-station"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 14,
+          "h": 2,
+          "nw": "sea_deck_metal_nw",
+          "n": "sea_deck_metal_n",
+          "ne": "sea_deck_metal_ne",
+          "w_edge": "sea_deck_metal_w",
+          "center": [
+            "sea_deck_metal_cA",
+            "sea_deck_metal_cB"
+          ],
+          "e_edge": "sea_deck_metal_e",
+          "sw": "sea_deck_metal_sw",
+          "s": "sea_deck_metal_s",
+          "se": "sea_deck_metal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 14,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 14,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 14,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 14,
+          "left": "sea_wall_conc_gf_l",
+          "mids": [
+            "sea_wall_conc_gf_m"
+          ],
+          "right": "sea_wall_conc_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 0,
+          "w": 10,
+          "left": "gl_roof_steel_ridge_l",
+          "mids": [
+            "gl_roof_steel_ridge_m"
+          ],
+          "right": "gl_roof_steel_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 1,
+          "w": 10,
+          "left": "gl_roof_steel_eave_l",
+          "mids": [
+            "gl_roof_steel_eave_m"
+          ],
+          "right": "gl_roof_steel_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 10,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 10,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 10,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 10,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 10,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 10,
+          "left": "gl_wall_glass_dubai_gf_l",
+          "mids": [
+            "gl_wall_glass_dubai_gf_m"
+          ],
+          "right": "gl_wall_glass_dubai_gf_r"
+        },
+        {
+          "part": "sea_prop_ac_unit",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "gl_prop_antenna",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "sea_prop_ac_unit",
+          "x": 12,
+          "y": 2
+        },
+        {
+          "part": "sea_prop_sat_dish",
+          "x": 13,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m059_prop_sunshade_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m059_sign_bts_mrt_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "m059_prop_sunshade_2x1",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 12,
+          "y": 4
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "sea_win_shop_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "sea_door_glass_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "sea_win_shop_2x1",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 13,
+          "y": 7
+        }
+      ],
+      "dualCells": 56,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_bts_mrt_station.png"
+    },
+    {
+      "id": "m059_sea_sg_mrt_hall",
+      "packId": "m059_sea_civic_transit",
+      "packCode": "m059",
+      "region": "sea",
+      "nameKo": "싱가포르 MRT 유리 출입구",
+      "nameEn": "Singapore MRT Glass Entrance Hall",
+      "category": "transit",
+      "style": "sea_garden_transit",
+      "interior": "station",
+      "width": 8,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:transit",
+        "pack:m059_sea_civic_transit",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "싱가포르",
+        "MRT",
+        "지하철출구",
+        "유리역사",
+        "정원지붕",
+        "singapore",
+        "mrt",
+        "metro-entrance"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 2,
+          "nw": "sea_deck_garden_nw",
+          "n": "sea_deck_garden_n",
+          "ne": "sea_deck_garden_ne",
+          "w_edge": "sea_deck_garden_w",
+          "center": [
+            "sea_deck_garden_cA",
+            "sea_deck_garden_cB"
+          ],
+          "e_edge": "sea_deck_garden_e",
+          "sw": "sea_deck_garden_sw",
+          "s": "sea_deck_garden_s",
+          "se": "sea_deck_garden_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_gf_l",
+          "mids": [
+            "gl_wall_glass_dubai_gf_m"
+          ],
+          "right": "gl_wall_glass_dubai_gf_r"
+        },
+        {
+          "part": "sea_prop_palm_planter_1x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "sea_prop_palm_planter_1x1",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m059_sign_bts_mrt_2x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m059_prop_sunshade_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m059_prop_sunshade_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "sea_win_shop_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sea_win_shop_2x1",
+          "x": 5,
+          "y": 5
+        }
+      ],
+      "dualCells": 26,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_sg_mrt_hall.png"
+    },
+    {
+      "id": "m059_sea_bus_terminal",
+      "packId": "m059_sea_civic_transit",
+      "packCode": "m059",
+      "region": "sea",
+      "nameKo": "동남아 시외버스 터미널",
+      "nameEn": "Regional Bus Terminal & Ticket Hall",
+      "category": "transit",
+      "style": "sea_tropical_transit",
+      "interior": "station",
+      "width": 12,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:transit",
+        "pack:m059_sea_civic_transit",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "버스터미널",
+        "시외버스",
+        "매표소",
+        "교통허브",
+        "bus-terminal",
+        "ticket-hall",
+        "transit"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 12,
+          "h": 2,
+          "nw": "sea_deck_conc_nw",
+          "n": "sea_deck_conc_n",
+          "ne": "sea_deck_conc_ne",
+          "w_edge": "sea_deck_conc_w",
+          "center": [
+            "sea_deck_conc_cA",
+            "sea_deck_conc_cB"
+          ],
+          "e_edge": "sea_deck_conc_e",
+          "sw": "sea_deck_conc_sw",
+          "s": "sea_deck_conc_s",
+          "se": "sea_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "sea_wall_yellow_gf_l",
+          "mids": [
+            "sea_wall_yellow_gf_m"
+          ],
+          "right": "sea_wall_yellow_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 0,
+          "w": 6,
+          "left": "sea_roof_tin_blue_ridge_l",
+          "mids": [
+            "sea_roof_tin_blue_ridge_m"
+          ],
+          "right": "sea_roof_tin_blue_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 1,
+          "w": 6,
+          "left": "sea_roof_tin_blue_eave_l",
+          "mids": [
+            "sea_roof_tin_blue_eave_m"
+          ],
+          "right": "sea_roof_tin_blue_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 6,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 6,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 6,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 6,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 6,
+          "left": "sea_wall_conc_gf_l",
+          "mids": [
+            "sea_wall_conc_gf_m"
+          ],
+          "right": "sea_wall_conc_gf_r"
+        },
+        {
+          "part": "sea_prop_water_tank",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "sea_prop_ac_unit",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "sea_prop_solar_2x1",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m059_sign_bts_mrt_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "sea_sign_market_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "sea_sign_market_2x1",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "sea_awning_tarp_orange_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sea_awning_tarp_blue_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "sea_awning_tarp_blue_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "sea_awning_tarp_orange_2x1",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "sea_door_fivefoot_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "sea_door_shutter_2x1",
+          "x": 9,
+          "y": 6
+        }
+      ],
+      "dualCells": 36,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_bus_terminal.png"
+    },
+    {
+      "id": "m059_sea_ferry_pier_terminal",
+      "packId": "m059_sea_civic_transit",
+      "packCode": "m059",
+      "region": "sea",
+      "nameKo": "열대 페리 여객터미널",
+      "nameEn": "Tropical Ferry & Island Pier Terminal",
+      "category": "transit",
+      "style": "sea_coastal_transit",
+      "interior": "station",
+      "width": 12,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:transit",
+        "pack:m059_sea_civic_transit",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "페리터미널",
+        "여객선",
+        "선착장",
+        "항구",
+        "섬교통",
+        "ferry-terminal",
+        "pier",
+        "harbor"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 12,
+          "h": 2,
+          "nw": "sea_deck_metal_nw",
+          "n": "sea_deck_metal_n",
+          "ne": "sea_deck_metal_ne",
+          "w_edge": "sea_deck_metal_w",
+          "center": [
+            "sea_deck_metal_cA",
+            "sea_deck_metal_cB"
+          ],
+          "e_edge": "sea_deck_metal_e",
+          "sw": "sea_deck_metal_sw",
+          "s": "sea_deck_metal_s",
+          "se": "sea_deck_metal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA",
+            "sea_wall_teal_mB"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA",
+            "sea_wall_teal_mB"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "sea_wall_teal_gf_l",
+          "mids": [
+            "sea_wall_teal_gf_m"
+          ],
+          "right": "sea_wall_teal_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 0,
+          "w": 6,
+          "left": "gl_roof_teal_ridge_l",
+          "mids": [
+            "gl_roof_teal_ridge_m"
+          ],
+          "right": "gl_roof_teal_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 1,
+          "w": 6,
+          "left": "gl_roof_teal_eave_l",
+          "mids": [
+            "gl_roof_teal_eave_m"
+          ],
+          "right": "gl_roof_teal_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 6,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "sea_prop_sat_dish",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "sea_prop_palm_planter_1x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "sea_prop_palm_planter_1x1",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "gl_prop_antenna",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m059_sign_bts_mrt_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "sea_awning_striped_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "sea_awning_striped_2x1",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "sea_door_fivefoot_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sea_door_glass_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "sea_door_glass_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "sea_door_fivefoot_2x1",
+          "x": 9,
+          "y": 6
+        }
+      ],
+      "dualCells": 36,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_ferry_pier_terminal.png"
+    },
+    {
+      "id": "m059_sea_city_hall",
+      "packId": "m059_sea_civic_transit",
+      "packCode": "m059",
+      "region": "sea",
+      "nameKo": "동남아 시청사",
+      "nameEn": "Southeast Asian Municipal City Hall",
+      "category": "civic",
+      "style": "sea_colonial_civic",
+      "interior": "office",
+      "width": 14,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 11,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "pack:m059_sea_civic_transit",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "시청",
+        "시청사",
+        "관공서",
+        "행정청",
+        "콜로니얼",
+        "city-hall",
+        "municipal",
+        "civic"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 4,
+          "w": 14,
+          "h": 2,
+          "nw": "sea_deck_conc_nw",
+          "n": "sea_deck_conc_n",
+          "ne": "sea_deck_conc_ne",
+          "w_edge": "sea_deck_conc_w",
+          "center": [
+            "sea_deck_conc_cA",
+            "sea_deck_conc_cB"
+          ],
+          "e_edge": "sea_deck_conc_e",
+          "sw": "sea_deck_conc_sw",
+          "s": "sea_deck_conc_s",
+          "se": "sea_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 14,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 14,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 14,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 14,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 8,
+          "h": 3,
+          "nw": "sea_deck_conc_nw",
+          "n": "sea_deck_conc_n",
+          "ne": "sea_deck_conc_ne",
+          "w_edge": "sea_deck_conc_w",
+          "center": [
+            "sea_deck_conc_cA",
+            "sea_deck_conc_cB"
+          ],
+          "e_edge": "sea_deck_conc_e",
+          "sw": "sea_deck_conc_sw",
+          "s": "sea_deck_conc_s",
+          "se": "sea_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 9,
+          "w": 8,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "sea_prop_spire_2x2",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "sea_prop_palm_planter_1x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "sea_prop_palm_planter_1x1",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "m059_prop_civic_flag_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m059_prop_civic_flag_2x1",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "part": "m059_prop_sunshade_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m059_prop_sunshade_2x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 12,
+          "y": 7
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "sea_door_fivefoot_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "sea_door_fivefoot_2x1",
+          "x": 11,
+          "y": 9
+        }
+      ],
+      "dualCells": 62,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_city_hall.png"
+    },
+    {
+      "id": "m059_sea_courthouse",
+      "packId": "m059_sea_civic_transit",
+      "packCode": "m059",
+      "region": "sea",
+      "nameKo": "동남아 지방법원",
+      "nameEn": "Southeast Asian District Courthouse",
+      "category": "civic",
+      "style": "sea_colonial_civic",
+      "interior": "office",
+      "width": 12,
+      "height": 9,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:civic",
+        "pack:m059_sea_civic_transit",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "법원",
+        "지방법원",
+        "재판소",
+        "관공서",
+        "돔",
+        "courthouse",
+        "justice",
+        "civic"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "left": "sea_roof_terra_ridge_l",
+          "mids": [
+            "sea_roof_terra_ridge_m"
+          ],
+          "right": "sea_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "sea_roof_terra_eave_l",
+          "mids": [
+            "sea_roof_terra_eave_m"
+          ],
+          "right": "sea_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 12,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 6,
+          "h": 3,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ],
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
+          "w": 6,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "gl_prop_dome_2x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "sea_prop_palm_planter_1x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "sea_prop_palm_planter_1x1",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "m059_prop_sunshade_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m059_prop_sunshade_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "sea_door_teak_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "sea_door_teak_2x1",
+          "x": 9,
+          "y": 8
+        }
+      ],
+      "dualCells": 46,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_courthouse.png"
+    },
+    {
+      "id": "m059_sea_police_precinct",
+      "packId": "m059_sea_civic_transit",
+      "packCode": "m059",
+      "region": "sea",
+      "nameKo": "열대 경찰서",
+      "nameEn": "Tropical Police Precinct",
+      "category": "civic",
+      "style": "sea_civic_safety",
+      "interior": "office",
+      "width": 9,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:civic",
+        "pack:m059_sea_civic_transit",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "경찰서",
+        "파출소",
+        "치안센터",
+        "관공서",
+        "police",
+        "precinct",
+        "safety"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "nw": "sea_deck_metal_nw",
+          "n": "sea_deck_metal_n",
+          "ne": "sea_deck_metal_ne",
+          "w_edge": "sea_deck_metal_w",
+          "center": [
+            "sea_deck_metal_cA",
+            "sea_deck_metal_cB"
+          ],
+          "e_edge": "sea_deck_metal_e",
+          "sw": "sea_deck_metal_sw",
+          "s": "sea_deck_metal_s",
+          "se": "sea_deck_metal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 4,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 4,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 4,
+          "left": "sea_wall_conc_gf_l",
+          "mids": [
+            "sea_wall_conc_gf_m"
+          ],
+          "right": "sea_wall_conc_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "sea_deck_conc_nw",
+          "n": "sea_deck_conc_n",
+          "ne": "sea_deck_conc_ne",
+          "w_edge": "sea_deck_conc_w",
+          "center": [
+            "sea_deck_conc_cA",
+            "sea_deck_conc_cB"
+          ],
+          "e_edge": "sea_deck_conc_e",
+          "sw": "sea_deck_conc_sw",
+          "s": "sea_deck_conc_s",
+          "se": "sea_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "m059_prop_civic_flag_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_antenna",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "sea_prop_sat_dish",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "sea_prop_ac_unit",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m059_sign_police_sea_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "sea_door_shutter_2x1",
+          "x": 6,
+          "y": 6
+        }
+      ],
+      "dualCells": 29,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_police_precinct.png"
+    },
+    {
+      "id": "m059_sea_fire_station",
+      "packId": "m059_sea_civic_transit",
+      "packCode": "m059",
+      "region": "sea",
+      "nameKo": "열대 소방서",
+      "nameEn": "Neighborhood Tropical Fire Station",
+      "category": "civic",
+      "style": "sea_civic_safety",
+      "interior": "office",
+      "width": 10,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 3,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:civic",
+        "pack:m059_sea_civic_transit",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "소방서",
+        "119",
+        "안전센터",
+        "망루",
+        "fire-station",
+        "firehouse",
+        "emergency"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "sea_roof_tin_red_ridge_l",
+          "mids": [
+            "sea_roof_tin_red_ridge_m"
+          ],
+          "right": "sea_roof_tin_red_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "sea_roof_tin_red_eave_l",
+          "mids": [
+            "sea_roof_tin_red_eave_m"
+          ],
+          "right": "sea_roof_tin_red_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 6,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "sea_deck_conc_nw",
+          "n": "sea_deck_conc_n",
+          "ne": "sea_deck_conc_ne",
+          "w_edge": "sea_deck_conc_w",
+          "center": [
+            "sea_deck_conc_cA",
+            "sea_deck_conc_cB"
+          ],
+          "e_edge": "sea_deck_conc_e",
+          "sw": "sea_deck_conc_sw",
+          "s": "sea_deck_conc_s",
+          "se": "sea_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 2,
+          "w": 4,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 3,
+          "w": 4,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 4,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 4,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 4,
+          "left": "sea_wall_conc_gf_l",
+          "mids": [
+            "sea_wall_conc_gf_m"
+          ],
+          "right": "sea_wall_conc_gf_r"
+        },
+        {
+          "part": "sea_prop_water_tank",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_antenna",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "gl_awning_red_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_awning_red_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "m059_door_firebay_sea_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m059_door_firebay_sea_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "sea_door_wood_1x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 8,
+          "y": 6
+        }
+      ],
+      "dualCells": 24,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_fire_station.png"
+    },
+    {
+      "id": "m059_sea_post_hub",
+      "packId": "m059_sea_civic_transit",
+      "packCode": "m059",
+      "region": "sea",
+      "nameKo": "국립 우체국·물류센터",
+      "nameEn": "National Post & Parcel Hub",
+      "category": "civic",
+      "style": "sea_colonial_civic",
+      "interior": "office",
+      "width": 11,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:civic",
+        "pack:m059_sea_civic_transit",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "우체국",
+        "중앙우체국",
+        "택배",
+        "물류허브",
+        "post-office",
+        "parcel-hub",
+        "civic"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 7,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "nw": "sea_deck_metal_nw",
+          "n": "sea_deck_metal_n",
+          "ne": "sea_deck_metal_ne",
+          "w_edge": "sea_deck_metal_w",
+          "center": [
+            "sea_deck_metal_cA",
+            "sea_deck_metal_cB"
+          ],
+          "e_edge": "sea_deck_metal_e",
+          "sw": "sea_deck_metal_sw",
+          "s": "sea_deck_metal_s",
+          "se": "sea_deck_metal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 4,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 4,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 4,
+          "left": "sea_wall_conc_gf_l",
+          "mids": [
+            "sea_wall_conc_gf_m"
+          ],
+          "right": "sea_wall_conc_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "sea_roof_terra_ridge_l",
+          "mids": [
+            "sea_roof_terra_ridge_m"
+          ],
+          "right": "sea_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "sea_roof_terra_eave_l",
+          "mids": [
+            "sea_roof_terra_eave_m"
+          ],
+          "right": "sea_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "sea_wall_yellow_gf_l",
+          "mids": [
+            "sea_wall_yellow_gf_m"
+          ],
+          "right": "sea_wall_yellow_gf_r"
+        },
+        {
+          "part": "sea_prop_solar_2x1",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "sea_awning_tarp_orange_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sea_awning_tarp_orange_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "sea_door_fivefoot_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sea_win_shop_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 8,
+          "y": 6
+        }
+      ],
+      "dualCells": 31,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_post_hub.png"
+    },
+    {
+      "id": "m059_sea_intl_hospital",
+      "packId": "m059_sea_civic_transit",
+      "packCode": "m059",
+      "region": "sea",
+      "nameKo": "동남아 국제종합병원",
+      "nameEn": "Southeast Asian International Hospital",
+      "category": "medical",
+      "style": "sea_modern_medical",
+      "interior": "hospital",
+      "width": 15,
+      "height": 12,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 11,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 11,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 12,
+          "y": 11,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:medical",
+        "pack:m059_sea_civic_transit",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "국제병원",
+        "종합병원",
+        "대학병원",
+        "응급실",
+        "헬기장",
+        "hospital",
+        "medical-center",
+        "helipad"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 5,
+          "w": 15,
+          "h": 2,
+          "nw": "sea_deck_garden_nw",
+          "n": "sea_deck_garden_n",
+          "ne": "sea_deck_garden_ne",
+          "w_edge": "sea_deck_garden_w",
+          "center": [
+            "sea_deck_garden_cA",
+            "sea_deck_garden_cB"
+          ],
+          "e_edge": "sea_deck_garden_e",
+          "sw": "sea_deck_garden_sw",
+          "s": "sea_deck_garden_s",
+          "se": "sea_deck_garden_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 15,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 15,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 15,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 15,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 15,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 9,
+          "h": 4,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ],
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 9,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 10,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 11,
+          "w": 9,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "gl_prop_helipad_3x3",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_cooling_tower_2x2",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "sea_prop_penthouse_2x2",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "part": "sea_prop_palm_planter_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sea_prop_palm_planter_1x1",
+          "x": 13,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "m059_prop_sunshade_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "gl_sign_hospital_1x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "m059_prop_sunshade_2x1",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "sea_win_balc",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sea_win_balc",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "sea_win_balc",
+          "x": 12,
+          "y": 7
+        },
+        {
+          "part": "sea_win_balc",
+          "x": 13,
+          "y": 7
+        },
+        {
+          "part": "m059_prop_sunshade_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "m059_sign_hospital_sea_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "gl_sign_hospital_1x1",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "m059_prop_sunshade_2x1",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 13,
+          "y": 8
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 12,
+          "y": 9
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 13,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 6,
+          "y": 10
+        },
+        {
+          "part": "gl_awning_red_2x1",
+          "x": 12,
+          "y": 10
+        },
+        {
+          "part": "sea_door_glass_2x1",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 4,
+          "y": 11
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 6,
+          "y": 11
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 9,
+          "y": 11
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 12,
+          "y": 11
+        }
+      ],
+      "dualCells": 86,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_intl_hospital.png"
+    },
+    {
+      "id": "m059_sea_community_clinic",
+      "packId": "m059_sea_civic_transit",
+      "packCode": "m059",
+      "region": "sea",
+      "nameKo": "동네 보건소·약국",
+      "nameEn": "Community Clinic & Pharmacy",
+      "category": "medical",
+      "style": "sea_shophouse_medical",
+      "interior": "hospital",
+      "width": 6,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:medical",
+        "pack:m059_sea_civic_transit",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "보건소",
+        "클리닉",
+        "의원",
+        "약국",
+        "병원",
+        "clinic",
+        "pharmacy",
+        "medical"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "sea_roof_tin_blue_ridge_l",
+          "mids": [
+            "sea_roof_tin_blue_ridge_m"
+          ],
+          "right": "sea_roof_tin_blue_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "sea_roof_tin_blue_eave_l",
+          "mids": [
+            "sea_roof_tin_blue_eave_m"
+          ],
+          "right": "sea_roof_tin_blue_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA",
+            "sea_wall_teal_mB"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA",
+            "sea_wall_teal_mB"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA",
+            "sea_wall_teal_mB"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "sea_wall_teal_gf_l",
+          "mids": [
+            "sea_wall_teal_gf_m"
+          ],
+          "right": "sea_wall_teal_gf_r"
+        },
+        {
+          "part": "gl_sign_hospital_1x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m059_sign_hospital_sea_2x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sea_door_glass_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sea_win_shop_2x1",
+          "x": 3,
+          "y": 5
+        }
+      ],
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_community_clinic.png"
+    },
+    {
+      "id": "m059_sea_public_high_school",
+      "packId": "m059_sea_civic_transit",
+      "packCode": "m059",
+      "region": "sea",
+      "nameKo": "열대 공립 고등학교",
+      "nameEn": "Tropical Public High School Wing",
+      "category": "education",
+      "style": "sea_tropical_school",
+      "interior": "school",
+      "width": 13,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:education",
+        "pack:m059_sea_civic_transit",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "고등학교",
+        "공립학교",
+        "학교",
+        "교실동",
+        "회랑",
+        "high-school",
+        "school",
+        "education"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 13,
+          "left": "sea_roof_terra_ridge_l",
+          "mids": [
+            "sea_roof_terra_ridge_m"
+          ],
+          "right": "sea_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 13,
+          "left": "sea_roof_terra_eave_l",
+          "mids": [
+            "sea_roof_terra_eave_m"
+          ],
+          "right": "sea_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 13,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 13,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 13,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 13,
+          "left": "sea_wall_yellow_gf_l",
+          "mids": [
+            "sea_wall_yellow_gf_m"
+          ],
+          "right": "sea_wall_yellow_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 0,
+          "w": 5,
+          "left": "sea_roof_terra_ridge_l",
+          "mids": [
+            "sea_roof_terra_ridge_m"
+          ],
+          "right": "sea_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 1,
+          "w": 5,
+          "left": "sea_roof_terra_eave_l",
+          "mids": [
+            "sea_roof_terra_eave_m"
+          ],
+          "right": "sea_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 5,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "m059_prop_sunshade_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "sea_win_shop_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sea_door_fivefoot_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "sea_door_fivefoot_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "sea_win_shop_2x1",
+          "x": 10,
+          "y": 7
+        }
+      ],
+      "dualCells": 41,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_public_high_school.png"
+    },
+    {
+      "id": "m059_sea_univ_engineering",
+      "packId": "m059_sea_civic_transit",
+      "packCode": "m059",
+      "region": "sea",
+      "nameKo": "현대 대학 공학관",
+      "nameEn": "Modern University Engineering Hall",
+      "category": "education",
+      "style": "sea_modern_campus",
+      "interior": "school",
+      "width": 12,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:education",
+        "pack:m059_sea_civic_transit",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "대학교",
+        "공학관",
+        "캠퍼스",
+        "연구동",
+        "태양광",
+        "university",
+        "engineering-hall",
+        "campus"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 6,
+          "y": 3,
+          "w": 6,
+          "h": 2,
+          "nw": "sea_deck_metal_nw",
+          "n": "sea_deck_metal_n",
+          "ne": "sea_deck_metal_ne",
+          "w_edge": "sea_deck_metal_w",
+          "center": [
+            "sea_deck_metal_cA",
+            "sea_deck_metal_cB"
+          ],
+          "e_edge": "sea_deck_metal_e",
+          "sw": "sea_deck_metal_sw",
+          "s": "sea_deck_metal_s",
+          "se": "sea_deck_metal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 6,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 6,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 6,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 8,
+          "w": 6,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 9,
+          "w": 6,
+          "left": "sea_wall_conc_gf_l",
+          "mids": [
+            "sea_wall_conc_gf_m"
+          ],
+          "right": "sea_wall_conc_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 3,
+          "nw": "sea_deck_garden_nw",
+          "n": "sea_deck_garden_n",
+          "ne": "sea_deck_garden_ne",
+          "w_edge": "sea_deck_garden_w",
+          "center": [
+            "sea_deck_garden_cA",
+            "sea_deck_garden_cB"
+          ],
+          "e_edge": "sea_deck_garden_e",
+          "sw": "sea_deck_garden_sw",
+          "s": "sea_deck_garden_s",
+          "se": "sea_deck_garden_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_gf_l",
+          "mids": [
+            "gl_wall_glass_dubai_gf_m"
+          ],
+          "right": "gl_wall_glass_dubai_gf_r"
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "sea_prop_palm_planter_1x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "sea_prop_palm_planter_1x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "sea_prop_solar_2x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "sea_prop_solar_2x1",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m059_prop_sunshade_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m059_prop_sunshade_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "m059_prop_sunshade_2x1",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "sea_door_glass_2x1",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "sea_win_shop_2x1",
+          "x": 9,
+          "y": 9
+        }
+      ],
+      "dualCells": 55,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_univ_engineering.png"
+    },
+    {
+      "id": "m059_sea_univ_library",
+      "packId": "m059_sea_civic_transit",
+      "packCode": "m059",
+      "region": "sea",
+      "nameKo": "차양 루버 대학 도서관",
+      "nameEn": "University Library with Sunshades",
+      "category": "education",
+      "style": "sea_tropical_modernist",
+      "interior": "library",
+      "width": 10,
+      "height": 9,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:education",
+        "pack:m059_sea_civic_transit",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "대학도서관",
+        "중앙도서관",
+        "루버",
+        "차양",
+        "캠퍼스",
+        "university-library",
+        "brise-soleil",
+        "library"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "h": 3,
+          "nw": "sea_deck_garden_nw",
+          "n": "sea_deck_garden_n",
+          "ne": "sea_deck_garden_ne",
+          "w_edge": "sea_deck_garden_w",
+          "center": [
+            "sea_deck_garden_cA",
+            "sea_deck_garden_cB"
+          ],
+          "e_edge": "sea_deck_garden_e",
+          "sw": "sea_deck_garden_sw",
+          "s": "sea_deck_garden_s",
+          "se": "sea_deck_garden_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_penthouse_2x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "sea_prop_palm_planter_1x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "sea_prop_palm_planter_1x1",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "m059_prop_sunshade_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m059_prop_sunshade_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m059_prop_sunshade_2x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "m059_prop_sunshade_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m059_prop_sunshade_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "m059_prop_sunshade_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "sea_win_shop_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "sea_win_shop_2x1",
+          "x": 7,
+          "y": 8
+        }
+      ],
+      "dualCells": 50,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_univ_library.png"
+    },
+    {
+      "id": "m059_sea_heritage_museum",
+      "packId": "m059_sea_civic_transit",
+      "packCode": "m059",
+      "region": "sea",
+      "nameKo": "동남아 국립 박물관",
+      "nameEn": "National Heritage Museum",
+      "category": "civic",
+      "style": "sea_heritage_landmark",
+      "interior": "hall",
+      "width": 12,
+      "height": 9,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:civic",
+        "pack:m059_sea_civic_transit",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "국립박물관",
+        "박물관",
+        "문화유산",
+        "전시관",
+        "첨탑",
+        "heritage-museum",
+        "museum",
+        "culture"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "left": "sea_roof_terra_ridge_l",
+          "mids": [
+            "sea_roof_terra_ridge_m"
+          ],
+          "right": "sea_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "sea_roof_terra_eave_l",
+          "mids": [
+            "sea_roof_terra_eave_m"
+          ],
+          "right": "sea_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 12,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 6,
+          "h": 3,
+          "nw": "sea_deck_conc_nw",
+          "n": "sea_deck_conc_n",
+          "ne": "sea_deck_conc_ne",
+          "w_edge": "sea_deck_conc_w",
+          "center": [
+            "sea_deck_conc_cA",
+            "sea_deck_conc_cB"
+          ],
+          "e_edge": "sea_deck_conc_e",
+          "sw": "sea_deck_conc_sw",
+          "s": "sea_deck_conc_s",
+          "se": "sea_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 6,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA",
+            "sea_wall_teak_mB"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 6,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA",
+            "sea_wall_teak_mB"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 6,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA",
+            "sea_wall_teak_mB"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 6,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA",
+            "sea_wall_teak_mB"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 6,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA",
+            "sea_wall_teak_mB"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
+          "w": 6,
+          "left": "sea_wall_teak_gf_l",
+          "mids": [
+            "sea_wall_teak_gf_m"
+          ],
+          "right": "sea_wall_teak_gf_r"
+        },
+        {
+          "part": "sea_prop_spire_2x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "sea_prop_palm_planter_1x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "sea_prop_palm_planter_1x1",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "sea_awning_striped_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sea_awning_striped_2x1",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "sea_door_fivefoot_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "sea_door_teak_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "sea_door_fivefoot_2x1",
+          "x": 9,
+          "y": 8
+        }
+      ],
+      "dualCells": 42,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_heritage_museum.png"
+    },
+    {
+      "id": "m059_sea_public_library",
+      "packId": "m059_sea_civic_transit",
+      "packCode": "m059",
+      "region": "sea",
+      "nameKo": "열대 시립 도서관",
+      "nameEn": "Tropical Public Civic Library",
+      "category": "civic",
+      "style": "sea_peranakan_civic",
+      "interior": "library",
+      "width": 10,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "pack:m059_sea_civic_transit",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "시립도서관",
+        "공공도서관",
+        "도서관",
+        "페라나칸",
+        "public-library",
+        "library",
+        "civic"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "left": "sea_roof_terra_ridge_l",
+          "mids": [
+            "sea_roof_terra_ridge_m"
+          ],
+          "right": "sea_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 10,
+          "left": "sea_roof_terra_eave_l",
+          "mids": [
+            "sea_roof_terra_eave_m"
+          ],
+          "right": "sea_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 10,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA",
+            "sea_wall_pink_mB"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA",
+            "sea_wall_pink_mB"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA",
+            "sea_wall_pink_mB"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA",
+            "sea_wall_pink_mB"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "sea_wall_pink_gf_l",
+          "mids": [
+            "sea_wall_pink_gf_m"
+          ],
+          "right": "sea_wall_pink_gf_r"
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "m059_prop_sunshade_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m059_prop_sunshade_2x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "sea_awning_striped_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sea_awning_striped_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "sea_awning_striped_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "sea_win_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sea_door_fivefoot_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "sea_win_shop_2x1",
+          "x": 7,
+          "y": 6
+        }
+      ],
+      "dualCells": 34,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_public_library.png"
+    },
+    {
+      "id": "m059_sea_badminton_arena",
+      "packId": "m059_sea_civic_transit",
+      "packCode": "m059",
+      "region": "sea",
+      "nameKo": "동남아 배드민턴·체육관",
+      "nameEn": "Southeast Asian Sports & Badminton Arena",
+      "category": "civic",
+      "style": "sea_modern_arena",
+      "interior": "hall",
+      "width": 14,
+      "height": 8,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:civic",
+        "pack:m059_sea_civic_transit",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "배드민턴",
+        "실내체육관",
+        "스포츠아레나",
+        "경기장",
+        "badminton-arena",
+        "sports-hall",
+        "stadium"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 3,
+          "w": 14,
+          "h": 2,
+          "nw": "sea_deck_metal_nw",
+          "n": "sea_deck_metal_n",
+          "ne": "sea_deck_metal_ne",
+          "w_edge": "sea_deck_metal_w",
+          "center": [
+            "sea_deck_metal_cA",
+            "sea_deck_metal_cB"
+          ],
+          "e_edge": "sea_deck_metal_e",
+          "sw": "sea_deck_metal_sw",
+          "s": "sea_deck_metal_s",
+          "se": "sea_deck_metal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 14,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA",
+            "sea_wall_teal_mB"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 14,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA",
+            "sea_wall_teal_mB"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 14,
+          "left": "sea_wall_teal_gf_l",
+          "mids": [
+            "sea_wall_teal_gf_m"
+          ],
+          "right": "sea_wall_teal_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 0,
+          "w": 10,
+          "left": "gl_roof_steel_ridge_l",
+          "mids": [
+            "gl_roof_steel_ridge_m"
+          ],
+          "right": "gl_roof_steel_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 1,
+          "w": 10,
+          "left": "gl_roof_steel_slope_l",
+          "mids": [
+            "gl_roof_steel_slope_mA",
+            "gl_roof_steel_slope_mB"
+          ],
+          "right": "gl_roof_steel_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 10,
+          "left": "gl_roof_steel_eave_l",
+          "mids": [
+            "gl_roof_steel_eave_m"
+          ],
+          "right": "gl_roof_steel_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 10,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 10,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 10,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 10,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 10,
+          "left": "sea_wall_conc_gf_l",
+          "mids": [
+            "sea_wall_conc_gf_m"
+          ],
+          "right": "sea_wall_conc_gf_r"
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "sea_prop_ac_unit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sea_prop_ac_unit",
+          "x": 12,
+          "y": 3
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 13,
+          "y": 3
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m059_prop_sunshade_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m059_prop_sunshade_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "m059_prop_sunshade_2x1",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 12,
+          "y": 7
+        }
+      ],
+      "dualCells": 38,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_badminton_arena.png"
+    },
+    {
+      "id": "m059_sea_customs_immigration",
+      "packId": "m059_sea_civic_transit",
+      "packCode": "m059",
+      "region": "sea",
+      "nameKo": "세관·출입국관리소",
+      "nameEn": "Customs & Immigration Building",
+      "category": "civic",
+      "style": "sea_civic_port",
+      "interior": "office",
+      "width": 10,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "pack:m059_sea_civic_transit",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "세관",
+        "출입국관리소",
+        "검역소",
+        "국경",
+        "항만청",
+        "customs",
+        "immigration",
+        "civic"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "h": 3,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ],
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "m059_prop_civic_flag_2x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_penthouse_2x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_antenna",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "sea_prop_sat_dish",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "m059_prop_sunshade_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m059_sign_police_sea_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m059_prop_sunshade_2x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 7,
+          "y": 7
+        }
+      ],
+      "dualCells": 42,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_customs_immigration.png"
+    },
+    {
+      "id": "m059_sea_waterworks_utility",
+      "packId": "m059_sea_civic_transit",
+      "packCode": "m059",
+      "region": "sea",
+      "nameKo": "도시 상수도·전력관리소",
+      "nameEn": "Urban Waterworks & Utility Center",
+      "category": "civic",
+      "style": "sea_urban_utility",
+      "interior": "office",
+      "width": 9,
+      "height": 8,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:civic",
+        "pack:m059_sea_civic_transit",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "상수도사업소",
+        "정수장",
+        "전력관리소",
+        "변전소",
+        "인프라",
+        "waterworks",
+        "utility",
+        "infrastructure"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "h": 2,
+          "nw": "sea_deck_metal_nw",
+          "n": "sea_deck_metal_n",
+          "ne": "sea_deck_metal_ne",
+          "w_edge": "sea_deck_metal_w",
+          "center": [
+            "sea_deck_metal_cA",
+            "sea_deck_metal_cB"
+          ],
+          "e_edge": "sea_deck_metal_e",
+          "sw": "sea_deck_metal_sw",
+          "s": "sea_deck_metal_s",
+          "se": "sea_deck_metal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "gl_wall_industrial_gf_l",
+          "mids": [
+            "gl_wall_industrial_gf_m"
+          ],
+          "right": "gl_wall_industrial_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 0,
+          "w": 4,
+          "h": 3,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ],
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_panelka_gf_l",
+          "mids": [
+            "gl_wall_panelka_gf_m"
+          ],
+          "right": "gl_wall_panelka_gf_r"
+        },
+        {
+          "part": "gl_prop_cooling_tower_2x2",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "sea_prop_water_tank",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "sea_prop_water_tank",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "gl_door_apt_1x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 7,
+          "y": 7
+        }
+      ],
+      "dualCells": 32,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_waterworks_utility.png"
+    },
+    {
+      "id": "m059_sea_grand_civic_transit",
+      "packId": "m059_sea_civic_transit",
+      "packCode": "m059",
+      "region": "sea",
+      "nameKo": "동남아 광역 복합환승·시민센터",
+      "nameEn": "Grand Regional Transit & Civic Center",
+      "category": "transit",
+      "style": "sea_modern_landmark",
+      "interior": "station",
+      "width": 15,
+      "height": 11,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 12,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:transit",
+        "pack:m059_sea_civic_transit",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "복합환승센터",
+        "시민센터",
+        "광역역사",
+        "컨벤션",
+        "랜드마크",
+        "transit-hub",
+        "civic-center",
+        "landmark"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 4,
+          "w": 15,
+          "h": 2,
+          "nw": "sea_deck_garden_nw",
+          "n": "sea_deck_garden_n",
+          "ne": "sea_deck_garden_ne",
+          "w_edge": "sea_deck_garden_w",
+          "center": [
+            "sea_deck_garden_cA",
+            "sea_deck_garden_cB"
+          ],
+          "e_edge": "sea_deck_garden_e",
+          "sw": "sea_deck_garden_sw",
+          "s": "sea_deck_garden_s",
+          "se": "sea_deck_garden_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 15,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 15,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 15,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 15,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 15,
+          "left": "sea_wall_conc_gf_l",
+          "mids": [
+            "sea_wall_conc_gf_m"
+          ],
+          "right": "sea_wall_conc_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 9,
+          "h": 3,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ],
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 9,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 9,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 9,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 9,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 9,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
+          "w": 9,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 9,
+          "w": 9,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 10,
+          "w": 9,
+          "left": "gl_wall_glass_dubai_gf_l",
+          "mids": [
+            "gl_wall_glass_dubai_gf_m"
+          ],
+          "right": "gl_wall_glass_dubai_gf_r"
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_antenna",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "part": "sea_prop_palm_planter_1x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "sea_prop_sat_dish",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "sea_prop_palm_planter_1x1",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "part": "m059_prop_civic_flag_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sea_prop_solar_2x1",
+          "x": 12,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "m059_prop_sunshade_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "m059_prop_sunshade_2x1",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 13,
+          "y": 6
+        },
+        {
+          "part": "m059_prop_sunshade_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m059_sign_bts_mrt_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "m059_prop_sunshade_2x1",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 12,
+          "y": 7
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 13,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 13,
+          "y": 8
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 12,
+          "y": 9
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "sea_win_shop_2x1",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 6,
+          "y": 10
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 8,
+          "y": 10
+        },
+        {
+          "part": "sea_win_shop_2x1",
+          "x": 9,
+          "y": 10
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 12,
+          "y": 10
+        }
+      ],
+      "dualCells": 83,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_grand_civic_transit.png"
+    }
+  ]
+}

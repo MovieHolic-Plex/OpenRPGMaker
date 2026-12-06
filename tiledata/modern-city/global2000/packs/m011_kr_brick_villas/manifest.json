@@ -1,0 +1,4800 @@
+{
+  "packId": "m011_kr_brick_villas",
+  "packCode": "m011",
+  "region": "kr",
+  "title": "한국 적벽돌 빌라·옥탑방 주택 20종",
+  "count": 20,
+  "uniqueTilesInPack": 144,
+  "buildings": [
+    {
+      "id": "m011_01_redbrick_4f",
+      "packId": "m011_kr_brick_villas",
+      "packCode": "m011",
+      "region": "kr",
+      "nameKo": "90년대 적벽돌 4층 빌라",
+      "nameEn": "1990s Red-Brick 4F Villa",
+      "category": "residential",
+      "style": "kr_villa",
+      "interior": "villa",
+      "width": 8,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 6,
+          "w": 1,
+          "h": 1,
+          "label": "현관"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m011_kr_brick_villas",
+        "country:kr",
+        "region:kr",
+        "한국",
+        "서울",
+        "korea",
+        "seoul",
+        "korean",
+        "빌라",
+        "적벽돌",
+        "4층",
+        "다세대",
+        "녹색옥상",
+        "villa",
+        "red-brick",
+        "residential"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 3,
+          "nw": "kr_deck_green_nw",
+          "n": "kr_deck_green_n",
+          "ne": "kr_deck_green_ne",
+          "w_edge": "kr_deck_green_w",
+          "center": [
+            "kr_deck_green_cA",
+            "kr_deck_green_cB"
+          ],
+          "e_edge": "kr_deck_green_e",
+          "sw": "kr_deck_green_sw",
+          "s": "kr_deck_green_s",
+          "se": "kr_deck_green_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mB",
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA",
+            "kr_wall_brick_mB"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mB",
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "kr_wall_brick_gf_l",
+          "mids": [
+            "kr_wall_brick_gf_m"
+          ],
+          "right": "kr_wall_brick_gf_r"
+        },
+        {
+          "part": "kr_prop_tank_steel",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "m011_prop_rooftop_drying_2x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "kr_prop_hvac",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "m011_win_villa_balc_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m011_win_villa_balc_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m011_win_villa_balc_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m011_win_stairwell_1x2",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m011_win_villa_balc_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m011_win_villa_balc_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m011_win_villa_balc_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "kr_door_villa_1x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "m011_prop_villa_plaque_1x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 6,
+          "y": 6
+        }
+      ],
+      "dualCells": 27,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m011_kr_brick_villas/assembled/m011_01_redbrick_4f.png"
+    },
+    {
+      "id": "m011_02_oktapbang_villa",
+      "packId": "m011_kr_brick_villas",
+      "packCode": "m011",
+      "region": "kr",
+      "nameKo": "옥탑방 적벽돌 빌라",
+      "nameEn": "Red-Brick Villa with Oktapbang",
+      "category": "residential",
+      "style": "kr_villa",
+      "interior": "villa",
+      "width": 8,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 7,
+          "w": 1,
+          "h": 1,
+          "label": "현관"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m011_kr_brick_villas",
+        "country:kr",
+        "region:kr",
+        "한국",
+        "서울",
+        "korea",
+        "seoul",
+        "korean",
+        "옥탑방",
+        "적벽돌",
+        "빌라",
+        "녹색옥상",
+        "장독대",
+        "oktapbang",
+        "rooftop-room",
+        "villa"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 3,
+          "nw": "kr_deck_green_nw",
+          "n": "kr_deck_green_n",
+          "ne": "kr_deck_green_ne",
+          "w_edge": "kr_deck_green_w",
+          "center": [
+            "kr_deck_green_cA",
+            "kr_deck_green_cB"
+          ],
+          "e_edge": "kr_deck_green_e",
+          "sw": "kr_deck_green_sw",
+          "s": "kr_deck_green_s",
+          "se": "kr_deck_green_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mB",
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA",
+            "kr_wall_brick_mB"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mB",
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA",
+            "kr_wall_brick_mB"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "kr_wall_brick_gf_l",
+          "mids": [
+            "kr_wall_brick_gf_m"
+          ],
+          "right": "kr_wall_brick_gf_r"
+        },
+        {
+          "part": "kr_prop_oktapbang_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "kr_prop_antenna",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "kr_prop_tank_steel",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "m011_prop_rooftop_drying_2x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "kr_win_balc",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m011_win_villa_balc_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m011_win_stairwell_1x2",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "m011_win_villa_balc_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kr_win_balc",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m011_win_villa_balc_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "m011_prop_villa_plaque_1x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "kr_door_villa_1x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 6,
+          "y": 7
+        }
+      ],
+      "dualCells": 33,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m011_kr_brick_villas/assembled/m011_02_oktapbang_villa.png"
+    },
+    {
+      "id": "m011_03_piloti_stone_villa",
+      "packId": "m011_kr_brick_villas",
+      "packCode": "m011",
+      "region": "kr",
+      "nameKo": "필로티 석재 모던 빌라",
+      "nameEn": "Piloti Modern Stone-Clad Villa",
+      "category": "residential",
+      "style": "kr_piloti",
+      "interior": "villa",
+      "width": 8,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 7,
+          "w": 2,
+          "h": 1,
+          "label": "공동현관"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m011_kr_brick_villas",
+        "country:kr",
+        "region:kr",
+        "한국",
+        "서울",
+        "korea",
+        "seoul",
+        "korean",
+        "필로티",
+        "석재빌라",
+        "신축빌라",
+        "주차장",
+        "piloti",
+        "stone-villa",
+        "modern"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 2,
+          "nw": "kr_deck_conc_nw",
+          "n": "kr_deck_conc_n",
+          "ne": "kr_deck_conc_ne",
+          "w_edge": "kr_deck_conc_w",
+          "center": [
+            "kr_deck_conc_cA",
+            "kr_deck_conc_cB"
+          ],
+          "e_edge": "kr_deck_conc_e",
+          "sw": "kr_deck_conc_sw",
+          "s": "kr_deck_conc_s",
+          "se": "kr_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mB",
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mB",
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "kr_prop_hvac",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "kr_prop_solar_2x1",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "kr_prop_hvac",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "m011_win_villa_balc_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "kr_win_ribbon",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "kr_win_ribbon",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "m011_win_villa_balc_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m011_win_stairwell_1x2",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "kr_win_balc",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "m011_win_villa_balc_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m011_win_stairwell_1x2",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "kr_win_balc",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "m011_prop_piloti_bay_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m011_prop_piloti_bay_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "kr_door_apt_2x1",
+          "x": 5,
+          "y": 7
+        }
+      ],
+      "dualCells": 35,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m011_kr_brick_villas/assembled/m011_03_piloti_stone_villa.png"
+    },
+    {
+      "id": "m011_04_cream_dagagu",
+      "packId": "m011_kr_brick_villas",
+      "packCode": "m011",
+      "region": "kr",
+      "nameKo": "크림 스터코 다가구 주택",
+      "nameEn": "Cream-Stucco Multi-Family Dagagu House",
+      "category": "residential",
+      "style": "kr_dagagu",
+      "interior": "villa",
+      "width": 7,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 1,
+          "h": 1,
+          "label": "현관"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m011_kr_brick_villas",
+        "country:kr",
+        "region:kr",
+        "한국",
+        "서울",
+        "korea",
+        "seoul",
+        "korean",
+        "다가구",
+        "스터코",
+        "크림벽",
+        "원룸주택",
+        "dagagu",
+        "stucco",
+        "multi-family"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "kr_deck_green_nw",
+          "n": "kr_deck_green_n",
+          "ne": "kr_deck_green_ne",
+          "w_edge": "kr_deck_green_w",
+          "center": [
+            "kr_deck_green_cA",
+            "kr_deck_green_cB"
+          ],
+          "e_edge": "kr_deck_green_e",
+          "sw": "kr_deck_green_sw",
+          "s": "kr_deck_green_s",
+          "se": "kr_deck_green_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "kr_wall_sangga_l",
+          "mids": [
+            "kr_wall_sangga_mA",
+            "kr_wall_sangga_mB"
+          ],
+          "right": "kr_wall_sangga_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "kr_wall_sangga_l",
+          "mids": [
+            "kr_wall_sangga_mB",
+            "kr_wall_sangga_mA"
+          ],
+          "right": "kr_wall_sangga_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "kr_wall_sangga_l",
+          "mids": [
+            "kr_wall_sangga_mA",
+            "kr_wall_sangga_mB"
+          ],
+          "right": "kr_wall_sangga_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "kr_wall_sangga_l",
+          "mids": [
+            "kr_wall_sangga_mB",
+            "kr_wall_sangga_mA"
+          ],
+          "right": "kr_wall_sangga_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "kr_wall_sangga_gf_l",
+          "mids": [
+            "kr_wall_sangga_gf_m"
+          ],
+          "right": "kr_wall_sangga_gf_r"
+        },
+        {
+          "part": "kr_prop_tank_steel",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m011_prop_rooftop_drying_2x1",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "kr_prop_hvac",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "m011_win_villa_balc_2x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "kr_win_balc",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m011_win_stairwell_1x2",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m011_win_villa_balc_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "kr_win_balc",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "kr_door_villa_1x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "m011_prop_villa_plaque_1x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "m011_prop_piloti_bay_2x1",
+          "x": 4,
+          "y": 6
+        }
+      ],
+      "dualCells": 25,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m011_kr_brick_villas/assembled/m011_04_cream_dagagu.png"
+    },
+    {
+      "id": "m011_05_yangok_green_2f",
+      "packId": "m011_kr_brick_villas",
+      "packCode": "m011",
+      "region": "kr",
+      "nameKo": "2층 초록지붕 양옥 단독주택",
+      "nameEn": "2F Detached Yangok House with Green Roof",
+      "category": "residential",
+      "style": "kr_yangok",
+      "interior": "house",
+      "width": 7,
+      "height": 5,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 4,
+          "w": 2,
+          "h": 1,
+          "label": "대문"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m011_kr_brick_villas",
+        "country:kr",
+        "region:kr",
+        "한국",
+        "서울",
+        "korea",
+        "seoul",
+        "korean",
+        "양옥",
+        "단독주택",
+        "초록지붕",
+        "2층주택",
+        "yangok",
+        "detached",
+        "green-roof"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "kr_roof_metal_green_ridge_l",
+          "mids": [
+            "kr_roof_metal_green_ridge_m"
+          ],
+          "right": "kr_roof_metal_green_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "kr_roof_metal_green_slope_l",
+          "mids": [
+            "kr_roof_metal_green_slope_mA",
+            "kr_roof_metal_green_slope_mB"
+          ],
+          "right": "kr_roof_metal_green_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "kr_roof_metal_green_eave_l",
+          "mids": [
+            "kr_roof_metal_green_eave_m"
+          ],
+          "right": "kr_roof_metal_green_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mB",
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "kr_wall_brick_gf_l",
+          "mids": [
+            "kr_wall_brick_gf_m"
+          ],
+          "right": "kr_wall_brick_gf_r"
+        },
+        {
+          "part": "kr_prop_antenna",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "kr_prop_chimney",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "m011_win_villa_balc_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m011_prop_villa_plaque_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m011_door_gate_yangok_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 5,
+          "y": 4
+        }
+      ],
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m011_kr_brick_villas/assembled/m011_05_yangok_green_2f.png"
+    },
+    {
+      "id": "m011_06_hillside_terraced",
+      "packId": "m011_kr_brick_villas",
+      "packCode": "m011",
+      "region": "kr",
+      "nameKo": "언덕 계단식 적벽돌 주택",
+      "nameEn": "Hillside Terraced Red-Brick House",
+      "category": "residential",
+      "style": "kr_villa",
+      "interior": "house",
+      "width": 9,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 1,
+          "h": 1,
+          "label": "상층 현관"
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "w": 1,
+          "h": 1,
+          "label": "하층 현관"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m011_kr_brick_villas",
+        "country:kr",
+        "region:kr",
+        "한국",
+        "서울",
+        "korea",
+        "seoul",
+        "korean",
+        "언덕주택",
+        "계단식",
+        "적벽돌",
+        "테라스",
+        "hillside",
+        "terraced",
+        "red-brick"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "kr_deck_green_nw",
+          "n": "kr_deck_green_n",
+          "ne": "kr_deck_green_ne",
+          "w_edge": "kr_deck_green_w",
+          "center": [
+            "kr_deck_green_cA",
+            "kr_deck_green_cB"
+          ],
+          "e_edge": "kr_deck_green_e",
+          "sw": "kr_deck_green_sw",
+          "s": "kr_deck_green_s",
+          "se": "kr_deck_green_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA",
+            "kr_wall_brick_mB"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mB",
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA",
+            "kr_wall_brick_mB"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mB",
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "kr_wall_brick_gf_l",
+          "mids": [
+            "kr_wall_brick_gf_m"
+          ],
+          "right": "kr_wall_brick_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "nw": "kr_deck_green_nw",
+          "n": "kr_deck_green_n",
+          "ne": "kr_deck_green_ne",
+          "w_edge": "kr_deck_green_w",
+          "center": [
+            "kr_deck_green_cA",
+            "kr_deck_green_cB"
+          ],
+          "e_edge": "kr_deck_green_e",
+          "sw": "kr_deck_green_sw",
+          "s": "kr_deck_green_s",
+          "se": "kr_deck_green_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 4,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA",
+            "kr_wall_brick_mB"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 4,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mB",
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 4,
+          "left": "kr_wall_brick_gf_l",
+          "mids": [
+            "kr_wall_brick_gf_m"
+          ],
+          "right": "kr_wall_brick_gf_r"
+        },
+        {
+          "part": "kr_prop_tank_steel",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "kr_prop_chimney",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "m011_prop_rooftop_drying_2x1",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "m011_win_villa_balc_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "kr_win_balc",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m011_win_stairwell_1x2",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m011_prop_villa_plaque_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "kr_door_villa_1x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "kr_win_balc",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "kr_door_villa_1x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 7,
+          "y": 6
+        }
+      ],
+      "dualCells": 24,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m011_kr_brick_villas/assembled/m011_06_hillside_terraced.png"
+    },
+    {
+      "id": "m011_07_corner_garage_villa",
+      "packId": "m011_kr_brick_villas",
+      "packCode": "m011",
+      "region": "kr",
+      "nameKo": "1층 차고 코너 벽돌 빌라",
+      "nameEn": "Corner Brick Villa with 1F Garage",
+      "category": "residential",
+      "style": "kr_villa",
+      "interior": "villa",
+      "width": 8,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 6,
+          "w": 1,
+          "h": 1,
+          "label": "현관"
+        },
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1,
+          "label": "차고"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m011_kr_brick_villas",
+        "country:kr",
+        "region:kr",
+        "한국",
+        "서울",
+        "korea",
+        "seoul",
+        "korean",
+        "차고",
+        "코너빌라",
+        "적벽돌",
+        "셔터",
+        "garage",
+        "corner-villa",
+        "red-brick"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 2,
+          "nw": "kr_deck_tile_nw",
+          "n": "kr_deck_tile_n",
+          "ne": "kr_deck_tile_ne",
+          "w_edge": "kr_deck_tile_w",
+          "center": [
+            "kr_deck_tile_cA",
+            "kr_deck_tile_cB"
+          ],
+          "e_edge": "kr_deck_tile_e",
+          "sw": "kr_deck_tile_sw",
+          "s": "kr_deck_tile_s",
+          "se": "kr_deck_tile_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA",
+            "kr_wall_brick_mB"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mB",
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA",
+            "kr_wall_brick_mB"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mB",
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "kr_wall_brick_gf_l",
+          "mids": [
+            "kr_wall_brick_gf_m"
+          ],
+          "right": "kr_wall_brick_gf_r"
+        },
+        {
+          "part": "kr_prop_hvac",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "kr_prop_hvac",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "kr_prop_solar_2x1",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "m011_win_villa_balc_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "m011_win_villa_balc_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m011_win_stairwell_1x2",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m011_win_villa_balc_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "kr_win_balc",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "kr_door_shutter_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "kr_door_villa_1x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m011_prop_villa_plaque_1x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 6,
+          "y": 6
+        }
+      ],
+      "dualCells": 29,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m011_kr_brick_villas/assembled/m011_07_corner_garage_villa.png"
+    },
+    {
+      "id": "m011_08_narrow_oneroom",
+      "packId": "m011_kr_brick_villas",
+      "packCode": "m011",
+      "region": "kr",
+      "nameKo": "협소 원룸 빌라",
+      "nameEn": "Narrow Studio One-Room Villa",
+      "category": "residential",
+      "style": "kr_villa",
+      "interior": "studio",
+      "width": 5,
+      "height": 9,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 1,
+          "h": 1,
+          "label": "원룸 현관"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m011_kr_brick_villas",
+        "country:kr",
+        "region:kr",
+        "한국",
+        "서울",
+        "korea",
+        "seoul",
+        "korean",
+        "원룸",
+        "협소빌라",
+        "자취방",
+        "적벽돌",
+        "oneroom",
+        "studio",
+        "narrow-villa"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "kr_deck_green_nw",
+          "n": "kr_deck_green_n",
+          "ne": "kr_deck_green_ne",
+          "w_edge": "kr_deck_green_w",
+          "center": [
+            "kr_deck_green_cA",
+            "kr_deck_green_cB"
+          ],
+          "e_edge": "kr_deck_green_e",
+          "sw": "kr_deck_green_sw",
+          "s": "kr_deck_green_s",
+          "se": "kr_deck_green_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA",
+            "kr_wall_brick_mB"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mB",
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA",
+            "kr_wall_brick_mB"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mB",
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA",
+            "kr_wall_brick_mB"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mB",
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "left": "kr_wall_brick_gf_l",
+          "mids": [
+            "kr_wall_brick_gf_m"
+          ],
+          "right": "kr_wall_brick_gf_r"
+        },
+        {
+          "part": "kr_prop_tank_steel",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "kr_prop_hvac",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "m011_win_stairwell_1x2",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kr_win_balc",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "kr_win_balc",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m011_win_stairwell_1x2",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "kr_win_balc",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "kr_door_villa_1x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "m011_prop_villa_plaque_1x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 3,
+          "y": 8
+        }
+      ],
+      "dualCells": 23,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m011_kr_brick_villas/assembled/m011_08_narrow_oneroom.png"
+    },
+    {
+      "id": "m011_09_terracotta_suburban",
+      "packId": "m011_kr_brick_villas",
+      "packCode": "m011",
+      "region": "kr",
+      "nameKo": "테라코타 지붕 교외 빌라",
+      "nameEn": "Terracotta-Roof Suburban Villa",
+      "category": "residential",
+      "style": "kr_villa",
+      "interior": "villa",
+      "width": 8,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 2,
+          "h": 1,
+          "label": "현관"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m011_kr_brick_villas",
+        "country:kr",
+        "region:kr",
+        "한국",
+        "서울",
+        "korea",
+        "seoul",
+        "korean",
+        "테라코타",
+        "교외빌라",
+        "유럽풍빌라",
+        "전원주택",
+        "terracotta",
+        "suburban",
+        "villa"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "kr_roof_terracotta_ridge_l",
+          "mids": [
+            "kr_roof_terracotta_ridge_m"
+          ],
+          "right": "kr_roof_terracotta_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "kr_roof_terracotta_slope_l",
+          "mids": [
+            "kr_roof_terracotta_slope_mA",
+            "kr_roof_terracotta_slope_mB"
+          ],
+          "right": "kr_roof_terracotta_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "kr_roof_terracotta_eave_l",
+          "mids": [
+            "kr_roof_terracotta_eave_m"
+          ],
+          "right": "kr_roof_terracotta_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "kr_wall_sangga_l",
+          "mids": [
+            "kr_wall_sangga_mB",
+            "kr_wall_sangga_mA"
+          ],
+          "right": "kr_wall_sangga_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "kr_wall_sangga_l",
+          "mids": [
+            "kr_wall_sangga_mA",
+            "kr_wall_sangga_mB"
+          ],
+          "right": "kr_wall_sangga_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "kr_wall_sangga_gf_l",
+          "mids": [
+            "kr_wall_sangga_gf_m"
+          ],
+          "right": "kr_wall_sangga_gf_r"
+        },
+        {
+          "part": "kr_prop_chimney",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "m011_win_villa_balc_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m011_win_villa_balc_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kr_door_apt_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m011_prop_villa_plaque_1x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 6,
+          "y": 5
+        }
+      ],
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m011_kr_brick_villas/assembled/m011_09_terracotta_suburban.png"
+    },
+    {
+      "id": "m011_10_twin_wing_row",
+      "packId": "m011_kr_brick_villas",
+      "packCode": "m011",
+      "region": "kr",
+      "nameKo": "쌍둥이 동 연립 빌라",
+      "nameEn": "Twin-Wing Row Villa",
+      "category": "residential",
+      "style": "kr_villa",
+      "interior": "villa",
+      "width": 10,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 1,
+          "h": 1,
+          "label": "A동 현관"
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "w": 1,
+          "h": 1,
+          "label": "B동 현관"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m011_kr_brick_villas",
+        "country:kr",
+        "region:kr",
+        "한국",
+        "서울",
+        "korea",
+        "seoul",
+        "korean",
+        "연립주택",
+        "쌍둥이빌라",
+        "적벽돌",
+        "다세대",
+        "row-villa",
+        "twin-wing",
+        "red-brick"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "kr_deck_green_nw",
+          "n": "kr_deck_green_n",
+          "ne": "kr_deck_green_ne",
+          "w_edge": "kr_deck_green_w",
+          "center": [
+            "kr_deck_green_cA",
+            "kr_deck_green_cB"
+          ],
+          "e_edge": "kr_deck_green_e",
+          "sw": "kr_deck_green_sw",
+          "s": "kr_deck_green_s",
+          "se": "kr_deck_green_se"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "kr_deck_green_nw",
+          "n": "kr_deck_green_n",
+          "ne": "kr_deck_green_ne",
+          "w_edge": "kr_deck_green_w",
+          "center": [
+            "kr_deck_green_cA",
+            "kr_deck_green_cB"
+          ],
+          "e_edge": "kr_deck_green_e",
+          "sw": "kr_deck_green_sw",
+          "s": "kr_deck_green_s",
+          "se": "kr_deck_green_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA",
+            "kr_wall_brick_mB"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mB",
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA",
+            "kr_wall_brick_mB"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mB",
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "kr_wall_brick_gf_l",
+          "mids": [
+            "kr_wall_brick_gf_m"
+          ],
+          "right": "kr_wall_brick_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 2,
+          "w": 5,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA",
+            "kr_wall_brick_mB"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 5,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mB",
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 5,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA",
+            "kr_wall_brick_mB"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 5,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mB",
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 5,
+          "left": "kr_wall_brick_gf_l",
+          "mids": [
+            "kr_wall_brick_gf_m"
+          ],
+          "right": "kr_wall_brick_gf_r"
+        },
+        {
+          "part": "kr_prop_tank_steel",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "kr_prop_hvac",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "m011_prop_rooftop_drying_2x1",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "kr_prop_hvac",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "kr_win_balc",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m011_win_stairwell_1x2",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "kr_win_balc",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "kr_win_balc",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m011_win_stairwell_1x2",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "kr_win_balc",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "kr_door_villa_1x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "m011_prop_villa_plaque_1x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "m011_prop_villa_plaque_1x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "kr_door_villa_1x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 8,
+          "y": 6
+        }
+      ],
+      "dualCells": 35,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m011_kr_brick_villas/assembled/m011_10_twin_wing_row.png"
+    },
+    {
+      "id": "m011_11_retro_bluetile_home",
+      "packId": "m011_kr_brick_villas",
+      "packCode": "m011",
+      "region": "kr",
+      "nameKo": "레트로 파란기와 단독주택",
+      "nameEn": "Retro Blue-Tile Detached Home",
+      "category": "residential",
+      "style": "kr_yangok",
+      "interior": "house",
+      "width": 7,
+      "height": 5,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 4,
+          "w": 2,
+          "h": 1,
+          "label": "대문"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m011_kr_brick_villas",
+        "country:kr",
+        "region:kr",
+        "한국",
+        "서울",
+        "korea",
+        "seoul",
+        "korean",
+        "레트로",
+        "파란기와",
+        "단독주택",
+        "양옥",
+        "retro",
+        "blue-tile",
+        "detached"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "gl_roof_teal_ridge_l",
+          "mids": [
+            "gl_roof_teal_ridge_m"
+          ],
+          "right": "gl_roof_teal_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "gl_roof_teal_eave_l",
+          "mids": [
+            "gl_roof_teal_eave_m"
+          ],
+          "right": "gl_roof_teal_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA",
+            "kr_wall_brick_mB"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mB",
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "kr_wall_brick_gf_l",
+          "mids": [
+            "kr_wall_brick_gf_m"
+          ],
+          "right": "kr_wall_brick_gf_r"
+        },
+        {
+          "part": "kr_prop_chimney",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_sat_dish",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "kr_win_balc",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "kr_win_balc",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m011_prop_villa_plaque_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m011_door_gate_yangok_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 5,
+          "y": 4
+        }
+      ],
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m011_kr_brick_villas/assembled/m011_11_retro_bluetile_home.png"
+    },
+    {
+      "id": "m011_12_balcony_brick_3f",
+      "packId": "m011_kr_brick_villas",
+      "packCode": "m011",
+      "region": "kr",
+      "nameKo": "3층 발코니 벽돌 주택",
+      "nameEn": "3F Balcony Brick House",
+      "category": "residential",
+      "style": "kr_villa",
+      "interior": "house",
+      "width": 7,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 2,
+          "h": 1,
+          "label": "현관"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m011_kr_brick_villas",
+        "country:kr",
+        "region:kr",
+        "한국",
+        "서울",
+        "korea",
+        "seoul",
+        "korean",
+        "3층주택",
+        "발코니",
+        "적벽돌",
+        "베란다",
+        "balcony",
+        "brick-house",
+        "3f"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "kr_deck_green_nw",
+          "n": "kr_deck_green_n",
+          "ne": "kr_deck_green_ne",
+          "w_edge": "kr_deck_green_w",
+          "center": [
+            "kr_deck_green_cA",
+            "kr_deck_green_cB"
+          ],
+          "e_edge": "kr_deck_green_e",
+          "sw": "kr_deck_green_sw",
+          "s": "kr_deck_green_s",
+          "se": "kr_deck_green_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA",
+            "kr_wall_brick_mB"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mB",
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA",
+            "kr_wall_brick_mB"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "kr_wall_brick_gf_l",
+          "mids": [
+            "kr_wall_brick_gf_m"
+          ],
+          "right": "kr_wall_brick_gf_r"
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "kr_prop_hvac",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "m011_win_villa_balc_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m011_win_villa_balc_2x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "m011_win_villa_balc_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m011_win_villa_balc_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "kr_win_balc",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "kr_win_balc",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m011_prop_villa_plaque_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kr_door_apt_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 5,
+          "y": 5
+        }
+      ],
+      "dualCells": 19,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m011_kr_brick_villas/assembled/m011_12_balcony_brick_3f.png"
+    },
+    {
+      "id": "m011_13_white_concrete_townhouse",
+      "packId": "m011_kr_brick_villas",
+      "packCode": "m011",
+      "region": "kr",
+      "nameKo": "모던 화이트 콘크리트 타운하우스",
+      "nameEn": "Modern White-Concrete Townhouse",
+      "category": "residential",
+      "style": "kr_townhouse",
+      "interior": "house",
+      "width": 6,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1,
+          "label": "현관"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m011_kr_brick_villas",
+        "country:kr",
+        "region:kr",
+        "한국",
+        "서울",
+        "korea",
+        "seoul",
+        "korean",
+        "타운하우스",
+        "화이트콘크리트",
+        "모던주택",
+        "필로티",
+        "townhouse",
+        "white-concrete",
+        "modern"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "kr_deck_conc_nw",
+          "n": "kr_deck_conc_n",
+          "ne": "kr_deck_conc_ne",
+          "w_edge": "kr_deck_conc_w",
+          "center": [
+            "kr_deck_conc_cA",
+            "kr_deck_conc_cB"
+          ],
+          "e_edge": "kr_deck_conc_e",
+          "sw": "kr_deck_conc_sw",
+          "s": "kr_deck_conc_s",
+          "se": "kr_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mB",
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mB",
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "kr_prop_hvac",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "kr_win_ribbon",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "kr_win_ribbon",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "kr_win_ribbon",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "kr_win_ribbon",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "kr_win_ribbon",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kr_win_ribbon",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "kr_win_balc",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "kr_win_balc",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m011_win_villa_balc_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "kr_door_apt_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m011_prop_piloti_bay_2x1",
+          "x": 3,
+          "y": 6
+        }
+      ],
+      "dualCells": 21,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m011_kr_brick_villas/assembled/m011_13_white_concrete_townhouse.png"
+    },
+    {
+      "id": "m011_14_renovated_duplex",
+      "packId": "m011_kr_brick_villas",
+      "packCode": "m011",
+      "region": "kr",
+      "nameKo": "리모델링 적벽돌 듀플렉스",
+      "nameEn": "Renovated Brick Duplex",
+      "category": "residential",
+      "style": "kr_townhouse",
+      "interior": "house",
+      "width": 8,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1,
+          "label": "좌측 출입구"
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "w": 1,
+          "h": 1,
+          "label": "우측 출입구"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m011_kr_brick_villas",
+        "country:kr",
+        "region:kr",
+        "한국",
+        "서울",
+        "korea",
+        "seoul",
+        "korean",
+        "리모델링",
+        "듀플렉스",
+        "적벽돌",
+        "복층주택",
+        "renovated",
+        "duplex",
+        "brick"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 2,
+          "nw": "kr_deck_conc_nw",
+          "n": "kr_deck_conc_n",
+          "ne": "kr_deck_conc_ne",
+          "w_edge": "kr_deck_conc_w",
+          "center": [
+            "kr_deck_conc_cA",
+            "kr_deck_conc_cB"
+          ],
+          "e_edge": "kr_deck_conc_e",
+          "sw": "kr_deck_conc_sw",
+          "s": "kr_deck_conc_s",
+          "se": "kr_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA",
+            "kr_wall_brick_mB"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mB",
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "kr_prop_solar_2x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "kr_win_ribbon",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "kr_win_ribbon",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "kr_win_balc",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "m011_win_villa_balc_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m011_win_villa_balc_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "kr_win_shop_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "kr_win_shop_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "kr_door_sangga_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m011_prop_villa_plaque_1x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "kr_door_villa_1x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 6,
+          "y": 5
+        }
+      ],
+      "dualCells": 23,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m011_kr_brick_villas/assembled/m011_14_renovated_duplex.png"
+    },
+    {
+      "id": "m011_15_corner_veranda_villa",
+      "packId": "m011_kr_brick_villas",
+      "packCode": "m011",
+      "region": "kr",
+      "nameKo": "코너 베란다 다세대 빌라",
+      "nameEn": "Corner Veranda Villa",
+      "category": "residential",
+      "style": "kr_villa",
+      "interior": "villa",
+      "width": 8,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 6,
+          "w": 1,
+          "h": 1,
+          "label": "현관"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m011_kr_brick_villas",
+        "country:kr",
+        "region:kr",
+        "한국",
+        "서울",
+        "korea",
+        "seoul",
+        "korean",
+        "베란다",
+        "코너빌라",
+        "적벽돌",
+        "다세대",
+        "veranda",
+        "corner-villa",
+        "red-brick"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 2,
+          "nw": "kr_deck_green_nw",
+          "n": "kr_deck_green_n",
+          "ne": "kr_deck_green_ne",
+          "w_edge": "kr_deck_green_w",
+          "center": [
+            "kr_deck_green_cA",
+            "kr_deck_green_cB"
+          ],
+          "e_edge": "kr_deck_green_e",
+          "sw": "kr_deck_green_sw",
+          "s": "kr_deck_green_s",
+          "se": "kr_deck_green_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA",
+            "kr_wall_brick_mB"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mB",
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA",
+            "kr_wall_brick_mB"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mB",
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "kr_wall_brick_gf_l",
+          "mids": [
+            "kr_wall_brick_gf_m"
+          ],
+          "right": "kr_wall_brick_gf_r"
+        },
+        {
+          "part": "m011_prop_rooftop_drying_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "kr_prop_antenna",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "kr_prop_tank_steel",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "m011_win_stairwell_1x2",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "m011_win_stairwell_1x2",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "kr_win_balc",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "kr_win_balc",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "m011_prop_piloti_bay_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "kr_door_villa_1x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "m011_prop_villa_plaque_1x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 6,
+          "y": 6
+        }
+      ],
+      "dualCells": 30,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m011_kr_brick_villas/assembled/m011_15_corner_veranda_villa.png"
+    },
+    {
+      "id": "m011_16_solar_detached",
+      "packId": "m011_kr_brick_villas",
+      "packCode": "m011",
+      "region": "kr",
+      "nameKo": "태양광 지붕 단독주택",
+      "nameEn": "Solar-Roof Detached House",
+      "category": "residential",
+      "style": "kr_townhouse",
+      "interior": "house",
+      "width": 7,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 2,
+          "h": 1,
+          "label": "대문"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m011_kr_brick_villas",
+        "country:kr",
+        "region:kr",
+        "한국",
+        "서울",
+        "korea",
+        "seoul",
+        "korean",
+        "태양광",
+        "단독주택",
+        "친환경주택",
+        "모던주택",
+        "solar-roof",
+        "detached",
+        "eco-home"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "gl_roof_steel_ridge_l",
+          "mids": [
+            "gl_roof_steel_ridge_m"
+          ],
+          "right": "gl_roof_steel_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "gl_roof_steel_slope_l",
+          "mids": [
+            "gl_roof_steel_slope_mA",
+            "gl_roof_steel_slope_mB"
+          ],
+          "right": "gl_roof_steel_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "gl_roof_steel_eave_l",
+          "mids": [
+            "gl_roof_steel_eave_m"
+          ],
+          "right": "gl_roof_steel_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "kr_wall_apt_l",
+          "mids": [
+            "kr_wall_apt_mB",
+            "kr_wall_apt_mA"
+          ],
+          "right": "kr_wall_apt_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "kr_wall_apt_l",
+          "mids": [
+            "kr_wall_apt_mA",
+            "kr_wall_apt_mB"
+          ],
+          "right": "kr_wall_apt_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "kr_wall_apt_gf_l",
+          "mids": [
+            "kr_wall_apt_gf_m"
+          ],
+          "right": "kr_wall_apt_gf_r"
+        },
+        {
+          "part": "kr_prop_solar_2x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "kr_prop_solar_2x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "m011_win_villa_balc_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "kr_win_balc",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m011_prop_villa_plaque_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m011_door_gate_yangok_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 5,
+          "y": 5
+        }
+      ],
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m011_kr_brick_villas/assembled/m011_16_solar_detached.png"
+    },
+    {
+      "id": "m011_17_elevator_5f_villa",
+      "packId": "m011_kr_brick_villas",
+      "packCode": "m011",
+      "region": "kr",
+      "nameKo": "5층 엘리베이터 신축 빌라",
+      "nameEn": "5F Elevator Modern Villa",
+      "category": "residential",
+      "style": "kr_piloti",
+      "interior": "apartment",
+      "width": 8,
+      "height": 10,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 9,
+          "w": 2,
+          "h": 1,
+          "label": "엘리베이터 로비"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:residential",
+        "pack:m011_kr_brick_villas",
+        "country:kr",
+        "region:kr",
+        "한국",
+        "서울",
+        "korea",
+        "seoul",
+        "korean",
+        "5층빌라",
+        "엘리베이터",
+        "신축빌라",
+        "필로티",
+        "elevator-villa",
+        "5f",
+        "modern"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 3,
+          "nw": "kr_deck_conc_nw",
+          "n": "kr_deck_conc_n",
+          "ne": "kr_deck_conc_ne",
+          "w_edge": "kr_deck_conc_w",
+          "center": [
+            "kr_deck_conc_cA",
+            "kr_deck_conc_cB"
+          ],
+          "e_edge": "kr_deck_conc_e",
+          "sw": "kr_deck_conc_sw",
+          "s": "kr_deck_conc_s",
+          "se": "kr_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "kr_wall_apt_l",
+          "mids": [
+            "kr_wall_apt_mB",
+            "kr_wall_apt_mA"
+          ],
+          "right": "kr_wall_apt_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "kr_wall_apt_l",
+          "mids": [
+            "kr_wall_apt_mA",
+            "kr_wall_apt_mB"
+          ],
+          "right": "kr_wall_apt_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "kr_wall_apt_l",
+          "mids": [
+            "kr_wall_apt_mB",
+            "kr_wall_apt_mA"
+          ],
+          "right": "kr_wall_apt_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "kr_wall_apt_l",
+          "mids": [
+            "kr_wall_apt_mA",
+            "kr_wall_apt_mB"
+          ],
+          "right": "kr_wall_apt_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "kr_wall_apt_l",
+          "mids": [
+            "kr_wall_apt_mB",
+            "kr_wall_apt_mA"
+          ],
+          "right": "kr_wall_apt_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
+          "left": "kr_wall_apt_l",
+          "mids": [
+            "kr_wall_apt_mA",
+            "kr_wall_apt_mB"
+          ],
+          "right": "kr_wall_apt_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 8,
+          "left": "kr_wall_apt_gf_l",
+          "mids": [
+            "kr_wall_apt_gf_m"
+          ],
+          "right": "kr_wall_apt_gf_r"
+        },
+        {
+          "part": "gl_prop_penthouse_2x2",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "kr_prop_hvac",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "kr_prop_hvac",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "kr_prop_antenna",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "m011_win_villa_balc_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m011_win_stairwell_1x2",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m011_win_villa_balc_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kr_win_ribbon",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "kr_win_ribbon",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "m011_win_villa_balc_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m011_win_stairwell_1x2",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m011_win_villa_balc_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "m011_win_villa_balc_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m011_win_stairwell_1x2",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "m011_win_villa_balc_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "kr_win_ribbon",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "kr_win_ribbon",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "kr_win_ribbon",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "kr_win_ribbon",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "m011_prop_piloti_bay_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "kr_door_apt_2x1",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "m011_prop_piloti_bay_2x1",
+          "x": 5,
+          "y": 9
+        }
+      ],
+      "dualCells": 49,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m011_kr_brick_villas/assembled/m011_17_elevator_5f_villa.png"
+    },
+    {
+      "id": "m011_18_courtyard_brick_home",
+      "packId": "m011_kr_brick_villas",
+      "packCode": "m011",
+      "region": "kr",
+      "nameKo": "중정형 적벽돌 가족 주택",
+      "nameEn": "Courtyard Brick Family Home",
+      "category": "residential",
+      "style": "kr_yangok",
+      "interior": "house",
+      "width": 10,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 5,
+          "w": 2,
+          "h": 1,
+          "label": "중정 대문"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m011_kr_brick_villas",
+        "country:kr",
+        "region:kr",
+        "한국",
+        "서울",
+        "korea",
+        "seoul",
+        "korean",
+        "중정주택",
+        "적벽돌",
+        "가족주택",
+        "마당집",
+        "courtyard",
+        "brick-home",
+        "family"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "left": "kr_roof_terracotta_ridge_l",
+          "mids": [
+            "kr_roof_terracotta_ridge_m"
+          ],
+          "right": "kr_roof_terracotta_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "left": "kr_roof_terracotta_eave_l",
+          "mids": [
+            "kr_roof_terracotta_eave_m"
+          ],
+          "right": "kr_roof_terracotta_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA",
+            "kr_wall_brick_mB"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mB",
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA",
+            "kr_wall_brick_mB"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "kr_wall_brick_gf_l",
+          "mids": [
+            "kr_wall_brick_gf_m"
+          ],
+          "right": "kr_wall_brick_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 0,
+          "w": 4,
+          "left": "kr_roof_terracotta_ridge_l",
+          "mids": [
+            "kr_roof_terracotta_ridge_m"
+          ],
+          "right": "kr_roof_terracotta_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 1,
+          "w": 4,
+          "left": "kr_roof_terracotta_eave_l",
+          "mids": [
+            "kr_roof_terracotta_eave_m"
+          ],
+          "right": "kr_roof_terracotta_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 2,
+          "w": 4,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA",
+            "kr_wall_brick_mB"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 3,
+          "w": 4,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mB",
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 4,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA",
+            "kr_wall_brick_mB"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 4,
+          "left": "kr_wall_brick_gf_l",
+          "mids": [
+            "kr_wall_brick_gf_m"
+          ],
+          "right": "kr_wall_brick_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 1,
+          "w": 2,
+          "h": 2,
+          "nw": "kr_deck_green_nw",
+          "n": "kr_deck_green_n",
+          "ne": "kr_deck_green_ne",
+          "w_edge": "kr_deck_green_w",
+          "center": [
+            "kr_deck_green_cA",
+            "kr_deck_green_cB"
+          ],
+          "e_edge": "kr_deck_green_e",
+          "sw": "kr_deck_green_sw",
+          "s": "kr_deck_green_s",
+          "se": "kr_deck_green_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 2,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mB",
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 2,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA",
+            "kr_wall_brick_mB"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 2,
+          "left": "kr_wall_brick_gf_l",
+          "mids": [
+            "kr_wall_brick_gf_m"
+          ],
+          "right": "kr_wall_brick_gf_r"
+        },
+        {
+          "part": "kr_prop_chimney",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "kr_prop_chimney",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "m011_win_villa_balc_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m011_prop_villa_plaque_1x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "m011_win_villa_balc_2x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "kr_win_shop_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m011_door_gate_yangok_2x1",
+          "x": 4,
+          "y": 5
+        }
+      ],
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m011_kr_brick_villas/assembled/m011_18_courtyard_brick_home.png"
+    },
+    {
+      "id": "m011_19_stone_plinth_house",
+      "packId": "m011_kr_brick_villas",
+      "packCode": "m011",
+      "region": "kr",
+      "nameKo": "석재 기단 도심 주택",
+      "nameEn": "Stone-Plinth Urban House",
+      "category": "residential",
+      "style": "kr_yangok",
+      "interior": "house",
+      "width": 6,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 5,
+          "w": 1,
+          "h": 1,
+          "label": "현관"
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1,
+          "label": "지하 차고"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m011_kr_brick_villas",
+        "country:kr",
+        "region:kr",
+        "한국",
+        "서울",
+        "korea",
+        "seoul",
+        "korean",
+        "석재기단",
+        "도심주택",
+        "반지하차고",
+        "적벽돌",
+        "stone-plinth",
+        "urban-house"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "kr_roof_metal_green_ridge_l",
+          "mids": [
+            "kr_roof_metal_green_ridge_m"
+          ],
+          "right": "kr_roof_metal_green_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "kr_roof_metal_green_eave_l",
+          "mids": [
+            "kr_roof_metal_green_eave_m"
+          ],
+          "right": "kr_roof_metal_green_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA",
+            "kr_wall_brick_mB"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mB",
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "kr_prop_chimney",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "m011_win_villa_balc_2x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kr_win_casement",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "kr_door_shutter_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m011_prop_villa_plaque_1x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "kr_door_villa_1x1",
+          "x": 4,
+          "y": 5
+        }
+      ],
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m011_kr_brick_villas/assembled/m011_19_stone_plinth_house.png"
+    },
+    {
+      "id": "m011_20_sharehouse_villa",
+      "packId": "m011_kr_brick_villas",
+      "packCode": "m011",
+      "region": "kr",
+      "nameKo": "동네 셰어하우스 빌라",
+      "nameEn": "Neighborhood Sharehouse Villa",
+      "category": "residential",
+      "style": "kr_villa",
+      "interior": "villa",
+      "width": 9,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 6,
+          "w": 2,
+          "h": 1,
+          "label": "셰어하우스 현관"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m011_kr_brick_villas",
+        "country:kr",
+        "region:kr",
+        "한국",
+        "서울",
+        "korea",
+        "seoul",
+        "korean",
+        "셰어하우스",
+        "코리빙",
+        "옥상라운지",
+        "청년주택",
+        "sharehouse",
+        "coliving",
+        "villa"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "h": 3,
+          "nw": "kr_deck_green_nw",
+          "n": "kr_deck_green_n",
+          "ne": "kr_deck_green_ne",
+          "w_edge": "kr_deck_green_w",
+          "center": [
+            "kr_deck_green_cA",
+            "kr_deck_green_cB"
+          ],
+          "e_edge": "kr_deck_green_e",
+          "sw": "kr_deck_green_sw",
+          "s": "kr_deck_green_s",
+          "se": "kr_deck_green_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "kr_wall_sangga_l",
+          "mids": [
+            "kr_wall_sangga_mB",
+            "kr_wall_sangga_mA"
+          ],
+          "right": "kr_wall_sangga_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "kr_wall_sangga_l",
+          "mids": [
+            "kr_wall_sangga_mA",
+            "kr_wall_sangga_mB"
+          ],
+          "right": "kr_wall_sangga_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "kr_wall_sangga_l",
+          "mids": [
+            "kr_wall_sangga_mB",
+            "kr_wall_sangga_mA"
+          ],
+          "right": "kr_wall_sangga_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "kr_wall_brick_gf_l",
+          "mids": [
+            "kr_wall_brick_gf_m"
+          ],
+          "right": "kr_wall_brick_gf_r"
+        },
+        {
+          "part": "kr_prop_oktapbang_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "kr_prop_tank_steel",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "kr_prop_solar_2x1",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "m011_prop_rooftop_drying_2x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "kr_prop_hvac",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "m011_win_villa_balc_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m011_win_villa_balc_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "kr_win_balc",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "m011_win_stairwell_1x2",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m011_win_villa_balc_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "kr_awning_orange_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kr_win_veranda",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "kr_win_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m011_prop_villa_plaque_1x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "kr_door_sangga_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "kr_win_casement_lit",
+          "x": 7,
+          "y": 6
+        }
+      ],
+      "dualCells": 31,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m011_kr_brick_villas/assembled/m011_20_sharehouse_villa.png"
+    }
+  ]
+}

@@ -1,0 +1,5759 @@
+{
+  "packId": "m023_cn_tonglau_hk",
+  "packCode": "m023",
+  "region": "cn",
+  "title": "중국 홍콩·광둥 통라우·네온 상가 20종",
+  "count": 20,
+  "uniqueTilesInPack": 150,
+  "buildings": [
+    {
+      "id": "m023_01_teal_tonglau_qilou",
+      "packId": "m023_cn_tonglau_hk",
+      "packCode": "m023",
+      "region": "cn",
+      "nameKo": "청록 회벽 기루 통라우",
+      "nameEn": "Classic 4F Teal-Plaster Tong-Lau with Qilou Arcade",
+      "category": "residential",
+      "style": "hk_tonglau",
+      "interior": "shophouse",
+      "width": 7,
+      "height": 9,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m023_cn_tonglau_hk",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "홍콩",
+        "통라우",
+        "기루",
+        "아케이드",
+        "주상복합",
+        "hong-kong",
+        "tong-lau",
+        "qilou",
+        "arcade",
+        "cantonese"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "cn_deck_conc_nw",
+          "n": "cn_deck_conc_n",
+          "ne": "cn_deck_conc_ne",
+          "w_edge": "cn_deck_conc_w",
+          "e_edge": "cn_deck_conc_e",
+          "sw": "cn_deck_conc_sw",
+          "s": "cn_deck_conc_s",
+          "se": "cn_deck_conc_se",
+          "center": [
+            "cn_deck_conc_cA",
+            "cn_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
+          "left": "cn_wall_tonglau_gf_l",
+          "mids": [
+            "cn_wall_tonglau_gf_m"
+          ],
+          "right": "cn_wall_tonglau_gf_r"
+        },
+        {
+          "part": "cn_prop_tank",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cn_prop_solar_2x1",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cn_prop_hvac",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cn_sign_neon_teal_1x2",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cn_sign_neon_hk_1x2",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cn_sign_gold_red_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cn_awning_teal_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "m023_door_qilou_arch_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cn_win_shop_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 6,
+          "y": 8
+        }
+      ],
+      "dualCells": 27,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m023_cn_tonglau_hk/assembled/m023_01_teal_tonglau_qilou.png"
+    },
+    {
+      "id": "m023_02_mongkok_neon_corner",
+      "packId": "m023_cn_tonglau_hk",
+      "packCode": "m023",
+      "region": "cn",
+      "nameKo": "몽콕 네온 코너 타워",
+      "nameEn": "Mong Kok Vertical-Neon Corner Tower",
+      "category": "commercial",
+      "style": "hk_mongkok_neon",
+      "interior": "commercial_tower",
+      "width": 8,
+      "height": 12,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 11,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 11,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m023_cn_tonglau_hk",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "홍콩",
+        "몽콕",
+        "네온",
+        "코너타워",
+        "통라우",
+        "hong-kong",
+        "mong-kok",
+        "neon",
+        "corner-tower",
+        "kowloon"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "h": 2,
+          "nw": "cn_deck_tile_nw",
+          "n": "cn_deck_tile_n",
+          "ne": "cn_deck_tile_ne",
+          "w_edge": "cn_deck_tile_w",
+          "e_edge": "cn_deck_tile_e",
+          "sw": "cn_deck_tile_sw",
+          "s": "cn_deck_tile_s",
+          "se": "cn_deck_tile_se",
+          "center": [
+            "cn_deck_tile_cA",
+            "cn_deck_tile_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 8,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 8,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 8,
+          "left": "cn_wall_tonglau_gf_l",
+          "mids": [
+            "cn_wall_tonglau_gf_m"
+          ],
+          "right": "cn_wall_tonglau_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "cn_deck_conc_nw",
+          "n": "cn_deck_conc_n",
+          "ne": "cn_deck_conc_ne",
+          "w_edge": "cn_deck_conc_w",
+          "e_edge": "cn_deck_conc_e",
+          "sw": "cn_deck_conc_sw",
+          "s": "cn_deck_conc_s",
+          "se": "cn_deck_conc_se",
+          "center": [
+            "cn_deck_conc_cA",
+            "cn_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "part": "cn_prop_tank",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_antenna",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cn_prop_hvac",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cn_prop_hvac",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "m023_sign_neon_hk_tall_1x3",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cn_sign_neon_hk_1x2",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "m023_sign_neon_hk_tall_1x3",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "m023_sign_neon_pawn_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m023_sign_canton_marquee_3x1",
+          "x": 2,
+          "y": 10
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 0,
+          "y": 11
+        },
+        {
+          "part": "m023_door_qilou_arch_2x1",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "cn_win_shop_2x1",
+          "x": 3,
+          "y": 11
+        },
+        {
+          "part": "cn_door_shop_2x1",
+          "x": 5,
+          "y": 11
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 7,
+          "y": 11
+        }
+      ],
+      "dualCells": 39,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m023_cn_tonglau_hk/assembled/m023_02_mongkok_neon_corner.png"
+    },
+    {
+      "id": "m023_03_cha_chaan_teng",
+      "packId": "m023_cn_tonglau_hk",
+      "packCode": "m023",
+      "region": "cn",
+      "nameKo": "홍콩 차찬탱 카페 통라우",
+      "nameEn": "Hong Kong Cha Chaan Teng Cafe Tong-Lau",
+      "category": "dining",
+      "style": "hk_tonglau",
+      "interior": "cafe",
+      "width": 7,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:dining",
+        "pack:m023_cn_tonglau_hk",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "홍콩",
+        "차찬탱",
+        "카페",
+        "밀크티",
+        "식당",
+        "통라우",
+        "cha-chaan-teng",
+        "cafe",
+        "diner",
+        "hong-kong"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "cn_deck_conc_nw",
+          "n": "cn_deck_conc_n",
+          "ne": "cn_deck_conc_ne",
+          "w_edge": "cn_deck_conc_w",
+          "e_edge": "cn_deck_conc_e",
+          "sw": "cn_deck_conc_sw",
+          "s": "cn_deck_conc_s",
+          "se": "cn_deck_conc_se",
+          "center": [
+            "cn_deck_conc_cA",
+            "cn_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "cn_wall_tonglau_gf_l",
+          "mids": [
+            "cn_wall_tonglau_gf_m"
+          ],
+          "right": "cn_wall_tonglau_gf_r"
+        },
+        {
+          "part": "m023_prop_rooftop_shack_2x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cn_prop_hvac",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cn_prop_sat_dish",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cn_sign_neon_teal_1x2",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cn_sign_neon_hk_1x2",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m023_sign_canton_marquee_3x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cn_awning_teal_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cn_door_shop_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cn_win_shop_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 6,
+          "y": 7
+        }
+      ],
+      "dualCells": 29,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m023_cn_tonglau_hk/assembled/m023_03_cha_chaan_teng.png"
+    },
+    {
+      "id": "m023_04_dimsum_teahouse",
+      "packId": "m023_cn_tonglau_hk",
+      "packCode": "m023",
+      "region": "cn",
+      "nameKo": "광둥 딤섬 차루·주루",
+      "nameEn": "Cantonese Dim Sum Teahouse Block",
+      "category": "dining",
+      "style": "canton_teahouse",
+      "interior": "restaurant",
+      "width": 9,
+      "height": 9,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:dining",
+        "pack:m023_cn_tonglau_hk",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "홍콩",
+        "광둥",
+        "딤섬",
+        "차루",
+        "주루",
+        "음식점",
+        "dim-sum",
+        "teahouse",
+        "cantonese",
+        "restaurant"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "h": 2,
+          "nw": "cn_deck_tile_nw",
+          "n": "cn_deck_tile_n",
+          "ne": "cn_deck_tile_ne",
+          "w_edge": "cn_deck_tile_w",
+          "e_edge": "cn_deck_tile_e",
+          "sw": "cn_deck_tile_sw",
+          "s": "cn_deck_tile_s",
+          "se": "cn_deck_tile_se",
+          "center": [
+            "cn_deck_tile_cA",
+            "cn_deck_tile_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 9,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
+          "left": "cn_wall_tonglau_gf_l",
+          "mids": [
+            "cn_wall_tonglau_gf_m"
+          ],
+          "right": "cn_wall_tonglau_gf_r"
+        },
+        {
+          "part": "cn_prop_pavilion_2x2",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cn_prop_hvac",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cn_prop_tank",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "cn_prop_hvac",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "m023_sign_canton_marquee_3x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cn_sign_gold_red_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cn_sign_neon_hk_1x2",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cn_sign_neon_hk_1x2",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "cn_win_shop_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cn_door_crimson_2x1",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "cn_win_shop_2x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 8,
+          "y": 8
+        }
+      ],
+      "dualCells": 38,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m023_cn_tonglau_hk/assembled/m023_04_dimsum_teahouse.png"
+    },
+    {
+      "id": "m023_05_herbalist_seafood",
+      "packId": "m023_cn_tonglau_hk",
+      "packCode": "m023",
+      "region": "cn",
+      "nameKo": "한약방·건어물 통라우 상가",
+      "nameEn": "Sheung Wan Herbalist & Dried-Seafood Shop",
+      "category": "commercial",
+      "style": "hk_shophouse",
+      "interior": "herbalist",
+      "width": 6,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m023_cn_tonglau_hk",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "홍콩",
+        "한약방",
+        "건어물",
+        "성완",
+        "전통상점",
+        "herbalist",
+        "dried-seafood",
+        "sheung-wan",
+        "shophouse"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "cn_roof_crimson_ridge_l",
+          "mids": [
+            "cn_roof_crimson_ridge_m"
+          ],
+          "right": "cn_roof_crimson_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "cn_roof_crimson_eave_l",
+          "mids": [
+            "cn_roof_crimson_eave_m"
+          ],
+          "right": "cn_roof_crimson_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "cn_wall_tonglau_gf_l",
+          "mids": [
+            "cn_wall_tonglau_gf_m"
+          ],
+          "right": "cn_wall_tonglau_gf_r"
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cn_sign_neon_hk_1x2",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cn_sign_neon_teal_1x2",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cn_sign_gold_red_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cn_awning_red_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "m023_door_qilou_arch_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cn_win_shop_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 5,
+          "y": 7
+        }
+      ],
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m023_cn_tonglau_hk/assembled/m023_05_herbalist_seafood.png"
+    },
+    {
+      "id": "m023_06_pawnshop_neon",
+      "packId": "m023_cn_tonglau_hk",
+      "packCode": "m023",
+      "region": "cn",
+      "nameKo": "홍콩 전당포 네온 빌딩",
+      "nameEn": "Hong Kong Pawnshop Neon Building",
+      "category": "commercial",
+      "style": "hk_pawnshop_neon",
+      "interior": "pawnshop",
+      "width": 6,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m023_cn_tonglau_hk",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "홍콩",
+        "전당포",
+        "네온",
+        "통라우",
+        "상가",
+        "pawnshop",
+        "neon",
+        "hong-kong",
+        "bat-coin"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "cn_deck_tile_nw",
+          "n": "cn_deck_tile_n",
+          "ne": "cn_deck_tile_ne",
+          "w_edge": "cn_deck_tile_w",
+          "e_edge": "cn_deck_tile_e",
+          "sw": "cn_deck_tile_sw",
+          "s": "cn_deck_tile_s",
+          "se": "cn_deck_tile_se",
+          "center": [
+            "cn_deck_tile_cA",
+            "cn_deck_tile_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 6,
+          "left": "cn_wall_tonglau_gf_l",
+          "mids": [
+            "cn_wall_tonglau_gf_m"
+          ],
+          "right": "cn_wall_tonglau_gf_r"
+        },
+        {
+          "part": "cn_prop_tank",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_antenna",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cn_prop_hvac",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cn_win_arched",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cn_win_arched",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cn_win_arched",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cn_win_arched",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cn_win_arched",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cn_win_arched",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "m023_sign_neon_hk_tall_1x3",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cn_sign_neon_hk_1x2",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cn_sign_gold_red_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "m023_sign_neon_pawn_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cn_awning_red_2x1",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 0,
+          "y": 9
+        },
+        {
+          "part": "cn_door_shikumen_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "cn_win_shop_2x1",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 5,
+          "y": 9
+        }
+      ],
+      "dualCells": 30,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m023_cn_tonglau_hk/assembled/m023_06_pawnshop_neon.png"
+    },
+    {
+      "id": "m023_07_kowloon_narrow_walkup",
+      "packId": "m023_cn_tonglau_hk",
+      "packCode": "m023",
+      "region": "cn",
+      "nameKo": "구룡 협소 통라우 워크업",
+      "nameEn": "Narrow 5-Wide Kowloon Walkup Tenement",
+      "category": "residential",
+      "style": "hk_kowloon_walkup",
+      "interior": "apartment",
+      "width": 5,
+      "height": 10,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 3,
+          "y": 9,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m023_cn_tonglau_hk",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "구룡",
+        "홍콩",
+        "워크업",
+        "협소주택",
+        "통라우",
+        "kowloon",
+        "walkup",
+        "tenement",
+        "narrow",
+        "tong-lau"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "cn_deck_conc_nw",
+          "n": "cn_deck_conc_n",
+          "ne": "cn_deck_conc_ne",
+          "w_edge": "cn_deck_conc_w",
+          "e_edge": "cn_deck_conc_e",
+          "sw": "cn_deck_conc_sw",
+          "s": "cn_deck_conc_s",
+          "se": "cn_deck_conc_se",
+          "center": [
+            "cn_deck_conc_cA",
+            "cn_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 5,
+          "left": "cn_wall_tonglau_gf_l",
+          "mids": [
+            "cn_wall_tonglau_gf_m"
+          ],
+          "right": "cn_wall_tonglau_gf_r"
+        },
+        {
+          "part": "cn_prop_tank",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cn_prop_hvac",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cn_prop_sat_dish",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cn_win_casement",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cn_win_casement",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cn_sign_neon_teal_1x2",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cn_sign_neon_hk_1x2",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cn_awning_teal_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 0,
+          "y": 9
+        },
+        {
+          "part": "cn_door_shutter_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "cn_door_apt_1x1",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 4,
+          "y": 9
+        }
+      ],
+      "dualCells": 23,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m023_cn_tonglau_hk/assembled/m023_07_kowloon_narrow_walkup.png"
+    },
+    {
+      "id": "m023_08_roast_duck_diner",
+      "packId": "m023_cn_tonglau_hk",
+      "packCode": "m023",
+      "region": "cn",
+      "nameKo": "광둥 로스트덕·시우메이 식당",
+      "nameEn": "Cantonese Roast-Duck Diner Shophouse",
+      "category": "dining",
+      "style": "canton_shophouse",
+      "interior": "restaurant",
+      "width": 6,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:dining",
+        "pack:m023_cn_tonglau_hk",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "홍콩",
+        "광둥",
+        "로스트덕",
+        "오리구이",
+        "시우메이",
+        "식당",
+        "roast-duck",
+        "siu-mei",
+        "diner",
+        "shophouse"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "cn_deck_tile_nw",
+          "n": "cn_deck_tile_n",
+          "ne": "cn_deck_tile_ne",
+          "w_edge": "cn_deck_tile_w",
+          "e_edge": "cn_deck_tile_e",
+          "sw": "cn_deck_tile_sw",
+          "s": "cn_deck_tile_s",
+          "se": "cn_deck_tile_se",
+          "center": [
+            "cn_deck_tile_cA",
+            "cn_deck_tile_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "cn_wall_tonglau_gf_l",
+          "mids": [
+            "cn_wall_tonglau_gf_m"
+          ],
+          "right": "cn_wall_tonglau_gf_r"
+        },
+        {
+          "part": "cn_prop_solar_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cn_prop_hvac",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cn_sign_neon_hk_1x2",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cn_sign_gold_red_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cn_awning_red_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cn_door_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cn_win_shop_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 5,
+          "y": 6
+        }
+      ],
+      "dualCells": 23,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m023_cn_tonglau_hk/assembled/m023_08_roast_duck_diner.png"
+    },
+    {
+      "id": "m023_09_gold_jewelry_arcade",
+      "packId": "m023_cn_tonglau_hk",
+      "packCode": "m023",
+      "region": "cn",
+      "nameKo": "금은방·보석 아케이드 상가",
+      "nameEn": "Nathan Road Gold & Jewelry Arcade Shop",
+      "category": "commercial",
+      "style": "hk_jewelry_arcade",
+      "interior": "jewelry_shop",
+      "width": 8,
+      "height": 9,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "pack:m023_cn_tonglau_hk",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "홍콩",
+        "금은방",
+        "보석상",
+        "네이선로드",
+        "아케이드",
+        "gold",
+        "jewelry",
+        "arcade",
+        "hong-kong"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "cn_roof_gold_ridge_l",
+          "mids": [
+            "cn_roof_gold_ridge_m"
+          ],
+          "right": "cn_roof_gold_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "cn_roof_gold_eave_l",
+          "mids": [
+            "cn_roof_gold_eave_m"
+          ],
+          "right": "cn_roof_gold_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
+          "left": "cn_wall_tonglau_gf_l",
+          "mids": [
+            "cn_wall_tonglau_gf_m"
+          ],
+          "right": "cn_wall_tonglau_gf_r"
+        },
+        {
+          "part": "cn_win_arched",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cn_win_arched",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cn_win_arched",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cn_win_arched",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cn_win_arched",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cn_win_arched",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cn_sign_neon_hk_1x2",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cn_sign_neon_hk_1x2",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "m023_sign_neon_pawn_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cn_awning_red_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cn_sign_gold_red_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cn_awning_red_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "cn_win_shop_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cn_door_crimson_2x1",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cn_win_shop_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 7,
+          "y": 8
+        }
+      ],
+      "dualCells": 30,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m023_cn_tonglau_hk/assembled/m023_09_gold_jewelry_arcade.png"
+    },
+    {
+      "id": "m023_10_wet_market_corner",
+      "packId": "m023_cn_tonglau_hk",
+      "packCode": "m023",
+      "region": "cn",
+      "nameKo": "홍콩 재래시장 코너 통라우",
+      "nameEn": "Hong Kong Wet-Market Corner Tong-Lau",
+      "category": "commercial",
+      "style": "hk_wet_market",
+      "interior": "market",
+      "width": 9,
+      "height": 8,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m023_cn_tonglau_hk",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "홍콩",
+        "재래시장",
+        "시장",
+        "코너",
+        "통라우",
+        "wet-market",
+        "market",
+        "tong-lau",
+        "kowloon"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "h": 2,
+          "nw": "cn_deck_conc_nw",
+          "n": "cn_deck_conc_n",
+          "ne": "cn_deck_conc_ne",
+          "w_edge": "cn_deck_conc_w",
+          "e_edge": "cn_deck_conc_e",
+          "sw": "cn_deck_conc_sw",
+          "s": "cn_deck_conc_s",
+          "se": "cn_deck_conc_se",
+          "center": [
+            "cn_deck_conc_cA",
+            "cn_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 9,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
+          "left": "cn_wall_tonglau_gf_l",
+          "mids": [
+            "cn_wall_tonglau_gf_m"
+          ],
+          "right": "cn_wall_tonglau_gf_r"
+        },
+        {
+          "part": "m023_prop_rooftop_shack_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cn_prop_solar_2x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cn_prop_tank",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "cn_prop_hvac",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cn_sign_neon_teal_1x2",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cn_sign_neon_hk_1x2",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cn_awning_red_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cn_awning_teal_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cn_awning_red_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cn_awning_teal_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cn_door_shutter_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "m023_door_qilou_arch_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cn_win_shop_2x1",
+          "x": 7,
+          "y": 7
+        }
+      ],
+      "dualCells": 36,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m023_cn_tonglau_hk/assembled/m023_10_wet_market_corner.png"
+    },
+    {
+      "id": "m023_11_retro_canton_cinema",
+      "packId": "m023_cn_tonglau_hk",
+      "packCode": "m023",
+      "region": "cn",
+      "nameKo": "레트로 광둥 대극장·시네마",
+      "nameEn": "Retro Cantonese Grand Cinema",
+      "category": "entertainment",
+      "style": "hk_retro_cinema",
+      "interior": "cinema",
+      "width": 10,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:entertainment",
+        "pack:m023_cn_tonglau_hk",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "홍콩",
+        "광둥",
+        "극장",
+        "시네마",
+        "영화관",
+        "네온",
+        "cinema",
+        "theater",
+        "retro",
+        "cantonese",
+        "neon"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 10,
+          "h": 2,
+          "nw": "cn_deck_tile_nw",
+          "n": "cn_deck_tile_n",
+          "ne": "cn_deck_tile_ne",
+          "w_edge": "cn_deck_tile_w",
+          "e_edge": "cn_deck_tile_e",
+          "sw": "cn_deck_tile_sw",
+          "s": "cn_deck_tile_s",
+          "se": "cn_deck_tile_se",
+          "center": [
+            "cn_deck_tile_cA",
+            "cn_deck_tile_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 10,
+          "left": "cn_wall_tonglau_gf_l",
+          "mids": [
+            "cn_wall_tonglau_gf_m"
+          ],
+          "right": "cn_wall_tonglau_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "cn_deck_conc_nw",
+          "n": "cn_deck_conc_n",
+          "ne": "cn_deck_conc_ne",
+          "w_edge": "cn_deck_conc_w",
+          "e_edge": "cn_deck_conc_e",
+          "sw": "cn_deck_conc_sw",
+          "s": "cn_deck_conc_s",
+          "se": "cn_deck_conc_se",
+          "center": [
+            "cn_deck_conc_cA",
+            "cn_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "part": "gl_prop_cooling_tower_2x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_antenna",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cn_prop_hvac",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cn_win_arched",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cn_win_arched",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "m023_sign_neon_hk_tall_1x3",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "m023_sign_neon_hk_tall_1x3",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "cn_sign_gold_red_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m023_sign_canton_marquee_3x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "m023_sign_canton_marquee_3x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 0,
+          "y": 9
+        },
+        {
+          "part": "cn_win_shop_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "cn_door_crimson_2x1",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "cn_win_shop_2x1",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 9,
+          "y": 9
+        }
+      ],
+      "dualCells": 41,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m023_cn_tonglau_hk/assembled/m023_11_retro_canton_cinema.png"
+    },
+    {
+      "id": "m023_12_mahjong_parlor",
+      "packId": "m023_cn_tonglau_hk",
+      "packCode": "m023",
+      "region": "cn",
+      "nameKo": "홍콩 마작관 네온 빌딩",
+      "nameEn": "Kowloon Mahjong Parlor Neon Building",
+      "category": "entertainment",
+      "style": "hk_neon_parlor",
+      "interior": "mahjong_parlor",
+      "width": 7,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:entertainment",
+        "pack:m023_cn_tonglau_hk",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "홍콩",
+        "구룡",
+        "마작관",
+        "마작",
+        "네온",
+        "유흥",
+        "mahjong",
+        "parlor",
+        "neon",
+        "kowloon"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "cn_deck_conc_nw",
+          "n": "cn_deck_conc_n",
+          "ne": "cn_deck_conc_ne",
+          "w_edge": "cn_deck_conc_w",
+          "e_edge": "cn_deck_conc_e",
+          "sw": "cn_deck_conc_sw",
+          "s": "cn_deck_conc_s",
+          "se": "cn_deck_conc_se",
+          "center": [
+            "cn_deck_conc_cA",
+            "cn_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 7,
+          "left": "cn_wall_shikumen_gf_l",
+          "mids": [
+            "cn_wall_shikumen_gf_m"
+          ],
+          "right": "cn_wall_shikumen_gf_r"
+        },
+        {
+          "part": "cn_prop_tank",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cn_prop_hvac",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cn_prop_hvac",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "m023_sign_neon_hk_tall_1x3",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "m023_sign_neon_hk_tall_1x3",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cn_sign_gold_red_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "m023_sign_canton_marquee_3x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 0,
+          "y": 9
+        },
+        {
+          "part": "cn_door_crimson_2x1",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "cn_win_shop_2x1",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 6,
+          "y": 9
+        }
+      ],
+      "dualCells": 33,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m023_cn_tonglau_hk/assembled/m023_12_mahjong_parlor.png"
+    },
+    {
+      "id": "m023_13_electronics_alley_shop",
+      "packId": "m023_cn_tonglau_hk",
+      "packCode": "m023",
+      "region": "cn",
+      "nameKo": "삼수이포 전자골목 상가",
+      "nameEn": "Sham Shui Po Electronics Alley Shophouse",
+      "category": "commercial",
+      "style": "hk_electronics_shop",
+      "interior": "electronics_shop",
+      "width": 7,
+      "height": 9,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m023_cn_tonglau_hk",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "홍콩",
+        "삼수이포",
+        "전자상가",
+        "컴퓨터",
+        "통라우",
+        "electronics",
+        "sham-shui-po",
+        "shophouse",
+        "tech"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
+          "left": "cn_wall_xiaoqu_gf_l",
+          "mids": [
+            "cn_wall_xiaoqu_gf_m"
+          ],
+          "right": "cn_wall_xiaoqu_gf_r"
+        },
+        {
+          "part": "cn_prop_sat_dish",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_antenna",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cn_prop_hvac",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cn_prop_hvac",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cn_sign_neon_teal_1x2",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cn_sign_neon_teal_1x2",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cn_sign_gold_red_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cn_awning_teal_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "cn_door_shop_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cn_win_shop_2x1",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cn_door_shutter_2x1",
+          "x": 5,
+          "y": 8
+        }
+      ],
+      "dualCells": 31,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m023_cn_tonglau_hk/assembled/m023_13_electronics_alley_shop.png"
+    },
+    {
+      "id": "m023_14_caged_balcony_tenement",
+      "packId": "m023_cn_tonglau_hk",
+      "packCode": "m023",
+      "region": "cn",
+      "nameKo": "철창 발코니 통라우 아파트",
+      "nameEn": "Kowloon Caged-Balcony Tenement Tower",
+      "category": "residential",
+      "style": "hk_caged_tenement",
+      "interior": "apartment",
+      "width": 8,
+      "height": 12,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 11,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 11,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m023_cn_tonglau_hk",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "홍콩",
+        "구룡",
+        "철창",
+        "발코니",
+        "아파트",
+        "통라우",
+        "caged-balcony",
+        "tenement",
+        "kowloon",
+        "tong-lau"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 2,
+          "nw": "cn_deck_conc_nw",
+          "n": "cn_deck_conc_n",
+          "ne": "cn_deck_conc_ne",
+          "w_edge": "cn_deck_conc_w",
+          "e_edge": "cn_deck_conc_e",
+          "sw": "cn_deck_conc_sw",
+          "s": "cn_deck_conc_s",
+          "se": "cn_deck_conc_se",
+          "center": [
+            "cn_deck_conc_cA",
+            "cn_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 8,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 8,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 8,
+          "left": "cn_wall_tonglau_gf_l",
+          "mids": [
+            "cn_wall_tonglau_gf_m"
+          ],
+          "right": "cn_wall_tonglau_gf_r"
+        },
+        {
+          "part": "m023_prop_rooftop_shack_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cn_prop_tank",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cn_prop_tank",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cn_prop_hvac",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "cn_sign_neon_teal_1x2",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cn_sign_neon_hk_1x2",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cn_awning_teal_2x1",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "cn_awning_red_2x1",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 0,
+          "y": 11
+        },
+        {
+          "part": "cn_door_shutter_2x1",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "cn_door_apt_1x1",
+          "x": 3,
+          "y": 11
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 4,
+          "y": 11
+        },
+        {
+          "part": "m023_door_qilou_arch_2x1",
+          "x": 5,
+          "y": 11
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 7,
+          "y": 11
+        }
+      ],
+      "dualCells": 41,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m023_cn_tonglau_hk/assembled/m023_14_caged_balcony_tenement.png"
+    },
+    {
+      "id": "m023_15_laundry_tailor_tonglau",
+      "packId": "m023_cn_tonglau_hk",
+      "packCode": "m023",
+      "region": "cn",
+      "nameKo": "완차이 세탁소·양복점 통라우",
+      "nameEn": "Wan Chai Laundry & Bespoke Tailor Tong-Lau",
+      "category": "commercial",
+      "style": "hk_tonglau",
+      "interior": "tailor_shop",
+      "width": 6,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m023_cn_tonglau_hk",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "홍콩",
+        "완차이",
+        "세탁소",
+        "양복점",
+        "테일러",
+        "통라우",
+        "laundry",
+        "tailor",
+        "wan-chai",
+        "tong-lau"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "cn_deck_garden_nw",
+          "n": "cn_deck_garden_n",
+          "ne": "cn_deck_garden_ne",
+          "w_edge": "cn_deck_garden_w",
+          "e_edge": "cn_deck_garden_e",
+          "sw": "cn_deck_garden_sw",
+          "s": "cn_deck_garden_s",
+          "se": "cn_deck_garden_se",
+          "center": [
+            "cn_deck_garden_cA",
+            "cn_deck_garden_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "cn_wall_tonglau_gf_l",
+          "mids": [
+            "cn_wall_tonglau_gf_m"
+          ],
+          "right": "cn_wall_tonglau_gf_r"
+        },
+        {
+          "part": "cn_prop_solar_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cn_prop_hvac",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cn_win_casement",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cn_win_casement",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cn_sign_neon_teal_1x2",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cn_sign_gold_red_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "m023_door_qilou_arch_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cn_win_shop_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 5,
+          "y": 7
+        }
+      ],
+      "dualCells": 21,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m023_cn_tonglau_hk/assembled/m023_15_laundry_tailor_tonglau.png"
+    },
+    {
+      "id": "m023_16_rooftop_shack_walkup",
+      "packId": "m023_cn_tonglau_hk",
+      "packCode": "m023",
+      "region": "cn",
+      "nameKo": "옥상 천대옥 구룡 워크업",
+      "nameEn": "Rooftop-Shack Kowloon Walkup",
+      "category": "residential",
+      "style": "hk_rooftop_shack",
+      "interior": "apartment",
+      "width": 6,
+      "height": 10,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 3,
+          "y": 9,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m023_cn_tonglau_hk",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "홍콩",
+        "구룡",
+        "천대옥",
+        "옥상집",
+        "워크업",
+        "통라우",
+        "rooftop-shack",
+        "kowloon",
+        "walkup",
+        "tong-lau"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "cn_deck_conc_nw",
+          "n": "cn_deck_conc_n",
+          "ne": "cn_deck_conc_ne",
+          "w_edge": "cn_deck_conc_w",
+          "e_edge": "cn_deck_conc_e",
+          "sw": "cn_deck_conc_sw",
+          "s": "cn_deck_conc_s",
+          "se": "cn_deck_conc_se",
+          "center": [
+            "cn_deck_conc_cA",
+            "cn_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 6,
+          "left": "cn_wall_tonglau_gf_l",
+          "mids": [
+            "cn_wall_tonglau_gf_m"
+          ],
+          "right": "cn_wall_tonglau_gf_r"
+        },
+        {
+          "part": "m023_prop_rooftop_shack_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m023_prop_rooftop_shack_2x2",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cn_prop_sat_dish",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cn_sign_neon_hk_1x2",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cn_awning_red_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cn_awning_teal_2x1",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 0,
+          "y": 9
+        },
+        {
+          "part": "cn_door_shutter_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "cn_door_apt_1x1",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 5,
+          "y": 9
+        }
+      ],
+      "dualCells": 32,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m023_cn_tonglau_hk/assembled/m023_16_rooftop_shack_walkup.png"
+    },
+    {
+      "id": "m023_17_guangzhou_pastel_qilou",
+      "packId": "m023_cn_tonglau_hk",
+      "packCode": "m023",
+      "region": "cn",
+      "nameKo": "광저우 파스텔 기루 연립상가",
+      "nameEn": "Pastel Guangzhou Qilou Colonnade Row",
+      "category": "commercial",
+      "style": "guangzhou_qilou",
+      "interior": "shophouse",
+      "width": 10,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m023_cn_tonglau_hk",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "광저우",
+        "광둥",
+        "기루",
+        "파스텔",
+        "아케이드",
+        "상가",
+        "guangzhou",
+        "qilou",
+        "lingnan",
+        "pastel",
+        "arcade"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "left": "cn_roof_grey_ridge_l",
+          "mids": [
+            "cn_roof_grey_ridge_m"
+          ],
+          "right": "cn_roof_grey_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 10,
+          "left": "cn_roof_grey_eave_l",
+          "mids": [
+            "cn_roof_grey_eave_m"
+          ],
+          "right": "cn_roof_grey_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 10,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "left": "cn_wall_tonglau_gf_l",
+          "mids": [
+            "cn_wall_tonglau_gf_m"
+          ],
+          "right": "cn_wall_tonglau_gf_r"
+        },
+        {
+          "part": "cn_win_arched",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cn_win_arched",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cn_win_arched",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cn_win_arched",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cn_win_arched",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cn_win_arched",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cn_sign_neon_teal_1x2",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cn_sign_neon_teal_1x2",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cn_sign_gold_red_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "m023_door_qilou_arch_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cn_win_shop_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "m023_door_qilou_arch_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 9,
+          "y": 7
+        }
+      ],
+      "dualCells": 28,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m023_cn_tonglau_hk/assembled/m023_17_guangzhou_pastel_qilou.png"
+    },
+    {
+      "id": "m023_18_noodle_congee_24h",
+      "packId": "m023_cn_tonglau_hk",
+      "packCode": "m023",
+      "region": "cn",
+      "nameKo": "24시간 완탕면·죽 전문점",
+      "nameEn": "24h Hong Kong Wonton Noodle & Congee Block",
+      "category": "dining",
+      "style": "hk_diner_24h",
+      "interior": "noodle_shop",
+      "width": 7,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:dining",
+        "pack:m023_cn_tonglau_hk",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "홍콩",
+        "완탕면",
+        "국수",
+        "죽집",
+        "24시간",
+        "야식",
+        "noodle",
+        "congee",
+        "24h",
+        "wonton",
+        "hong-kong"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "cn_deck_conc_nw",
+          "n": "cn_deck_conc_n",
+          "ne": "cn_deck_conc_ne",
+          "w_edge": "cn_deck_conc_w",
+          "e_edge": "cn_deck_conc_e",
+          "sw": "cn_deck_conc_sw",
+          "s": "cn_deck_conc_s",
+          "se": "cn_deck_conc_se",
+          "center": [
+            "cn_deck_conc_cA",
+            "cn_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "cn_wall_tonglau_gf_l",
+          "mids": [
+            "cn_wall_tonglau_gf_m"
+          ],
+          "right": "cn_wall_tonglau_gf_r"
+        },
+        {
+          "part": "cn_prop_tank",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cn_prop_hvac",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cn_prop_hvac",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cn_sign_neon_hk_1x2",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cn_sign_neon_teal_1x2",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "m023_sign_canton_marquee_3x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cn_awning_red_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cn_door_shop_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cn_win_shop_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 6,
+          "y": 5
+        }
+      ],
+      "dualCells": 23,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m023_cn_tonglau_hk/assembled/m023_18_noodle_congee_24h.png"
+    },
+    {
+      "id": "m023_19_neon_karaoke_arcade",
+      "packId": "m023_cn_tonglau_hk",
+      "packCode": "m023",
+      "region": "cn",
+      "nameKo": "홍콩 네온 가라오케·오락실",
+      "nameEn": "Hong Kong Neon Karaoke & Arcade Tong-Lau",
+      "category": "entertainment",
+      "style": "hk_neon_karaoke",
+      "interior": "karaoke",
+      "width": 9,
+      "height": 11,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:entertainment",
+        "pack:m023_cn_tonglau_hk",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "홍콩",
+        "가라오케",
+        "노래방",
+        "오락실",
+        "아케이드",
+        "네온",
+        "karaoke",
+        "arcade",
+        "neon",
+        "hong-kong"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 9,
+          "left": "cn_wall_glass_l",
+          "mids": [
+            "cn_wall_glass_mA",
+            "cn_wall_glass_mB"
+          ],
+          "right": "cn_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "cn_wall_glass_l",
+          "mids": [
+            "cn_wall_glass_mA",
+            "cn_wall_glass_mB"
+          ],
+          "right": "cn_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "cn_wall_glass_l",
+          "mids": [
+            "cn_wall_glass_mA",
+            "cn_wall_glass_mB"
+          ],
+          "right": "cn_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "cn_wall_glass_l",
+          "mids": [
+            "cn_wall_glass_mA",
+            "cn_wall_glass_mB"
+          ],
+          "right": "cn_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 9,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 9,
+          "left": "cn_wall_xiaoqu_gf_l",
+          "mids": [
+            "cn_wall_xiaoqu_gf_m"
+          ],
+          "right": "cn_wall_xiaoqu_gf_r"
+        },
+        {
+          "part": "gl_prop_penthouse_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_cooling_tower_2x2",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_antenna",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "m023_sign_neon_hk_tall_1x3",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "m023_sign_neon_hk_tall_1x3",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cn_sign_neon_hk_1x2",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cn_sign_neon_teal_1x2",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "cn_sign_gold_red_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "m023_sign_canton_marquee_3x1",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "cn_sign_gold_red_2x1",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 0,
+          "y": 10
+        },
+        {
+          "part": "cn_door_shop_2x1",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "cn_win_shop_2x1",
+          "x": 3,
+          "y": 10
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 7,
+          "y": 10
+        },
+        {
+          "part": "cn_door_apt_1x1",
+          "x": 8,
+          "y": 10
+        }
+      ],
+      "dualCells": 56,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m023_cn_tonglau_hk/assembled/m023_19_neon_karaoke_arcade.png"
+    },
+    {
+      "id": "m023_20_hk_flagship_corner_arcade",
+      "packId": "m023_cn_tonglau_hk",
+      "packCode": "m023",
+      "region": "cn",
+      "nameKo": "홍콩 플래그십 코너 아케이드",
+      "nameEn": "Flagship Hong Kong Corner Arcade Emporium",
+      "category": "landmark",
+      "style": "hk_flagship_arcade",
+      "interior": "arcade_emporium",
+      "width": 11,
+      "height": 12,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 11,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 11,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:landmark",
+        "pack:m023_cn_tonglau_hk",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "홍콩",
+        "플래그십",
+        "코너아케이드",
+        "랜드마크",
+        "통라우",
+        "기루",
+        "네온",
+        "hong-kong",
+        "flagship",
+        "landmark",
+        "qilou",
+        "arcade"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 5,
+          "w": 11,
+          "h": 2,
+          "nw": "cn_deck_tile_nw",
+          "n": "cn_deck_tile_n",
+          "ne": "cn_deck_tile_ne",
+          "w_edge": "cn_deck_tile_w",
+          "e_edge": "cn_deck_tile_e",
+          "sw": "cn_deck_tile_sw",
+          "s": "cn_deck_tile_s",
+          "se": "cn_deck_tile_se",
+          "center": [
+            "cn_deck_tile_cA",
+            "cn_deck_tile_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 11,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 11,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 11,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 11,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 11,
+          "left": "cn_wall_tonglau_gf_l",
+          "mids": [
+            "cn_wall_tonglau_gf_m"
+          ],
+          "right": "cn_wall_tonglau_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "cn_deck_garden_nw",
+          "n": "cn_deck_garden_n",
+          "ne": "cn_deck_garden_ne",
+          "w_edge": "cn_deck_garden_w",
+          "e_edge": "cn_deck_garden_e",
+          "sw": "cn_deck_garden_sw",
+          "s": "cn_deck_garden_s",
+          "se": "cn_deck_garden_se",
+          "center": [
+            "cn_deck_garden_cA",
+            "cn_deck_garden_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 7,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 7,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 7,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 7,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 7,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "part": "cn_prop_pavilion_2x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cn_prop_tank",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_antenna",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "cn_prop_hvac",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "m023_prop_rooftop_shack_2x2",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cn_prop_solar_2x1",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cn_win_arched",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cn_win_arched",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cn_win_arched",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cn_win_arched",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cn_win_arched",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "m023_win_caged_balc_1x1",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "m023_sign_neon_hk_tall_1x3",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "m023_sign_neon_hk_tall_1x3",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "m023_sign_neon_hk_tall_1x3",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "m023_sign_neon_hk_tall_1x3",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "m023_sign_neon_pawn_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cn_awning_red_2x1",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "m023_sign_canton_marquee_3x1",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "cn_awning_teal_2x1",
+          "x": 8,
+          "y": 10
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 0,
+          "y": 11
+        },
+        {
+          "part": "m023_door_qilou_arch_2x1",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "cn_win_shop_2x1",
+          "x": 3,
+          "y": 11
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 5,
+          "y": 11
+        },
+        {
+          "part": "cn_win_shop_2x1",
+          "x": 6,
+          "y": 11
+        },
+        {
+          "part": "m023_door_qilou_arch_2x1",
+          "x": 8,
+          "y": 11
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 10,
+          "y": 11
+        }
+      ],
+      "dualCells": 60,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m023_cn_tonglau_hk/assembled/m023_20_hk_flagship_corner_arcade.png"
+    }
+  ]
+}

@@ -1,0 +1,5134 @@
+{
+  "packId": "m064_kp_state_shops",
+  "packCode": "m064",
+  "region": "kp",
+  "title": "북한 국영백화점·기와식당·상점 20종",
+  "count": 20,
+  "uniqueTilesInPack": 135,
+  "buildings": [
+    {
+      "id": "m064_okryugwan_noodle_pavilion",
+      "packId": "m064_kp_state_shops",
+      "packCode": "m064",
+      "region": "kp",
+      "nameKo": "옥류관풍 강변 청기와 대형 냉면관",
+      "nameEn": "Okryugwan-Style Riverside Green-Giwa Grand Noodle Pavilion",
+      "category": "restaurant",
+      "style": "kp-giwa-pavilion",
+      "interior": "noodle_hall",
+      "width": 14,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 11,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:restaurant",
+        "pack:m064_kp_state_shops",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "옥류관",
+        "냉면관",
+        "청기와",
+        "강변식당",
+        "평양냉면",
+        "대형식당",
+        "okryugwan",
+        "noodle-pavilion",
+        "green-giwa",
+        "riverside",
+        "restaurant"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 0,
+          "w": 8,
+          "left": "kp_roof_green_ridge_l",
+          "mids": [
+            "kp_roof_green_ridge_m"
+          ],
+          "right": "kp_roof_green_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 1,
+          "w": 8,
+          "left": "kp_roof_green_slope_l",
+          "mids": [
+            "kp_roof_green_slope_mA",
+            "kp_roof_green_slope_mB"
+          ],
+          "right": "kp_roof_green_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 8,
+          "left": "kp_roof_green_eave_l",
+          "mids": [
+            "kp_roof_green_eave_m"
+          ],
+          "right": "kp_roof_green_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 8,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 8,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 8,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 8,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 8,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
+          "w": 8,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 9,
+          "w": 8,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "left": "kp_roof_green_ridge_l",
+          "mids": [
+            "kp_roof_green_ridge_m"
+          ],
+          "right": "kp_roof_green_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "left": "kp_roof_green_eave_l",
+          "mids": [
+            "kp_roof_green_eave_m"
+          ],
+          "right": "kp_roof_green_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 3,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 3,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 2,
+          "w": 3,
+          "left": "kp_roof_green_ridge_l",
+          "mids": [
+            "kp_roof_green_ridge_m"
+          ],
+          "right": "kp_roof_green_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 3,
+          "w": 3,
+          "left": "kp_roof_green_eave_l",
+          "mids": [
+            "kp_roof_green_eave_m"
+          ],
+          "right": "kp_roof_green_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 4,
+          "w": 3,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 5,
+          "w": 3,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 6,
+          "w": 3,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 7,
+          "w": 3,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 8,
+          "w": 3,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 9,
+          "w": 3,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "part": "m064_win_dept_display_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m064_win_dept_display_2x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 12,
+          "y": 7
+        },
+        {
+          "part": "m064_sign_dept_plaque_2x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "m064_door_giwa_portal_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "m064_door_giwa_portal_2x1",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "m064_door_giwa_portal_2x1",
+          "x": 11,
+          "y": 9
+        }
+      ],
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_okryugwan_noodle_pavilion.png"
+    },
+    {
+      "id": "m064_pyongyang_no1_dept_store",
+      "packId": "m064_kp_state_shops",
+      "packCode": "m064",
+      "region": "kp",
+      "nameKo": "평양 제1국영백화점풍 대형 상업청사",
+      "nameEn": "Pyongyang No.1 Style State Department Store",
+      "category": "commercial",
+      "style": "kp-monumental-dept",
+      "interior": "department_store",
+      "width": 14,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 11,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m064_kp_state_shops",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "국영백화점",
+        "제1백화점",
+        "백화점",
+        "상업",
+        "시계탑",
+        "department-store",
+        "state-store",
+        "commercial"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 0,
+          "w": 6,
+          "h": 3,
+          "nw": "kp_deck_cream_nw",
+          "n": "kp_deck_cream_n",
+          "ne": "kp_deck_cream_ne",
+          "w_edge": "kp_deck_cream_w",
+          "e_edge": "kp_deck_cream_e",
+          "sw": "kp_deck_cream_sw",
+          "s": "kp_deck_cream_s",
+          "se": "kp_deck_cream_se",
+          "center": [
+            "kp_deck_cream_cA",
+            "kp_deck_cream_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
+          "w": 6,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "nw": "kp_deck_teal_nw",
+          "n": "kp_deck_teal_n",
+          "ne": "kp_deck_teal_ne",
+          "w_edge": "kp_deck_teal_w",
+          "e_edge": "kp_deck_teal_e",
+          "sw": "kp_deck_teal_sw",
+          "s": "kp_deck_teal_s",
+          "se": "kp_deck_teal_se",
+          "center": [
+            "kp_deck_teal_cA",
+            "kp_deck_teal_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
+          "left": "kp_wall_mint_gf_l",
+          "mids": [
+            "kp_wall_mint_gf_m"
+          ],
+          "right": "kp_wall_mint_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 10,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "nw": "kp_deck_teal_nw",
+          "n": "kp_deck_teal_n",
+          "ne": "kp_deck_teal_ne",
+          "w_edge": "kp_deck_teal_w",
+          "e_edge": "kp_deck_teal_e",
+          "sw": "kp_deck_teal_sw",
+          "s": "kp_deck_teal_s",
+          "se": "kp_deck_teal_se",
+          "center": [
+            "kp_deck_teal_cA",
+            "kp_deck_teal_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 4,
+          "w": 4,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 5,
+          "w": 4,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 6,
+          "w": 4,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 7,
+          "w": 4,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 8,
+          "w": 4,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 9,
+          "w": 4,
+          "left": "kp_wall_mint_gf_l",
+          "mids": [
+            "kp_wall_mint_gf_m"
+          ],
+          "right": "kp_wall_mint_gf_r"
+        },
+        {
+          "part": "m064_prop_dept_clock_2x2",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 11,
+          "y": 2
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "part": "kp_prop_mosaic_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "m064_win_dept_display_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m064_win_dept_display_2x1",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "m064_sign_dept_plaque_2x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "m064_awning_state_shop_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "m064_awning_state_shop_2x1",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "kp_door_shop_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "kp_door_colonnade_2x1",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "kp_door_shop_2x1",
+          "x": 11,
+          "y": 9
+        }
+      ],
+      "dualCells": 36,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_pyongyang_no1_dept_store.png"
+    },
+    {
+      "id": "m064_neighborhood_state_grocery",
+      "packId": "m064_kp_state_shops",
+      "packCode": "m064",
+      "region": "kp",
+      "nameKo": "동네 민트 국영식료품상점",
+      "nameEn": "Neighborhood State Grocery Store",
+      "category": "commercial",
+      "style": "kp-neighborhood-shop",
+      "interior": "grocery",
+      "width": 7,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m064_kp_state_shops",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "식료품점",
+        "국영상점",
+        "동네상점",
+        "민트",
+        "grocery",
+        "state-shop",
+        "neighborhood",
+        "mint"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "kp_deck_teal_nw",
+          "n": "kp_deck_teal_n",
+          "ne": "kp_deck_teal_ne",
+          "w_edge": "kp_deck_teal_w",
+          "e_edge": "kp_deck_teal_e",
+          "sw": "kp_deck_teal_sw",
+          "s": "kp_deck_teal_s",
+          "se": "kp_deck_teal_se",
+          "center": [
+            "kp_deck_teal_cA",
+            "kp_deck_teal_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "kp_wall_mint_gf_l",
+          "mids": [
+            "kp_wall_mint_gf_m"
+          ],
+          "right": "kp_wall_mint_gf_r"
+        },
+        {
+          "part": "kp_prop_hvac",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kp_sign_shop_blue_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m064_awning_state_shop_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m064_awning_state_shop_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "kp_door_shop_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m064_win_dept_display_2x1",
+          "x": 4,
+          "y": 5
+        }
+      ],
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_neighborhood_state_grocery.png"
+    },
+    {
+      "id": "m064_provincial_general_store",
+      "packId": "m064_kp_state_shops",
+      "packCode": "m064",
+      "region": "kp",
+      "nameKo": "지방 슬레이트 지붕 종합상점",
+      "nameEn": "Provincial General Store",
+      "category": "commercial",
+      "style": "kp-provincial-shop",
+      "interior": "general_store",
+      "width": 9,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m064_kp_state_shops",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "종합상점",
+        "지방상점",
+        "국영상점",
+        "슬레이트",
+        "general-store",
+        "provincial",
+        "shop"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "left": "kp_roof_slate_ridge_l",
+          "mids": [
+            "kp_roof_slate_ridge_m"
+          ],
+          "right": "kp_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 9,
+          "left": "kp_roof_slate_eave_l",
+          "mids": [
+            "kp_roof_slate_eave_m"
+          ],
+          "right": "kp_roof_slate_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 9,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "kp_wall_rural_gf_l",
+          "mids": [
+            "kp_wall_rural_gf_m"
+          ],
+          "right": "kp_wall_rural_gf_r"
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "kp_sign_civic_red_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "kp_awning_teal_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kp_awning_teal_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "kp_win_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "kp_door_shop_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "kp_win_shop_2x1",
+          "x": 6,
+          "y": 6
+        }
+      ],
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_provincial_general_store.png"
+    },
+    {
+      "id": "m064_soft_drink_icecream_pavilion",
+      "packId": "m064_kp_state_shops",
+      "packCode": "m064",
+      "region": "kp",
+      "nameKo": "청량음료·에스키모 청기와 정자매점",
+      "nameEn": "Soft-Drink & Ice-Cream Pavilion",
+      "category": "cafe",
+      "style": "kp-pastel-pavilion",
+      "interior": "ice_cream_shop",
+      "width": 7,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:cafe",
+        "pack:m064_kp_state_shops",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "청량음료",
+        "아이스크림",
+        "에스키모",
+        "매점",
+        "정자",
+        "청기와",
+        "soft-drink",
+        "ice-cream",
+        "pavilion",
+        "cafe"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "kp_roof_green_ridge_l",
+          "mids": [
+            "kp_roof_green_ridge_m"
+          ],
+          "right": "kp_roof_green_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "kp_roof_green_eave_l",
+          "mids": [
+            "kp_roof_green_eave_m"
+          ],
+          "right": "kp_roof_green_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "kp_wall_coral_gf_l",
+          "mids": [
+            "kp_wall_coral_gf_m"
+          ],
+          "right": "kp_wall_coral_gf_r"
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m064_sign_dept_plaque_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m064_awning_state_shop_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kp_awning_red_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "kp_door_shop_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m064_win_dept_display_2x1",
+          "x": 4,
+          "y": 5
+        }
+      ],
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_soft_drink_icecream_pavilion.png"
+    },
+    {
+      "id": "m064_retro_barbershop_bathhouse",
+      "packId": "m064_kp_state_shops",
+      "packCode": "m064",
+      "region": "kp",
+      "nameKo": "복고 국영 이발소·대중목욕탕",
+      "nameEn": "Retro State Barbershop & Bathhouse",
+      "category": "service",
+      "style": "kp-pastel-service",
+      "interior": "bathhouse",
+      "width": 10,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:service",
+        "pack:m064_kp_state_shops",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "이발소",
+        "목욕탕",
+        "편의봉사",
+        "복고",
+        "민트",
+        "굴뚝",
+        "barbershop",
+        "bathhouse",
+        "retro",
+        "service"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "kp_deck_conc_nw",
+          "n": "kp_deck_conc_n",
+          "ne": "kp_deck_conc_ne",
+          "w_edge": "kp_deck_conc_w",
+          "e_edge": "kp_deck_conc_e",
+          "sw": "kp_deck_conc_sw",
+          "s": "kp_deck_conc_s",
+          "se": "kp_deck_conc_se",
+          "center": [
+            "kp_deck_conc_cA",
+            "kp_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "kp_wall_panel_gf_l",
+          "mids": [
+            "kp_wall_panel_gf_m"
+          ],
+          "right": "kp_wall_panel_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 1,
+          "w": 6,
+          "h": 2,
+          "nw": "kp_deck_teal_nw",
+          "n": "kp_deck_teal_n",
+          "ne": "kp_deck_teal_ne",
+          "w_edge": "kp_deck_teal_w",
+          "e_edge": "kp_deck_teal_e",
+          "sw": "kp_deck_teal_sw",
+          "s": "kp_deck_teal_s",
+          "se": "kp_deck_teal_se",
+          "center": [
+            "kp_deck_teal_cA",
+            "kp_deck_teal_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 6,
+          "left": "kp_wall_mint_gf_l",
+          "mids": [
+            "kp_wall_mint_gf_m"
+          ],
+          "right": "kp_wall_mint_gf_r"
+        },
+        {
+          "part": "kp_prop_chimney",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_tank",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_solar_2x1",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "kp_sign_shop_blue_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m064_sign_dept_plaque_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "kp_awning_teal_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "kp_door_apt_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "kp_door_shop_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 8,
+          "y": 7
+        }
+      ],
+      "dualCells": 21,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_retro_barbershop_bathhouse.png"
+    },
+    {
+      "id": "m064_foreign_language_bookshop",
+      "packId": "m064_kp_state_shops",
+      "packCode": "m064",
+      "region": "kp",
+      "nameKo": "외국문도서 서점",
+      "nameEn": "Foreign-Language Bookshop",
+      "category": "commercial",
+      "style": "kp-civic-retail",
+      "interior": "bookstore",
+      "width": 8,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m064_kp_state_shops",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "서점",
+        "외국문서점",
+        "책방",
+        "도서",
+        "국영서점",
+        "bookshop",
+        "bookstore",
+        "library-shop"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 2,
+          "nw": "kp_deck_cream_nw",
+          "n": "kp_deck_cream_n",
+          "ne": "kp_deck_cream_ne",
+          "w_edge": "kp_deck_cream_w",
+          "e_edge": "kp_deck_cream_e",
+          "sw": "kp_deck_cream_sw",
+          "s": "kp_deck_cream_s",
+          "se": "kp_deck_cream_se",
+          "center": [
+            "kp_deck_cream_cA",
+            "kp_deck_cream_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "kp_sign_shop_blue_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "m064_win_dept_display_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "kp_door_colonnade_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "m064_win_dept_display_2x1",
+          "x": 5,
+          "y": 7
+        }
+      ],
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_foreign_language_bookshop.png"
+    },
+    {
+      "id": "m064_bakery_confectionery_hall",
+      "packId": "m064_kp_state_shops",
+      "packCode": "m064",
+      "region": "kp",
+      "nameKo": "제과·빵집 과자매대 상점",
+      "nameEn": "Bakery & Confectionery Hall",
+      "category": "cafe",
+      "style": "kp-pastel-bakery",
+      "interior": "bakery",
+      "width": 9,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:cafe",
+        "pack:m064_kp_state_shops",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "제과점",
+        "빵집",
+        "과자점",
+        "베이커리",
+        "기와",
+        "bakery",
+        "confectionery",
+        "pastry",
+        "cafe"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "left": "kp_roof_giwa_ridge_l",
+          "mids": [
+            "kp_roof_giwa_ridge_m"
+          ],
+          "right": "kp_roof_giwa_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 9,
+          "left": "kp_roof_giwa_eave_l",
+          "mids": [
+            "kp_roof_giwa_eave_m"
+          ],
+          "right": "kp_roof_giwa_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 9,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m064_sign_dept_plaque_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "kp_awning_red_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m064_awning_state_shop_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "kp_awning_red_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "kp_door_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m064_win_dept_display_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "kp_win_shop_2x1",
+          "x": 6,
+          "y": 6
+        }
+      ],
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_bakery_confectionery_hall.png"
+    },
+    {
+      "id": "m064_tailoring_sewing_house",
+      "packId": "m064_kp_state_shops",
+      "packCode": "m064",
+      "region": "kp",
+      "nameKo": "피복·양복 재봉편의봉사소",
+      "nameEn": "Tailoring & Sewing Service House",
+      "category": "service",
+      "style": "kp-neighborhood-shop",
+      "interior": "tailor_shop",
+      "width": 6,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:service",
+        "pack:m064_kp_state_shops",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "양복점",
+        "재봉소",
+        "피복상점",
+        "편의봉사",
+        "수선",
+        "tailor",
+        "sewing",
+        "atelier",
+        "service"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "kp_deck_teal_nw",
+          "n": "kp_deck_teal_n",
+          "ne": "kp_deck_teal_ne",
+          "w_edge": "kp_deck_teal_w",
+          "e_edge": "kp_deck_teal_e",
+          "sw": "kp_deck_teal_sw",
+          "s": "kp_deck_teal_s",
+          "se": "kp_deck_teal_se",
+          "center": [
+            "kp_deck_teal_cA",
+            "kp_deck_teal_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "kp_wall_mint_gf_l",
+          "mids": [
+            "kp_wall_mint_gf_m"
+          ],
+          "right": "kp_wall_mint_gf_r"
+        },
+        {
+          "part": "kp_prop_hvac",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m064_sign_dept_plaque_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "m064_awning_state_shop_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kp_door_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m064_win_dept_display_2x1",
+          "x": 3,
+          "y": 6
+        }
+      ],
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_tailoring_sewing_house.png"
+    },
+    {
+      "id": "m064_watch_radio_repair_shop",
+      "packId": "m064_kp_state_shops",
+      "packCode": "m064",
+      "region": "kp",
+      "nameKo": "시계·라디오 수리공작소",
+      "nameEn": "Watch & Radio Repair Shop",
+      "category": "service",
+      "style": "kp-retro-workshop",
+      "interior": "repair_shop",
+      "width": 6,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:service",
+        "pack:m064_kp_state_shops",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "시계수리",
+        "라디오수리",
+        "수리점",
+        "전파사",
+        "수공업",
+        "watch-repair",
+        "radio-repair",
+        "workshop"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "kp_deck_conc_nw",
+          "n": "kp_deck_conc_n",
+          "ne": "kp_deck_conc_ne",
+          "w_edge": "kp_deck_conc_w",
+          "e_edge": "kp_deck_conc_e",
+          "sw": "kp_deck_conc_sw",
+          "s": "kp_deck_conc_s",
+          "se": "kp_deck_conc_se",
+          "center": [
+            "kp_deck_conc_cA",
+            "kp_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "part": "kp_prop_antenna",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_antenna",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "kp_sign_shop_blue_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "kp_door_shop_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kp_win_shop_2x1",
+          "x": 3,
+          "y": 5
+        }
+      ],
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_watch_radio_repair_shop.png"
+    },
+    {
+      "id": "m064_photo_portrait_studio",
+      "packId": "m064_kp_state_shops",
+      "packCode": "m064",
+      "region": "kp",
+      "nameKo": "기념사진관·아틀리에",
+      "nameEn": "Photo & Portrait Studio Shop",
+      "category": "service",
+      "style": "kp-pastel-service",
+      "interior": "photo_studio",
+      "width": 7,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:service",
+        "pack:m064_kp_state_shops",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "사진관",
+        "스튜디오",
+        "촬영소",
+        "코랄",
+        "천창",
+        "photo-studio",
+        "atelier",
+        "service"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "kp_deck_cream_nw",
+          "n": "kp_deck_cream_n",
+          "ne": "kp_deck_cream_ne",
+          "w_edge": "kp_deck_cream_w",
+          "e_edge": "kp_deck_cream_e",
+          "sw": "kp_deck_cream_sw",
+          "s": "kp_deck_cream_s",
+          "se": "kp_deck_cream_se",
+          "center": [
+            "kp_deck_cream_cA",
+            "kp_deck_cream_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "kp_wall_coral_gf_l",
+          "mids": [
+            "kp_wall_coral_gf_m"
+          ],
+          "right": "kp_wall_coral_gf_r"
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m064_sign_dept_plaque_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "m064_awning_state_shop_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "kp_door_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m064_win_dept_display_2x1",
+          "x": 4,
+          "y": 6
+        }
+      ],
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_photo_portrait_studio.png"
+    },
+    {
+      "id": "m064_tea_coffee_lounge",
+      "packId": "m064_kp_state_shops",
+      "packCode": "m064",
+      "region": "kp",
+      "nameKo": "청기와 찻집·다방 라운지관",
+      "nameEn": "Tea & Coffee Lounge Hall",
+      "category": "cafe",
+      "style": "kp-giwa-lounge",
+      "interior": "teahouse",
+      "width": 10,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:cafe",
+        "pack:m064_kp_state_shops",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "찻집",
+        "다방",
+        "커피숍",
+        "라운지",
+        "청기와",
+        "정자",
+        "teahouse",
+        "coffee-lounge",
+        "cafe",
+        "giwa"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "kp_deck_cream_nw",
+          "n": "kp_deck_cream_n",
+          "ne": "kp_deck_cream_ne",
+          "w_edge": "kp_deck_cream_w",
+          "e_edge": "kp_deck_cream_e",
+          "sw": "kp_deck_cream_sw",
+          "s": "kp_deck_cream_s",
+          "se": "kp_deck_cream_se",
+          "center": [
+            "kp_deck_cream_cA",
+            "kp_deck_cream_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 4,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 4,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 4,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 4,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 4,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 3,
+          "left": "kp_roof_green_ridge_l",
+          "mids": [
+            "kp_roof_green_ridge_m"
+          ],
+          "right": "kp_roof_green_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "left": "kp_roof_green_eave_l",
+          "mids": [
+            "kp_roof_green_eave_m"
+          ],
+          "right": "kp_roof_green_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "kp_wall_mint_gf_l",
+          "mids": [
+            "kp_wall_mint_gf_m"
+          ],
+          "right": "kp_wall_mint_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 1,
+          "w": 3,
+          "left": "kp_roof_green_ridge_l",
+          "mids": [
+            "kp_roof_green_ridge_m"
+          ],
+          "right": "kp_roof_green_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 2,
+          "w": 3,
+          "left": "kp_roof_green_eave_l",
+          "mids": [
+            "kp_roof_green_eave_m"
+          ],
+          "right": "kp_roof_green_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 3,
+          "w": 3,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 3,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 3,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 3,
+          "left": "kp_wall_mint_gf_l",
+          "mids": [
+            "kp_wall_mint_gf_m"
+          ],
+          "right": "kp_wall_mint_gf_r"
+        },
+        {
+          "part": "m064_prop_giwa_pavilion_2x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "m064_sign_dept_plaque_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m064_awning_state_shop_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m064_awning_state_shop_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "kp_win_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m064_door_giwa_portal_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "kp_win_shop_2x1",
+          "x": 7,
+          "y": 6
+        }
+      ],
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_tea_coffee_lounge.png"
+    },
+    {
+      "id": "m064_seafood_riverfish_restaurant",
+      "packId": "m064_kp_state_shops",
+      "packCode": "m064",
+      "region": "kp",
+      "nameKo": "대동강풍 수산물·민물어탕 식당",
+      "nameEn": "Seafood & River-Fish Restaurant",
+      "category": "restaurant",
+      "style": "kp-giwa-pavilion",
+      "interior": "seafood_restaurant",
+      "width": 11,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:restaurant",
+        "pack:m064_kp_state_shops",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "수산물식당",
+        "민물어탕",
+        "강변식당",
+        "기와식당",
+        "해산물",
+        "seafood",
+        "river-fish",
+        "restaurant",
+        "giwa"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 11,
+          "left": "kp_roof_giwa_ridge_l",
+          "mids": [
+            "kp_roof_giwa_ridge_m"
+          ],
+          "right": "kp_roof_giwa_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 11,
+          "left": "kp_roof_giwa_slope_l",
+          "mids": [
+            "kp_roof_giwa_slope_mA",
+            "kp_roof_giwa_slope_mB"
+          ],
+          "right": "kp_roof_giwa_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 11,
+          "left": "kp_roof_giwa_eave_l",
+          "mids": [
+            "kp_roof_giwa_eave_m"
+          ],
+          "right": "kp_roof_giwa_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 11,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 11,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 11,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 11,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 11,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "m064_sign_dept_plaque_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "kp_awning_teal_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "kp_awning_teal_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "m064_door_giwa_portal_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "m064_win_dept_display_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "m064_door_giwa_portal_2x1",
+          "x": 7,
+          "y": 7
+        }
+      ],
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_seafood_riverfish_restaurant.png"
+    },
+    {
+      "id": "m064_traditional_eave_banquet_hall",
+      "packId": "m064_kp_state_shops",
+      "packCode": "m064",
+      "region": "kp",
+      "nameKo": "전통 처마 청기와 연회관",
+      "nameEn": "Traditional-Eave Banquet Hall",
+      "category": "restaurant",
+      "style": "kp-giwa-pavilion",
+      "interior": "banquet_hall",
+      "width": 13,
+      "height": 9,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:restaurant",
+        "pack:m064_kp_state_shops",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "연회관",
+        "전통처마",
+        "기와",
+        "대형식당",
+        "연회장",
+        "banquet-hall",
+        "traditional-eave",
+        "giwa",
+        "restaurant"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "kp_deck_cream_nw",
+          "n": "kp_deck_cream_n",
+          "ne": "kp_deck_cream_ne",
+          "w_edge": "kp_deck_cream_w",
+          "e_edge": "kp_deck_cream_e",
+          "sw": "kp_deck_cream_sw",
+          "s": "kp_deck_cream_s",
+          "se": "kp_deck_cream_se",
+          "center": [
+            "kp_deck_cream_cA",
+            "kp_deck_cream_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 7,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 7,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 7,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 7,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 7,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 7,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
+          "w": 7,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "left": "kp_roof_giwa_ridge_l",
+          "mids": [
+            "kp_roof_giwa_ridge_m"
+          ],
+          "right": "kp_roof_giwa_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "left": "kp_roof_giwa_eave_l",
+          "mids": [
+            "kp_roof_giwa_eave_m"
+          ],
+          "right": "kp_roof_giwa_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 3,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 2,
+          "w": 3,
+          "left": "kp_roof_giwa_ridge_l",
+          "mids": [
+            "kp_roof_giwa_ridge_m"
+          ],
+          "right": "kp_roof_giwa_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 3,
+          "w": 3,
+          "left": "kp_roof_giwa_eave_l",
+          "mids": [
+            "kp_roof_giwa_eave_m"
+          ],
+          "right": "kp_roof_giwa_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 4,
+          "w": 3,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 5,
+          "w": 3,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 6,
+          "w": 3,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 7,
+          "w": 3,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 8,
+          "w": 3,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "part": "m064_prop_giwa_pavilion_2x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "kp_prop_mosaic_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "m064_sign_dept_plaque_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "kp_win_shop_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "m064_door_giwa_portal_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "kp_win_shop_2x1",
+          "x": 10,
+          "y": 8
+        }
+      ],
+      "dualCells": 23,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_traditional_eave_banquet_hall.png"
+    },
+    {
+      "id": "m064_corner_convenience_center",
+      "packId": "m064_kp_state_shops",
+      "packCode": "m064",
+      "region": "kp",
+      "nameKo": "모퉁이 편의봉사 매점센터",
+      "nameEn": "Corner Convenience Service Center",
+      "category": "commercial",
+      "style": "kp-neighborhood-shop",
+      "interior": "convenience_store",
+      "width": 8,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m064_kp_state_shops",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "편의봉사",
+        "모퉁이상점",
+        "매점",
+        "생활편의",
+        "corner-shop",
+        "convenience",
+        "service-center"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "kp_deck_teal_nw",
+          "n": "kp_deck_teal_n",
+          "ne": "kp_deck_teal_ne",
+          "w_edge": "kp_deck_teal_w",
+          "e_edge": "kp_deck_teal_e",
+          "sw": "kp_deck_teal_sw",
+          "s": "kp_deck_teal_s",
+          "se": "kp_deck_teal_se",
+          "center": [
+            "kp_deck_teal_cA",
+            "kp_deck_teal_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "kp_wall_mint_gf_l",
+          "mids": [
+            "kp_wall_mint_gf_m"
+          ],
+          "right": "kp_wall_mint_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "nw": "kp_deck_cream_nw",
+          "n": "kp_deck_cream_n",
+          "ne": "kp_deck_cream_ne",
+          "w_edge": "kp_deck_cream_w",
+          "e_edge": "kp_deck_cream_e",
+          "sw": "kp_deck_cream_sw",
+          "s": "kp_deck_cream_s",
+          "se": "kp_deck_cream_se",
+          "center": [
+            "kp_deck_cream_cA",
+            "kp_deck_cream_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 3,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 3,
+          "left": "kp_wall_coral_gf_l",
+          "mids": [
+            "kp_wall_coral_gf_m"
+          ],
+          "right": "kp_wall_coral_gf_r"
+        },
+        {
+          "part": "kp_prop_solar_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m064_awning_state_shop_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kp_awning_red_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "kp_door_shop_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "kp_door_rural_1x1",
+          "x": 6,
+          "y": 5
+        }
+      ],
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_corner_convenience_center.png"
+    },
+    {
+      "id": "m064_textile_fabric_emporium",
+      "packId": "m064_kp_state_shops",
+      "packCode": "m064",
+      "region": "kp",
+      "nameKo": "비단·직물 포목 국영백화관",
+      "nameEn": "Textile & Fabric Emporium",
+      "category": "commercial",
+      "style": "kp-monumental-dept",
+      "interior": "department_store",
+      "width": 10,
+      "height": 9,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "pack:m064_kp_state_shops",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "직물",
+        "포목점",
+        "비단",
+        "국영백화점",
+        "코랄",
+        "textile",
+        "fabric",
+        "emporium",
+        "department-store"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "h": 3,
+          "nw": "kp_deck_cream_nw",
+          "n": "kp_deck_cream_n",
+          "ne": "kp_deck_cream_ne",
+          "w_edge": "kp_deck_cream_w",
+          "e_edge": "kp_deck_cream_e",
+          "sw": "kp_deck_cream_sw",
+          "s": "kp_deck_cream_s",
+          "se": "kp_deck_cream_se",
+          "center": [
+            "kp_deck_cream_cA",
+            "kp_deck_cream_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "part": "m064_prop_dept_clock_2x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_hvac",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "kp_prop_hvac",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "m064_win_dept_display_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m064_sign_dept_plaque_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m064_win_dept_display_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "kp_awning_red_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "kp_awning_red_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "m064_win_dept_display_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "kp_door_colonnade_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "m064_win_dept_display_2x1",
+          "x": 7,
+          "y": 8
+        }
+      ],
+      "dualCells": 26,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_textile_fabric_emporium.png"
+    },
+    {
+      "id": "m064_bicycle_hardware_store",
+      "packId": "m064_kp_state_shops",
+      "packCode": "m064",
+      "region": "kp",
+      "nameKo": "자전거·철물 공구상점",
+      "nameEn": "Bicycle & Hardware Store",
+      "category": "commercial",
+      "style": "kp-provincial-shop",
+      "interior": "hardware_store",
+      "width": 8,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m064_kp_state_shops",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "자전거점",
+        "철물점",
+        "공구상점",
+        "수리",
+        "슬레이트",
+        "bicycle",
+        "hardware",
+        "store",
+        "workshop"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "kp_roof_slate_ridge_l",
+          "mids": [
+            "kp_roof_slate_ridge_m"
+          ],
+          "right": "kp_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "kp_roof_slate_eave_l",
+          "mids": [
+            "kp_roof_slate_eave_m"
+          ],
+          "right": "kp_roof_slate_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "kp_wall_panel_gf_l",
+          "mids": [
+            "kp_wall_panel_gf_m"
+          ],
+          "right": "kp_wall_panel_gf_r"
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kp_sign_shop_blue_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "kp_awning_teal_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kp_door_shop_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 5,
+          "y": 5
+        }
+      ],
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_bicycle_hardware_store.png"
+    },
+    {
+      "id": "m064_pharmacy_herbal_shop",
+      "packId": "m064_kp_state_shops",
+      "packCode": "m064",
+      "region": "kp",
+      "nameKo": "고려약·국영약국",
+      "nameEn": "Pharmacy & Herbal Shop",
+      "category": "medical",
+      "style": "kp-neighborhood-shop",
+      "interior": "pharmacy",
+      "width": 5,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:medical",
+        "pack:m064_kp_state_shops",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "약국",
+        "고려약",
+        "한약방",
+        "국영약국",
+        "청기와",
+        "pharmacy",
+        "herbal",
+        "medical",
+        "shop"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "kp_roof_green_ridge_l",
+          "mids": [
+            "kp_roof_green_ridge_m"
+          ],
+          "right": "kp_roof_green_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "kp_roof_green_eave_l",
+          "mids": [
+            "kp_roof_green_eave_m"
+          ],
+          "right": "kp_roof_green_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "kp_wall_rural_gf_l",
+          "mids": [
+            "kp_wall_rural_gf_m"
+          ],
+          "right": "kp_wall_rural_gf_r"
+        },
+        {
+          "part": "gl_sign_hospital_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m064_awning_state_shop_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "kp_door_rural_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kp_win_shop_2x1",
+          "x": 2,
+          "y": 5
+        }
+      ],
+      "dualCells": 7,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_pharmacy_herbal_shop.png"
+    },
+    {
+      "id": "m064_covered_municipal_market",
+      "packId": "m064_kp_state_shops",
+      "packCode": "m064",
+      "region": "kp",
+      "nameKo": "지붕형 시립 종합시장관",
+      "nameEn": "Covered Municipal Market Hall",
+      "category": "commercial",
+      "style": "kp-market-hall",
+      "interior": "market_hall",
+      "width": 13,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 10,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m064_kp_state_shops",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "종합시장",
+        "시립시장",
+        "장마당",
+        "지붕시장",
+        "상가",
+        "market-hall",
+        "municipal-market",
+        "covered-market",
+        "bazaar"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "kp_deck_teal_nw",
+          "n": "kp_deck_teal_n",
+          "ne": "kp_deck_teal_ne",
+          "w_edge": "kp_deck_teal_w",
+          "e_edge": "kp_deck_teal_e",
+          "sw": "kp_deck_teal_sw",
+          "s": "kp_deck_teal_s",
+          "se": "kp_deck_teal_se",
+          "center": [
+            "kp_deck_teal_cA",
+            "kp_deck_teal_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 7,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 7,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 7,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 7,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 7,
+          "left": "kp_wall_panel_gf_l",
+          "mids": [
+            "kp_wall_panel_gf_m"
+          ],
+          "right": "kp_wall_panel_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 3,
+          "left": "kp_roof_slate_ridge_l",
+          "mids": [
+            "kp_roof_slate_ridge_m"
+          ],
+          "right": "kp_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "left": "kp_roof_slate_eave_l",
+          "mids": [
+            "kp_roof_slate_eave_m"
+          ],
+          "right": "kp_roof_slate_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "kp_wall_rural_gf_l",
+          "mids": [
+            "kp_wall_rural_gf_m"
+          ],
+          "right": "kp_wall_rural_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 1,
+          "w": 3,
+          "left": "kp_roof_slate_ridge_l",
+          "mids": [
+            "kp_roof_slate_ridge_m"
+          ],
+          "right": "kp_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 2,
+          "w": 3,
+          "left": "kp_roof_slate_eave_l",
+          "mids": [
+            "kp_roof_slate_eave_m"
+          ],
+          "right": "kp_roof_slate_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 3,
+          "w": 3,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 4,
+          "w": 3,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 5,
+          "w": 3,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 6,
+          "w": 3,
+          "left": "kp_wall_rural_gf_l",
+          "mids": [
+            "kp_wall_rural_gf_m"
+          ],
+          "right": "kp_wall_rural_gf_r"
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "kp_sign_civic_red_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "kp_awning_red_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m064_awning_state_shop_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "kp_awning_teal_2x1",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "kp_door_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "kp_door_colonnade_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "kp_win_shop_2x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "kp_door_shop_2x1",
+          "x": 10,
+          "y": 6
+        }
+      ],
+      "dualCells": 27,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_covered_municipal_market.png"
+    },
+    {
+      "id": "m064_grand_avenue_commercial_complex",
+      "packId": "m064_kp_state_shops",
+      "packCode": "m064",
+      "region": "kp",
+      "nameKo": "대로변 파스텔 상업복합청사",
+      "nameEn": "Grand Avenue Commercial Complex",
+      "category": "commercial",
+      "style": "kp-monumental-dept",
+      "interior": "shopping_mall",
+      "width": 14,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 11,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m064_kp_state_shops",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "상업복합청사",
+        "대로변상가",
+        "파스텔",
+        "평양대로",
+        "쇼핑센터",
+        "commercial-complex",
+        "grand-avenue",
+        "pastel"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "kp_deck_teal_nw",
+          "n": "kp_deck_teal_n",
+          "ne": "kp_deck_teal_ne",
+          "w_edge": "kp_deck_teal_w",
+          "e_edge": "kp_deck_teal_e",
+          "sw": "kp_deck_teal_sw",
+          "s": "kp_deck_teal_s",
+          "se": "kp_deck_teal_se",
+          "center": [
+            "kp_deck_teal_cA",
+            "kp_deck_teal_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 10,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "kp_deck_teal_nw",
+          "n": "kp_deck_teal_n",
+          "ne": "kp_deck_teal_ne",
+          "w_edge": "kp_deck_teal_w",
+          "e_edge": "kp_deck_teal_e",
+          "sw": "kp_deck_teal_sw",
+          "s": "kp_deck_teal_s",
+          "se": "kp_deck_teal_se",
+          "center": [
+            "kp_deck_teal_cA",
+            "kp_deck_teal_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 2,
+          "w": 4,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 3,
+          "w": 4,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 4,
+          "w": 4,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 5,
+          "w": 4,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 6,
+          "w": 4,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 7,
+          "w": 4,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 8,
+          "w": 4,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 9,
+          "w": 4,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 1,
+          "w": 6,
+          "h": 2,
+          "nw": "kp_deck_cream_nw",
+          "n": "kp_deck_cream_n",
+          "ne": "kp_deck_cream_ne",
+          "w_edge": "kp_deck_cream_w",
+          "e_edge": "kp_deck_cream_e",
+          "sw": "kp_deck_cream_sw",
+          "s": "kp_deck_cream_s",
+          "se": "kp_deck_cream_se",
+          "center": [
+            "kp_deck_cream_cA",
+            "kp_deck_cream_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
+          "w": 6,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "part": "kp_prop_penthouse_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m064_prop_dept_clock_2x2",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "kp_prop_penthouse_2x2",
+          "x": 11,
+          "y": 0
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 12,
+          "y": 3
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "part": "m064_win_dept_display_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "m064_win_dept_display_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "m064_sign_dept_plaque_2x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "kp_awning_teal_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "kp_awning_red_2x1",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "kp_door_shop_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "kp_door_colonnade_2x1",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "kp_door_shop_2x1",
+          "x": 11,
+          "y": 9
+        }
+      ],
+      "dualCells": 42,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_grand_avenue_commercial_complex.png"
+    }
+  ]
+}

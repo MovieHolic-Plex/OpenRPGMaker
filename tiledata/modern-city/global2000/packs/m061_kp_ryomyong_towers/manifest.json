@@ -1,0 +1,8723 @@
+{
+  "packId": "m061_kp_ryomyong_towers",
+  "packCode": "m061",
+  "region": "kp",
+  "title": "북한 평양 여명·미래거리 파스텔 타워 20종",
+  "count": 20,
+  "uniqueTilesInPack": 121,
+  "buildings": [
+    {
+      "id": "m061_mint_stepped_tower",
+      "packId": "m061_kp_ryomyong_towers",
+      "packCode": "m061",
+      "region": "kp",
+      "nameKo": "평양 여명거리 민트 단차 고층 타워",
+      "nameEn": "Iconic Mint-Green Stepped High-Rise Tower",
+      "category": "residential",
+      "style": "kp",
+      "interior": "apartment",
+      "width": 10,
+      "height": 13,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 12,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:residential",
+        "pack:m061_kp_ryomyong_towers",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "여명거리",
+        "민트타워",
+        "계단식고층",
+        "파스텔아파트",
+        "ryomyong",
+        "mint",
+        "stepped",
+        "highrise",
+        "tower"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "kp_deck_teal_nw",
+          "n": "kp_deck_teal_n",
+          "ne": "kp_deck_teal_ne",
+          "w_edge": "kp_deck_teal_w",
+          "center": [
+            "kp_deck_teal_cA",
+            "kp_deck_teal_cB"
+          ],
+          "e_edge": "kp_deck_teal_e",
+          "sw": "kp_deck_teal_sw",
+          "s": "kp_deck_teal_s",
+          "se": "kp_deck_teal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mB",
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mB",
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 4,
+          "w": 2,
+          "h": 2,
+          "nw": "kp_deck_teal_nw",
+          "n": "kp_deck_teal_n",
+          "ne": "kp_deck_teal_ne",
+          "w_edge": "kp_deck_teal_w",
+          "center": [
+            "kp_deck_teal_cA",
+            "kp_deck_teal_cB"
+          ],
+          "e_edge": "kp_deck_teal_e",
+          "sw": "kp_deck_teal_sw",
+          "s": "kp_deck_teal_s",
+          "se": "kp_deck_teal_se"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 8,
+          "y": 4,
+          "w": 2,
+          "h": 2,
+          "nw": "kp_deck_teal_nw",
+          "n": "kp_deck_teal_n",
+          "ne": "kp_deck_teal_ne",
+          "w_edge": "kp_deck_teal_w",
+          "center": [
+            "kp_deck_teal_cA",
+            "kp_deck_teal_cB"
+          ],
+          "e_edge": "kp_deck_teal_e",
+          "sw": "kp_deck_teal_sw",
+          "s": "kp_deck_teal_s",
+          "se": "kp_deck_teal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mB",
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 10,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mB",
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 10,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 10,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mB",
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 10,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "part": "kp_prop_spire_2x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_hvac",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_hvac",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_mosaic_2x1",
+          "x": 4,
+          "y": 11
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 7,
+          "y": 10
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 2,
+          "y": 11
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 7,
+          "y": 11
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 8,
+          "y": 11
+        },
+        {
+          "part": "kp_win_shop_2x1",
+          "x": 1,
+          "y": 12
+        },
+        {
+          "part": "kp_door_apt_2x1",
+          "x": 4,
+          "y": 12
+        },
+        {
+          "part": "kp_win_shop_2x1",
+          "x": 7,
+          "y": 12
+        }
+      ],
+      "dualCells": 64,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_mint_stepped_tower.png"
+    },
+    {
+      "id": "m061_salmon_coral_twin_wing",
+      "packId": "m061_kp_ryomyong_towers",
+      "packCode": "m061",
+      "region": "kp",
+      "nameKo": "살몬코랄 쌍익 고층 주거타워",
+      "nameEn": "Salmon-Coral Twin-Wing Residential Tower",
+      "category": "residential",
+      "style": "kp",
+      "interior": "apartment",
+      "width": 14,
+      "height": 12,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 11,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 11,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 10,
+          "y": 11,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m061_kp_ryomyong_towers",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "살몬코랄",
+        "쌍익타워",
+        "파스텔주거",
+        "salmon",
+        "coral",
+        "twin-wing",
+        "residential",
+        "tower"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "kp_deck_cream_nw",
+          "n": "kp_deck_cream_n",
+          "ne": "kp_deck_cream_ne",
+          "w_edge": "kp_deck_cream_w",
+          "center": [
+            "kp_deck_cream_cA",
+            "kp_deck_cream_cB"
+          ],
+          "e_edge": "kp_deck_cream_e",
+          "sw": "kp_deck_cream_sw",
+          "s": "kp_deck_cream_s",
+          "se": "kp_deck_cream_se"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 9,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "kp_deck_cream_nw",
+          "n": "kp_deck_cream_n",
+          "ne": "kp_deck_cream_ne",
+          "w_edge": "kp_deck_cream_w",
+          "center": [
+            "kp_deck_cream_cA",
+            "kp_deck_cream_cB"
+          ],
+          "e_edge": "kp_deck_cream_e",
+          "sw": "kp_deck_cream_sw",
+          "s": "kp_deck_cream_s",
+          "se": "kp_deck_cream_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mB",
+            "kp_wall_coral_mA"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mB",
+            "kp_wall_coral_mA"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mB",
+            "kp_wall_coral_mA"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 5,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mB",
+            "kp_wall_coral_mA"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 2,
+          "w": 5,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 3,
+          "w": 5,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mB",
+            "kp_wall_coral_mA"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 4,
+          "w": 5,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 5,
+          "w": 5,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mB",
+            "kp_wall_coral_mA"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 6,
+          "w": 5,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 7,
+          "w": 5,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mB",
+            "kp_wall_coral_mA"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 8,
+          "w": 5,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 9,
+          "w": 5,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mB",
+            "kp_wall_coral_mA"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 3,
+          "w": 4,
+          "h": 2,
+          "nw": "kp_deck_teal_nw",
+          "n": "kp_deck_teal_n",
+          "ne": "kp_deck_teal_ne",
+          "w_edge": "kp_deck_teal_w",
+          "center": [
+            "kp_deck_teal_cA",
+            "kp_deck_teal_cB"
+          ],
+          "e_edge": "kp_deck_teal_e",
+          "sw": "kp_deck_teal_sw",
+          "s": "kp_deck_teal_s",
+          "se": "kp_deck_teal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 4,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mB",
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 4,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 4,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mB",
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 4,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 9,
+          "w": 4,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mB",
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 14,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 14,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "part": "kp_prop_solar_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_hvac",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_hvac",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_solar_2x1",
+          "x": 11,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_penthouse_2x2",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m061_prop_geom_frieze_2x1",
+          "x": 6,
+          "y": 10
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 11,
+          "y": 2
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 11,
+          "y": 9
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 2,
+          "y": 10
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 3,
+          "y": 10
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 10,
+          "y": 10
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 11,
+          "y": 10
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 12,
+          "y": 10
+        },
+        {
+          "part": "kp_door_apt_2x1",
+          "x": 2,
+          "y": 11
+        },
+        {
+          "part": "kp_door_colonnade_2x1",
+          "x": 6,
+          "y": 11
+        },
+        {
+          "part": "kp_door_apt_2x1",
+          "x": 10,
+          "y": 11
+        }
+      ],
+      "dualCells": 82,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_salmon_coral_twin_wing.png"
+    },
+    {
+      "id": "m061_cream_teal_cylinder_slab",
+      "packId": "m061_kp_ryomyong_towers",
+      "packCode": "m061",
+      "region": "kp",
+      "nameKo": "미래과학자거리 크림·틸 원통형 단차 타워",
+      "nameEn": "Cream-and-Teal Tiered Cylinder-Inspired Slab",
+      "category": "residential",
+      "style": "kp",
+      "interior": "apartment",
+      "width": 11,
+      "height": 14,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 13,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 13,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:residential",
+        "pack:m061_kp_ryomyong_towers",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "미래과학자거리",
+        "은하타워풍",
+        "원통형단차",
+        "오비탈크라운",
+        "mirae",
+        "tiered",
+        "cream-teal",
+        "futurist"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 7,
+          "h": 3,
+          "nw": "kp_deck_teal_nw",
+          "n": "kp_deck_teal_n",
+          "ne": "kp_deck_teal_ne",
+          "w_edge": "kp_deck_teal_w",
+          "center": [
+            "kp_deck_teal_cA",
+            "kp_deck_teal_cB"
+          ],
+          "e_edge": "kp_deck_teal_e",
+          "sw": "kp_deck_teal_sw",
+          "s": "kp_deck_teal_s",
+          "se": "kp_deck_teal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 7,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mB",
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 7,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 7,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mB",
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 7,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 7,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mB",
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 6,
+          "w": 2,
+          "h": 2,
+          "nw": "kp_deck_cream_nw",
+          "n": "kp_deck_cream_n",
+          "ne": "kp_deck_cream_ne",
+          "w_edge": "kp_deck_cream_w",
+          "center": [
+            "kp_deck_cream_cA",
+            "kp_deck_cream_cB"
+          ],
+          "e_edge": "kp_deck_cream_e",
+          "sw": "kp_deck_cream_sw",
+          "s": "kp_deck_cream_s",
+          "se": "kp_deck_cream_se"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 9,
+          "y": 6,
+          "w": 2,
+          "h": 2,
+          "nw": "kp_deck_cream_nw",
+          "n": "kp_deck_cream_n",
+          "ne": "kp_deck_cream_ne",
+          "w_edge": "kp_deck_cream_w",
+          "center": [
+            "kp_deck_cream_cA",
+            "kp_deck_cream_cB"
+          ],
+          "e_edge": "kp_deck_cream_e",
+          "sw": "kp_deck_cream_sw",
+          "s": "kp_deck_cream_s",
+          "se": "kp_deck_cream_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 11,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 11,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mB",
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 11,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 11,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mB",
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 11,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
+          "w": 11,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "part": "m061_prop_ryomyong_crown_3x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_hvac",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "kp_prop_hvac",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "kp_prop_mosaic_2x1",
+          "x": 4,
+          "y": 12
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 2,
+          "y": 10
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 7,
+          "y": 10
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 9,
+          "y": 10
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 2,
+          "y": 11
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 5,
+          "y": 11
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 7,
+          "y": 11
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 9,
+          "y": 11
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 1,
+          "y": 12
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 2,
+          "y": 12
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 8,
+          "y": 12
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 9,
+          "y": 12
+        },
+        {
+          "part": "kp_door_apt_2x1",
+          "x": 2,
+          "y": 13
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 5,
+          "y": 13
+        },
+        {
+          "part": "kp_door_apt_2x1",
+          "x": 7,
+          "y": 13
+        }
+      ],
+      "dualCells": 72,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_cream_teal_cylinder_slab.png"
+    },
+    {
+      "id": "m061_mint_white_striped_tower",
+      "packId": "m061_kp_ryomyong_towers",
+      "packCode": "m061",
+      "region": "kp",
+      "nameKo": "민트·화이트 수평줄무늬 아파트 타워",
+      "nameEn": "Pastel Mint/White Striped Apartment Tower",
+      "category": "residential",
+      "style": "kp",
+      "interior": "apartment",
+      "width": 9,
+      "height": 13,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 12,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:residential",
+        "pack:m061_kp_ryomyong_towers",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "스트라이프",
+        "민트화이트",
+        "파스텔고층",
+        "여명거리",
+        "striped",
+        "mint-white",
+        "pastel",
+        "apartment"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "h": 2,
+          "nw": "kp_deck_teal_nw",
+          "n": "kp_deck_teal_n",
+          "ne": "kp_deck_teal_ne",
+          "w_edge": "kp_deck_teal_w",
+          "center": [
+            "kp_deck_teal_cA",
+            "kp_deck_teal_cB"
+          ],
+          "e_edge": "kp_deck_teal_e",
+          "sw": "kp_deck_teal_sw",
+          "s": "kp_deck_teal_s",
+          "se": "kp_deck_teal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 9,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mB",
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mB",
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mB",
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mB",
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 9,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 9,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mB",
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 9,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "part": "kp_prop_solar_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_penthouse_2x2",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_solar_2x1",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "m061_prop_geom_frieze_2x1",
+          "x": 3,
+          "y": 11
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 6,
+          "y": 10
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 2,
+          "y": 11
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 6,
+          "y": 11
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 7,
+          "y": 11
+        },
+        {
+          "part": "kp_win_shop_2x1",
+          "x": 1,
+          "y": 12
+        },
+        {
+          "part": "kp_door_apt_2x1",
+          "x": 3,
+          "y": 12
+        },
+        {
+          "part": "kp_win_shop_2x1",
+          "x": 6,
+          "y": 12
+        }
+      ],
+      "dualCells": 65,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_mint_white_striped_tower.png"
+    },
+    {
+      "id": "m061_green_glass_futurist_block",
+      "packId": "m061_kp_ryomyong_towers",
+      "packCode": "m061",
+      "region": "kp",
+      "nameKo": "그린글라스·화이트 퓨처리스트 주거블록",
+      "nameEn": "Green-Glass & White Futurist Residential Block",
+      "category": "residential",
+      "style": "kp",
+      "interior": "apartment",
+      "width": 12,
+      "height": 11,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m061_kp_ryomyong_towers",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "그린글라스",
+        "퓨처리스트",
+        "커튼월",
+        "미래거리",
+        "green-glass",
+        "futurist",
+        "curtain-wall",
+        "modern"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 3,
+          "nw": "kp_deck_teal_nw",
+          "n": "kp_deck_teal_n",
+          "ne": "kp_deck_teal_ne",
+          "w_edge": "kp_deck_teal_w",
+          "center": [
+            "kp_deck_teal_cA",
+            "kp_deck_teal_cB"
+          ],
+          "e_edge": "kp_deck_teal_e",
+          "sw": "kp_deck_teal_sw",
+          "s": "kp_deck_teal_s",
+          "se": "kp_deck_teal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mB",
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mB",
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mB",
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 12,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mB",
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 12,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "part": "m061_prop_roof_greenhouse_3x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_solar_2x1",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "kp_prop_penthouse_2x2",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_antenna",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "m061_prop_skybridge_bay_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m061_prop_skybridge_bay_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "m061_prop_skybridge_bay_2x1",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "kp_door_shop_2x1",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "part": "kp_door_shop_2x1",
+          "x": 9,
+          "y": 10
+        }
+      ],
+      "dualCells": 69,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_green_glass_futurist_block.png"
+    },
+    {
+      "id": "m061_coral_podium_shop_res",
+      "packId": "m061_kp_ryomyong_towers",
+      "packCode": "m061",
+      "region": "kp",
+      "nameKo": "코랄핑크 상가포디움 주상복합",
+      "nameEn": "Coral-Pink Podium-Shop Residence",
+      "category": "mixed",
+      "style": "kp",
+      "interior": "apartment",
+      "width": 11,
+      "height": 11,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 4,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:mixed",
+        "pack:m061_kp_ryomyong_towers",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "코랄핑크",
+        "주상복합",
+        "상가포디움",
+        "coral-pink",
+        "podium",
+        "shop-residence",
+        "mixed-use"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "kp_deck_cream_nw",
+          "n": "kp_deck_cream_n",
+          "ne": "kp_deck_cream_ne",
+          "w_edge": "kp_deck_cream_w",
+          "center": [
+            "kp_deck_cream_cA",
+            "kp_deck_cream_cB"
+          ],
+          "e_edge": "kp_deck_cream_e",
+          "sw": "kp_deck_cream_sw",
+          "s": "kp_deck_cream_s",
+          "se": "kp_deck_cream_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 7,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 7,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mB",
+            "kp_wall_coral_mA"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 7,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 7,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mB",
+            "kp_wall_coral_mA"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 7,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 7,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mB",
+            "kp_wall_coral_mA"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 6,
+          "w": 2,
+          "h": 2,
+          "nw": "kp_deck_conc_nw",
+          "n": "kp_deck_conc_n",
+          "ne": "kp_deck_conc_ne",
+          "w_edge": "kp_deck_conc_w",
+          "center": [
+            "kp_deck_conc_cA",
+            "kp_deck_conc_cB"
+          ],
+          "e_edge": "kp_deck_conc_e",
+          "sw": "kp_deck_conc_sw",
+          "s": "kp_deck_conc_s",
+          "se": "kp_deck_conc_se"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 9,
+          "y": 6,
+          "w": 2,
+          "h": 2,
+          "nw": "kp_deck_conc_nw",
+          "n": "kp_deck_conc_n",
+          "ne": "kp_deck_conc_ne",
+          "w_edge": "kp_deck_conc_w",
+          "center": [
+            "kp_deck_conc_cA",
+            "kp_deck_conc_cB"
+          ],
+          "e_edge": "kp_deck_conc_e",
+          "sw": "kp_deck_conc_sw",
+          "s": "kp_deck_conc_s",
+          "se": "kp_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 11,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 11,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mB",
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 11,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "part": "kp_prop_penthouse_2x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_antenna",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_tank",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "kp_sign_shop_blue_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "kp_awning_teal_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "kp_awning_red_2x1",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "kp_door_shop_2x1",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "kp_door_apt_2x1",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "kp_door_shop_2x1",
+          "x": 8,
+          "y": 10
+        }
+      ],
+      "dualCells": 55,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_coral_podium_shop_res.png"
+    },
+    {
+      "id": "m061_solar_balcony_pastel_tower",
+      "packId": "m061_kp_ryomyong_towers",
+      "packCode": "m061",
+      "region": "kp",
+      "nameKo": "태양광 발코니 파스텔 친환경 타워",
+      "nameEn": "Solar-Balcony Pastel Tower",
+      "category": "residential",
+      "style": "kp",
+      "interior": "apartment",
+      "width": 10,
+      "height": 12,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 11,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:residential",
+        "pack:m061_kp_ryomyong_towers",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "태양광",
+        "발코니",
+        "친환경타워",
+        "여명거리",
+        "solar-balcony",
+        "eco",
+        "pastel",
+        "tower"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "h": 3,
+          "nw": "kp_deck_teal_nw",
+          "n": "kp_deck_teal_n",
+          "ne": "kp_deck_teal_ne",
+          "w_edge": "kp_deck_teal_w",
+          "center": [
+            "kp_deck_teal_cA",
+            "kp_deck_teal_cB"
+          ],
+          "e_edge": "kp_deck_teal_e",
+          "sw": "kp_deck_teal_sw",
+          "s": "kp_deck_teal_s",
+          "se": "kp_deck_teal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mB",
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mB",
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mB",
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 10,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mB",
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 10,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 10,
+          "left": "kp_wall_panel_gf_l",
+          "mids": [
+            "kp_wall_panel_gf_m"
+          ],
+          "right": "kp_wall_panel_gf_r"
+        },
+        {
+          "part": "kp_prop_solar_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_solar_2x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_solar_2x1",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_solar_2x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_solar_2x1",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "kp_prop_hvac",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "m061_prop_geom_frieze_2x1",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 2,
+          "y": 10
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 7,
+          "y": 10
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 8,
+          "y": 10
+        },
+        {
+          "part": "kp_win_shop_2x1",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "kp_door_apt_2x1",
+          "x": 4,
+          "y": 11
+        },
+        {
+          "part": "kp_win_shop_2x1",
+          "x": 7,
+          "y": 11
+        }
+      ],
+      "dualCells": 65,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_solar_balcony_pastel_tower.png"
+    },
+    {
+      "id": "m061_spire_crowned_highrise",
+      "packId": "m061_kp_ryomyong_towers",
+      "packCode": "m061",
+      "region": "kp",
+      "nameKo": "대칭 첨탑관 고층 아파트",
+      "nameEn": "Symmetrical Spire-Crowned Highrise",
+      "category": "residential",
+      "style": "kp",
+      "interior": "apartment",
+      "width": 12,
+      "height": 14,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 13,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 13,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 13,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m061_kp_ryomyong_towers",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "대칭고층",
+        "첨탑",
+        "기념비적",
+        "symmetrical",
+        "spire",
+        "crowned",
+        "highrise"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "kp_deck_cream_nw",
+          "n": "kp_deck_cream_n",
+          "ne": "kp_deck_cream_ne",
+          "w_edge": "kp_deck_cream_w",
+          "center": [
+            "kp_deck_cream_cA",
+            "kp_deck_cream_cB"
+          ],
+          "e_edge": "kp_deck_cream_e",
+          "sw": "kp_deck_cream_sw",
+          "s": "kp_deck_cream_s",
+          "se": "kp_deck_cream_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 4,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 4,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mB",
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 4,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 3,
+          "w": 2,
+          "h": 2,
+          "nw": "kp_deck_teal_nw",
+          "n": "kp_deck_teal_n",
+          "ne": "kp_deck_teal_ne",
+          "w_edge": "kp_deck_teal_w",
+          "center": [
+            "kp_deck_teal_cA",
+            "kp_deck_teal_cB"
+          ],
+          "e_edge": "kp_deck_teal_e",
+          "sw": "kp_deck_teal_sw",
+          "s": "kp_deck_teal_s",
+          "se": "kp_deck_teal_se"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 8,
+          "y": 3,
+          "w": 2,
+          "h": 2,
+          "nw": "kp_deck_teal_nw",
+          "n": "kp_deck_teal_n",
+          "ne": "kp_deck_teal_ne",
+          "w_edge": "kp_deck_teal_w",
+          "center": [
+            "kp_deck_teal_cA",
+            "kp_deck_teal_cB"
+          ],
+          "e_edge": "kp_deck_teal_e",
+          "sw": "kp_deck_teal_sw",
+          "s": "kp_deck_teal_s",
+          "se": "kp_deck_teal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 8,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mB",
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 8,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 8,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mB",
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 8,
+          "w": 8,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 9,
+          "w": 8,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mB",
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 8,
+          "w": 2,
+          "h": 2,
+          "nw": "kp_deck_cream_nw",
+          "n": "kp_deck_cream_n",
+          "ne": "kp_deck_cream_ne",
+          "w_edge": "kp_deck_cream_w",
+          "center": [
+            "kp_deck_cream_cA",
+            "kp_deck_cream_cB"
+          ],
+          "e_edge": "kp_deck_cream_e",
+          "sw": "kp_deck_cream_sw",
+          "s": "kp_deck_cream_s",
+          "se": "kp_deck_cream_se"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 10,
+          "y": 8,
+          "w": 2,
+          "h": 2,
+          "nw": "kp_deck_cream_nw",
+          "n": "kp_deck_cream_n",
+          "ne": "kp_deck_cream_ne",
+          "w_edge": "kp_deck_cream_w",
+          "center": [
+            "kp_deck_cream_cA",
+            "kp_deck_cream_cB"
+          ],
+          "e_edge": "kp_deck_cream_e",
+          "sw": "kp_deck_cream_sw",
+          "s": "kp_deck_cream_s",
+          "se": "kp_deck_cream_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 12,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 12,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mB",
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 12,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
+          "w": 12,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "part": "kp_prop_spire_2x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_mosaic_2x1",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "part": "m061_prop_geom_frieze_2x1",
+          "x": 5,
+          "y": 12
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 3,
+          "y": 10
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 8,
+          "y": 10
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 10,
+          "y": 10
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 2,
+          "y": 11
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 4,
+          "y": 11
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 5,
+          "y": 11
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 6,
+          "y": 11
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 7,
+          "y": 11
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 9,
+          "y": 11
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 10,
+          "y": 11
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 1,
+          "y": 12
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 3,
+          "y": 12
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 8,
+          "y": 12
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 10,
+          "y": 12
+        },
+        {
+          "part": "kp_door_apt_2x1",
+          "x": 1,
+          "y": 13
+        },
+        {
+          "part": "kp_door_colonnade_2x1",
+          "x": 5,
+          "y": 13
+        },
+        {
+          "part": "kp_door_apt_2x1",
+          "x": 9,
+          "y": 13
+        }
+      ],
+      "dualCells": 56,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_spire_crowned_highrise.png"
+    },
+    {
+      "id": "m061_mint_coral_duplex_tower",
+      "packId": "m061_kp_ryomyong_towers",
+      "packCode": "m061",
+      "region": "kp",
+      "nameKo": "민트·코랄 듀플렉스 파스텔 타워",
+      "nameEn": "Mint-and-Coral Duplex Tower",
+      "category": "residential",
+      "style": "kp",
+      "interior": "apartment",
+      "width": 10,
+      "height": 11,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m061_kp_ryomyong_towers",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "민트코랄",
+        "듀플렉스",
+        "투톤타워",
+        "파스텔",
+        "mint-coral",
+        "duplex",
+        "two-tone",
+        "tower"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "kp_deck_teal_nw",
+          "n": "kp_deck_teal_n",
+          "ne": "kp_deck_teal_ne",
+          "w_edge": "kp_deck_teal_w",
+          "center": [
+            "kp_deck_teal_cA",
+            "kp_deck_teal_cB"
+          ],
+          "e_edge": "kp_deck_teal_e",
+          "sw": "kp_deck_teal_sw",
+          "s": "kp_deck_teal_s",
+          "se": "kp_deck_teal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mB",
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mB",
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mB",
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 5,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mB",
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 1,
+          "w": 5,
+          "h": 2,
+          "nw": "kp_deck_cream_nw",
+          "n": "kp_deck_cream_n",
+          "ne": "kp_deck_cream_ne",
+          "w_edge": "kp_deck_cream_w",
+          "center": [
+            "kp_deck_cream_cA",
+            "kp_deck_cream_cB"
+          ],
+          "e_edge": "kp_deck_cream_e",
+          "sw": "kp_deck_cream_sw",
+          "s": "kp_deck_cream_s",
+          "se": "kp_deck_cream_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 5,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mB",
+            "kp_wall_coral_mA"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 5,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 5,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mB",
+            "kp_wall_coral_mA"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 5,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 5,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mB",
+            "kp_wall_coral_mA"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 5,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 9,
+          "w": 5,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mB",
+            "kp_wall_coral_mA"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 10,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "part": "kp_prop_solar_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_tank",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_penthouse_2x2",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "m061_prop_geom_frieze_2x1",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "kp_door_apt_2x1",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "kp_win_shop_2x1",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "kp_door_apt_2x1",
+          "x": 7,
+          "y": 10
+        }
+      ],
+      "dualCells": 56,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_mint_coral_duplex_tower.png"
+    },
+    {
+      "id": "m061_twin_bridge_residence",
+      "packId": "m061_kp_ryomyong_towers",
+      "packCode": "m061",
+      "region": "kp",
+      "nameKo": "트윈브릿지 모던 평양 레지던스",
+      "nameEn": "Twin-Bridge Modern Pyongyang Residence",
+      "category": "residential",
+      "style": "kp",
+      "interior": "apartment",
+      "width": 14,
+      "height": 13,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 12,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 12,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 10,
+          "y": 12,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m061_kp_ryomyong_towers",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "스카이브릿지",
+        "트윈타워",
+        "연결교량",
+        "여명거리",
+        "twin-bridge",
+        "skybridge",
+        "residence"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "kp_deck_teal_nw",
+          "n": "kp_deck_teal_n",
+          "ne": "kp_deck_teal_ne",
+          "w_edge": "kp_deck_teal_w",
+          "center": [
+            "kp_deck_teal_cA",
+            "kp_deck_teal_cB"
+          ],
+          "e_edge": "kp_deck_teal_e",
+          "sw": "kp_deck_teal_sw",
+          "s": "kp_deck_teal_s",
+          "se": "kp_deck_teal_se"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 9,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "kp_deck_teal_nw",
+          "n": "kp_deck_teal_n",
+          "ne": "kp_deck_teal_ne",
+          "w_edge": "kp_deck_teal_w",
+          "center": [
+            "kp_deck_teal_cA",
+            "kp_deck_teal_cB"
+          ],
+          "e_edge": "kp_deck_teal_e",
+          "sw": "kp_deck_teal_sw",
+          "s": "kp_deck_teal_s",
+          "se": "kp_deck_teal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mB",
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mB",
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mB",
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 5,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mB",
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 5,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 5,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mB",
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 2,
+          "w": 5,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 3,
+          "w": 5,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mB",
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 4,
+          "w": 5,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 5,
+          "w": 5,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mB",
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 6,
+          "w": 5,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 7,
+          "w": 5,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mB",
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 8,
+          "w": 5,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 9,
+          "w": 5,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mB",
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 10,
+          "w": 5,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 11,
+          "w": 5,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mB",
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 3,
+          "w": 4,
+          "h": 2,
+          "nw": "kp_deck_cream_nw",
+          "n": "kp_deck_cream_n",
+          "ne": "kp_deck_cream_ne",
+          "w_edge": "kp_deck_cream_w",
+          "center": [
+            "kp_deck_cream_cA",
+            "kp_deck_cream_cB"
+          ],
+          "e_edge": "kp_deck_cream_e",
+          "sw": "kp_deck_cream_sw",
+          "s": "kp_deck_cream_s",
+          "se": "kp_deck_cream_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mB",
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mB",
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 4,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 9,
+          "w": 4,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mB",
+            "kp_wall_coral_mA"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 10,
+          "w": 4,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 11,
+          "w": 4,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mB",
+            "kp_wall_coral_mA"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 14,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "part": "kp_prop_penthouse_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_hvac",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_hvac",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_penthouse_2x2",
+          "x": 11,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_solar_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m061_prop_skybridge_bay_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "m061_prop_skybridge_bay_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "kp_prop_mosaic_2x1",
+          "x": 6,
+          "y": 11
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 11,
+          "y": 2
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 11,
+          "y": 9
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 3,
+          "y": 10
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 10,
+          "y": 10
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 11,
+          "y": 10
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 3,
+          "y": 11
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 10,
+          "y": 11
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 11,
+          "y": 11
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 6,
+          "y": 10
+        },
+        {
+          "part": "kp_door_apt_2x1",
+          "x": 2,
+          "y": 12
+        },
+        {
+          "part": "kp_door_colonnade_2x1",
+          "x": 6,
+          "y": 12
+        },
+        {
+          "part": "kp_door_apt_2x1",
+          "x": 10,
+          "y": 12
+        }
+      ],
+      "dualCells": 88,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_twin_bridge_residence.png"
+    },
+    {
+      "id": "m061_setback_pastel_penthouse",
+      "packId": "m061_kp_ryomyong_towers",
+      "packCode": "m061",
+      "region": "kp",
+      "nameKo": "셋백 펜트하우스 파스텔 타워",
+      "nameEn": "Setback Pastel Penthouse Tower",
+      "category": "residential",
+      "style": "kp",
+      "interior": "apartment",
+      "width": 9,
+      "height": 14,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 13,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:residential",
+        "pack:m061_kp_ryomyong_towers",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "셋백",
+        "펜트하우스",
+        "코랄타워",
+        "고층아파트",
+        "setback",
+        "penthouse",
+        "pastel",
+        "tower"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "kp_deck_cream_nw",
+          "n": "kp_deck_cream_n",
+          "ne": "kp_deck_cream_ne",
+          "w_edge": "kp_deck_cream_w",
+          "center": [
+            "kp_deck_cream_cA",
+            "kp_deck_cream_cB"
+          ],
+          "e_edge": "kp_deck_cream_e",
+          "sw": "kp_deck_cream_sw",
+          "s": "kp_deck_cream_s",
+          "se": "kp_deck_cream_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mB",
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 2,
+          "h": 2,
+          "nw": "kp_deck_teal_nw",
+          "n": "kp_deck_teal_n",
+          "ne": "kp_deck_teal_ne",
+          "w_edge": "kp_deck_teal_w",
+          "center": [
+            "kp_deck_teal_cA",
+            "kp_deck_teal_cB"
+          ],
+          "e_edge": "kp_deck_teal_e",
+          "sw": "kp_deck_teal_sw",
+          "s": "kp_deck_teal_s",
+          "se": "kp_deck_teal_se"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 7,
+          "y": 2,
+          "w": 2,
+          "h": 2,
+          "nw": "kp_deck_teal_nw",
+          "n": "kp_deck_teal_n",
+          "ne": "kp_deck_teal_ne",
+          "w_edge": "kp_deck_teal_w",
+          "center": [
+            "kp_deck_teal_cA",
+            "kp_deck_teal_cB"
+          ],
+          "e_edge": "kp_deck_teal_e",
+          "sw": "kp_deck_teal_sw",
+          "s": "kp_deck_teal_s",
+          "se": "kp_deck_teal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mB",
+            "kp_wall_coral_mA"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mB",
+            "kp_wall_coral_mA"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 9,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mB",
+            "kp_wall_coral_mA"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 9,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 9,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mB",
+            "kp_wall_coral_mA"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 9,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
+          "w": 9,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "part": "kp_prop_solar_2x1",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_antenna",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "m061_prop_skybridge_bay_2x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 6,
+          "y": 10
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 3,
+          "y": 11
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 7,
+          "y": 11
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 1,
+          "y": 12
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 3,
+          "y": 12
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 5,
+          "y": 12
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 7,
+          "y": 12
+        },
+        {
+          "part": "kp_win_shop_2x1",
+          "x": 1,
+          "y": 13
+        },
+        {
+          "part": "kp_door_colonnade_2x1",
+          "x": 3,
+          "y": 13
+        },
+        {
+          "part": "kp_win_shop_2x1",
+          "x": 6,
+          "y": 13
+        }
+      ],
+      "dualCells": 52,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_setback_pastel_penthouse.png"
+    },
+    {
+      "id": "m061_riverside_teal_terrace",
+      "packId": "m061_kp_ryomyong_towers",
+      "packCode": "m061",
+      "region": "kp",
+      "nameKo": "대동강변 틸 계단테라스 타워",
+      "nameEn": "Riverside Teal Terrace Tower",
+      "category": "residential",
+      "style": "kp",
+      "interior": "apartment",
+      "width": 12,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m061_kp_ryomyong_towers",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "강변타워",
+        "계단테라스",
+        "틸파스텔",
+        "대동강",
+        "riverside",
+        "teal",
+        "terrace",
+        "cascading"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "kp_deck_teal_nw",
+          "n": "kp_deck_teal_n",
+          "ne": "kp_deck_teal_ne",
+          "w_edge": "kp_deck_teal_w",
+          "center": [
+            "kp_deck_teal_cA",
+            "kp_deck_teal_cB"
+          ],
+          "e_edge": "kp_deck_teal_e",
+          "sw": "kp_deck_teal_sw",
+          "s": "kp_deck_teal_s",
+          "se": "kp_deck_teal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mB",
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 6,
+          "y": 3,
+          "w": 3,
+          "h": 2,
+          "nw": "kp_deck_teal_nw",
+          "n": "kp_deck_teal_n",
+          "ne": "kp_deck_teal_ne",
+          "w_edge": "kp_deck_teal_w",
+          "center": [
+            "kp_deck_teal_cA",
+            "kp_deck_teal_cB"
+          ],
+          "e_edge": "kp_deck_teal_e",
+          "sw": "kp_deck_teal_sw",
+          "s": "kp_deck_teal_s",
+          "se": "kp_deck_teal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mB",
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 9,
+          "y": 5,
+          "w": 3,
+          "h": 2,
+          "nw": "kp_deck_cream_nw",
+          "n": "kp_deck_cream_n",
+          "ne": "kp_deck_cream_ne",
+          "w_edge": "kp_deck_cream_w",
+          "center": [
+            "kp_deck_cream_cA",
+            "kp_deck_cream_cB"
+          ],
+          "e_edge": "kp_deck_cream_e",
+          "sw": "kp_deck_cream_sw",
+          "s": "kp_deck_cream_s",
+          "se": "kp_deck_cream_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mB",
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 12,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "part": "m061_prop_roof_greenhouse_3x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_tank",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_solar_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "kp_prop_hvac",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "kp_awning_teal_2x1",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "kp_door_apt_2x1",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "kp_win_shop_2x1",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "kp_door_shop_2x1",
+          "x": 8,
+          "y": 9
+        }
+      ],
+      "dualCells": 47,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_riverside_teal_terrace.png"
+    },
+    {
+      "id": "m061_compact_pastel_studio",
+      "packId": "m061_kp_ryomyong_towers",
+      "packCode": "m061",
+      "region": "kp",
+      "nameKo": "컴팩트 파스텔 스튜디오 타워",
+      "nameEn": "Compact Pastel Studio Tower",
+      "category": "residential",
+      "style": "kp",
+      "interior": "apartment",
+      "width": 6,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m061_kp_ryomyong_towers",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "컴팩트",
+        "슬림타워",
+        "스튜디오",
+        "파스텔",
+        "compact",
+        "slim",
+        "studio",
+        "pastel",
+        "tower"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "kp_deck_teal_nw",
+          "n": "kp_deck_teal_n",
+          "ne": "kp_deck_teal_ne",
+          "w_edge": "kp_deck_teal_w",
+          "center": [
+            "kp_deck_teal_cA",
+            "kp_deck_teal_cB"
+          ],
+          "e_edge": "kp_deck_teal_e",
+          "sw": "kp_deck_teal_sw",
+          "s": "kp_deck_teal_s",
+          "se": "kp_deck_teal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mB",
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mB",
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mB",
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 6,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "part": "kp_prop_penthouse_2x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_antenna",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m061_prop_geom_frieze_2x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "kp_door_apt_2x1",
+          "x": 2,
+          "y": 9
+        }
+      ],
+      "dualCells": 29,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_compact_pastel_studio.png"
+    },
+    {
+      "id": "m061_cream_stone_mint_upper",
+      "packId": "m061_kp_ryomyong_towers",
+      "packCode": "m061",
+      "region": "kp",
+      "nameKo": "크림석재 기단·민트 상층 주거타워",
+      "nameEn": "Cream-Stone Base & Mint Upper Tower",
+      "category": "residential",
+      "style": "kp",
+      "interior": "apartment",
+      "width": 10,
+      "height": 12,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 11,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:residential",
+        "pack:m061_kp_ryomyong_towers",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "석재기단",
+        "민트상층",
+        "열주현관",
+        "cream-stone",
+        "mint-upper",
+        "colonnade",
+        "tower"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "h": 2,
+          "nw": "kp_deck_teal_nw",
+          "n": "kp_deck_teal_n",
+          "ne": "kp_deck_teal_ne",
+          "w_edge": "kp_deck_teal_w",
+          "center": [
+            "kp_deck_teal_cA",
+            "kp_deck_teal_cB"
+          ],
+          "e_edge": "kp_deck_teal_e",
+          "sw": "kp_deck_teal_sw",
+          "s": "kp_deck_teal_s",
+          "se": "kp_deck_teal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 10,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mB",
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mB",
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mB",
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 10,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mB",
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 10,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 10,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "part": "kp_prop_solar_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_spire_2x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_solar_2x1",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_mosaic_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 2,
+          "y": 10
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 7,
+          "y": 10
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 8,
+          "y": 10
+        },
+        {
+          "part": "kp_win_shop_2x1",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "kp_door_colonnade_2x1",
+          "x": 4,
+          "y": 11
+        },
+        {
+          "part": "kp_win_shop_2x1",
+          "x": 7,
+          "y": 11
+        }
+      ],
+      "dualCells": 68,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_cream_stone_mint_upper.png"
+    },
+    {
+      "id": "m061_concrete_teal_block",
+      "packId": "m061_kp_ryomyong_towers",
+      "packCode": "m061",
+      "region": "kp",
+      "nameKo": "모던 콘크리트·틸 중층 주거블록",
+      "nameEn": "Modern Concrete-and-Teal Residential Block",
+      "category": "residential",
+      "style": "kp",
+      "interior": "apartment",
+      "width": 12,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m061_kp_ryomyong_towers",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "콘크리트",
+        "틸블록",
+        "판상형",
+        "중층아파트",
+        "concrete",
+        "teal",
+        "slab",
+        "modernist"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 2,
+          "nw": "kp_deck_conc_nw",
+          "n": "kp_deck_conc_n",
+          "ne": "kp_deck_conc_ne",
+          "w_edge": "kp_deck_conc_w",
+          "center": [
+            "kp_deck_conc_cA",
+            "kp_deck_conc_cB"
+          ],
+          "e_edge": "kp_deck_conc_e",
+          "sw": "kp_deck_conc_sw",
+          "s": "kp_deck_conc_s",
+          "se": "kp_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 12,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mB",
+            "kp_wall_panel_mA"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mB",
+            "kp_wall_panel_mA"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "left": "kp_wall_mint_gf_l",
+          "mids": [
+            "kp_wall_mint_gf_m"
+          ],
+          "right": "kp_wall_mint_gf_r"
+        },
+        {
+          "part": "kp_prop_penthouse_2x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_solar_2x1",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_tank",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_hvac",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_mosaic_2x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "kp_door_apt_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "kp_win_shop_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "kp_door_apt_2x1",
+          "x": 8,
+          "y": 7
+        }
+      ],
+      "dualCells": 54,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_concrete_teal_block.png"
+    },
+    {
+      "id": "m061_stepped_crown_landmark",
+      "packId": "m061_kp_ryomyong_towers",
+      "packCode": "m061",
+      "region": "kp",
+      "nameKo": "스텝드 크라운 아파트 랜드마크",
+      "nameEn": "Stepped-Crown Apartment Landmark",
+      "category": "residential",
+      "style": "kp",
+      "interior": "apartment",
+      "width": 11,
+      "height": 14,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 13,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 13,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:residential",
+        "pack:m061_kp_ryomyong_towers",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "스텝드크라운",
+        "랜드마크",
+        "미래거리",
+        "오비탈크라운",
+        "stepped-crown",
+        "landmark",
+        "highrise"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 7,
+          "h": 3,
+          "nw": "kp_deck_teal_nw",
+          "n": "kp_deck_teal_n",
+          "ne": "kp_deck_teal_ne",
+          "w_edge": "kp_deck_teal_w",
+          "center": [
+            "kp_deck_teal_cA",
+            "kp_deck_teal_cB"
+          ],
+          "e_edge": "kp_deck_teal_e",
+          "sw": "kp_deck_teal_sw",
+          "s": "kp_deck_teal_s",
+          "se": "kp_deck_teal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mB",
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mB",
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 5,
+          "w": 2,
+          "h": 2,
+          "nw": "kp_deck_cream_nw",
+          "n": "kp_deck_cream_n",
+          "ne": "kp_deck_cream_ne",
+          "w_edge": "kp_deck_cream_w",
+          "center": [
+            "kp_deck_cream_cA",
+            "kp_deck_cream_cB"
+          ],
+          "e_edge": "kp_deck_cream_e",
+          "sw": "kp_deck_cream_sw",
+          "s": "kp_deck_cream_s",
+          "se": "kp_deck_cream_se"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 9,
+          "y": 5,
+          "w": 2,
+          "h": 2,
+          "nw": "kp_deck_cream_nw",
+          "n": "kp_deck_cream_n",
+          "ne": "kp_deck_cream_ne",
+          "w_edge": "kp_deck_cream_w",
+          "center": [
+            "kp_deck_cream_cA",
+            "kp_deck_cream_cB"
+          ],
+          "e_edge": "kp_deck_cream_e",
+          "sw": "kp_deck_cream_sw",
+          "s": "kp_deck_cream_s",
+          "se": "kp_deck_cream_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 11,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mB",
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 11,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 11,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mB",
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 11,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 11,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mB",
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 11,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
+          "w": 11,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "part": "m061_prop_ryomyong_crown_3x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_antenna",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_antenna",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "m061_prop_skybridge_bay_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m061_prop_geom_frieze_2x1",
+          "x": 4,
+          "y": 11
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 8,
+          "y": 10
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 2,
+          "y": 11
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 8,
+          "y": 11
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 9,
+          "y": 11
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 1,
+          "y": 12
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 3,
+          "y": 12
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 5,
+          "y": 12
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 7,
+          "y": 12
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 9,
+          "y": 12
+        },
+        {
+          "part": "kp_door_colonnade_2x1",
+          "x": 2,
+          "y": 13
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 5,
+          "y": 13
+        },
+        {
+          "part": "kp_door_colonnade_2x1",
+          "x": 7,
+          "y": 13
+        }
+      ],
+      "dualCells": 62,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_stepped_crown_landmark.png"
+    },
+    {
+      "id": "m061_geom_frieze_pastel_res",
+      "packId": "m061_kp_ryomyong_towers",
+      "packCode": "m061",
+      "region": "kp",
+      "nameKo": "기하프리즈 파스텔 저층 레지던스",
+      "nameEn": "Geometric-Frieze Pastel Residence",
+      "category": "residential",
+      "style": "kp",
+      "interior": "apartment",
+      "width": 8,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m061_kp_ryomyong_towers",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "기하프리즈",
+        "모자이크타일",
+        "청기와지붕",
+        "파스텔주택",
+        "geometric-frieze",
+        "mosaic",
+        "pastel",
+        "residence"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "kp_roof_green_ridge_l",
+          "mids": [
+            "kp_roof_green_ridge_m"
+          ],
+          "right": "kp_roof_green_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "kp_roof_green_eave_l",
+          "mids": [
+            "kp_roof_green_eave_m"
+          ],
+          "right": "kp_roof_green_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mB",
+            "kp_wall_coral_mA"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mB",
+            "kp_wall_coral_mA"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "part": "m061_prop_geom_frieze_2x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "kp_prop_mosaic_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "kp_door_apt_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 6,
+          "y": 6
+        }
+      ],
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_geom_frieze_pastel_res.png"
+    },
+    {
+      "id": "m061_l_wing_pastel_complex",
+      "packId": "m061_kp_ryomyong_towers",
+      "packCode": "m061",
+      "region": "kp",
+      "nameKo": "L자형 파스텔 복합 주거단지",
+      "nameEn": "L-Wing Pastel Residential Complex",
+      "category": "mixed",
+      "style": "kp",
+      "interior": "apartment",
+      "width": 13,
+      "height": 11,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 10,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:mixed",
+        "pack:m061_kp_ryomyong_towers",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "L자복합",
+        "주거단지",
+        "옥상온실",
+        "파스텔",
+        "l-wing",
+        "complex",
+        "pastel",
+        "mixed-use"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "kp_deck_teal_nw",
+          "n": "kp_deck_teal_n",
+          "ne": "kp_deck_teal_ne",
+          "w_edge": "kp_deck_teal_w",
+          "center": [
+            "kp_deck_teal_cA",
+            "kp_deck_teal_cB"
+          ],
+          "e_edge": "kp_deck_teal_e",
+          "sw": "kp_deck_teal_sw",
+          "s": "kp_deck_teal_s",
+          "se": "kp_deck_teal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mB",
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mB",
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mB",
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mB",
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 6,
+          "y": 4,
+          "w": 7,
+          "h": 2,
+          "nw": "kp_deck_cream_nw",
+          "n": "kp_deck_cream_n",
+          "ne": "kp_deck_cream_ne",
+          "w_edge": "kp_deck_cream_w",
+          "center": [
+            "kp_deck_cream_cA",
+            "kp_deck_cream_cB"
+          ],
+          "e_edge": "kp_deck_cream_e",
+          "sw": "kp_deck_cream_sw",
+          "s": "kp_deck_cream_s",
+          "se": "kp_deck_cream_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 7,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 7,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mB",
+            "kp_wall_coral_mA"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 8,
+          "w": 7,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 9,
+          "w": 7,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mB",
+            "kp_wall_coral_mA"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 13,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "part": "kp_prop_penthouse_2x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_antenna",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_hvac",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "m061_prop_roof_greenhouse_3x2",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "kp_awning_teal_2x1",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "kp_awning_teal_2x1",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "kp_door_apt_2x1",
+          "x": 2,
+          "y": 10
+        },
+        {
+          "part": "kp_door_shop_2x1",
+          "x": 7,
+          "y": 10
+        },
+        {
+          "part": "kp_door_shop_2x1",
+          "x": 10,
+          "y": 10
+        }
+      ],
+      "dualCells": 61,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_l_wing_pastel_complex.png"
+    },
+    {
+      "id": "m061_rooftop_garden_eco_tower",
+      "packId": "m061_kp_ryomyong_towers",
+      "packCode": "m061",
+      "region": "kp",
+      "nameKo": "옥상정원 에코 파스텔 타워",
+      "nameEn": "Rooftop-Garden Eco Pastel Tower",
+      "category": "residential",
+      "style": "kp",
+      "interior": "apartment",
+      "width": 9,
+      "height": 11,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:residential",
+        "pack:m061_kp_ryomyong_towers",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "옥상정원",
+        "에코타워",
+        "온실",
+        "녹색건축",
+        "여명거리",
+        "rooftop-garden",
+        "eco",
+        "greenhouse",
+        "pastel"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "h": 3,
+          "nw": "kp_deck_teal_nw",
+          "n": "kp_deck_teal_n",
+          "ne": "kp_deck_teal_ne",
+          "w_edge": "kp_deck_teal_w",
+          "center": [
+            "kp_deck_teal_cA",
+            "kp_deck_teal_cB"
+          ],
+          "e_edge": "kp_deck_teal_e",
+          "sw": "kp_deck_teal_sw",
+          "s": "kp_deck_teal_s",
+          "se": "kp_deck_teal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mB",
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mB",
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mB",
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 9,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mB",
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 9,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "part": "kp_prop_hvac",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "m061_prop_roof_greenhouse_3x2",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_tank",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "m061_prop_skybridge_bay_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "kp_win_shop_2x1",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "kp_door_apt_2x1",
+          "x": 3,
+          "y": 10
+        },
+        {
+          "part": "kp_win_shop_2x1",
+          "x": 6,
+          "y": 10
+        }
+      ],
+      "dualCells": 46,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_rooftop_garden_eco_tower.png"
+    },
+    {
+      "id": "m061_ryomyong_flagship_supertower",
+      "packId": "m061_kp_ryomyong_towers",
+      "packCode": "m061",
+      "region": "kp",
+      "nameKo": "평양 여명거리 랜드마크 초고층 슈퍼타워",
+      "nameEn": "Flagship Ryomyong Landmark Super-Tower",
+      "category": "residential",
+      "style": "kp",
+      "interior": "apartment",
+      "width": 14,
+      "height": 14,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 13,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 13,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 11,
+          "y": 13,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m061_kp_ryomyong_towers",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "여명거리",
+        "초고층",
+        "슈퍼타워",
+        "랜드마크",
+        "첨탑",
+        "옥상온실",
+        "flagship",
+        "ryomyong",
+        "supertower",
+        "landmark"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 0,
+          "w": 6,
+          "h": 3,
+          "nw": "kp_deck_teal_nw",
+          "n": "kp_deck_teal_n",
+          "ne": "kp_deck_teal_ne",
+          "w_edge": "kp_deck_teal_w",
+          "center": [
+            "kp_deck_teal_cA",
+            "kp_deck_teal_cB"
+          ],
+          "e_edge": "kp_deck_teal_e",
+          "sw": "kp_deck_teal_sw",
+          "s": "kp_deck_teal_s",
+          "se": "kp_deck_teal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mB",
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mB",
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mB",
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "h": 2,
+          "nw": "kp_deck_cream_nw",
+          "n": "kp_deck_cream_n",
+          "ne": "kp_deck_cream_ne",
+          "w_edge": "kp_deck_cream_w",
+          "center": [
+            "kp_deck_cream_cA",
+            "kp_deck_cream_cB"
+          ],
+          "e_edge": "kp_deck_cream_e",
+          "sw": "kp_deck_cream_sw",
+          "s": "kp_deck_cream_s",
+          "se": "kp_deck_cream_se"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 10,
+          "y": 7,
+          "w": 4,
+          "h": 2,
+          "nw": "kp_deck_cream_nw",
+          "n": "kp_deck_cream_n",
+          "ne": "kp_deck_cream_ne",
+          "w_edge": "kp_deck_cream_w",
+          "center": [
+            "kp_deck_cream_cA",
+            "kp_deck_cream_cB"
+          ],
+          "e_edge": "kp_deck_cream_e",
+          "sw": "kp_deck_cream_sw",
+          "s": "kp_deck_cream_s",
+          "se": "kp_deck_cream_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 14,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mB",
+            "kp_wall_coral_mA"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 14,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 14,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mB",
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 14,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
+          "w": 14,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "part": "kp_prop_spire_2x2",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_hvac",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "kp_prop_tank",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "m061_prop_roof_greenhouse_3x2",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m061_prop_roof_greenhouse_3x2",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "m061_prop_skybridge_bay_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m061_prop_skybridge_bay_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "m061_prop_geom_frieze_2x1",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "kp_prop_mosaic_2x1",
+          "x": 6,
+          "y": 12
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 11,
+          "y": 9
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 12,
+          "y": 9
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "m061_win_solar_terrace_2x1",
+          "x": 6,
+          "y": 10
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 9,
+          "y": 10
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 11,
+          "y": 10
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 4,
+          "y": 11
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 6,
+          "y": 11
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 9,
+          "y": 11
+        },
+        {
+          "part": "m061_win_pastel_balcony_2x1",
+          "x": 11,
+          "y": 11
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 1,
+          "y": 12
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 2,
+          "y": 12
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 4,
+          "y": 12
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 9,
+          "y": 12
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 11,
+          "y": 12
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 12,
+          "y": 12
+        },
+        {
+          "part": "kp_door_apt_2x1",
+          "x": 1,
+          "y": 13
+        },
+        {
+          "part": "kp_win_shop_2x1",
+          "x": 3,
+          "y": 13
+        },
+        {
+          "part": "kp_door_colonnade_2x1",
+          "x": 6,
+          "y": 13
+        },
+        {
+          "part": "kp_win_shop_2x1",
+          "x": 9,
+          "y": 13
+        },
+        {
+          "part": "kp_door_apt_2x1",
+          "x": 11,
+          "y": 13
+        }
+      ],
+      "dualCells": 78,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_ryomyong_flagship_supertower.png"
+    }
+  ]
+}

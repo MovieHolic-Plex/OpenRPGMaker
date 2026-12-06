@@ -1,0 +1,5137 @@
+{
+  "packId": "m075_af_bokaap_cape",
+  "packCode": "m075",
+  "region": "af",
+  "title": "아프리카 케이프타운 보카프·남아공 20종",
+  "count": 20,
+  "uniqueTilesInPack": 200,
+  "buildings": [
+    {
+      "id": "m075_af_bokaap_orange_townhouse",
+      "packId": "m075_af_bokaap_cape",
+      "packCode": "m075",
+      "region": "af",
+      "nameKo": "비비드 오렌지 보카프 타운하우스",
+      "nameEn": "Vivid Orange Bo-Kaap Flat-Roof Townhouse",
+      "category": "residential",
+      "style": "af",
+      "interior": "house",
+      "width": 5,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m075_af_bokaap_cape",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "케이프타운",
+        "보카프",
+        "타운하우스",
+        "비비드오렌지",
+        "남아공",
+        "cape-town",
+        "bo-kaap",
+        "townhouse",
+        "vivid-orange",
+        "flat-roof",
+        "south-africa"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "af_deck_white_nw",
+          "n": "af_deck_white_n",
+          "ne": "af_deck_white_ne",
+          "w_edge": "af_deck_white_w",
+          "center": [
+            "af_deck_white_cA",
+            "af_deck_white_cB"
+          ],
+          "e_edge": "af_deck_white_e",
+          "sw": "af_deck_white_sw",
+          "s": "af_deck_white_s",
+          "se": "af_deck_white_se"
+        },
+        {
+          "part": "m075_prop_capedutch_crest_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "af_prop_sat_dish",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "af_wall_bokaap_orange_gf_l",
+          "mids": [
+            "af_wall_bokaap_orange_gf_m"
+          ],
+          "right": "af_wall_bokaap_orange_gf_r"
+        },
+        {
+          "part": "m075_win_georgian_sash_1x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m075_win_georgian_sash_1x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "af_win_louver",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m075_prop_stoep_veranda_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "af_door_carved_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m075_win_georgian_sash_1x1",
+          "x": 3,
+          "y": 5
+        }
+      ],
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m075_af_bokaap_cape/assembled/m075_af_bokaap_orange_townhouse.png"
+    },
+    {
+      "id": "m075_af_bokaap_teal_corner",
+      "packId": "m075_af_bokaap_cape",
+      "packCode": "m075",
+      "region": "af",
+      "nameKo": "비비드 틸 보카프 코너 하우스",
+      "nameEn": "Vivid Teal Bo-Kaap Corner House",
+      "category": "residential",
+      "style": "af",
+      "interior": "house",
+      "width": 7,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m075_af_bokaap_cape",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "보카프",
+        "코너하우스",
+        "틸",
+        "케이프타운",
+        "남아공",
+        "bo-kaap",
+        "corner-house",
+        "vivid-teal",
+        "cape-town",
+        "south-africa"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "af_deck_white_nw",
+          "n": "af_deck_white_n",
+          "ne": "af_deck_white_ne",
+          "w_edge": "af_deck_white_w",
+          "center": [
+            "af_deck_white_cA",
+            "af_deck_white_cB"
+          ],
+          "e_edge": "af_deck_white_e",
+          "sw": "af_deck_white_sw",
+          "s": "af_deck_white_s",
+          "se": "af_deck_white_se"
+        },
+        {
+          "part": "m075_prop_capedutch_crest_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "af_wall_bokaap_teal_gf_l",
+          "mids": [
+            "af_wall_bokaap_teal_gf_m"
+          ],
+          "right": "af_wall_bokaap_teal_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 1,
+          "w": 3,
+          "h": 2,
+          "nw": "af_deck_ochre_nw",
+          "n": "af_deck_ochre_n",
+          "ne": "af_deck_ochre_ne",
+          "w_edge": "af_deck_ochre_w",
+          "center": [
+            "af_deck_ochre_cA",
+            "af_deck_ochre_cB"
+          ],
+          "e_edge": "af_deck_ochre_e",
+          "sw": "af_deck_ochre_sw",
+          "s": "af_deck_ochre_s",
+          "se": "af_deck_ochre_se"
+        },
+        {
+          "part": "af_prop_water_tank",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 3,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 3,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 3,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 3,
+          "left": "af_wall_bokaap_teal_gf_l",
+          "mids": [
+            "af_wall_bokaap_teal_gf_m"
+          ],
+          "right": "af_wall_bokaap_teal_gf_r"
+        },
+        {
+          "part": "m075_win_georgian_sash_1x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m075_win_georgian_sash_1x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "af_win_casement",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "m075_win_georgian_sash_1x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "af_win_louver",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m075_prop_stoep_veranda_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "af_awning_yellow_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "af_door_carved_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "af_door_arch_1x1",
+          "x": 5,
+          "y": 6
+        }
+      ],
+      "dualCells": 18,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m075_af_bokaap_cape/assembled/m075_af_bokaap_teal_corner.png"
+    },
+    {
+      "id": "m075_af_bokaap_twin_rowhouse",
+      "packId": "m075_af_bokaap_cape",
+      "packCode": "m075",
+      "region": "af",
+      "nameKo": "오렌지·틸 트윈 보카프 연립주택",
+      "nameEn": "Twin Orange-and-Teal Bo-Kaap Rowhouse",
+      "category": "residential",
+      "style": "af",
+      "interior": "house",
+      "width": 10,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m075_af_bokaap_cape",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "보카프",
+        "트윈연립",
+        "오렌지틸",
+        "케이프타운",
+        "컬러풀",
+        "bo-kaap",
+        "twin-rowhouse",
+        "orange-teal",
+        "cape-town",
+        "pastel"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "af_deck_white_nw",
+          "n": "af_deck_white_n",
+          "ne": "af_deck_white_ne",
+          "w_edge": "af_deck_white_w",
+          "center": [
+            "af_deck_white_cA",
+            "af_deck_white_cB"
+          ],
+          "e_edge": "af_deck_white_e",
+          "sw": "af_deck_white_sw",
+          "s": "af_deck_white_s",
+          "se": "af_deck_white_se"
+        },
+        {
+          "part": "m075_prop_capedutch_crest_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "af_wall_bokaap_orange_gf_l",
+          "mids": [
+            "af_wall_bokaap_orange_gf_m"
+          ],
+          "right": "af_wall_bokaap_orange_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "af_deck_ochre_nw",
+          "n": "af_deck_ochre_n",
+          "ne": "af_deck_ochre_ne",
+          "w_edge": "af_deck_ochre_w",
+          "center": [
+            "af_deck_ochre_cA",
+            "af_deck_ochre_cB"
+          ],
+          "e_edge": "af_deck_ochre_e",
+          "sw": "af_deck_ochre_sw",
+          "s": "af_deck_ochre_s",
+          "se": "af_deck_ochre_se"
+        },
+        {
+          "part": "m075_prop_capedutch_crest_2x1",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 2,
+          "w": 5,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 5,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 5,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 5,
+          "left": "af_wall_bokaap_teal_gf_l",
+          "mids": [
+            "af_wall_bokaap_teal_gf_m"
+          ],
+          "right": "af_wall_bokaap_teal_gf_r"
+        },
+        {
+          "part": "m075_win_georgian_sash_1x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m075_win_georgian_sash_1x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "m075_win_georgian_sash_1x1",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "m075_win_georgian_sash_1x1",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "af_win_louver",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "af_win_louver",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "m075_prop_stoep_veranda_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "af_awning_yellow_2x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "af_door_carved_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "af_win_casement",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "af_win_casement",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "af_door_carved_2x1",
+          "x": 7,
+          "y": 5
+        }
+      ],
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m075_af_bokaap_cape/assembled/m075_af_bokaap_twin_rowhouse.png"
+    },
+    {
+      "id": "m075_af_cape_malay_spice_bakery",
+      "packId": "m075_af_bokaap_cape",
+      "packCode": "m075",
+      "region": "af",
+      "nameKo": "케이프 말레이 향신료·베이커리 상점",
+      "nameEn": "Cape Malay Spice & Bakery Shop",
+      "category": "commercial",
+      "style": "af",
+      "interior": "shop",
+      "width": 6,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m075_af_bokaap_cape",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "케이프말레이",
+        "향신료가게",
+        "베이커리",
+        "보카프",
+        "상점",
+        "cape-malay",
+        "spice-shop",
+        "bakery",
+        "bo-kaap",
+        "cape-town"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "af_roof_terra_ridge_l",
+          "mids": [
+            "af_roof_terra_ridge_m"
+          ],
+          "right": "af_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "af_roof_terra_eave_l",
+          "mids": [
+            "af_roof_terra_eave_m"
+          ],
+          "right": "af_roof_terra_eave_r"
+        },
+        {
+          "part": "m075_prop_capedutch_crest_2x1",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "af_wall_white_gf_l",
+          "mids": [
+            "af_wall_white_gf_m"
+          ],
+          "right": "af_wall_white_gf_r"
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m075_win_georgian_sash_1x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "m075_win_georgian_sash_1x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "m075_sign_cape_bistro_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "af_win_louver",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "af_win_louver",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "af_awning_yellow_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "af_awning_teal_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "af_door_carved_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 3,
+          "y": 5
+        }
+      ],
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m075_af_bokaap_cape/assembled/m075_af_cape_malay_spice_bakery.png"
+    },
+    {
+      "id": "m075_af_victorian_coffee_roaster",
+      "packId": "m075_af_bokaap_cape",
+      "packCode": "m075",
+      "region": "af",
+      "nameKo": "케이프타운 빅토리안 베란다 커피 로스터리",
+      "nameEn": "Cape Town Victorian-Veranda Coffee Roaster",
+      "category": "commercial",
+      "style": "af",
+      "interior": "cafe",
+      "width": 7,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m075_af_bokaap_cape",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "커피로스터리",
+        "빅토리안베란다",
+        "카페",
+        "케이프타운",
+        "브루키레이스",
+        "coffee-roaster",
+        "victorian-veranda",
+        "cafe",
+        "broekie-lace",
+        "cape-town"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "af_roof_tin_blue_ridge_l",
+          "mids": [
+            "af_roof_tin_blue_ridge_m"
+          ],
+          "right": "af_roof_tin_blue_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "af_roof_tin_blue_eave_l",
+          "mids": [
+            "af_roof_tin_blue_eave_m"
+          ],
+          "right": "af_roof_tin_blue_eave_r"
+        },
+        {
+          "part": "af_prop_hvac",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "af_prop_solar_2x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "af_wall_bokaap_teal_gf_l",
+          "mids": [
+            "af_wall_bokaap_teal_gf_m"
+          ],
+          "right": "af_wall_bokaap_teal_gf_r"
+        },
+        {
+          "part": "m075_win_georgian_sash_1x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "m075_win_georgian_sash_1x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "af_win_louver",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "af_win_louver",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m075_sign_cape_bistro_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "m075_prop_stoep_veranda_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m075_prop_stoep_veranda_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "af_door_glass_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 4,
+          "y": 6
+        }
+      ],
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m075_af_bokaap_cape/assembled/m075_af_victorian_coffee_roaster.png"
+    },
+    {
+      "id": "m075_af_campsbay_modern_villa",
+      "packId": "m075_af_bokaap_cape",
+      "packCode": "m075",
+      "region": "af",
+      "nameKo": "캠프스베이 모던 콘크리트·글라스 빌라",
+      "nameEn": "Camps Bay Modern Concrete-and-Glass Villa",
+      "category": "residential",
+      "style": "af",
+      "interior": "house",
+      "width": 9,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m075_af_bokaap_cape",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "캠프스베이",
+        "모던빌라",
+        "콘크리트글라스",
+        "해안주택",
+        "케이프타운",
+        "camps-bay",
+        "modern-villa",
+        "concrete-glass",
+        "coastal-luxury",
+        "cape-town"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "af_deck_conc_nw",
+          "n": "af_deck_conc_n",
+          "ne": "af_deck_conc_ne",
+          "w_edge": "af_deck_conc_w",
+          "center": [
+            "af_deck_conc_cA",
+            "af_deck_conc_cB"
+          ],
+          "e_edge": "af_deck_conc_e",
+          "sw": "af_deck_conc_sw",
+          "s": "af_deck_conc_s",
+          "se": "af_deck_conc_se"
+        },
+        {
+          "part": "af_prop_solar_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "af_prop_hvac",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "af_wall_glass_l",
+          "mids": [
+            "af_wall_glass_mA",
+            "af_wall_glass_mB"
+          ],
+          "right": "af_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "af_wall_glass_l",
+          "mids": [
+            "af_wall_glass_mA",
+            "af_wall_glass_mB"
+          ],
+          "right": "af_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA",
+            "af_wall_conc_mB"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "af_wall_conc_gf_l",
+          "mids": [
+            "af_wall_conc_gf_m"
+          ],
+          "right": "af_wall_conc_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 1,
+          "w": 4,
+          "h": 2,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ],
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se"
+        },
+        {
+          "part": "m075_prop_rooftop_pergola_2x1",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 4,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA",
+            "af_wall_conc_mB"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 4,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA",
+            "af_wall_conc_mB"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 4,
+          "left": "af_wall_conc_gf_l",
+          "mids": [
+            "af_wall_conc_gf_m"
+          ],
+          "right": "af_wall_conc_gf_r"
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "af_door_glass_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 6,
+          "y": 5
+        }
+      ],
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m075_af_bokaap_cape/assembled/m075_af_campsbay_modern_villa.png"
+    },
+    {
+      "id": "m075_af_stellenbosch_winery_hall",
+      "packId": "m075_af_bokaap_cape",
+      "packCode": "m075",
+      "region": "af",
+      "nameKo": "스텔렌보스 케이프더치 화이트 와이너리 홀",
+      "nameEn": "Stellenbosch Cape-Dutch Whitewashed Winery Hall",
+      "category": "commercial",
+      "style": "af",
+      "interior": "restaurant",
+      "width": 11,
+      "height": 7,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "pack:m075_af_bokaap_cape",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "스텔렌보스",
+        "케이프더치",
+        "와이너리",
+        "화이트워시",
+        "초가지붕",
+        "stellenbosch",
+        "cape-dutch",
+        "winery",
+        "whitewashed",
+        "thatch-roof",
+        "south-africa"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 0,
+          "w": 5,
+          "left": "af_roof_thatch_ridge_l",
+          "mids": [
+            "af_roof_thatch_ridge_m"
+          ],
+          "right": "af_roof_thatch_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 1,
+          "w": 5,
+          "left": "af_roof_thatch_eave_l",
+          "mids": [
+            "af_roof_thatch_eave_m"
+          ],
+          "right": "af_roof_thatch_eave_r"
+        },
+        {
+          "part": "m075_prop_capedutch_crest_2x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 5,
+          "left": "af_wall_white_gf_l",
+          "mids": [
+            "af_wall_white_gf_m"
+          ],
+          "right": "af_wall_white_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 3,
+          "left": "af_roof_thatch_ridge_l",
+          "mids": [
+            "af_roof_thatch_ridge_m"
+          ],
+          "right": "af_roof_thatch_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "left": "af_roof_thatch_eave_l",
+          "mids": [
+            "af_roof_thatch_eave_m"
+          ],
+          "right": "af_roof_thatch_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "af_wall_white_gf_l",
+          "mids": [
+            "af_wall_white_gf_m"
+          ],
+          "right": "af_wall_white_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 1,
+          "w": 3,
+          "left": "af_roof_thatch_ridge_l",
+          "mids": [
+            "af_roof_thatch_ridge_m"
+          ],
+          "right": "af_roof_thatch_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 2,
+          "w": 3,
+          "left": "af_roof_thatch_eave_l",
+          "mids": [
+            "af_roof_thatch_eave_m"
+          ],
+          "right": "af_roof_thatch_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 3,
+          "w": 3,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 4,
+          "w": 3,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 3,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 3,
+          "left": "af_wall_white_gf_l",
+          "mids": [
+            "af_wall_white_gf_m"
+          ],
+          "right": "af_wall_white_gf_r"
+        },
+        {
+          "part": "m075_win_georgian_sash_1x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "m075_win_georgian_sash_1x1",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "m075_win_georgian_sash_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m075_win_georgian_sash_1x1",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "af_win_louver",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m075_sign_cape_bistro_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "af_win_louver",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "m075_prop_stoep_veranda_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m075_win_georgian_sash_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m075_win_georgian_sash_1x1",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "af_door_carved_2x1",
+          "x": 4,
+          "y": 6
+        }
+      ],
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m075_af_bokaap_cape/assembled/m075_af_stellenbosch_winery_hall.png"
+    },
+    {
+      "id": "m075_af_waterfront_seafood_hall",
+      "packId": "m075_af_bokaap_cape",
+      "packCode": "m075",
+      "region": "af",
+      "nameKo": "V&A 워터프론트 크래프트비어·시푸드 홀",
+      "nameEn": "Waterfront Craft-Beer & Seafood Hall",
+      "category": "commercial",
+      "style": "af",
+      "interior": "restaurant",
+      "width": 10,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m075_af_bokaap_cape",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "워터프론트",
+        "크래프트비어",
+        "시푸드홀",
+        "항구레스토랑",
+        "케이프타운",
+        "waterfront",
+        "craft-beer",
+        "seafood-hall",
+        "va-waterfront",
+        "cape-town"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "left": "af_roof_tin_rust_ridge_l",
+          "mids": [
+            "af_roof_tin_rust_ridge_m"
+          ],
+          "right": "af_roof_tin_rust_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 10,
+          "left": "af_roof_tin_rust_eave_l",
+          "mids": [
+            "af_roof_tin_rust_eave_m"
+          ],
+          "right": "af_roof_tin_rust_eave_r"
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m075_prop_harbor_clock_2x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 10,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "m075_sign_cape_bistro_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "af_awning_red_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m075_prop_stoep_veranda_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "af_awning_teal_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "af_door_shutter_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "af_door_glass_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 7,
+          "y": 6
+        }
+      ],
+      "dualCells": 24,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m075_af_bokaap_cape/assembled/m075_af_waterfront_seafood_hall.png"
+    },
+    {
+      "id": "m075_af_woodstock_design_loft",
+      "packId": "m075_af_bokaap_cape",
+      "packCode": "m075",
+      "region": "af",
+      "nameKo": "우드스톡 모던 브릭·스틸 디자인 로프트",
+      "nameEn": "Modern Woodstock Brick-and-Steel Design Loft",
+      "category": "commercial",
+      "style": "af",
+      "interior": "office",
+      "width": 8,
+      "height": 8,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m075_af_bokaap_cape",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "우드스톡",
+        "디자인로프트",
+        "브릭스틸",
+        "창작스튜디오",
+        "케이프타운",
+        "woodstock",
+        "design-loft",
+        "brick-steel",
+        "industrial-modern",
+        "cape-town"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ],
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se"
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "af_prop_hvac",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "af_prop_antenna",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "af_wall_conc_gf_l",
+          "mids": [
+            "af_wall_conc_gf_m"
+          ],
+          "right": "af_wall_conc_gf_r"
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "af_sign_market_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "af_awning_teal_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "af_door_glass_2x1",
+          "x": 5,
+          "y": 7
+        }
+      ],
+      "dualCells": 27,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m075_af_bokaap_cape/assembled/m075_af_woodstock_design_loft.png"
+    },
+    {
+      "id": "m075_af_coastal_surf_outdoor_shop",
+      "packId": "m075_af_bokaap_cape",
+      "packCode": "m075",
+      "region": "af",
+      "nameKo": "케이프 해안 서핑·아웃도어 숍",
+      "nameEn": "Coastal Surf & Outdoor Shop",
+      "category": "commercial",
+      "style": "af",
+      "interior": "shop",
+      "width": 6,
+      "height": 5,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m075_af_bokaap_cape",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "서핑숍",
+        "아웃도어",
+        "뮤젠버그",
+        "해안상점",
+        "케이프타운",
+        "surf-shop",
+        "outdoor-gear",
+        "muizenberg",
+        "coastal-shop",
+        "cape-town"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "af_roof_tin_blue_ridge_l",
+          "mids": [
+            "af_roof_tin_blue_ridge_m"
+          ],
+          "right": "af_roof_tin_blue_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "af_roof_tin_blue_eave_l",
+          "mids": [
+            "af_roof_tin_blue_eave_m"
+          ],
+          "right": "af_roof_tin_blue_eave_r"
+        },
+        {
+          "part": "af_prop_solar_2x1",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "af_wall_bokaap_teal_gf_l",
+          "mids": [
+            "af_wall_bokaap_teal_gf_m"
+          ],
+          "right": "af_wall_bokaap_teal_gf_r"
+        },
+        {
+          "part": "af_win_louver",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "af_sign_market_2x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "af_win_louver",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "af_awning_yellow_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "af_awning_red_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "af_door_glass_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 3,
+          "y": 4
+        }
+      ],
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m075_af_bokaap_cape/assembled/m075_af_coastal_surf_outdoor_shop.png"
+    },
+    {
+      "id": "m075_af_maboneng_art_gallery",
+      "packId": "m075_af_bokaap_cape",
+      "packCode": "m075",
+      "region": "af",
+      "nameKo": "요하네스버그 마보넹 아트 갤러리 블록",
+      "nameEn": "Johannesburg Maboneng Art-Gallery Block",
+      "category": "cultural",
+      "style": "af",
+      "interior": "museum",
+      "width": 9,
+      "height": 8,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:cultural",
+        "pack:m075_af_bokaap_cape",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "요하네스버그",
+        "마보넹",
+        "아트갤러리",
+        "현대미술관",
+        "남아공",
+        "johannesburg",
+        "maboneng",
+        "art-gallery",
+        "contemporary-art",
+        "south-africa"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "h": 2,
+          "nw": "af_deck_conc_nw",
+          "n": "af_deck_conc_n",
+          "ne": "af_deck_conc_ne",
+          "w_edge": "af_deck_conc_w",
+          "center": [
+            "af_deck_conc_cA",
+            "af_deck_conc_cB"
+          ],
+          "e_edge": "af_deck_conc_e",
+          "sw": "af_deck_conc_sw",
+          "s": "af_deck_conc_s",
+          "se": "af_deck_conc_se"
+        },
+        {
+          "part": "m075_prop_rooftop_pergola_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "af_prop_hvac",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA",
+            "af_wall_conc_mB"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA",
+            "af_wall_conc_mB"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA",
+            "af_wall_conc_mB"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA",
+            "af_wall_conc_mB"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA",
+            "af_wall_conc_mB"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "af_wall_conc_gf_l",
+          "mids": [
+            "af_wall_conc_gf_m"
+          ],
+          "right": "af_wall_conc_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 2,
+          "w": 4,
+          "left": "af_wall_glass_l",
+          "mids": [
+            "af_wall_glass_mA",
+            "af_wall_glass_mB"
+          ],
+          "right": "af_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 4,
+          "left": "af_wall_glass_l",
+          "mids": [
+            "af_wall_glass_mA",
+            "af_wall_glass_mB"
+          ],
+          "right": "af_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 4,
+          "left": "af_wall_glass_l",
+          "mids": [
+            "af_wall_glass_mA",
+            "af_wall_glass_mB"
+          ],
+          "right": "af_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 4,
+          "left": "af_wall_glass_l",
+          "mids": [
+            "af_wall_glass_mA",
+            "af_wall_glass_mB"
+          ],
+          "right": "af_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 4,
+          "left": "af_wall_glass_l",
+          "mids": [
+            "af_wall_glass_mA",
+            "af_wall_glass_mB"
+          ],
+          "right": "af_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 4,
+          "left": "af_wall_glass_gf_l",
+          "mids": [
+            "af_wall_glass_gf_m"
+          ],
+          "right": "af_wall_glass_gf_r"
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "af_awning_red_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "af_door_glass_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 6,
+          "y": 7
+        }
+      ],
+      "dualCells": 26,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m075_af_bokaap_cape/assembled/m075_af_maboneng_art_gallery.png"
+    },
+    {
+      "id": "m075_af_boutique_guest_lodge",
+      "packId": "m075_af_bokaap_cape",
+      "packCode": "m075",
+      "region": "af",
+      "nameKo": "부티크 게스트 롯지 타운하우스",
+      "nameEn": "Boutique Guest-Lodge Townhouse",
+      "category": "commercial",
+      "style": "af",
+      "interior": "hotel",
+      "width": 7,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m075_af_bokaap_cape",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "게스트롯지",
+        "부티크호텔",
+        "타운하우스",
+        "케이프타운",
+        "숙박",
+        "guest-lodge",
+        "boutique-hotel",
+        "townhouse",
+        "cape-town",
+        "south-africa"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "af_roof_terra_ridge_l",
+          "mids": [
+            "af_roof_terra_ridge_m"
+          ],
+          "right": "af_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "af_roof_terra_eave_l",
+          "mids": [
+            "af_roof_terra_eave_m"
+          ],
+          "right": "af_roof_terra_eave_r"
+        },
+        {
+          "part": "m075_prop_capedutch_crest_2x1",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "af_prop_water_tank",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "af_wall_white_gf_l",
+          "mids": [
+            "af_wall_white_gf_m"
+          ],
+          "right": "af_wall_white_gf_r"
+        },
+        {
+          "part": "m075_win_georgian_sash_1x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "m075_win_georgian_sash_1x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "af_win_louver",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m075_sign_cape_bistro_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "m075_prop_stoep_veranda_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m075_prop_stoep_veranda_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "af_door_carved_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "m075_win_georgian_sash_1x1",
+          "x": 5,
+          "y": 6
+        }
+      ],
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m075_af_bokaap_cape/assembled/m075_af_boutique_guest_lodge.png"
+    },
+    {
+      "id": "m075_af_jazz_livemusic_club",
+      "packId": "m075_af_bokaap_cape",
+      "packCode": "m075",
+      "region": "af",
+      "nameKo": "케이프 재즈·라이브뮤직 클럽 하우스",
+      "nameEn": "Jazz & Live-Music Club House",
+      "category": "commercial",
+      "style": "af",
+      "interior": "bar",
+      "width": 7,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m075_af_bokaap_cape",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "재즈클럽",
+        "라이브뮤직",
+        "롱스트리트",
+        "케이프타운",
+        "바",
+        "jazz-club",
+        "live-music",
+        "long-street",
+        "cape-town",
+        "nightlife"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "af_deck_conc_nw",
+          "n": "af_deck_conc_n",
+          "ne": "af_deck_conc_ne",
+          "w_edge": "af_deck_conc_w",
+          "center": [
+            "af_deck_conc_cA",
+            "af_deck_conc_cB"
+          ],
+          "e_edge": "af_deck_conc_e",
+          "sw": "af_deck_conc_sw",
+          "s": "af_deck_conc_s",
+          "se": "af_deck_conc_se"
+        },
+        {
+          "part": "af_prop_hvac",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m075_prop_rooftop_pergola_2x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "gl_wall_industrial_gf_l",
+          "mids": [
+            "gl_wall_industrial_gf_m"
+          ],
+          "right": "gl_wall_industrial_gf_r"
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "af_win_louver",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m075_sign_cape_bistro_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "af_win_louver",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m075_prop_stoep_veranda_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "af_awning_red_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "af_door_carved_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 4,
+          "y": 5
+        }
+      ],
+      "dualCells": 18,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m075_af_bokaap_cape/assembled/m075_af_jazz_livemusic_club.png"
+    },
+    {
+      "id": "m075_af_corner_bookstore_deli",
+      "packId": "m075_af_bokaap_cape",
+      "packCode": "m075",
+      "region": "af",
+      "nameKo": "코너 서점·델리 타운하우스",
+      "nameEn": "Corner Bookstore & Deli",
+      "category": "commercial",
+      "style": "af",
+      "interior": "shop",
+      "width": 6,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m075_af_bokaap_cape",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "코너서점",
+        "델리",
+        "북카페",
+        "클루프스트리트",
+        "케이프타운",
+        "bookstore",
+        "deli",
+        "corner-shop",
+        "kloof-street",
+        "cape-town"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "af_deck_white_nw",
+          "n": "af_deck_white_n",
+          "ne": "af_deck_white_ne",
+          "w_edge": "af_deck_white_w",
+          "center": [
+            "af_deck_white_cA",
+            "af_deck_white_cB"
+          ],
+          "e_edge": "af_deck_white_e",
+          "sw": "af_deck_white_sw",
+          "s": "af_deck_white_s",
+          "se": "af_deck_white_se"
+        },
+        {
+          "part": "af_prop_sat_dish",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "af_prop_solar_2x1",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "af_wall_white_gf_l",
+          "mids": [
+            "af_wall_white_gf_m"
+          ],
+          "right": "af_wall_white_gf_r"
+        },
+        {
+          "part": "m075_win_georgian_sash_1x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "m075_win_georgian_sash_1x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "m075_sign_cape_bistro_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "af_awning_teal_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "af_awning_yellow_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "af_door_arch_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 3,
+          "y": 5
+        }
+      ],
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m075_af_bokaap_cape/assembled/m075_af_corner_bookstore_deli.png"
+    },
+    {
+      "id": "m075_af_bokaap_3bay_terrace",
+      "packId": "m075_af_bokaap_cape",
+      "packCode": "m075",
+      "region": "af",
+      "nameKo": "보카프 3연립 컬러풀 테라스 블록",
+      "nameEn": "Colorful 3-Bay Bo-Kaap Terraced Block",
+      "category": "residential",
+      "style": "af",
+      "interior": "house",
+      "width": 12,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m075_af_bokaap_cape",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "보카프",
+        "3연립",
+        "컬러풀테라스",
+        "웨일스트리트",
+        "케이프타운",
+        "bo-kaap",
+        "3-bay-terrace",
+        "wale-street",
+        "colorful-row",
+        "cape-town"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "af_deck_white_nw",
+          "n": "af_deck_white_n",
+          "ne": "af_deck_white_ne",
+          "w_edge": "af_deck_white_w",
+          "center": [
+            "af_deck_white_cA",
+            "af_deck_white_cB"
+          ],
+          "e_edge": "af_deck_white_e",
+          "sw": "af_deck_white_sw",
+          "s": "af_deck_white_s",
+          "se": "af_deck_white_se"
+        },
+        {
+          "part": "m075_prop_capedutch_crest_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "af_wall_bokaap_orange_gf_l",
+          "mids": [
+            "af_wall_bokaap_orange_gf_m"
+          ],
+          "right": "af_wall_bokaap_orange_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "af_deck_ochre_nw",
+          "n": "af_deck_ochre_n",
+          "ne": "af_deck_ochre_ne",
+          "w_edge": "af_deck_ochre_w",
+          "center": [
+            "af_deck_ochre_cA",
+            "af_deck_ochre_cB"
+          ],
+          "e_edge": "af_deck_ochre_e",
+          "sw": "af_deck_ochre_sw",
+          "s": "af_deck_ochre_s",
+          "se": "af_deck_ochre_se"
+        },
+        {
+          "part": "m075_prop_capedutch_crest_2x1",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 4,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 4,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 4,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 4,
+          "left": "af_wall_bokaap_teal_gf_l",
+          "mids": [
+            "af_wall_bokaap_teal_gf_m"
+          ],
+          "right": "af_wall_bokaap_teal_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 8,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "af_deck_white_nw",
+          "n": "af_deck_white_n",
+          "ne": "af_deck_white_ne",
+          "w_edge": "af_deck_white_w",
+          "center": [
+            "af_deck_white_cA",
+            "af_deck_white_cB"
+          ],
+          "e_edge": "af_deck_white_e",
+          "sw": "af_deck_white_sw",
+          "s": "af_deck_white_s",
+          "se": "af_deck_white_se"
+        },
+        {
+          "part": "af_prop_crenel_2x1",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 2,
+          "w": 4,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 3,
+          "w": 4,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 4,
+          "w": 4,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 4,
+          "left": "af_wall_white_gf_l",
+          "mids": [
+            "af_wall_white_gf_m"
+          ],
+          "right": "af_wall_white_gf_r"
+        },
+        {
+          "part": "m075_win_georgian_sash_1x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m075_win_georgian_sash_1x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "m075_win_georgian_sash_1x1",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "m075_win_georgian_sash_1x1",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "af_win_louver",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "af_win_louver",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "m075_prop_stoep_veranda_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "af_awning_yellow_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "af_awning_teal_2x1",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "af_door_carved_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "af_door_carved_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "af_door_carved_2x1",
+          "x": 9,
+          "y": 5
+        }
+      ],
+      "dualCells": 30,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m075_af_bokaap_cape/assembled/m075_af_bokaap_3bay_terrace.png"
+    },
+    {
+      "id": "m075_af_botanical_conservatory_cafe",
+      "packId": "m075_af_bokaap_cape",
+      "packCode": "m075",
+      "region": "af",
+      "nameKo": "커스텐보시 보태니컬 온실 카페",
+      "nameEn": "Botanical Garden Conservatory Cafe",
+      "category": "commercial",
+      "style": "af",
+      "interior": "cafe",
+      "width": 10,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m075_af_bokaap_cape",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "보태니컬가든",
+        "온실카페",
+        "커스텐보시",
+        "핀보스",
+        "케이프타운",
+        "botanical-garden",
+        "conservatory",
+        "glasshouse-cafe",
+        "kirstenbosch",
+        "fynbos"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "af_deck_white_nw",
+          "n": "af_deck_white_n",
+          "ne": "af_deck_white_ne",
+          "w_edge": "af_deck_white_w",
+          "center": [
+            "af_deck_white_cA",
+            "af_deck_white_cB"
+          ],
+          "e_edge": "af_deck_white_e",
+          "sw": "af_deck_white_sw",
+          "s": "af_deck_white_s",
+          "se": "af_deck_white_se"
+        },
+        {
+          "part": "af_prop_dome_2x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 4,
+          "left": "af_wall_glass_l",
+          "mids": [
+            "af_wall_glass_mA",
+            "af_wall_glass_mB"
+          ],
+          "right": "af_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 4,
+          "left": "af_wall_glass_l",
+          "mids": [
+            "af_wall_glass_mA",
+            "af_wall_glass_mB"
+          ],
+          "right": "af_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 4,
+          "left": "af_wall_glass_l",
+          "mids": [
+            "af_wall_glass_mA",
+            "af_wall_glass_mB"
+          ],
+          "right": "af_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 4,
+          "left": "af_wall_glass_gf_l",
+          "mids": [
+            "af_wall_glass_gf_m"
+          ],
+          "right": "af_wall_glass_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 3,
+          "h": 2,
+          "nw": "af_deck_ochre_nw",
+          "n": "af_deck_ochre_n",
+          "ne": "af_deck_ochre_ne",
+          "w_edge": "af_deck_ochre_w",
+          "center": [
+            "af_deck_ochre_cA",
+            "af_deck_ochre_cB"
+          ],
+          "e_edge": "af_deck_ochre_e",
+          "sw": "af_deck_ochre_sw",
+          "s": "af_deck_ochre_s",
+          "se": "af_deck_ochre_se"
+        },
+        {
+          "part": "m075_prop_rooftop_pergola_2x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "af_wall_white_gf_l",
+          "mids": [
+            "af_wall_white_gf_m"
+          ],
+          "right": "af_wall_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 7,
+          "y": 1,
+          "w": 3,
+          "h": 2,
+          "nw": "af_deck_ochre_nw",
+          "n": "af_deck_ochre_n",
+          "ne": "af_deck_ochre_ne",
+          "w_edge": "af_deck_ochre_w",
+          "center": [
+            "af_deck_ochre_cA",
+            "af_deck_ochre_cB"
+          ],
+          "e_edge": "af_deck_ochre_e",
+          "sw": "af_deck_ochre_sw",
+          "s": "af_deck_ochre_s",
+          "se": "af_deck_ochre_se"
+        },
+        {
+          "part": "m075_prop_rooftop_pergola_2x1",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 3,
+          "w": 3,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 3,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 3,
+          "left": "af_wall_white_gf_l",
+          "mids": [
+            "af_wall_white_gf_m"
+          ],
+          "right": "af_wall_white_gf_r"
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "m075_win_georgian_sash_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m075_sign_cape_bistro_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m075_win_georgian_sash_1x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "af_win_louver",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m075_prop_stoep_veranda_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "af_win_louver",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "af_door_glass_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 8,
+          "y": 5
+        }
+      ],
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m075_af_bokaap_cape/assembled/m075_af_botanical_conservatory_cafe.png"
+    },
+    {
+      "id": "m075_af_timber_stone_eco_townhouse",
+      "packId": "m075_af_bokaap_cape",
+      "packCode": "m075",
+      "region": "af",
+      "nameKo": "모던 목재·석재 에코 타운하우스",
+      "nameEn": "Modern Timber-and-Stone Eco Townhouse",
+      "category": "residential",
+      "style": "af",
+      "interior": "house",
+      "width": 6,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m075_af_bokaap_cape",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "에코타운하우스",
+        "목재석재",
+        "친환경주택",
+        "태양광",
+        "남아공",
+        "eco-townhouse",
+        "timber-stone",
+        "solar-roof",
+        "sustainable",
+        "cape-town"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "gl_roof_steel_ridge_l",
+          "mids": [
+            "gl_roof_steel_ridge_m"
+          ],
+          "right": "gl_roof_steel_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "gl_roof_steel_eave_l",
+          "mids": [
+            "gl_roof_steel_eave_m"
+          ],
+          "right": "gl_roof_steel_eave_r"
+        },
+        {
+          "part": "af_prop_solar_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "af_prop_solar_2x1",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "af_wall_adobe_gf_l",
+          "mids": [
+            "af_wall_adobe_gf_m"
+          ],
+          "right": "af_wall_adobe_gf_r"
+        },
+        {
+          "part": "af_win_louver",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "af_win_louver",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "af_win_louver",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "af_win_louver",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m075_prop_stoep_veranda_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "af_door_glass_2x1",
+          "x": 2,
+          "y": 6
+        }
+      ],
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m075_af_bokaap_cape/assembled/m075_af_timber_stone_eco_townhouse.png"
+    },
+    {
+      "id": "m075_af_harbor_clock_office",
+      "packId": "m075_af_bokaap_cape",
+      "packCode": "m075",
+      "region": "af",
+      "nameKo": "역사적 케이프 항구 시계탑 오피스",
+      "nameEn": "Historic Harbor Clock-Office",
+      "category": "civic",
+      "style": "af",
+      "interior": "office",
+      "width": 8,
+      "height": 9,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:civic",
+        "pack:m075_af_bokaap_cape",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "항구시계탑",
+        "워터프론트",
+        "빅토리안",
+        "관공서",
+        "랜드마크",
+        "harbor-clock",
+        "clock-tower",
+        "va-waterfront",
+        "victorian-office",
+        "cape-town"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "left": "af_roof_tin_rust_ridge_l",
+          "mids": [
+            "af_roof_tin_rust_ridge_m"
+          ],
+          "right": "af_roof_tin_rust_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "left": "af_roof_tin_rust_eave_l",
+          "mids": [
+            "af_roof_tin_rust_eave_m"
+          ],
+          "right": "af_roof_tin_rust_eave_r"
+        },
+        {
+          "part": "m075_prop_harbor_clock_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 4,
+          "left": "af_roof_tin_blue_ridge_l",
+          "mids": [
+            "af_roof_tin_blue_ridge_m"
+          ],
+          "right": "af_roof_tin_blue_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 4,
+          "left": "af_roof_tin_blue_eave_l",
+          "mids": [
+            "af_roof_tin_blue_eave_m"
+          ],
+          "right": "af_roof_tin_blue_eave_r"
+        },
+        {
+          "part": "af_prop_antenna",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 4,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 4,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 4,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 4,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 4,
+          "left": "af_wall_white_gf_l",
+          "mids": [
+            "af_wall_white_gf_m"
+          ],
+          "right": "af_wall_white_gf_r"
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "m075_win_georgian_sash_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m075_win_georgian_sash_1x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "m075_win_georgian_sash_1x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m075_win_georgian_sash_1x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "af_win_louver",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "af_win_louver",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "m075_sign_cape_bistro_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "m075_prop_stoep_veranda_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "af_awning_teal_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "af_door_glass_2x1",
+          "x": 5,
+          "y": 8
+        }
+      ],
+      "dualCells": 24,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m075_af_bokaap_cape/assembled/m075_af_harbor_clock_office.png"
+    },
+    {
+      "id": "m075_af_sunset_rooftop_bistro",
+      "packId": "m075_af_bokaap_cape",
+      "packCode": "m075",
+      "region": "af",
+      "nameKo": "선셋 루프탑 테라스 비스트로",
+      "nameEn": "Sunset Rooftop-Terrace Bistro",
+      "category": "commercial",
+      "style": "af",
+      "interior": "restaurant",
+      "width": 9,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m075_af_bokaap_cape",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "루프탑비스트로",
+        "선셋테라스",
+        "시포인트",
+        "케이프타운",
+        "레스토랑",
+        "rooftop-bistro",
+        "sunset-terrace",
+        "sea-point",
+        "cape-town",
+        "dining"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "h": 3,
+          "nw": "af_deck_ochre_nw",
+          "n": "af_deck_ochre_n",
+          "ne": "af_deck_ochre_ne",
+          "w_edge": "af_deck_ochre_w",
+          "center": [
+            "af_deck_ochre_cA",
+            "af_deck_ochre_cB"
+          ],
+          "e_edge": "af_deck_ochre_e",
+          "sw": "af_deck_ochre_sw",
+          "s": "af_deck_ochre_s",
+          "se": "af_deck_ochre_se"
+        },
+        {
+          "part": "m075_prop_rooftop_pergola_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m075_prop_rooftop_pergola_2x1",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "af_prop_hvac",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "af_wall_bokaap_orange_gf_l",
+          "mids": [
+            "af_wall_bokaap_orange_gf_m"
+          ],
+          "right": "af_wall_bokaap_orange_gf_r"
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "af_win_louver",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m075_sign_cape_bistro_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "af_win_louver",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "m075_prop_stoep_veranda_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "af_awning_yellow_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m075_prop_stoep_veranda_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "af_door_glass_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 6,
+          "y": 6
+        }
+      ],
+      "dualCells": 28,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m075_af_bokaap_cape/assembled/m075_af_sunset_rooftop_bistro.png"
+    },
+    {
+      "id": "m075_af_grand_cape_waterfront_hotel",
+      "packId": "m075_af_bokaap_cape",
+      "packCode": "m075",
+      "region": "af",
+      "nameKo": "그랜드 케이프 워터프론트 호텔",
+      "nameEn": "Grand Cape Waterfront Hotel",
+      "category": "landmark",
+      "style": "af",
+      "interior": "hotel",
+      "width": 13,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 1,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 10,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:landmark",
+        "pack:m075_af_bokaap_cape",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "그랜드호텔",
+        "워터프론트",
+        "랜드마크",
+        "케이프타운",
+        "테이블베이",
+        "grand-hotel",
+        "waterfront-hotel",
+        "landmark",
+        "cape-town",
+        "south-africa"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 0,
+          "w": 7,
+          "left": "gl_roof_teal_ridge_l",
+          "mids": [
+            "gl_roof_teal_ridge_m"
+          ],
+          "right": "gl_roof_teal_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 1,
+          "w": 7,
+          "left": "gl_roof_teal_eave_l",
+          "mids": [
+            "gl_roof_teal_eave_m"
+          ],
+          "right": "gl_roof_teal_eave_r"
+        },
+        {
+          "part": "m075_prop_harbor_clock_2x1",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "af_prop_hvac",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "af_prop_hvac",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 7,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 7,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 7,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 7,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 7,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 7,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
+          "w": 7,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 9,
+          "w": 7,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "nw": "af_deck_white_nw",
+          "n": "af_deck_white_n",
+          "ne": "af_deck_white_ne",
+          "w_edge": "af_deck_white_w",
+          "center": [
+            "af_deck_white_cA",
+            "af_deck_white_cB"
+          ],
+          "e_edge": "af_deck_white_e",
+          "sw": "af_deck_white_sw",
+          "s": "af_deck_white_s",
+          "se": "af_deck_white_se"
+        },
+        {
+          "part": "m075_prop_capedutch_crest_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 3,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 3,
+          "left": "af_wall_bokaap_orange_gf_l",
+          "mids": [
+            "af_wall_bokaap_orange_gf_m"
+          ],
+          "right": "af_wall_bokaap_orange_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 10,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "nw": "af_deck_white_nw",
+          "n": "af_deck_white_n",
+          "ne": "af_deck_white_ne",
+          "w_edge": "af_deck_white_w",
+          "center": [
+            "af_deck_white_cA",
+            "af_deck_white_cB"
+          ],
+          "e_edge": "af_deck_white_e",
+          "sw": "af_deck_white_sw",
+          "s": "af_deck_white_s",
+          "se": "af_deck_white_se"
+        },
+        {
+          "part": "m075_prop_capedutch_crest_2x1",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 4,
+          "w": 3,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 5,
+          "w": 3,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 6,
+          "w": 3,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 7,
+          "w": 3,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 8,
+          "w": 3,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 9,
+          "w": 3,
+          "left": "af_wall_bokaap_teal_gf_l",
+          "mids": [
+            "af_wall_bokaap_teal_gf_m"
+          ],
+          "right": "af_wall_bokaap_teal_gf_r"
+        },
+        {
+          "part": "m075_win_georgian_sash_1x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "m075_win_georgian_sash_1x1",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "m075_win_georgian_sash_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m075_win_georgian_sash_1x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "m075_win_georgian_sash_1x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "m075_win_georgian_sash_1x1",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "af_win_louver",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "af_win_louver",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "af_win_louver",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m075_win_georgian_sash_1x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m075_win_georgian_sash_1x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "af_win_louver",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m075_sign_cape_bistro_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "af_awning_yellow_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "m075_prop_stoep_veranda_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "m075_prop_stoep_veranda_2x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "af_awning_teal_2x1",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "af_door_glass_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "af_door_carved_2x1",
+          "x": 10,
+          "y": 9
+        }
+      ],
+      "dualCells": 42,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m075_af_bokaap_cape/assembled/m075_af_grand_cape_waterfront_hotel.png"
+    }
+  ]
+}

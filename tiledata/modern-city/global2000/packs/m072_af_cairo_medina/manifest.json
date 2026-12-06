@@ -1,0 +1,5217 @@
+{
+  "packId": "m072_af_cairo_medina",
+  "packCode": "m072",
+  "region": "af",
+  "title": "아프리카 카이로·페스 메디나 상가 20종",
+  "count": 20,
+  "uniqueTilesInPack": 156,
+  "buildings": [
+    {
+      "id": "m072_cairo_spice_souq",
+      "packId": "m072_af_cairo_medina",
+      "packCode": "m072",
+      "region": "af",
+      "nameKo": "카이로 아치 향신료·향수 수크 상점",
+      "nameEn": "Cairo Arched Spice & Perfume Souq Shop",
+      "category": "commercial",
+      "style": "af-cairo-souq",
+      "interior": "shop",
+      "width": 7,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m072_af_cairo_medina",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "cairo",
+        "egypt",
+        "souq",
+        "spice",
+        "perfume",
+        "bazaar",
+        "카이로",
+        "수크",
+        "향신료",
+        "향수",
+        "상점"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "af_deck_ochre_nw",
+          "n": "af_deck_ochre_n",
+          "ne": "af_deck_ochre_ne",
+          "w_edge": "af_deck_ochre_w",
+          "e_edge": "af_deck_ochre_e",
+          "sw": "af_deck_ochre_sw",
+          "s": "af_deck_ochre_s",
+          "se": "af_deck_ochre_se",
+          "center": [
+            "af_deck_ochre_cA",
+            "af_deck_ochre_cB"
+          ]
+        },
+        {
+          "part": "af_prop_crenel_2x1",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "af_prop_crenel_2x1",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "af_prop_sat_dish",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "m072_win_mashrabiya_bay_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m072_win_fez_zellige_2x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "m072_sign_souq_lantern_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "m072_prop_brass_canopy_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "af_awning_yellow_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m072_prop_spice_baskets_2x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "gl_door_souq_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m072_prop_spice_baskets_2x1",
+          "x": 5,
+          "y": 5
+        }
+      ],
+      "dualCells": 19,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_cairo_spice_souq.png"
+    },
+    {
+      "id": "m072_fez_pottery_workshop",
+      "packId": "m072_af_cairo_medina",
+      "packCode": "m072",
+      "region": "af",
+      "nameKo": "페스 청자 타일 도자기 공방",
+      "nameEn": "Fez Blue-Tile Pottery Workshop",
+      "category": "commercial",
+      "style": "af-fez-medina",
+      "interior": "workshop",
+      "width": 8,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m072_af_cairo_medina",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "fez",
+        "morocco",
+        "pottery",
+        "zellige",
+        "ceramic",
+        "workshop",
+        "페스",
+        "모로코",
+        "도자기",
+        "공방",
+        "타일"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "af_deck_white_nw",
+          "n": "af_deck_white_n",
+          "ne": "af_deck_white_ne",
+          "w_edge": "af_deck_white_w",
+          "e_edge": "af_deck_white_e",
+          "sw": "af_deck_white_sw",
+          "s": "af_deck_white_s",
+          "se": "af_deck_white_se",
+          "center": [
+            "af_deck_white_cA",
+            "af_deck_white_cB"
+          ]
+        },
+        {
+          "part": "af_prop_crenel_2x1",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "af_prop_water_tank",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "af_wall_bokaap_teal_gf_l",
+          "mids": [
+            "af_wall_bokaap_teal_gf_m"
+          ],
+          "right": "af_wall_bokaap_teal_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 1,
+          "w": 3,
+          "left": "af_roof_terra_ridge_l",
+          "mids": [
+            "af_roof_terra_ridge_m"
+          ],
+          "right": "af_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 2,
+          "w": 3,
+          "left": "af_roof_terra_eave_l",
+          "mids": [
+            "af_roof_terra_eave_m"
+          ],
+          "right": "af_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 3,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 3,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 3,
+          "left": "af_wall_white_gf_l",
+          "mids": [
+            "af_wall_white_gf_m"
+          ],
+          "right": "af_wall_white_gf_r"
+        },
+        {
+          "part": "m072_win_fez_zellige_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "m072_sign_souq_lantern_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "af_win_louver",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "af_awning_teal_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "af_door_carved_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 5,
+          "y": 5
+        }
+      ],
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_fez_pottery_workshop.png"
+    },
+    {
+      "id": "m072_alexandria_corner_apt",
+      "packId": "m072_af_cairo_medina",
+      "packCode": "m072",
+      "region": "af",
+      "nameKo": "알렉산드리아 지중해·마그레브 코너 아파트",
+      "nameEn": "Alexandria Mediterranean-Maghreb Corner Apartment",
+      "category": "residential",
+      "style": "af-alexandria-med",
+      "interior": "apartment",
+      "width": 9,
+      "height": 8,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m072_af_cairo_medina",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "alexandria",
+        "egypt",
+        "mediterranean",
+        "maghreb",
+        "corner",
+        "apartment",
+        "알렉산드리아",
+        "아파트",
+        "지중해"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "left": "af_roof_terra_ridge_l",
+          "mids": [
+            "af_roof_terra_ridge_m"
+          ],
+          "right": "af_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "left": "af_roof_terra_eave_l",
+          "mids": [
+            "af_roof_terra_eave_m"
+          ],
+          "right": "af_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 1,
+          "w": 5,
+          "h": 2,
+          "nw": "af_deck_white_nw",
+          "n": "af_deck_white_n",
+          "ne": "af_deck_white_ne",
+          "w_edge": "af_deck_white_w",
+          "e_edge": "af_deck_white_e",
+          "sw": "af_deck_white_sw",
+          "s": "af_deck_white_s",
+          "se": "af_deck_white_se",
+          "center": [
+            "af_deck_white_cA",
+            "af_deck_white_cB"
+          ]
+        },
+        {
+          "part": "af_prop_sat_dish",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "af_prop_hvac",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 5,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "af_win_louver",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "af_win_louver",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "m072_win_mashrabiya_bay_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "af_win_louver",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m072_prop_brass_canopy_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "af_door_carved_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "af_door_glass_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 7,
+          "y": 7
+        }
+      ],
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_alexandria_corner_apt.png"
+    },
+    {
+      "id": "m072_brass_lantern_shop",
+      "packId": "m072_af_cairo_medina",
+      "packCode": "m072",
+      "region": "af",
+      "nameKo": "황동 랜턴 장인 공방 상점",
+      "nameEn": "Brass-Lantern Artisan Shop",
+      "category": "commercial",
+      "style": "af-cairo-artisan",
+      "interior": "shop",
+      "width": 6,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m072_af_cairo_medina",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "cairo",
+        "lantern",
+        "brass",
+        "fanous",
+        "artisan",
+        "khan-el-khalili",
+        "황동",
+        "랜턴",
+        "장인",
+        "상점"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "af_deck_ochre_nw",
+          "n": "af_deck_ochre_n",
+          "ne": "af_deck_ochre_ne",
+          "w_edge": "af_deck_ochre_w",
+          "e_edge": "af_deck_ochre_e",
+          "sw": "af_deck_ochre_sw",
+          "s": "af_deck_ochre_s",
+          "se": "af_deck_ochre_se",
+          "center": [
+            "af_deck_ochre_cA",
+            "af_deck_ochre_cB"
+          ]
+        },
+        {
+          "part": "af_prop_crenel_2x1",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "af_prop_water_tank",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "af_wall_adobe_gf_l",
+          "mids": [
+            "af_wall_adobe_gf_m"
+          ],
+          "right": "af_wall_adobe_gf_r"
+        },
+        {
+          "part": "m072_win_mashrabiya_bay_2x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "gl_win_mashrabiya",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "gl_win_mashrabiya",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "m072_sign_souq_lantern_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "m072_prop_brass_canopy_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "gl_door_souq_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 4,
+          "y": 5
+        }
+      ],
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_brass_lantern_shop.png"
+    },
+    {
+      "id": "m072_ahwa_coffeehouse",
+      "packId": "m072_af_cairo_medina",
+      "packCode": "m072",
+      "region": "af",
+      "nameKo": "전통 아화 커피하우스·찻집",
+      "nameEn": "Traditional Ahwa Coffeehouse",
+      "category": "commercial",
+      "style": "af-cairo-ahwa",
+      "interior": "cafe",
+      "width": 8,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m072_af_cairo_medina",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "cairo",
+        "ahwa",
+        "coffeehouse",
+        "tea",
+        "cafe",
+        "medina",
+        "아화",
+        "커피하우스",
+        "찻집",
+        "카페"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "part": "af_prop_crenel_2x1",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "af_prop_sat_dish",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 6,
+          "y": 2,
+          "w": 2,
+          "h": 2,
+          "nw": "af_deck_ochre_nw",
+          "n": "af_deck_ochre_n",
+          "ne": "af_deck_ochre_ne",
+          "w_edge": "af_deck_ochre_w",
+          "e_edge": "af_deck_ochre_e",
+          "sw": "af_deck_ochre_sw",
+          "s": "af_deck_ochre_s",
+          "se": "af_deck_ochre_se",
+          "center": [
+            "af_deck_ochre_cA",
+            "af_deck_ochre_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 2,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 2,
+          "left": "af_wall_bokaap_orange_gf_l",
+          "mids": [
+            "af_wall_bokaap_orange_gf_m"
+          ],
+          "right": "af_wall_bokaap_orange_gf_r"
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m072_win_mashrabiya_bay_2x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "m072_sign_souq_lantern_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "m072_prop_brass_canopy_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "af_awning_red_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "af_awning_yellow_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "gl_door_souq_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 6,
+          "y": 5
+        }
+      ],
+      "dualCells": 19,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_ahwa_coffeehouse.png"
+    },
+    {
+      "id": "m072_leather_rug_bazaar",
+      "packId": "m072_af_cairo_medina",
+      "packCode": "m072",
+      "region": "af",
+      "nameKo": "페스 가죽·카펫 바자르 상가",
+      "nameEn": "Leather & Rug Bazaar Building",
+      "category": "commercial",
+      "style": "af-fez-souq",
+      "interior": "shop",
+      "width": 9,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m072_af_cairo_medina",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "fez",
+        "morocco",
+        "leather",
+        "rug",
+        "carpet",
+        "bazaar",
+        "souq",
+        "가죽",
+        "카펫",
+        "바자르",
+        "시장"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "part": "af_prop_crenel_2x1",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "af_prop_solar_2x1",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "af_wall_adobe_gf_l",
+          "mids": [
+            "af_wall_adobe_gf_m"
+          ],
+          "right": "af_wall_adobe_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 6,
+          "y": 1,
+          "w": 3,
+          "h": 2,
+          "nw": "af_deck_ochre_nw",
+          "n": "af_deck_ochre_n",
+          "ne": "af_deck_ochre_ne",
+          "w_edge": "af_deck_ochre_w",
+          "e_edge": "af_deck_ochre_e",
+          "sw": "af_deck_ochre_sw",
+          "s": "af_deck_ochre_s",
+          "se": "af_deck_ochre_se",
+          "center": [
+            "af_deck_ochre_cA",
+            "af_deck_ochre_cB"
+          ]
+        },
+        {
+          "part": "af_prop_water_tank",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 3,
+          "w": 3,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 3,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 3,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 3,
+          "left": "af_wall_adobe_gf_l",
+          "mids": [
+            "af_wall_adobe_gf_m"
+          ],
+          "right": "af_wall_adobe_gf_r"
+        },
+        {
+          "part": "m072_win_fez_zellige_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m072_win_fez_zellige_2x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "m072_sign_souq_lantern_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "af_win_louver",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "af_awning_red_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "af_awning_yellow_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m072_prop_brass_canopy_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "m072_prop_spice_baskets_2x1",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "af_door_carved_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 7,
+          "y": 6
+        }
+      ],
+      "dualCells": 25,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_leather_rug_bazaar.png"
+    },
+    {
+      "id": "m072_cairo_walkup_apt",
+      "packId": "m072_af_cairo_medina",
+      "packCode": "m072",
+      "region": "af",
+      "nameKo": "카이로 벽돌·석회암 워크업 아파트",
+      "nameEn": "Brick-and-Limestone Cairo Walkup Apartment",
+      "category": "residential",
+      "style": "af-cairo-walkup",
+      "interior": "apartment",
+      "width": 8,
+      "height": 9,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 4,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m072_af_cairo_medina",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "cairo",
+        "egypt",
+        "walkup",
+        "apartment",
+        "limestone",
+        "residential",
+        "카이로",
+        "아파트",
+        "연립주택"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 2,
+          "nw": "af_deck_conc_nw",
+          "n": "af_deck_conc_n",
+          "ne": "af_deck_conc_ne",
+          "w_edge": "af_deck_conc_w",
+          "e_edge": "af_deck_conc_e",
+          "sw": "af_deck_conc_sw",
+          "s": "af_deck_conc_s",
+          "se": "af_deck_conc_se",
+          "center": [
+            "af_deck_conc_cA",
+            "af_deck_conc_cB"
+          ]
+        },
+        {
+          "part": "af_prop_water_tank",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "af_prop_sat_dish",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "af_prop_antenna",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "af_prop_hvac",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA",
+            "af_wall_conc_mB"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA",
+            "af_wall_conc_mB"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA",
+            "af_wall_conc_mB"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA",
+            "af_wall_conc_mB"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA",
+            "af_wall_conc_mB"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "af_win_louver",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "af_win_louver",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m072_win_mashrabiya_bay_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "af_win_casement",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "af_win_louver",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "af_win_louver",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "af_awning_teal_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "af_door_arch_1x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "af_door_shutter_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 6,
+          "y": 8
+        }
+      ],
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_cairo_walkup_apt.png"
+    },
+    {
+      "id": "m072_corner_bookshop_calligraphy",
+      "packId": "m072_af_cairo_medina",
+      "packCode": "m072",
+      "region": "af",
+      "nameKo": "고서점·아랍 서예 공방 코너 하우스",
+      "nameEn": "Historic Corner Bookshop & Calligraphy House",
+      "category": "cultural",
+      "style": "af-cairo-historic",
+      "interior": "bookstore",
+      "width": 7,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:cultural",
+        "pack:m072_af_cairo_medina",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "cairo",
+        "fez",
+        "bookshop",
+        "calligraphy",
+        "historic",
+        "manuscript",
+        "고서점",
+        "서예",
+        "책방",
+        "문화"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "part": "af_prop_dome_2x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "af_prop_crenel_2x1",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "gl_win_mashrabiya",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m072_win_fez_zellige_2x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "gl_win_mashrabiya",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m072_sign_souq_lantern_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "af_awning_teal_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "af_door_carved_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 4,
+          "y": 6
+        }
+      ],
+      "dualCells": 19,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_corner_bookshop_calligraphy.png"
+    },
+    {
+      "id": "m072_cairo_antenna_block",
+      "packId": "m072_af_cairo_medina",
+      "packCode": "m072",
+      "region": "af",
+      "nameKo": "옥상 안테나 카이로 주거 블록",
+      "nameEn": "Rooftop-Antenna Cairo Residential Block",
+      "category": "residential",
+      "style": "af-cairo-modern",
+      "interior": "apartment",
+      "width": 10,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m072_af_cairo_medina",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "cairo",
+        "egypt",
+        "apartment",
+        "antenna",
+        "satellite",
+        "residential",
+        "카이로",
+        "주거블록",
+        "아파트",
+        "안테나"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "af_deck_conc_nw",
+          "n": "af_deck_conc_n",
+          "ne": "af_deck_conc_ne",
+          "w_edge": "af_deck_conc_w",
+          "e_edge": "af_deck_conc_e",
+          "sw": "af_deck_conc_sw",
+          "s": "af_deck_conc_s",
+          "se": "af_deck_conc_se",
+          "center": [
+            "af_deck_conc_cA",
+            "af_deck_conc_cB"
+          ]
+        },
+        {
+          "part": "gl_prop_penthouse_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "af_prop_antenna",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "af_prop_sat_dish",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 6,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 6,
+          "y": 1,
+          "w": 4,
+          "h": 2,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "part": "af_prop_water_tank",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "af_prop_hvac",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_antenna",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 3,
+          "w": 4,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 4,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 4,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 4,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 4,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 8,
+          "w": 4,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 9,
+          "w": 4,
+          "left": "af_wall_adobe_gf_l",
+          "mids": [
+            "af_wall_adobe_gf_m"
+          ],
+          "right": "af_wall_adobe_gf_r"
+        },
+        {
+          "part": "af_win_louver",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "af_win_louver",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "af_win_louver",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "m072_win_mashrabiya_bay_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "af_win_casement",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "af_win_louver",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "af_win_louver",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "af_win_casement",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "af_awning_yellow_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "af_awning_red_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "gl_door_souq_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "af_door_shutter_2x1",
+          "x": 7,
+          "y": 9
+        }
+      ],
+      "dualCells": 36,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_cairo_antenna_block.png"
+    },
+    {
+      "id": "m072_falafel_koshary_eatery",
+      "packId": "m072_af_cairo_medina",
+      "packCode": "m072",
+      "region": "af",
+      "nameKo": "팔라펠·코샤리 길거리 식당",
+      "nameEn": "Falafel & Koshary Street Eatery",
+      "category": "commercial",
+      "style": "af-cairo-streetfood",
+      "interior": "restaurant",
+      "width": 6,
+      "height": 5,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m072_af_cairo_medina",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "cairo",
+        "egypt",
+        "falafel",
+        "koshary",
+        "eatery",
+        "streetfood",
+        "팔라펠",
+        "코샤리",
+        "식당",
+        "길거리음식"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "af_deck_ochre_nw",
+          "n": "af_deck_ochre_n",
+          "ne": "af_deck_ochre_ne",
+          "w_edge": "af_deck_ochre_w",
+          "e_edge": "af_deck_ochre_e",
+          "sw": "af_deck_ochre_sw",
+          "s": "af_deck_ochre_s",
+          "se": "af_deck_ochre_se",
+          "center": [
+            "af_deck_ochre_cA",
+            "af_deck_ochre_cB"
+          ]
+        },
+        {
+          "part": "af_prop_hvac",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "af_prop_sat_dish",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "af_wall_bokaap_teal_gf_l",
+          "mids": [
+            "af_wall_bokaap_teal_gf_m"
+          ],
+          "right": "af_wall_bokaap_teal_gf_r"
+        },
+        {
+          "part": "af_sign_market_2x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "af_awning_yellow_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "af_awning_red_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "af_door_shutter_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 3,
+          "y": 4
+        }
+      ],
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_falafel_koshary_eatery.png"
+    },
+    {
+      "id": "m072_domed_prayer_study_hall",
+      "packId": "m072_af_cairo_medina",
+      "packCode": "m072",
+      "region": "af",
+      "nameKo": "돔 지붕 커뮤니티 기도·학당 홀",
+      "nameEn": "Domed Community Prayer & Study Hall",
+      "category": "cultural",
+      "style": "af-cairo-mamluk",
+      "interior": "library",
+      "width": 10,
+      "height": 8,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:cultural",
+        "pack:m072_af_cairo_medina",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "cairo",
+        "mamluk",
+        "dome",
+        "prayer",
+        "study",
+        "madrasa",
+        "zawiya",
+        "돔",
+        "학당",
+        "기도실",
+        "문화"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "part": "af_prop_crenel_2x1",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "m072_crown_mamluk_dome_2x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "af_prop_crenel_2x1",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 6,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 2,
+          "h": 2,
+          "nw": "af_deck_ochre_nw",
+          "n": "af_deck_ochre_n",
+          "ne": "af_deck_ochre_ne",
+          "w_edge": "af_deck_ochre_w",
+          "e_edge": "af_deck_ochre_e",
+          "sw": "af_deck_ochre_sw",
+          "s": "af_deck_ochre_s",
+          "se": "af_deck_ochre_se",
+          "center": [
+            "af_deck_ochre_cA",
+            "af_deck_ochre_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 2,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 2,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 2,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 2,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 8,
+          "y": 2,
+          "w": 2,
+          "h": 2,
+          "nw": "af_deck_ochre_nw",
+          "n": "af_deck_ochre_n",
+          "ne": "af_deck_ochre_ne",
+          "w_edge": "af_deck_ochre_w",
+          "e_edge": "af_deck_ochre_e",
+          "sw": "af_deck_ochre_sw",
+          "s": "af_deck_ochre_s",
+          "se": "af_deck_ochre_se",
+          "center": [
+            "af_deck_ochre_cA",
+            "af_deck_ochre_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 4,
+          "w": 2,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 2,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 2,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 7,
+          "w": 2,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "m072_win_fez_zellige_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "gl_win_mashrabiya",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "gl_win_mashrabiya",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "m072_sign_souq_lantern_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "gl_door_souq_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 7,
+          "y": 7
+        }
+      ],
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_domed_prayer_study_hall.png"
+    },
+    {
+      "id": "m072_zellige_mosaic_gallery",
+      "packId": "m072_af_cairo_medina",
+      "packCode": "m072",
+      "region": "af",
+      "nameKo": "젤리지 모자이크 공예 갤러리",
+      "nameEn": "Zellige Mosaic Gallery",
+      "category": "cultural",
+      "style": "af-fez-zellige",
+      "interior": "gallery",
+      "width": 8,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:cultural",
+        "pack:m072_af_cairo_medina",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "fez",
+        "morocco",
+        "zellige",
+        "mosaic",
+        "gallery",
+        "art",
+        "젤리지",
+        "모자이크",
+        "갤러리",
+        "전시관"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 2,
+          "nw": "af_deck_white_nw",
+          "n": "af_deck_white_n",
+          "ne": "af_deck_white_ne",
+          "w_edge": "af_deck_white_w",
+          "e_edge": "af_deck_white_e",
+          "sw": "af_deck_white_sw",
+          "s": "af_deck_white_s",
+          "se": "af_deck_white_se",
+          "center": [
+            "af_deck_white_cA",
+            "af_deck_white_cB"
+          ]
+        },
+        {
+          "part": "af_prop_crenel_2x1",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "af_prop_crenel_2x1",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "af_wall_white_gf_l",
+          "mids": [
+            "af_wall_white_gf_m"
+          ],
+          "right": "af_wall_white_gf_r"
+        },
+        {
+          "part": "m072_win_fez_zellige_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m072_win_fez_zellige_2x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m072_sign_souq_lantern_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "af_awning_teal_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "af_door_carved_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 5,
+          "y": 6
+        }
+      ],
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_zellige_mosaic_gallery.png"
+    },
+    {
+      "id": "m072_tea_merchant_house",
+      "packId": "m072_af_cairo_medina",
+      "packCode": "m072",
+      "region": "af",
+      "nameKo": "황동 주전자·민트티 상인관",
+      "nameEn": "Brass-Teapot & Tea Merchant Building",
+      "category": "commercial",
+      "style": "af-maghreb-merchant",
+      "interior": "shop",
+      "width": 7,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m072_af_cairo_medina",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "fez",
+        "cairo",
+        "tea",
+        "teapot",
+        "brass",
+        "merchant",
+        "mint-tea",
+        "차",
+        "황동주전자",
+        "상인관"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "left": "af_roof_terra_ridge_l",
+          "mids": [
+            "af_roof_terra_ridge_m"
+          ],
+          "right": "af_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "left": "af_roof_terra_eave_l",
+          "mids": [
+            "af_roof_terra_eave_m"
+          ],
+          "right": "af_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 1,
+          "w": 3,
+          "h": 2,
+          "nw": "af_deck_ochre_nw",
+          "n": "af_deck_ochre_n",
+          "ne": "af_deck_ochre_ne",
+          "w_edge": "af_deck_ochre_w",
+          "e_edge": "af_deck_ochre_e",
+          "sw": "af_deck_ochre_sw",
+          "s": "af_deck_ochre_s",
+          "se": "af_deck_ochre_se",
+          "center": [
+            "af_deck_ochre_cA",
+            "af_deck_ochre_cB"
+          ]
+        },
+        {
+          "part": "af_prop_water_tank",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 3,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "m072_win_mashrabiya_bay_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m072_sign_souq_lantern_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "af_win_louver",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m072_prop_brass_canopy_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "af_awning_yellow_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "gl_door_souq_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m072_prop_spice_baskets_2x1",
+          "x": 4,
+          "y": 6
+        }
+      ],
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_tea_merchant_house.png"
+    },
+    {
+      "id": "m072_narrow_fabric_shop",
+      "packId": "m072_af_cairo_medina",
+      "packCode": "m072",
+      "region": "af",
+      "nameKo": "좁은 골목 메디나 직물 상점",
+      "nameEn": "Narrow Medina Fabric Shop",
+      "category": "commercial",
+      "style": "af-fez-narrow",
+      "interior": "shop",
+      "width": 5,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m072_af_cairo_medina",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "fez",
+        "medina",
+        "fabric",
+        "silk",
+        "textile",
+        "narrow",
+        "alley",
+        "직물",
+        "비단",
+        "골목상점"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "af_deck_white_nw",
+          "n": "af_deck_white_n",
+          "ne": "af_deck_white_ne",
+          "w_edge": "af_deck_white_w",
+          "e_edge": "af_deck_white_e",
+          "sw": "af_deck_white_sw",
+          "s": "af_deck_white_s",
+          "se": "af_deck_white_se",
+          "center": [
+            "af_deck_white_cA",
+            "af_deck_white_cB"
+          ]
+        },
+        {
+          "part": "af_prop_crenel_2x1",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "af_prop_sat_dish",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "af_wall_white_gf_l",
+          "mids": [
+            "af_wall_white_gf_m"
+          ],
+          "right": "af_wall_white_gf_r"
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "m072_sign_souq_lantern_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m072_prop_brass_canopy_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "af_door_arch_1x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 4,
+          "y": 5
+        }
+      ],
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_narrow_fabric_shop.png"
+    },
+    {
+      "id": "m072_alexandria_colonial_cafe",
+      "packId": "m072_af_cairo_medina",
+      "packCode": "m072",
+      "region": "af",
+      "nameKo": "알렉산드리아 해안 콜로니얼 카페",
+      "nameEn": "Alexandria Seafront Colonial Cafe",
+      "category": "commercial",
+      "style": "af-alexandria-colonial",
+      "interior": "cafe",
+      "width": 10,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m072_af_cairo_medina",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "alexandria",
+        "egypt",
+        "corniche",
+        "seafront",
+        "colonial",
+        "cafe",
+        "알렉산드리아",
+        "해안카페",
+        "콜로니얼"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 0,
+          "w": 6,
+          "left": "af_roof_terra_ridge_l",
+          "mids": [
+            "af_roof_terra_ridge_m"
+          ],
+          "right": "af_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 1,
+          "w": 6,
+          "left": "af_roof_terra_eave_l",
+          "mids": [
+            "af_roof_terra_eave_m"
+          ],
+          "right": "af_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 2,
+          "h": 2,
+          "nw": "af_deck_white_nw",
+          "n": "af_deck_white_n",
+          "ne": "af_deck_white_ne",
+          "w_edge": "af_deck_white_w",
+          "e_edge": "af_deck_white_e",
+          "sw": "af_deck_white_sw",
+          "s": "af_deck_white_s",
+          "se": "af_deck_white_se",
+          "center": [
+            "af_deck_white_cA",
+            "af_deck_white_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 8,
+          "y": 1,
+          "w": 2,
+          "h": 2,
+          "nw": "af_deck_white_nw",
+          "n": "af_deck_white_n",
+          "ne": "af_deck_white_ne",
+          "w_edge": "af_deck_white_w",
+          "e_edge": "af_deck_white_e",
+          "sw": "af_deck_white_sw",
+          "s": "af_deck_white_s",
+          "se": "af_deck_white_se",
+          "center": [
+            "af_deck_white_cA",
+            "af_deck_white_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 3,
+          "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 4,
+          "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "af_win_louver",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "af_win_louver",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "m072_sign_souq_lantern_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m072_prop_brass_canopy_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "af_door_glass_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 7,
+          "y": 6
+        }
+      ],
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_alexandria_colonial_cafe.png"
+    },
+    {
+      "id": "m072_medina_bakery_pastry",
+      "packId": "m072_af_cairo_medina",
+      "packCode": "m072",
+      "region": "af",
+      "nameKo": "메디나 코너 베이커리·페이스트리",
+      "nameEn": "Corner Bakery & Pastry Shop",
+      "category": "commercial",
+      "style": "af-cairo-bakery",
+      "interior": "bakery",
+      "width": 7,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m072_af_cairo_medina",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "cairo",
+        "bakery",
+        "pastry",
+        "baklava",
+        "flatbread",
+        "corner",
+        "베이커리",
+        "빵집",
+        "바클라바"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "af_roof_terra_ridge_l",
+          "mids": [
+            "af_roof_terra_ridge_m"
+          ],
+          "right": "af_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "af_roof_terra_eave_l",
+          "mids": [
+            "af_roof_terra_eave_m"
+          ],
+          "right": "af_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 1,
+          "w": 2,
+          "h": 2,
+          "nw": "af_deck_ochre_nw",
+          "n": "af_deck_ochre_n",
+          "ne": "af_deck_ochre_ne",
+          "w_edge": "af_deck_ochre_w",
+          "e_edge": "af_deck_ochre_e",
+          "sw": "af_deck_ochre_sw",
+          "s": "af_deck_ochre_s",
+          "se": "af_deck_ochre_se",
+          "center": [
+            "af_deck_ochre_cA",
+            "af_deck_ochre_cB"
+          ]
+        },
+        {
+          "part": "af_prop_hvac",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 2,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 2,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 2,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "m072_sign_souq_lantern_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "af_awning_red_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "af_awning_yellow_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "af_door_glass_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 5,
+          "y": 5
+        }
+      ],
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_medina_bakery_pastry.png"
+    },
+    {
+      "id": "m072_old_quarter_apothecary",
+      "packId": "m072_af_cairo_medina",
+      "packCode": "m072",
+      "region": "af",
+      "nameKo": "구시가지 약초·향유 약방",
+      "nameEn": "Old-Quarter Apothecary",
+      "category": "commercial",
+      "style": "af-medina-apothecary",
+      "interior": "pharmacy",
+      "width": 6,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m072_af_cairo_medina",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "cairo",
+        "fez",
+        "apothecary",
+        "herbalist",
+        "perfume",
+        "pharmacy",
+        "약방",
+        "약초",
+        "향유",
+        "구시가지"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "af_deck_ochre_nw",
+          "n": "af_deck_ochre_n",
+          "ne": "af_deck_ochre_ne",
+          "w_edge": "af_deck_ochre_w",
+          "e_edge": "af_deck_ochre_e",
+          "sw": "af_deck_ochre_sw",
+          "s": "af_deck_ochre_s",
+          "se": "af_deck_ochre_se",
+          "center": [
+            "af_deck_ochre_cA",
+            "af_deck_ochre_cB"
+          ]
+        },
+        {
+          "part": "af_prop_dome_2x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "af_wall_bokaap_teal_gf_l",
+          "mids": [
+            "af_wall_bokaap_teal_gf_m"
+          ],
+          "right": "af_wall_bokaap_teal_gf_r"
+        },
+        {
+          "part": "gl_win_mashrabiya",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "gl_win_mashrabiya",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "m072_win_mashrabiya_bay_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "m072_sign_souq_lantern_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "af_awning_teal_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m072_prop_spice_baskets_2x1",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "af_door_carved_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "m072_prop_spice_baskets_2x1",
+          "x": 4,
+          "y": 6
+        }
+      ],
+      "dualCells": 18,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_old_quarter_apothecary.png"
+    },
+    {
+      "id": "m072_twin_arch_bazaar_row",
+      "packId": "m072_af_cairo_medina",
+      "packCode": "m072",
+      "region": "af",
+      "nameKo": "쌍아치 바자르 아케이드 상가열",
+      "nameEn": "Twin-Arch Bazaar Arcade Row",
+      "category": "commercial",
+      "style": "af-cairo-arcade",
+      "interior": "market",
+      "width": 11,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m072_af_cairo_medina",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "cairo",
+        "fez",
+        "bazaar",
+        "arcade",
+        "souq",
+        "twin-arch",
+        "market",
+        "아케이드",
+        "바자르",
+        "상가열"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "af_deck_ochre_nw",
+          "n": "af_deck_ochre_n",
+          "ne": "af_deck_ochre_ne",
+          "w_edge": "af_deck_ochre_w",
+          "e_edge": "af_deck_ochre_e",
+          "sw": "af_deck_ochre_sw",
+          "s": "af_deck_ochre_s",
+          "se": "af_deck_ochre_se",
+          "center": [
+            "af_deck_ochre_cA",
+            "af_deck_ochre_cB"
+          ]
+        },
+        {
+          "part": "af_prop_crenel_2x1",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "af_prop_solar_2x1",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 6,
+          "y": 1,
+          "w": 5,
+          "h": 2,
+          "nw": "af_deck_white_nw",
+          "n": "af_deck_white_n",
+          "ne": "af_deck_white_ne",
+          "w_edge": "af_deck_white_w",
+          "e_edge": "af_deck_white_e",
+          "sw": "af_deck_white_sw",
+          "s": "af_deck_white_s",
+          "se": "af_deck_white_se",
+          "center": [
+            "af_deck_white_cA",
+            "af_deck_white_cB"
+          ]
+        },
+        {
+          "part": "af_prop_water_tank",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "af_prop_sat_dish",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 3,
+          "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 5,
+          "left": "af_wall_white_gf_l",
+          "mids": [
+            "af_wall_white_gf_m"
+          ],
+          "right": "af_wall_white_gf_r"
+        },
+        {
+          "part": "m072_win_mashrabiya_bay_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "m072_win_fez_zellige_2x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "m072_sign_souq_lantern_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "af_sign_market_2x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "m072_prop_brass_canopy_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "af_awning_yellow_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "af_awning_teal_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "gl_door_souq_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m072_prop_spice_baskets_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "gl_door_souq_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 9,
+          "y": 6
+        }
+      ],
+      "dualCells": 28,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_twin_arch_bazaar_row.png"
+    },
+    {
+      "id": "m072_nile_boutique_hotel",
+      "packId": "m072_af_cairo_medina",
+      "packCode": "m072",
+      "region": "af",
+      "nameKo": "나일강변 역사 부티크 호텔",
+      "nameEn": "Historic Nile-Side Boutique Hotel",
+      "category": "commercial",
+      "style": "af-cairo-hotel",
+      "interior": "hotel",
+      "width": 12,
+      "height": 9,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m072_af_cairo_medina",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "cairo",
+        "nile",
+        "zamalek",
+        "hotel",
+        "boutique",
+        "riad",
+        "heritage",
+        "나일강",
+        "부티크호텔",
+        "호텔"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 3,
+          "left": "af_roof_terra_ridge_l",
+          "mids": [
+            "af_roof_terra_ridge_m"
+          ],
+          "right": "af_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 3,
+          "left": "af_roof_terra_eave_l",
+          "mids": [
+            "af_roof_terra_eave_m"
+          ],
+          "right": "af_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 0,
+          "w": 3,
+          "left": "af_roof_terra_ridge_l",
+          "mids": [
+            "af_roof_terra_ridge_m"
+          ],
+          "right": "af_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 1,
+          "w": 3,
+          "left": "af_roof_terra_eave_l",
+          "mids": [
+            "af_roof_terra_eave_m"
+          ],
+          "right": "af_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 2,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 3,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 4,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 5,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 6,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 1,
+          "w": 6,
+          "h": 2,
+          "nw": "af_deck_white_nw",
+          "n": "af_deck_white_n",
+          "ne": "af_deck_white_ne",
+          "w_edge": "af_deck_white_w",
+          "e_edge": "af_deck_white_e",
+          "sw": "af_deck_white_sw",
+          "s": "af_deck_white_s",
+          "se": "af_deck_white_se",
+          "center": [
+            "af_deck_white_cA",
+            "af_deck_white_cB"
+          ]
+        },
+        {
+          "part": "m072_crown_mamluk_dome_2x2",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "af_prop_crenel_2x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "af_prop_crenel_2x1",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 12,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "af_win_louver",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "af_win_louver",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "m072_win_fez_zellige_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m072_win_fez_zellige_2x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "m072_win_mashrabiya_bay_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m072_win_mashrabiya_bay_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m072_sign_souq_lantern_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "af_awning_teal_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m072_prop_brass_canopy_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "m072_prop_brass_canopy_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "af_awning_teal_2x1",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 9,
+          "y": 8
+        }
+      ],
+      "dualCells": 40,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_nile_boutique_hotel.png"
+    },
+    {
+      "id": "m072_khan_el_khalili_hall",
+      "packId": "m072_af_cairo_medina",
+      "packCode": "m072",
+      "region": "af",
+      "nameKo": "그랜드 카이로 칸 엘 칼릴리 바자르 홀",
+      "nameEn": "Grand Cairo Khan-el-Khalili Bazaar Hall",
+      "category": "commercial",
+      "style": "af-cairo-landmark",
+      "interior": "market",
+      "width": 13,
+      "height": 11,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 10,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m072_af_cairo_medina",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "cairo",
+        "khan-el-khalili",
+        "bazaar",
+        "souq",
+        "hall",
+        "landmark",
+        "mamluk",
+        "칸엘칼릴리",
+        "바자르홀",
+        "랜드마크"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 7,
+          "h": 3,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "part": "m072_crown_mamluk_dome_2x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "m072_crown_mamluk_dome_2x2",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "af_prop_crenel_2x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "af_prop_crenel_2x1",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 7,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 7,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 7,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 7,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "nw": "af_deck_ochre_nw",
+          "n": "af_deck_ochre_n",
+          "ne": "af_deck_ochre_ne",
+          "w_edge": "af_deck_ochre_w",
+          "e_edge": "af_deck_ochre_e",
+          "sw": "af_deck_ochre_sw",
+          "s": "af_deck_ochre_s",
+          "se": "af_deck_ochre_se",
+          "center": [
+            "af_deck_ochre_cA",
+            "af_deck_ochre_cB"
+          ]
+        },
+        {
+          "part": "af_prop_crenel_2x1",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 10,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "nw": "af_deck_ochre_nw",
+          "n": "af_deck_ochre_n",
+          "ne": "af_deck_ochre_ne",
+          "w_edge": "af_deck_ochre_w",
+          "e_edge": "af_deck_ochre_e",
+          "sw": "af_deck_ochre_sw",
+          "s": "af_deck_ochre_s",
+          "se": "af_deck_ochre_se",
+          "center": [
+            "af_deck_ochre_cA",
+            "af_deck_ochre_cB"
+          ]
+        },
+        {
+          "part": "af_prop_crenel_2x1",
+          "x": 11,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 4,
+          "w": 3,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 5,
+          "w": 3,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 6,
+          "w": 3,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 7,
+          "w": 3,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 13,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 13,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 13,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "gl_win_mashrabiya",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_win_mashrabiya",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "m072_win_fez_zellige_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m072_win_fez_zellige_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "m072_win_mashrabiya_bay_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "m072_win_mashrabiya_bay_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "m072_sign_souq_lantern_2x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "m072_sign_souq_lantern_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "m072_sign_souq_lantern_2x1",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "m072_prop_brass_canopy_2x1",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "af_awning_red_2x1",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "af_awning_yellow_2x1",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "m072_prop_brass_canopy_2x1",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "m072_prop_spice_baskets_2x1",
+          "x": 0,
+          "y": 10
+        },
+        {
+          "part": "gl_door_souq_2x1",
+          "x": 2,
+          "y": 10
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "af_door_arch_1x1",
+          "x": 6,
+          "y": 10
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 7,
+          "y": 10
+        },
+        {
+          "part": "gl_door_souq_2x1",
+          "x": 9,
+          "y": 10
+        },
+        {
+          "part": "m072_prop_spice_baskets_2x1",
+          "x": 11,
+          "y": 10
+        }
+      ],
+      "dualCells": 56,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_khan_el_khalili_hall.png"
+    }
+  ]
+}

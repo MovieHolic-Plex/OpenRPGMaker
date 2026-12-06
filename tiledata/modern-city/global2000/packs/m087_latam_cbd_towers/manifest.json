@@ -1,0 +1,8617 @@
+{
+  "packId": "m087_latam_cbd_towers",
+  "packCode": "m087",
+  "region": "latam",
+  "title": "남미 금융구 유리 마천루·은행·백화점·비즈니스 호텔·쇼핑몰 20종",
+  "count": 20,
+  "uniqueTilesInPack": 169,
+  "buildings": [
+    {
+      "id": "m087_paulista_helipad_skyscraper",
+      "packId": "m087_latam_cbd_towers",
+      "packCode": "m087",
+      "region": "latam",
+      "nameKo": "아베니다 파울리스타 헬리패드 유리 마천루",
+      "nameEn": "Avenida Paulista Helipad Glass Skyscraper",
+      "category": "office",
+      "style": "latam-cbd-skyscraper",
+      "interior": "office",
+      "width": 11,
+      "height": 14,
+      "tier": "xlarge",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 13,
+          "w": 3,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:xlarge",
+        "xlarge",
+        "cat:office",
+        "pack:m087_latam_cbd_towers",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "country:br",
+        "상파울루",
+        "아베니다파울리스타",
+        "마천루",
+        "유리빌딩",
+        "헬리패드",
+        "금융구",
+        "오피스",
+        "sao-paulo",
+        "avenida-paulista",
+        "skyscraper",
+        "helipad",
+        "cbd"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 7,
+          "w": 11,
+          "h": 2,
+          "nw": "la_deck_conc_nw",
+          "n": "la_deck_conc_n",
+          "ne": "la_deck_conc_ne",
+          "w_edge": "la_deck_conc_w",
+          "e_edge": "la_deck_conc_e",
+          "sw": "la_deck_conc_sw",
+          "s": "la_deck_conc_s",
+          "se": "la_deck_conc_se",
+          "center": [
+            "la_deck_conc_cA",
+            "la_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 11,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 11,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 11,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 11,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
+          "w": 11,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 7,
+          "h": 3,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 8,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "part": "m087_prop_paulista_helipad_3x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "la_prop_hvac",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "la_prop_antenna",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "la_prop_hvac",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "la_prop_sat_dish",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 4,
+          "y": 11
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 7,
+          "y": 11
+        },
+        {
+          "part": "la_win_brise",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "la_win_brise",
+          "x": 9,
+          "y": 11
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 10
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 10
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 10
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 10
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 10
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 10
+        },
+        {
+          "part": "la_win_arched",
+          "x": 1,
+          "y": 12
+        },
+        {
+          "part": "la_win_arched",
+          "x": 2,
+          "y": 12
+        },
+        {
+          "part": "la_win_arched",
+          "x": 8,
+          "y": 12
+        },
+        {
+          "part": "la_win_arched",
+          "x": 9,
+          "y": 12
+        },
+        {
+          "part": "m087_sign_bank_bronze_2x1",
+          "x": 4,
+          "y": 12
+        },
+        {
+          "part": "la_win_shop_2x1",
+          "x": 1,
+          "y": 13
+        },
+        {
+          "part": "m087_door_marble_podium_3x1",
+          "x": 4,
+          "y": 13
+        },
+        {
+          "part": "la_win_shop_2x1",
+          "x": 8,
+          "y": 13
+        }
+      ],
+      "dualCells": 72,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m087_latam_cbd_towers/assembled/m087_paulista_helipad_skyscraper.png"
+    },
+    {
+      "id": "m087_costanera_atrium_tower",
+      "packId": "m087_latam_cbd_towers",
+      "packCode": "m087",
+      "region": "latam",
+      "nameKo": "산티아고 코스타네라 스텝 유리 타워",
+      "nameEn": "Santiago Costanera Stepped Glass Tower",
+      "category": "office",
+      "style": "latam-cbd-skyscraper",
+      "interior": "office",
+      "width": 12,
+      "height": 14,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 13,
+          "w": 3,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 13,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:office",
+        "pack:m087_latam_cbd_towers",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "country:cl",
+        "산티아고",
+        "코스타네라",
+        "산하탄",
+        "마천루",
+        "유리타워",
+        "아트리움",
+        "금융구",
+        "santiago",
+        "costanera",
+        "sanhattan",
+        "skyscraper",
+        "atrium-tower",
+        "cbd"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 8,
+          "w": 12,
+          "h": 2,
+          "nw": "la_deck_modern_nw",
+          "n": "la_deck_modern_n",
+          "ne": "la_deck_modern_ne",
+          "w_edge": "la_deck_modern_w",
+          "e_edge": "la_deck_modern_e",
+          "sw": "la_deck_modern_sw",
+          "s": "la_deck_modern_s",
+          "se": "la_deck_modern_se",
+          "center": [
+            "la_deck_modern_cA",
+            "la_deck_modern_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 12,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 12,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 12,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
+          "w": 12,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 1,
+          "y": 4,
+          "w": 10,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 6,
+          "w": 10,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 7,
+          "w": 10,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 8,
+          "w": 10,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 9,
+          "w": 10,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 6,
+          "h": 3,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 6,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 6,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 6,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "part": "m087_crown_atrium_stepped_3x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_antenna",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "la_prop_hvac",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "la_prop_hvac",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "la_prop_bougainvillea_2x1",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "la_prop_bougainvillea_2x1",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 7,
+          "y": 10
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 9,
+          "y": 10
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 11
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 11
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 11
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 11
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 11
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 11
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 11
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 11
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 10,
+          "y": 11
+        },
+        {
+          "part": "la_win_brise",
+          "x": 1,
+          "y": 12
+        },
+        {
+          "part": "la_win_brise",
+          "x": 2,
+          "y": 12
+        },
+        {
+          "part": "la_win_brise",
+          "x": 8,
+          "y": 12
+        },
+        {
+          "part": "la_win_brise",
+          "x": 9,
+          "y": 12
+        },
+        {
+          "part": "la_win_brise",
+          "x": 10,
+          "y": 12
+        },
+        {
+          "part": "m087_sign_bank_bronze_2x1",
+          "x": 4,
+          "y": 12
+        },
+        {
+          "part": "la_win_shop_2x1",
+          "x": 1,
+          "y": 13
+        },
+        {
+          "part": "m087_door_marble_podium_3x1",
+          "x": 4,
+          "y": 13
+        },
+        {
+          "part": "la_door_glass_2x1",
+          "x": 9,
+          "y": 13
+        }
+      ],
+      "dualCells": 81,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m087_latam_cbd_towers/assembled/m087_costanera_atrium_tower.png"
+    },
+    {
+      "id": "m087_reforma_diagrid_hq",
+      "packId": "m087_latam_cbd_towers",
+      "packCode": "m087",
+      "region": "latam",
+      "nameKo": "멕시코시티 레포르마 다이아그리드 본사 타워",
+      "nameEn": "Mexico City Reforma Diagrid HQ Tower",
+      "category": "office",
+      "style": "latam-cbd-diagrid",
+      "interior": "office",
+      "width": 10,
+      "height": 14,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 13,
+          "w": 3,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:office",
+        "pack:m087_latam_cbd_towers",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "country:mx",
+        "멕시코시티",
+        "레포르마",
+        "다이아그리드",
+        "본사타워",
+        "마천루",
+        "오피스",
+        "mexico-city",
+        "reforma",
+        "diagrid",
+        "skyscraper",
+        "corporate-hq",
+        "cbd"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "h": 2,
+          "nw": "la_deck_conc_nw",
+          "n": "la_deck_conc_n",
+          "ne": "la_deck_conc_ne",
+          "w_edge": "la_deck_conc_w",
+          "e_edge": "la_deck_conc_e",
+          "sw": "la_deck_conc_sw",
+          "s": "la_deck_conc_s",
+          "se": "la_deck_conc_se",
+          "center": [
+            "la_deck_conc_cA",
+            "la_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 10,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 10,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 10,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 10,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
+          "w": 10,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 3,
+          "nw": "la_deck_modern_nw",
+          "n": "la_deck_modern_n",
+          "ne": "la_deck_modern_ne",
+          "w_edge": "la_deck_modern_w",
+          "e_edge": "la_deck_modern_e",
+          "sw": "la_deck_modern_sw",
+          "s": "la_deck_modern_s",
+          "se": "la_deck_modern_se",
+          "center": [
+            "la_deck_modern_cA",
+            "la_deck_modern_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "part": "m087_crown_solar_penthouse_2x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_antenna",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "la_prop_hvac",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "la_prop_solar_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "la_win_brise",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "la_win_brise",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "la_win_brise",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 7,
+          "y": 10
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 11
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 11
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 11
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 11
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 11
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 11
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 11
+        },
+        {
+          "part": "la_win_arched",
+          "x": 1,
+          "y": 12
+        },
+        {
+          "part": "la_win_arched",
+          "x": 2,
+          "y": 12
+        },
+        {
+          "part": "la_win_arched",
+          "x": 7,
+          "y": 12
+        },
+        {
+          "part": "la_win_arched",
+          "x": 8,
+          "y": 12
+        },
+        {
+          "part": "m087_sign_bank_bronze_2x1",
+          "x": 4,
+          "y": 12
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 1,
+          "y": 13
+        },
+        {
+          "part": "m087_door_marble_podium_3x1",
+          "x": 3,
+          "y": 13
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 7,
+          "y": 13
+        }
+      ],
+      "dualCells": 73,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m087_latam_cbd_towers/assembled/m087_reforma_diagrid_hq.png"
+    },
+    {
+      "id": "m087_panama_balboa_sail_tower",
+      "packId": "m087_latam_cbd_towers",
+      "packCode": "m087",
+      "region": "latam",
+      "nameKo": "파나마 아베니다 발보아 해안 마천루",
+      "nameEn": "Panama City Avenida Balboa Waterfront Skyscraper",
+      "category": "office",
+      "style": "latam-cbd-waterfront",
+      "interior": "office",
+      "width": 11,
+      "height": 14,
+      "tier": "xlarge",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 13,
+          "w": 3,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:xlarge",
+        "xlarge",
+        "cat:office",
+        "pack:m087_latam_cbd_towers",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "country:pa",
+        "파나마시티",
+        "아베니다발보아",
+        "해안마천루",
+        "유리빌딩",
+        "금융타워",
+        "panama-city",
+        "avenida-balboa",
+        "waterfront",
+        "skyscraper",
+        "glass-tower",
+        "cbd"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 6,
+          "y": 5,
+          "w": 5,
+          "h": 2,
+          "nw": "la_deck_modern_nw",
+          "n": "la_deck_modern_n",
+          "ne": "la_deck_modern_ne",
+          "w_edge": "la_deck_modern_w",
+          "e_edge": "la_deck_modern_e",
+          "sw": "la_deck_modern_sw",
+          "s": "la_deck_modern_s",
+          "se": "la_deck_modern_se",
+          "center": [
+            "la_deck_modern_cA",
+            "la_deck_modern_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 5,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 8,
+          "w": 5,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 9,
+          "w": 5,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 10,
+          "w": 5,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 11,
+          "w": 5,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 12,
+          "w": 5,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 13,
+          "w": 5,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 3,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 7,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
+          "w": 7,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "m087_crown_atrium_stepped_3x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "la_prop_hvac",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "la_prop_bougainvillea_2x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 4,
+          "y": 11
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 10
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 10
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 7,
+          "y": 11
+        },
+        {
+          "part": "la_win_brise",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "la_win_brise",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "la_win_brise",
+          "x": 9,
+          "y": 11
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 10
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 10
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 10
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 12
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 12
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 12
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 12
+        },
+        {
+          "part": "m087_sign_bank_bronze_2x1",
+          "x": 4,
+          "y": 12
+        },
+        {
+          "part": "la_win_shop_2x1",
+          "x": 1,
+          "y": 13
+        },
+        {
+          "part": "m087_door_marble_podium_3x1",
+          "x": 4,
+          "y": 13
+        },
+        {
+          "part": "la_win_shop_2x1",
+          "x": 8,
+          "y": 13
+        }
+      ],
+      "dualCells": 77,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m087_latam_cbd_towers/assembled/m087_panama_balboa_sail_tower.png"
+    },
+    {
+      "id": "m087_faria_lima_investment_bank",
+      "packId": "m087_latam_cbd_towers",
+      "packCode": "m087",
+      "region": "latam",
+      "nameKo": "상파울루 파리아 리마 투자은행 본점",
+      "nameEn": "Sao Paulo Faria Lima Investment Bank HQ",
+      "category": "bank",
+      "style": "latam-cbd-bank",
+      "interior": "bank",
+      "width": 12,
+      "height": 12,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 11,
+          "w": 3,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:bank",
+        "pack:m087_latam_cbd_towers",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "country:br",
+        "상파울루",
+        "파리아리마",
+        "투자은행",
+        "은행",
+        "금융본점",
+        "헬리패드",
+        "sao-paulo",
+        "faria-lima",
+        "investment-bank",
+        "bank",
+        "financial-hq",
+        "cbd"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "h": 2,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 12,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 12,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 8,
+          "h": 3,
+          "nw": "la_deck_modern_nw",
+          "n": "la_deck_modern_n",
+          "ne": "la_deck_modern_ne",
+          "w_edge": "la_deck_modern_w",
+          "e_edge": "la_deck_modern_e",
+          "sw": "la_deck_modern_sw",
+          "s": "la_deck_modern_s",
+          "se": "la_deck_modern_se",
+          "center": [
+            "la_deck_modern_cA",
+            "la_deck_modern_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 8,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 8,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 8,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 8,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 8,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "part": "m087_prop_paulista_helipad_3x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "la_prop_solar_2x1",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "la_prop_sat_dish",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "la_prop_hvac",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "la_win_brise",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "la_win_brise",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "la_win_brise",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "la_win_brise",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "m087_sign_bank_bronze_2x1",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 2,
+          "y": 10
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 9,
+          "y": 10
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 10,
+          "y": 10
+        },
+        {
+          "part": "la_win_shop_2x1",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "m087_door_marble_podium_3x1",
+          "x": 4,
+          "y": 11
+        },
+        {
+          "part": "la_win_shop_2x1",
+          "x": 8,
+          "y": 11
+        }
+      ],
+      "dualCells": 69,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m087_latam_cbd_towers/assembled/m087_faria_lima_investment_bank.png"
+    },
+    {
+      "id": "m087_buenos_aires_central_bank",
+      "packId": "m087_latam_cbd_towers",
+      "packCode": "m087",
+      "region": "latam",
+      "nameKo": "부에노스아이레스 미크로센트로 중앙은행",
+      "nameEn": "Buenos Aires Microcentro Central Bank",
+      "category": "bank",
+      "style": "latam-civic-bank",
+      "interior": "bank",
+      "width": 13,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 9,
+          "w": 3,
+          "h": 1
+        },
+        {
+          "x": 10,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:bank",
+        "pack:m087_latam_cbd_towers",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "country:ar",
+        "부에노스아이레스",
+        "미크로센트로",
+        "중앙은행",
+        "은행",
+        "금융청사",
+        "buenos-aires",
+        "microcentro",
+        "central-bank",
+        "bank",
+        "financial-district",
+        "cbd"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 3,
+          "w": 13,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 13,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 13,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 13,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 13,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 13,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 7,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 7,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 7,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "la_prop_hvac",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "la_prop_sat_dish",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "la_win_arched",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "la_win_arched",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "la_win_arched",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "la_win_arched",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "la_win_arched",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "la_win_arched",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "la_win_arched",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "la_win_arched",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "la_win_arched",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "m087_sign_bank_bronze_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "m087_door_marble_podium_3x1",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 10,
+          "y": 9
+        }
+      ],
+      "dualCells": 53,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m087_latam_cbd_towers/assembled/m087_buenos_aires_central_bank.png"
+    },
+    {
+      "id": "m087_santiago_andes_private_bank",
+      "packId": "m087_latam_cbd_towers",
+      "packCode": "m087",
+      "region": "latam",
+      "nameKo": "산티아고 라스콘데스 프라이빗 뱅크",
+      "nameEn": "Santiago Las Condes Private Wealth Bank",
+      "category": "bank",
+      "style": "latam-cbd-bank",
+      "interior": "bank",
+      "width": 9,
+      "height": 11,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 10,
+          "w": 3,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:bank",
+        "pack:m087_latam_cbd_towers",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "country:cl",
+        "산티아고",
+        "라스콘데스",
+        "프라이빗뱅크",
+        "은행",
+        "금융빌딩",
+        "santiago",
+        "las-condes",
+        "private-bank",
+        "bank",
+        "wealth-management",
+        "cbd"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "h": 3,
+          "nw": "la_deck_modern_nw",
+          "n": "la_deck_modern_n",
+          "ne": "la_deck_modern_ne",
+          "w_edge": "la_deck_modern_w",
+          "e_edge": "la_deck_modern_e",
+          "sw": "la_deck_modern_sw",
+          "s": "la_deck_modern_s",
+          "se": "la_deck_modern_se",
+          "center": [
+            "la_deck_modern_cA",
+            "la_deck_modern_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 9,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 9,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "m087_crown_solar_penthouse_2x2",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "la_prop_solar_2x1",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "la_prop_hvac",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "la_win_brise",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "la_win_brise",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "la_win_brise",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "la_win_brise",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "la_win_brise",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "la_win_brise",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "la_win_brise",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "la_win_brise",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "la_win_brise",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "la_win_brise",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "la_win_brise",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "la_win_brise",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "la_win_brise",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "la_win_brise",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "la_win_brise",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "la_win_brise",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "la_win_brise",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "la_win_brise",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "la_win_brise",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "la_win_brise",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "la_win_brise",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "m087_sign_bank_bronze_2x1",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "la_win_shop_2x1",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "m087_door_marble_podium_3x1",
+          "x": 3,
+          "y": 10
+        },
+        {
+          "part": "la_win_shop_2x1",
+          "x": 6,
+          "y": 10
+        }
+      ],
+      "dualCells": 56,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m087_latam_cbd_towers/assembled/m087_santiago_andes_private_bank.png"
+    },
+    {
+      "id": "m087_panama_offshore_bank_plaza",
+      "packId": "m087_latam_cbd_towers",
+      "packCode": "m087",
+      "region": "latam",
+      "nameKo": "파나마 국제금융센터 은행 타워",
+      "nameEn": "Panama International Banking Center Tower",
+      "category": "bank",
+      "style": "latam-cbd-bank",
+      "interior": "bank",
+      "width": 11,
+      "height": 13,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 12,
+          "w": 3,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:bank",
+        "pack:m087_latam_cbd_towers",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "country:pa",
+        "파나마시티",
+        "국제금융센터",
+        "은행타워",
+        "은행",
+        "마천루",
+        "panama-city",
+        "banking-center",
+        "bank-tower",
+        "bank",
+        "financial-tower",
+        "cbd"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 7,
+          "w": 11,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 11,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 11,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 11,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 11,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 7,
+          "h": 3,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 8,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "part": "m087_prop_paulista_helipad_3x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_sat_dish",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "la_prop_bougainvillea_2x1",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "la_prop_bougainvillea_2x1",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "la_win_arched",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "la_win_arched",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "la_win_arched",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "la_win_arched",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "la_win_arched",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "la_win_arched",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "la_win_arched",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 8,
+          "y": 10
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 11
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 11
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 11
+        },
+        {
+          "part": "m087_sign_bank_bronze_2x1",
+          "x": 4,
+          "y": 11
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 1,
+          "y": 12
+        },
+        {
+          "part": "m087_door_marble_podium_3x1",
+          "x": 4,
+          "y": 12
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 8,
+          "y": 12
+        }
+      ],
+      "dualCells": 56,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m087_latam_cbd_towers/assembled/m087_panama_offshore_bank_plaza.png"
+    },
+    {
+      "id": "m087_paulista_flagship_dept_store",
+      "packId": "m087_latam_cbd_towers",
+      "packCode": "m087",
+      "region": "latam",
+      "nameKo": "상파울루 파울리스타 플래그십 백화점",
+      "nameEn": "Sao Paulo Paulista Flagship Department Store",
+      "category": "commercial",
+      "style": "latam-cbd-department-store",
+      "interior": "department_store",
+      "width": 14,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 9,
+          "w": 3,
+          "h": 1
+        },
+        {
+          "x": 11,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m087_latam_cbd_towers",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "country:br",
+        "상파울루",
+        "파울리스타",
+        "백화점",
+        "플래그십",
+        "상업",
+        "sao-paulo",
+        "paulista",
+        "department-store",
+        "flagship",
+        "retail",
+        "cbd"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 14,
+          "h": 2,
+          "nw": "la_deck_conc_nw",
+          "n": "la_deck_conc_n",
+          "ne": "la_deck_conc_ne",
+          "w_edge": "la_deck_conc_w",
+          "e_edge": "la_deck_conc_e",
+          "sw": "la_deck_conc_sw",
+          "s": "la_deck_conc_s",
+          "se": "la_deck_conc_se",
+          "center": [
+            "la_deck_conc_cA",
+            "la_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 14,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 14,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 14,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 14,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 14,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 14,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 6,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 6,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 6,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "part": "m087_crown_atrium_stepped_3x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 11,
+          "y": 2
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "la_win_brise",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "la_win_brise",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "m087_sign_bank_bronze_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "la_awning_teal_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "la_awning_teal_2x1",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "la_door_glass_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "la_win_shop_2x1",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "m087_door_marble_podium_3x1",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "la_win_shop_2x1",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "la_door_glass_2x1",
+          "x": 11,
+          "y": 9
+        }
+      ],
+      "dualCells": 61,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m087_latam_cbd_towers/assembled/m087_paulista_flagship_dept_store.png"
+    },
+    {
+      "id": "m087_polanco_palacio_dept_store",
+      "packId": "m087_latam_cbd_towers",
+      "packCode": "m087",
+      "region": "latam",
+      "nameKo": "멕시코시티 폴랑코 럭셔리 백화점",
+      "nameEn": "Mexico City Polanco Luxury Department Store",
+      "category": "commercial",
+      "style": "latam-cbd-department-store",
+      "interior": "department_store",
+      "width": 13,
+      "height": 11,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 10,
+          "w": 3,
+          "h": 1
+        },
+        {
+          "x": 10,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m087_latam_cbd_towers",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "country:mx",
+        "멕시코시티",
+        "폴랑코",
+        "럭셔리백화점",
+        "백화점",
+        "명품관",
+        "mexico-city",
+        "polanco",
+        "department-store",
+        "luxury-retail",
+        "palacio",
+        "cbd"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 3,
+          "w": 13,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 13,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 13,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 13,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 13,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 13,
+          "left": "la_wall_modern_gf_l",
+          "mids": [
+            "la_wall_modern_gf_m"
+          ],
+          "right": "la_wall_modern_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 13,
+          "left": "la_wall_modern_gf_l",
+          "mids": [
+            "la_wall_modern_gf_m"
+          ],
+          "right": "la_wall_modern_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "la_deck_modern_nw",
+          "n": "la_deck_modern_n",
+          "ne": "la_deck_modern_ne",
+          "w_edge": "la_deck_modern_w",
+          "e_edge": "la_deck_modern_e",
+          "sw": "la_deck_modern_sw",
+          "s": "la_deck_modern_s",
+          "se": "la_deck_modern_se",
+          "center": [
+            "la_deck_modern_cA",
+            "la_deck_modern_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "part": "m087_crown_solar_penthouse_2x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "la_prop_bougainvillea_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "la_prop_bougainvillea_2x1",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "la_prop_hvac",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "la_win_arched",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "la_win_arched",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "la_win_arched",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "la_win_arched",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "la_win_arched",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "la_win_arched",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "la_win_arched",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "la_win_arched",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "la_win_arched",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "la_win_brise",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "la_win_brise",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "la_win_brise",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "la_win_brise",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "m087_sign_bank_bronze_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "la_awning_orange_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "la_awning_orange_2x1",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "la_door_glass_2x1",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 3,
+          "y": 10
+        },
+        {
+          "part": "m087_door_marble_podium_3x1",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 8,
+          "y": 10
+        },
+        {
+          "part": "la_door_glass_2x1",
+          "x": 10,
+          "y": 10
+        }
+      ],
+      "dualCells": 74,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m087_latam_cbd_towers/assembled/m087_polanco_palacio_dept_store.png"
+    },
+    {
+      "id": "m087_recoleta_galerias_dept_store",
+      "packId": "m087_latam_cbd_towers",
+      "packCode": "m087",
+      "region": "latam",
+      "nameKo": "부에노스아이레스 레콜레타 아트리움 백화점",
+      "nameEn": "Buenos Aires Recoleta Atrium Department Store",
+      "category": "commercial",
+      "style": "latam-heritage-dept-store",
+      "interior": "department_store",
+      "width": 12,
+      "height": 9,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 8,
+          "w": 3,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m087_latam_cbd_towers",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "country:ar",
+        "부에노스아이레스",
+        "레콜레타",
+        "백화점",
+        "아트리움",
+        "갤러리아",
+        "buenos-aires",
+        "recoleta",
+        "department-store",
+        "galerias",
+        "atrium",
+        "retail",
+        "cbd"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 2,
+          "nw": "la_deck_terra_nw",
+          "n": "la_deck_terra_n",
+          "ne": "la_deck_terra_ne",
+          "w_edge": "la_deck_terra_w",
+          "e_edge": "la_deck_terra_e",
+          "sw": "la_deck_terra_sw",
+          "s": "la_deck_terra_s",
+          "se": "la_deck_terra_se",
+          "center": [
+            "la_deck_terra_cA",
+            "la_deck_terra_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 12,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 12,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "gl_prop_dome_2x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "part": "la_win_arched",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "la_win_arched",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "la_win_arched",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "la_win_arched",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "la_win_arched",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "la_win_arched",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "la_win_arched",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "la_win_arched",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "la_win_arched",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "la_win_arched",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "la_win_arched",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "m087_sign_bank_bronze_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "la_awning_red_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "la_awning_red_2x1",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "la_win_shop_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "la_win_arched",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "m087_door_marble_podium_3x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "la_win_arched",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "la_win_arched",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "la_door_colonial_2x1",
+          "x": 9,
+          "y": 8
+        }
+      ],
+      "dualCells": 55,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m087_latam_cbd_towers/assembled/m087_recoleta_galerias_dept_store.png"
+    },
+    {
+      "id": "m087_berrini_executive_hotel",
+      "packId": "m087_latam_cbd_towers",
+      "packCode": "m087",
+      "region": "latam",
+      "nameKo": "상파울루 베리니 5성급 비즈니스 호텔",
+      "nameEn": "Sao Paulo Berrini 5-Star Business Hotel",
+      "category": "hotel",
+      "style": "latam-cbd-hotel",
+      "interior": "hotel",
+      "width": 11,
+      "height": 13,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 12,
+          "w": 3,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:hotel",
+        "pack:m087_latam_cbd_towers",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "country:br",
+        "상파울루",
+        "베리니",
+        "비즈니스호텔",
+        "호텔",
+        "5성급호텔",
+        "헬리패드",
+        "sao-paulo",
+        "berrini",
+        "business-hotel",
+        "luxury-hotel",
+        "hotel",
+        "cbd"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 9,
+          "w": 11,
+          "h": 2,
+          "nw": "la_deck_conc_nw",
+          "n": "la_deck_conc_n",
+          "ne": "la_deck_conc_ne",
+          "w_edge": "la_deck_conc_w",
+          "e_edge": "la_deck_conc_e",
+          "sw": "la_deck_conc_sw",
+          "s": "la_deck_conc_s",
+          "se": "la_deck_conc_se",
+          "center": [
+            "la_deck_conc_cA",
+            "la_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 11,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 11,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 1,
+          "y": 0,
+          "w": 9,
+          "h": 3,
+          "nw": "la_deck_modern_nw",
+          "n": "la_deck_modern_n",
+          "ne": "la_deck_modern_ne",
+          "w_edge": "la_deck_modern_w",
+          "e_edge": "la_deck_modern_e",
+          "sw": "la_deck_modern_sw",
+          "s": "la_deck_modern_s",
+          "se": "la_deck_modern_se",
+          "center": [
+            "la_deck_modern_cA",
+            "la_deck_modern_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 9,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 9,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 5,
+          "w": 9,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 6,
+          "w": 9,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 7,
+          "w": 9,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 8,
+          "w": 9,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 9,
+          "w": 9,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 10,
+          "w": 9,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "part": "m087_prop_paulista_helipad_3x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "la_prop_hvac",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_cooling_tower_2x2",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "la_win_casement",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "la_win_casement",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "la_win_casement",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "la_win_casement",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "la_win_casement",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "la_win_casement",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "la_win_casement",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "la_win_casement",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "la_win_casement",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "la_win_casement",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "la_win_casement",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "la_win_casement",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "la_win_casement",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "la_win_casement",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "la_win_casement",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "la_win_casement",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "la_win_casement",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "la_win_casement",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "la_win_casement",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "la_win_casement",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "la_win_casement",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "la_win_casement",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 2,
+          "y": 11
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 8,
+          "y": 11
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 9,
+          "y": 11
+        },
+        {
+          "part": "m087_sign_bank_bronze_2x1",
+          "x": 4,
+          "y": 11
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 1,
+          "y": 12
+        },
+        {
+          "part": "m087_door_marble_podium_3x1",
+          "x": 4,
+          "y": 12
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 8,
+          "y": 12
+        }
+      ],
+      "dualCells": 69,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m087_latam_cbd_towers/assembled/m087_berrini_executive_hotel.png"
+    },
+    {
+      "id": "m087_puerto_madero_grand_hotel",
+      "packId": "m087_latam_cbd_towers",
+      "packCode": "m087",
+      "region": "latam",
+      "nameKo": "부에노스아이레스 푸에르토 마데로 그랜드 호텔",
+      "nameEn": "Buenos Aires Puerto Madero Grand Hotel",
+      "category": "hotel",
+      "style": "latam-waterfront-hotel",
+      "interior": "hotel",
+      "width": 13,
+      "height": 12,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 11,
+          "w": 3,
+          "h": 1
+        },
+        {
+          "x": 10,
+          "y": 11,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:hotel",
+        "pack:m087_latam_cbd_towers",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "country:ar",
+        "부에노스아이레스",
+        "푸에르토마데로",
+        "그랜드호텔",
+        "비즈니스호텔",
+        "호텔",
+        "워터프론트",
+        "buenos-aires",
+        "puerto-madero",
+        "grand-hotel",
+        "business-hotel",
+        "cbd"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 7,
+          "w": 13,
+          "h": 2,
+          "nw": "la_deck_terra_nw",
+          "n": "la_deck_terra_n",
+          "ne": "la_deck_terra_ne",
+          "w_edge": "la_deck_terra_w",
+          "e_edge": "la_deck_terra_e",
+          "sw": "la_deck_terra_sw",
+          "s": "la_deck_terra_s",
+          "se": "la_deck_terra_se",
+          "center": [
+            "la_deck_terra_cA",
+            "la_deck_terra_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 13,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 13,
+          "left": "la_wall_brick_gf_l",
+          "mids": [
+            "la_wall_brick_gf_m"
+          ],
+          "right": "la_wall_brick_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 13,
+          "left": "la_wall_brick_gf_l",
+          "mids": [
+            "la_wall_brick_gf_m"
+          ],
+          "right": "la_wall_brick_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 9,
+          "h": 3,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 9,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 9,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 9,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 9,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 9,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 8,
+          "w": 9,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "part": "m087_crown_atrium_stepped_3x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "la_prop_hvac",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "la_prop_antenna",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "la_prop_bougainvillea_2x1",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "la_prop_bougainvillea_2x1",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "la_win_arched",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "la_win_arched",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "la_win_arched",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "la_win_arched",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "la_win_arched",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "la_win_arched",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "la_win_arched",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "la_win_arched",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "la_win_arched",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "la_win_arched",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "la_win_arched",
+          "x": 11,
+          "y": 9
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 2,
+          "y": 10
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 9,
+          "y": 10
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 11,
+          "y": 10
+        },
+        {
+          "part": "m087_sign_bank_bronze_2x1",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "part": "la_win_shop_2x1",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "m087_door_marble_podium_3x1",
+          "x": 5,
+          "y": 11
+        },
+        {
+          "part": "la_door_glass_2x1",
+          "x": 10,
+          "y": 11
+        }
+      ],
+      "dualCells": 64,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m087_latam_cbd_towers/assembled/m087_puerto_madero_grand_hotel.png"
+    },
+    {
+      "id": "m087_sanhattan_convention_hotel",
+      "packId": "m087_latam_cbd_towers",
+      "packCode": "m087",
+      "region": "latam",
+      "nameKo": "산티아고 산하탄 컨벤션 비즈니스 호텔",
+      "nameEn": "Santiago Sanhattan Convention Business Hotel",
+      "category": "hotel",
+      "style": "latam-cbd-hotel",
+      "interior": "hotel",
+      "width": 12,
+      "height": 13,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 12,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 12,
+          "w": 3,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:hotel",
+        "pack:m087_latam_cbd_towers",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "country:cl",
+        "산티아고",
+        "산하탄",
+        "컨벤션호텔",
+        "비즈니스호텔",
+        "호텔",
+        "santiago",
+        "sanhattan",
+        "convention-hotel",
+        "business-hotel",
+        "hotel",
+        "cbd"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "h": 2,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 12,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 12,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 12,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 12,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 0,
+          "w": 8,
+          "h": 3,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 8,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 8,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 8,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 8,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 8,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 8,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "part": "m087_crown_solar_penthouse_2x2",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "la_win_brise",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "la_win_brise",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 10
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 10
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 10
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 10
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 10
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 10,
+          "y": 10
+        },
+        {
+          "part": "la_sign_vert_1x2",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 2,
+          "y": 11
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 9,
+          "y": 11
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 10,
+          "y": 11
+        },
+        {
+          "part": "m087_sign_bank_bronze_2x1",
+          "x": 5,
+          "y": 11
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 1,
+          "y": 12
+        },
+        {
+          "part": "m087_door_marble_podium_3x1",
+          "x": 5,
+          "y": 12
+        },
+        {
+          "part": "la_win_shop_2x1",
+          "x": 9,
+          "y": 12
+        }
+      ],
+      "dualCells": 66,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m087_latam_cbd_towers/assembled/m087_sanhattan_convention_hotel.png"
+    },
+    {
+      "id": "m087_santa_fe_boutique_hotel",
+      "packId": "m087_latam_cbd_towers",
+      "packCode": "m087",
+      "region": "latam",
+      "nameKo": "멕시코시티 산타페 부티크 비즈니스 호텔",
+      "nameEn": "Mexico City Santa Fe Boutique Business Hotel",
+      "category": "hotel",
+      "style": "latam-cbd-boutique-hotel",
+      "interior": "hotel",
+      "width": 8,
+      "height": 11,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 10,
+          "w": 3,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:hotel",
+        "pack:m087_latam_cbd_towers",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "country:mx",
+        "멕시코시티",
+        "산타페",
+        "부티크호텔",
+        "비즈니스호텔",
+        "호텔",
+        "mexico-city",
+        "santa-fe",
+        "boutique-hotel",
+        "business-hotel",
+        "hotel",
+        "cbd"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 3,
+          "nw": "la_deck_modern_nw",
+          "n": "la_deck_modern_n",
+          "ne": "la_deck_modern_ne",
+          "w_edge": "la_deck_modern_w",
+          "e_edge": "la_deck_modern_e",
+          "sw": "la_deck_modern_sw",
+          "s": "la_deck_modern_s",
+          "se": "la_deck_modern_se",
+          "center": [
+            "la_deck_modern_cA",
+            "la_deck_modern_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 8,
+          "left": "la_wall_modern_gf_l",
+          "mids": [
+            "la_wall_modern_gf_m"
+          ],
+          "right": "la_wall_modern_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 8,
+          "left": "la_wall_modern_gf_l",
+          "mids": [
+            "la_wall_modern_gf_m"
+          ],
+          "right": "la_wall_modern_gf_r"
+        },
+        {
+          "part": "m087_crown_solar_penthouse_2x2",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "la_prop_hvac",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "la_prop_antenna",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "la_win_brise",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "la_win_brise",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "la_win_brise",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "la_win_brise",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "la_win_brise",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "la_win_brise",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "la_win_brise",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "la_win_brise",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "la_win_brise",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "la_win_brise",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "la_win_brise",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "la_win_brise",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "la_win_brise",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "la_win_brise",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "la_win_brise",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "la_win_brise",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "la_win_brise",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "la_win_brise",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "m087_sign_bank_bronze_2x1",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "la_win_brise",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "m087_door_marble_podium_3x1",
+          "x": 2,
+          "y": 10
+        },
+        {
+          "part": "la_win_shop_2x1",
+          "x": 5,
+          "y": 10
+        }
+      ],
+      "dualCells": 51,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m087_latam_cbd_towers/assembled/m087_santa_fe_boutique_hotel.png"
+    },
+    {
+      "id": "m087_panama_oceanview_hotel",
+      "packId": "m087_latam_cbd_towers",
+      "packCode": "m087",
+      "region": "latam",
+      "nameKo": "파나마 푼타파시피카 오션뷰 호텔 타워",
+      "nameEn": "Panama Punta Pacifica Oceanview Hotel Tower",
+      "category": "hotel",
+      "style": "latam-cbd-resort-hotel",
+      "interior": "hotel",
+      "width": 10,
+      "height": 13,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 12,
+          "w": 3,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:hotel",
+        "pack:m087_latam_cbd_towers",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "country:pa",
+        "파나마시티",
+        "푼타파시피카",
+        "오션뷰호텔",
+        "비즈니스호텔",
+        "호텔타워",
+        "panama-city",
+        "punta-pacifica",
+        "oceanview-hotel",
+        "business-hotel",
+        "cbd"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 8,
+          "w": 10,
+          "h": 2,
+          "nw": "la_deck_conc_nw",
+          "n": "la_deck_conc_n",
+          "ne": "la_deck_conc_ne",
+          "w_edge": "la_deck_conc_w",
+          "e_edge": "la_deck_conc_e",
+          "sw": "la_deck_conc_sw",
+          "s": "la_deck_conc_s",
+          "se": "la_deck_conc_se",
+          "center": [
+            "la_deck_conc_cA",
+            "la_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 10,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 10,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 1,
+          "y": 0,
+          "w": 8,
+          "h": 3,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 5,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 6,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 7,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 8,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 9,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "part": "m087_prop_paulista_helipad_3x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "la_prop_antenna",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_penthouse_2x2",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "la_win_arched",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "la_win_arched",
+          "x": 2,
+          "y": 10
+        },
+        {
+          "part": "la_win_arched",
+          "x": 7,
+          "y": 10
+        },
+        {
+          "part": "la_win_arched",
+          "x": 8,
+          "y": 10
+        },
+        {
+          "part": "m087_sign_bank_bronze_2x1",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "la_awning_teal_2x1",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "la_awning_teal_2x1",
+          "x": 7,
+          "y": 11
+        },
+        {
+          "part": "la_win_shop_2x1",
+          "x": 1,
+          "y": 12
+        },
+        {
+          "part": "m087_door_marble_podium_3x1",
+          "x": 3,
+          "y": 12
+        },
+        {
+          "part": "la_win_shop_2x1",
+          "x": 7,
+          "y": 12
+        }
+      ],
+      "dualCells": 63,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m087_latam_cbd_towers/assembled/m087_panama_oceanview_hotel.png"
+    },
+    {
+      "id": "m087_iguatemi_urban_shopping_mall",
+      "packId": "m087_latam_cbd_towers",
+      "packCode": "m087",
+      "region": "latam",
+      "nameKo": "상파울루 이구아테미 어반 쇼핑몰",
+      "nameEn": "Sao Paulo Iguatemi Urban Shopping Mall",
+      "category": "commercial",
+      "style": "latam-cbd-shopping-mall",
+      "interior": "shopping_mall",
+      "width": 15,
+      "height": 9,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 8,
+          "w": 3,
+          "h": 1
+        },
+        {
+          "x": 12,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m087_latam_cbd_towers",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "country:br",
+        "상파울루",
+        "이구아테미",
+        "쇼핑몰",
+        "복합쇼핑센터",
+        "상업",
+        "sao-paulo",
+        "iguatemi",
+        "shopping-mall",
+        "urban-mall",
+        "retail-center",
+        "cbd"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 15,
+          "h": 2,
+          "nw": "la_deck_conc_nw",
+          "n": "la_deck_conc_n",
+          "ne": "la_deck_conc_ne",
+          "w_edge": "la_deck_conc_w",
+          "e_edge": "la_deck_conc_e",
+          "sw": "la_deck_conc_sw",
+          "s": "la_deck_conc_s",
+          "se": "la_deck_conc_se",
+          "center": [
+            "la_deck_conc_cA",
+            "la_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 15,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 15,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 15,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 15,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 15,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "part": "m087_crown_atrium_stepped_3x2",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "gl_prop_solar_2x1",
+          "x": 12,
+          "y": 2
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 12,
+          "y": 4
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 13,
+          "y": 5
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "m087_sign_bank_bronze_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 12,
+          "y": 7
+        },
+        {
+          "part": "la_door_glass_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "m087_door_marble_podium_3x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "la_door_glass_2x1",
+          "x": 12,
+          "y": 8
+        }
+      ],
+      "dualCells": 60,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m087_latam_cbd_towers/assembled/m087_iguatemi_urban_shopping_mall.png"
+    },
+    {
+      "id": "m087_parque_arauco_galleria_mall",
+      "packId": "m087_latam_cbd_towers",
+      "packCode": "m087",
+      "region": "latam",
+      "nameKo": "산티아고 파르케 아라우코 테라스 쇼핑몰",
+      "nameEn": "Santiago Parque Arauco Terraced Shopping Galleria",
+      "category": "commercial",
+      "style": "latam-cbd-shopping-mall",
+      "interior": "shopping_mall",
+      "width": 14,
+      "height": 9,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 8,
+          "w": 3,
+          "h": 1
+        },
+        {
+          "x": 11,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m087_latam_cbd_towers",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "country:cl",
+        "산티아고",
+        "파르케아라우코",
+        "테라스쇼핑몰",
+        "쇼핑몰",
+        "갤러리아",
+        "santiago",
+        "parque-arauco",
+        "shopping-mall",
+        "galleria",
+        "terrace-mall",
+        "cbd"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 3,
+          "w": 14,
+          "h": 2,
+          "nw": "la_deck_terra_nw",
+          "n": "la_deck_terra_n",
+          "ne": "la_deck_terra_ne",
+          "w_edge": "la_deck_terra_w",
+          "e_edge": "la_deck_terra_e",
+          "sw": "la_deck_terra_sw",
+          "s": "la_deck_terra_s",
+          "se": "la_deck_terra_se",
+          "center": [
+            "la_deck_terra_cA",
+            "la_deck_terra_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 14,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 14,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 14,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 14,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 8,
+          "h": 2,
+          "nw": "la_deck_modern_nw",
+          "n": "la_deck_modern_n",
+          "ne": "la_deck_modern_ne",
+          "w_edge": "la_deck_modern_w",
+          "e_edge": "la_deck_modern_e",
+          "sw": "la_deck_modern_sw",
+          "s": "la_deck_modern_s",
+          "se": "la_deck_modern_se",
+          "center": [
+            "la_deck_modern_cA",
+            "la_deck_modern_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 8,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 8,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 8,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "part": "m087_crown_solar_penthouse_2x2",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "la_prop_bougainvillea_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "la_prop_bougainvillea_2x1",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "la_win_brise",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "la_win_brise",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "la_win_brise",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "la_win_brise",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "la_win_arched",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "la_win_arched",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "la_win_arched",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "la_win_arched",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "la_win_arched",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "part": "m087_sign_bank_bronze_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "la_awning_orange_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "la_awning_teal_2x1",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "la_door_glass_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "la_win_shop_2x1",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "m087_door_marble_podium_3x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "la_win_shop_2x1",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "la_door_glass_2x1",
+          "x": 11,
+          "y": 8
+        }
+      ],
+      "dualCells": 58,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m087_latam_cbd_towers/assembled/m087_parque_arauco_galleria_mall.png"
+    },
+    {
+      "id": "m087_reforma_222_mixed_mall",
+      "packId": "m087_latam_cbd_towers",
+      "packCode": "m087",
+      "region": "latam",
+      "nameKo": "멕시코시티 레포르마 복합 쇼핑·오피스몰",
+      "nameEn": "Mexico City Reforma Mixed-Use Shopping & Office Mall",
+      "category": "commercial",
+      "style": "latam-cbd-mixed-mall",
+      "interior": "shopping_mall",
+      "width": 13,
+      "height": 12,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 11,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 11,
+          "w": 3,
+          "h": 1
+        },
+        {
+          "x": 10,
+          "y": 11,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m087_latam_cbd_towers",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "country:mx",
+        "멕시코시티",
+        "레포르마222",
+        "복합쇼핑몰",
+        "쇼핑몰",
+        "오피스몰",
+        "mexico-city",
+        "reforma-222",
+        "mixed-use",
+        "shopping-mall",
+        "office-mall",
+        "cbd"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 6,
+          "w": 13,
+          "h": 2,
+          "nw": "la_deck_conc_nw",
+          "n": "la_deck_conc_n",
+          "ne": "la_deck_conc_ne",
+          "w_edge": "la_deck_conc_w",
+          "e_edge": "la_deck_conc_e",
+          "sw": "la_deck_conc_sw",
+          "s": "la_deck_conc_s",
+          "se": "la_deck_conc_se",
+          "center": [
+            "la_deck_conc_cA",
+            "la_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 13,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 13,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 13,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 13,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 1,
+          "y": 0,
+          "w": 7,
+          "h": 3,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 5,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 6,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 7,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "part": "m087_crown_solar_penthouse_2x2",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "la_prop_hvac",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_antenna",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "la_prop_bougainvillea_2x1",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 11,
+          "y": 9
+        },
+        {
+          "part": "m087_sign_bank_bronze_2x1",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "part": "la_awning_red_2x1",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "la_awning_red_2x1",
+          "x": 10,
+          "y": 10
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "la_win_shop_2x1",
+          "x": 3,
+          "y": 11
+        },
+        {
+          "part": "m087_door_marble_podium_3x1",
+          "x": 5,
+          "y": 11
+        },
+        {
+          "part": "la_win_shop_2x1",
+          "x": 8,
+          "y": 11
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 10,
+          "y": 11
+        }
+      ],
+      "dualCells": 62,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m087_latam_cbd_towers/assembled/m087_reforma_222_mixed_mall.png"
+    },
+    {
+      "id": "m087_vila_olimpia_fintech_tower",
+      "packId": "m087_latam_cbd_towers",
+      "packCode": "m087",
+      "region": "latam",
+      "nameKo": "상파울루 빌라 올림피아 핀테크 슬림 타워",
+      "nameEn": "Sao Paulo Vila Olimpia Slim Fintech Tower",
+      "category": "office",
+      "style": "latam-cbd-fintech",
+      "interior": "office",
+      "width": 7,
+      "height": 12,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 11,
+          "w": 3,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:office",
+        "pack:m087_latam_cbd_towers",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "country:br",
+        "상파울루",
+        "빌라올림피아",
+        "핀테크",
+        "슬림타워",
+        "유리빌딩",
+        "은행",
+        "오피스",
+        "sao-paulo",
+        "vila-olimpia",
+        "fintech",
+        "slim-tower",
+        "office",
+        "cbd"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 3,
+          "nw": "la_deck_modern_nw",
+          "n": "la_deck_modern_n",
+          "ne": "la_deck_modern_ne",
+          "w_edge": "la_deck_modern_w",
+          "e_edge": "la_deck_modern_e",
+          "sw": "la_deck_modern_sw",
+          "s": "la_deck_modern_s",
+          "se": "la_deck_modern_se",
+          "center": [
+            "la_deck_modern_cA",
+            "la_deck_modern_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 7,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 7,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 7,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "m087_crown_solar_penthouse_2x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "la_prop_antenna",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "la_prop_hvac",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "m087_win_diagrid_bay_2x1",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "la_win_brise",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "la_win_brise",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "la_win_brise",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "la_win_brise",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "m087_sign_bank_bronze_2x1",
+          "x": 2,
+          "y": 10
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "part": "m087_door_marble_podium_3x1",
+          "x": 2,
+          "y": 11
+        },
+        {
+          "part": "la_win_brise",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "la_win_brise",
+          "x": 5,
+          "y": 11
+        }
+      ],
+      "dualCells": 49,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m087_latam_cbd_towers/assembled/m087_vila_olimpia_fintech_tower.png"
+    }
+  ]
+}
