@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.530.0 — 2026-12-06
+
+### 주요 변경
+
+- **assistant,lint,sunlight** — codify 20-round RPG polish skills, add rpg-prestige-and-playtest, and guard multi-band sunlight (#5764) (`db8e6dd`)
+
+### 기능
+
+- **assistant,lint,sunlight** — codify 20-round RPG polish skills, add rpg-prestige-and-playtest, and guard multi-band sunlight (#5764) (`db8e6dd`)
+
 ## 0.529.1 — 2026-12-05
 
 ### 주요 변경
