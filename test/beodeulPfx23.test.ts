@@ -84,7 +84,9 @@ describe("beodeulAskedBuildings", () => {
         expect(`${kit.name ?? ""} ${((kit as { ai?: { tags?: string[] } }).ai?.tags ?? []).join(" ")}`).toMatch(/성당/u);
       }
       expect(askedBuildingKits(kits, "여관").length).toBeGreaterThan(0);
-      for (const kit of askedBuildingKits(kits, "여관")) expect(kit.name).toContain("여관");
+      for (const kit of askedBuildingKits(kits, "여관")) {
+        expect(`${kit.name ?? ""} ${((kit as { ai?: { tags?: string[] } }).ai?.tags ?? []).join(" ")}`).toContain("여관");
+      }
       // 찾은 것은 모두 문이 하나이고 그 문이 그림 맨 아랫줄에 있다
       for (const word of ["cathedral", "inn", "성당", "여관", "market-hall"]) for (const kit of askedBuildingKits(kits, word)) expect(isSeatableBuilding(kit), `${word} ${kit.id}`).toBe(true);
       // 요청의 특징 낱말(features)은 id 그대로 · id 의 끝 토막일 때만 건물로 읽는다 — «port» 가 등대를 세우지 않는다
