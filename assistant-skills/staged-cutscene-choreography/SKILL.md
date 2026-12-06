@@ -1,6 +1,6 @@
 ---
 name: staged-cutscene-choreography
-description: Use when directing picture-layer action cutscenes in OPRN Studio with script_cutscene_staged and generate_cutscene_art — truck/vehicle collisions (isekai opening), monster/boss charges, chases, screen crossings, smash terrain breaks, or flashback illustrations. 트럭 충돌(이세계 전생)·탈것 돌진·괴수 난입·추격 횡단·지형 파괴·회상 일러스트 컷신을 자연스러운 타이밍과 타격감으로 연출할 때.
+description: Use when directing picture-layer action cutscenes in OPRN Studio with script_cutscene_staged and generate_cutscene_art — truck/vehicle collisions (isekai opening), monster/boss charges, chases, screen crossings, smash terrain breaks, flashback illustrations, or in-game monochrome flashback map round-trips. 트럭 충돌(이세계 전생)·탈것 돌진·괴수 난입·추격 횡단·지형 파괴·회상 일러스트·대화 중 인게임 흑백 회상 맵 왕복 연출을 자연스러운 타이밍과 타격감으로 연출할 때.
 ---
 
 # 무대 컷신 연출 (staged cutscene choreography)
@@ -15,7 +15,7 @@ description: Use when directing picture-layer action cutscenes in OPRN Studio wi
   - 트럭·차량·열차가 화면을 달려와 인물을 들이받는 충돌 장면
   - 대형 몬스터·괴수·기계가 화면을 가로질러 돌진하거나 맵 타일을 부수는 장면(`smash`)
   - 빈 무대 배경 그림(`role:"backdrop"`) 위에 캐릭터셋 인물과 소품을 올려 연출하는 장면
-  - 회상·환영·꿈처럼 일러스트(`style:"illustration"`)가 화면을 덮는 장면
+  - 회상·환영·꿈처럼 일러스트(`style:"illustration"`)가 화면을 덮는 장면, 또는 대화 도중 별도 흑백 회상 맵으로 왕복 전이해 다인 연기를 보여 주는 장면(아래 레시피 C)
 - **이 스킬을 안 쓴다**:
   - 일반 맵 위 대화·NPC 출입·카메라 팬 → `script_cutscene` + `game-scene-polish` 스킬
   - 게임 시작 오프닝 시퀀스(`system.opening`) → `opening-sequence-directing` 스킬
@@ -111,6 +111,14 @@ description: Use when directing picture-layer action cutscenes in OPRN Studio wi
 }
 ```
 - `ghost` 배우에게 `fling` 을 호출하면 컴파일러가 `look(pose:"fallen")` 으로 맵 위 쓰러짐 자세를 적용한다.
+
+### 레시피 C — 대화 중 인게임 흑백 회상 맵 왕복 연출 (In-Game Playable Flashback Map)
+주점·야영·대화 도중 과거 동료들과 함께 움직이며 연기하는 다인 회상은 정지 CG 대신 소형 회상 맵으로 왕복 전이한다.
+1. **맵 프레이밍(16:9 기둥 띠 방지):** 실내·던전 회상 맵도 **최소 폭 28칸**(`28×15` 이상)으로 만들고, 벽 바깥 여백은 기둥 타일 대신 매끄러운 어둠 공허 타일(예: `48512`)로 채운다.
+2. **스위치 기반 대화 재개:** 원맵 대화 이벤트에 진행 스위치(예: `sw_fb_resume_mid`, `sw_fb_resume_end`) 페이지를 나누고, 회상 진입 전 `fadeOut` → `transfer(fade:"none")` 로 회상 맵에 넘긴다. (주의: `project.switches` 배열에 새 스위치를 반드시 등록한다.)
+3. **흑백 필름 + 화로 조명:** 회상 맵 `auto` 연출에서 검은 화면이 유지된 채 `m2-046-tint-screen` (`grayscale:100, saturation:0, value:"0,0,0,1"`, `durationMs:0`) 적용 → `fadeIn`. 맵 속성엔 35mm 필름 질감 `postFx` (`intensity:0.52, vignette:0.48, grain:0.12, godRays:0`) + `atmosphereEffects` (`dust`) + 화로/모닥불 `defaultLighting.sources` (`flicker:true`)를 조합해 흑백 명암을 살린다. (대사 중 `letterbox`는 `scene-letterbox-dialogue` 방지를 위해 생략하거나 대사 전에 걷는다.)
+4. **동선·시선 위생:** 회상 내 NPC 이동(`moveEvent`)은 의자·텐트·소품 칸을 피한 우회 경로 1회만 넣고(중복 삽입 금지), 말하기 전 화자→청자 방향을 맞춘다(`lintScenePolish` 0건 유지).
+5. **복귀 시 완전 원복(필수):** 회상 종료 시 `fadeOut` → 원맵 재개 스위치 ON → **원맵 BGM 명시 복원**(`playAudio`) → 흑백 톤 해제(`grayscale:0, saturation:100` — 암전 유지 또는 복귀 `fadeIn` 뒤) → 원맵 `transfer`(도착 방향 명시, 예: `down`) → `fadeIn`으로 대화를 이어 간다.
 
 ## 5. 하지 말 것
 

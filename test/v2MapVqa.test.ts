@@ -9,7 +9,8 @@ import { formatV2RegionNote } from "@/ai/intentDeclaration";
 import { runTool } from "@/editor/tools";
 
 function cloneProject(project: Project): Project {
-  return structuredClone(project);
+  const { tilesets, assets, ...rest } = project;
+  return { ...structuredClone(rest), tilesets, assets } as Project;
 }
 
 describe("v2 map screenshot VQA (mapsOnly · direct · fastRegion · declared wholeGame)", () => {
@@ -50,6 +51,28 @@ describe("v2 map screenshot VQA (mapsOnly · direct · fastRegion · declared wh
     const movedNpc = cloneProject(withNpc);
     movedNpc.maps[mapId]!.events[0]!.x = 6;
     expect([...changedVisualMapIds(withNpc, movedNpc)]).toEqual([mapId]);
+
+    // 5) Transparent event logic/condition page addition → no visual map change
+    const withDoor = cloneProject(base);
+    withDoor.maps[mapId]!.events = [{
+      id: "ev_door",
+      name: "잠긴 문",
+      x: 5,
+      y: 5,
+      trigger: { kind: "action" },
+      commands: [],
+      pages: [{ id: "p0", conditions: [], graphic: { transparent: true }, trigger: { kind: "action" }, priority: "same", commands: [{ kind: "text", body: "잠겨 있다." }] } as never],
+    }];
+    const addedKeyPage = cloneProject(withDoor);
+    addedKeyPage.maps[mapId]!.events[0]!.pages.push({
+      id: "p1",
+      conditions: [{ kind: "item", itemId: "item_old_key", present: true }],
+      graphic: { transparent: true },
+      trigger: { kind: "action" },
+      priority: "same",
+      commands: [{ kind: "text", body: "문이 열렸다." }],
+    } as never);
+    expect([...changedVisualMapIds(withDoor, addedKeyPage)]).toEqual([]);
   });
 
   it("vqaShotPlan(mapsOnly) shoots only changed maps plus a padded close-up when focusRegion is smaller than the map", () => {

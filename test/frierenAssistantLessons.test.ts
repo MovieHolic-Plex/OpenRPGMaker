@@ -6,6 +6,7 @@ import { startSession } from "@/project/session";
 import { resolveAppearancePortrait } from "@/project/characterAppearances";
 import { collectUsedUploadedAssetIds } from "@/project/webExportAssets";
 import { lintScenePolish } from "@/project/lint/scenePolishLint";
+import { textureSunlightArt, type SunlightTextureLike } from "@/project/sunlightArtCanvas";
 import { compileSimplePage } from "@/editor/tools/eventCompile";
 import type { Command, EventPage, GameEvent, Project, UploadedAsset } from "@/project/types";
 
@@ -205,5 +206,147 @@ describe("frierenAssistantLessons — 조수·런타임·린트 실전 교훈 �
     expect(afterCodes.has("scene-changeface-shadowed-resource")).toBe(false);
     expect(afterCodes.has("scene-bust-faces-away")).toBe(false);
     expect(afterCodes.has("scene-river-diagonal-seam")).toBe(false);
+  });
+
+  it("lintScenePolish catches ending-card fadeOut blackout, duplicate epilogue replay, and dev-note action event names", () => {
+    const project = freshBlankProject();
+    project.endings = [
+      {
+        id: "end_part1",
+        name: "모험의 끝",
+        presentation: { backgroundResourceId: "art_ending_ep1" },
+        epilogue: [{ kind: "say", text: "중복 에필로그" }],
+      } as unknown as Project["endings"][number],
+    ];
+    const map = project.maps[project.startMapId]!;
+    map.events.push(
+      makeEvent("ev_ending_bug", [
+        { kind: "showPicture", pictureId: 1, resourceId: "art_ending_ep1" } as unknown as Command,
+        { kind: "text", body: "긴 여정이 끝났다." },
+        { kind: "m2Command", commandId: "m2-202-screen-effect", fields: { effect: "fadeOut" } } as unknown as Command,
+        { kind: "triggerEnding", endingId: "end_part1" } as unknown as Command,
+      ]),
+      {
+        ...makeEvent("ev_p3_tavern", [{ kind: "text", body: "어서 오세요." }]),
+        name: "ev_p3_tavern — 회상 1~3 트리거",
+      },
+      {
+        ...makeEvent("door_out", [{ kind: "transfer", mapId: map.id, x: 1, y: 1, direction: "down" }]),
+        name: "door_out",
+      },
+    );
+
+    const codes = new Set(lintScenePolish(project).map((i) => i.code));
+    expect(codes.has("scene-ending-under-fade")).toBe(true);
+    expect(codes.has("scene-ending-duplicate-epilogue")).toBe(true);
+    expect(codes.has("scene-event-name-dev-note")).toBe(true);
+
+    // Fix all three: remove fadeOut before triggerEnding, clear duplicate epilogue, use concise Korean event.name
+    project.endings[0] = {
+      id: "end_part1",
+      name: "모험의 끝",
+      presentation: { backgroundResourceId: "art_ending_ep1" },
+      epilogue: [],
+    } as unknown as Project["endings"][number];
+    map.events = [
+      makeEvent("ev_ending_clean", [
+        { kind: "showPicture", pictureId: 1, resourceId: "art_ending_ep1" } as unknown as Command,
+        { kind: "text", body: "긴 여정이 끝났다." },
+        { kind: "triggerEnding", endingId: "end_part1" } as unknown as Command,
+      ]),
+      {
+        ...makeEvent("ev_p3_tavern", [{ kind: "text", body: "어서 오세요." }]),
+        name: "야외 주점",
+      },
+    ];
+
+    const afterCodes = new Set(lintScenePolish(project).map((i) => i.code));
+    expect(afterCodes.has("scene-ending-under-fade")).toBe(false);
+    expect(afterCodes.has("scene-ending-duplicate-epilogue")).toBe(false);
+    expect(afterCodes.has("scene-event-name-dev-note")).toBe(false);
+  });
+
+  it("textureSunlightArt safely handles multi-band/grafted textures without __BASE frame and reads tile frames", () => {
+    // 1) Missing or invalid textures never throw
+    expect(textureSunlightArt(null, 16, 16)).toBeUndefined();
+    expect(textureSunlightArt({ key: "__MISSING" }, 16, 16)).toBeUndefined();
+
+    // 2) Simulated Phaser multi-band grafted texture (no __BASE frame; calling getSourceImage throws!)
+    const fakeBandImage = { width: 32, height: 32 } as unknown as CanvasImageSource;
+    const bandedTexture: SunlightTextureLike = {
+      key: "tex_beodeul_city__grafts_d3aed7ba",
+      source: [{ image: fakeBandImage }, { image: fakeBandImage }],
+      frames: {
+        "42": { source: { image: fakeBandImage }, cutX: 16, cutY: 0 },
+      },
+      getSourceImage() {
+        throw new TypeError("Cannot read properties of undefined (reading 'source')");
+      },
+    };
+
+    // Mock minimal 2D canvas environment if running in Node without DOM
+    const prevDoc = (globalThis as { document?: unknown }).document;
+    let drawCalls = 0;
+    const fakeCtx = {
+      clearRect() {},
+      drawImage(_img: unknown, sx: number, sy: number) {
+        drawCalls++;
+        expect(sx).toBe(16);
+        expect(sy).toBe(0);
+      },
+      getImageData(_x: number, _y: number, w: number, h: number) {
+        const data = new Uint8ClampedArray(w * h * 4);
+        // Mark bottom-half pixels opaque so rasterSunlightArt produces a non-empty mask
+        for (let i = 0; i < data.length; i += 4) data[i + 3] = 255;
+        return { width: w, height: h, data };
+      },
+    };
+    (globalThis as { document?: unknown }).document = {
+      createElement: () => ({ width: 0, height: 0, getContext: () => fakeCtx }),
+    };
+    try {
+      const art = textureSunlightArt(bandedTexture, 16, 16);
+      expect(art).toBeDefined();
+      const mask = art!.tileMask(42);
+      expect(mask).toBeInstanceOf(Uint8Array);
+      expect(mask!.length).toBe(16);
+      expect(Array.from(mask!)).toEqual(new Array(16).fill(1));
+      expect(drawCalls).toBe(1);
+      // Cached second call does not re-draw; missing tile returns null safely
+      expect(art!.tileMask(42)).toBe(mask);
+      expect(drawCalls).toBe(1);
+      expect(art!.tileMask(99999)).toBeNull();
+    } finally {
+      if (prevDoc === undefined) delete (globalThis as { document?: unknown }).document;
+      else (globalThis as { document?: unknown }).document = prevDoc;
+    }
+  });
+
+  it("exposes new rpg-prestige-and-playtest skill and updated Frieren 20-round lessons via assistant skill tools", () => {
+    const ctx = { project: freshBlankProject() };
+    const listed = runTool(ctx, "list_assistant_skills", {});
+    expect(listed.ok).toBe(true);
+    const ids = (listed.data as { skills: Array<{ id: string }> }).skills.map((s) => s.id);
+    expect(ids).toContain("rpg-prestige-and-playtest");
+
+    const readFullSkill = (id: string): string => {
+      let full = "";
+      let offset: number | undefined = 0;
+      while (offset !== undefined) {
+        const res = runTool(ctx, "read_assistant_skill", offset ? { id, offset } : { id });
+        expect(res.ok).toBe(true);
+        const data = res.data as { content: string; nextOffset: number | null };
+        full += data.content;
+        offset = data.nextOffset ?? undefined;
+      }
+      return full;
+    };
+
+    const prestigeText = readFullSkill("rpg-prestige-and-playtest");
+    expect(prestigeText).toContain("gilded");
+    expect(prestigeText).toContain("scene-ending-duplicate-epilogue");
+
+    const stagedText = readFullSkill("staged-cutscene-choreography");
+    expect(stagedText).toContain("48512");
   });
 });

@@ -36,6 +36,8 @@
 //  - scene-vnlook-overrides-dialogue-style  system.dialogueStyle 이 명시됐는데 meta.oprnVnLook 이 다른 프리셋으로 덮어쓰고 있다
 //  - scene-changeface-shadowed-resource     changeFace 에 appearanceId 와 비표정 resourceId 가 함께 있어 appearanceId 가 resourceId 를 가린다
 //  - scene-river-diagonal-seam              물(강·호수) 타일이 직교 연결 없이 대각선으로만 맞닿아 계단 이음새가 생긴다
+//  - scene-ending-duplicate-epilogue        맵 이벤트가 이미 showPicture+대사로 에필로그를 연출하고 triggerEnding 을 부르는데 endings[].epilogue 도 비어 있지 않아 이중 재생된다
+//  - scene-event-name-dev-note              조사(action) 이벤트의 event.name 에 개발 메모(—·TODO·긴 id)가 남아 하단 «Z 조사 · …» 안내가 잘리거나 그대로 노출된다
 
 import { nestedCommandLists } from "../authoredCommandIndex";
 import type { Command, Dir, EventPage, GameEvent, GameMap, MoveCommand, Project, TilesetDef } from "../types";
@@ -1882,14 +1884,94 @@ function checkEndingUnderFade(project: Project, issues: LintIssue[]): void {
           }
           if (command.kind !== "triggerEnding" || !covered) continue;
           const ending = endings.get((command as { endingId?: string }).endingId ?? "");
-          const hasPicture = (ending?.epilogue ?? []).some((beat) => (beat as { kind?: string }).kind === "picture");
+          const hasPicture = (ending?.epilogue ?? []).some((beat) => (beat as { kind?: string }).kind === "picture")
+            || Boolean((ending as { presentation?: { backgroundResourceId?: string } } | undefined)?.presentation?.backgroundResourceId);
           if (!hasPicture) continue;
           issues.push({
             severity: "warning", code: "scene-ending-under-fade", mapId: map.id, eventId: host.id, x: host.x, y: host.y,
-            message: `이벤트 ${host.id} 가 화면을 검게 덮은(fadeOut) 채 엔딩 ${ending?.id} 를 부른다 — 에필로그 그림이 검은 덮개 아래에 그려져 글만 검은 화면에 뜬다. 같은 그림(같은 pictureId)을 먼저 띄우고 fadeIn 한 뒤 엔딩을 부른다.`,
+            message: `이벤트 ${host.id} 가 화면을 검게 덮은(fadeOut) 채 엔딩 ${ending?.id} 를 부른다 — 에필로그 그림이나 엔딩 카드가 검은 덮개 아래에 그려져 화면이 암전된다. 그림을 띄운 채 fadeIn 뒤 엔딩을 부른다.`,
           });
         }
       }
+    }
+  }
+}
+
+/**
+ * 맵 이벤트가 이미 showPicture + 대사로 에필로그를 연출한 뒤 그림을 지우지 않고 triggerEnding 을 부르는데
+ * endings[].epilogue 에도 비트가 남아 있으면 에필로그가 두 번 재생되고 2회차 뒤로 맵이 노출된다(프리렌 1화 실측 2026-12-05).
+ */
+function checkEndingDuplicateEpilogue(project: Project, issues: LintIssue[]): void {
+  const endings = new Map((project.endings ?? []).map((e) => [e.id, e] as const));
+  for (const map of Object.values(project.maps)) {
+    for (const host of map.events ?? []) {
+      for (const page of pagesOf(host)) {
+        const shownPictures = new Set<number>();
+        let textAfterPicture = false;
+        for (const command of walk(page.commands)) {
+          if (command.kind === "showPicture") {
+            const pid = Number((command as { pictureId?: unknown }).pictureId ?? 1);
+            shownPictures.add(Number.isFinite(pid) ? pid : 1);
+            continue;
+          }
+          if (command.kind === "erasePicture") {
+            const pid = Number((command as { pictureId?: unknown }).pictureId ?? 1);
+            shownPictures.delete(Number.isFinite(pid) ? pid : 1);
+            if (shownPictures.size === 0) textAfterPicture = false;
+            continue;
+          }
+          if (command.kind === "text" && shownPictures.size > 0) {
+            textAfterPicture = true;
+            continue;
+          }
+          if (command.kind !== "triggerEnding") continue;
+          if (shownPictures.size === 0 || !textAfterPicture) continue;
+          const ending = endings.get((command as { endingId?: string }).endingId ?? "");
+          const epilogueLen = ending?.epilogue?.length ?? 0;
+          if (!ending || epilogueLen === 0) continue;
+          issues.push({
+            severity: "warning",
+            code: "scene-ending-duplicate-epilogue",
+            mapId: map.id,
+            eventId: host.id,
+            x: host.x,
+            y: host.y,
+            message: `이벤트 ${host.id} 가 이미 showPicture·대사로 에필로그를 연출한 뒤 triggerEnding(${ending.id}) 을 부르는데 endings[].epilogue 에도 ${epilogueLen}개 비트가 남아 있다 — 에필로그가 두 번 재생된다. 이벤트에서 직접 연출했다면 endings[].epilogue 를 [] 로 비운다.`,
+          });
+        }
+      }
+    }
+  }
+}
+
+const DEV_NOTE_NAME_RE = /(?:\s[—–]\s|\s--\s|\b(?:TODO|FIXME|DEBUG)\b|\[dev\]|^(?:ev|evt|npc|prop|obj)_[a-z0-9_]+\s+\S)/iu;
+
+/**
+ * 플레이어가 조사(action)하는 이벤트의 event.name 은 하단 상호작용 알약(«Z 조사 · <이름>»)에 그대로 노출된다.
+ * 개발 메모(—·TODO·긴 내부 ID)나 24자 초과 설명을 넣으면 UI 에 잘려 노출된다(프리렌 1화 실측 2026-12-05).
+ */
+function checkInteractiveEventDevName(project: Project, issues: LintIssue[]): void {
+  for (const map of Object.values(project.maps)) {
+    for (const host of map.events ?? []) {
+      const name = (host.name ?? "").trim();
+      if (!name) continue;
+      if (!DEV_NOTE_NAME_RE.test(name) && name.length <= 24) continue;
+      const pages = pagesOf(host);
+      const isPlayerInteractive = pages.some((pg) => {
+        const trigger = pg.trigger?.kind ?? host.trigger?.kind ?? "action";
+        if (trigger !== "action") return false;
+        return (pg.commands ?? []).some((cmd) => cmd.kind === "text" || cmd.kind === "choices");
+      });
+      if (!isPlayerInteractive) continue;
+      issues.push({
+        severity: "warning",
+        code: "scene-event-name-dev-note",
+        mapId: map.id,
+        eventId: host.id,
+        x: host.x,
+        y: host.y,
+        message: `조사 이벤트 ${host.id} 의 이름("${name}")에 개발 메모나 과도한 길이(${name.length}자)가 들어 있다 — 하단 «Z 조사 · …» 안내에 그대로 노출돼 잘린다. 2~10자 한국어 명칭으로 바꾼다.`,
+      });
     }
   }
 }
@@ -2012,7 +2094,9 @@ export function lintScenePolish(project: Project): LintIssue[] {
   guard(checkRomanceFewCgScenes);
   guard(checkCommandsAfterTransfer);
   guard(checkEndingUnderFade);
+  guard(checkEndingDuplicateEpilogue);
   guard(checkEndingCardsDistinct);
+  guard(checkInteractiveEventDevName);
   guard(checkBossFootprintScale);
   guard(checkPuzzleSingleState);
   guard((p, out) => checkSceneStaging(p, out)); // 인물 연출: 화자 부재·먼 대화·서로 안 봄(sceneStagingLint.ts)

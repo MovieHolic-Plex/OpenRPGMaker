@@ -6,6 +6,46 @@
 
 <!-- releases -->
 
+## 0.533.0 — 2026-12-06
+
+### 주요 변경
+
+- **ai** — use native built-in web search for local CLI assistants (#5768) (`d21e9bc`)
+
+### 기능
+
+- **ai** — use native built-in web search for local CLI assistants (#5768) (`d21e9bc`)
+
+## 0.532.0 — 2026-12-06
+
+### 주요 변경
+
+- **ai,editor** — LLM-judged multi-cell entrances, coordinate-grid inspect, and v2 door/event fixes (#5765) (`f4cab25`)
+
+### 기능
+
+- **ai,editor** — LLM-judged multi-cell entrances, coordinate-grid inspect, and v2 door/event fixes (#5765) (`f4cab25`)
+
+## 0.531.0 — 2026-12-06
+
+### 주요 변경
+
+- **tilesets,player** — walk-behind passability across all tilesets + gradual per-game occlusion silhouette (#5766) (`5538a88`)
+
+### 기능
+
+- **tilesets,player** — walk-behind passability across all tilesets + gradual per-game occlusion silhouette (#5766) (`5538a88`)
+
+## 0.530.0 — 2026-12-06
+
+### 주요 변경
+
+- **assistant,lint,sunlight** — codify 20-round RPG polish skills, add rpg-prestige-and-playtest, and guard multi-band sunlight (#5764) (`db8e6dd`)
+
+### 기능
+
+- **assistant,lint,sunlight** — codify 20-round RPG polish skills, add rpg-prestige-and-playtest, and guard multi-band sunlight (#5764) (`db8e6dd`)
+
 ## 0.529.1 — 2026-12-05
 
 ### 주요 변경

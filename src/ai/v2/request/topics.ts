@@ -71,7 +71,7 @@ const SMALL_BY_TOPIC: Readonly<Partial<Record<GameTopic, readonly string[]>>> = 
   gameOver: ["set_game_over", "generate_art"],
   chest: ["place_chest", "find_empty_ground"],
   save: ["place_savepoint", "set_map_properties"],
-  maps: ["create_transfer_pair", "list_map_locations", "set_map_properties", "resize_map", "create_map"],
+  maps: ["create_transfer_pair", "list_map_locations", "set_map_properties", "resize_map", "create_map", "lock_door"],
   weather: ["set_scene_mood"],
   light: ["set_scene_mood", "set_lighting_volume"],
   boss: ["place_battle_blocker", "author_boss_phases", "simulate_battle", "generate_battle_backdrop"],
@@ -97,7 +97,7 @@ const SMALL_BY_TOPIC: Readonly<Partial<Record<GameTopic, readonly string[]>>> = 
   replace: ["replace_text_in_project"],
   readable: ["place_examine_hotspots", "find_empty_ground"],
   patrol: ["configure_npc_patrol"],
-  door: ["place_door", "set_map_door"],
+  door: ["create_transfer_pair", "lock_door", "place_door", "set_map_door"],
   removeMap: ["remove_map"],
   staging: ["set_project_settings"],
   flashback: ["script_cutscene", "add_scene", "generate_art"],
@@ -134,6 +134,6 @@ export function smallJobTools(topics: readonly GameTopic[], facets: JobFacets, g
   const logic = facets.logic ? SMALL_LOGIC : [];
   // 소리를 말한 요청은 소리 도구가 주제 도구보다 먼저다 — 「엔딩 크레딧 음악 넣고 …」에서 곡 찾기·걸기가 글자 상한에 밀리지 않게.
   const records = topics.some((key) => RECORD_WORK.has(key)) ? ["get_database_records"] : [];
-  const want = [...SMALL_BASE, ...(facets.edits ? SMALL_EDIT : []), ...device, ...logic.slice(0, 2), ...sound, ...records, ...declaredKits, ...byTopic, ...dress, ...terrain, ...(facets.people ? SMALL_PEOPLE : []), ...logic.slice(2), ...store];
+  const want = [...SMALL_BASE, ...(facets.edits ? SMALL_EDIT : []), ...device, ...logic.slice(0, 2), ...sound, ...records, ...declaredKits, ...byTopic, ...dress, ...terrain, ...(facets.people ? SMALL_PEOPLE : []), ...logic.slice(2), ...store, "create_transfer_pair"];
   return [...new Set(want)].slice(0, SMALL_MAX);
 }

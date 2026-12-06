@@ -343,6 +343,9 @@ export function normalizeSystemRecords(system: Partial<SystemRecords> & Pick<Sys
   // 진형 굴림·도주 가산 — 기본(굴림 없음·가산 0)은 저장하지 않는다(옛 JSON 바이트 유지).
   if (system.battleFormationRoll === true) records.battleFormationRoll = true;
   if (system.pointerMovement === true) records.pointerMovement = true;
+  if (system.occlusionSilhouette === "on" || system.occlusionSilhouette === "off") {
+    records.occlusionSilhouette = system.occlusionSilhouette;
+  }
   const touchControls = normalizeTouchControls(system.touchControls);
   if (touchControls) records.touchControls = touchControls;
   if (typeof system.escapeBonusPercent === "number" && Number.isFinite(system.escapeBonusPercent) && system.escapeBonusPercent !== 0) {

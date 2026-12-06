@@ -13,6 +13,7 @@
  */
 import { normalizeItemRecord, normalizeStateRecord } from "@/project/databaseRecordModel";
 import { isPassable } from "@/project/collision";
+import { passageMarkForTile } from "@/project/tilesetPassage";
 import type { Command, GameMap, Project } from "@/project/types";
 
 type Cell = { x: number; y: number };
@@ -427,7 +428,13 @@ function placeStreetContainers(project: Project, hubId: string): number {
 
   const placed = new Set<string>();
   const streetFinds = [...STREET_FINDS];
-  const blockedNow = (x: number, y: number) => placed.has(`${x},${y}`) || !isPassable(project, hub, x, y) || hub.events.some((e) => e.x === x && e.y === y && !hasTransfer(e) && (e.pages?.[0]?.priority ?? "same") === "same" && e.id.startsWith("ev_fs_box_"));
+  // 나무 수관·건물 지붕(★) 아래로 우회해야만 닿는 구석 칸에는 거리 상자를 놓지 않는다.
+  const underCanopy = (x: number, y: number) => {
+    const up = hub.upperTiles[at(x, y)] ?? -1;
+    if (up < 0 || passageMarkForTile(tileset, up) !== "star") return false;
+    return /나무|건물|지붕|박공|저장굴|헛간/.test(tileset.tileMeta?.[up]?.label ?? "");
+  };
+  const blockedNow = (x: number, y: number) => placed.has(`${x},${y}`) || !isPassable(project, hub, x, y) || underCanopy(x, y) || hub.events.some((e) => e.x === x && e.y === y && !hasTransfer(e) && (e.pages?.[0]?.priority ?? "same") === "same" && e.id.startsWith("ev_fs_box_"));
   const reach = (start: Cell): Set<string> => {
     const seen = new Set<string>([`${start.x},${start.y}`]);
     const q = [start];

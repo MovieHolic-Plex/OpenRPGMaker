@@ -1,7 +1,9 @@
 import { describe, expect, it, test } from "vitest";
-import { claudeTurnCost, CLAUDE_INSTALL_BY_OS } from "../scripts/lib/localCliAgent/claude";
+import { buildClaudeArgs, claudeTurnCost, CLAUDE_INSTALL_BY_OS } from "../scripts/lib/localCliAgent/claude";
+import { buildCodexArgs } from "../scripts/lib/localCliAgent/codex";
+import { createGeminiLineReader, geminiSystemSettings } from "../scripts/lib/localCliAgent/gemini";
 import { LOCAL_CLI_DEFAULT_ORDER, pickDefaultLocalCli } from "../scripts/lib/localCliAgent/registry";
-import { type LocalCliId, type LocalCliStatus, installFields } from "../scripts/lib/localCliAgent/types";
+import { type LocalCliEvent, type LocalCliId, type LocalCliStatus, installFields } from "../scripts/lib/localCliAgent/types";
 import { installPlanFor, runInstall } from "../scripts/lib/localCliAgent/installer";
 import { cmdEscapeArg, planSpawn, resolveBinary } from "../scripts/lib/localCliAgent/resolveBinary";
 import { isolateTimers } from "./mergedTeardown";
@@ -201,6 +203,58 @@ describe("localCliResolve", () => {
       expect(installFields(CLAUDE_INSTALL_BY_OS, "u", "win32").install.command).toBe("irm https://claude.ai/install.ps1 | iex");
       expect(installFields(CLAUDE_INSTALL_BY_OS, "u", "darwin").install.command).toBe("curl -fsSL https://claude.ai/install.sh | bash");
       expect(installFields(CLAUDE_INSTALL_BY_OS, "u", "linux").installByOs).toBe(CLAUDE_INSTALL_BY_OS);
+    });
+  });
+
+  describe("native CLI web search selective allowlist", () => {
+    test("claude enables only WebSearch when tools+webSearch are on, and disables all built-ins otherwise", () => {
+      const enabled = buildClaudeArgs("/tmp/mcp.json", "/tmp/sys.md", { tools: true, webSearch: true });
+      expect(enabled[enabled.indexOf("--tools") + 1]).toBe("WebSearch");
+      expect(enabled[enabled.indexOf("--allowedTools") + 1]).toBe("WebSearch,mcp__oprn");
+
+      const noSearch = buildClaudeArgs("/tmp/mcp.json", "/tmp/sys.md", { tools: true, webSearch: false });
+      expect(noSearch[noSearch.indexOf("--tools") + 1]).toBe("");
+      expect(noSearch[noSearch.indexOf("--allowedTools") + 1]).toBe("mcp__oprn");
+
+      const noTools = buildClaudeArgs("/tmp/mcp.json", "/tmp/sys.md", { tools: false, webSearch: true });
+      expect(noTools[noTools.indexOf("--tools") + 1]).toBe("");
+      expect(noTools).not.toContain("--allowedTools");
+    });
+
+    test("codex toggles web_search between live and disabled while keeping shell/browser disabled", () => {
+      const enabled = buildCodexArgs("/tmp/w", "/tmp/sys.md", "http://127.0.0.1:9/mcp", { webSearch: true });
+      expect(enabled).toContain('web_search="live"');
+      expect(enabled).toContain("shell_tool");
+      expect(enabled).toContain("browser_use");
+
+      const disabled = buildCodexArgs("/tmp/w", "/tmp/sys.md", "http://127.0.0.1:9/mcp", { webSearch: false });
+      expect(disabled).toContain('web_search="disabled"');
+
+      const noMcp = buildCodexArgs("/tmp/w", "/tmp/sys.md", undefined, {});
+      expect(noMcp).toContain('web_search="disabled"');
+    });
+
+    test("gemini allows only google_web_search when webSearch is on, keeping web_fetch/shell/files excluded", () => {
+      const enabled = geminiSystemSettings("http://127.0.0.1:9/mcp", { webSearch: true }) as { tools: { exclude: string[] } };
+      expect(enabled.tools.exclude).not.toContain("google_web_search");
+      expect(enabled.tools.exclude).toContain("web_fetch");
+      expect(enabled.tools.exclude).toContain("run_shell_command");
+
+      const disabled = geminiSystemSettings("http://127.0.0.1:9/mcp", { webSearch: false }) as { tools: { exclude: string[] } };
+      expect(disabled.tools.exclude).toContain("google_web_search");
+
+      const noMcp = geminiSystemSettings(undefined, { webSearch: true }) as { tools: { exclude: string[] } };
+      expect(noMcp.tools.exclude).toContain("google_web_search");
+    });
+
+    test("gemini stream reader bridges google_web_search into native_tool_start/end events", () => {
+      const events: LocalCliEvent[] = [];
+      const read = createGeminiLineReader((ev) => events.push(ev));
+      read({ type: "init", session_id: "g1" });
+      read({ type: "tool_use", tool_id: "ws1", tool_name: "google_web_search", parameters: { query: "JRPG town layout" } });
+      read({ type: "tool_result", tool_id: "ws1", status: "success" });
+      expect(events).toContainEqual({ kind: "native_tool_start", id: "ws1", name: "web_search", args: { query: "JRPG town layout" } });
+      expect(events).toContainEqual({ kind: "native_tool_end", id: "ws1", name: "web_search", ok: true, summary: "웹 검색: JRPG town layout" });
     });
   });
 });

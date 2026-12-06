@@ -119,29 +119,137 @@ interface PreRule {
   readonly apply: (args: Obj, project: Project) => { args?: Obj; note?: string; reject?: string } | undefined;
 }
 
-/** create_transfer_pair 한 끝: doorAt 은 문 하단 칸, 출입구(x,y)는 바로 남쪽(x=doorAt.x, y=doorAt.y+1). 어긋나면 걸을 수 있는 쪽으로 맞춘다. */
+/** create_transfer_pair 한 끝: span:{x,y,w,h} 정규화 및 doorAt 인접 정렬. */
 function fixTransferEnd(project: Project, end: unknown, label: string): { end?: Obj; note?: string } {
-  if (!isObj(end) || !isObj(end.doorAt)) return {};
-  const x = num(end.x), y = num(end.y), dx = num(end.doorAt.x), dy = num(end.doorAt.y);
-  if (x === undefined || y === undefined || dx === undefined || dy === undefined) return {};
-  if (dx === x && dy === y - 1) return {};
-  const map = typeof end.mapId === "string" ? project.maps[end.mapId] : undefined;
+  if (!isObj(end)) return {};
+  let nextEnd: Obj | undefined;
+  const notes: string[] = [];
+  if (isObj(end.span)) {
+    const sx = num(end.span.x), sy = num(end.span.y);
+    const sw = num(end.span.width ?? end.span.w), sh = num(end.span.height ?? end.span.h);
+    if (sx !== undefined && sy !== undefined) {
+      const { span: _s, ...rest } = end;
+      nextEnd = { ...rest, x: sx, y: sy, ...(sw !== undefined && sw > 1 ? { width: sw } : {}), ...(sh !== undefined && sh > 1 ? { height: sh } : {}) };
+      notes.push(`${label}: normalized span → x:${sx},y:${sy}${sw && sw > 1 ? `,width:${sw}` : ""}${sh && sh > 1 ? `,height:${sh}` : ""}`);
+    }
+  }
+  const cur = nextEnd ?? end;
+  if (!isObj(cur.doorAt)) return nextEnd ? { end: nextEnd, note: notes.join(" · ") } : {};
+  const x = num(cur.x), y = num(cur.y), dx = num(cur.doorAt.x), dy = num(cur.doorAt.y);
+  if (x === undefined || y === undefined || dx === undefined || dy === undefined) return nextEnd ? { end: nextEnd, note: notes.join(" · ") } : {};
+  // 상하좌우 1칸 인접이면 4방향 외벽 문(남/북/동/서) 모두 유효하다.
+  if (Math.abs(dx - x) + Math.abs(dy - y) === 1) return nextEnd ? { end: nextEnd, note: notes.join(" · ") } : {};
+  const map = typeof cur.mapId === "string" ? project.maps[cur.mapId] : undefined;
   const walk = (cx: number, cy: number) => !!map && inBounds(map, cx, cy) && isPassable(project, map, cx, cy);
   // x,y 가 걸을 수 있는 문턱·계단 그림 자체인데 doorAt 에 같은 칸을 넣은 경우, 위쪽 벽을 문으로 오판하지 않도록 doorAt 만 뺀다.
   if (dx === x && dy === y && map && walk(x, y) && isEntranceArt(project, map, x, y) && !isEntranceArt(project, map, x, y - 1)) {
-    const { doorAt: _d, ...rest } = end;
-    return { end: rest, note: `${label}: (${x},${y}) is a walkable entrance cell itself — removed redundant doorAt` };
+    const { doorAt: _d, ...rest } = cur;
+    return { end: rest, note: [...notes, `${label}: (${x},${y}) is a walkable entrance cell itself — removed redundant doorAt`].join(" · ") };
   }
-  // 후보 ① 출입구(x,y)를 지키고 문을 그 위 칸으로 ② 문을 지키고 출입구를 그 아래 칸으로. 출입구 칸이 걸을 수 있는 것만.
-  // 단, (x,y-1)이 문 그림이 아니고 (dx,dy)가 다른 방향(동/서/남)에 인접해 있으면 엉뚱한 북쪽 칸으로 강제 덮어쓰지 않고 doorAt 을 뺀다.
+  // 후보 ① 문을 지키고 출입구를 문과 인접한 통행 칸(남→북→동→서)으로 ② 출입구(x,y)를 지키고 문을 바로 북쪽 문 칸으로.
+  const adjacentFront = ([[0, 1], [0, -1], [1, 0], [-1, 0]] as const).find(([ox, oy]) => walk(dx + ox, dy + oy));
+  const keepDoor = adjacentFront ? { ...cur, x: dx + adjacentFront[0], y: dy + adjacentFront[1] } : undefined;
   const northIsDoor = !!map && inBounds(map, x, y - 1) && (isEntranceArt(project, map, x, y - 1) || !walk(x, y - 1));
-  const keepEntry = walk(x, y) && northIsDoor ? { ...end, doorAt: { x, y: y - 1 } } : undefined;
-  const keepDoor = walk(dx, dy + 1) ? { ...end, x: dx, y: dy + 1 } : undefined;
-  if (keepEntry) return { end: keepEntry, note: `${label}: doorAt (${dx},${dy}) was not directly above the entrance (${x},${y}) — doorAt set to (${x},${y - 1})` };
-  if (keepDoor) return { end: keepDoor, note: `${label}: entrance (${x},${y}) moved to (${dx},${dy + 1}), directly below the door (${dx},${dy})` };
+  const keepEntry = walk(x, y) && northIsDoor ? { ...cur, doorAt: { x, y: y - 1 } } : undefined;
+  // x,y == doorAt 인 경우(모델이 문 칸을 양쪽에 넣음): 문 아래 통행 칸이 있으면 keepDoor 우선!
+  if (dx === x && dy === y && keepDoor) return { end: keepDoor, note: [...notes, `${label}: entrance (${x},${y}) matched doorAt — moved front to (${keepDoor.x},${keepDoor.y}) beside door (${dx},${dy})`].join(" · ") };
+  if (keepEntry) return { end: keepEntry, note: [...notes, `${label}: doorAt (${dx},${dy}) was not adjacent to entrance (${x},${y}) — doorAt set to (${x},${y - 1})`].join(" · ") };
+  if (keepDoor) return { end: keepDoor, note: [...notes, `${label}: entrance (${x},${y}) moved to (${keepDoor.x},${keepDoor.y}), adjacent to door (${dx},${dy})`].join(" · ") };
   // 둘 다 못 걸으면 doorAt 을 뺀다 — 도구가 걸어 닿는 가장 가까운 칸으로 옮겨 잇는다.
-  const { doorAt: _d, ...rest } = end;
-  return { end: rest, note: `${label}: neither doorAt (${dx},${dy}) nor entrance (${x},${y}) could be aligned — removed doorAt (the tool links at the nearest walkable cell)` };
+  const { doorAt: _d, ...rest } = cur;
+  return { end: rest, note: [...notes, `${label}: neither doorAt (${dx},${dy}) nor entrance (${x},${y}) could be aligned — removed doorAt (the tool links at the nearest walkable cell)`].join(" · ") };
+}
+
+/** 이벤트 조건·명령·트리거에서 모델이 흔히 틀리는 별칭 키를 정규화한다(upsert_event · patch_event_page · add_event_page). */
+function normalizeEventPayload(node: unknown, notes: string[]): boolean {
+  let changed = false;
+  const fixTrigger = (owner: Obj, path: string): void => {
+    if (typeof owner.trigger === "string" && owner.trigger.trim()) {
+      const kind = owner.trigger.trim() === "touch" ? "playerTouch" : owner.trigger.trim();
+      owner.trigger = { kind };
+      notes.push(`${path}.trigger "${kind}" → {kind:"${kind}"}`);
+      changed = true;
+    }
+  };
+  const fixConditions = (list: unknown, path: string): void => {
+    if (!Array.isArray(list)) return;
+    for (const raw of list) {
+      if (!isObj(raw)) continue;
+      if (raw.kind === "switch") {
+        if (typeof raw.id === "string" && raw.switchId === undefined) {
+          raw.switchId = raw.id; delete raw.id;
+          notes.push(`${path}: switch condition id → switchId`); changed = true;
+        }
+        if (raw.value === undefined) { raw.value = true; notes.push(`${path}: switch condition value → true`); changed = true; }
+      } else if (raw.kind === "variable" && typeof raw.id === "string" && raw.variableId === undefined) {
+        raw.variableId = raw.id; delete raw.id;
+        notes.push(`${path}: variable condition id → variableId`); changed = true;
+      } else if (raw.kind === "item") {
+        if (typeof raw.id === "string" && raw.itemId === undefined) {
+          raw.itemId = raw.id; delete raw.id;
+          notes.push(`${path}: item condition id → itemId`); changed = true;
+        }
+        if (raw.present === undefined) { raw.present = true; notes.push(`${path}: item condition present → true`); changed = true; }
+      } else if (raw.kind === "selfSwitch") {
+        if (typeof raw.id === "string" && raw.key === undefined) {
+          raw.key = raw.id; delete raw.id;
+          notes.push(`${path}: selfSwitch condition id → key`); changed = true;
+        }
+        if (raw.value === undefined) { raw.value = true; notes.push(`${path}: selfSwitch condition value → true`); changed = true; }
+      }
+      if (Array.isArray(raw.conditions)) fixConditions(raw.conditions, `${path}.conditions`);
+      if (isObj(raw.condition)) fixConditions([raw.condition], `${path}.condition`);
+    }
+  };
+  const fixCommands = (list: unknown, path: string): void => {
+    if (!Array.isArray(list)) return;
+    for (const raw of list) {
+      if (!isObj(raw)) continue;
+      if (raw.kind === "text" && typeof raw.text === "string" && raw.body === undefined) {
+        raw.body = raw.text; delete raw.text;
+        notes.push(`${path}: text command 'text' → 'body'`); changed = true;
+      } else if (raw.kind === "setSwitch" && typeof raw.id === "string" && raw.switchId === undefined) {
+        raw.switchId = raw.id; delete raw.id;
+        notes.push(`${path}: setSwitch 'id' → 'switchId'`); changed = true;
+      } else if (raw.kind === "setVariable" && typeof raw.id === "string" && raw.variableId === undefined) {
+        raw.variableId = raw.id; delete raw.id;
+        notes.push(`${path}: setVariable 'id' → 'variableId'`); changed = true;
+      } else if (raw.kind === "changeItem" && typeof raw.id === "string" && raw.itemId === undefined) {
+        raw.itemId = raw.id; delete raw.id;
+        notes.push(`${path}: changeItem 'id' → 'itemId'`); changed = true;
+      } else if (raw.kind === "transfer" && typeof raw.targetMapId === "string" && raw.mapId === undefined) {
+        raw.mapId = raw.targetMapId; delete raw.targetMapId;
+        notes.push(`${path}: transfer 'targetMapId' → 'mapId'`); changed = true;
+      }
+      if (isObj(raw.condition)) fixConditions([raw.condition], `${path}.condition`);
+      for (const bk of ["then", "else", "body", "thenBranch", "elseBranch", "branch", "victoryBranch", "defeatBranch", "escapeBranch", "otherwiseBranch", "cancelBranch"] as const) {
+        if (Array.isArray(raw[bk])) fixCommands(raw[bk], `${path}.${bk}`);
+      }
+      if (Array.isArray(raw.options)) {
+        for (const opt of raw.options) if (isObj(opt) && Array.isArray(opt.branch)) fixCommands(opt.branch, `${path}.options[].branch`);
+      }
+    }
+  };
+  const fixPage = (pg: Obj, path: string): void => {
+    fixTrigger(pg, path);
+    if (pg.animationType === "none") {
+      pg.animationType = "fixedGraphic";
+      notes.push(`${path}.animationType "none" → "fixedGraphic"`);
+      changed = true;
+    }
+    fixConditions(pg.conditions, `${path}.conditions`);
+    fixCommands(pg.commands, `${path}.commands`);
+  };
+  if (!isObj(node)) return false;
+  if (isObj(node.event)) {
+    const ev = node.event;
+    fixTrigger(ev, "event");
+    fixCommands(ev.commands, "event.commands");
+    if (Array.isArray(ev.pages)) ev.pages.forEach((pg, i) => { if (isObj(pg)) fixPage(pg, `event.pages[${i}]`); });
+  }
+  if (isObj(node.set)) fixPage(node.set, "set");
+  if (isObj(node.page)) fixPage(node.page, "page");
+  return changed;
 }
 
 /** 기물 하나의 칸 상자와 입구(있으면). 못 풀면 undefined. */
@@ -205,6 +313,16 @@ const PRE_RULES: readonly PreRule[] = [
       }
       const cands = (picked.length ? picked : ordered.slice(0, 6)).map((e) => `${e.id}(${e.name ?? ""})`).join(", ");
       return { reject: `A troop needs at least one enemy — call again with an enemy id in enemyIds: upsert_troop({troop:{id:"${String(troop.id ?? "troop_…")}", name:"${String(troop.name ?? "")}", enemyIds:["<enemy id>"]}}). Candidates: ${cands}` };
+    },
+  },
+  {
+    // upsert_event · patch_event_page · add_event_page: trigger 문자열, animationType:"none", text.text→body, condition/command 의 id→switchId/variableId/itemId 오기 정규화.
+    tools: ["upsert_event", "patch_event_page", "add_event_page"], id: "event-schema-normalize",
+    apply(args) {
+      const notes: string[] = [];
+      const copy = clone(args);
+      if (!normalizeEventPayload(copy, notes)) return undefined;
+      return { args: copy, note: notes.slice(0, 6).join(" · ") };
     },
   },
   {
@@ -388,6 +506,100 @@ const PRE_RULES: readonly PreRule[] = [
         }
       }
       return undefined;
+    },
+  },
+  {
+    // get_database_records: GPT-6.2 Sol 이 collection 대신 kind/type/table 을 보내는 실수 보정(key-gated-door-built 실측 2026-12-05).
+    tools: ["get_database_records"], id: "db-records-collection-alias",
+    apply(args) {
+      if (args.collection !== undefined) return undefined;
+      for (const alias of ["kind", "type", "table"] as const) {
+        if (typeof args[alias] === "string" && args[alias]) {
+          const next: Obj = { ...args, collection: args[alias] };
+          delete next[alias];
+          return { args: next, note: `${alias} → collection ("${args[alias]}")` };
+        }
+      }
+      return undefined;
+    },
+  },
+  {
+    // run_scene_test: 시작 칸 start 를 막힌 조사(action) 이벤트 칸 자체에 두고 바로 interact 를 걸면 실패한다(key-gated-door-built 실측 2026-12-05).
+    // 시작 칸에 action 이벤트가 있고 이동/방향전환(move/walk/set/face)이나 동일 맵 playerAt 단언 없이 바로 상호작용할 때만
+    // 인접한 통행 가능 칸으로 1칸 물리고 실제 러너가 읽는 {kind:"face",dir} 스텝을 맨 앞에 넣는다.
+    tools: ["run_scene_test"], id: "scene-test-start-passable",
+    apply(args, project) {
+      const mapId = typeof args.mapId === "string" ? args.mapId : project.startMapId;
+      const map = project.maps[mapId];
+      const start = isObj(args.start) ? args.start : undefined;
+      if (!map || !start || typeof start.x !== "number" || typeof start.y !== "number") return undefined;
+      const sx = start.x, sy = start.y;
+      if (sx < 0 || sy < 0 || sx >= map.width || sy >= map.height) return undefined;
+      if (isPassable(project, map, sx, sy)) return undefined;
+      const rawSteps = Array.isArray(args.steps) ? args.steps : [];
+      const steps = rawSteps.filter(isObj);
+      // 이동·위치변경(move/walk/set) 전 동일 맵 playerAt 단언이 있거나 명시적 face 가 앞서면 원래 시작 좌표를 건드리지 않는다.
+      let seesImmediateInteract = false;
+      for (const st of steps) {
+        const k = typeof st.kind === "string" ? st.kind : "";
+        if (k === "expect" && st.playerAt !== undefined && (st.mapId === undefined || st.mapId === mapId)) return undefined;
+        if (!seesImmediateInteract && k === "face") return undefined;
+        if (k === "move" || k === "walk" || k === "set") break;
+        if (!seesImmediateInteract && (k === "interact" || k === "gift" || k === "present" || k === "useFieldSkill")) {
+          seesImmediateInteract = true;
+        }
+      }
+      const actionEventAtStart = (map.events ?? []).some((ev) => {
+        if (ev.x !== sx || ev.y !== sy) return false;
+        const pages = ev.pages ?? [];
+        if (pages.length > 0) return pages.some((p) => p.trigger?.kind === "action" || Boolean(p.interaction));
+        return !ev.trigger || ev.trigger.kind === "action";
+      });
+      if (!seesImmediateInteract || !actionEventAtStart) return undefined;
+      const dirs: readonly { dx: number; dy: number; face: "up" | "down" | "left" | "right" }[] = [
+        { dx: 0, dy: 1, face: "up" },
+        { dx: 0, dy: -1, face: "down" },
+        { dx: -1, dy: 0, face: "right" },
+        { dx: 1, dy: 0, face: "left" },
+      ];
+      for (const d of dirs) {
+        const nx = sx + d.dx, ny = sy + d.dy;
+        if (nx >= 0 && ny >= 0 && nx < map.width && ny < map.height && isPassable(project, map, nx, ny)) {
+          return {
+            args: { ...args, start: { ...start, x: nx, y: ny }, steps: [{ kind: "face", dir: d.face }, ...rawSteps] },
+            note: `start (${sx},${sy}) is an impassable action-event cell — stepped to adjacent walkable (${nx},${ny}) and prepended {kind:"face",dir:"${d.face}"}`,
+          };
+        }
+      }
+      return undefined;
+    },
+  },
+  {
+    // upsert_event / patch_event_page / add_event_page: 전투용 적 원화(generated-enemy-*)를 필드 이벤트 graphic 으로 넣으면
+    // 맵 렌더/VQA가 깨진다(encounter-foe-built 실측 2026-12-05). 호출 전에 즉시 안내한다.
+    tools: ["upsert_event", "patch_event_page", "add_event_page"], id: "event-non-charset-sprite",
+    apply(args) {
+      const badSprite = (node: unknown): string | undefined => {
+        if (!isObj(node)) return undefined;
+        const g = isObj(node.graphic) ? node.graphic : undefined;
+        const sp = isObj(g?.sprite) ? g.sprite : undefined;
+        const id = typeof sp?.id === "string" ? sp.id : "";
+        if (id.startsWith("generated-enemy-") || id.startsWith("enemy_")) return id;
+        return undefined;
+      };
+      let hit: string | undefined;
+      if (isObj(args.event)) {
+        hit = badSprite(args.event);
+        if (!hit && Array.isArray(args.event.pages)) {
+          for (const pg of args.event.pages) { hit = badSprite(pg); if (hit) break; }
+        }
+      }
+      if (!hit && isObj(args.set)) hit = badSprite(args.set);
+      if (!hit && isObj(args.page)) hit = badSprite(args.page);
+      if (!hit) return undefined;
+      return {
+        reject: `Event graphic sprite "${hit}" is a battle enemy image, not a walking field charset — it cannot render on the map. Call list_npc_graphics({query:"슬라임" or monster kind}) for a valid charset sprite, or use place_field_enemy directly.`,
+      };
     },
   },
   {

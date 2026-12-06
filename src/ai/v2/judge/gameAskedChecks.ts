@@ -104,16 +104,24 @@ export function worldChecks({ before, after, task, changed, kinds, asked }: Game
   // 1f2) 기존 바깥 맵에 새 건물 외관(문 있는 집 킷)을 찍고 실내 맵·문 이동 이벤트를 안 달았다(전체 게임 짓기·외관만 요청·새 마을 통째 짓기 제외).
   if (!buildsWholeGame(after, task) && !EXTERIOR_ONLY_WORDS.test(userText(task))) {
     const isIndoorMap = (map: unknown): boolean => {
-      const m = map as { mapRole?: string; climate?: { mode?: string } } | undefined;
-      return Boolean(m && (m.mapRole === "interior" || m.climate?.mode === "indoor"));
+      const m = map as { mapRole?: string; climate?: { mode?: string }; tilesetId?: string; locations?: { tags?: string[] }[] } | undefined;
+      if (!m) return false;
+      if (m.mapRole === "interior" || m.climate?.mode === "indoor" || m.tilesetId === "atlas_biome_interior") return true;
+      return (m.locations ?? []).some((loc) => (loc.tags ?? []).some((t) => t === "hand-layout-room" || t === "interior-room"));
     };
-    const transfersToIndoor = (ev: Obj): boolean => {
+    const taskLow = userText(task).toLowerCase();
+    const wantsIndoor = ["실내", "내부", "안쪽", "interior", "inside"].some((m) => taskLow.includes(m));
+    const hasTransferToOtherMap = (ev: Obj, fromMapId: string): boolean => {
       let hit = false;
       const checkList = (list: unknown): void => {
         if (!Array.isArray(list) || hit) return;
         walkCommands(list, (cmd) => {
           if (hit || cmd.kind !== "transfer" || typeof cmd.mapId !== "string") return;
-          if (isIndoorMap(after.maps[cmd.mapId])) hit = true;
+          if (cmd.mapId === fromMapId) return;
+          const dest = after.maps[cmd.mapId];
+          if (!dest) return;
+          if (wantsIndoor && !isIndoorMap(dest)) return;
+          hit = true;
         });
       };
       for (const page of (ev.pages as Obj[] | undefined) ?? []) checkList(page.commands);
@@ -123,14 +131,16 @@ export function worldChecks({ before, after, task, changed, kinds, asked }: Game
     const unlinked: { mapId: string; mapName: string; x: number; y: number; front: { x: number; y: number } }[] = [];
     for (const map of Object.values(after.maps)) {
       const m = map as unknown as { mapRole?: string; climate?: { mode?: string } };
-      if (m.mapRole === "interior" || m.mapRole === "dungeon" || m.climate?.mode === "indoor") continue;
+      if (isIndoorMap(map) || m.mapRole === "dungeon") continue;
       const prevMap = before.maps[map.id];
       if (!prevMap) continue;
       const prevDoors = new Set(buildingEntrances(before, prevMap).map((d) => `${d.x},${d.y}`));
       for (const d of buildingEntrances(after, map)) {
         if (prevDoors.has(`${d.x},${d.y}`)) continue;
+        // 문 칸 자체 또는 4방향 인접(앞칸 포함)에 다른 맵으로 가는 이동 이벤트가 이미 있으면(실내 명시 시 실내 맵, 아니면 뒷문→시장 포함) 연결된 것으로 본다.
         const linked = (map.events ?? []).some((ev) =>
-          ev.x === d.x && (ev.y === d.y || ev.y === d.front.y) && transfersToIndoor(ev as unknown as Obj),
+          (Math.abs(ev.x - d.x) + Math.abs(ev.y - d.y) <= 1 || (ev.x === d.front.x && ev.y === d.front.y))
+          && hasTransferToOtherMap(ev as unknown as Obj, map.id),
         );
         if (!linked) unlinked.push({ mapId: map.id, mapName: map.name ?? map.id, x: d.x, y: d.y, front: d.front });
       }

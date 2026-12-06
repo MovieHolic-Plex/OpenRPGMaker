@@ -271,6 +271,7 @@ export function validateSystem(value: unknown): void {
     }
   }
   if (system.fieldGuides !== undefined) assert(system.fieldGuides === "off" || system.fieldGuides === "arrows" || system.fieldGuides === "on", "system.fieldGuides 는 off·arrows·on(생략 = 켜기)");
+  if (system.occlusionSilhouette !== undefined) assert(system.occlusionSilhouette === "auto" || system.occlusionSilhouette === "on" || system.occlusionSilhouette === "off", "system.occlusionSilhouette 는 auto·on·off(생략 = 자동)");
   if (system.saveAccess !== undefined) assert(system.saveAccess === "anywhere" || system.saveAccess === "savePoints", "system.saveAccess 는 anywhere | savePoints");
   if (system.emotionCycle !== undefined) {
     for (const [index, raw] of requireArray("system.emotionCycle", system.emotionCycle).entries()) {

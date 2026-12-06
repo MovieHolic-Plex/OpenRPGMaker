@@ -3,7 +3,8 @@
 // 원칙(설계 http://mdc-server:18301/assistant-local-agent-1.html):
 // - CLI 바이너리를 고치지 않는다. 사용자가 그 CLI 에 직접 로그인한 상태를 그대로 쓴다.
 // - 우리는 토큰·키를 읽지도, 옮기지도, 서버에 두지도 않는다. 로그인 여부는 CLI 자신의 상태 명령으로만 본다.
-// - 에디터 도구는 실행마다 뜨는 루프백 MCP 서버(mcpHttpServer.ts)로만 노출한다. CLI 의 내장 도구(셸·파일·웹)는 끈다.
+// - 에디터 도구는 실행마다 뜨는 루프백 MCP 서버(mcpHttpServer.ts)로만 노출한다.
+//   CLI 의 내장 도구(셸·파일·브라우저·웹페치)는 끄고, 허용된 조수 세션에서만 내장 웹 검색(webSearch)만 선별적으로 연다.
 
 export type LocalCliId = "claude" | "codex" | "agy" | "gemini";
 
@@ -106,6 +107,9 @@ export type LocalCliEvent =
    * 루프가 그 도구 호출에 우리가 돌려준 원문을 짝지어 관문에 넘긴다(D5: stream-json 도구 결과를 읽음 증거로 인정).
    */
   | { readonly kind: "acknowledged"; readonly toolName: string; readonly ok: boolean }
+  /** CLI 내장 도구(현재는 선별 허용된 웹 검색 `web_search` 만)의 시작·완료 알림 — UI 상태·통계와 맞추기 위함. */
+  | { readonly kind: "native_tool_start"; readonly id: string; readonly name: string; readonly args?: Record<string, unknown> }
+  | { readonly kind: "native_tool_end"; readonly id: string; readonly name: string; readonly ok: boolean; readonly summary?: string; readonly args?: Record<string, unknown> }
   | { readonly kind: "result"; readonly ok: boolean; readonly error?: string; readonly usage?: LocalCliUsage; readonly costUsd?: number; readonly sessionId?: string }
   | { readonly kind: "stderr"; readonly text: string };
 
@@ -133,6 +137,8 @@ export interface LocalCliSessionOptions {
   readonly promptKey?: string;
   /** 이전 실행의 CLI 대화를 잇는다. 지시문·도구·모델이 같을 때만 호출자가 싣는다. */
   readonly resumeSessionId?: string;
+  /** CLI 내장 웹 검색만 선별 허용할지 여부. 기본 true(단 `complete()` 같은 도구 없는 세션은 항상 false). */
+  readonly webSearch?: boolean;
 }
 
 /** 보조 글 생성에 붙이는 그림(그림 검토·시각 판정). */

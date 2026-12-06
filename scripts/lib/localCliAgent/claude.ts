@@ -27,16 +27,17 @@ const MODELS = [
   { id: "claude-haiku-5-5", label: "Haiku 5.5" },
 ];
 
-export function buildClaudeArgs(configPath: string, systemPromptPath: string, options: { model?: string; effort?: string; maxBudgetUsd?: number; tools?: boolean; persistSession?: boolean; resumeSessionId?: string }): string[] {
+export function buildClaudeArgs(configPath: string, systemPromptPath: string, options: { model?: string; effort?: string; maxBudgetUsd?: number; tools?: boolean; webSearch?: boolean; persistSession?: boolean; resumeSessionId?: string }): string[] {
+  const allowWebSearch = options.tools !== false && options.webSearch !== false;
   return [
     "-p",
     "--input-format", "stream-json",
     "--output-format", "stream-json", "--verbose",
-    // 내장 도구(Bash·Read·Edit·Write·WebFetch…)는 전부 끈다. 조수가 쓸 수 있는 것은 우리 MCP 도구뿐이다.
-    "--tools", "",
+    // 내장 도구(Bash·Read·Edit·Write·WebFetch…)는 전부 끈다. 허용된 조수 세션에서만 내장 WebSearch 만 선별적으로 연다.
+    "--tools", allowWebSearch ? "WebSearch" : "",
     ...(options.tools === false
       ? ["--strict-mcp-config"]
-      : ["--mcp-config", configPath, "--strict-mcp-config", "--allowedTools", `mcp__${CLAUDE_MCP_SERVER_NAME}`]),
+      : ["--mcp-config", configPath, "--strict-mcp-config", "--allowedTools", allowWebSearch ? `WebSearch,mcp__${CLAUDE_MCP_SERVER_NAME}` : `mcp__${CLAUDE_MCP_SERVER_NAME}`]),
     // 미리 허용 안 된 것은 묻지 않고 거절한다(-p 는 물어볼 사람이 없다).
     "--permission-mode", "dontAsk",
     // 대화를 잇지 않을 때는 홈에 아무것도 남기지 않는다(기본). 재개를 쓸 때만 남긴다 — `--resume` 은 남은 대화만 잇는다.
@@ -92,10 +93,11 @@ function openClaudeSession(options: LocalCliSessionOptions, toolsEnabled = true)
   const systemPromptPath = join(work.dir, "system.md");
   // 비밀값은 설정 파일에 자리표시로만 둔다 — 실제 값은 자식 환경 변수로만(명령줄은 같은 머신 누구나 ps 로 본다).
   writeFileSync(configPath, JSON.stringify({ mcpServers: { [CLAUDE_MCP_SERVER_NAME]: { type: "http", url: options.mcpUrl, headers: { Authorization: `Bearer \${${MCP_TOKEN_ENV}}` } } } }), { mode: 0o600 });
+  const allowWebSearch = toolsEnabled && options.webSearch !== false;
   // Claude Code 는 MCP 도구를 mcp__oprn__<이름> 으로 노출한다. 지시문은 맨 이름(show_map_region)으로 말하므로 모델이 맨 이름으로 먼저
   // 불러 실패한 뒤 「Tool names have the mcp__oprn__ prefix; retrying.」 같은 줄을 답에 흘렸다(2026-10-22 배경 조수 시험). 처음부터 알려 준다.
   const toolNaming = toolsEnabled
-    ? `\n\n## Tool names in this session\nEvery tool these instructions name (for example show_map_region) is available as mcp__${CLAUDE_MCP_SERVER_NAME}__<name> (for example mcp__${CLAUDE_MCP_SERVER_NAME}__show_map_region). Call that full name directly. Never mention tool names, prefixes or retries in your replies to the user.\n`
+    ? `\n\n## Tool names in this session\nEvery editor tool these instructions name (for example show_map_region) is available as mcp__${CLAUDE_MCP_SERVER_NAME}__<name> (for example mcp__${CLAUDE_MCP_SERVER_NAME}__show_map_region). Call that full name directly.${allowWebSearch ? " WebSearch is a built-in tool (no mcp__oprn__ prefix) — call WebSearch directly when web search is needed." : ""} Never mention tool names, prefixes or retries in your replies to the user.\n`
     : "";
   writeFileSync(systemPromptPath, options.systemPrompt + toolNaming, { mode: 0o600 });
   let proc: SpawnedLines | undefined;
@@ -104,6 +106,8 @@ function openClaudeSession(options: LocalCliSessionOptions, toolsEnabled = true)
   let calls = 0;
   let closed = false;
   let lastResultError: string | undefined;
+  let nativeSeq = 0;
+  const pendingNativeTools = new Map<string, { readonly name: string; readonly query?: string }>();
   // 이 프로세스가 지금까지 보고한 누적 비용(claudeTurnCost). 새 프로세스(start)마다 0 부터.
   let reportedCost = 0;
   let heldFailure: Extract<Parameters<LocalCliSessionOptions["onEvent"]>[0], { kind: "result" }> | undefined;
@@ -112,7 +116,7 @@ function openClaudeSession(options: LocalCliSessionOptions, toolsEnabled = true)
   let conversation: string | undefined = options.resumeSessionId;
   const start = (): SpawnedLines => { reportedCost = 0; return spawnJsonLines({
     binary: options.binary ?? "claude",
-    args: buildClaudeArgs(configPath, systemPromptPath, { tools: toolsEnabled, ...(options.model ? { model: options.model } : {}), ...(options.effort ? { effort: options.effort } : {}), ...(options.promptKey ? { persistSession: true } : {}), ...(resumeId ? { resumeSessionId: resumeId } : {}) }),
+    args: buildClaudeArgs(configPath, systemPromptPath, { tools: toolsEnabled, webSearch: allowWebSearch, ...(options.model ? { model: options.model } : {}), ...(options.effort ? { effort: options.effort } : {}), ...(options.promptKey ? { persistSession: true } : {}), ...(resumeId ? { resumeSessionId: resumeId } : {}) }),
     cwd: work.dir,
     // 그림 생성 같은 긴 도구(한 장 수십 초)가 Claude Code 기본 MCP 도구 시간 제한에 끊기지 않게 — codex 의 tool_timeout_sec=900 과 같은 값.
     env: { MCP_TOOL_TIMEOUT: "900000", ...process.env, [MCP_TOKEN_ENV]: options.mcpToken },
@@ -127,10 +131,33 @@ function openClaudeSession(options: LocalCliSessionOptions, toolsEnabled = true)
         lastMessageId = id;
         const usage = usageOf((message as { usage?: unknown } | undefined)?.usage, 1);
         options.onEvent({ kind: "assistant", messageId: id, newRequest, blocks: blocksOf(message?.content), ...(usage ? { usage } : {}) });
+        if (Array.isArray(message?.content)) {
+          for (const raw of message.content) {
+            const part = raw as { type?: string; id?: string; name?: string; input?: { query?: unknown } };
+            if (part.type === "tool_use" && part.name === "WebSearch") {
+              const callId = typeof part.id === "string" && part.id ? part.id : `claude_ws_${++nativeSeq}`;
+              const query = typeof part.input?.query === "string" ? part.input.query.trim() : "";
+              pendingNativeTools.set(callId, { name: "web_search", ...(query ? { query } : {}) });
+              options.onEvent({ kind: "native_tool_start", id: callId, name: "web_search", ...(query ? { args: { query } } : {}) });
+            }
+          }
+        }
       } else if (line.type === "user") {
         // 모델에게 실제로 넘어간 도구 결과(글·그림 원문, Anthropic tool_result 모양 그대로).
         const content = Array.isArray(message?.content) ? message!.content as unknown[] : [];
         const results = content.filter((part) => (part as { type?: string }).type === "tool_result");
+        for (const raw of results) {
+          const part = raw as { tool_use_id?: string; is_error?: boolean };
+          if (typeof part.tool_use_id === "string" && pendingNativeTools.has(part.tool_use_id)) {
+            const entry = pendingNativeTools.get(part.tool_use_id)!;
+            pendingNativeTools.delete(part.tool_use_id);
+            const ok = part.is_error !== true;
+            options.onEvent({
+              kind: "native_tool_end", id: part.tool_use_id, name: entry.name, ok,
+              summary: ok ? (entry.query ? `웹 검색: ${entry.query}` : "웹 검색 완료") : "웹 검색 실패",
+            });
+          }
+        }
         if (results.length) options.onEvent({ kind: "delivered", payload: results });
       } else if (line.type === "result") {
         const usage = usageOf(line.usage, calls);

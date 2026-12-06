@@ -11,8 +11,285 @@ import { restoreEventFromBefore } from "../../story/restoreEvent";
 import { roomParts, tableParts, SHAPE_EXAMPLES } from "../../place/roomParts";
 import { effectiveSpec, interiorTilesetFor } from "../../place/interiorCatalog";
 import { ROOM_IDEA_RULE, roomIdeasFor } from "../../place/roomIdeas";
+import { summarizeMapEntrances } from "../../place/doorHouse";
+import { isPassable } from "@/project/collision";
+import { pngDataUrl } from "@/ai/dotTextImage";
+import type { GameMap, Project } from "@/project/types";
 import { text, see, withImages } from "../support";
 import type { VerbContext } from "../context";
+
+/** 3×5 비트맵 글꼴(숫자 0–9 및 E/P 배지 — 브라우저·패키징 Electron·Node/Bun 워커 모두에서 DOM/pngjs 없이 좌표 눈금을 굽기 위함). */
+const GLYPHS_3X5: Readonly<Record<string, readonly number[]>> = {
+  "0": [0b111, 0b101, 0b101, 0b101, 0b111],
+  "1": [0b010, 0b110, 0b010, 0b010, 0b111],
+  "2": [0b111, 0b001, 0b111, 0b100, 0b111],
+  "3": [0b111, 0b001, 0b111, 0b001, 0b111],
+  "4": [0b101, 0b101, 0b111, 0b001, 0b001],
+  "5": [0b111, 0b100, 0b111, 0b001, 0b111],
+  "6": [0b111, 0b100, 0b111, 0b101, 0b111],
+  "7": [0b111, 0b001, 0b010, 0b010, 0b010],
+  "8": [0b111, 0b101, 0b111, 0b101, 0b111],
+  "9": [0b111, 0b101, 0b111, 0b001, 0b111],
+  E: [0b111, 0b100, 0b110, 0b100, 0b111],
+  P: [0b111, 0b101, 0b111, 0b100, 0b100],
+};
+
+function base64ToUint8(b64: string): Uint8Array {
+  const bin = atob(b64);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+function uint8ToBase64(bytes: Uint8Array): string {
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+
+const PNG_CRC_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+
+function pngChunk(type: string, body: Uint8Array): Uint8Array {
+  const out = new Uint8Array(12 + body.length);
+  const view = new DataView(out.buffer);
+  view.setUint32(0, body.length);
+  for (let i = 0; i < 4; i++) out[4 + i] = type.charCodeAt(i);
+  out.set(body, 8);
+  let crc = 0xffffffff;
+  for (let i = 4; i < 8 + body.length; i++) crc = PNG_CRC_TABLE[(crc ^ out[i]!) & 0xff]! ^ (crc >>> 8);
+  view.setUint32(8 + body.length, (crc ^ 0xffffffff) >>> 0);
+  return out;
+}
+
+function paeth(a: number, b: number, c: number): number {
+  const p = a + b - c;
+  const pa = Math.abs(p - a), pb = Math.abs(p - b), pc = Math.abs(p - c);
+  return pa <= pb && pa <= pc ? a : pb <= pc ? b : c;
+}
+
+/** 외부 패키지(pngjs)·DOM 없이 Web Streams(DecompressionStream)만으로 8비트 PNG dataURL 을 RGBA 로 복호화한다(패키징된 Electron 워커에서도 100% 동작). */
+async function decodePngDataUrl(dataUrl: string): Promise<{ width: number; height: number; data: Uint8ClampedArray } | null> {
+  if (!/^data:image\/png;base64,/u.test(dataUrl) || typeof DecompressionStream !== "function") return null;
+  const bytes = base64ToUint8(dataUrl.slice(dataUrl.indexOf(",") + 1));
+  if (bytes.length < 33 || bytes[0] !== 137 || bytes[1] !== 80 || bytes[2] !== 78 || bytes[3] !== 71) return null;
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  let width = 0, height = 0, bitDepth = 0, colorType = 0, interlace = 0;
+  const idatParts: Uint8Array[] = [];
+  let off = 8;
+  while (off + 12 <= bytes.length) {
+    const len = view.getUint32(off);
+    const type = String.fromCharCode(bytes[off + 4]!, bytes[off + 5]!, bytes[off + 6]!, bytes[off + 7]!);
+    const start = off + 8, end = start + len;
+    if (end + 4 > bytes.length) break;
+    if (type === "IHDR" && len >= 13) {
+      width = view.getUint32(start);
+      height = view.getUint32(start + 4);
+      bitDepth = bytes[start + 8]!;
+      colorType = bytes[start + 9]!;
+      interlace = bytes[start + 12]!;
+    } else if (type === "IDAT") {
+      idatParts.push(bytes.subarray(start, end));
+    } else if (type === "IEND") {
+      break;
+    }
+    off = end + 4;
+  }
+  if (!width || !height || bitDepth !== 8 || interlace !== 0) return null;
+  const bpp = colorType === 6 ? 4 : colorType === 2 ? 3 : colorType === 4 ? 2 : colorType === 0 ? 1 : 0;
+  if (!bpp || idatParts.length === 0) return null;
+  const totalIdat = idatParts.reduce((s, p) => s + p.length, 0);
+  const idat = new Uint8Array(totalIdat);
+  let ioff = 0;
+  for (const part of idatParts) { idat.set(part, ioff); ioff += part.length; }
+  const inflated = new Uint8Array(await new Response(new Blob([idat]).stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer());
+  const stride = width * bpp;
+  if (inflated.length < height * (1 + stride)) return null;
+  const raw = new Uint8Array(height * stride);
+  for (let y = 0; y < height; y++) {
+    const filter = inflated[y * (1 + stride)]!;
+    const srcOff = y * (1 + stride) + 1;
+    const dstOff = y * stride;
+    for (let x = 0; x < stride; x++) {
+      const f = inflated[srcOff + x]!;
+      const left = x >= bpp ? raw[dstOff + x - bpp]! : 0;
+      const up = y > 0 ? raw[dstOff - stride + x]! : 0;
+      const upLeft = y > 0 && x >= bpp ? raw[dstOff - stride + x - bpp]! : 0;
+      let val = f;
+      if (filter === 1) val = (f + left) & 255;
+      else if (filter === 2) val = (f + up) & 255;
+      else if (filter === 3) val = (f + ((left + up) >>> 1)) & 255;
+      else if (filter === 4) val = (f + paeth(left, up, upLeft)) & 255;
+      raw[dstOff + x] = val;
+    }
+  }
+  const rgba = new Uint8ClampedArray(width * height * 4);
+  if (colorType === 6) {
+    rgba.set(raw);
+  } else {
+    for (let p = 0, q = 0; p < raw.length; p += bpp, q += 4) {
+      if (colorType === 2) { rgba[q] = raw[p]!; rgba[q + 1] = raw[p + 1]!; rgba[q + 2] = raw[p + 2]!; rgba[q + 3] = 255; }
+      else if (colorType === 4) { rgba[q] = raw[p]!; rgba[q + 1] = raw[p]!; rgba[q + 2] = raw[p]!; rgba[q + 3] = raw[p + 1]!; }
+      else { rgba[q] = raw[p]!; rgba[q + 1] = raw[p]!; rgba[q + 2] = raw[p]!; rgba[q + 3] = 255; }
+    }
+  }
+  return { width, height, data: rgba };
+}
+
+/** 외부 패키지 없이 CompressionStream("deflate") 로 압축 PNG dataURL 을 만든다(미지원 환경은 dotTextImage 의 무압축 PNG 폴백). */
+async function encodePngDataUrl(width: number, height: number, rgba: Uint8ClampedArray): Promise<string> {
+  if (typeof CompressionStream !== "function") return pngDataUrl(width, height, rgba);
+  const stride = 1 + width * 4;
+  const raw = new Uint8Array(stride * height);
+  for (let y = 0; y < height; y++) raw.set(rgba.subarray(y * width * 4, (y + 1) * width * 4), y * stride + 1);
+  const compressed = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream("deflate"))).arrayBuffer());
+  const ihdr = new Uint8Array(13);
+  const hv = new DataView(ihdr.buffer);
+  hv.setUint32(0, width); hv.setUint32(4, height);
+  ihdr[8] = 8; ihdr[9] = 6;
+  const parts = [new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]), pngChunk("IHDR", ihdr), pngChunk("IDAT", compressed), pngChunk("IEND", new Uint8Array())];
+  const png = new Uint8Array(parts.reduce((s, p) => s + p.length, 0));
+  let off = 0;
+  for (const part of parts) { png.set(part, off); off += part.length; }
+  return `data:image/png;base64,${uint8ToBase64(png)}`;
+}
+
+/** 1x 맵 PNG 위에 5칸 좌표 눈금 · 통행불가 틴트 · 기존 출입구(E)/NPC(P) 박스 오버레이를 그린다(패키징 Electron·Node/Bun 워커·브라우저 공용, 외부 패키지 0). */
+async function annotateInspectGrid(dataUrl: string, project: Project, map: GameMap): Promise<string> {
+  try {
+    const src = await decodePngDataUrl(dataUrl);
+    if (!src || !src.width || !src.height) return dataUrl;
+    const tileW = src.width / Math.max(1, map.width);
+    const tileH = src.height / Math.max(1, map.height);
+    const hasTopPad = tileW >= 1 && src.height > Math.round(map.height * tileW) + 1;
+    const scale = src.width * 2 <= 1400 && src.height * 2 <= 1400 ? 2 : 1;
+    const cellW = tileW * scale;
+    const cellH = (hasTopPad ? tileW : tileH) * scale;
+    const margin = 18;
+    const topPad = hasTopPad ? Math.max(0, src.height - map.height * tileW) * scale : 0;
+    const outW = margin + src.width * scale;
+    const outH = margin + src.height * scale;
+    const cellX = (x: number): number => margin + Math.round(x * cellW);
+    const cellY = (y: number): number => margin + Math.round(topPad + y * cellH);
+    const out = new Uint8ClampedArray(outW * outH * 4);
+
+    // 1) 배경(#16181f) 채우기
+    for (let i = 0; i < out.length; i += 4) {
+      out[i] = 22; out[i + 1] = 24; out[i + 2] = 31; out[i + 3] = 255;
+    }
+
+    // 2) 원본 맵 이미지를 최근접 이웃(pixel-crisp)으로 복사
+    for (let sy = 0; sy < src.height; sy++) {
+      for (let sx = 0; sx < src.width; sx++) {
+        const si = (sy * src.width + sx) * 4;
+        const r = src.data[si]!, g = src.data[si + 1]!, b = src.data[si + 2]!, a = src.data[si + 3]!;
+        for (let dy = 0; dy < scale; dy++) {
+          const oy = margin + sy * scale + dy;
+          for (let dx = 0; dx < scale; dx++) {
+            const ox = margin + sx * scale + dx;
+            const oi = (oy * outW + ox) * 4;
+            if (a === 255) {
+              out[oi] = r; out[oi + 1] = g; out[oi + 2] = b; out[oi + 3] = 255;
+            } else if (a > 0) {
+              const fa = a / 255, inv = 1 - fa;
+              out[oi] = Math.round(r * fa + out[oi]! * inv);
+              out[oi + 1] = Math.round(g * fa + out[oi + 1]! * inv);
+              out[oi + 2] = Math.round(b * fa + out[oi + 2]! * inv);
+              out[oi + 3] = 255;
+            }
+          }
+        }
+      }
+    }
+
+    const blend = (x: number, y: number, r: number, g: number, b: number, alpha: number): void => {
+      if (x < 0 || y < 0 || x >= outW || y >= outH) return;
+      const i = (y * outW + x) * 4;
+      const inv = 1 - alpha;
+      out[i] = Math.round(r * alpha + out[i]! * inv);
+      out[i + 1] = Math.round(g * alpha + out[i + 1]! * inv);
+      out[i + 2] = Math.round(b * alpha + out[i + 2]! * inv);
+      out[i + 3] = 255;
+    };
+    const fillRect = (x0: number, y0: number, w: number, h: number, r: number, g: number, b: number, alpha: number): void => {
+      const x1 = Math.min(outW, x0 + w), y1 = Math.min(outH, y0 + h);
+      for (let y = Math.max(0, y0); y < y1; y++) {
+        for (let x = Math.max(0, x0); x < x1; x++) blend(x, y, r, g, b, alpha);
+      }
+    };
+    const strokeRect = (x0: number, y0: number, w: number, h: number, thick: number, r: number, g: number, b: number): void => {
+      fillRect(x0, y0, w, thick, r, g, b, 1);
+      fillRect(x0, y0 + h - thick, w, thick, r, g, b, 1);
+      fillRect(x0, y0, thick, h, r, g, b, 1);
+      fillRect(x0 + w - thick, y0, thick, h, r, g, b, 1);
+    };
+    const drawText = (str: string, x0: number, y0: number, r: number, g: number, b: number, px = 2): void => {
+      let cx = x0;
+      for (const ch of str) {
+        const rows = GLYPHS_3X5[ch];
+        if (!rows) { cx += 3 * px; continue; }
+        for (let ry = 0; ry < 5; ry++) {
+          const bits = rows[ry]!;
+          for (let rx = 0; rx < 3; rx++) {
+            if ((bits >> (2 - rx)) & 1) fillRect(cx + rx * px, y0 + ry * px, px, px, r, g, b, 1);
+          }
+        }
+        cx += 4 * px;
+      }
+    };
+
+    // 3) 통행 불가 칸 옅은 붉은 음영(문·벽·나무와 통행 바닥을 시각적으로 구분)
+    for (let y = 0; y < map.height; y++) {
+      const y0 = cellY(y), h = Math.max(1, cellY(y + 1) - y0);
+      for (let x = 0; x < map.width; x++) {
+        if (!isPassable(project, map, x, y)) {
+          const x0 = cellX(x), w = Math.max(1, cellX(x + 1) - x0);
+          fillRect(x0, y0, w, h, 255, 45, 45, 0.18);
+        }
+      }
+    }
+
+    // 4) 1칸 미세 눈금 + 5칸 주 눈금 + 좌표 숫자
+    const topGridY = margin + Math.round(topPad);
+    for (let x = 0; x <= map.width; x++) {
+      const major = x % 5 === 0 && x < map.width;
+      if (!major && cellW < 6 && x < map.width) continue;
+      const gx = cellX(x);
+      fillRect(gx, major ? margin : topGridY, 1, outH - (major ? margin : topGridY), 255, 255, 255, major ? 0.45 : 0.12);
+      if (major) drawText(String(x), gx + 2, 4, 230, 235, 245, x >= 100 ? 1 : 2);
+    }
+    for (let y = 0; y <= map.height; y++) {
+      const major = y % 5 === 0 && y < map.height;
+      if (!major && cellH < 6 && y < map.height) continue;
+      const gy = cellY(y);
+      fillRect(margin, gy, outW - margin, 1, 255, 255, 255, major ? 0.45 : 0.12);
+      if (major) drawText(String(y), 2, gy + 2, 230, 235, 245, y >= 100 ? 1 : 2);
+    }
+
+    // 5) 기존 이동 이벤트(파랑 E) · NPC/기타 이벤트(노랑 P) 표시
+    for (const ev of map.events ?? []) {
+      const isTr = JSON.stringify(ev.pages ?? ev.commands ?? []).includes('"kind":"transfer"');
+      const px = cellX(ev.x), py = cellY(ev.y);
+      const pw = Math.max(4, cellX(ev.x + 1) - px - 2), ph = Math.max(4, cellY(ev.y + 1) - py - 2);
+      const [cr, cg, cb] = isTr ? [59, 130, 246] : [250, 204, 21];
+      strokeRect(px + 1, py + 1, pw, ph, 2, cr, cg, cb);
+      const bx = px, by = Math.max(margin, py - 11);
+      fillRect(bx, by, 10, 11, cr, cg, cb, 1);
+      drawText(isTr ? "E" : "P", bx + 2, by + 1, 11, 13, 18, 2);
+    }
+
+    return await encodePngDataUrl(outW, outH, out);
+  } catch {
+    return dataUrl;
+  }
+}
 
 /** createV2Tools 에서 뗀 것 — readSpecs · refPictures · roomPartsVerb · inspect · restoreEvent · askUser · askHelpers. (readVerbs) */
 export function readVerbs(c: VerbContext) {
@@ -90,15 +367,28 @@ export function readVerbs(c: VerbContext) {
   };
   const inspect: PiToolShape = {
     name: "inspect", label: "맵 보기", concurrency: "shared",
-    description: "Look at one map's 1x picture, machine checks and person/event list (no critic). Use it to check the current state before fixing.",
+    description: "Look at one map's 1x picture, machine checks, exact building doors / room exits / edge roads / existing transfers, and event list (no critic). Use it to read real door/exit coordinates before create_transfer_pair or event edits.",
     parameters: { type: "object", properties: { mapId: { type: "string" } } },
     async execute(_id, params) {
       const mapId = (params as { mapId?: string }).mapId ?? env.ctx.currentMapId ?? env.ctx.project.startMapId;
       const map = env.ctx.project.maps[mapId];
       if (!map) return text({ ok: false, summary: `맵 ${mapId} 이 없다` });
-      const seen = await see(env, session, task, "content", [mapId], undefined, false);
-      const events = (map.events ?? []).slice(0, 30).map((e) => `${e.id} ${e.name ?? ""}(${e.x},${e.y})`);
-      return withImages({ ok: true, map: { id: map.id, name: map.name, tileset: map.tilesetId, size: `${map.width}×${map.height}` }, record: session.placeOf(mapId)?.spec, machineChecks: summarizeChecks(seen.checks), events }, seen, 1);
+      const rawSeen = await see(env, session, task, "content", [mapId], undefined, false);
+      const seen = rawSeen.images.length > 0
+        ? { ...rawSeen, images: [{ ...rawSeen.images[0]!, dataUrl: await annotateInspectGrid(rawSeen.images[0]!.dataUrl, env.ctx.project, map) }, ...rawSeen.images.slice(1)] }
+        : rawSeen;
+      const entrances = summarizeMapEntrances(env.ctx.project, map);
+      const transferById = new Map((entrances.transfers ?? []).map((t) => [t.id, t]));
+      const events = (map.events ?? []).slice(0, 30).map((e) => {
+        const tr = transferById.get(e.id);
+        const p0 = e.pages?.[0];
+        const trig = String((p0?.trigger ?? e.trigger)?.kind ?? "action");
+        const tag = tr ? ` [transfer→${tr.toMapName}(${tr.toMapId})@${tr.to[0]},${tr.to[1]}${tr.locked ? " locked" : ""}]`
+          : p0?.graphic?.sprite || p0?.graphic?.appearanceId ? ` [${trig}]`
+            : ` [${trig}]`;
+        return `${e.id} ${e.name ?? ""}(${e.x},${e.y})${tag}`;
+      });
+      return withImages({ ok: true, map: { id: map.id, name: map.name, tileset: map.tilesetId, size: `${map.width}×${map.height}` }, record: session.placeOf(mapId)?.spec, entrances, machineChecks: summarizeChecks(seen.checks), events }, seen, 1);
     },
   };
   const restoreEvent: PiToolShape = {

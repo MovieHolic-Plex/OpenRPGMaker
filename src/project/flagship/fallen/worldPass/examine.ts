@@ -46,13 +46,24 @@ export const FALLEN_EXAMINES: readonly Examine[] = [
 export function placeExamines(project: Project, examines: readonly Examine[] = FALLEN_EXAMINES): void {
   for (const e of examines) {
     const map = mustMap(project, e.mapId);
-    if (map.events.some((ev) => ev.x === e.x && ev.y === e.y)) throw new Error(`[fallen-world] 조사 ${e.name} (${e.mapId} ${e.x},${e.y}) 칸에 이미 이벤트가 있다`);
-    if (isPassable(project, map, e.x, e.y)) throw new Error(`[fallen-world] 조사 ${e.name} (${e.mapId} ${e.x},${e.y}) 가 걸을 수 있는 칸이다 — 기물 칸이 아니다`);
-    const object = objectClusterAt(project, map, e.x, e.y);
+    let x = e.x;
+    let y = e.y;
+    // 기둥·돌탑 같은 키 큰 기물의 윗칸이 뒤로 지나가는 ★(또는 빈 상단)이면 바로 아래 밑동(X) 칸에 조사 이벤트를 단다.
+    if (
+      isPassable(project, map, x, y)
+      && y + 1 < map.height
+      && !isPassable(project, map, x, y + 1)
+      && !map.events.some((ev) => ev.x === x && ev.y === y + 1)
+    ) {
+      y += 1;
+    }
+    if (map.events.some((ev) => ev.x === x && ev.y === y)) throw new Error(`[fallen-world] 조사 ${e.name} (${e.mapId} ${x},${y}) 칸에 이미 이벤트가 있다`);
+    if (isPassable(project, map, x, y)) throw new Error(`[fallen-world] 조사 ${e.name} (${e.mapId} ${x},${y}) 가 걸을 수 있는 칸이다 — 기물 칸이 아니다`);
+    const object = objectClusterAt(project, map, x, y);
     const twin = object && map.events.find((ev) => object.cells.includes(ev.y * map.width + ev.x));
-    if (twin) throw new Error(`[fallen-world] 조사 ${e.name} (${e.mapId} ${e.x},${e.y}) 는 같은 물건(${object.label})의 ${twin.id} 와 겹친다`);
+    if (twin) throw new Error(`[fallen-world] 조사 ${e.name} (${e.mapId} ${x},${y}) 는 같은 물건(${object.label})의 ${twin.id} 와 겹친다`);
     const id = `ev_fs_examine_${e.mapId}_${e.n}`;
-    putEvent(map, id, e.name, { x: e.x, y: e.y }, [page(`${id}_p`, "살핀다", [], e.lines.map((l) => narrate(l)))]);
+    putEvent(map, id, e.name, { x, y }, [page(`${id}_p`, "살핀다", [], e.lines.map((l) => narrate(l)))]);
   }
 }
 

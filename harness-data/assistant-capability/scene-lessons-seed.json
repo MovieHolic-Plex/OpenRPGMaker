@@ -1491,6 +1491,47 @@
     "scene-river-diagonal-seam",
     "scene-transfer-off-door"
    ]
+  },
+  {
+   "id": "monochrome-flashback-and-ending-hygiene",
+   "label": "인게임 흑백 회상 맵 왕복·엔딩 암전/중복 에필로그 방지",
+   "port": 19588,
+   "lessons": [
+    "ingame-monochrome-flashback-roundtrip",
+    "no-fadeout-before-ending-card",
+    "no-duplicate-ending-epilogue"
+   ],
+   "prompt": "주점 대화 도중 전용 흑백 회상 맵(폭 28칸, 흑백 필름 후처리)으로 잠시 이동해 짧은 컷신을 보여 준 뒤 주점으로 복귀해 대화를 이어 가게 해 줘. 마지막 엔딩 이벤트는 에필로그 그림과 독백을 띄운 뒤 검은 암전이나 에필로그 중복 재생 없이 엔딩 카드로 자연스럽게 넘어가게 해 줘.",
+   "requirements": [
+    "Flashback map is at least 28 tiles wide with grayscale/film postFx and returns to the exact tavern coordinates with switch-gated resume page",
+    "Ending event does not fadeOut before triggerEnding when an ending card is configured (scene-ending-under-fade is 0)",
+    "If the event already plays showPicture + epilogue narration, endings[].epilogue is empty so it does not replay twice (scene-ending-duplicate-epilogue is 0)"
+   ],
+   "lint0": [
+    "scene-ending-under-fade",
+    "scene-ending-duplicate-epilogue",
+    "scene-map-smaller-than-screen"
+   ]
+  },
+  {
+   "id": "shop-counter-prop-alignment-and-portrait-clear",
+   "label": "상점 카운터 3칸·2칸 기물 정렬·초상화 해제·Z 조사 명칭",
+   "port": 19589,
+   "lessons": [
+    "shop-counter-front-trigger-no-invisible-wall",
+    "portrait-explicit-clear-and-right-edge-flip",
+    "clean-player-facing-event-names"
+   ],
+   "prompt": "서점 실내에서 점원을 카운터 뒤에 세우고 손님이 카운터 앞 3칸 어디서나 말 걸 수 있게 하되, 바닥 통로를 투명 벽으로 막지 마. 책장·벽시계 등 가구 4종에 짧은 한국어 명칭으로 조사 대사를 붙이고, 영웅 대사에서 초상 없는 점원으로 넘어갈 때 이전 흉상이 남지 않게 해 줘.",
+   "requirements": [
+    "Clerk stands behind counter (y-2) and talk triggers sit on counter tiles (y), leaving the customer floor row (y+1) walkable",
+    "At least 4 inspectable interior props have concise player-facing Korean event.name values (scene-event-name-dev-note is 0)",
+    "Switching from hero portrait to portraitless clerk clears face via changeFace({resourceId:''}) with no lingering bust"
+   ],
+   "lint0": [
+    "scene-event-name-dev-note",
+    "scene-examine-unreachable"
+   ]
   }
  ]
 }

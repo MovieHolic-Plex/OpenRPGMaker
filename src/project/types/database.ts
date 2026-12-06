@@ -2277,6 +2277,11 @@ export interface SystemRecords {
    * 이벤트의 `EventPage.footprint` 와 같은 규약이다(2차 스펙 §9).
    */
   playerFootprint?: CharacterFootprint;
+  /**
+   * 오브젝트(나무 수관·지붕 등 ★ 상층) 뒤로 캐릭터가 지나갈 때 반투명 실루엣 표시 정책.
+   * 생략("auto") = 호러·추격은 끔(은폐), 그 외 일반 RPG/탐험/수집/액션은 켬.
+   */
+  occlusionSilhouette?: import("@/project/occlusionSilhouette").OcclusionSilhouetteMode;
   /** 맵을 클릭(탭)하면 주인공이 경로를 찾아 걸어간다(명작 공백 #32). 생략 = 꺼짐. */
   pointerMovement?: boolean;
   /**

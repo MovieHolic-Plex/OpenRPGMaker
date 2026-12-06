@@ -9,7 +9,7 @@
   "naiveFlatCells": 86481,
   "tileCompressionRatio": 7.79,
   "pinDiffs": 0,
-  "retiredLegacyBuildings": 0,
+  "retiredLegacyBuildings": 150,
   "buildings": [
     {
       "kitId": "bd-bgen-m100-thatch-cottage-1f",

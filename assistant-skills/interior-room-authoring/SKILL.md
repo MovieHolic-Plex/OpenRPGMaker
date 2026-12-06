@@ -103,3 +103,4 @@ description: Use when building or reviewing a 16px RPG interior (house, shop, in
    관람 통로·배 안 통로·모래 마당은 비어 있는 것이 쓰임이다 — 흩뿌려 채우지 않는다.
 10. 해리포터풍·마법 학교(번들 칩셋 wizarding_world) 방·야외는 이 스킬이 아니다 — `list_wizarding_spaces({space})` → `build_wizarding_space({space, name|mapId, doors, density, seed})` 한 번으로 짓는다(13공간 레시피, 통행 한 덩이 보장). 결과 `doorCells` 에 이동 이벤트를 단다.
 11. 조선·사극(번들 칩셋 joseon_baram) 방도 이 스킬이 아니다 — 등록 방(민가·주막·대장간·약방·서당·관아·궁 어좌전·회랑·침전·서고)을 쓴다. 마을 건물 안으로 들어가게 하려면 `list_joseon_doors({mapId})` 로 건물 문을 보고 `link_joseon_interior({mapId, door, place:"joseon-in-inn-22x16"})` 한 번으로 방을 가져와 잇는다(디딤돌에 `create_transfer_pair` 발판을 깔지 않는다).
+12. **상점 카운터·2칸 높이 기물·실내 조사 밀도.** 상점 점원은 카운터 뒤(`y-2`)에 세우고 대화 트리거는 카운터 앞면 3칸(`x-1..x+1, y`)에만 둔다(플레이어 발판 `y+1`에 두면 보이지 않는 벽이 된다). 벽시계·독서대·장식장처럼 2칸 높이 기물은 `upperTiles !== -1` 인 하단 충돌 칸에 `action` 이벤트를 걸어 1칸 어긋남을 막고, 조용한 이야기 실내(서점·여관·서재)는 실제 가구 4~6점에 인물 성격을 담은 조사 대사를 달아 탐색 밀도를 확보한다.
