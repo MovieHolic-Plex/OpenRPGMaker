@@ -1039,59 +1039,100 @@ def build_10_flatroof_rural_ruin_buildings() -> list[dict[str, Any]]:
 
     # =========================================================================
     # 6. `c22_overgrown_flat_observatory` — 덩굴 폐허 평지붕 옛 관측소 (11x9, large)
-    #    Ivy-Choked Mossy Flat-Roof Study Ruin (`x=0..7`, baseline `y=8`)
-    #    + Offset Recessed Cylindrical Stone Ruin Observatory Tower (`x=7..10`, baseline `y=7`, 1 tile north!).
+    #    Recessed Left 7w Ivy-Overgrown Mossy Flat-Roof Study Ruin (`x=0..6`, baseline `y=7` = 1 tile north!)
+    #    + Forward Right 4w Grounded Dressed-Granite Observatory Ruin Turret (`x=7..10`, baseline `y=8` = +1 tile south!).
     # =========================================================================
+    obs_ruin_slabs = ["c22_slab_cracked_ruin_a", "c22_slab_turf_green_a", "c22_slab_cracked_ruin_b"]
     b6_stamps: list[dict[str, Any]] = [
-        # Recessed Right 4w Offset Cylindrical Ruin Observatory Tower (`x=7..10, y=0..7`, baseline `y=7`)
-        # Cylindrical shaft (`bbox_x=7..56`) tucks seamlessly behind forward wing `x=7`!
-        {"part": "sl_tower_open_battlement", "x": 7, "y": 0},
-        {"part": "tc2_roof_fern_2w", "x": 8, "y": 0},
-        {"part": "sl_wall_cylinder_lancet_4w", "x": 7, "y": 4},
-        {"part": "sl_base_cylinder_4w", "x": 7, "y": 6},
-        {"part": "mc_addon_ivy_wall_1x2", "x": 9, "y": 4},
-        {"part": "tc2_vine_climb_2x2", "x": 8, "y": 6},
-        # Fallen stones at foot of recessed round tower (`x=8..9, y=8`)
-        {"part": "c10_addon_rubble_pile_2x1", "x": 8, "y": 8},
-
-        # Forward Left 8w Ivy-Overgrown Flat-Roof Study Ruin (`x=0..7, y=3..8`, baseline `y=8`)
+        # --- Recessed Left 7w Ivy-Overgrown Flat-Roof Study Ruin (`x=0..6, y=2..7`, baseline `y=7`) ---
         *_flat_parapet_deck(
-            0, 3, 8, 2,
-            ["c22_slab_cracked_ruin_a", "c22_slab_turf_green_a", "c22_slab_cracked_ruin_b"],
-            skip_south_cols={5, 6},
+            0, 2, 7, 2,
+            obs_ruin_slabs,
+            west_parapet=True,
+            east_parapet=False,
+            skip_south_cols={4, 5},
         ),
-        {"part": "tc2_roof_fern_2w", "x": 1, "y": 4},
-        {"part": "c11_roof_skylight_2x1", "x": 3, "y": 4},
-        {"part": "c22_roof_parapet_gap_2x1", "x": 5, "y": 5},
-        *_slate_eave_span(0, 6, 8, right_cap=True),
+        {"part": "tc2_roof_fern_2w", "x": 1, "y": 3},
+        {"part": "c11_roof_skylight_2x1", "x": 3, "y": 3},
+        {"part": "c22_roof_parapet_gap_2x1", "x": 4, "y": 4},
+        *_slate_eave_span(0, 5, 7, right_cap=False),
         {
             "macro": "wall_span",
-            "x": 0, "y": 7, "w": 8,
+            "x": 0, "y": 6, "w": 7,
             "left": "mc_wall_field1f_l",
             "mids": ["mc_wall_field1f_mA", "mc_wall_field1f_mB"],
-            "right": "ge_wall_plinth_r",
+            "right": "mc_wall_field1f_mB",
         },
-        # Vertical AO shadow seam cast by forward wing onto recessed round tower (`x=8, y=4..7`)
-        {"part": "rd_ao_seam_right_1x2", "x": 8, "y": 4},
-        {"part": "rd_ao_seam_right_1x2", "x": 8, "y": 6},
+        # Crisp vertical AO shadow seam cast by forward `x=7..10` observatory turret onto `x=6` (`rows 3..7`, below sky!)
+        {"part": "c12_ao_seam_left_1x3", "x": 6, "y": 3},
+        {"part": "c12_ao_seam_left_1x3", "x": 6, "y": 5},
+        {"part": "tc2_vine_climb_1x2", "x": 0, "y": 6},
+        {"part": "ruin_win_cracked_2w", "x": 1, "y": 6},
+        {"part": "cavity_arch_2x2", "x": 3, "y": 6},
+        {"part": "mc_addon_ivy_wall_1x2", "x": 5, "y": 6},
+        {"part": "addon_lantern_off", "x": 6, "y": 6},
 
-        {"part": "tc2_vine_climb_1x2", "x": 0, "y": 7},
-        {"part": "ruin_win_cracked_2w", "x": 1, "y": 7},
-        {"part": "cavity_arch_2x2", "x": 3, "y": 7},
-        {"part": "mc_addon_ivy_wall_1x2", "x": 5, "y": 7},
-        {"part": "ruin_win_cracked_1w", "x": 6, "y": 7},
-        {"part": "addon_lantern_off", "x": 7, "y": 7},
+        # --- Forward Right 4w Grounded Dressed-Granite Observatory Ruin Turret (`x=7..10, y=0..8`, baseline `y=8`) ---
+        {
+            "macro": "band_span",
+            "x": 7, "y": 0, "w": 4,
+            "left": "cf_parapet_granite_l",
+            "mids": ["cf_parapet_granite_m"],
+            "right": "cf_parapet_granite_r",
+        },
+        *[
+            {"part": obs_ruin_slabs[(cx + cy) % 3], "x": cx, "y": cy}
+            for cy in (1, 2)
+            for cx in range(7, 11)
+        ],
+        {"part": "rd_parapet_west_1x1", "x": 7, "y": 1},
+        {"part": "rd_parapet_east_1x1", "x": 10, "y": 1},
+        {"part": "rd_parapet_south_sw_1x1", "x": 7, "y": 2},
+        {"part": "rd_parapet_south_m_1x1", "x": 8, "y": 2},
+        {"part": "rd_parapet_south_m_1x1", "x": 9, "y": 2},
+        {"part": "rd_parapet_south_se_1x1", "x": 10, "y": 2},
+        {"part": "c17_roof_brass_telescope_2x2", "x": 8, "y": 0},
+        # 3F Granite Observatory Chart-Room Wall (`x=7..10, y=3..4`)
+        {
+            "macro": "wall_span",
+            "x": 7, "y": 3, "w": 4,
+            "left": "cf_wall_granite_l",
+            "mids": ["cf_wall_granite_mA", "cf_wall_granite_mB"],
+            "right": "cf_wall_granite_r",
+        },
+        {"part": "sl_win_lancet_pair_2w", "x": 8, "y": 3},
+        {"part": "mc_addon_ivy_wall_1x2", "x": 10, "y": 3},
+        # 2F Granite Observatory Shaft (`x=7..10, y=5..6`)
+        {
+            "macro": "wall_span",
+            "x": 7, "y": 5, "w": 4,
+            "left": "cf_wall_granite_l",
+            "mids": ["cf_wall_granite_mA", "cf_wall_granite_mB"],
+            "right": "cf_wall_granite_r",
+        },
+        {"part": "mc_addon_ivy_wall_1x2", "x": 7, "y": 5},
+        {"part": "ruin_win_cracked_2w", "x": 8, "y": 5},
+        # 1F Heavy Battered Granite Foundation Plinth (`x=7..10, y=7..8`, grounded cleanly on `y=8`!)
+        {
+            "macro": "wall_span",
+            "x": 7, "y": 7, "w": 4,
+            "left": "cf_wall_granite_pl",
+            "mids": ["cf_wall_granite_pmA", "cf_wall_granite_pmB"],
+            "right": "cf_wall_granite_pr",
+        },
+        {"part": "mc_win_cellar_grate_1w", "x": 8, "y": 7},
+        {"part": "tc2_vine_climb_2x2", "x": 9, "y": 7},
     ]
     buildings.append({
         "id": "c22_overgrown_flat_observatory",
         "name": "덩굴 폐허 평지붕 옛 관측소",
         "enName": "Ivy-Overgrown Ruined Flat Observatory",
-        "description": "양치식물과 이끼가 뒤덮인 천창 평지붕 연구동 폐허 뒤편으로, 한 칸 북쪽에 비켜 선 원형 석조 관측탑 유적이 담쟁이덩굴에 감싸인 채 솟아 있는 고대 관측소 유적.",
+        "description": "양치식물과 이끼가 뒤덮인 천창 평지붕 연구동 폐허 오른편 앞으로, 황동 천체망원경이 남겨진 3층 다듬돌 관측탑 유적이 담쟁이덩굴에 감싸인 채 묵직한 석조 기단까지 온전히 지면에 맞닿아 솟아 있는 고대 관측소 유적.",
         "cat": "town",
         "interior": ["cellar", "study"],
         "tags": [
             *COMMON_FLATROOF_TAGS,
-            "유적", "폐허", "관측소", "천문대유적", "덩굴폐허", "원형탑", "연구실",
+            "유적", "폐허", "관측소", "천문대유적", "덩굴폐허", "관측탑", "연구실",
             "observatory", "ruin", "overgrown", "ivy-ruin", "tower-ruin", "study",
         ],
         "width": 11,
@@ -1099,7 +1140,7 @@ def build_10_flatroof_rural_ruin_buildings() -> list[dict[str, Any]]:
         "stamps": b6_stamps,
         "doorEvents": [
             {
-                "x": 3, "y": 7, "w": 2, "h": 2,
+                "x": 3, "y": 6, "w": 2, "h": 2,
                 "cavity": "cavity_arch_2x2",
                 "doorClosed": "door_arch_weathered_f0",
                 "doorStrip": "door_arch_iron_strip",

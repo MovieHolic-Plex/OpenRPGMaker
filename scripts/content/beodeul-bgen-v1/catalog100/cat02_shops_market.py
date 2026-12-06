@@ -586,6 +586,194 @@ def author_c02_parts() -> list[Path]:
     rect(gc, 2, 15, 30, 16, SHD)
     _save("c02_addon_goods_crates_2x1.png", gc)
 
+    # -------------------------------------------------------------------------
+    # 11. `c02_win_jeweler_display_2w` (2x2 = 32x32): Royal velvet jeweler & watch showcase
+    # -------------------------------------------------------------------------
+    wj = np.zeros((32, 32, 4), dtype=np.uint8)
+    # Royal-blue & gilded brass boutique canopy cornice (`x=2..28, y=2..7`)
+    rect(wj, 2, 2, 29, 3, GLD3)
+    rect(wj, 2, 3, 29, 5, B4)
+    rect(wj, 2, 5, 29, 6, B3)
+    for sx in range(3, 28, 4):
+        px(wj, sx, 4, GLD2)
+        px(wj, sx + 1, 6, GLD2)
+    rect(wj, 3, 7, 28, 8, DK1)
+
+    # Carved dark-iron & brass showcase frame (`x=3..27, y=8..25`)
+    rect(wj, 3, 8, 28, 25, I0)
+    rect(wj, 4, 8, 27, 9, GLD1)
+    # Deep burgundy/crimson velvet jewelry parlor interior (`x=5..26, y=9..24`)
+    for y in range(9, 24):
+        for x in range(5, 26):
+            wj[y, x] = R1 if (y < 13 or y > 21) else (R2 if (x + y) % 5 != 0 else R3)
+    # Central brass mullion (`x=15..16`)
+    rect(wj, 15, 9, 16, 24, GLD1)
+    rect(wj, 16, 9, 17, 24, W2)
+
+    # Left Velvet Bust (`x=6..14`): Sapphire & Diamond Royal Necklace + Ring Cushion!
+    rect(wj, 7, 13, 13, 21, B1)        # midnight-velvet jewelry bust
+    rect(wj, 8, 12, 12, 14, B2)
+    # Gleaming gold & sapphire necklace arc (`x=8..11, y=14..18`)
+    px(wj, 8, 14, GLD3)
+    px(wj, 11, 14, GLD3)
+    px(wj, 8, 15, GLD2)
+    px(wj, 11, 15, GLD2)
+    rect(wj, 9, 16, 11, 18, TEAL1)     # faceted sapphire pendant
+    px(wj, 9, 16, S9)                  # diamond glint
+    rect(wj, 6, 21, 14, 24, W3)        # showcase counter
+    px(wj, 7, 20, GLD2)                # ring band on cushion
+    px(wj, 7, 19, S9)
+
+    # Right Display (`x=17..25`): Golden Pocket Watch on Stand + Ruby Tiara!
+    rect(wj, 17, 21, 26, 24, W3)
+    # Ornate golden pocket-watch / mantle clock (`x=18..23, y=13..21`)
+    rect(wj, 19, 12, 22, 13, GLD3)     # top watch bow ring
+    rect(wj, 18, 13, 24, 20, GLD2)     # golden case
+    rect(wj, 19, 14, 23, 19, P5)       # ivory clock dial
+    px(wj, 21, 15, I0)                 # minute hand
+    px(wj, 21, 16, I0)                 # center arbor
+    px(wj, 22, 16, I0)                 # hour hand
+    rect(wj, 19, 20, 23, 21, W5)       # wooden pedestal
+    # Ruby gem accent on side cushion (`x=24..25, y=18..20`)
+    px(wj, 24, 19, R5)
+    px(wj, 24, 18, S9)
+
+    # Molded white-marble sill (`x=2..28, y=25..28`) + corbels
+    rect(wj, 2, 25, 29, 26, S9)
+    rect(wj, 2, 26, 29, 27, S7)
+    rect(wj, 2, 27, 29, 28, S5)
+    rect(wj, 4, 28, 7, 29, I1)
+    rect(wj, 24, 28, 27, 29, I1)
+    add_wall_shadow(wj, max_x=30, max_y=30)
+    _save("c02_win_jeweler_display_2w.png", wj)
+
+    # -------------------------------------------------------------------------
+    # 12. `c02_tower_watchmaker_base_4x2` (4x2 = 64x32): Grounded Stone Watchmaker Tower Base
+    #     Matches `cg_tower_clock_shaft_4w` (`x=8..55`) + stepped plinth (`x=6..57`, `y=0..31`)
+    #     so ground baseline aligns to the exact pixel (`y=31`) with `rm_wall_rustic1f_*`!
+    # -------------------------------------------------------------------------
+    tb = np.zeros((32, 64, 4), dtype=np.uint8)
+    C_ST_DK = pal_color("#777579")
+    C_ST_MD = pal_color("#867972")
+    C_ST_WM = pal_color("#9a8c81")
+    C_ST_LT = pal_color("#ad9d94")
+    C_ST_HI = pal_color("#c5c7c4")
+    # Coursed ashlar tower masonry shaft (`x=8..55, y=0..27`)
+    for y in range(0, 28):
+        row_band = y // 5
+        for x in range(8, 56):
+            if x in (8, 55):
+                tb[y, x] = I1
+            elif x in (9, 10):
+                tb[y, x] = C_ST_HI if (row_band % 2 == 0) else C_ST_LT
+            elif x in (53, 54):
+                tb[y, x] = I3 if x == 54 else C_ST_DK
+            elif y % 5 == 0:
+                tb[y, x] = I2
+            elif ((x + (row_band % 2) * 5) % 10) == 0:
+                tb[y, x] = C_ST_DK
+            else:
+                tb[y, x] = C_ST_LT if ((x + y) % 7 == 0) else (C_ST_WM if x < 32 else C_ST_MD)
+    # Top cornice shadow under `cg_tower_belfry_frieze_4w` (`y=0..1`)
+    rect(tb, 9, 0, 55, 1, I2)
+    # Stepped grounded granite plinth (`x=6..57, y=28..32`) matching `y=31` ground baseline!
+    rect(tb, 7, 27, 57, 28, S7)
+    rect(tb, 6, 28, 58, 30, S5)
+    rect(tb, 6, 30, 58, 31, I2)
+    rect(tb, 6, 31, 58, 32, I0)
+    px(tb, 6, 28, S8)
+    px(tb, 57, 28, I1)
+
+    # Central Horology Brass Pendulum & Gear Showcase Window (`x=18..45, y=4..25`)
+    rect(tb, 17, 3, 47, 5, S8)         # carved stone lintel
+    rect(tb, 18, 5, 46, 24, I0)        # iron window frame
+    # Warm golden candlelit watchmaker workshop glow (`x=20..44, y=6..23`)
+    for y in range(6, 23):
+        for x in range(20, 44):
+            tb[y, x] = W3 if y < 9 else (GLD0 if (x < 24 or x > 39) else GLD2)
+    # Swinging brass pendulum in center bay (`x=31..32, y=7..19`) + bob (`x=30..33, y=16..19`)
+    rect(tb, 31, 7, 33, 16, W5)
+    rect(tb, 30, 16, 34, 20, GLD3)
+    px(tb, 31, 17, S9)
+    # Interlocking brass clockwork gears on left (`x=22..26, y=11..16`) & right (`x=37..41, y=12..17`)
+    rect(tb, 22, 11, 27, 16, GLD1)
+    rect(tb, 23, 12, 26, 15, GLD3)
+    px(tb, 24, 13, W2)
+    rect(tb, 37, 12, 42, 17, GLD1)
+    rect(tb, 38, 13, 41, 16, GLD3)
+    px(tb, 39, 14, W2)
+    # Wooden watchmaker workbench (`y=20..23`) + window mullions (`x=28, x=35`) + stone sill (`y=24..26`)
+    rect(tb, 20, 20, 44, 23, W4)
+    rect(tb, 28, 6, 29, 23, I1)
+    rect(tb, 35, 6, 36, 23, I1)
+    rect(tb, 17, 24, 47, 25, S8)
+    rect(tb, 17, 25, 47, 26, I2)
+    saved.append(save_verified_part(Image.fromarray(tb, mode="RGBA"), PARTS_DIR / "c02_tower_watchmaker_base_4x2.png"))
+
+    # -------------------------------------------------------------------------
+    # 13. `c02_tower_hyphen_link_2x7` (2x7 = 32x112): Recessed Stone/Slate Hyphen Link
+    #     Placed at `(x=3..4, y=2..8)` behind both the 4w Clock Tower (`x<=55/57`) and
+    #     the 6w Classical Marble Hall (`x>=64/66`), bridging `global x=54..68` with
+    #     mansard slate, aligned cornices, rusticated base & 3/4 east cast AO shadow!
+    # -------------------------------------------------------------------------
+    hy = np.zeros((112, 32, 4), dtype=np.uint8)
+    # Upper mansard slate link (`y=1..27`, corresponding to `global y=33..59`, `local x=6..23`)
+    # Tucks seamlessly right under `cg_tower_slate_clock_top` eave (`y=32`) and behind `rm_roof_l`!
+    for y in range(1, 28):
+        x_lim = 23 if y < 6 else 19
+        for x in range(6, x_lim):
+            if x <= 9 or y <= 2:
+                hy[y, x] = B0          # deep 3/4 east & eave shadow cast by tower belfry
+            elif y % 4 == 0:
+                hy[y, x] = B1
+            else:
+                hy[y, x] = B2 if (x + y) % 3 == 0 else B3
+    # White-marble mansard eave cornice (`y=26..31`, matching `rm_roof_l` bottom cornice!)
+    rect(hy, 6, 26, 19, 27, I1)
+    rect(hy, 6, 27, 19, 29, S8)
+    rect(hy, 6, 29, 19, 31, P3)
+    rect(hy, 6, 31, 19, 32, P1)
+    rect(hy, 7, 26, 10, 32, I1)
+
+    # 2F Ivory Marble Hyphen (`y=32..63`, `global y=64..95`) + 3/4 East Tower Shadow (`x=7..11`)
+    for y in range(32, 64):
+        for x in range(6, 20):
+            if x <= 9:
+                hy[y, x] = DK1 if x <= 8 else SHD
+            elif x <= 11:
+                hy[y, x] = P0
+            elif y % 6 == 0:
+                hy[y, x] = P1
+            else:
+                hy[y, x] = P3 if (x + y) % 4 == 0 else P4
+
+    # Aligned Row-6 Classical Cornice Band (`y=64..79`, matching `rm_band_l` row-for-row!)
+    rect(hy, 6, 64, 20, 66, S8)
+    rect(hy, 6, 66, 20, 68, P2)
+    rect(hy, 6, 68, 20, 71, P4)
+    for dx in (11, 15):
+        rect(hy, dx, 66, dx + 2, 68, S9)
+    rect(hy, 6, 71, 20, 78, P3)
+    px(hy, 13, 74, GLD2)
+    rect(hy, 6, 78, 20, 80, P1)
+    rect(hy, 6, 64, 10, 80, I1)
+
+    # 1F Rusticated Ashlar Hyphen + Grounded Plinth (`y=80..111`, `global y=112..143`)
+    for y in range(80, 108):
+        for x in range(8, 20):
+            if x <= 10:
+                hy[y, x] = DK1 if x <= 9 else I1
+            elif x == 11:
+                hy[y, x] = I3
+            elif y % 5 == 0:
+                hy[y, x] = I2
+            else:
+                hy[y, x] = S6 if (y // 5) % 2 == 0 else P2
+    rect(hy, 8, 108, 20, 110, S5)
+    rect(hy, 8, 110, 20, 111, I2)
+    rect(hy, 8, 111, 20, 112, I0)
+    saved.append(save_verified_part(Image.fromarray(hy, mode="RGBA"), PARTS_DIR / "c02_tower_hyphen_link_2x7.png"))
+
     return saved
 
 
@@ -1021,36 +1209,45 @@ def build_10_shop_buildings() -> list[dict[str, Any]]:
     })
 
     # =========================================================================
-    # 7. `c02_jeweler_watchmaker` — 보석·시계 세공점 (8x8, 1 door -> area=64 medium!)
-    #    Refined `royal_marble` + rusticated ashlar showroom with classical pediment,
-    #    gilded arched windows, sapphire-ring sign, and forward-stepping Slate Clock Tower!
+    # 7. `c02_jeweler_watchmaker` — 보석·시계 세공점 (10x9, 1 door -> area=90 large!)
+    #    Non-colliding 4w Slate & Gold Watchmaker Clock Tower (`cols 0..3`) + recessed
+    #    masonry hyphen + full 6w Classical Ivory-Marble Jeweler Hall (`cols 4..9`) with
+    #    intact left/right pilasters, centered 4w pediment, aligned ground & showcase!
     # =========================================================================
     st_jeweler: list[dict[str, Any]] = [
-        # Right 6w Ivory Marble & French Mansard Showroom (`x=2..7, y=0..6`, visible `x=4..7`, ground=row 6)
-        {"part": "rm_roof_l", "x": 2, "y": 0},
-        {"part": "rm_roof_mA", "x": 4, "y": 0},
-        {"part": "rm_roof_mA", "x": 5, "y": 0},
-        {"part": "rm_roof_r", "x": 6, "y": 0},
-        {"part": "rm_pediment_4w", "x": 4, "y": 1},
+        # Recessed Masonry/Slate Hyphen Link (`x=3..4, y=2..8`) with 3/4 east tower cast shadow
+        {"part": "c02_tower_hyphen_link_2x7", "x": 3, "y": 2},
+        # Right 6w Symmetric Classical Marble & French Mansard Jeweler Hall (`x=4..9, y=1..8`, ground=row 8!)
+        {"part": "rm_roof_l", "x": 4, "y": 1},
+        {"part": "rm_roof_mA", "x": 6, "y": 1},
+        {"part": "rm_roof_mA", "x": 7, "y": 1},
+        {"part": "rm_roof_r", "x": 8, "y": 1},
+        {"part": "rm_pediment_4w", "x": 5, "y": 2},
         {
-            "macro": "wall_span", "x": 2, "y": 3, "w": 6,
+            "macro": "wall_span", "x": 4, "y": 4, "w": 6,
             "left": "rm_wall_marble2f_l",
-            "mids": ["rm_wall_marble2f_mA", "rm_wall_marble2f_mB", "rm_wall_marble2f_mA", "rm_wall_marble2f_mB"],
+            "mids": ["rm_wall_marble2f_mB", "rm_wall_marble2f_mA", "rm_wall_marble2f_mA", "rm_wall_marble2f_mB"],
             "right": "rm_wall_marble2f_r",
         },
-        {"part": "rs_win_arcane_arch", "x": 5, "y": 3},
+        {"part": "rs_win_arcane_arch", "x": 6, "y": 4},
         {
-            "macro": "wall_span", "x": 2, "y": 5, "w": 6,
+            "macro": "band_span", "x": 4, "y": 6, "w": 6,
+            "left": "rm_band_l", "mids": ["rm_band_m"], "right": "rm_band_r",
+        },
+        {
+            "macro": "wall_span", "x": 4, "y": 7, "w": 6,
             "left": "rm_wall_rustic1f_l",
             "mids": ["rm_wall_rustic1f_mA", "rm_wall_rustic1f_mB", "rm_wall_rustic1f_mA", "rm_wall_rustic1f_mB"],
             "right": "rm_wall_rustic1f_r",
         },
-        {"part": "c02_sign_jeweler_1x1", "x": 4, "y": 5},
-        {"part": "cavity_arch_2x2", "x": 5, "y": 5},
-        {"part": "addon_lantern_lit", "x": 7, "y": 5},
-        # Left Forward (+1 tile south) Slate & Gold Watchmaker's Clock Tower (`x=0..3, y=0..7`)
-        {"part": "cg_tower_clock_base_4w", "x": 0, "y": 5},
-        {"part": "cg_tower_belfry_frieze_4w", "x": 0, "y": 4},
+        {"part": "c02_sign_jeweler_1x1", "x": 4, "y": 7},
+        {"part": "c02_win_jeweler_display_2w", "x": 5, "y": 7},
+        {"part": "rm_cavity_marble_2x2", "x": 7, "y": 7},
+        {"part": "c39_sign_corner_clock_1x2", "x": 9, "y": 7},
+        # Left 4w Slate & Gold Watchmaker's Clock Tower (`x=0..3, y=0..8`, aligned ground=row 8!)
+        {"part": "c02_tower_watchmaker_base_4x2", "x": 0, "y": 7},
+        {"part": "cg_tower_belfry_frieze_4w", "x": 0, "y": 6},
+        {"part": "cg_tower_clock_shaft_4w", "x": 0, "y": 4},
         {"part": "cg_tower_slate_clock_top", "x": 0, "y": 0},
     ]
     buildings.append({
@@ -1064,11 +1261,11 @@ def build_10_shop_buildings() -> list[dict[str, Any]]:
             "상점", "가게", "시장", "보석상", "시계방", "세공점", "장신구점", "귀금속", "공방",
             "shop", "store", "market", "jeweler", "watchmaker", "clockmaker", "accessory", "gem",
         ],
-        "width": 8,
-        "height": 8,
+        "width": 10,
+        "height": 9,
         "stamps": st_jeweler,
         "doorEvents": [
-            {"x": 5, "y": 5, "w": 2, "h": 2, "cavity": "cavity_arch_2x2", "doorClosed": "door_arch_iron_f0", "doorStrip": "door_arch_iron_strip"},
+            {"x": 7, "y": 7, "w": 2, "h": 2, "cavity": "rm_cavity_marble_2x2", "doorClosed": "door_arch_iron_f0", "doorStrip": "door_arch_iron_strip"},
         ],
     })
 

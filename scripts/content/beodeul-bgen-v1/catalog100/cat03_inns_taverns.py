@@ -527,21 +527,365 @@ def make_addon_menu_board_1x1() -> Image.Image:
     return cv.to_image()
 
 
+def _slate_shingle_px(x: int, y: int, *, is_left: bool) -> tuple[int, int, int, int]:
+    """Authentic Beodeul scalloped blue-slate roof tile texture matching `tc2_roof_main_mA`."""
+    c_violet_hi = pal_color("#5650b5")
+    c_slate_md = pal_color("#5b6667")
+    c_slate_lt = pal_color("#797a84")
+    row_idx = y // 4
+    ry = y % 4
+    tx = (x + (row_idx % 2) * 3) % 6
+    if ry == 0:
+        return C_NAVY_1 if is_left else C_NAVY_0
+    if ry == 1:
+        if tx in (0, 5):
+            return C_NAVY_2 if is_left else C_NAVY_1
+        return c_slate_lt if (is_left and tx == 2) else (c_violet_hi if is_left else C_INDIGO)
+    if ry == 2:
+        if tx == 0:
+            return C_NAVY_2 if is_left else C_NAVY_1
+        return C_VIOLET if is_left else C_NAVY_2
+    if tx in (0, 5):
+        return C_NAVY_1
+    return C_INDIGO if is_left else c_slate_md
+
+
+def make_dormer_slate_oak_2x2() -> Image.Image:
+    """`c03_dormer_slate_oak_2x2`: Blue-slate & dark-oak attic dormer with glowing tavern window (`2x2`)."""
+    cv = PixelCanvas(2, 2)
+    mid_x = 15.5
+
+    # Receding 3/4 blue-slate dormer roof (`y=3..20`)
+    for y in range(3, 21):
+        half_w = min(13.5, 1.5 + (y - 3) * (12.0 / 12.0))
+        xa = max(2, int(round(mid_x - half_w)))
+        xb = min(29, int(round(mid_x + half_w)))
+        for x in range(xa, xb + 1):
+            is_left = x < mid_x
+            if abs(x - mid_x) <= 1.0:
+                col = C_LILAC if (y % 3 == 0) else C_VIOLET
+            else:
+                col = _slate_shingle_px(x, y, is_left=is_left)
+            cv.px(x, y, col)
+        cv.px(xa, y, C_WOOD_1)
+        cv.px(xb, y, C_OUT_DARK)
+
+    # Overhanging dark-oak bargeboards (`y=9..21`) + half-timbered dormer cheeks & warm window (`y=13..29`)
+    for y in range(9, 22):
+        half_span = min(13.5, 1.5 + (y - 9) * (12.0 / 11.0))
+        lx = max(2, int(round(mid_x - half_span)))
+        rx = min(29, int(round(mid_x + half_span)))
+        for x in range(lx, rx + 1):
+            d_edge = min(x - lx, rx - x)
+            if d_edge == 0:
+                cv.px(x, y, C_WOOD_1)
+            elif d_edge == 1:
+                cv.px(x, y, C_WOOD_HI if x < mid_x else C_WOOD_7)
+            elif d_edge == 2:
+                cv.px(x, y, C_WOOD_4)
+
+    # Framed dormer casement (`x=6..25, y=15..28`)
+    cv.rect(6, 15, 25, 27, C_WOOD_3)
+    cv.vline(6, 15, 27, C_WOOD_6)
+    cv.vline(25, 15, 27, C_WOOD_1)
+    for px0, px1 in ((8, 14), (17, 23)):
+        cv.rect(px0, 16, px1, 26, C_AMBER_MID)
+        cv.rect(px0 + 1, 17, px1 - 1, 25, C_GOLD)
+        cv.rect(px0 + 2, 19, px1 - 2, 24, C_GOLD_SOFT)
+        cv.hline(px0, px1, 21, C_WOOD_2)
+    cv.vline(15, 15, 27, C_WOOD_5)
+    cv.vline(16, 15, 27, C_WOOD_1)
+    # Stone/oak sill + shadow (`y=28..30`)
+    cv.hline(5, 26, 28, C_STONE_LT)
+    cv.hline(5, 26, 29, C_WOOD_2)
+    cv.hline(6, 27, 30, C_OUT_DARK)
+    return cv.to_image()
+
+
+def make_gable_slate_grand_6x4() -> Image.Image:
+    """`c03_gable_slate_grand_6x4`: Unified 6w blue-slate 3/4 cross-gable with half-timbered rose tympanum (`6x4`)."""
+    w, h = 96, 64
+    arr = np.zeros((h, w, 4), dtype=np.uint8)
+    mid_x = 47.5
+    c_plaster_hi = pal_color("#f4ddcc")
+
+    def spx(x: int, y: int, col: tuple[int, int, int, int]) -> None:
+        if 0 <= x < w and 0 <= y < h:
+            arr[y, x] = col
+
+    # 1. True 3/4 Receding Blue-Slate Roof Valley & Slopes (`y=3..46`)
+    for y in range(3, 47):
+        half_w = min(47.5, 2.5 + (y - 3) * (45.0 / 26.0))
+        xa = max(0, int(round(mid_x - half_w)))
+        xb = min(95, int(round(mid_x + half_w)))
+        for x in range(xa, xb + 1):
+            is_left = x < mid_x
+            dist = abs(x - mid_x)
+            if dist <= 1.5:
+                col = C_LILAC if (y % 4 == 0) else (C_VIOLET if is_left else C_INDIGO)
+            else:
+                col = _slate_shingle_px(x, y, is_left=is_left)
+            spx(x, y, col)
+        # Valley lead flashing where cross-gable meets `tc2_roof_main` (`y <= 29`)
+        if y <= 29:
+            spx(xa, y, C_STEEL_HI if xa < mid_x else C_IRON_HI)
+            spx(xb, y, C_IRON_2)
+        else:
+            spx(xa, y, C_WOOD_1)
+            spx(xb, y, C_OUT_DARK)
+
+    # 2. Overhanging Carved Dark-Oak Bargeboards & Rich Half-Timbered Gable Tympanum (`y=16..63`)
+    for y in range(16, 64):
+        half_span = min(47.5, 2.0 + (y - 16) * (45.5 / 32.0))
+        lx = max(0, int(round(mid_x - half_span)))
+        rx = min(95, int(round(mid_x + half_span)))
+        barge_w = 5 if y <= 50 else 3
+        for x in range(lx, rx + 1):
+            d_edge = min(x - lx, rx - x)
+            if y <= 51 and d_edge < barge_w:
+                if d_edge == 0:
+                    spx(x, y, C_WOOD_1)
+                elif d_edge == 1:
+                    spx(x, y, C_WOOD_HI if x < mid_x else C_WOOD_8)
+                elif d_edge == 2:
+                    spx(x, y, C_WOOD_6 if x < mid_x else C_WOOD_4)
+                elif d_edge == 3:
+                    spx(x, y, C_WOOD_2)
+                else:
+                    spx(x, y, C_OUT_DARK)
+            else:
+                if x < 2 or x > 93:
+                    # Seal row-4 (`y >= 48`) 2px party-wall edges (`x=0..1, 94..95`) where adjacent wings meet!
+                    if y >= 48:
+                        spx(x, y, C_WOOD_2 if x < 2 else C_OUT_DARK)
+                    continue
+                if x in (2, 93):
+                    spx(x, y, C_WOOD_1)
+                elif x in (3, 4):
+                    spx(x, y, C_WOOD_6 if x == 3 else C_WOOD_3)
+                elif x in (91, 92):
+                    spx(x, y, C_WOOD_5 if x == 91 else C_WOOD_2)
+                elif y in (33, 34):
+                    spx(x, y, C_WOOD_6 if y == 33 else C_WOOD_2)
+                elif y == 35:
+                    spx(x, y, C_PLASTER_MD)
+                elif y in (61, 62, 63):
+                    spx(x, y, C_WOOD_7 if y == 61 else (C_WOOD_4 if y == 62 else C_WOOD_1))
+                elif x in (16, 17, 32, 33, 62, 63, 78, 79):
+                    is_hi = x in (16, 32, 62, 78)
+                    spx(x, y, C_WOOD_6 if is_hi else C_WOOD_2)
+                elif x in (47, 48) and y < 33:
+                    spx(x, y, C_WOOD_6 if x == 47 else C_WOOD_2)
+                else:
+                    brace = False
+                    if 18 <= x <= 31 and 36 <= y <= 60 and abs((x - 18) - int((60 - y) * 13 / 24)) <= 1:
+                        brace = True
+                    elif 64 <= x <= 77 and 36 <= y <= 60 and abs((x - 64) - int((y - 36) * 13 / 24)) <= 1:
+                        brace = True
+                    elif 5 <= x <= 15 and 46 <= y <= 60 and abs((x - 5) - int((60 - y) * 10 / 14)) <= 1:
+                        brace = True
+                    elif 80 <= x <= 90 and 46 <= y <= 60 and abs((x - 80) - int((y - 46) * 10 / 14)) <= 1:
+                        brace = True
+                    if brace:
+                        spx(x, y, C_WOOD_4)
+                    else:
+                        grain = (x * 7 + y * 11) % 11
+                        spx(x, y, c_plaster_hi if grain < 3 else (C_PLASTER_LT if grain < 8 else C_PLASTER_MD))
+
+    # Central Guild Sunburst Rose Window (`x=38..57, y=38..57`, `r=9.5`)
+    rcx, rcy = 47.5, 47.5
+    for y in range(37, 59):
+        for x in range(37, 59):
+            d2 = (x - rcx) ** 2 + (y - rcy) ** 2
+            if d2 <= 90.0:
+                if d2 >= 62.0:
+                    spx(x, y, C_STONE_LT if (x + y < 95) else C_IRON_2)
+                elif d2 >= 44.0:
+                    spx(x, y, C_WOOD_2)
+                elif d2 <= 8.5:
+                    spx(x, y, C_WHITE)
+                elif d2 <= 22.0:
+                    spx(x, y, C_GOLD_SOFT)
+                else:
+                    spx(x, y, C_GOLD if ((x + y) % 2 == 0) else C_AMBER_MID)
+    for i in range(40, 56):
+        spx(i, 47, C_WOOD_2)
+        spx(47, i, C_WOOD_2)
+    spx(47, 47, C_GOLD_SOFT)
+    spx(48, 47, C_GOLD)
+    return Image.fromarray(arr, mode="RGBA")
+
+
+def make_balcony_oak_3x2() -> Image.Image:
+    """`c03_balcony_oak_3x2`: Cantilevered carved-oak 2F wing balcony with flowerboxes & corbels (`3x2`)."""
+    cv = PixelCanvas(3, 2)
+    # Upper rail (`y=5..6, x=2..45`) + brass corner finials
+    cv.hline(2, 45, 5, C_WOOD_HI)
+    cv.hline(2, 45, 6, C_WOOD_7)
+    cv.rect(2, 3, 4, 6, C_WOOD_8)
+    cv.px(3, 3, C_GOLD)
+    cv.rect(43, 3, 45, 6, C_WOOD_6)
+    cv.px(44, 3, C_GOLD)
+
+    # Turned oak balusters (`y=7..13`) — open spaces let 2F window candlelight glow through!
+    cv.vline(2, 6, 14, C_WOOD_6)
+    cv.vline(3, 6, 14, C_WOOD_2)
+    cv.vline(44, 6, 14, C_WOOD_5)
+    cv.vline(45, 6, 14, C_WOOD_1)
+    for bx in range(6, 43, 3):
+        cv.vline(bx, 7, 13, C_WOOD_7)
+        cv.vline(bx + 1, 7, 13, C_WOOD_2)
+
+    # Twin festive scarlet-bloom & herb wooden flowerboxes (`x=6..18` & `x=29..41`, `y=9..13`)
+    for fx0, fx1 in ((6, 18), (29, 41)):
+        cv.rect(fx0, 10, fx1, 13, C_WOOD_4)
+        cv.hline(fx0, fx1, 10, C_WOOD_8)
+        cv.hline(fx0, fx1, 13, C_WOOD_1)
+        for gx in range(fx0 + 1, fx1):
+            cv.px(gx, 8 if gx % 2 == 0 else 9, C_GREEN_2 if gx % 3 != 0 else C_GREEN_HI)
+            cv.px(gx, 9, C_GREEN_1)
+        for rx_b in (fx0 + 2, fx0 + 6, fx0 + 10):
+            cv.px(rx_b, 8, C_RED_HI)
+        cv.px(fx0 + 4, 8, C_GOLD)
+        cv.px(fx0 + 8, 8, C_GOLD_SOFT)
+
+    # Heavy cantilevered oak deck slab (`y=14..16, x=2..45`)
+    cv.hline(2, 45, 14, C_WOOD_HI)
+    cv.hline(2, 45, 15, C_WOOD_5)
+    cv.hline(2, 45, 16, C_WOOD_1)
+
+    # Underside shadow + 4 heavy curved oak corbel brackets (`y=17..26`) over `tc_band_oak`
+    cv.rect(3, 17, 44, 19, C_OUT_DARK)
+    for cx0 in (4, 16, 29, 41):
+        cv.rect(cx0, 17, cx0 + 2, 24, C_WOOD_4)
+        cv.vline(cx0, 17, 23, C_WOOD_7)
+        cv.vline(cx0 + 2, 17, 24, C_WOOD_1)
+        cv.hline(cx0, cx0 + 1, 25, C_WOOD_2)
+        cv.px(cx0 + 2, 25, C_OUT_DARK)
+    return cv.to_image()
+
+
+def make_balcony_oak_4x1() -> Image.Image:
+    """`c03_balcony_oak_4x1`: Central 2F Juliette carved-oak balustrade & flowerboxes (`4x1`)."""
+    cv = PixelCanvas(4, 1)
+    cv.hline(2, 61, 4, C_WOOD_HI)
+    cv.hline(2, 61, 5, C_WOOD_7)
+    cv.px(3, 3, C_GOLD)
+    cv.px(60, 3, C_GOLD)
+    cv.vline(2, 4, 13, C_WOOD_6)
+    cv.vline(3, 4, 13, C_WOOD_2)
+    cv.vline(60, 4, 13, C_WOOD_5)
+    cv.vline(61, 4, 13, C_WOOD_1)
+    for bx in range(6, 59, 3):
+        cv.vline(bx, 6, 12, C_WOOD_7)
+        cv.vline(bx + 1, 6, 12, C_WOOD_2)
+    for fx0, fx1 in ((9, 24), (39, 54)):
+        cv.rect(fx0, 9, fx1, 12, C_WOOD_4)
+        cv.hline(fx0, fx1, 9, C_WOOD_8)
+        for gx in range(fx0 + 1, fx1):
+            cv.px(gx, 8, C_GREEN_2 if gx % 2 == 0 else C_GREEN_1)
+        for rx_b in (fx0 + 3, fx0 + 8, fx0 + 12):
+            cv.px(rx_b, 7, C_RED_HI)
+        cv.px(fx0 + 5, 7, C_GOLD)
+    cv.hline(2, 61, 13, C_WOOD_6)
+    cv.hline(2, 61, 14, C_OUT_DARK)
+    return cv.to_image()
+
+
+def make_porch_slate_4x3() -> Image.Image:
+    """`c03_porch_slate_4x3`: Cleanly projecting 4w blue-slate & heavy-oak central entrance porch (`4x3`)."""
+    cv = PixelCanvas(4, 3)
+    # 1. Sloped 3/4 Blue-Slate Porch Canopy (`y=1..15, x=2..61`) — matches main roof palette 100%!
+    cv.hline(4, 59, 1, C_STEEL_HI)     # lead wall flashing
+    for y in range(2, 12):
+        inset = max(0, (10 - y) // 3)
+        xa, xb = 2 + inset, 61 - inset
+        for x in range(xa, xb + 1):
+            cv.px(x, y, _slate_shingle_px(x, y, is_left=(x < 32)))
+        cv.px(xa, y, C_WOOD_1)
+        cv.px(xb, y, C_OUT_DARK)
+    # Carved oak fascia lintel (`y=12..15, x=2..61`)
+    cv.hline(2, 61, 12, C_WOOD_HI)
+    cv.hline(2, 61, 13, C_WOOD_6)
+    cv.hline(2, 61, 14, C_WOOD_2)
+    cv.hline(3, 60, 15, C_OUT_DARK)
+
+    # 2. Sturdy Oak Porch Columns + Knee Braces + Grounded Cut-Stone Plinths (`y=16..46`, leaving `x=16..47` clear for double door!)
+    for col_x0, is_left_col in ((4, True), (55, False)):
+        # Oak shaft (`y=16..39`, width=5px)
+        cv.rect(col_x0, 16, col_x0 + 4, 39, C_WOOD_5)
+        cv.vline(col_x0, 16, 39, C_WOOD_HI)
+        cv.vline(col_x0 + 1, 16, 39, C_WOOD_7)
+        cv.vline(col_x0 + 4, 16, 39, C_WOOD_1)
+        # Diagonal oak knee-brace (`y=16..21`)
+        for d in range(6):
+            bx = (col_x0 + 5 + d) if is_left_col else (col_x0 - 1 - d)
+            cv.px(bx, 21 - d, C_WOOD_7)
+            cv.px(bx, 22 - d, C_WOOD_2)
+        # Cut-stone column plinth (`y=40..46`, grounded cleanly at bottom of row 9!)
+        cv.rect(col_x0 - 1, 40, col_x0 + 5, 45, C_STONE_MD)
+        cv.hline(col_x0 - 1, col_x0 + 5, 40, C_STONE_LT)
+        cv.vline(col_x0 + 5, 40, 45, C_IRON_2)
+        cv.hline(col_x0 - 1, col_x0 + 5, 46, C_IRON_0)
+
+    # Twin warm brass porch lanterns under porch beam (`x=11..14` and `x=49..52`, `y=17..24`)
+    for lx in (11, 49):
+        cv.hline(lx + 1, lx + 2, 16, C_IRON_1)
+        cv.hline(lx, lx + 3, 17, C_WOOD_HI)
+        cv.rect(lx, 18, lx + 3, 22, C_GOLD)
+        cv.rect(lx + 1, 19, lx + 2, 21, C_WHITE)
+        cv.hline(lx, lx + 3, 23, C_IRON_1)
+        cv.px(lx + 1, 24, C_OUT_DARK)
+    return cv.to_image()
+
+
+def make_pavilion_seam_fill_l_1x4() -> Image.Image:
+    """`c03_pavilion_seam_l_1x4`: Bridges 2px left margin (`x=0..1`) of forward pavilion (`x=5, y=5..8`)."""
+    arr = np.zeros((64, 16, 4), dtype=np.uint8)
+    for y in range(64):
+        arr[y, 0] = C_WOOD_2 if y < 48 else C_IRON_2
+        arr[y, 1] = C_WOOD_1 if y < 48 else C_IRON_1
+    return Image.fromarray(arr, mode="RGBA")
+
+
+def make_ao_pavilion_r_2x5() -> Image.Image:
+    """`c03_ao_pavilion_r_2x5`: Bridges 2px right margin (`x=14..15` of col 10, `y=5..8`) + 3/4 east shadow on col 11 (`y=4..8`)."""
+    arr = np.zeros((80, 32, 4), dtype=np.uint8)
+    # Col 10 (`x=0..15`), rows 5..8 (`y=16..79`): seal 2px right margin against recessed right wing
+    for y in range(16, 80):
+        arr[y, 14] = C_OUT_DARK
+        arr[y, 15] = C_OUT_DARK
+    # Col 11 (`x=16..31`), rows 4..8 (`y=0..79`): 3/4 east cast shadow onto recessed right wing
+    for y in range(0, 80):
+        arr[y, 16] = C_OUT_DARK
+        arr[y, 17] = C_WOOD_0
+        if y >= 12:
+            arr[y, 18] = C_WOOD_0
+    return Image.fromarray(arr, mode="RGBA")
+
+
 def author_c03_parts() -> list[Path]:
-    """Generate and strictly verify all 8 Category 03 signature parts."""
-    specs = [
-        ("c03_sign_mug_1x1.png", make_sign_mug_1x1()),
-        ("c03_sign_inn_bed_1x1.png", make_sign_inn_bed_1x1()),
-        ("c03_sign_wine_cask_1x1.png", make_sign_wine_cask_1x1()),
-        ("c03_addon_tavern_table_2x1.png", make_addon_tavern_table_2x1()),
-        ("c03_addon_keg_rack_2x1.png", make_addon_keg_rack_2x1()),
-        ("c03_addon_lantern_post_1x2.png", make_addon_lantern_post_1x2()),
-        ("c03_win_warm_hearth_2w.png", make_win_warm_hearth_2w()),
-        ("c03_addon_menu_board_1x1.png", make_addon_menu_board_1x1()),
+    """Generate and strictly verify Category 03 signature & grand-balcony tavern parts."""
+    specs: list[tuple[str, Image.Image, bool]] = [
+        ("c03_sign_mug_1x1.png", make_sign_mug_1x1(), True),
+        ("c03_sign_inn_bed_1x1.png", make_sign_inn_bed_1x1(), True),
+        ("c03_sign_wine_cask_1x1.png", make_sign_wine_cask_1x1(), True),
+        ("c03_addon_tavern_table_2x1.png", make_addon_tavern_table_2x1(), True),
+        ("c03_addon_keg_rack_2x1.png", make_addon_keg_rack_2x1(), True),
+        ("c03_addon_lantern_post_1x2.png", make_addon_lantern_post_1x2(), True),
+        ("c03_win_warm_hearth_2w.png", make_win_warm_hearth_2w(), True),
+        ("c03_addon_menu_board_1x1.png", make_addon_menu_board_1x1(), True),
+        ("c03_dormer_slate_oak_2x2.png", make_dormer_slate_oak_2x2(), True),
+        ("c03_gable_slate_grand_6x4.png", make_gable_slate_grand_6x4(), True),
+        ("c03_balcony_oak_3x2.png", make_balcony_oak_3x2(), True),
+        ("c03_balcony_oak_4x1.png", make_balcony_oak_4x1(), True),
+        ("c03_porch_slate_4x3.png", make_porch_slate_4x3(), True),
+        ("c03_pavilion_seam_l_1x4.png", make_pavilion_seam_fill_l_1x4(), False),
+        ("c03_ao_pavilion_r_2x5.png", make_ao_pavilion_r_2x5(), False),
     ]
     saved: list[Path] = []
-    for fname, im in specs:
-        saved.append(save_verified_part(im, PARTS_DIR / fname, check_dark0=True))
+    for fname, im, chk_dark in specs:
+        saved.append(save_verified_part(im, PARTS_DIR / fname, check_dark0=chk_dark))
     return saved
 
 
@@ -1382,155 +1726,137 @@ def build_10_inn_tavern_buildings() -> list[dict[str, Any]]:
     })
 
     # =========================================================================
-    # 10. `c03_balcony_grand_tavern` — 2층 발코니 대여관 (16x12, xlarge)
+    # 10. `c03_balcony_grand_tavern` — 2층 발코니 대여관 (16x10, xlarge)
+    #     Unified 2-story royal blue-slate & half-timber balcony guild tavern:
+    #     ONE cohesive blue-slate roof system + twin cantilevered carved-oak 2F
+    #     wing balconies + consistent cut-stone 1F plinth + projecting central porch!
     # =========================================================================
     b10_stamps: list[dict[str, Any]] = [
-        # Main steep blue-slate hall roof (x=1..14, y=0..2)
+        # 1) Continuous 16w Steep Blue-Slate Main Roof (`x=0..15, y=1..3`) + Twin Chimneys & Slate Dormers
+        {"part": "tc2_chimney_stone_2x2", "x": 1, "y": 0},
+        {"part": "tc2_chimney_stone_2x2", "x": 13, "y": 0},
         {
             "macro": "ridge_span",
-            "x": 1, "y": 0, "w": 14,
+            "x": 0, "y": 1, "w": 16,
             "left": "tc2_roof_main_l",
-            "mids": ["tc2_roof_main_mA", "tc2_roof_main_mB"] * 5,
+            "mids": ["tc2_roof_main_mA", "tc2_roof_main_mB"] * 6,
             "right": "tc2_roof_main_r",
         },
-        {"part": "tc2_roof_hatch_2w", "x": 4, "y": 1},
-        {"part": "tc2_roof_fern_2w", "x": 11, "y": 0},
+        {"part": "c03_dormer_slate_oak_2x2", "x": 2, "y": 1},
+        {"part": "c03_dormer_slate_oak_2x2", "x": 12, "y": 1},
 
-        # 2F cream plaster & dark oak frieze (y=3) + main wall (y=4..5) across x=1..14
-        {
-            "macro": "band_span",
-            "x": 1, "y": 3, "w": 14,
-            "left": "tc2_frieze_plaster_l",
-            "mids": ["tc2_frieze_plaster_mA", "tc2_frieze_plaster_mB"],
-            "right": "tc2_frieze_plaster_r",
-        },
+        # 2) Left Wing (`x=0..4, y=4..8`): 2F Half-Timber Balcony Gallery + Consistent Cut-Stone 1F Plinth
         {
             "macro": "wall_span",
-            "x": 1, "y": 4, "w": 14,
-            "left": "tc2_wall_plaster2f_l",
-            "mids": ["tc2_wall_plaster2f_mA", "tc2_wall_plaster2f_mB"],
-            "right": "tc2_wall_plaster2f_r",
+            "x": 0, "y": 4, "w": 5,
+            "left": "tc_wall_timber2f_l",
+            "mids": ["tc_wall_timber2f_mA", "tc_wall_timber2f_mB", "tc_wall_timber2f_mA"],
+            "right": "tc_wall_timber2f_mB",
         },
-        # 2F balcony doors, banners & glowing tavern windows (zero overlap, mirror-symmetric warm glow!)
-        {"part": "cavity_double_2x2", "x": 1, "y": 4},
-        {"part": "door_tavern_double_f0", "x": 1, "y": 4},
-        {"part": "tc_win_flowerbox_lit_2w", "x": 3, "y": 4},
-        {"part": "tc2_banner_guild_1x2", "x": 5, "y": 3},
-        {"part": "c03_win_warm_hearth_2w", "x": 6, "y": 4},
-        {"part": "c03_win_warm_hearth_2w", "x": 8, "y": 4},
-        {"part": "tc2_banner_guild_1x2", "x": 10, "y": 3},
-        {"part": "tc_win_flowerbox_lit_2w", "x": 11, "y": 4},
-        {"part": "cavity_double_2x2", "x": 13, "y": 4},
-        {"part": "door_tavern_double_f0", "x": 13, "y": 4},
+        {"part": "c03_win_warm_hearth_2w", "x": 1, "y": 4},
+        {"part": "tc_win_casement_lit_1w", "x": 3, "y": 4},
+        {
+            "macro": "band_span",
+            "x": 0, "y": 6, "w": 5,
+            "left": "tc_band_oak_l",
+            "mids": ["tc_band_oak_m"],
+            "right": "tc_band_oak_m",
+        },
+        {"part": "c03_balcony_oak_3x2", "x": 1, "y": 5},
+        {
+            "macro": "wall_span",
+            "x": 0, "y": 7, "w": 5,
+            "left": "tc_wall_stone1f_l",
+            "mids": ["tc_wall_stone1f_mA", "tc_wall_stone1f_mB", "tc_wall_stone1f_mA"],
+            "right": "tc_wall_stone1f_mB",
+        },
+        {"part": "addon_lantern_lit", "x": 0, "y": 7},
+        {"part": "tc_win_leaded_tavern_2w", "x": 2, "y": 7},
+        {"part": "c03_sign_inn_bed_1x1", "x": 4, "y": 7},
+        # Paved West Beer-Garden Forecourt Apron (`x=1..4, y=9`)
+        *[{"part": "tc2_courtyard_floor_mA" if cx % 2 == 1 else "tc2_courtyard_floor_mB", "x": cx, "y": 9} for cx in range(1, 5)],
+        {"part": "c03_addon_lantern_post_1x2", "x": 1, "y": 8},
+        {"part": "c03_addon_tavern_table_2x1", "x": 2, "y": 9},
 
-        # Outer wrap-around blue-slate wing roof skirts (x=0 & x=15, y=4..8)
-        {"part": "tc2_wing_outer_l", "x": 0, "y": 4},
-        {"part": "tc2_wing_outer_r", "x": 15, "y": 4},
+        # 3) Right Wing (`x=11..15, y=4..8`): Mirror-Symmetric 2F Balcony Gallery + Cut-Stone 1F Plinth
+        {
+            "macro": "wall_span",
+            "x": 11, "y": 4, "w": 5,
+            "left": "tc_wall_timber2f_mA",
+            "mids": ["tc_wall_timber2f_mB", "tc_wall_timber2f_mA", "tc_wall_timber2f_mB"],
+            "right": "tc_wall_timber2f_r",
+        },
+        {"part": "tc_win_casement_lit_1w", "x": 12, "y": 4},
+        {"part": "c03_win_warm_hearth_2w", "x": 13, "y": 4},
+        {
+            "macro": "band_span",
+            "x": 11, "y": 6, "w": 5,
+            "left": "tc_band_oak_m",
+            "mids": ["tc_band_oak_m"],
+            "right": "tc_band_oak_r",
+        },
+        {"part": "c03_balcony_oak_3x2", "x": 12, "y": 5},
+        {
+            "macro": "wall_span",
+            "x": 11, "y": 7, "w": 5,
+            "left": "tc_wall_stone1f_mA",
+            "mids": ["tc_wall_stone1f_mB", "tc_wall_stone1f_mA", "tc_wall_stone1f_mB"],
+            "right": "tc_wall_stone1f_r",
+        },
+        {"part": "c03_sign_wine_cask_1x1", "x": 11, "y": 7},
+        {"part": "tc_win_leaded_tavern_2w", "x": 12, "y": 7},
+        {"part": "addon_lantern_lit", "x": 15, "y": 7},
+        # Paved East Beer-Garden Forecourt Apron (`x=11..14, y=9`)
+        *[{"part": "tc2_courtyard_floor_mB" if cx % 2 == 1 else "tc2_courtyard_floor_mA", "x": cx, "y": 9} for cx in range(11, 15)],
+        {"part": "c03_addon_keg_rack_2x1", "x": 12, "y": 9},
+        {"part": "c03_addon_lantern_post_1x2", "x": 14, "y": 8},
 
-        # Twin walkable 2F balcony terrace decks (x=1..3 & x=12..14, y=6..7)
-        {"part": "tc2_deck_floor_l", "x": 1, "y": 6},
-        {"part": "tc2_deck_floor_m", "x": 2, "y": 6},
-        {"part": "tc2_deck_floor_r", "x": 3, "y": 6},
-        {"part": "tc2_terrace_rail_3x2", "x": 1, "y": 6},
-
-        {"part": "tc2_deck_floor_l", "x": 12, "y": 6},
-        {"part": "tc2_deck_floor_m", "x": 13, "y": 6},
-        {"part": "tc2_deck_floor_r", "x": 14, "y": 6},
-        {"part": "tc2_terrace_rail_3x2", "x": 12, "y": 6},
-
-        # Central transverse portico roof (x=5..10, y=6) + inner hip valleys (x=4 & x=11, y=6..8)
-        {"part": "tc2_valley_hip_l", "x": 4, "y": 6},
-        *[{"part": "tc2_portico_roof_mA" if cx % 2 == 1 else "tc2_portico_roof_mB", "x": cx, "y": 6} for cx in range(5, 11)],
-        {"part": "tc2_valley_hip_r", "x": 11, "y": 6},
-
-        # Wing front blue-slate eaves with triangular dormers (x=1..3 & x=12..14, y=8)
-        {"part": "tc2_wing_eave_dormer", "x": 1, "y": 8},
-        {"part": "tc2_wing_eave_m", "x": 2, "y": 8},
-        {"part": "tc2_wing_eave_dormer", "x": 3, "y": 8},
-        {"part": "tc2_wing_eave_dormer", "x": 12, "y": 8},
-        {"part": "tc2_wing_eave_m", "x": 13, "y": 8},
-        {"part": "tc2_wing_eave_dormer", "x": 14, "y": 8},
-
-        # Recessed central 1F portico back wall (x=5..10, y=7..9) + courtyard paving (y=10..11)
+        # 4) Central 6w Forward-Stepping Grand Pavilion (`x=5..10, y=0..9`, +1 tile south!)
+        {"part": "c03_pavilion_seam_l_1x4", "x": 5, "y": 5},
+        {"part": "ci_crown_weathervane_2x2", "x": 7, "y": 0},
+        {"part": "c03_gable_slate_grand_6x4", "x": 5, "y": 1},
+        {
+            "macro": "wall_span",
+            "x": 5, "y": 5, "w": 6,
+            "left": "tc_wall_timber2f_l",
+            "mids": ["tc_wall_timber2f_mA", "tc_wall_timber2f_mB", "tc_wall_timber2f_mA", "tc_wall_timber2f_mB"],
+            "right": "tc_wall_timber2f_r",
+        },
+        {"part": "tc2_banner_guild_1x2", "x": 5, "y": 5},
+        {"part": "c03_win_warm_hearth_2w", "x": 6, "y": 5},
+        {"part": "c03_win_warm_hearth_2w", "x": 8, "y": 5},
+        {"part": "c03_balcony_oak_4x1", "x": 6, "y": 6},
+        {"part": "tc2_banner_guild_1x2", "x": 10, "y": 5},
         {
             "macro": "band_span",
             "x": 5, "y": 7, "w": 6,
-            "left": "tc2_frieze_brick_l",
-            "mids": ["tc2_frieze_brick_mA", "tc2_frieze_brick_mB"],
-            "right": "tc2_frieze_brick_r",
+            "left": "tc_band_oak_l",
+            "mids": ["tc_band_oak_m"],
+            "right": "tc_band_oak_r",
         },
         {
             "macro": "wall_span",
             "x": 5, "y": 8, "w": 6,
-            "left": "tc2_wall_brick1f_l",
-            "mids": ["tc2_wall_brick1f_mA", "tc2_wall_brick1f_mB"],
-            "right": "tc2_wall_brick1f_r",
+            "left": "tc_wall_stone1f_l",
+            "mids": ["tc_wall_stone1f_mA", "tc_wall_stone1f_mB", "tc_wall_stone1f_mA", "tc_wall_stone1f_mB"],
+            "right": "tc_wall_stone1f_r",
         },
-        *[
-            {"part": "tc2_courtyard_floor_mA" if (cx + cy) % 2 == 0 else "tc2_courtyard_floor_mB", "x": cx, "y": cy}
-            for cy in (10, 11)
-            for cx in range(5, 11)
-        ],
-        {"part": "tc2_banner_crest_alt_1x2", "x": 5, "y": 7},
-        {"part": "tc2_portico_pier_1x2", "x": 5, "y": 9},
-        {"part": "c03_sign_wine_cask_1x1", "x": 6, "y": 8},
+        {"part": "c03_ao_pavilion_r_2x5", "x": 10, "y": 4},
+        {"part": "c03_sign_mug_1x1", "x": 5, "y": 8},
         {"part": "cavity_double_2x2", "x": 7, "y": 8},
-        {"part": "c03_sign_mug_1x1", "x": 9, "y": 8},
-        {"part": "tc2_banner_crest_alt_1x2", "x": 10, "y": 7},
-        {"part": "tc2_portico_pier_1x2", "x": 10, "y": 9},
-        {"part": "c03_addon_tavern_table_2x1", "x": 5, "y": 11},
-
-        # Left forward-projecting 1F wing (x=0..4, y=9..11) with second twin ground entrance!
-        {
-            "macro": "band_span",
-            "x": 0, "y": 9, "w": 5,
-            "left": "tc2_frieze_brick_l",
-            "mids": ["tc2_frieze_brick_mA", "tc2_frieze_brick_mB", "tc2_frieze_brick_mA"],
-            "right": "tc2_frieze_brick_r",
-        },
-        {
-            "macro": "wall_span",
-            "x": 0, "y": 10, "w": 5,
-            "left": "tc2_wall_brick1f_l",
-            "mids": ["tc2_wall_brick1f_mA", "tc2_wall_brick1f_mB", "tc2_wall_brick1f_mA"],
-            "right": "tc2_wall_brick1f_r",
-        },
-        {"part": "c03_addon_lantern_post_1x2", "x": 0, "y": 10},
-        {"part": "cavity_double_2x2", "x": 1, "y": 10},
-        {"part": "door_tavern_double_f0", "x": 1, "y": 10},
-        {"part": "tc2_win_guild_arch_1w", "x": 3, "y": 10},
-        {"part": "c03_sign_inn_bed_1x1", "x": 4, "y": 10},
-
-        # Right forward-projecting 1F taproom wing (x=11..15, y=9..11) with outdoor beer table & kegs!
-        {
-            "macro": "band_span",
-            "x": 11, "y": 9, "w": 5,
-            "left": "tc2_frieze_brick_l",
-            "mids": ["tc2_frieze_brick_mA", "tc2_frieze_brick_mB", "tc2_frieze_brick_mA"],
-            "right": "tc2_frieze_brick_r",
-        },
-        {
-            "macro": "wall_span",
-            "x": 11, "y": 10, "w": 5,
-            "left": "tc2_wall_brick1f_l",
-            "mids": ["tc2_wall_brick1f_mA", "tc2_wall_brick1f_mB", "tc2_wall_brick1f_mA"],
-            "right": "tc2_wall_brick1f_r",
-        },
-        {"part": "tc2_vine_climb_1x2", "x": 11, "y": 10},
-        {"part": "tc_win_leaded_tavern_2w", "x": 12, "y": 10},
-        {"part": "ci_addon_twin_lamp_1w", "x": 14, "y": 10},
-        {"part": "c03_addon_keg_rack_2x1", "x": 14, "y": 11},
+        {"part": "c03_porch_slate_4x3", "x": 6, "y": 7},
+        {"part": "c03_addon_menu_board_1x1", "x": 10, "y": 9},
     ]
     buildings.append({
         "id": "c03_balcony_grand_tavern",
         "name": "2층 발코니 대여관",
         "enName": "Twin-Balcony Grand Guild Tavern",
-        "description": "붉은 길드 배너와 좌우 2층 보행 발코니 테라스, 전정 야외 맥주석과 본관·별관 복수 출입문을 갖춘 초대형 대여관·연회장.",
+        "description": "통일된 청슬레이트 지붕과 좌우 대칭 2층 참나무 발코니, 1층 석조 기단과 중앙 돌출 포치 입구, 전정 야외 맥주석을 갖춘 초대형 길드 대여관.",
         "cat": "town",
         "interior": ["tavern"],
         "tags": [*COMMON_TAGS, "대여관", "발코니여관", "길드주점", "연회장", "grand-tavern", "balcony-inn", "guild-tavern"],
         "width": 16,
-        "height": 12,
+        "height": 10,
         "stamps": b10_stamps,
         "doorEvents": [
             {

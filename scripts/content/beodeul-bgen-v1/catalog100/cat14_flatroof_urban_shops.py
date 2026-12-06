@@ -1398,31 +1398,38 @@ def build_10_urban_flatroof_shops() -> list[dict[str, Any]]:
     #     Crenellated Crimson-Brick Armory Annex (x=6..9, baseline y=6 = 1 tile north!).
     # =========================================================================
     st_10: list[dict[str, Any]] = [
-        # --- Recessed Right Crenellated Crimson-Brick & Granite Armory Wing (x=5..9, visible x=6..9; baseline y=6!) ---
-        {"part": "cf_parapet_crimson_m", "x": 5, "y": 0},
-        {"part": "cf_parapet_crimson_m", "x": 6, "y": 0},
+        # --- Recessed Right Crenellated Crimson-Brick & Granite Armory Wing (x=6..9, 4w; walls tucked at x=5; baseline y=6!) ---
+        # Crenellated 4w flat stone roof deck strictly aligned to x=6..9 (zero overhang into x=5!)
+        {"part": "cf_parapet_crimson_l", "x": 6, "y": 0},
         {"part": "cf_parapet_crimson_m", "x": 7, "y": 0},
         {"part": "cf_parapet_crimson_m", "x": 8, "y": 0},
         {"part": "cf_parapet_crimson_r", "x": 9, "y": 0},
+        *[
+            {"part": ("c21_slab_fort_stone_a", "c21_slab_fort_stone_b")[(cx + cy) % 2], "x": cx, "y": cy}
+            for cy in (1, 2)
+            for cx in range(6, 10)
+        ],
+        {"part": "rd_parapet_west_1x1", "x": 6, "y": 1},
+        {"part": "rd_parapet_east_1x1", "x": 9, "y": 1},
+        {"part": "c21_roof_watch_brazier_1x1", "x": 8, "y": 1},
+        {"part": "rd_parapet_south_sw_1x1", "x": 6, "y": 2},
+        {"part": "rd_parapet_south_m_1x1", "x": 7, "y": 2},
+        {"part": "rd_parapet_south_m_1x1", "x": 8, "y": 2},
+        {"part": "rd_parapet_south_se_1x1", "x": 9, "y": 2},
         {
-            "macro": "wall_span", "x": 5, "y": 2, "w": 5,
+            "macro": "wall_span", "x": 5, "y": 3, "w": 5,
             "left": "cf_wall_crimson_mA",
             "mids": ["cf_wall_crimson_mB", "cf_wall_crimson_mA"],
             "right": "cf_wall_crimson_r",
         },
-        {"part": "cf_win_crimson_2w", "x": 7, "y": 2},
-        {
-            "macro": "band_span", "x": 5, "y": 4, "w": 5,
-            "left": "bg_band_m", "mids": ["bg_band_m"], "right": "bg_band_r",
-        },
+        {"part": "cf_win_crimson_2w", "x": 7, "y": 3},
         {
             "macro": "wall_span", "x": 5, "y": 5, "w": 5,
             "left": "cf_wall_granite_pmA",
             "mids": ["cf_wall_granite_pmB", "cf_wall_granite_pmA"],
             "right": "cf_wall_granite_pr",
         },
-        {"part": "rd_ao_seam_right_1x2", "x": 6, "y": 2},
-        {"part": "rd_ao_seam_right_1x2", "x": 6, "y": 4},
+        {"part": "rd_ao_seam_right_1x2", "x": 6, "y": 3},
         {"part": "rd_ao_seam_right_1x2", "x": 6, "y": 5},
         {"part": "cf_win_granite_2w", "x": 7, "y": 5},
 

@@ -541,46 +541,91 @@
         {
           "part": "rd_parapet_north_nw_1x1",
           "x": 4,
-          "y": 2
+          "y": 1
         },
         {
           "part": "rd_parapet_north_m_1x1",
           "x": 5,
-          "y": 2
+          "y": 1
         },
         {
           "part": "rd_parapet_north_m_1x1",
           "x": 6,
-          "y": 2
+          "y": 1
         },
         {
           "part": "rd_parapet_north_m_1x1",
           "x": 7,
-          "y": 2
+          "y": 1
         },
         {
           "part": "rd_parapet_north_m_1x1",
           "x": 8,
-          "y": 2
+          "y": 1
         },
         {
           "part": "rd_parapet_north_m_1x1",
           "x": 9,
-          "y": 2
+          "y": 1
         },
         {
           "part": "rd_parapet_north_m_1x1",
           "x": 10,
-          "y": 2
+          "y": 1
         },
         {
           "part": "rd_parapet_north_m_1x1",
           "x": 11,
-          "y": 2
+          "y": 1
         },
         {
           "part": "rd_parapet_north_ne_1x1",
           "x": 12,
+          "y": 1
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 11,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 12,
           "y": 2
         },
         {
@@ -629,104 +674,59 @@
           "y": 3
         },
         {
-          "part": "c11_slab_slate_a",
-          "x": 4,
-          "y": 4
-        },
-        {
-          "part": "c11_slab_slate_b",
-          "x": 5,
-          "y": 4
-        },
-        {
-          "part": "c11_slab_slate_a",
-          "x": 6,
-          "y": 4
-        },
-        {
-          "part": "c11_slab_slate_b",
-          "x": 7,
-          "y": 4
-        },
-        {
-          "part": "c11_slab_slate_a",
-          "x": 8,
-          "y": 4
-        },
-        {
-          "part": "c11_slab_slate_b",
-          "x": 9,
-          "y": 4
-        },
-        {
-          "part": "c11_slab_slate_a",
-          "x": 10,
-          "y": 4
-        },
-        {
-          "part": "c11_slab_slate_b",
-          "x": 11,
-          "y": 4
-        },
-        {
-          "part": "c11_slab_slate_a",
-          "x": 12,
-          "y": 4
-        },
-        {
           "part": "rd_parapet_west_1x1",
           "x": 4,
-          "y": 3
+          "y": 2
         },
         {
           "part": "rd_parapet_east_1x1",
           "x": 12,
-          "y": 3
+          "y": 2
         },
         {
           "part": "rd_parapet_south_sw_1x1",
           "x": 4,
-          "y": 4
+          "y": 3
         },
         {
           "part": "rd_parapet_south_m_1x1",
           "x": 5,
-          "y": 4
+          "y": 3
         },
         {
           "part": "rd_parapet_south_m_1x1",
           "x": 6,
-          "y": 4
+          "y": 3
         },
         {
           "part": "rd_parapet_south_m_1x1",
           "x": 7,
-          "y": 4
+          "y": 3
         },
         {
           "part": "rd_parapet_south_m_1x1",
           "x": 8,
-          "y": 4
+          "y": 3
         },
         {
           "part": "rd_parapet_south_m_1x1",
           "x": 9,
-          "y": 4
+          "y": 3
         },
         {
           "part": "rd_parapet_south_m_1x1",
           "x": 10,
-          "y": 4
+          "y": 3
         },
         {
           "part": "rd_parapet_south_m_1x1",
           "x": 11,
-          "y": 4
+          "y": 3
         },
         {
           "part": "rd_parapet_south_se_1x1",
           "x": 12,
-          "y": 4
+          "y": 3
         },
         {
           "part": "c36_dome_astral_orrery_4x3",
@@ -735,13 +735,13 @@
         },
         {
           "part": "c17_roof_orrery_globe_2x2",
-          "x": 9,
-          "y": 2
+          "x": 10,
+          "y": 1
         },
         {
           "macro": "wall_span",
           "x": 4,
-          "y": 5,
+          "y": 4,
           "w": 9,
           "left": "ge_wall_stone_l",
           "mids": [
@@ -751,19 +751,19 @@
           "right": "ge_wall_stone_r"
         },
         {
-          "part": "c36_win_starchart_stained_2w",
+          "part": "rm_win_rose_oculus_2w",
           "x": 6,
-          "y": 5
+          "y": 4
         },
         {
           "part": "c36_win_starchart_stained_2w",
           "x": 10,
-          "y": 5
+          "y": 4
         },
         {
           "macro": "band_span",
           "x": 4,
-          "y": 7,
+          "y": 6,
           "w": 9,
           "left": "ge_band_stone_l",
           "mids": [
@@ -795,6 +795,11 @@
         {
           "part": "rd_ao_seam_right_1x2",
           "x": 9,
+          "y": 6
+        },
+        {
+          "part": "rd_ao_seam_right_1x2",
+          "x": 9,
           "y": 7
         },
         {
@@ -815,6 +820,11 @@
         {
           "part": "ge_portico_canopy_r",
           "x": 8,
+          "y": 6
+        },
+        {
+          "part": "c08_crest_pediment_2x1",
+          "x": 6,
           "y": 6
         },
         {
@@ -883,7 +893,7 @@
           "dy": 10
         }
       ],
-      "dualCells": 51,
+      "dualCells": 60,
       "pixelDiff": 0,
       "preview": "previews/t02_c36_astral_orrery_pavilion.png"
     },

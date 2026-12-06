@@ -1416,55 +1416,55 @@ def build_10_scholarly_flatroof_buildings() -> list[dict[str, Any]]:
     })
 
     # =========================================================================
-    # 10. `c17_stepped_philosopher_tower` — 3단 계단 평지붕 현자의 관측각 (10x11, large)
-    #     Dramatic 3-Tier Ziggurat Stepped Flat Stone Roofs (`10w -> 6w -> 4w`)
-    #     crowned by brass armillary orrery (`c17_roof_orrery_globe_2x2`) & arcane lancets,
-    #     with +1 tile forward projection on the central tier (`y=10` vs flanking `y=9`)!
+    # 10. `c17_stepped_philosopher_tower` — 3단 계단 평지붕 현자의 관측각 (11x11, large)
+    #     Asymmetric 3-Tier Stepped Flat-Roof Observatory (`3w + 4w + 4w = 11w`):
+    #     - Tier 1 (Left 3w Lower Study Terrace, `x=0..2`, roof `y=5..7` 24px deck, baseline `y=9`)
+    #     - Tier 2 (Center-Left 4w Forward Scholarly Hall, `x=3..6`, roof `y=3..5` 24px deck, baseline `y=10`!)
+    #     - Tier 3 (Asymmetric Right 4w Tall Observatory Tower, `x=7..10`, roof `y=1..3` 24px deck + golden orrery, baseline `y=8`!)
     # =========================================================================
     b10_stamps: list[dict[str, Any]] = [
-        # --- Tier 1 (Outer Flanking 10w Recessed Buttress Terraces, `x=0..9, y=5..9`, baseline `y=9`) ---
-        *_flat_parapet_deck(0, 5, 3, 2, stone_tiles, west_parapet=True, east_parapet=False),
-        *_flat_parapet_deck(7, 5, 3, 2, stone_tiles, west_parapet=False, east_parapet=True),
-        *_wall_span(0, 8, 10, "ge_wall_plinth_l", ["ge_wall_plinth_m"], "ge_wall_plinth_r"),
-        {"part": "tw_win_arrow_slit_1w", "x": 0, "y": 8},
-        {"part": "tw_win_arrow_slit_1w", "x": 9, "y": 8},
-        # Vertical AO shadow seams cast by projecting Tier 2 onto recessed Tier 1 wings
-        {"part": "c12_ao_seam_left_1x3", "x": 1, "y": 7},
-        {"part": "rd_ao_seam_right_1x2", "x": 8, "y": 6},
-        {"part": "rd_ao_seam_right_1x2", "x": 8, "y": 8},
+        # --- Tier 1 (Left 3w Recessed Lower Study Terrace, `x=0..2`, tucked at `x=3`; baseline `y=9`) ---
+        *_flat_parapet_deck(0, 5, 4, 2, stone_tiles, west_parapet=True, east_parapet=False),
+        {"part": "c11_roof_hatch_1x1", "x": 1, "y": 6},
+        *_wall_span(0, 8, 4, "ge_wall_plinth_l", ["ge_wall_plinth_m"], "ge_wall_plinth_m"),
+        {"part": "sl_win_balustrade_1w", "x": 1, "y": 8},
+        {"part": "c12_ao_seam_left_1x3", "x": 2, "y": 7},
 
-        # --- Tier 2 (Middle 6w Stepped Hall, `x=2..7, y=4..10`, forward baseline `y=10` = +1 tile south!) ---
-        *_flat_parapet_deck(2, 4, 6, 1, stone_tiles),
-        *_wall_span(2, 6, 6, "ge_wall_stone_l", ["ge_wall_stone_mA", "ge_wall_stone_mB"], "ge_wall_stone_r"),
-        {"part": "rs_win_stained_lancet", "x": 3, "y": 6},
-        {"part": "rs_win_stained_lancet", "x": 5, "y": 6},
-        *_band_span(2, 8, 6, "ge_band_stone_l", ["ge_band_stone_m"], "ge_band_stone_r"),
-        *_wall_span(2, 9, 6, "ge_wall_plinth_l", ["ge_wall_plinth_m"], "ge_wall_plinth_r"),
-        {"part": "sl_win_balustrade_1w", "x": 2, "y": 9},
+        # --- Tier 3 (Asymmetric Right 4w Tall Observatory Tower, `x=7..10`, tucked at `x=6`; baseline `y=8`) ---
+        *_flat_parapet_deck(7, 1, 4, 2, stone_tiles, west_parapet=True, east_parapet=True),
+        {"part": "c17_roof_orrery_globe_2x2", "x": 8, "y": 0},
+        *_wall_span(6, 4, 5, "ge_wall_stone_mA", ["ge_wall_stone_mB", "ge_wall_stone_mA"], "ge_wall_stone_r"),
+        {"part": "c05_win_arcane_stained_2w", "x": 8, "y": 4},
+        *_band_span(6, 6, 5, "ge_band_stone_m", ["ge_band_stone_m"], "ge_band_stone_r"),
+        *_wall_span(6, 7, 5, "ge_wall_plinth_m", ["ge_wall_plinth_m"], "ge_wall_plinth_r"),
+        {"part": "rs_win_stained_lancet", "x": 8, "y": 7},
+        # Continuous vertical contact AO seam cast rightward onto recessed Tier 3 (`x=7, y=4..8`)
+        {"part": "lf_ao_wing_seam_1x3", "x": 7, "y": 4},
+        {"part": "rd_ao_seam_right_1x2", "x": 7, "y": 7},
+
+        # --- Tier 2 (Center-Left 4w Forward Entrance Hall, `x=3..6, y=3..10`; baseline `y=10` = +1 tile south!) ---
+        *_flat_parapet_deck(3, 3, 4, 2, stone_tiles, west_parapet=True, east_parapet=True),
+        {"part": "c11_roof_chimney_flat_1x2", "x": 4, "y": 2},
+        *_wall_span(3, 6, 4, "ge_wall_stone_l", ["ge_wall_stone_mA", "ge_wall_stone_mB"], "ge_wall_stone_r"),
+        {"part": "rs_win_stained_lancet", "x": 4, "y": 6},
+        *_band_span(3, 8, 4, "ge_band_stone_l", ["ge_band_stone_m"], "ge_band_stone_r"),
+        *_wall_span(3, 9, 4, "ge_wall_plinth_l", ["ge_wall_plinth_m"], "ge_wall_plinth_r"),
         {"part": "addon_lantern_lit", "x": 3, "y": 9},
         {"part": "cavity_arch_2x2", "x": 4, "y": 9},
         {"part": "c17_sign_owl_book_1x1", "x": 6, "y": 9},
-        {"part": "sl_win_balustrade_1w", "x": 7, "y": 9},
-
-        # --- Tier 3 (Crowning 4w Philosopher's Sanctum + Gilded Orrery, `x=3..6, y=0..4`) ---
-        *_flat_parapet_deck(3, 1, 4, 1, stone_tiles),
-        {"part": "c17_roof_orrery_globe_2x2", "x": 4, "y": 0},
-        *_wall_span(3, 3, 4, "ge_wall_stone_l", ["ge_wall_stone_mA"], "ge_wall_stone_r"),
-        {"part": "c05_win_arcane_stained_2w", "x": 4, "y": 3},
-        *_band_span(3, 5, 4, "ge_band_stone_l", ["ge_band_stone_m"], "ge_band_stone_r"),
     ]
     buildings.append({
         "id": "c17_stepped_philosopher_tower",
         "name": "3단 계단 평지붕 현자의 관측각",
         "enName": "Three-Tier Stepped Philosopher's Tower",
-        "description": "넓은 석조 기단에서 중간 서고, 최상단 성소까지 3단 계단식 평지붕이 지구라트처럼 솟아오르고 꼭대기 황금 혼천의가 빛나는 현자의 철학·천문 관측각.",
+        "description": "낮은 좌측 열람 테라스와 전방 돌출 중앙 서고, 우측 뒤로 솟은 천문 성소까지 비대칭 3단 계단식 평지붕과 수직 단차 음영이 입체적으로 맞물리고 꼭대기 황금 혼천의가 빛나는 현자의 관측각.",
         "cat": "town",
         "interior": ["study", "library"],
         "tags": _tags(
             "현자의탑", "관측각", "3단평지붕", "지구라트", "철학관", "마법탑", "혼천의",
             "philosopher-tower", "ziggurat", "stepped-tower", "sage-sanctum", "orrery",
         ),
-        "width": 10,
+        "width": 11,
         "height": 11,
         "stamps": b10_stamps,
         "doorEvents": [

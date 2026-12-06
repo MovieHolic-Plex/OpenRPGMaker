@@ -4,7 +4,7 @@
   "title": "마법·연금·약초·학술 10종",
   "newPartsCount": 10,
   "typesCount": 10,
-  "unique2LayerTiles": 585,
+  "unique2LayerTiles": 575,
   "pvErrors": 0,
   "overlapErrors": 0,
   "buildings": [
@@ -921,31 +921,392 @@
       "height": 10,
       "stamps": [
         {
-          "macro": "ridge_span",
-          "x": 0,
-          "y": 1,
-          "w": 12,
-          "left": "rm_roof_l",
-          "mids": [
-            "rm_roof_mA"
-          ],
-          "right": "rm_roof_r"
-        },
-        {
           "macro": "wall_span",
           "x": 0,
           "y": 4,
           "w": 12,
-          "left": "rm_wall_marble2f_l",
+          "left": "ge_wall_stone_l",
           "mids": [
-            "rm_wall_marble2f_mA",
-            "rm_wall_marble2f_mB"
+            "ge_wall_stone_mA",
+            "ge_wall_stone_mB"
           ],
-          "right": "rm_wall_marble2f_r"
+          "right": "ge_wall_stone_r"
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "ge_band_stone_l",
+          "mids": [
+            "ge_band_stone_m"
+          ],
+          "right": "ge_band_stone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "left": "ge_wall_plinth_l",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_r"
+        },
+        {
+          "part": "rd_parapet_north_nw_1x1",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_ne_1x1",
+          "x": 11,
+          "y": 1
+        },
+        {
+          "part": "c19_slab_marble_coffer_1x1",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "c20_slab_marble_a",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "c19_slab_marble_coffer_1x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "c20_slab_marble_a",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "c19_slab_marble_coffer_1x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "c20_slab_marble_a",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "c19_slab_marble_coffer_1x1",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "c20_slab_marble_a",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "c19_slab_marble_coffer_1x1",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "c20_slab_marble_a",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "c19_slab_marble_coffer_1x1",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "c20_slab_marble_a",
+          "x": 11,
+          "y": 2
+        },
+        {
+          "part": "c20_slab_marble_a",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "c19_slab_marble_coffer_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "c20_slab_marble_a",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "c19_slab_marble_coffer_1x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "c20_slab_marble_a",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "c19_slab_marble_coffer_1x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "c20_slab_marble_a",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "c19_slab_marble_coffer_1x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "c20_slab_marble_a",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "c19_slab_marble_coffer_1x1",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "c20_slab_marble_a",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "c19_slab_marble_coffer_1x1",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_west_1x1",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_east_1x1",
+          "x": 11,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_south_sw_1x1",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_se_1x1",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "c11_roof_skylight_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "c11_roof_skylight_2x1",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "c08_addon_marble_balustrade_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "c08_addon_marble_balustrade_2x1",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "sl_crown_royal_dome",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "rm_wall_marble2f_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "rm_wall_marble2f_mA",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "rm_wall_marble2f_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "rm_wall_marble2f_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "rm_wall_marble2f_mA",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "rm_wall_marble2f_mA",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "rm_wall_marble2f_mA",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "rm_wall_marble2f_mA",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "rm_wall_marble2f_mB",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "rm_wall_marble2f_mA",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "rm_wall_marble2f_mA",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "rm_wall_marble2f_r",
+          "x": 11,
+          "y": 4
         },
         {
           "part": "rm_win_pediment_day_2w",
           "x": 1,
+          "y": 4
+        },
+        {
+          "part": "c20_banner_royal_1x2",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "rm_win_rose_oculus_2w",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "c20_banner_royal_1x2",
+          "x": 7,
           "y": 4
         },
         {
@@ -987,58 +1348,74 @@
           "y": 7
         },
         {
+          "part": "c12_ao_seam_left_1x3",
+          "x": 3,
+          "y": 6
+        },
+        {
           "part": "rd_ao_seam_right_1x2",
-          "x": 9,
+          "x": 8,
           "y": 7
         },
         {
-          "part": "cg_rotunda_library_dome_6w",
-          "x": 3,
-          "y": 0
-        },
-        {
-          "part": "cg_gable_valley_6w",
-          "x": 3,
-          "y": 3
-        },
-        {
-          "part": "cg_gable_pediment_6w",
-          "x": 3,
-          "y": 5
-        },
-        {
-          "macro": "wall_span",
-          "x": 3,
-          "y": 7,
-          "w": 6,
-          "left": "rm_wall_marble2f_l",
-          "mids": [
-            "rm_wall_marble2f_mA",
-            "rm_wall_marble2f_mB"
-          ],
-          "right": "rm_wall_marble2f_r"
-        },
-        {
-          "macro": "wall_span",
-          "x": 3,
-          "y": 8,
-          "w": 6,
-          "left": "rm_wall_rustic1f_l",
-          "mids": [
-            "rm_wall_rustic1f_mA",
-            "rm_wall_rustic1f_mB"
-          ],
-          "right": "rm_wall_rustic1f_r"
-        },
-        {
-          "part": "rs_col_paladin_pier",
+          "part": "c17_addon_marble_statue_1x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "rs_col_paladin_pier",
+          "part": "c17_addon_marble_statue_1x2",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "ge_portico_canopy_l",
           "x": 4,
-          "y": 7
+          "y": 6
+        },
+        {
+          "part": "ge_portico_canopy_m",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "ge_portico_canopy_m",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "ge_portico_canopy_r",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "c08_crest_pediment_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "ge_portico_recess_1x2",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "ge_portico_recess_1x2",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "ge_portico_recess_1x2",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "ge_portico_recess_1x2",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "ge_portico_col_1x2",
+          "x": 4,
+          "y": 8
         },
         {
           "part": "cavity_arch_2x2",
@@ -1046,14 +1423,9 @@
           "y": 8
         },
         {
-          "part": "rs_col_paladin_pier",
+          "part": "ge_portico_col_1x2",
           "x": 7,
-          "y": 7
-        },
-        {
-          "part": "rs_col_paladin_pier",
-          "x": 8,
-          "y": 7
+          "y": 8
         }
       ],
       "doorEvents": [
@@ -1085,7 +1457,7 @@
           "dy": 10
         }
       ],
-      "dualCells": 44,
+      "dualCells": 71,
       "pixelDiff": 0,
       "preview": "previews/t07_c05_marble_city_library.png"
     },

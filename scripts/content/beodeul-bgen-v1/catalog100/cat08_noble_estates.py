@@ -1306,80 +1306,64 @@ def build_10_noble_estates() -> list[dict[str, Any]]:
     # -------------------------------------------------------------------------
     # 7. `c08_lshape_stone_terrace` — L자 석조 옥상테라스 저택 (11x10 = 110 -> large)
     # -------------------------------------------------------------------------
+    st_07_cobble = ["rd_cobble_deck_mA", "rd_cobble_deck_mC", "rd_cobble_deck_mB", "rd_cobble_deck_mD"]
     st_07: list[dict[str, Any]] = [
-        # West 3/4 sloped hip skirt + 5x3 walkable cobblestone rooftop deck (x=0..6, y=3..7)
-        {"part": "rd_deck_west_hip_1x5", "x": 0, "y": 3},
-        {"part": "rd_parapet_north_nw_1x1", "x": 1, "y": 3},
-        {"part": "rd_parapet_north_m_1x1", "x": 2, "y": 3},
-        {"part": "rd_parapet_north_m_1x1", "x": 3, "y": 3},
-        {"part": "rd_parapet_north_m_1x1", "x": 4, "y": 3},
-        {"part": "rd_parapet_north_ne_1x1", "x": 5, "y": 3},
-        # 5x3 cobblestone deck cells (x=1..5, y=4..6)
-        {"part": "rd_cobble_deck_mA", "x": 1, "y": 4},
-        {"part": "rd_cobble_deck_mC", "x": 2, "y": 4},
-        {"part": "rd_cobble_deck_mB", "x": 3, "y": 4},
-        {"part": "rd_cobble_deck_mD", "x": 4, "y": 4},
-        {"part": "rd_cobble_deck_mA", "x": 5, "y": 4},
-        {"part": "rd_cobble_deck_mD", "x": 1, "y": 5},
-        {"part": "rd_cobble_deck_mB", "x": 2, "y": 5},
-        {"part": "rd_cobble_deck_mA", "x": 3, "y": 5},
-        {"part": "rd_cobble_deck_mC", "x": 4, "y": 5},
-        {"part": "rd_cobble_deck_mD", "x": 5, "y": 5},
-        {"part": "rd_cobble_deck_mB", "x": 1, "y": 6},
-        {"part": "rd_cobble_deck_mA", "x": 2, "y": 6},
-        {"part": "rd_cobble_deck_mC", "x": 3, "y": 6},
-        {"part": "rd_cobble_deck_mB", "x": 4, "y": 6},
-        {"part": "rd_cobble_deck_mA", "x": 5, "y": 6},
-        # Upper stone parapet walls + decorative marble balustrade planter
-        {"part": "rd_parapet_west_1x1", "x": 1, "y": 4},
-        {"part": "rd_parapet_west_1x1", "x": 1, "y": 5},
-        {"part": "rd_parapet_east_1x1", "x": 5, "y": 4},
-        {"part": "rd_parapet_east_1x1", "x": 5, "y": 5},
-        {"part": "rd_parapet_south_sw_1x1", "x": 1, "y": 6},
-        {"part": "rd_parapet_south_m_1x1", "x": 2, "y": 6},
-        {"part": "rd_parapet_south_m_1x1", "x": 3, "y": 6},
-        {"part": "rd_parapet_south_m_1x1", "x": 4, "y": 6},
-        {"part": "rd_parapet_south_se_1x1", "x": 5, "y": 6},
-        {"part": "c08_addon_marble_balustrade_2x1", "x": 2, "y": 6},
-        {"part": "c08_addon_topiary_urn_1x2", "x": 4, "y": 3},
-        # Lower front roof eave skirt + crest over doorway
-        {"part": "rd_skirt_eave_mA", "x": 1, "y": 7},
-        {"part": "rd_skirt_eave_mB", "x": 2, "y": 7},
-        {"part": "rd_skirt_eave_mA", "x": 3, "y": 7},
-        {"part": "rd_skirt_eave_mB", "x": 4, "y": 7},
-        {"part": "rd_skirt_eave_mA", "x": 5, "y": 7},
-        {"part": "rd_skirt_eave_r", "x": 6, "y": 7},
+        # --- Right 5w Taller 2-Story Dressed-Ashlar Main Manor Hall (`x=6..10, y=0..8`, recessed baseline `y=8`!) ---
+        # Hipped blue-slate roof strictly at `y=0..2` ABOVE the left terrace (`y=3..6`) -> ZERO roof/terrace collision!
+        {"part": "sl_roof_hip_l", "x": 6, "y": 0},
+        {"part": "sl_roof_hip_mA", "x": 8, "y": 0},
+        {"part": "sl_roof_hip_r", "x": 9, "y": 0},
+        {"part": "ge_dormer_1x2", "x": 7, "y": 1},
+        {"part": "dw_chimney_limestone_1x2", "x": 9, "y": 0},
+        # Upper sculpted ashlar frieze (`y=3`) + 2F dressed ashlar salon (`y=4..5`) + cornice (`y=6`) + 1F plinth (`y=7..8`)
+        *_band_1w(6, 3, 5, "ge_band_stone_l", ["ge_band_stone_m"], "ge_band_stone_r"),
+        *_span_1w(6, 4, 5, "ge_wall_stone_l", ["ge_wall_stone_mA", "ge_wall_stone_mB"], "ge_wall_stone_r"),
+        {"part": "c08_win_french_balcony_2w", "x": 7, "y": 4},
+        {"part": "sl_win_balustrade_1w", "x": 9, "y": 4},
+        *_band_1w(6, 6, 5, "ge_band_stone_l", ["ge_band_stone_m"], "ge_band_stone_r"),
+        *_span_1w(6, 7, 5, "ge_wall_plinth_l", ["ge_wall_plinth_m"], "ge_wall_plinth_r"),
+        {"part": "sl_win_ashlar_lit_2w", "x": 8, "y": 7},
+        # Paved SE L-corner garden forecourt (`x=6..10, y=9`) with carved marble balustrade & corner topiary urns
+        {"part": "tc2_courtyard_floor_mA", "x": 6, "y": 9},
+        {"part": "tc2_courtyard_floor_mB", "x": 7, "y": 9},
+        {"part": "tc2_courtyard_floor_mA", "x": 8, "y": 9},
+        {"part": "tc2_courtyard_floor_mB", "x": 9, "y": 9},
+        {"part": "tc2_courtyard_floor_mA", "x": 10, "y": 9},
+        {"part": "c08_addon_topiary_urn_1x2", "x": 6, "y": 8},
+        {"part": "c08_addon_marble_balustrade_2x1", "x": 8, "y": 9},
+        {"part": "c08_addon_topiary_urn_1x2", "x": 10, "y": 8},
+
+        # --- Left 6w Forward-Projecting Stone-Balustrade Rooftop Terrace Wing (`x=0..5, y=3..9`, baseline `y=9`!) ---
+        # Consistent vertical structural split at `x=6` across ALL upper & lower floors!
+        {"part": "rd_parapet_north_nw_1x1", "x": 0, "y": 3},
+        *[{"part": "rd_parapet_north_m_1x1", "x": cx, "y": 3} for cx in range(1, 6)],
+        *[
+            {"part": st_07_cobble[(cx * 3 + cy) % 4], "x": cx, "y": cy}
+            for cy in (4, 5, 6)
+            for cx in range(6)
+        ],
+        {"part": "rd_parapet_west_1x1", "x": 0, "y": 4},
+        {"part": "rd_parapet_west_1x1", "x": 0, "y": 5},
+        {"part": "rd_parapet_south_sw_1x1", "x": 0, "y": 6},
+        *[{"part": "rd_parapet_south_m_1x1", "x": cx, "y": 6} for cx in range(1, 6)],
+        # Marble balustrade flowerboxes, shade pergola, topiary urn & stair access hatch on the 39px-deep deck!
+        {"part": "c12_roof_pergola_2x2", "x": 1, "y": 4},
+        {"part": "c08_addon_topiary_urn_1x2", "x": 3, "y": 3},
+        {"part": "c11_roof_hatch_1x1", "x": 4, "y": 4},
+        {"part": "c08_addon_marble_balustrade_2x1", "x": 1, "y": 6},
+        {"part": "c08_addon_marble_balustrade_2x1", "x": 3, "y": 6},
+        # Classical carved stone cornice eave (`x=0..5, y=7` — zero pitched roof tiles beneath terrace!) + crest
+        *[{"part": "c20_marble_eave_1x1", "x": cx, "y": 7} for cx in range(6)],
         {"part": "c08_crest_pediment_2x1", "x": 3, "y": 7},
-
-        # Elevated 2F terracotta-gable penthouse on Right Wing (x=6..9, y=0..5) + East Hip (x=10, y=3..6)
-        {"part": "c08_chimney_noble_pair_2x2", "x": 7, "y": 0},
-        {"part": "rd_gable_cap_4x2", "x": 6, "y": 1},
-        {"part": "rd_penthouse_back_l_1x1", "x": 6, "y": 4},
-        {"part": "rd_penthouse_back_r_1x1", "x": 9, "y": 4},
-        {"part": "tc_gable_front_4w", "x": 6, "y": 3},
-        {"part": "rd_penthouse_wall_4x1", "x": 6, "y": 5},
-        {"part": "rd_wing_east_hip_1x4", "x": 10, "y": 3},
-        {"part": "rd_l_valley_step_1x1", "x": 6, "y": 6},
-        {"part": "rd_skirt_eave_mA", "x": 7, "y": 6},
-        {"part": "rd_skirt_eave_mB", "x": 8, "y": 6},
-        {"part": "rd_skirt_eave_mA", "x": 9, "y": 6},
-
-        # Forward Left-Wing 1F dressed ashlar wall (x=0..6, y=8..9, grounded at y=9)
-        *_span_1w(0, 8, 7, "ge_wall_plinth_l", ["ge_wall_plinth_m"], "ge_wall_plinth_r"),
+        # Forward 1F dressed ashlar wall (`x=0..5, y=8..9`, exact `x=6` split!)
+        *_span_1w(0, 8, 6, "ge_wall_plinth_l", ["ge_wall_plinth_m"], "ge_wall_plinth_r"),
         {"part": "c08_win_french_balcony_2w", "x": 1, "y": 8},
         {"part": "cavity_arch_2x2", "x": 3, "y": 8},
         {"part": "addon_lantern_lit", "x": 5, "y": 8},
-        {"part": "c08_addon_topiary_urn_1x2", "x": 6, "y": 8},
 
-        # Recessed Right-Wing 1F dressed ashlar wall (x=7..10, y=7..8 — L-footprint!) + garden balustrade
-        *_span_1w(7, 7, 4, "ge_wall_plinth_m", ["ge_wall_plinth_m"], "ge_wall_plinth_r"),
-        {"part": "rd_ao_seam_right_1x2", "x": 7, "y": 7},
-        {"part": "sl_win_ashlar_lit_2w", "x": 8, "y": 7},
-        {"part": "tc2_courtyard_floor_mA", "x": 7, "y": 9},
-        {"part": "tc2_courtyard_floor_mB", "x": 8, "y": 9},
-        {"part": "tc2_courtyard_floor_mA", "x": 9, "y": 9},
-        {"part": "tc2_courtyard_floor_mB", "x": 10, "y": 9},
-        {"part": "c08_addon_marble_balustrade_2x1", "x": 8, "y": 9},
+        # Continuous vertical AO shadow seam separating the `x=0..5` terrace wing and `x=6..10` main hall (`y=4..8`)!
+        {"part": "c12_ao_seam_left_1x3", "x": 5, "y": 4},
+        {"part": "rd_ao_seam_right_1x2", "x": 6, "y": 7},
     ]
     buildings.append({
         "id": "c08_lshape_stone_terrace",

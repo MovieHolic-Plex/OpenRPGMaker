@@ -934,18 +934,19 @@ def build_10_wizard_arcane_buildings() -> list[dict[str, Any]]:
         {"part": "c12_ao_seam_left_1x3", "x": 3, "y": 5},
 
         # Middle Stepped Limestone & Indigo-Slate Dome Hall (`x=4..12, y=0..8`, baseline `y=8`)
-        *_flat_parapet_deck(4, 2, 9, 2, slate_tiles),
+        *_flat_parapet_deck(4, 1, 9, 2, slate_tiles),
         {"part": "c36_dome_astral_orrery_4x3", "x": 5, "y": 0},
-        {"part": "c17_roof_orrery_globe_2x2", "x": 9, "y": 2},
-        *_wall_span(4, 5, 9, "ge_wall_stone_l", ["ge_wall_stone_mA", "ge_wall_stone_mB"], "ge_wall_stone_r"),
-        {"part": "c36_win_starchart_stained_2w", "x": 6, "y": 5},
-        {"part": "c36_win_starchart_stained_2w", "x": 10, "y": 5},
-        *_band_span(4, 7, 9, "ge_band_stone_l", ["ge_band_stone_m"], "ge_band_stone_r"),
+        {"part": "c17_roof_orrery_globe_2x2", "x": 10, "y": 1},
+        *_wall_span(4, 4, 9, "ge_wall_stone_l", ["ge_wall_stone_mA", "ge_wall_stone_mB"], "ge_wall_stone_r"),
+        {"part": "rm_win_rose_oculus_2w", "x": 6, "y": 4},
+        {"part": "c36_win_starchart_stained_2w", "x": 10, "y": 4},
+        *_band_span(4, 6, 9, "ge_band_stone_l", ["ge_band_stone_m"], "ge_band_stone_r"),
         *_wall_span(4, 7, 9, "ge_wall_plinth_l", ["ge_wall_plinth_m"], "ge_wall_plinth_r"),
         {"part": "c36_win_starchart_stained_2w", "x": 10, "y": 7},
 
         # AO shadow seams framing the +1 tile forward projecting entrance pavilion (`x=5..8`)
         {"part": "c12_ao_seam_left_1x3", "x": 4, "y": 6},
+        {"part": "rd_ao_seam_right_1x2", "x": 9, "y": 6},
         {"part": "rd_ao_seam_right_1x2", "x": 9, "y": 7},
 
         # Forward +1 Tile Projecting Astral Portico (`x=5..8, y=6..9`, baseline `y=9`!)
@@ -953,6 +954,7 @@ def build_10_wizard_arcane_buildings() -> list[dict[str, Any]]:
         {"part": "ge_portico_canopy_m", "x": 6, "y": 6},
         {"part": "ge_portico_canopy_m", "x": 7, "y": 6},
         {"part": "ge_portico_canopy_r", "x": 8, "y": 6},
+        {"part": "c08_crest_pediment_2x1", "x": 6, "y": 6},
         *_wall_span(5, 8, 4, "ge_wall_plinth_l", ["ge_wall_plinth_m"], "ge_wall_plinth_r"),
         {"part": "rs_col_paladin_pier", "x": 5, "y": 7},
         {"part": "c36_addon_rune_lintel_2x1", "x": 6, "y": 7},

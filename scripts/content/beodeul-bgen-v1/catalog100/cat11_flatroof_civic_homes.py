@@ -538,11 +538,22 @@ def build_5_flatroof_buildings() -> list[dict[str, Any]]:
     # =========================================================================
     # 2. `c11_flatroof_brick_atelier` — 적벽돌 평지붕 장인 공방 (11x9, cat="town")
     # Forward Left 7w Brick+Standing-Seam Slate Flat Studio (x=0..6, baseline y=8)
-    # + Recessed Right 4w Crow-Stepped Brick Gable Annex (x=7..10, baseline y=7)
+    # + Recessed Right 4w Stepped Flat-Roof Brick Annex (x=7..10, baseline y=7)
     # =========================================================================
     b2_stamps: list[dict[str, Any]] = [
-        # --- Recessed Right 4w Stepped-Gable Brick Annex (x=7..10, y=0..7; tucked at x=6) ---
-        {"part": "bg_stepped_gable_4w", "x": 7, "y": 0},
+        # --- Recessed Right 4w 2-Story Flat-Roof Brick Annex (x=7..10, y=0..7; tucked at x=6) ---
+        *_flat_parapet_deck(7, 0, 4, 3, ("c11_slab_slate_a", "c11_slab_slate_b")),
+        {"part": "c11_roof_chimney_flat_1x2", "x": 9, "y": 0},
+        # Solid stone backing behind 2px `bg_*` outer quoin margins so 0px edge gap
+        {
+            "macro": "wall_span",
+            "x": 6,
+            "y": 3,
+            "w": 5,
+            "left": "ge_wall_stone_mA",
+            "mids": ["ge_wall_stone_mB", "ge_wall_stone_mA"],
+            "right": "ge_wall_stone_r",
+        },
         {
             "macro": "wall_span",
             "x": 6,
@@ -558,9 +569,27 @@ def build_5_flatroof_buildings() -> list[dict[str, Any]]:
             "x": 6,
             "y": 5,
             "w": 5,
+            "left": "ge_band_stone_m",
+            "mids": ["ge_band_stone_m"],
+            "right": "ge_band_stone_r",
+        },
+        {
+            "macro": "band_span",
+            "x": 6,
+            "y": 5,
+            "w": 5,
             "left": "bg_band_m",
             "mids": ["bg_band_m"],
             "right": "bg_band_r",
+        },
+        {
+            "macro": "wall_span",
+            "x": 6,
+            "y": 6,
+            "w": 5,
+            "left": "ge_wall_plinth_m",
+            "mids": ["ge_wall_plinth_m"],
+            "right": "ge_wall_plinth_r",
         },
         {
             "macro": "wall_span",
@@ -587,6 +616,15 @@ def build_5_flatroof_buildings() -> list[dict[str, Any]]:
             "x": 0,
             "y": 7,
             "w": 7,
+            "left": "ge_wall_plinth_l",
+            "mids": ["ge_wall_plinth_m"],
+            "right": "ge_wall_plinth_r",
+        },
+        {
+            "macro": "wall_span",
+            "x": 0,
+            "y": 7,
+            "w": 7,
             "left": "bg_wall_brick2f_l",
             "mids": ["bg_wall_brick2f_mA", "bg_wall_brick2f_mB"],
             "right": "bg_wall_brick2f_r",
@@ -600,7 +638,7 @@ def build_5_flatroof_buildings() -> list[dict[str, Any]]:
         "id": "c11_flatroof_brick_atelier",
         "name": "적벽돌 평지붕 장인 공방",
         "enName": "Flat-Roof Brick Artisan Atelier",
-        "description": "돌출 이음 납·슬레이트 평지붕과 유리 채광창·벽돌 굴뚝을 갖춘 전면 작업실 옆에 계단식 박공 적벽돌 별채가 한 칸 뒤로 맞물린 장인 공방.",
+        "description": "돌출 이음 납·슬레이트 평지붕과 유리 채광창·벽돌 굴뚝을 갖춘 전면 작업실 옆에 석조 파라펫 평지붕 2층 적벽돌 별채가 한 칸 뒤로 맞물린 장인 공방.",
         "cat": "town",
         "interior": ["shop", "workshop"],
         "tags": [

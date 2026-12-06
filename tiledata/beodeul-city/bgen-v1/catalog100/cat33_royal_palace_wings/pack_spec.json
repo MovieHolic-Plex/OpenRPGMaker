@@ -4,7 +4,7 @@
   "title": "왕궁 익랑·연회장·근위청·황실온실 10종",
   "newPartsCount": 8,
   "typesCount": 10,
-  "unique2LayerTiles": 424,
+  "unique2LayerTiles": 408,
   "pvErrors": 0,
   "overlapErrors": 0,
   "buildings": [
@@ -1739,7 +1739,7 @@
       "id": "c33_royal_guard_chancery",
       "name": "왕실 근위대 청사",
       "enName": "Royal Guard Chancery & Keep",
-      "description": "전방으로 1칸 돌출된 원통형 왕실 파수 망루와 2단 단차 석회암 병영·무기고 날개가 맞물리고, 금장 진홍 배너와 근위대 창검 거치대·화로가 도열한 왕실 근위대 청사.",
+      "description": "전방으로 1칸 돌출된 사각 다듬돌 성가퀴 왕실 파수 망루와 2단 단차 석회암 병영·무기고 날개가 맞물리고, 금장 진홍 배너와 근위대 창검 거치대·화로가 도열한 왕실 근위대 청사.",
       "cat": "castle",
       "interior": [
         "barracks",
@@ -1786,7 +1786,7 @@
         {
           "part": "bg_wall_slate1f_mA",
           "x": 8,
-          "y": 3
+          "y": 4
         },
         {
           "part": "bg_wall_slate1f_mA",
@@ -1937,68 +1937,28 @@
         },
         {
           "part": "rd_parapet_north_m_1x1",
-          "x": 3,
-          "y": 0
-        },
-        {
-          "part": "rd_parapet_north_m_1x1",
           "x": 4,
-          "y": 0
+          "y": 1
         },
         {
           "part": "rd_parapet_north_m_1x1",
           "x": 5,
-          "y": 0
+          "y": 1
         },
         {
           "part": "rd_parapet_north_m_1x1",
           "x": 6,
-          "y": 0
+          "y": 1
         },
         {
           "part": "rd_parapet_north_m_1x1",
           "x": 7,
-          "y": 0
+          "y": 1
         },
         {
           "part": "rd_parapet_north_ne_1x1",
           "x": 8,
-          "y": 0
-        },
-        {
-          "part": "c11_slab_slate_a",
-          "x": 3,
           "y": 1
-        },
-        {
-          "part": "c11_slab_slate_b",
-          "x": 4,
-          "y": 1
-        },
-        {
-          "part": "c11_slab_slate_a",
-          "x": 5,
-          "y": 1
-        },
-        {
-          "part": "c11_slab_slate_b",
-          "x": 6,
-          "y": 1
-        },
-        {
-          "part": "c11_slab_slate_a",
-          "x": 7,
-          "y": 1
-        },
-        {
-          "part": "c11_slab_slate_b",
-          "x": 8,
-          "y": 1
-        },
-        {
-          "part": "c11_slab_slate_b",
-          "x": 3,
-          "y": 2
         },
         {
           "part": "c11_slab_slate_a",
@@ -2024,87 +1984,72 @@
           "part": "c11_slab_slate_a",
           "x": 8,
           "y": 2
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 8,
+          "y": 3
         },
         {
           "part": "rd_parapet_east_1x1",
           "x": 8,
-          "y": 1
-        },
-        {
-          "part": "rd_parapet_south_m_1x1",
-          "x": 3,
           "y": 2
         },
         {
           "part": "rd_parapet_south_m_1x1",
           "x": 4,
-          "y": 2
+          "y": 3
         },
         {
           "part": "rd_parapet_south_m_1x1",
           "x": 5,
-          "y": 2
+          "y": 3
         },
         {
           "part": "rd_parapet_south_m_1x1",
           "x": 6,
-          "y": 2
+          "y": 3
         },
         {
           "part": "rd_parapet_south_m_1x1",
           "x": 7,
-          "y": 2
+          "y": 3
         },
         {
           "part": "rd_parapet_south_se_1x1",
           "x": 8,
-          "y": 2
-        },
-        {
-          "part": "c21_roof_flagpole_1x2",
-          "x": 5,
-          "y": 0
+          "y": 3
         },
         {
           "part": "c11_roof_skylight_2x1",
           "x": 6,
-          "y": 1
-        },
-        {
-          "part": "c11_slate_eave_mA",
-          "x": 3,
-          "y": 3
-        },
-        {
-          "part": "c11_slate_eave_mB",
-          "x": 4,
-          "y": 3
-        },
-        {
-          "part": "c11_slate_eave_mA",
-          "x": 5,
-          "y": 3
-        },
-        {
-          "part": "c11_slate_eave_mB",
-          "x": 6,
-          "y": 3
-        },
-        {
-          "part": "c11_slate_eave_mA",
-          "x": 7,
-          "y": 3
-        },
-        {
-          "part": "c11_slate_eave_r",
-          "x": 8,
-          "y": 3
+          "y": 2
         },
         {
           "macro": "wall_span",
-          "x": 3,
+          "x": 4,
           "y": 4,
-          "w": 6,
+          "w": 5,
           "left": "sl_wall_ashlar_mA",
           "mids": [
             "sl_wall_ashlar_mB",
@@ -2129,9 +2074,9 @@
         },
         {
           "macro": "band_span",
-          "x": 3,
+          "x": 4,
           "y": 6,
-          "w": 6,
+          "w": 5,
           "left": "sl_band_cornice_m",
           "mids": [
             "sl_band_cornice_m"
@@ -2145,9 +2090,9 @@
         },
         {
           "macro": "wall_span",
-          "x": 3,
+          "x": 4,
           "y": 7,
-          "w": 6,
+          "w": 5,
           "left": "sl_wall_plinth_m",
           "mids": [
             "sl_wall_plinth_m"
@@ -2240,34 +2185,209 @@
           "y": 9
         },
         {
-          "part": "ao_seam_right_1x6",
+          "part": "rd_ao_seam_right_1x2",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "rd_ao_seam_right_1x2",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "rd_ao_seam_right_1x2",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "rd_ao_seam_right_1x2",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "left": "cf_parapet_granite_l",
+          "mids": [
+            "cf_parapet_granite_m"
+          ],
+          "right": "cf_parapet_granite_r"
+        },
+        {
+          "part": "c21_slab_fort_stone_b",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "c21_slab_fort_stone_a",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "c21_slab_fort_stone_b",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "c21_slab_fort_stone_a",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "c21_slab_fort_stone_a",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "c21_slab_fort_stone_b",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "c21_slab_fort_stone_a",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "c21_slab_fort_stone_b",
           "x": 3,
           "y": 2
         },
         {
-          "part": "ao_seam_right_1x6",
+          "part": "rd_parapet_west_1x1",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_east_1x1",
           "x": 3,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_south_sw_1x1",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_south_se_1x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "c21_roof_watch_brazier_1x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "c21_roof_flagpole_1x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "cf_wall_granite_l",
+          "mids": [
+            "cf_wall_granite_mA",
+            "cf_wall_granite_mB"
+          ],
+          "right": "cf_wall_granite_r"
+        },
+        {
+          "part": "c34_machicolation_corbel_2x1",
+          "x": 0,
           "y": 3
         },
         {
-          "part": "sl_tower_base_cylinder_slit_4x3",
-          "x": 0,
-          "y": 7
+          "part": "c34_machicolation_corbel_2x1",
+          "x": 2,
+          "y": 3
         },
         {
-          "part": "sl_wall_cylinder_shutter_4w",
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "cf_wall_granite_l",
+          "mids": [
+            "cf_wall_granite_mA",
+            "cf_wall_granite_mB"
+          ],
+          "right": "cf_wall_granite_r"
+        },
+        {
+          "part": "c34_win_bastion_slits_2x2",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "cf_wall_granite_l",
+          "mids": [
+            "cf_wall_granite_mA",
+            "cf_wall_granite_mB"
+          ],
+          "right": "cf_wall_granite_r"
+        },
+        {
+          "part": "c20_banner_royal_1x2",
           "x": 0,
           "y": 5
         },
         {
-          "part": "sl_wall_cylinder_lancet_4w",
-          "x": 0,
-          "y": 3
+          "part": "c20_banner_royal_1x2",
+          "x": 3,
+          "y": 5
         },
         {
-          "part": "sl_tower_open_battlement",
+          "macro": "band_span",
           "x": 0,
-          "y": 0
+          "y": 7,
+          "w": 4,
+          "left": "ge_band_stone_l",
+          "mids": [
+            "ge_band_stone_m"
+          ],
+          "right": "ge_band_stone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "cf_wall_granite_pl",
+          "mids": [
+            "cf_wall_granite_pmA",
+            "cf_wall_granite_pmB"
+          ],
+          "right": "cf_wall_granite_pr"
+        },
+        {
+          "part": "tw_win_arrow_slit_1w",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "tw_win_arrow_slit_1w",
+          "x": 2,
+          "y": 8
         }
       ],
       "doorEvents": [
@@ -2299,7 +2419,7 @@
           "dy": 9
         }
       ],
-      "dualCells": 55,
+      "dualCells": 73,
       "pixelDiff": 0,
       "preview": "previews/t03_c33_royal_guard_chancery.png"
     },

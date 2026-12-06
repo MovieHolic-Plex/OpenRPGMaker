@@ -4,7 +4,7 @@
   "title": "귀족 저택·별장·대저택 10종",
   "newPartsCount": 8,
   "typesCount": 10,
-  "unique2LayerTiles": 523,
+  "unique2LayerTiles": 494,
   "pvErrors": 0,
   "overlapErrors": 0,
   "buildings": [
@@ -2009,12 +2009,137 @@
       "height": 10,
       "stamps": [
         {
-          "part": "rd_deck_west_hip_1x5",
+          "part": "sl_roof_hip_l",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "sl_roof_hip_r",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "part": "ge_dormer_1x2",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "dw_chimney_limestone_1x2",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "macro": "band_span",
+          "x": 6,
+          "y": 3,
+          "w": 5,
+          "left": "ge_band_stone_l",
+          "mids": [
+            "ge_band_stone_m"
+          ],
+          "right": "ge_band_stone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 5,
+          "left": "ge_wall_stone_l",
+          "mids": [
+            "ge_wall_stone_mA",
+            "ge_wall_stone_mB"
+          ],
+          "right": "ge_wall_stone_r"
+        },
+        {
+          "part": "c08_win_french_balcony_2w",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "sl_win_balustrade_1w",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "macro": "band_span",
+          "x": 6,
+          "y": 6,
+          "w": 5,
+          "left": "ge_band_stone_l",
+          "mids": [
+            "ge_band_stone_m"
+          ],
+          "right": "ge_band_stone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 5,
+          "left": "ge_wall_plinth_l",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_r"
+        },
+        {
+          "part": "sl_win_ashlar_lit_2w",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "c08_addon_topiary_urn_1x2",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "c08_addon_marble_balustrade_2x1",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "c08_addon_topiary_urn_1x2",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "rd_parapet_north_nw_1x1",
           "x": 0,
           "y": 3
         },
         {
-          "part": "rd_parapet_north_nw_1x1",
+          "part": "rd_parapet_north_m_1x1",
           "x": 1,
           "y": 3
         },
@@ -2034,62 +2159,77 @@
           "y": 3
         },
         {
-          "part": "rd_parapet_north_ne_1x1",
+          "part": "rd_parapet_north_m_1x1",
           "x": 5,
           "y": 3
         },
         {
           "part": "rd_cobble_deck_mA",
-          "x": 1,
-          "y": 4
-        },
-        {
-          "part": "rd_cobble_deck_mC",
-          "x": 2,
-          "y": 4
-        },
-        {
-          "part": "rd_cobble_deck_mB",
-          "x": 3,
-          "y": 4
-        },
-        {
-          "part": "rd_cobble_deck_mD",
-          "x": 4,
-          "y": 4
-        },
-        {
-          "part": "rd_cobble_deck_mA",
-          "x": 5,
+          "x": 0,
           "y": 4
         },
         {
           "part": "rd_cobble_deck_mD",
           "x": 1,
-          "y": 5
+          "y": 4
         },
         {
           "part": "rd_cobble_deck_mB",
           "x": 2,
-          "y": 5
-        },
-        {
-          "part": "rd_cobble_deck_mA",
-          "x": 3,
-          "y": 5
+          "y": 4
         },
         {
           "part": "rd_cobble_deck_mC",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "rd_cobble_deck_mA",
           "x": 4,
-          "y": 5
+          "y": 4
         },
         {
           "part": "rd_cobble_deck_mD",
           "x": 5,
+          "y": 4
+        },
+        {
+          "part": "rd_cobble_deck_mC",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "rd_cobble_deck_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "rd_cobble_deck_mD",
+          "x": 2,
           "y": 5
         },
         {
           "part": "rd_cobble_deck_mB",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "rd_cobble_deck_mC",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "rd_cobble_deck_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "rd_cobble_deck_mB",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "rd_cobble_deck_mC",
           "x": 1,
           "y": 6
         },
@@ -2099,7 +2239,7 @@
           "y": 6
         },
         {
-          "part": "rd_cobble_deck_mC",
+          "part": "rd_cobble_deck_mD",
           "x": 3,
           "y": 6
         },
@@ -2109,32 +2249,27 @@
           "y": 6
         },
         {
-          "part": "rd_cobble_deck_mA",
+          "part": "rd_cobble_deck_mC",
           "x": 5,
           "y": 6
         },
         {
           "part": "rd_parapet_west_1x1",
-          "x": 1,
+          "x": 0,
           "y": 4
         },
         {
           "part": "rd_parapet_west_1x1",
-          "x": 1,
-          "y": 5
-        },
-        {
-          "part": "rd_parapet_east_1x1",
-          "x": 5,
-          "y": 4
-        },
-        {
-          "part": "rd_parapet_east_1x1",
-          "x": 5,
+          "x": 0,
           "y": 5
         },
         {
           "part": "rd_parapet_south_sw_1x1",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
           "x": 1,
           "y": 6
         },
@@ -2154,48 +2289,63 @@
           "y": 6
         },
         {
-          "part": "rd_parapet_south_se_1x1",
+          "part": "rd_parapet_south_m_1x1",
           "x": 5,
+          "y": 6
+        },
+        {
+          "part": "c12_roof_pergola_2x2",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "c08_addon_topiary_urn_1x2",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "c11_roof_hatch_1x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "c08_addon_marble_balustrade_2x1",
+          "x": 1,
           "y": 6
         },
         {
           "part": "c08_addon_marble_balustrade_2x1",
-          "x": 2,
+          "x": 3,
           "y": 6
         },
         {
-          "part": "c08_addon_topiary_urn_1x2",
-          "x": 4,
-          "y": 3
+          "part": "c20_marble_eave_1x1",
+          "x": 0,
+          "y": 7
         },
         {
-          "part": "rd_skirt_eave_mA",
+          "part": "c20_marble_eave_1x1",
           "x": 1,
           "y": 7
         },
         {
-          "part": "rd_skirt_eave_mB",
+          "part": "c20_marble_eave_1x1",
           "x": 2,
           "y": 7
         },
         {
-          "part": "rd_skirt_eave_mA",
+          "part": "c20_marble_eave_1x1",
           "x": 3,
           "y": 7
         },
         {
-          "part": "rd_skirt_eave_mB",
+          "part": "c20_marble_eave_1x1",
           "x": 4,
           "y": 7
         },
         {
-          "part": "rd_skirt_eave_mA",
+          "part": "c20_marble_eave_1x1",
           "x": 5,
-          "y": 7
-        },
-        {
-          "part": "rd_skirt_eave_r",
-          "x": 6,
           "y": 7
         },
         {
@@ -2204,65 +2354,10 @@
           "y": 7
         },
         {
-          "part": "c08_chimney_noble_pair_2x2",
-          "x": 7,
-          "y": 0
-        },
-        {
-          "part": "rd_gable_cap_4x2",
-          "x": 6,
-          "y": 1
-        },
-        {
-          "part": "rd_penthouse_back_l_1x1",
-          "x": 6,
-          "y": 4
-        },
-        {
-          "part": "rd_penthouse_back_r_1x1",
-          "x": 9,
-          "y": 4
-        },
-        {
-          "part": "tc_gable_front_4w",
-          "x": 6,
-          "y": 3
-        },
-        {
-          "part": "rd_penthouse_wall_4x1",
-          "x": 6,
-          "y": 5
-        },
-        {
-          "part": "rd_wing_east_hip_1x4",
-          "x": 10,
-          "y": 3
-        },
-        {
-          "part": "rd_l_valley_step_1x1",
-          "x": 6,
-          "y": 6
-        },
-        {
-          "part": "rd_skirt_eave_mA",
-          "x": 7,
-          "y": 6
-        },
-        {
-          "part": "rd_skirt_eave_mB",
-          "x": 8,
-          "y": 6
-        },
-        {
-          "part": "rd_skirt_eave_mA",
-          "x": 9,
-          "y": 6
-        },
-        {
           "macro": "wall_span",
           "x": 0,
           "y": 8,
-          "w": 7,
+          "w": 6,
           "left": "ge_wall_plinth_l",
           "mids": [
             "ge_wall_plinth_m"
@@ -2285,55 +2380,14 @@
           "y": 8
         },
         {
-          "part": "c08_addon_topiary_urn_1x2",
-          "x": 6,
-          "y": 8
-        },
-        {
-          "macro": "wall_span",
-          "x": 7,
-          "y": 7,
-          "w": 4,
-          "left": "ge_wall_plinth_m",
-          "mids": [
-            "ge_wall_plinth_m"
-          ],
-          "right": "ge_wall_plinth_r"
+          "part": "c12_ao_seam_left_1x3",
+          "x": 5,
+          "y": 4
         },
         {
           "part": "rd_ao_seam_right_1x2",
-          "x": 7,
+          "x": 6,
           "y": 7
-        },
-        {
-          "part": "sl_win_ashlar_lit_2w",
-          "x": 8,
-          "y": 7
-        },
-        {
-          "part": "tc2_courtyard_floor_mA",
-          "x": 7,
-          "y": 9
-        },
-        {
-          "part": "tc2_courtyard_floor_mB",
-          "x": 8,
-          "y": 9
-        },
-        {
-          "part": "tc2_courtyard_floor_mA",
-          "x": 9,
-          "y": 9
-        },
-        {
-          "part": "tc2_courtyard_floor_mB",
-          "x": 10,
-          "y": 9
-        },
-        {
-          "part": "c08_addon_marble_balustrade_2x1",
-          "x": 8,
-          "y": 9
         }
       ],
       "doorEvents": [
@@ -2365,7 +2419,7 @@
           "dy": 10
         }
       ],
-      "dualCells": 34,
+      "dualCells": 48,
       "pixelDiff": 0,
       "preview": "previews/t07_c08_lshape_stone_terrace.png"
     },

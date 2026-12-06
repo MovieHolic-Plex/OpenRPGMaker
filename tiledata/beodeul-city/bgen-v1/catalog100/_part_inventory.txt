@@ -46,14 +46,14 @@ ci_addon_roof_ladder_1x4(1x4), ci_addon_twin_lamp_1w(1x2), ci_chimney_hearth_2x2
 === arch_types/10_dormer_stepped_wings (32) ===
 dw_band_stone_m(1x1), dw_chimney_limestone_1x2(1x2), dw_roof_mid_a(1x3), dw_roof_mid_b(1x3), dw_roof_verge_l(1x3), dw_roof_verge_r(1x3), dw_roof_wing_join_l(1x3), dw_roof_wing_join_r(1x3), dw_tall_gable_7w(7x5), dw_vestibule_gable_4w(4x2), dw_wall_annex_junction_r(1x3), dw_wall_dormer_3w(3x2), dw_wall_plaster1f_l(1x2), dw_wall_plaster1f_mA(1x2), dw_wall_plaster1f_mB(1x2), dw_wall_plaster1f_r(1x2), dw_wall_plaster_eave_l(1x1), dw_wall_plaster_eave_mA(1x1), dw_wall_plaster_eave_r(1x1), dw_wall_plaster_flush_mB(1x1), dw_wall_plaster_foot_l(1x1), dw_wall_plaster_foot_r(1x1), dw_wall_step_center_l(1x4), dw_wall_step_center_r(1x4), dw_wall_vestibule_shadow_l(1x2), dw_wall_vestibule_top_shd_m(1x1), dw_wall_wing1f_l(1x2), dw_wall_wing1f_m(1x2), dw_wall_wing1f_r(1x2), dw_wall_wing_shadow_eave_l(1x2), dw_win_dormer_arch_lit_1w(1x2), dw_win_gable_lancet_lit_1w(1x2)
 
-=== catalog100/cat01_village_homes (10) ===
-c01_addon_clothesline_2x2(2x2), c01_addon_firewood_2x1(2x1), c01_addon_flowerbed_2x1(2x1), c01_addon_mailbox_bench_1x2(1x2), c01_addon_water_barrel_1x2(1x2), c01_chimney_brick_cottage_1x2(1x2), c01_gable_thatch_5w(5x4), c01_sign_home_wreath_1x1(1x1), c01_win_curtain_cottage_2w(2x2), c01_win_round_attic_1w(1x2)
+=== catalog100/cat01_village_homes (18) ===
+c01_addon_clothesline_2x2(2x2), c01_addon_firewood_2x1(2x1), c01_addon_flowerbed_2x1(2x1), c01_addon_mailbox_bench_1x2(1x2), c01_addon_water_barrel_1x2(1x2), c01_ao_vestibule_r_2x2(2x2), c01_chimney_brick_cottage_1x2(1x2), c01_dormer_timber_3w(3x2), c01_frieze_dormer_3w(3x1), c01_frieze_longhouse_l(1x1), c01_frieze_longhouse_m(1x1), c01_frieze_longhouse_r(1x1), c01_gable_thatch_5w(5x4), c01_gable_timber_terra_7w(7x3), c01_sign_home_wreath_1x1(1x1), c01_vestibule_gable_3d_4w(4x2), c01_win_curtain_cottage_2w(2x2), c01_win_round_attic_1w(1x2)
 
-=== catalog100/cat02_shops_market (10) ===
-c02_addon_goods_crates_2x1(2x1), c02_addon_produce_stall_2x2(2x2), c02_sign_bakery_1x1(1x1), c02_sign_bookshop_1x1(1x1), c02_sign_grocer_1x1(1x1), c02_sign_jeweler_1x1(1x1), c02_sign_tailor_1x1(1x1), c02_win_bakery_display_2w(2x2), c02_win_book_display_2w(2x2), c02_win_tailor_display_2w(2x2)
+=== catalog100/cat02_shops_market (13) ===
+c02_addon_goods_crates_2x1(2x1), c02_addon_produce_stall_2x2(2x2), c02_sign_bakery_1x1(1x1), c02_sign_bookshop_1x1(1x1), c02_sign_grocer_1x1(1x1), c02_sign_jeweler_1x1(1x1), c02_sign_tailor_1x1(1x1), c02_tower_hyphen_link_2x7(2x7), c02_tower_watchmaker_base_4x2(4x2), c02_win_bakery_display_2w(2x2), c02_win_book_display_2w(2x2), c02_win_jeweler_display_2w(2x2), c02_win_tailor_display_2w(2x2)
 
-=== catalog100/cat03_inns_taverns (8) ===
-c03_addon_keg_rack_2x1(2x1), c03_addon_lantern_post_1x2(1x2), c03_addon_menu_board_1x1(1x1), c03_addon_tavern_table_2x1(2x1), c03_sign_inn_bed_1x1(1x1), c03_sign_mug_1x1(1x1), c03_sign_wine_cask_1x1(1x1), c03_win_warm_hearth_2w(2x2)
+=== catalog100/cat03_inns_taverns (15) ===
+c03_addon_keg_rack_2x1(2x1), c03_addon_lantern_post_1x2(1x2), c03_addon_menu_board_1x1(1x1), c03_addon_tavern_table_2x1(2x1), c03_ao_pavilion_r_2x5(2x5), c03_balcony_oak_3x2(3x2), c03_balcony_oak_4x1(4x1), c03_dormer_slate_oak_2x2(2x2), c03_gable_slate_grand_6x4(6x4), c03_pavilion_seam_l_1x4(1x4), c03_porch_slate_4x3(4x3), c03_sign_inn_bed_1x1(1x1), c03_sign_mug_1x1(1x1), c03_sign_wine_cask_1x1(1x1), c03_win_warm_hearth_2w(2x2)
 
 === catalog100/cat04_crafts_industry (10) ===
 c04_addon_anvil_forge_2x2(2x2), c04_addon_grain_sacks_2x1(2x1), c04_addon_lumber_logs_2x1(2x1), c04_addon_pottery_kiln_2x2(2x2), c04_addon_stone_blocks_2x1(2x1), c04_chimney_smokestack_2x2(2x2), c04_sign_brewery_1x1(1x1), c04_sign_smithy_1x1(1x1), c04_waterwheel_side_2x3(2x3), c04_windmill_sails_4x4(4x4)

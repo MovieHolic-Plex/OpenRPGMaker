@@ -60,14 +60,14 @@
       "height": 128
     },
     {
-      "pixelSha256": "872fb4ecb47cca387a8b2702cb1d1ddc2868f42e90b8fb1aefd0e73bc17efb0f",
+      "pixelSha256": "d27dc5015d57e3446eae83c9658315524ca46e9055b5e2b5f8778098db7a1755",
       "kind": "structure",
       "label": "beodeul_city/bd-bgen-m100-asym-vestibule-home",
       "width": 112,
       "height": 144
     },
     {
-      "pixelSha256": "9d58cbb44d46278bc9588dc2532635620bb6dfd092910377e8661270fa7f8f51",
+      "pixelSha256": "5b73c6e1ee70e22e514708c70e788b7314d2893071fd16ed995bd67fb1cee38c",
       "kind": "structure",
       "label": "beodeul_city/bd-bgen-m100-twin-dormer-longhouse",
       "width": 208,
@@ -123,11 +123,11 @@
       "height": 176
     },
     {
-      "pixelSha256": "9558c0d8eabce6d4c33135861141ab8c550f0b61aabe6446c33681bf95919166",
+      "pixelSha256": "1a0a81bab65e6c839f89fe7c98b22482c16a3f82683e9bf3b56d6334b58bc8e5",
       "kind": "structure",
       "label": "beodeul_city/bd-bgen-m100-jeweler-watchmaker",
-      "width": 128,
-      "height": 128
+      "width": 160,
+      "height": 144
     },
     {
       "pixelSha256": "e6e658569af94f2634e0a7107813a78782f914259792720470afea955608b523",
@@ -214,11 +214,11 @@
       "height": 160
     },
     {
-      "pixelSha256": "fabe555d6f2c25e76db03379fcd54a77b6dab7ce1f58f1e10d612364022bc925",
+      "pixelSha256": "c81fa8c0646662930d4e0db0af28dbfbfe30472772188c21c20b4dc849053702",
       "kind": "structure",
       "label": "beodeul_city/bd-bgen-m100-balcony-grand-tavern",
       "width": 256,
-      "height": 192
+      "height": 160
     },
     {
       "pixelSha256": "d774778666573c5316afdd5530434e215133224c7edb67563e67c556159e9d4f",
@@ -333,7 +333,7 @@
       "height": 144
     },
     {
-      "pixelSha256": "301d60db97912cf8664d3f9c25a616b7ab95c5862035da8da8fb7797ed77946c",
+      "pixelSha256": "9a3e28317b06b212bf0de20a64993a50a1b96189f04fd4decba15740ed96c933",
       "kind": "structure",
       "label": "beodeul_city/bd-bgen-m100-marble-city-library",
       "width": 192,
@@ -431,7 +431,7 @@
       "height": 176
     },
     {
-      "pixelSha256": "ecd580543e560bfa7471d645e5552d39a04b59812740f0a38218f0405511adf3",
+      "pixelSha256": "7c70805d971196407f91d31bd0296bb5b57b59a784f7138a1593cef0f1326c11",
       "kind": "structure",
       "label": "beodeul_city/bd-bgen-m100-cruciform-abbey",
       "width": 224,
@@ -473,7 +473,7 @@
       "height": 192
     },
     {
-      "pixelSha256": "8674858df14a4425362b62a7a48d5b93cb0d1067bc05be317a77b96913a7b4d7",
+      "pixelSha256": "c75310527f6ecf5cb78fe0083011377cbe6e328d1ac3591de2fd2fe64581264d",
       "kind": "structure",
       "label": "beodeul_city/bd-bgen-m100-tshape-town-hall",
       "width": 224,
@@ -543,7 +543,7 @@
       "height": 192
     },
     {
-      "pixelSha256": "ea3628f765dab701d2ef36e8ac04c48e35ece482bb7d3b62781e45a8be736d97",
+      "pixelSha256": "2d317945498964cb14d2fdbcbf696b9ebbc794e2ce916ba4f35562ba8bfdac30",
       "kind": "structure",
       "label": "beodeul_city/bd-bgen-m100-lshape-stone-terrace",
       "width": 176,
@@ -718,7 +718,7 @@
       "height": 144
     },
     {
-      "pixelSha256": "fc77ae6a6e65551a2a6e183bb3b0f5eda1f915d427c620db1d3ade6e64ff37ad",
+      "pixelSha256": "cde8b3a0a6d2d3b4b2ac37ae90b7503f841b616bbeadbbb8360a09668d40b80d",
       "kind": "structure",
       "label": "beodeul_city/bd-bgen-m100-flatroof-brick-atelier",
       "width": 176,
@@ -914,7 +914,7 @@
       "height": 144
     },
     {
-      "pixelSha256": "dd549cc2d5099ede8432184c0b0668bf8725cdc1374afd0706e38c7b33729427",
+      "pixelSha256": "dd3e240688f2b096bc7616c4bb8a4ee739780f57853a086f83096d9aa732ef8a",
       "kind": "structure",
       "label": "beodeul_city/bd-bgen-m100-armorer-outfitter-shop",
       "width": 160,
@@ -1124,10 +1124,10 @@
       "height": 160
     },
     {
-      "pixelSha256": "9d527ebd25cd1cf67189c3e6a926a404a4fbd90d5f5f06bcf24e45cc32fcef14",
+      "pixelSha256": "4867af185404152e078ea3fe0c975042b8aa963126d50e43cb41243dcefd326a",
       "kind": "structure",
       "label": "beodeul_city/bd-bgen-m100-stepped-philosopher-tower",
-      "width": 160,
+      "width": 176,
       "height": 176
     },
     {
@@ -1180,7 +1180,7 @@
       "height": 144
     },
     {
-      "pixelSha256": "18a40d8326d30939e68fb9696af728c8307922cc11e190820ba1837d0f4f380c",
+      "pixelSha256": "bd4e31a2733059b954f490d37f0d7dec80acb4db8e68fe5cb7170d34c35d4350",
       "kind": "structure",
       "label": "beodeul_city/bd-bgen-m100-breakwater-pier-fort",
       "width": 176,
@@ -1446,7 +1446,7 @@
       "height": 128
     },
     {
-      "pixelSha256": "62c6595b440fd580494f0ed0ab5b7e6c2193be4c3aaec075cf14b9b727f178bf",
+      "pixelSha256": "dc2a77cedf79b4600db96273a4e5eeeec47e1f9a4467a2c031f729686c8ff033",
       "kind": "structure",
       "label": "beodeul_city/bd-bgen-m100-overgrown-flat-observatory",
       "width": 176,
@@ -1495,7 +1495,7 @@
       "height": 144
     },
     {
-      "pixelSha256": "f33fbcbd44fbbd221a57f72a64fad487c4952ecf89f0cb74da7248d5e8bd200f",
+      "pixelSha256": "dc2cef51f673b281c8e4b3a807a1f90cfa2e304be815c19f2f07c449384d7c87",
       "kind": "structure",
       "label": "beodeul_city/bd-bgen-m100-canal-bridge-tollhouse",
       "width": 192,
@@ -1530,7 +1530,7 @@
       "height": 128
     },
     {
-      "pixelSha256": "4dc32f109c90f9f06ef823d3e4f3e51354e275eb6ad7b9129fef9895d91c3a86",
+      "pixelSha256": "1d55103040fecd4a5bdeb29b5d3ac85e4d034ffe9967feed14fd297c6e0964b4",
       "kind": "structure",
       "label": "beodeul_city/bd-bgen-m100-twin-canal-rowhouses",
       "width": 160,
@@ -1999,7 +1999,7 @@
       "height": 160
     },
     {
-      "pixelSha256": "d638dcef1c2715e33d571774adda22ac0a86b6d6058d0c2cce74503f88b11638",
+      "pixelSha256": "0ea2a8b08281a5f886e2d06b307cebb526faa2c3873971ed93672b1380416c10",
       "kind": "structure",
       "label": "beodeul_city/bd-bgen-m100-charity-soup-kitchen",
       "width": 160,
@@ -2195,7 +2195,7 @@
       "height": 160
     },
     {
-      "pixelSha256": "0c48ce24777bfd4d26c2097136338b54e57be9a5e0f068cd9c06f57a9f959438",
+      "pixelSha256": "bb8cf1c623542efdf4d3fbb8ce688d1f20280710d3ed8fd25001ab07f0adec24",
       "kind": "structure",
       "label": "beodeul_city/bd-bgen-m100-royal-guard-chancery",
       "width": 208,
@@ -2398,7 +2398,7 @@
       "height": 176
     },
     {
-      "pixelSha256": "9d31c61badd4eae73c549636647ba16252deb12637646742c32b0f3330d082aa",
+      "pixelSha256": "7ea2fcce0d880d6e218eda21f6cbf1a605c9268498a80e622a96bcdc9f6a337d",
       "kind": "structure",
       "label": "beodeul_city/bd-bgen-m100-astral-orrery-pavilion",
       "width": 208,

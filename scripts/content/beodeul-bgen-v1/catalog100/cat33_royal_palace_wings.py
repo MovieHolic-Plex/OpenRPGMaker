@@ -1124,11 +1124,11 @@ def build_10_royal_palace_wings() -> list[dict[str, Any]]:
     # =========================================================================
     # 3. `c33_royal_guard_chancery` — 왕실 근위대 청사
     #    (13x10, large, cat: "castle", interior: ["barracks", "guard_room"])
-    #    +1-tile projecting corner cylindrical sentry keep (`x=0..3, y=9`) +
+    #    +1-tile projecting corner square ashlar/granite sentry keep (`x=0..3, y=9`) +
     #    stepped limestone barracks & chancery wing (`x=4..12, y=8`) with banners!
     # =========================================================================
     b3_stamps: list[dict[str, Any]] = [
-        {"part": "bg_wall_slate1f_mA", "x": 8, "y": 3},
+        {"part": "bg_wall_slate1f_mA", "x": 8, "y": 4},
         {"part": "bg_wall_slate1f_mA", "x": 8, "y": 5},
 
         # --- Recessed (-1 tile NORTH, baseline `y=8`!) Right 4w Armory Lower Step (`x=9..12, y=2..8`) ---
@@ -1152,14 +1152,12 @@ def build_10_royal_palace_wings() -> list[dict[str, Any]]:
         {"part": "c09_banner_shield_1x2", "x": 9, "y": 6},
         {"part": "sl_win_ashlar_lit_2w", "x": 10, "y": 7},
 
-        # --- Central 6w Tall Stepped Limestone Guard Chancery (`x=3..8, y=0..8`, baseline `y=8`) ---
-        *_flat_parapet_deck(3, 0, 6, 2, slate_slabs, west_parapet=False, east_parapet=True),
-        {"part": "c21_roof_flagpole_1x2", "x": 5, "y": 0},
-        {"part": "c11_roof_skylight_2x1", "x": 6, "y": 1},
-        *_slate_eave_span(3, 3, 6, right_cap=True),
+        # --- Central 5w Stepped Limestone Guard Chancery (`x=4..8, y=1..8`, baseline `y=8`) ---
+        *_flat_parapet_deck(4, 1, 5, 2, slate_slabs, west_parapet=False, east_parapet=True),
+        {"part": "c11_roof_skylight_2x1", "x": 6, "y": 2},
         {
             "macro": "wall_span",
-            "x": 3, "y": 4, "w": 6,
+            "x": 4, "y": 4, "w": 5,
             "left": "sl_wall_ashlar_mA",
             "mids": ["sl_wall_ashlar_mB", "sl_wall_ashlar_mA"],
             "right": "sl_wall_ashlar_r",
@@ -1169,7 +1167,7 @@ def build_10_royal_palace_wings() -> list[dict[str, Any]]:
         {"part": "c33_banner_velvet_gold_1x2", "x": 7, "y": 4},
         {
             "macro": "band_span",
-            "x": 3, "y": 6, "w": 6,
+            "x": 4, "y": 6, "w": 5,
             "left": "sl_band_cornice_m",
             "mids": ["sl_band_cornice_m"],
             "right": "sl_band_cornice_r",
@@ -1177,7 +1175,7 @@ def build_10_royal_palace_wings() -> list[dict[str, Any]]:
         {"part": "c33_crest_crown_2x1", "x": 6, "y": 6},
         {
             "macro": "wall_span",
-            "x": 3, "y": 7, "w": 6,
+            "x": 4, "y": 7, "w": 5,
             "left": "sl_wall_plinth_m",
             "mids": ["sl_wall_plinth_m"],
             "right": "sl_wall_plinth_r",
@@ -1194,21 +1192,81 @@ def build_10_royal_palace_wings() -> list[dict[str, Any]]:
         {"part": "c33_addon_griffin_statue_1x2", "x": 8, "y": 8},
         {"part": "c09_addon_weapon_rack_2x1", "x": 10, "y": 9},
 
-        # Continuous vertical AO seam cast by +1-tile forward sentry keep (`x=3`)
-        {"part": "ao_seam_right_1x6", "x": 3, "y": 2},
-        {"part": "ao_seam_right_1x6", "x": 3, "y": 3},
+        # Continuous vertical AO shadow seam cast by +1-tile forward square keep onto main hall (`x=4, y=1..8`)
+        {"part": "rd_ao_seam_right_1x2", "x": 4, "y": 1},
+        {"part": "rd_ao_seam_right_1x2", "x": 4, "y": 3},
+        {"part": "rd_ao_seam_right_1x2", "x": 4, "y": 5},
+        {"part": "rd_ao_seam_right_1x2", "x": 4, "y": 7},
 
-        # --- +1 TILE FORWARD (`y=9`!) Corner Cylindrical Royal Sentry Keep (`x=0..3, y=0..9`) ---
-        {"part": "sl_tower_base_cylinder_slit_4x3", "x": 0, "y": 7},
-        {"part": "sl_wall_cylinder_shutter_4w", "x": 0, "y": 5},
-        {"part": "sl_wall_cylinder_lancet_4w", "x": 0, "y": 3},
-        {"part": "sl_tower_open_battlement", "x": 0, "y": 0},
+        # --- +1 TILE FORWARD (`y=9`!) Beodeul-Native Square Ashlar/Granite Royal Guard Keep (`x=0..3, y=0..9`) ---
+        {
+            "macro": "band_span",
+            "x": 0, "y": 0, "w": 4,
+            "left": "cf_parapet_granite_l",
+            "mids": ["cf_parapet_granite_m"],
+            "right": "cf_parapet_granite_r",
+        },
+        *[
+            {"part": "c21_slab_fort_stone_a" if (cx + cy) % 2 == 0 else "c21_slab_fort_stone_b", "x": cx, "y": cy}
+            for cy in (1, 2)
+            for cx in range(4)
+        ],
+        {"part": "rd_parapet_west_1x1", "x": 0, "y": 1},
+        {"part": "rd_parapet_east_1x1", "x": 3, "y": 1},
+        {"part": "rd_parapet_south_sw_1x1", "x": 0, "y": 2},
+        {"part": "rd_parapet_south_m_1x1", "x": 1, "y": 2},
+        {"part": "rd_parapet_south_m_1x1", "x": 2, "y": 2},
+        {"part": "rd_parapet_south_se_1x1", "x": 3, "y": 2},
+        {"part": "c21_roof_watch_brazier_1x1", "x": 1, "y": 1},
+        {"part": "c21_roof_flagpole_1x2", "x": 2, "y": 0},
+        {
+            "macro": "wall_span",
+            "x": 0, "y": 3, "w": 4,
+            "left": "cf_wall_granite_l",
+            "mids": ["cf_wall_granite_mA", "cf_wall_granite_mB"],
+            "right": "cf_wall_granite_r",
+        },
+        {"part": "c34_machicolation_corbel_2x1", "x": 0, "y": 3},
+        {"part": "c34_machicolation_corbel_2x1", "x": 2, "y": 3},
+        {
+            "macro": "wall_span",
+            "x": 0, "y": 4, "w": 4,
+            "left": "cf_wall_granite_l",
+            "mids": ["cf_wall_granite_mA", "cf_wall_granite_mB"],
+            "right": "cf_wall_granite_r",
+        },
+        {"part": "c34_win_bastion_slits_2x2", "x": 1, "y": 4},
+        {
+            "macro": "wall_span",
+            "x": 0, "y": 6, "w": 4,
+            "left": "cf_wall_granite_l",
+            "mids": ["cf_wall_granite_mA", "cf_wall_granite_mB"],
+            "right": "cf_wall_granite_r",
+        },
+        {"part": "c20_banner_royal_1x2", "x": 0, "y": 5},
+        {"part": "c20_banner_royal_1x2", "x": 3, "y": 5},
+        {
+            "macro": "band_span",
+            "x": 0, "y": 7, "w": 4,
+            "left": "ge_band_stone_l",
+            "mids": ["ge_band_stone_m"],
+            "right": "ge_band_stone_r",
+        },
+        {
+            "macro": "wall_span",
+            "x": 0, "y": 8, "w": 4,
+            "left": "cf_wall_granite_pl",
+            "mids": ["cf_wall_granite_pmA", "cf_wall_granite_pmB"],
+            "right": "cf_wall_granite_pr",
+        },
+        {"part": "tw_win_arrow_slit_1w", "x": 1, "y": 8},
+        {"part": "tw_win_arrow_slit_1w", "x": 2, "y": 8},
     ]
     buildings.append({
         "id": "c33_royal_guard_chancery",
         "name": "왕실 근위대 청사",
         "enName": "Royal Guard Chancery & Keep",
-        "description": "전방으로 1칸 돌출된 원통형 왕실 파수 망루와 2단 단차 석회암 병영·무기고 날개가 맞물리고, 금장 진홍 배너와 근위대 창검 거치대·화로가 도열한 왕실 근위대 청사.",
+        "description": "전방으로 1칸 돌출된 사각 다듬돌 성가퀴 왕실 파수 망루와 2단 단차 석회암 병영·무기고 날개가 맞물리고, 금장 진홍 배너와 근위대 창검 거치대·화로가 도열한 왕실 근위대 청사.",
         "cat": "castle",
         "interior": ["barracks", "guard_room"],
         "tags": _palace_tags(

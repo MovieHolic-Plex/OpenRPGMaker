@@ -2,9 +2,9 @@
   "schema": "oprn-modular-catalog100-pack/1",
   "packSlug": "cat02_shops_market",
   "title": "상점·시장·공방 10종",
-  "newPartsCount": 10,
+  "newPartsCount": 13,
   "typesCount": 10,
-  "unique2LayerTiles": 633,
+  "unique2LayerTiles": 656,
   "pvErrors": 0,
   "overlapErrors": 0,
   "buildings": [
@@ -1451,43 +1451,48 @@
         "accessory",
         "gem"
       ],
-      "width": 8,
-      "height": 8,
+      "width": 10,
+      "height": 9,
       "stamps": [
         {
+          "part": "c02_tower_hyphen_link_2x7",
+          "x": 3,
+          "y": 2
+        },
+        {
           "part": "rm_roof_l",
-          "x": 2,
-          "y": 0
-        },
-        {
-          "part": "rm_roof_mA",
-          "x": 4,
-          "y": 0
-        },
-        {
-          "part": "rm_roof_mA",
-          "x": 5,
-          "y": 0
-        },
-        {
-          "part": "rm_roof_r",
-          "x": 6,
-          "y": 0
-        },
-        {
-          "part": "rm_pediment_4w",
           "x": 4,
           "y": 1
         },
         {
+          "part": "rm_roof_mA",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "rm_roof_mA",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "rm_roof_r",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "rm_pediment_4w",
+          "x": 5,
+          "y": 2
+        },
+        {
           "macro": "wall_span",
-          "x": 2,
-          "y": 3,
+          "x": 4,
+          "y": 4,
           "w": 6,
           "left": "rm_wall_marble2f_l",
           "mids": [
-            "rm_wall_marble2f_mA",
             "rm_wall_marble2f_mB",
+            "rm_wall_marble2f_mA",
             "rm_wall_marble2f_mA",
             "rm_wall_marble2f_mB"
           ],
@@ -1495,13 +1500,24 @@
         },
         {
           "part": "rs_win_arcane_arch",
-          "x": 5,
-          "y": 3
+          "x": 6,
+          "y": 4
+        },
+        {
+          "macro": "band_span",
+          "x": 4,
+          "y": 6,
+          "w": 6,
+          "left": "rm_band_l",
+          "mids": [
+            "rm_band_m"
+          ],
+          "right": "rm_band_r"
         },
         {
           "macro": "wall_span",
-          "x": 2,
-          "y": 5,
+          "x": 4,
+          "y": 7,
           "w": 6,
           "left": "rm_wall_rustic1f_l",
           "mids": [
@@ -1515,25 +1531,35 @@
         {
           "part": "c02_sign_jeweler_1x1",
           "x": 4,
-          "y": 5
+          "y": 7
         },
         {
-          "part": "cavity_arch_2x2",
+          "part": "c02_win_jeweler_display_2w",
           "x": 5,
-          "y": 5
+          "y": 7
         },
         {
-          "part": "addon_lantern_lit",
+          "part": "rm_cavity_marble_2x2",
           "x": 7,
-          "y": 5
+          "y": 7
         },
         {
-          "part": "cg_tower_clock_base_4w",
+          "part": "c39_sign_corner_clock_1x2",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "c02_tower_watchmaker_base_4x2",
           "x": 0,
-          "y": 5
+          "y": 7
         },
         {
           "part": "cg_tower_belfry_frieze_4w",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cg_tower_clock_shaft_4w",
           "x": 0,
           "y": 4
         },
@@ -1545,22 +1571,22 @@
       ],
       "doorEvents": [
         {
-          "x": 5,
-          "y": 5,
+          "x": 7,
+          "y": 7,
           "w": 2,
           "h": 2,
-          "cavity": "cavity_arch_2x2",
+          "cavity": "rm_cavity_marble_2x2",
           "doorClosed": "door_arch_iron_f0",
           "doorStrip": "door_arch_iron_strip"
         }
       ],
-      "tier": "medium",
+      "tier": "large",
       "parts": [
         {
           "id": "door",
           "kind": "entrance",
-          "dx": 5,
-          "dy": 6,
+          "dx": 7,
+          "dy": 8,
           "w": 2,
           "h": 1,
           "note": "출입구"
@@ -1568,11 +1594,11 @@
       ],
       "access": [
         {
-          "dx": 6,
-          "dy": 7
+          "dx": 8,
+          "dy": 9
         }
       ],
-      "dualCells": 20,
+      "dualCells": 18,
       "pixelDiff": 0,
       "preview": "previews/t07_c02_jeweler_watchmaker.png"
     },

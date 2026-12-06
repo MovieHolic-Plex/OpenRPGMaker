@@ -4,7 +4,7 @@
   "title": "026 스타일 평지붕·단차 민가/공방 5종",
   "newPartsCount": 10,
   "typesCount": 5,
-  "unique2LayerTiles": 197,
+  "unique2LayerTiles": 189,
   "pvErrors": 0,
   "overlapErrors": 0,
   "buildings": [
@@ -436,7 +436,7 @@
       "id": "c11_flatroof_brick_atelier",
       "name": "적벽돌 평지붕 장인 공방",
       "enName": "Flat-Roof Brick Artisan Atelier",
-      "description": "돌출 이음 납·슬레이트 평지붕과 유리 채광창·벽돌 굴뚝을 갖춘 전면 작업실 옆에 계단식 박공 적벽돌 별채가 한 칸 뒤로 맞물린 장인 공방.",
+      "description": "돌출 이음 납·슬레이트 평지붕과 유리 채광창·벽돌 굴뚝을 갖춘 전면 작업실 옆에 석조 파라펫 평지붕 2층 적벽돌 별채가 한 칸 뒤로 맞물린 장인 공방.",
       "cat": "town",
       "interior": [
         "shop",
@@ -466,9 +466,111 @@
       "height": 9,
       "stamps": [
         {
-          "part": "bg_stepped_gable_4w",
+          "part": "rd_parapet_north_nw_1x1",
           "x": 7,
           "y": 0
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "part": "rd_parapet_north_ne_1x1",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_west_1x1",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_east_1x1",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_south_sw_1x1",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_south_se_1x1",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "c11_roof_chimney_flat_1x2",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 3,
+          "w": 5,
+          "left": "ge_wall_stone_mA",
+          "mids": [
+            "ge_wall_stone_mB",
+            "ge_wall_stone_mA"
+          ],
+          "right": "ge_wall_stone_r"
         },
         {
           "macro": "wall_span",
@@ -492,11 +594,33 @@
           "x": 6,
           "y": 5,
           "w": 5,
+          "left": "ge_band_stone_m",
+          "mids": [
+            "ge_band_stone_m"
+          ],
+          "right": "ge_band_stone_r"
+        },
+        {
+          "macro": "band_span",
+          "x": 6,
+          "y": 5,
+          "w": 5,
           "left": "bg_band_m",
           "mids": [
             "bg_band_m"
           ],
           "right": "bg_band_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 5,
+          "left": "ge_wall_plinth_m",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_r"
         },
         {
           "macro": "wall_span",
@@ -775,6 +899,17 @@
           "x": 0,
           "y": 7,
           "w": 7,
+          "left": "ge_wall_plinth_l",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
           "left": "bg_wall_brick2f_l",
           "mids": [
             "bg_wall_brick2f_mA",
@@ -832,7 +967,7 @@
           "dy": 9
         }
       ],
-      "dualCells": 38,
+      "dualCells": 53,
       "pixelDiff": 0,
       "preview": "previews/t02_c11_flatroof_brick_atelier.png"
     },

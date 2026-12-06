@@ -1132,9 +1132,9 @@ def build_10_medical_charity_civic_buildings() -> list[dict[str, Any]]:
         {"part": "bg_wall_slate1f_mA", "x": 6, "y": 5},
 
         # Recessed Right 3w Smoking Broth-Kitchen & Cauldron Hearth Wing (`x=7..9, y=0..6`, baseline `y=6`)
-        *_stone_parapet_deck(6, 1, 4, 1, timber_slabs, west_parapet=False),
+        # Exact 3-tile roof (`x=7..9`) matching the 3-tile wall (`x=7..9`) with full west & east parapet end-caps!
+        *_stone_parapet_deck(7, 1, 3, 1, timber_slabs, west_parapet=True, east_parapet=True),
         {"part": "ci_chimney_hearth_2x2", "x": 7, "y": 0},
-        {"part": "c15_roof_steam_vent_1x2", "x": 9, "y": 0},
         {
             "macro": "wall_span",
             "x": 6, "y": 3, "w": 4,
@@ -1151,8 +1151,9 @@ def build_10_medical_charity_civic_buildings() -> list[dict[str, Any]]:
         },
         {"part": "rd_ao_seam_right_1x2", "x": 7, "y": 3},
         {"part": "rd_ao_seam_right_1x2", "x": 7, "y": 5},
+        {"part": "tc_win_casement_lit_1w", "x": 8, "y": 3},
         {"part": "c03_win_warm_hearth_2w", "x": 7, "y": 5},
-        # Outdoor charity soup benches & table on front apron (`x=7..8, y=7`) + grain sacks (`x=9`)
+        # Outdoor charity soup benches & table on front apron (`x=7..8, y=7`) + water barrel (`x=9`)
         {"part": "c03_addon_tavern_table_2x1", "x": 7, "y": 7},
         {"part": "c01_addon_water_barrel_1x2", "x": 9, "y": 5},
 

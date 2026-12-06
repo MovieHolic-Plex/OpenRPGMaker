@@ -1056,11 +1056,12 @@ def build_10_canal_waterfront_buildings() -> list[dict[str, Any]]:
     # 3. `c23_canal_bridge_tollhouse` — 운하 교각 통행세 징수소 (12x9, large)
     #    - Left Recessed 8w Spanning Twin-Arch Canal Bridge Gallery (`x=0..7, y=2..7`,
     #      baseline `y=7` = 1 tile north!) with twin `c23_canal_arch_plinth_2x2` arches!
-    #    - Right Forward (+1 tile SOUTH to `y=8`!) 4w Cohesive-Slate Watch-Gable Tollhouse
-    #      (`x=8..11, y=0..8`) bearing `c23_sign_toll_scale_1x1`!
+    #    - Right Forward (+1 tile SOUTH to `y=8`!) 4w Stepped Slate-Parapet Watchtower
+    #      Tollhouse (`x=8..11, y=0..8`) bearing `c23_sign_toll_scale_1x1`!
     # =========================================================================
     b3_stamps: list[dict[str, Any]] = [
-        # Dark slate shadow backing at `x=8` behind `sl_wall_*_l` 2px quoin inset
+        # Dark slate shadow backing at `x=8` behind `sl_wall_*_l` 2px quoin inset (`y=3..7`)
+        {"part": "bg_wall_slate1f_mA", "x": 8, "y": 3},
         {"part": "bg_wall_slate1f_mA", "x": 8, "y": 5},
         {"part": "bg_wall_slate1f_mA", "x": 8, "y": 6},
 
@@ -1084,18 +1085,27 @@ def build_10_canal_waterfront_buildings() -> list[dict[str, Any]]:
         {"part": "addon_lantern_lit", "x": 3, "y": 6},
         {"part": "c23_addon_mooring_posts_2x1", "x": 6, "y": 8},
 
-        # Crisp vertical AO shadow seam along `x=7` cast by forward watch-gable tower!
+        # Crisp vertical AO shadow seam along `x=7` (`y=3..7`) cast by forward watchtower!
         {"part": "c12_ao_seam_left_1x3", "x": 7, "y": 3},
         {"part": "c12_ao_seam_left_1x3", "x": 7, "y": 5},
 
-        # --- Forward Right 4w Cohesive-Slate Watch-Gable Tollhouse (`x=8..11, y=0..8`, baseline `y=8`!) ---
-        {"part": "nr_gable_cap_slate_4w", "x": 8, "y": 0},
-        {"part": "nr_gable_front_slate_4w", "x": 8, "y": 2},
+        # --- Forward Right 4w 3-Story Slate-Parapet Watchtower Tollhouse (`x=8..11, y=0..8`, baseline `y=8`!) ---
+        *_flat_parapet_deck(8, 0, 4, 2, slate_tiles),
+        {"part": "c21_roof_watch_brazier_1x1", "x": 9, "y": 1},
+        {"part": "c21_roof_flagpole_1x2", "x": 10, "y": 0},
+        {
+            "macro": "wall_span",
+            "x": 8, "y": 3, "w": 4,
+            "left": "sl_wall_ashlar_l",
+            "mids": ["sl_wall_ashlar_mA", "sl_wall_ashlar_mB"],
+            "right": "sl_wall_ashlar_r",
+        },
+        {"part": "sl_win_ashlar_lit_2w", "x": 9, "y": 3},
         {
             "macro": "wall_span",
             "x": 8, "y": 5, "w": 4,
             "left": "sl_wall_ashlar_l",
-            "mids": ["sl_wall_ashlar_mA", "sl_wall_ashlar_mB"],
+            "mids": ["sl_wall_ashlar_mB", "sl_wall_ashlar_mA"],
             "right": "sl_wall_ashlar_r",
         },
         {"part": "sl_win_lancet_pair_2w", "x": 9, "y": 5},
@@ -1114,7 +1124,7 @@ def build_10_canal_waterfront_buildings() -> list[dict[str, Any]]:
         "id": "c23_canal_bridge_tollhouse",
         "name": "운하 교각 통행세 징수소",
         "enName": "Canal Bridge-Arch Tollhouse",
-        "description": "쌍둥이 석조 수문 아치 위로 신호기 마스트와 청석 평지붕 교량 회랑이 운하를 가로지르고, 우측 전방에 1칸 돌출된 청석 박공 감시탑과 저울 문장 현판이 통행세를 거두는 교각 징수소.",
+        "description": "쌍둥이 석조 수문 아치 위로 신호기 마스트와 청석 평지붕 교량 회랑이 운하를 가로지르고, 우측 전방에 1칸 돌출된 3층 청석 평지붕 감시탑과 저울 문장 현판이 통행세를 거두는 교각 징수소.",
         "cat": "harbour",
         "interior": ["waiting_room", "guard_room"],
         "tags": [
@@ -1491,17 +1501,20 @@ def build_10_canal_waterfront_buildings() -> list[dict[str, Any]]:
 
     # =========================================================================
     # 8. `c23_twin_canal_rowhouses` — 쌍둥이 운하 협소 주택 (10x10, medium, 2 entrances)
-    #    2 connected narrow 5w canal townhouses with offset heights, 1-tile depth offset,
-    #    2 independent entrances, and contrasting Flemish-Brick vs Slate flat roofs!
-    #    - Left House (`x=0..4, y=0..9`, forward baseline `y=9`): 3F Red-Brick + Brick Flat Roof
-    #    - Right House (`x=5..9, y=1..8`, recessed baseline `y=8`): 2F Plaster + Slate Flat Roof
+    #    2 connected narrow 5w canal townhouses with 2-tile stepped roof heights,
+    #    continuous ground baseline (`row 9` across all `cols 0..9`), 2 independent
+    #    entrances, and contrasting Flemish-Brick vs Slate flat roofs!
+    #    - Left House (`x=0..4, y=0..9`, baseline `y=9`): 3F Red-Brick + Brick Flat Roof
+    #    - Right House (`x=5..9, y=1..9`, baseline `y=9`): 2F Plaster + Slate Flat Roof
     # =========================================================================
     b8_stamps: list[dict[str, Any]] = [
+        {"part": "bg_wall_slate1f_mA", "x": 4, "y": 3},
         {"part": "bg_wall_slate1f_mA", "x": 4, "y": 5},
         {"part": "bg_wall_slate1f_mA", "x": 4, "y": 7},
+        {"part": "bg_wall_slate1f_mA", "x": 4, "y": 8},
 
-        # --- Right Recessed 5w 2-Story Plaster & Slate-Roof Canal Home (`x=5..9, y=1..8`, baseline `y=8`!) ---
-        *_flat_parapet_deck(5, 2, 5, 2, slate_tiles, west_parapet=False),
+        # --- Right 5w 2-Story Plaster & Slate-Roof Canal Home (`x=5..9, y=1..9`, baseline `y=9`!) ---
+        *_flat_parapet_deck(5, 2, 5, 2, slate_tiles, west_parapet=False, east_parapet=True),
         {"part": "c11_roof_skylight_2x1", "x": 6, "y": 3},
         {"part": "c11_roof_chimney_flat_1x2", "x": 8, "y": 1},
         {
@@ -1514,19 +1527,27 @@ def build_10_canal_waterfront_buildings() -> list[dict[str, Any]]:
         {"part": "c18_win_blue_shutter_2w", "x": 6, "y": 5},
         {"part": "ci_win_green_1w", "x": 8, "y": 5},
         {
-            "macro": "wall_span",
+            "macro": "band_span",
             "x": 5, "y": 7, "w": 5,
+            "left": "nr_band_oak_party_r",
+            "mids": ["nr_band_oak_m"],
+            "right": "nr_band_oak_r",
+        },
+        {
+            "macro": "wall_span",
+            "x": 5, "y": 8, "w": 5,
             "left": "nr_wall_stone1f_party_r",
             "mids": ["nr_wall_stone1f_mA", "nr_wall_stone1f_mB"],
             "right": "nr_wall_stone1f_r",
         },
+        {"part": "rd_ao_seam_right_1x2", "x": 5, "y": 3},
         {"part": "rd_ao_seam_right_1x2", "x": 5, "y": 5},
         {"part": "rd_ao_seam_right_1x2", "x": 5, "y": 7},
-        {"part": "addon_lantern_lit", "x": 6, "y": 7},
-        {"part": "cavity_single_1x2", "x": 7, "y": 7},
-        {"part": "nr_win_narrow_shop_1w", "x": 8, "y": 7},
-        # Flowerbed at `(8, 9)` leaves `x=7, y=9` completely clear walk-up to Entrance #2!
-        {"part": "c01_addon_flowerbed_2x1", "x": 8, "y": 9},
+        {"part": "rd_ao_seam_right_1x2", "x": 5, "y": 8},
+        {"part": "c01_sign_home_wreath_1x1", "x": 5, "y": 8},
+        {"part": "addon_lantern_lit", "x": 6, "y": 8},
+        {"part": "cavity_single_1x2", "x": 7, "y": 8},
+        {"part": "nr_win_narrow_shop_1w", "x": 8, "y": 8},
 
         # --- Left Forward 5w 3-Story Red-Brick & Flemish-Brick-Roof Canal Home (`x=0..4, y=0..9`, baseline `y=9`!) ---
         *_flat_parapet_deck(0, 0, 5, 2, flemish_brick_tiles),
@@ -1576,7 +1597,7 @@ def build_10_canal_waterfront_buildings() -> list[dict[str, Any]]:
         "id": "c23_twin_canal_rowhouses",
         "name": "쌍둥이 운하 협소 주택",
         "enName": "Twin Stepped Canal Rowhouses",
-        "description": "붉은 벽돌 평지붕과 화물 도르래·발코니를 갖춘 좌측 3층 주택과, 청석 평지붕·파란 덧창을 얹고 1칸 뒤로 단차지게 맞물린 우측 2층 회벽 주택이 나란히 두 현관을 여는 쌍둥이 운하 연립가.",
+        "description": "붉은 벽돌 평지붕과 화물 도르래·발코니를 갖춘 좌측 3층 주택과, 청석 평지붕·파란 덧창을 얹고 층고를 낮춰 나란히 맞물린 우측 2층 회벽 주택이 두 현관을 여는 쌍둥이 운하 연립가.",
         "cat": "harbour",
         "interior": ["house", "living"],
         "tags": [
@@ -1595,7 +1616,7 @@ def build_10_canal_waterfront_buildings() -> list[dict[str, Any]]:
                 "doorStrip": "door_oak_single_strip",
             },
             {
-                "x": 7, "y": 7, "w": 1, "h": 2,
+                "x": 7, "y": 8, "w": 1, "h": 2,
                 "cavity": "cavity_single_1x2",
                 "doorClosed": "door_oak_single_f0",
                 "doorStrip": "door_oak_single_strip",

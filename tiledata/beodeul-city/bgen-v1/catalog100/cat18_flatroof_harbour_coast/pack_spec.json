@@ -4,7 +4,7 @@
   "title": "평지붕 항구·해안·등대·조선 10종",
   "newPartsCount": 9,
   "typesCount": 10,
-  "unique2LayerTiles": 383,
+  "unique2LayerTiles": 366,
   "pvErrors": 0,
   "overlapErrors": 0,
   "buildings": [
@@ -3147,7 +3147,7 @@
       "id": "c18_breakwater_pier_fort",
       "name": "평지붕 방파제 석조 요새·부두청",
       "enName": "Breakwater Basalt Flat-Parapet Pier Fort",
-      "description": "검은 현무암 성가퀴 평지붕 위에 화톳불 봉화대가 타오르는 전방 방파제 보루와 좌측 후면 감시 망루가 맞물린 해안 방어 요새 겸 군항 부두청.",
+      "description": "전방으로 1칸 돌출한 3층 흑현무암 성가퀴 감시 보루탑과 화톳불 봉화대가 타오르는 우측 후면 방파제 본관이 깔끔한 수직 음영 단차로 맞물린 해안 방어 요새 겸 부두청.",
       "cat": "harbour",
       "interior": [
         "guard_room",
@@ -3188,159 +3188,90 @@
       "height": 9,
       "stamps": [
         {
-          "part": "cf_tower_basalt_top_4w",
-          "x": 0,
-          "y": 0
-        },
-        {
-          "part": "cf_tower_basalt_shaft_4w",
-          "x": 0,
-          "y": 4
-        },
-        {
-          "part": "cf_tower_basalt_base_4w",
-          "x": 0,
-          "y": 6
-        },
-        {
-          "part": "c12_ao_seam_left_1x3",
-          "x": 2,
-          "y": 4
-        },
-        {
-          "part": "rd_parapet_north_nw_1x1",
-          "x": 3,
-          "y": 2
-        },
-        {
-          "part": "rd_parapet_north_m_1x1",
+          "macro": "band_span",
           "x": 4,
-          "y": 2
+          "y": 2,
+          "w": 7,
+          "left": "cf_parapet_basalt_m",
+          "mids": [
+            "cf_parapet_basalt_m"
+          ],
+          "right": "cf_parapet_basalt_r"
         },
         {
-          "part": "rd_parapet_north_m_1x1",
-          "x": 5,
-          "y": 2
-        },
-        {
-          "part": "rd_parapet_north_m_1x1",
-          "x": 6,
-          "y": 2
-        },
-        {
-          "part": "rd_parapet_north_m_1x1",
-          "x": 7,
-          "y": 2
-        },
-        {
-          "part": "rd_parapet_north_m_1x1",
-          "x": 8,
-          "y": 2
-        },
-        {
-          "part": "rd_parapet_north_m_1x1",
-          "x": 9,
-          "y": 2
-        },
-        {
-          "part": "rd_parapet_north_ne_1x1",
-          "x": 10,
-          "y": 2
-        },
-        {
-          "part": "c11_slab_slate_a",
-          "x": 3,
-          "y": 3
-        },
-        {
-          "part": "c11_slab_slate_b",
+          "part": "c21_slab_basalt_flat_b",
           "x": 4,
           "y": 3
         },
         {
-          "part": "c11_slab_slate_a",
+          "part": "c21_slab_basalt_flat_a",
           "x": 5,
           "y": 3
         },
         {
-          "part": "c11_slab_slate_b",
+          "part": "c21_slab_basalt_flat_b",
           "x": 6,
           "y": 3
         },
         {
-          "part": "c11_slab_slate_a",
+          "part": "c21_slab_basalt_flat_a",
           "x": 7,
           "y": 3
         },
         {
-          "part": "c11_slab_slate_b",
+          "part": "c21_slab_basalt_flat_b",
           "x": 8,
           "y": 3
         },
         {
-          "part": "c11_slab_slate_a",
+          "part": "c21_slab_basalt_flat_a",
           "x": 9,
           "y": 3
         },
         {
-          "part": "c11_slab_slate_b",
+          "part": "c21_slab_basalt_flat_b",
           "x": 10,
           "y": 3
         },
         {
-          "part": "c11_slab_slate_b",
-          "x": 3,
-          "y": 4
-        },
-        {
-          "part": "c11_slab_slate_a",
+          "part": "c21_slab_basalt_flat_a",
           "x": 4,
           "y": 4
         },
         {
-          "part": "c11_slab_slate_b",
+          "part": "c21_slab_basalt_flat_b",
           "x": 5,
           "y": 4
         },
         {
-          "part": "c11_slab_slate_a",
+          "part": "c21_slab_basalt_flat_a",
           "x": 6,
           "y": 4
         },
         {
-          "part": "c11_slab_slate_b",
+          "part": "c21_slab_basalt_flat_b",
           "x": 7,
           "y": 4
         },
         {
-          "part": "c11_slab_slate_a",
+          "part": "c21_slab_basalt_flat_a",
           "x": 8,
           "y": 4
         },
         {
-          "part": "c11_slab_slate_b",
+          "part": "c21_slab_basalt_flat_b",
           "x": 9,
           "y": 4
         },
         {
-          "part": "c11_slab_slate_a",
+          "part": "c21_slab_basalt_flat_a",
           "x": 10,
           "y": 4
-        },
-        {
-          "part": "rd_parapet_west_1x1",
-          "x": 3,
-          "y": 3
         },
         {
           "part": "rd_parapet_east_1x1",
           "x": 10,
           "y": 3
-        },
-        {
-          "part": "rd_parapet_south_sw_1x1",
-          "x": 3,
-          "y": 4
         },
         {
           "part": "rd_parapet_south_m_1x1",
@@ -3378,55 +3309,83 @@
           "y": 4
         },
         {
-          "part": "c18_roof_beacon_brazier_2x2",
-          "x": 6,
-          "y": 1
-        },
-        {
-          "part": "c11_slab_slate_b",
-          "x": 3,
-          "y": 5
-        },
-        {
-          "part": "c11_slab_slate_a",
-          "x": 4,
-          "y": 5
-        },
-        {
-          "part": "c11_slab_slate_b",
+          "part": "c11_roof_skylight_2x1",
           "x": 5,
-          "y": 5
+          "y": 3
         },
         {
-          "part": "c11_slab_slate_a",
-          "x": 6,
-          "y": 5
-        },
-        {
-          "part": "c11_slab_slate_b",
+          "part": "c18_roof_beacon_brazier_2x2",
           "x": 7,
-          "y": 5
+          "y": 2
         },
         {
-          "part": "c11_slab_slate_a",
-          "x": 8,
-          "y": 5
-        },
-        {
-          "part": "c11_slab_slate_b",
-          "x": 9,
-          "y": 5
-        },
-        {
-          "part": "c11_slab_slate_a",
-          "x": 10,
-          "y": 5
+          "macro": "band_span",
+          "x": 4,
+          "y": 5,
+          "w": 7,
+          "left": "ge_band_stone_m",
+          "mids": [
+            "ge_band_stone_m"
+          ],
+          "right": "ge_band_stone_r"
         },
         {
           "macro": "wall_span",
-          "x": 3,
-          "y": 5,
-          "w": 8,
+          "x": 4,
+          "y": 6,
+          "w": 7,
+          "left": "cf_wall_basalt_pmA",
+          "mids": [
+            "cf_wall_basalt_pmB",
+            "cf_wall_basalt_pmA"
+          ],
+          "right": "cf_wall_basalt_pr"
+        },
+        {
+          "part": "rd_ao_seam_right_1x2",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "rd_ao_seam_right_1x2",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "rd_ao_seam_right_1x2",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "tw_win_arrow_slit_1w",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "c09_banner_shield_1x2",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cavity_arch_2x2",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "tw_win_arrow_slit_1w",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 0,
+          "w": 4,
           "left": "cf_parapet_basalt_l",
           "mids": [
             "cf_parapet_basalt_m"
@@ -3434,10 +3393,129 @@
           "right": "cf_parapet_basalt_r"
         },
         {
-          "macro": "wall_span",
+          "part": "c21_slab_basalt_flat_b",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "c21_slab_basalt_flat_a",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "c21_slab_basalt_flat_b",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "c21_slab_basalt_flat_a",
           "x": 3,
+          "y": 1
+        },
+        {
+          "part": "c21_slab_basalt_flat_a",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "c21_slab_basalt_flat_b",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "c21_slab_basalt_flat_a",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "c21_slab_basalt_flat_b",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_west_1x1",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_east_1x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_south_sw_1x1",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_south_se_1x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "c11_roof_hatch_1x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "c21_roof_watch_brazier_1x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "cf_wall_basalt_l",
+          "mids": [
+            "cf_wall_basalt_mA",
+            "cf_wall_basalt_mB"
+          ],
+          "right": "cf_wall_basalt_r"
+        },
+        {
+          "part": "cf_win_basalt_2w",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "cf_wall_basalt_l",
+          "mids": [
+            "cf_wall_basalt_mA",
+            "cf_wall_basalt_mB"
+          ],
+          "right": "cf_wall_basalt_r"
+        },
+        {
+          "part": "tw_win_arrow_slit_1w",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "tw_win_arrow_slit_1w",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
           "y": 7,
-          "w": 8,
+          "w": 4,
           "left": "cf_wall_basalt_pl",
           "mids": [
             "cf_wall_basalt_pmA",
@@ -3446,40 +3524,20 @@
           "right": "cf_wall_basalt_pr"
         },
         {
-          "part": "tw_win_arrow_slit_1w",
-          "x": 4,
-          "y": 7
-        },
-        {
-          "part": "c09_banner_shield_1x2",
-          "x": 5,
-          "y": 7
-        },
-        {
-          "part": "cavity_arch_2x2",
-          "x": 6,
-          "y": 7
-        },
-        {
-          "part": "addon_lantern_lit",
-          "x": 8,
-          "y": 7
-        },
-        {
-          "part": "tw_win_arrow_slit_1w",
-          "x": 9,
+          "part": "c06_sign_anchor_1x1",
+          "x": 0,
           "y": 7
         },
         {
           "part": "c06_addon_anchor_ropes_2x1",
-          "x": 8,
+          "x": 1,
           "y": 8
         }
       ],
       "doorEvents": [
         {
           "x": 6,
-          "y": 7,
+          "y": 6,
           "w": 2,
           "h": 2,
           "cavity": "cavity_arch_2x2",
@@ -3493,7 +3551,7 @@
           "id": "door",
           "kind": "entrance",
           "dx": 6,
-          "dy": 8,
+          "dy": 7,
           "w": 2,
           "h": 1,
           "note": "출입구"
@@ -3502,10 +3560,10 @@
       "access": [
         {
           "dx": 7,
-          "dy": 9
+          "dy": 8
         }
       ],
-      "dualCells": 33,
+      "dualCells": 45,
       "pixelDiff": 0,
       "preview": "previews/t08_c18_breakwater_pier_fort.png"
     },

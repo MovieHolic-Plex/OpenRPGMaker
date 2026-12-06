@@ -4,7 +4,7 @@
   "title": "병원·학교·고아원·기숙사·목욕탕 10종",
   "newPartsCount": 7,
   "typesCount": 10,
-  "unique2LayerTiles": 380,
+  "unique2LayerTiles": 381,
   "pvErrors": 0,
   "overlapErrors": 0,
   "buildings": [
@@ -2176,12 +2176,7 @@
           "y": 5
         },
         {
-          "part": "rd_parapet_north_m_1x1",
-          "x": 6,
-          "y": 1
-        },
-        {
-          "part": "rd_parapet_north_m_1x1",
+          "part": "rd_parapet_north_nw_1x1",
           "x": 7,
           "y": 1
         },
@@ -2196,11 +2191,6 @@
           "y": 1
         },
         {
-          "part": "c12_roof_timber_flat_a",
-          "x": 6,
-          "y": 2
-        },
-        {
           "part": "c12_roof_timber_flat_b",
           "x": 7,
           "y": 2
@@ -2216,12 +2206,7 @@
           "y": 2
         },
         {
-          "part": "rd_parapet_south_m_1x1",
-          "x": 6,
-          "y": 2
-        },
-        {
-          "part": "rd_parapet_south_m_1x1",
+          "part": "rd_parapet_south_sw_1x1",
           "x": 7,
           "y": 2
         },
@@ -2238,11 +2223,6 @@
         {
           "part": "ci_chimney_hearth_2x2",
           "x": 7,
-          "y": 0
-        },
-        {
-          "part": "c15_roof_steam_vent_1x2",
-          "x": 9,
           "y": 0
         },
         {
@@ -2278,6 +2258,11 @@
           "part": "rd_ao_seam_right_1x2",
           "x": 7,
           "y": 5
+        },
+        {
+          "part": "tc_win_casement_lit_1w",
+          "x": 8,
+          "y": 3
         },
         {
           "part": "c03_win_warm_hearth_2w",
@@ -2556,7 +2541,7 @@
           "dy": 8
         }
       ],
-      "dualCells": 32,
+      "dualCells": 33,
       "pixelDiff": 0,
       "preview": "previews/t05_c30_charity_soup_kitchen.png"
     },

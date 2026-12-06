@@ -1383,52 +1383,113 @@ def build_10_harbour_flatroof_buildings() -> list[dict[str, Any]]:
 
     # =========================================================================
     # 8. `c18_breakwater_pier_fort` — 평지붕 방파제 석조 요새·부두청 (11x9, large)
-    #    Heavy volcanic basalt flat-parapet breakwater bastion:
-    #    - Recessed Left Crenellated Basalt Watch-Turret (`x=0..3`, baseline `y=7` = 1 tile north!)
-    #    - Forward Right Heavy Basalt Crenellated Flat-Parapet Pier Bastion (`x=3..10`, baseline `y=8`)
-    #      crowned with burning `c18_roof_beacon_brazier_2x2`, anchor & arrow slits!
+    #    Heavy volcanic basalt flat-parapet breakwater bastion (ZERO column overlap!):
+    #    - Forward Left 4w Crenellated Basalt Bastion Watchtower (`x=0..3`, baseline `y=8` = +1 tile south!)
+    #    - Recessed Right 7w Heavy Basalt Flat-Parapet Pier Hall (`x=4..10`, baseline `y=7` = 1 tile north!)
+    #      crowned with burning `c18_roof_beacon_brazier_2x2`, skylight, anchor & arrow slits!
     # =========================================================================
+    basalt_tiles = ["c21_slab_basalt_flat_a", "c21_slab_basalt_flat_b"]
     b8_stamps: list[dict[str, Any]] = [
-        # Recessed Left Crenellated Basalt Watch-Turret (`x=0..3, y=0..7`, baseline `y=7`!)
-        # Shaft spans `x=8..55px`, tucking 8px cleanly behind `x=3..10` forward bastion!
-        {"part": "cf_tower_basalt_top_4w", "x": 0, "y": 0},
-        {"part": "cf_tower_basalt_shaft_4w", "x": 0, "y": 4},
-        {"part": "cf_tower_basalt_base_4w", "x": 0, "y": 6},
-        {"part": "c12_ao_seam_left_1x3", "x": 2, "y": 4},
-
-        # Forward Right Heavy Basalt Flat-Parapet Breakwater Bastion (`x=3..10, y=2..8`, baseline `y=8`)
-        *_flat_parapet_deck(3, 2, 8, 2, slate_tiles),
-        {"part": "c18_roof_beacon_brazier_2x2", "x": 6, "y": 1},
-        # Dark slate shadow backing under merlon notches at `y=5` so zero grass peeks through!
-        *[{"part": "c11_slab_slate_a" if cx % 2 == 0 else "c11_slab_slate_b", "x": cx, "y": 5} for cx in range(3, 11)],
-        # Crenellated dark basalt parapet & machicolation cornice (`y=5..6`)
+        # --- Recessed Right 7w Heavy Basalt Breakwater Pier Hall (`x=4..10, y=2..7`, baseline `y=7`) ---
+        {
+            "macro": "band_span",
+            "x": 4, "y": 2, "w": 7,
+            "left": "cf_parapet_basalt_m",
+            "mids": ["cf_parapet_basalt_m"],
+            "right": "cf_parapet_basalt_r",
+        },
+        *[
+            {"part": basalt_tiles[(cx + cy) % 2], "x": cx, "y": cy}
+            for cy in (3, 4)
+            for cx in range(4, 11)
+        ],
+        {"part": "rd_parapet_east_1x1", "x": 10, "y": 3},
+        *[{"part": "rd_parapet_south_m_1x1", "x": cx, "y": 4} for cx in range(4, 10)],
+        {"part": "rd_parapet_south_se_1x1", "x": 10, "y": 4},
+        {"part": "c11_roof_skylight_2x1", "x": 5, "y": 3},
+        {"part": "c18_roof_beacon_brazier_2x2", "x": 7, "y": 2},
+        # Molded stone cornice course (`x=4..10, y=5`)
+        {
+            "macro": "band_span",
+            "x": 4, "y": 5, "w": 7,
+            "left": "ge_band_stone_m",
+            "mids": ["ge_band_stone_m"],
+            "right": "ge_band_stone_r",
+        },
+        # Heavy battered basalt pier hall wall (`x=4..10, y=6..7`, grounded at `y=7`)
         {
             "macro": "wall_span",
-            "x": 3, "y": 5, "w": 8,
+            "x": 4, "y": 6, "w": 7,
+            "left": "cf_wall_basalt_pmA",
+            "mids": ["cf_wall_basalt_pmB", "cf_wall_basalt_pmA"],
+            "right": "cf_wall_basalt_pr",
+        },
+        # Crisp vertical AO shadow seam cast by forward `x=0..3` bastion tower onto `x=4` (`rows 3..7`, below sky notches!)
+        {"part": "rd_ao_seam_right_1x2", "x": 4, "y": 3},
+        {"part": "rd_ao_seam_right_1x2", "x": 4, "y": 4},
+        {"part": "rd_ao_seam_right_1x2", "x": 4, "y": 6},
+        {"part": "tw_win_arrow_slit_1w", "x": 4, "y": 6},
+        {"part": "c09_banner_shield_1x2", "x": 5, "y": 6},
+        {"part": "cavity_arch_2x2", "x": 6, "y": 6},
+        {"part": "addon_lantern_lit", "x": 8, "y": 6},
+        {"part": "tw_win_arrow_slit_1w", "x": 9, "y": 6},
+
+        # --- Forward Left 4w Crenellated Basalt Bastion Watchtower (`x=0..3, y=0..8`, baseline `y=8` = +1 tile south!) ---
+        {
+            "macro": "band_span",
+            "x": 0, "y": 0, "w": 4,
             "left": "cf_parapet_basalt_l",
             "mids": ["cf_parapet_basalt_m"],
             "right": "cf_parapet_basalt_r",
         },
-        # Heavy battered basalt pier foundation (`y=7..8`)
+        *[
+            {"part": basalt_tiles[(cx + cy) % 2], "x": cx, "y": cy}
+            for cy in (1, 2)
+            for cx in range(0, 4)
+        ],
+        {"part": "rd_parapet_west_1x1", "x": 0, "y": 1},
+        {"part": "rd_parapet_east_1x1", "x": 3, "y": 1},
+        {"part": "rd_parapet_south_sw_1x1", "x": 0, "y": 2},
+        {"part": "rd_parapet_south_m_1x1", "x": 1, "y": 2},
+        {"part": "rd_parapet_south_m_1x1", "x": 2, "y": 2},
+        {"part": "rd_parapet_south_se_1x1", "x": 3, "y": 2},
+        {"part": "c11_roof_hatch_1x1", "x": 1, "y": 1},
+        {"part": "c21_roof_watch_brazier_1x1", "x": 2, "y": 1},
+        # 3F Basalt Watchtower Wall (`x=0..3, y=3..4`)
         {
             "macro": "wall_span",
-            "x": 3, "y": 7, "w": 8,
+            "x": 0, "y": 3, "w": 4,
+            "left": "cf_wall_basalt_l",
+            "mids": ["cf_wall_basalt_mA", "cf_wall_basalt_mB"],
+            "right": "cf_wall_basalt_r",
+        },
+        {"part": "cf_win_basalt_2w", "x": 1, "y": 3},
+        # 2F Basalt Watchtower Wall (`x=0..3, y=5..6`)
+        {
+            "macro": "wall_span",
+            "x": 0, "y": 5, "w": 4,
+            "left": "cf_wall_basalt_l",
+            "mids": ["cf_wall_basalt_mA", "cf_wall_basalt_mB"],
+            "right": "cf_wall_basalt_r",
+        },
+        {"part": "tw_win_arrow_slit_1w", "x": 1, "y": 5},
+        {"part": "tw_win_arrow_slit_1w", "x": 2, "y": 5},
+        # 1F Heavy Battered Basalt Bastion Plinth (`x=0..3, y=7..8`, grounded cleanly on `y=8`)
+        {
+            "macro": "wall_span",
+            "x": 0, "y": 7, "w": 4,
             "left": "cf_wall_basalt_pl",
             "mids": ["cf_wall_basalt_pmA", "cf_wall_basalt_pmB"],
             "right": "cf_wall_basalt_pr",
         },
-        {"part": "tw_win_arrow_slit_1w", "x": 4, "y": 7},
-        {"part": "c09_banner_shield_1x2", "x": 5, "y": 7},
-        {"part": "cavity_arch_2x2", "x": 6, "y": 7},
-        {"part": "addon_lantern_lit", "x": 8, "y": 7},
-        {"part": "tw_win_arrow_slit_1w", "x": 9, "y": 7},
-        {"part": "c06_addon_anchor_ropes_2x1", "x": 8, "y": 8},
+        {"part": "c06_sign_anchor_1x1", "x": 0, "y": 7},
+        {"part": "c06_addon_anchor_ropes_2x1", "x": 1, "y": 8},
     ]
     buildings.append({
         "id": "c18_breakwater_pier_fort",
         "name": "평지붕 방파제 석조 요새·부두청",
         "enName": "Breakwater Basalt Flat-Parapet Pier Fort",
-        "description": "검은 현무암 성가퀴 평지붕 위에 화톳불 봉화대가 타오르는 전방 방파제 보루와 좌측 후면 감시 망루가 맞물린 해안 방어 요새 겸 군항 부두청.",
+        "description": "전방으로 1칸 돌출한 3층 흑현무암 성가퀴 감시 보루탑과 화톳불 봉화대가 타오르는 우측 후면 방파제 본관이 깔끔한 수직 음영 단차로 맞물린 해안 방어 요새 겸 부두청.",
         "cat": "harbour",
         "interior": ["guard_room", "waiting_room"],
         "tags": [
@@ -1441,7 +1502,7 @@ def build_10_harbour_flatroof_buildings() -> list[dict[str, Any]]:
         "stamps": b8_stamps,
         "doorEvents": [
             {
-                "x": 6, "y": 7, "w": 2, "h": 2,
+                "x": 6, "y": 6, "w": 2, "h": 2,
                 "cavity": "cavity_arch_2x2",
                 "doorClosed": "door_arch_iron_f0",
                 "doorStrip": "door_arch_iron_strip",

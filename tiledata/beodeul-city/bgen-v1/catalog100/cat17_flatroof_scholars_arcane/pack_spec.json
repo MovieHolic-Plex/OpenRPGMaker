@@ -4810,7 +4810,7 @@
       "id": "c17_stepped_philosopher_tower",
       "name": "3단 계단 평지붕 현자의 관측각",
       "enName": "Three-Tier Stepped Philosopher's Tower",
-      "description": "넓은 석조 기단에서 중간 서고, 최상단 성소까지 3단 계단식 평지붕이 지구라트처럼 솟아오르고 꼭대기 황금 혼천의가 빛나는 현자의 철학·천문 관측각.",
+      "description": "낮은 좌측 열람 테라스와 전방 돌출 중앙 서고, 우측 뒤로 솟은 천문 성소까지 비대칭 3단 계단식 평지붕과 수직 단차 음영이 입체적으로 맞물리고 꼭대기 황금 혼천의가 빛나는 현자의 관측각.",
       "cat": "town",
       "interior": [
         "study",
@@ -4841,7 +4841,7 @@
         "sage-sanctum",
         "orrery"
       ],
-      "width": 10,
+      "width": 11,
       "height": 11,
       "stamps": [
         {
@@ -4860,6 +4860,11 @@
           "y": 5
         },
         {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 3,
+          "y": 5
+        },
+        {
           "part": "c11_slab_stone_a",
           "x": 0,
           "y": 6
@@ -4876,6 +4881,11 @@
         },
         {
           "part": "c11_slab_stone_b",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "c11_slab_stone_b",
           "x": 0,
           "y": 7
         },
@@ -4887,6 +4897,11 @@
         {
           "part": "c11_slab_stone_b",
           "x": 2,
+          "y": 7
+        },
+        {
+          "part": "c11_slab_stone_a",
+          "x": 3,
           "y": 7
         },
         {
@@ -4910,140 +4925,224 @@
           "y": 7
         },
         {
-          "part": "rd_parapet_north_m_1x1",
-          "x": 7,
-          "y": 5
-        },
-        {
-          "part": "rd_parapet_north_m_1x1",
-          "x": 8,
-          "y": 5
-        },
-        {
-          "part": "rd_parapet_north_ne_1x1",
-          "x": 9,
-          "y": 5
-        },
-        {
-          "part": "c11_slab_stone_b",
-          "x": 7,
-          "y": 6
-        },
-        {
-          "part": "c11_slab_stone_a",
-          "x": 8,
-          "y": 6
-        },
-        {
-          "part": "c11_slab_stone_b",
-          "x": 9,
-          "y": 6
-        },
-        {
-          "part": "c11_slab_stone_a",
-          "x": 7,
-          "y": 7
-        },
-        {
-          "part": "c11_slab_stone_b",
-          "x": 8,
-          "y": 7
-        },
-        {
-          "part": "c11_slab_stone_a",
-          "x": 9,
-          "y": 7
-        },
-        {
-          "part": "rd_parapet_east_1x1",
-          "x": 9,
-          "y": 6
-        },
-        {
           "part": "rd_parapet_south_m_1x1",
-          "x": 7,
+          "x": 3,
           "y": 7
         },
         {
-          "part": "rd_parapet_south_m_1x1",
-          "x": 8,
-          "y": 7
-        },
-        {
-          "part": "rd_parapet_south_se_1x1",
-          "x": 9,
-          "y": 7
+          "part": "c11_roof_hatch_1x1",
+          "x": 1,
+          "y": 6
         },
         {
           "macro": "wall_span",
           "x": 0,
           "y": 8,
-          "w": 10,
+          "w": 4,
           "left": "ge_wall_plinth_l",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_m"
+        },
+        {
+          "part": "sl_win_balustrade_1w",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "c12_ao_seam_left_1x3",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "rd_parapet_north_nw_1x1",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_ne_1x1",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "part": "c11_slab_stone_b",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_stone_a",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_stone_b",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_stone_a",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_stone_a",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_stone_b",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_stone_a",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_stone_b",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_west_1x1",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_east_1x1",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_south_sw_1x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_se_1x1",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "c17_roof_orrery_globe_2x2",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 5,
+          "left": "ge_wall_stone_mA",
+          "mids": [
+            "ge_wall_stone_mB",
+            "ge_wall_stone_mA"
+          ],
+          "right": "ge_wall_stone_r"
+        },
+        {
+          "part": "c05_win_arcane_stained_2w",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "macro": "band_span",
+          "x": 6,
+          "y": 6,
+          "w": 5,
+          "left": "ge_band_stone_m",
+          "mids": [
+            "ge_band_stone_m"
+          ],
+          "right": "ge_band_stone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 5,
+          "left": "ge_wall_plinth_m",
           "mids": [
             "ge_wall_plinth_m"
           ],
           "right": "ge_wall_plinth_r"
         },
         {
-          "part": "tw_win_arrow_slit_1w",
-          "x": 0,
-          "y": 8
-        },
-        {
-          "part": "tw_win_arrow_slit_1w",
-          "x": 9,
-          "y": 8
-        },
-        {
-          "part": "c12_ao_seam_left_1x3",
-          "x": 1,
+          "part": "rs_win_stained_lancet",
+          "x": 8,
           "y": 7
         },
         {
-          "part": "rd_ao_seam_right_1x2",
-          "x": 8,
-          "y": 6
+          "part": "lf_ao_wing_seam_1x3",
+          "x": 7,
+          "y": 4
         },
         {
           "part": "rd_ao_seam_right_1x2",
-          "x": 8,
-          "y": 8
+          "x": 7,
+          "y": 7
         },
         {
           "part": "rd_parapet_north_nw_1x1",
-          "x": 2,
-          "y": 4
-        },
-        {
-          "part": "rd_parapet_north_m_1x1",
           "x": 3,
-          "y": 4
+          "y": 3
         },
         {
           "part": "rd_parapet_north_m_1x1",
           "x": 4,
-          "y": 4
+          "y": 3
         },
         {
           "part": "rd_parapet_north_m_1x1",
           "x": 5,
-          "y": 4
-        },
-        {
-          "part": "rd_parapet_north_m_1x1",
-          "x": 6,
-          "y": 4
+          "y": 3
         },
         {
           "part": "rd_parapet_north_ne_1x1",
-          "x": 7,
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_stone_b",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_stone_a",
+          "x": 4,
           "y": 4
         },
         {
           "part": "c11_slab_stone_b",
-          "x": 2,
-          "y": 5
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_stone_a",
+          "x": 6,
+          "y": 4
         },
         {
           "part": "c11_slab_stone_a",
@@ -5066,17 +5165,17 @@
           "y": 5
         },
         {
-          "part": "c11_slab_stone_a",
-          "x": 7,
-          "y": 5
+          "part": "rd_parapet_west_1x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_east_1x1",
+          "x": 6,
+          "y": 4
         },
         {
           "part": "rd_parapet_south_sw_1x1",
-          "x": 2,
-          "y": 5
-        },
-        {
-          "part": "rd_parapet_south_m_1x1",
           "x": 3,
           "y": 5
         },
@@ -5088,23 +5187,23 @@
         {
           "part": "rd_parapet_south_m_1x1",
           "x": 5,
-          "y": 5
-        },
-        {
-          "part": "rd_parapet_south_m_1x1",
-          "x": 6,
           "y": 5
         },
         {
           "part": "rd_parapet_south_se_1x1",
-          "x": 7,
+          "x": 6,
           "y": 5
         },
         {
+          "part": "c11_roof_chimney_flat_1x2",
+          "x": 4,
+          "y": 2
+        },
+        {
           "macro": "wall_span",
-          "x": 2,
+          "x": 3,
           "y": 6,
-          "w": 6,
+          "w": 4,
           "left": "ge_wall_stone_l",
           "mids": [
             "ge_wall_stone_mA",
@@ -5114,19 +5213,14 @@
         },
         {
           "part": "rs_win_stained_lancet",
-          "x": 3,
-          "y": 6
-        },
-        {
-          "part": "rs_win_stained_lancet",
-          "x": 5,
+          "x": 4,
           "y": 6
         },
         {
           "macro": "band_span",
-          "x": 2,
+          "x": 3,
           "y": 8,
-          "w": 6,
+          "w": 4,
           "left": "ge_band_stone_l",
           "mids": [
             "ge_band_stone_m"
@@ -5135,19 +5229,14 @@
         },
         {
           "macro": "wall_span",
-          "x": 2,
+          "x": 3,
           "y": 9,
-          "w": 6,
+          "w": 4,
           "left": "ge_wall_plinth_l",
           "mids": [
             "ge_wall_plinth_m"
           ],
           "right": "ge_wall_plinth_r"
-        },
-        {
-          "part": "sl_win_balustrade_1w",
-          "x": 2,
-          "y": 9
         },
         {
           "part": "addon_lantern_lit",
@@ -5163,103 +5252,6 @@
           "part": "c17_sign_owl_book_1x1",
           "x": 6,
           "y": 9
-        },
-        {
-          "part": "sl_win_balustrade_1w",
-          "x": 7,
-          "y": 9
-        },
-        {
-          "part": "rd_parapet_north_nw_1x1",
-          "x": 3,
-          "y": 1
-        },
-        {
-          "part": "rd_parapet_north_m_1x1",
-          "x": 4,
-          "y": 1
-        },
-        {
-          "part": "rd_parapet_north_m_1x1",
-          "x": 5,
-          "y": 1
-        },
-        {
-          "part": "rd_parapet_north_ne_1x1",
-          "x": 6,
-          "y": 1
-        },
-        {
-          "part": "c11_slab_stone_b",
-          "x": 3,
-          "y": 2
-        },
-        {
-          "part": "c11_slab_stone_a",
-          "x": 4,
-          "y": 2
-        },
-        {
-          "part": "c11_slab_stone_b",
-          "x": 5,
-          "y": 2
-        },
-        {
-          "part": "c11_slab_stone_a",
-          "x": 6,
-          "y": 2
-        },
-        {
-          "part": "rd_parapet_south_sw_1x1",
-          "x": 3,
-          "y": 2
-        },
-        {
-          "part": "rd_parapet_south_m_1x1",
-          "x": 4,
-          "y": 2
-        },
-        {
-          "part": "rd_parapet_south_m_1x1",
-          "x": 5,
-          "y": 2
-        },
-        {
-          "part": "rd_parapet_south_se_1x1",
-          "x": 6,
-          "y": 2
-        },
-        {
-          "part": "c17_roof_orrery_globe_2x2",
-          "x": 4,
-          "y": 0
-        },
-        {
-          "macro": "wall_span",
-          "x": 3,
-          "y": 3,
-          "w": 4,
-          "left": "ge_wall_stone_l",
-          "mids": [
-            "ge_wall_stone_mA"
-          ],
-          "right": "ge_wall_stone_r"
-        },
-        {
-          "part": "c05_win_arcane_stained_2w",
-          "x": 4,
-          "y": 3
-        },
-        {
-          "macro": "band_span",
-          "x": 3,
-          "y": 5,
-          "w": 4,
-          "left": "ge_band_stone_l",
-          "mids": [
-            "ge_band_stone_m"
-          ],
-          "right": "ge_band_stone_r"
         }
       ],
       "doorEvents": [
@@ -5291,7 +5283,7 @@
           "dy": 11
         }
       ],
-      "dualCells": 44,
+      "dualCells": 45,
       "pixelDiff": 0,
       "preview": "previews/t10_c17_stepped_philosopher_tower.png"
     }

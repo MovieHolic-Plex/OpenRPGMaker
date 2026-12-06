@@ -4,10 +4,10 @@
   "waiverId": "owner-building-gen-catalog100-2026-12-06",
   "totalTypes": 400,
   "baseCount": 70452,
-  "newCount": 76575,
-  "addedUniqueTiles": 6046,
-  "naiveFlatCells": 35142,
-  "tileCompressionRatio": 5.81,
+  "newCount": 76768,
+  "addedUniqueTiles": 5991,
+  "naiveFlatCells": 35165,
+  "tileCompressionRatio": 5.87,
   "pinDiffs": 0,
   "retiredLegacyBuildings": 0,
   "buildings": [
@@ -176,7 +176,7 @@
       ],
       "entrances": 1,
       "doorEvents": 1,
-      "uniqueTilesUsed": 60,
+      "uniqueTilesUsed": 68,
       "preview": "cat01_village_homes/previews/t08_c01_asym_vestibule_home.png"
     },
     {
@@ -197,7 +197,7 @@
       ],
       "entrances": 1,
       "doorEvents": 1,
-      "uniqueTilesUsed": 52,
+      "uniqueTilesUsed": 51,
       "preview": "cat01_village_homes/previews/t09_c01_twin_dormer_longhouse.png"
     },
     {
@@ -355,9 +355,9 @@
       "packTitle": "상점·시장·공방 10종",
       "name": "보석·시계 세공점",
       "enName": "Royal Jeweler & Watchmaker",
-      "width": 8,
-      "height": 8,
-      "tier": "medium",
+      "width": 10,
+      "height": 9,
+      "tier": "large",
       "cat": "town",
       "style": "violetslate",
       "interiors": [
@@ -366,7 +366,7 @@
       ],
       "entrances": 1,
       "doorEvents": 1,
-      "uniqueTilesUsed": 70,
+      "uniqueTilesUsed": 89,
       "preview": "cat02_shops_market/previews/t07_c02_jeweler_watchmaker.png"
     },
     {
@@ -630,7 +630,7 @@
       "name": "2층 발코니 대여관",
       "enName": "Twin-Balcony Grand Guild Tavern",
       "width": 16,
-      "height": 12,
+      "height": 10,
       "tier": "xlarge",
       "cat": "town",
       "style": "violetslate",
@@ -1032,7 +1032,7 @@
       ],
       "entrances": 1,
       "doorEvents": 1,
-      "uniqueTilesUsed": 98,
+      "uniqueTilesUsed": 88,
       "preview": "cat05_arcane_herbal/previews/t07_c05_marble_city_library.png"
     },
     {
@@ -1348,7 +1348,7 @@
       ],
       "entrances": 1,
       "doorEvents": 1,
-      "uniqueTilesUsed": 87,
+      "uniqueTilesUsed": 82,
       "preview": "cat07_sacred_civic/previews/t01_c07_cruciform_abbey.png"
     },
     {
@@ -1475,7 +1475,7 @@
       ],
       "entrances": 1,
       "doorEvents": 1,
-      "uniqueTilesUsed": 68,
+      "uniqueTilesUsed": 81,
       "preview": "cat07_sacred_civic/previews/t07_c07_tshape_town_hall.png"
     },
     {
@@ -1701,7 +1701,7 @@
       ],
       "entrances": 1,
       "doorEvents": 1,
-      "uniqueTilesUsed": 82,
+      "uniqueTilesUsed": 76,
       "preview": "cat08_noble_estates/previews/t07_c08_lshape_stone_terrace.png"
     },
     {
@@ -2265,7 +2265,7 @@
       ],
       "entrances": 1,
       "doorEvents": 1,
-      "uniqueTilesUsed": 64,
+      "uniqueTilesUsed": 65,
       "preview": "cat11_flatroof_civic_homes/previews/t02_c11_flatroof_brick_atelier.png"
     },
     {
@@ -3524,7 +3524,7 @@
       "packTitle": "평지붕 학술·천문·연금·온실 10종",
       "name": "3단 계단 평지붕 현자의 관측각",
       "enName": "Three-Tier Stepped Philosopher's Tower",
-      "width": 10,
+      "width": 11,
       "height": 11,
       "tier": "large",
       "cat": "town",
@@ -3535,7 +3535,7 @@
       ],
       "entrances": 1,
       "doorEvents": 1,
-      "uniqueTilesUsed": 54,
+      "uniqueTilesUsed": 56,
       "preview": "cat17_flatroof_scholars_arcane/previews/t10_c17_stepped_philosopher_tower.png"
     },
     {
@@ -3714,7 +3714,7 @@
       ],
       "entrances": 1,
       "doorEvents": 1,
-      "uniqueTilesUsed": 62,
+      "uniqueTilesUsed": 52,
       "preview": "cat18_flatroof_harbour_coast/previews/t08_c18_breakwater_pier_fort.png"
     },
     {
@@ -4565,7 +4565,7 @@
       ],
       "entrances": 1,
       "doorEvents": 1,
-      "uniqueTilesUsed": 79,
+      "uniqueTilesUsed": 68,
       "preview": "cat22_flatroof_rural_ruins/previews/t06_c22_overgrown_flat_observatory.png"
     },
     {
@@ -4718,7 +4718,7 @@
       ],
       "entrances": 1,
       "doorEvents": 1,
-      "uniqueTilesUsed": 69,
+      "uniqueTilesUsed": 63,
       "preview": "cat23_canal_waterfront/previews/t03_c23_canal_bridge_tollhouse.png"
     },
     {
@@ -4825,7 +4825,7 @@
       ],
       "entrances": 2,
       "doorEvents": 2,
-      "uniqueTilesUsed": 85,
+      "uniqueTilesUsed": 88,
       "preview": "cat23_canal_waterfront/previews/t08_c23_twin_canal_rowhouses.png"
     },
     {
@@ -6954,7 +6954,7 @@
       ],
       "entrances": 1,
       "doorEvents": 1,
-      "uniqueTilesUsed": 102,
+      "uniqueTilesUsed": 101,
       "preview": "cat33_royal_palace_wings/previews/t03_c33_royal_guard_chancery.png"
     },
     {
@@ -7616,7 +7616,7 @@
       ],
       "entrances": 1,
       "doorEvents": 1,
-      "uniqueTilesUsed": 65,
+      "uniqueTilesUsed": 77,
       "preview": "cat36_wizard_arcane_sanctums/previews/t02_c36_astral_orrery_pavilion.png"
     },
     {

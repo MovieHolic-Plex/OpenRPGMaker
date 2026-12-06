@@ -638,6 +638,325 @@ def make_c01_gable_thatch_5w() -> Image.Image:
     return cv.to_image()
 
 
+def _terracotta_shingle_px(x: int, y: int, *, is_left: bool) -> tuple[int, int, int, int]:
+    """Authentic Beodeul scalloped terracotta roof tile texture matching `dw_roof_mid_a`."""
+    row_idx = y // 4
+    ry = y % 4
+    tx = (x + (row_idx % 2) * 3) % 6
+    if ry == 0:
+        # Scalloped bottom overlap shadow line
+        return BRK1 if (is_left and tx in (1, 2, 3, 4)) else BRK0
+    if ry == 1:
+        if tx in (0, 5):
+            return BRK2 if is_left else BRK1
+        return W8 if (is_left and tx in (2, 3)) else (TER1 if is_left else BRK3)
+    if ry == 2:
+        if tx == 0:
+            return BRK1 if is_left else BRK0
+        return TER1 if (is_left and tx in (1, 2, 3)) else (W7 if is_left else BRK2)
+    # ry == 3
+    if tx in (0, 5):
+        return BRK1 if is_left else BRK0
+    return TER0 if is_left else BRK1
+
+
+def make_c01_gable_timber_terra_7w() -> Image.Image:
+    """`7x3` (112x48): Steep 3/4 terracotta gable roof with rich half-timbered tympanum."""
+    cv = GridCanvas(7, 3)
+    mid_x = 55.5
+
+    # 1. Receding 3/4 Scalloped Terracotta Shingle Roof Slopes (y=1..36)
+    for y in range(1, 37):
+        roof_half = min(55.5, 3.5 + (y - 1) * (52.0 / 21.0))
+        xa = max(0, int(round(mid_x - roof_half)))
+        xb = min(111, int(round(mid_x + roof_half)))
+        for x in range(xa, xb + 1):
+            is_left = x < mid_x
+            dist = abs(x - mid_x)
+            if dist <= 1.5:
+                col = GLD1 if (y % 4 == 1) else (W8 if (y % 2 == 0) else TER1)
+            else:
+                col = _terracotta_shingle_px(x, y, is_left=is_left)
+            cv.px(x, y, col)
+        cv.px(xa, y, W1)
+        cv.px(xb, y, W0)
+        if xa + 1 < xb:
+            cv.px(xa + 1, y, W8 if y < 24 else TER1)
+            cv.px(xb - 1, y, BRK0)
+
+    # 2. Front Overhanging Bargeboards + Rich Half-Timbered Gable Tympanum (y=11..47)
+    for y in range(11, 48):
+        half_span = min(55.5, 2.0 + (y - 11) * (53.5 / 26.0))
+        lx = max(0, int(round(mid_x - half_span)))
+        rx = min(111, int(round(mid_x + half_span)))
+        barge_w = 5 if y <= 38 else 3
+        for x in range(lx, rx + 1):
+            d_edge = min(x - lx, rx - x)
+            if y <= 39 and d_edge < barge_w:
+                if d_edge == 0:
+                    cv.px(x, y, W1)
+                elif d_edge == 1:
+                    cv.px(x, y, W8 if x < mid_x else W6)
+                elif d_edge == 2:
+                    cv.px(x, y, W5 if x < mid_x else W4)
+                elif d_edge == 3:
+                    cv.px(x, y, W2)
+                else:
+                    cv.px(x, y, SHD)
+            else:
+                if x < 2 or x > 109:
+                    continue
+                if x in (2, 109):
+                    cv.px(x, y, W1)
+                elif x in (3, 4):
+                    cv.px(x, y, W5 if x == 3 else W3)
+                elif x in (107, 108):
+                    cv.px(x, y, W4 if x == 107 else W2)
+                elif y in (26, 27):
+                    cv.px(x, y, W5 if y == 26 else W2)
+                elif y == 28:
+                    cv.px(x, y, P2)
+                elif y in (45, 46, 47):
+                    cv.px(x, y, W6 if y == 45 else (W4 if y == 46 else W1))
+                elif x in (16, 17, 32, 33, 47, 48, 63, 64, 78, 79, 94, 95):
+                    is_hi = x in (16, 32, 47, 63, 78, 94)
+                    cv.px(x, y, W5 if is_hi else W2)
+                elif x in (55, 56) and y < 26:
+                    cv.px(x, y, W5 if x == 55 else W2)
+                else:
+                    brace = False
+                    if 18 <= x <= 31 and 29 <= y <= 44 and abs((x - 18) - (44 - y)) <= 1:
+                        brace = True
+                    elif 80 <= x <= 93 and 29 <= y <= 44 and abs((x - 80) - (y - 29)) <= 1:
+                        brace = True
+                    elif 5 <= x <= 15 and 34 <= y <= 44 and abs((x - 5) - (44 - y)) <= 1:
+                        brace = True
+                    elif 96 <= x <= 106 and 34 <= y <= 44 and abs((x - 96) - (y - 34)) <= 1:
+                        brace = True
+                    elif 34 <= x <= 46 and 29 <= y <= 44 and abs((x - 34) - (y - 29)) <= 1:
+                        brace = True
+                    elif 65 <= x <= 77 and 29 <= y <= 44 and abs((x - 65) - (44 - y)) <= 1:
+                        brace = True
+                    if brace:
+                        cv.px(x, y, W4)
+                    else:
+                        grain = (x * 7 + y * 11) % 11
+                        col = P7 if grain < 3 else (P6 if grain < 7 else P5)
+                        if y < 20:
+                            col = P4
+                        cv.px(x, y, col)
+
+    cv.rect(55, 8, 56, 12, W6)
+    cv.px(55, 8, GLD1)
+    cv.px(56, 9, W2)
+    return cv.to_image()
+
+
+def make_c01_vestibule_gable_3d_4w() -> Image.Image:
+    """`4x2` (64x32): Forward-projecting 3/4 terracotta gabled vestibule roof (`x=1..4, y=5..6`)."""
+    cv = GridCanvas(4, 2)
+    mid_x = 31.5
+
+    # 1. 3/4 Receding North-to-South Scalloped Terracotta Vestibule Roof Plane (y=1..28)
+    for y in range(1, 28):
+        half_w = min(30.5, 1.5 + (y - 1) * (29.0 / 16.0))
+        xa = max(1, int(round(mid_x - half_w)))
+        xb = min(62, int(round(mid_x + half_w)))
+        for x in range(xa, xb + 1):
+            is_left = x < mid_x
+            dist = abs(x - mid_x)
+            if dist <= 1.0:
+                col = GLD1 if (y % 3 == 1) else TER1
+            else:
+                col = _terracotta_shingle_px(x, y, is_left=is_left)
+            cv.px(x, y, col)
+        if y <= 17:
+            cv.px(xa, y, S6 if xa < mid_x else S4)
+            cv.px(xb, y, S3)
+        else:
+            cv.px(xa, y, W1)
+            cv.px(xb, y, W0)
+
+    # 2. Front Overhanging Oak Bargeboards & Half-Timbered Mini-Tympanum (y=11..31)
+    for y in range(11, 32):
+        if y <= 27:
+            half_span = min(31.5, 1.5 + (y - 11) * (30.0 / 16.0))
+            lx = max(0, int(round(mid_x - half_span)))
+            rx = min(63, int(round(mid_x + half_span)))
+            for x in range(lx, rx + 1):
+                d_edge = min(x - lx, rx - x)
+                if d_edge == 0:
+                    cv.px(x, y, W1)
+                elif d_edge == 1:
+                    cv.px(x, y, W8 if x < mid_x else W6)
+                elif d_edge == 2:
+                    cv.px(x, y, W4 if x < mid_x else W3)
+                elif d_edge == 3:
+                    cv.px(x, y, SHD)
+                elif 2 <= x <= 61:
+                    if x in (2, 61):
+                        cv.px(x, y, W1)
+                    elif x in (3, 60):
+                        cv.px(x, y, W4)
+                    elif x in (31, 32):
+                        cv.px(x, y, W5 if x == 31 else W2)
+                    elif x in (18, 19, 44, 45) and y >= 19:
+                        cv.px(x, y, W4 if x in (18, 44) else W2)
+                    else:
+                        cv.px(x, y, P6 if ((x + y) % 3 != 0) else P5)
+        else:
+            for x in range(2, 64):
+                if x >= 62:
+                    # 2px east shadow seamlessly bridging to col 5 AO shadow!
+                    cv.px(x, y, CAV1 if x == 62 else SHD)
+                elif x in (2, 61):
+                    cv.px(x, y, W1)
+                elif y == 28:
+                    cv.px(x, y, W7)
+                elif y == 29:
+                    cv.px(x, y, W5 if (x % 8 != 0) else W2)
+                elif y == 30:
+                    cv.px(x, y, W3)
+                else:
+                    cv.px(x, y, SHD)
+
+    cv.rect(29, 20, 34, 24, W3)
+    cv.rect(30, 21, 33, 23, GLD0)
+    cv.hline(31, 32, 21, GLD1)
+    return cv.to_image()
+
+
+def make_c01_ao_vestibule_r_2x2() -> Image.Image:
+    """`2x2` (32x32): Airtight 3/4 east return shadow at `(x=4..5, y=6..7)` strictly below vestibule eave!
+
+    Covers the 2px gap (`x=14..15` of col 4 on row 7) AND casts a crisp 3px east shadow onto
+    `x=0..2` of col 5 strictly from `y=11..31` (under the vestibule right eave, never above it!).
+    """
+    cv = GridCanvas(2, 2)
+    # Col 4 (`x=0..15`), Row 7 (`y=16..31`): fill `x=14..15` right beside `tc_wall_stone1f_r` (`x=0..13`)
+    for y in range(16, 32):
+        cv.px(14, y, CAV1)
+        cv.px(15, y, CAV1)
+    # Col 5 (`x=16..31`), starting strictly under the vestibule eave (`y=11..31`)
+    for y in range(11, 32):
+        cv.px(16, y, CAV1)
+        cv.px(17, y, SHD)
+        if y >= 15:
+            cv.px(18, y, SHD)
+    return cv.to_image()
+
+
+def make_c01_dormer_timber_3w() -> Image.Image:
+    """`3x2` (48x32): Eave-breaking 3/4 scalloped terracotta gable dormer with half-timbered face."""
+    cv = GridCanvas(3, 2)
+    mid_x = 23.5
+
+    # 1. Receding 3/4 Scalloped Terracotta Dormer Roof Slopes (y=2..25)
+    for y in range(2, 25):
+        half_w = min(23.5, 1.5 + (y - 2) * (22.0 / 15.0))
+        xa = max(0, int(round(mid_x - half_w)))
+        xb = min(47, int(round(mid_x + half_w)))
+        for x in range(xa, xb + 1):
+            is_left = x < mid_x
+            dist = abs(x - mid_x)
+            if dist <= 1.0:
+                col = GLD1 if (y % 3 == 1) else TER1
+            else:
+                col = _terracotta_shingle_px(x, y, is_left=is_left)
+            cv.px(x, y, col)
+        cv.px(xa, y, W1)
+        cv.px(xb, y, W0)
+
+    # 2. Overhanging Oak Bargeboards & Half-Timbered Dormer Wall (y=9..31)
+    for y in range(9, 32):
+        half_span = min(23.5, 1.5 + (y - 9) * (22.0 / 15.0))
+        lx = max(0, int(round(mid_x - half_span)))
+        rx = min(47, int(round(mid_x + half_span)))
+        for x in range(lx, rx + 1):
+            d_edge = min(x - lx, rx - x)
+            if y <= 25 and d_edge < 4:
+                if d_edge == 0:
+                    cv.px(x, y, W1)
+                elif d_edge == 1:
+                    cv.px(x, y, W8 if x < mid_x else W6)
+                elif d_edge == 2:
+                    cv.px(x, y, W4)
+                else:
+                    cv.px(x, y, SHD)
+            else:
+                if x < 2 or x > 45:
+                    continue
+                if x in (2, 45):
+                    cv.px(x, y, W1)
+                elif x in (3, 44):
+                    cv.px(x, y, W5 if x == 3 else W3)
+                elif x in (14, 15, 32, 33):
+                    cv.px(x, y, W5 if x in (14, 32) else W2)
+                elif y in (17, 18):
+                    cv.px(x, y, W5 if y == 17 else W2)
+                elif 4 <= x <= 13 and y >= 22 and abs((x - 4) - (31 - y)) <= 1:
+                    cv.px(x, y, W4)
+                elif 34 <= x <= 43 and y >= 22 and abs((x - 34) - (y - 22)) <= 1:
+                    cv.px(x, y, W4)
+                else:
+                    grain = (x * 5 + y * 9) % 9
+                    cv.px(x, y, P7 if grain < 3 else (P6 if grain < 6 else P5))
+    return cv.to_image()
+
+
+def make_c01_frieze_dormer_3w() -> Image.Image:
+    """`3x1` (48x16): Half-timbered dormer base frieze matching `c01_dormer_timber_3w` studs (`x=2..45`)."""
+    cv = GridCanvas(3, 1)
+    for y in range(16):
+        for x in range(48):
+            if y in (0, 1) and (x < 2 or x > 45):
+                cv.px(x, y, SHD if y == 0 else W2)
+            elif y in (13, 14, 15):
+                cv.px(x, y, W6 if y == 13 else (W4 if y == 14 else W1))
+            elif x in (2, 45):
+                cv.px(x, y, W2)
+            elif x in (3, 44):
+                cv.px(x, y, W5 if x == 3 else W3)
+            elif x in (14, 15, 32, 33):
+                cv.px(x, y, W5 if x in (14, 32) else W2)
+            elif 4 <= x <= 13 and 2 <= y <= 12 and abs((x - 4) - (y - 2)) <= 1:
+                cv.px(x, y, W4)
+            elif 34 <= x <= 43 and 2 <= y <= 12 and abs((x - 34) - (12 - y)) <= 1:
+                cv.px(x, y, W4)
+            else:
+                grain = (x * 7 + y * 5) % 9
+                cv.px(x, y, P6 if grain < 5 else P5)
+    return cv.to_image()
+
+
+def _paint_longhouse_frieze_tile(xa: int, xb: int, *, under_eave: bool = True) -> Image.Image:
+    """`1x1` (16x16): Half-timbered eave frieze aligned strictly to `ci_wall_plaster1f` margins."""
+    cv = GridCanvas(1, 1)
+    for y in range(16):
+        for x in range(xa, xb + 1):
+            if (xa == 2 and x == 2) or (xb == 13 and x == 13):
+                cv.px(x, y, W1)
+                continue
+            if under_eave and y in (0, 1):
+                cv.px(x, y, SHD if y == 0 else W2)
+            elif under_eave and y == 2:
+                cv.px(x, y, P2)
+            elif y in (13, 14, 15):
+                cv.px(x, y, W6 if y == 13 else (W4 if y == 14 else W1))
+            elif x in (xa + 1, xa + 2) and xa == 2:
+                cv.px(x, y, W5 if x == xa + 1 else W3)
+            elif x in (xb - 2, xb - 1) and xb == 13:
+                cv.px(x, y, W4 if x == xb - 2 else W2)
+            elif x in (0, 15):
+                cv.px(x, y, W5 if x == 0 else W2)
+            elif x in (7, 8):
+                cv.px(x, y, W4 if x == 7 else W2)
+            else:
+                grain = (x * 7 + y * 5) % 9
+                cv.px(x, y, P6 if grain < 5 else P5)
+    return cv.to_image()
+
+
 def author_all_c01_parts() -> list[Path]:
     PARTS_DIR.mkdir(parents=True, exist_ok=True)
     specs: list[tuple[str, Image.Image, bool]] = [
@@ -651,13 +970,22 @@ def author_all_c01_parts() -> list[Path]:
         ("c01_addon_water_barrel_1x2", make_c01_addon_water_barrel_1x2(), True),
         ("c01_sign_home_wreath_1x1", make_c01_sign_home_wreath_1x1(), True),
         ("c01_gable_thatch_5w", make_c01_gable_thatch_5w(), True),
+        ("c01_gable_timber_terra_7w", make_c01_gable_timber_terra_7w(), True),
+        ("c01_vestibule_gable_3d_4w", make_c01_vestibule_gable_3d_4w(), True),
+        ("c01_ao_vestibule_r_2x2", make_c01_ao_vestibule_r_2x2(), False),
+        ("c01_dormer_timber_3w", make_c01_dormer_timber_3w(), True),
+        ("c01_frieze_dormer_3w", make_c01_frieze_dormer_3w(), True),
+        ("c01_frieze_longhouse_l", _paint_longhouse_frieze_tile(2, 15, under_eave=True), True),
+        ("c01_frieze_longhouse_m", _paint_longhouse_frieze_tile(0, 15, under_eave=True), True),
+        ("c01_frieze_longhouse_r", _paint_longhouse_frieze_tile(0, 13, under_eave=True), True),
     ]
+    structural_prefixes = ("c01_gable_", "c01_vestibule_", "c01_dormer_", "c01_frieze_")
     saved: list[Path] = []
     for name, im, chk_dark in specs:
         out_p = PARTS_DIR / f"{name}.png"
         save_verified_part(im, out_p, check_dark0=chk_dark)
         # Ensure all overlay-intended parts have ZERO 100%-opaque 16x16 cells so lower wall/roof stays intact!
-        if not name.startswith("c01_gable_"):
+        if not name.startswith(structural_prefixes):
             arr = np.asarray(im)
             for ty in range(im.height // 16):
                 for tx in range(im.width // 16):
@@ -1089,8 +1417,8 @@ def build_10_village_homes() -> list[dict[str, Any]]:
 
     # -------------------------------------------------------------------------
     # 08. c01_asym_vestibule_home — 비대칭 전실 주택 (7x9, medium, area=63)
-    # Tall 7w gable cottage body + left-offset stepped front 4w vestibule wing,
-    # round attic window, lace-curtain main window, and sunlit nook flowerbed!
+    # Steep half-timbered 7w terracotta gable cottage (x=0..6, y=0..7) + asymmetric
+    # 1:4:2 forward-stepping 4w gabled entry vestibule (x=1..4, y=5..8) with 3D valley!
     # -------------------------------------------------------------------------
     buildings.append({
         "id": "c01_asym_vestibule_home",
@@ -1106,42 +1434,61 @@ def build_10_village_homes() -> list[dict[str, Any]]:
         "width": 7,
         "height": 9,
         "stamps": [
-            # Main 7w Tall Steep Gable (`x=0..6, y=0..4`) + Limestone Chimney (`x=5, y=0`)
-            {"part": "dw_tall_gable_7w", "x": 0, "y": 0},
+            # Main 7w Half-Timbered Terracotta Steep Gable (`x=0..6, y=0..2`) + Chimney (`x=5, y=0`)
+            {"part": "c01_gable_timber_terra_7w", "x": 0, "y": 0},
             {"part": "dw_chimney_limestone_1x2", "x": 5, "y": 0},
-            {"part": "c01_win_round_attic_1w", "x": 3, "y": 3},
-            # Main hall wall (`y=5..7`) with dedicated 3/4 east cast shadow beside projecting vestibule!
-            {"part": "dw_wall_plaster1f_l", "x": 0, "y": 5},
-            {"part": "dw_wall_plaster_flush_mB", "x": 1, "y": 5},
-            {"part": "dw_wall_plaster_flush_mB", "x": 2, "y": 5},
-            {"part": "dw_wall_plaster_flush_mB", "x": 3, "y": 5},
-            {"part": "dw_wall_vestibule_top_shd_m", "x": 4, "y": 5},
-            {"part": "dw_wall_plaster_eave_mA", "x": 5, "y": 5},
-            {"part": "dw_wall_plaster_eave_r", "x": 6, "y": 5},
-            {"part": "dw_wall_vestibule_shadow_l", "x": 4, "y": 6},
-            {"part": "dw_wall_plaster1f_mA", "x": 5, "y": 6},
-            {"part": "dw_wall_plaster1f_r", "x": 6, "y": 6},
-            # Forward-projecting Left 4w Vestibule (`x=0..3, y=5..8`)
-            {"part": "dw_vestibule_gable_4w", "x": 0, "y": 5},
-            {"part": "dw_wall_plaster1f_l", "x": 0, "y": 7},
-            {"part": "dw_wall_plaster1f_mA", "x": 1, "y": 7},
-            {"part": "dw_wall_plaster1f_mB", "x": 2, "y": 7},
-            {"part": "dw_wall_plaster1f_r", "x": 3, "y": 7},
-            # Non-overlapping openings + grounded front nook props
-            {"part": "c01_addon_mailbox_bench_1x2", "x": 0, "y": 7},
-            {"part": "cavity_arch_2x2", "x": 1, "y": 7},
-            {"part": "addon_lantern_lit", "x": 3, "y": 7},
-            {"part": "c01_win_curtain_cottage_2w", "x": 4, "y": 6},
-            {"part": "c01_addon_flowerbed_2x1", "x": 4, "y": 7},
-            {"part": "c01_addon_water_barrel_1x2", "x": 6, "y": 6},
+            {"part": "c01_win_round_attic_1w", "x": 3, "y": 1},
+            # Main 2F Half-Timbered Wall (`x=0..6, y=3..4`) + Aligned Flowerbox, Wreath & Shutters!
+            {
+                "macro": "wall_span",
+                "x": 0, "y": 3, "w": 7,
+                "left": "tc_wall_timber2f_l",
+                "mids": ["tc_wall_timber2f_mA", "tc_wall_timber2f_mB", "tc_wall_timber2f_mA", "tc_wall_timber2f_mB", "tc_wall_timber2f_mA"],
+                "right": "tc_wall_timber2f_r",
+            },
+            {"part": "ci_win_green_flowerbox_2w", "x": 1, "y": 3},
+            {"part": "c01_sign_home_wreath_1x1", "x": 3, "y": 3},
+            {"part": "ci_win_green_shutter_2w", "x": 4, "y": 3},
+            # Inter-story Oak Jetty Band (`x=0..6, y=5`) + Recessed 1F Cut-Stone Wall (`x=0..6, y=6..7`, ground=row 7!)
+            {
+                "macro": "band_span",
+                "x": 0, "y": 5, "w": 7,
+                "left": "tc_band_oak_l",
+                "mids": ["tc_band_oak_m"],
+                "right": "tc_band_oak_r",
+            },
+            {
+                "macro": "wall_span",
+                "x": 0, "y": 6, "w": 7,
+                "left": "tc_wall_stone1f_l",
+                "mids": ["tc_wall_stone1f_mA", "tc_wall_stone1f_mB", "tc_wall_stone1f_mA", "tc_wall_stone1f_mB", "tc_wall_stone1f_mA"],
+                "right": "tc_wall_stone1f_r",
+            },
+            # Recessed left (`x=0`) & right (`x=5..6`) 1F nook details!
+            {"part": "c01_addon_water_barrel_1x2", "x": 0, "y": 6},
+            {"part": "c01_win_curtain_cottage_2w", "x": 5, "y": 6},
+            {"part": "c01_addon_flowerbed_2x1", "x": 5, "y": 7},
+            # Asymmetric 1:4:2 Forward-Stepping 4w Entry Vestibule (`x=1..4, y=5..8`, +1 tile south to row 8!)
+            {"part": "c01_vestibule_gable_3d_4w", "x": 1, "y": 5},
+            {
+                "macro": "wall_span",
+                "x": 1, "y": 7, "w": 4,
+                "left": "tc_wall_stone1f_l",
+                "mids": ["tc_wall_stone1f_mA", "tc_wall_stone1f_mB"],
+                "right": "tc_wall_stone1f_r",
+            },
+            {"part": "c01_ao_vestibule_r_2x2", "x": 4, "y": 6},
+            {"part": "c01_addon_mailbox_bench_1x2", "x": 1, "y": 7},
+            {"part": "cavity_arch_2x2", "x": 2, "y": 7},
+            {"part": "addon_lantern_lit", "x": 4, "y": 7},
         ],
-        "doorEvents": [arch_iron_door(1, 7)],
+        "doorEvents": [arch_iron_door(2, 7)],
     })
 
     # -------------------------------------------------------------------------
     # 09. c01_twin_dormer_longhouse — 쌍도머 롱하우스 민가 (13x6, large, area=78)
-    # Wide 13w residential longhouse with twin eave-breaking roof dormers, 2 smoking
-    # brick cottage chimneys, roof maintenance ladder, lace curtains & firewood!
+    # Wide 13w half-timbered residential longhouse with symmetric twin eave-breaking
+    # timber dormers, 2 smoking brick chimneys, balanced flowerbox/curtain bays & porch hood!
     # -------------------------------------------------------------------------
     st_long: list[dict[str, Any]] = [
         {"part": "dw_roof_verge_l", "x": 0, "y": 0},
@@ -1150,45 +1497,43 @@ def build_10_village_homes() -> list[dict[str, Any]]:
         st_long.append({"part": "dw_roof_mid_a" if rx % 2 == 1 else "dw_roof_mid_b", "x": rx, "y": 0})
     st_long.extend([
         {"part": "dw_roof_verge_r", "x": 12, "y": 0},
-        # Twin smoking brick cottage chimneys (`x=1`, `x=10`) + Twin flush 3w dormers (`x=2..4`, `x=7..9`)!
+        # Twin smoking brick cottage chimneys (`x=1`, `x=11`) + Symmetric 3w timber dormers (`x=2..4`, `x=8..10`)!
         {"part": "c01_chimney_brick_cottage_1x2", "x": 1, "y": 0},
-        {"part": "c01_chimney_brick_cottage_1x2", "x": 10, "y": 0},
-        {"part": "dw_wall_dormer_3w", "x": 2, "y": 1},
-        {"part": "dw_wall_dormer_3w", "x": 7, "y": 1},
-        # Frieze row (`y=3`): flush under dormers (`x=2..4, 7..9`), eave-shaded elsewhere
-        {"part": "dw_wall_plaster_eave_l", "x": 0, "y": 3},
-        {"part": "dw_wall_plaster_eave_mA", "x": 1, "y": 3},
-        {"part": "dw_wall_plaster_flush_mB", "x": 2, "y": 3},
-        {"part": "dw_wall_plaster_flush_mB", "x": 3, "y": 3},
-        {"part": "dw_wall_plaster_flush_mB", "x": 4, "y": 3},
-        {"part": "dw_wall_plaster_eave_mA", "x": 5, "y": 3},
-        {"part": "dw_wall_plaster_eave_mA", "x": 6, "y": 3},
-        {"part": "dw_wall_plaster_flush_mB", "x": 7, "y": 3},
-        {"part": "dw_wall_plaster_flush_mB", "x": 8, "y": 3},
-        {"part": "dw_wall_plaster_flush_mB", "x": 9, "y": 3},
-        {"part": "dw_wall_plaster_eave_mA", "x": 10, "y": 3},
-        {"part": "dw_wall_plaster_eave_mA", "x": 11, "y": 3},
-        {"part": "dw_wall_plaster_eave_r", "x": 12, "y": 3},
-        # Grounded 1F plaster + stone plinth (`y=4..5`)
+        {"part": "c01_chimney_brick_cottage_1x2", "x": 11, "y": 0},
+        {"part": "c01_dormer_timber_3w", "x": 2, "y": 1},
+        {"part": "c01_dormer_timber_3w", "x": 8, "y": 1},
+        # Half-timbered frieze row (`y=3`) strictly aligned to `ci_wall_plaster1f` margins (`x=[2..15]` / `x=[0..13]`)
+        {"part": "c01_frieze_longhouse_l", "x": 0, "y": 3},
+        {"part": "c01_frieze_longhouse_m", "x": 1, "y": 3},
+        {"part": "c01_frieze_dormer_3w", "x": 2, "y": 3},
+        {"part": "c01_frieze_longhouse_m", "x": 5, "y": 3},
+        {"part": "c01_frieze_longhouse_m", "x": 6, "y": 3},
+        {"part": "c01_frieze_longhouse_m", "x": 7, "y": 3},
+        {"part": "c01_frieze_dormer_3w", "x": 8, "y": 3},
+        {"part": "c01_frieze_longhouse_m", "x": 11, "y": 3},
+        {"part": "c01_frieze_longhouse_r", "x": 12, "y": 3},
+        # Grounded half-timber + stone-plinth 1F (`y=4..5`) across all 13 bays!
         {
             "macro": "wall_span",
             "x": 0, "y": 4, "w": 13,
-            "left": "dw_wall_plaster1f_l",
-            "mids": ["dw_wall_plaster1f_mA", "dw_wall_plaster1f_mB"],
-            "right": "dw_wall_plaster1f_r",
+            "left": "ci_wall_plaster1f_l",
+            "mids": ["ci_wall_plaster1f_mA", "ci_wall_plaster1f_mB"],
+            "right": "ci_wall_plaster1f_r",
         },
-        # Dormer windows, roof ladder (`x=11`), symmetrical cottage curtains, central arched doorway & firewood!
+        # Dormer windows, overhanging entry hood, balanced flowerboxes, wildflower beds & grounded props!
         {"part": "dw_win_dormer_arch_lit_1w", "x": 3, "y": 2},
-        {"part": "dw_win_dormer_arch_lit_1w", "x": 8, "y": 2},
-        {"part": "ci_addon_roof_ladder_1x4", "x": 11, "y": 1},
-        {"part": "c01_win_curtain_cottage_2w", "x": 1, "y": 4},
-        {"part": "c01_addon_flowerbed_2x1", "x": 1, "y": 5},
-        {"part": "addon_lantern_lit", "x": 4, "y": 4},
+        {"part": "dw_win_dormer_arch_lit_1w", "x": 9, "y": 2},
+        {"part": "c01_addon_mailbox_bench_1x2", "x": 0, "y": 4},
+        {"part": "ci_win_green_flowerbox_2w", "x": 1, "y": 4},
+        {"part": "c01_win_curtain_cottage_2w", "x": 3, "y": 4},
+        {"part": "c01_addon_flowerbed_2x1", "x": 3, "y": 5},
+        {"part": "nr_hood_terra_2w", "x": 5, "y": 3},
         {"part": "cavity_arch_2x2", "x": 5, "y": 4},
-        {"part": "c01_sign_home_wreath_1x1", "x": 5, "y": 3},
-        {"part": "c01_win_curtain_cottage_2w", "x": 7, "y": 4},
-        {"part": "c01_addon_flowerbed_2x1", "x": 7, "y": 5},
-        {"part": "c01_addon_firewood_2x1", "x": 9, "y": 5},
+        {"part": "ci_addon_twin_lamp_1w", "x": 7, "y": 4},
+        {"part": "c01_win_curtain_cottage_2w", "x": 8, "y": 4},
+        {"part": "c01_addon_flowerbed_2x1", "x": 8, "y": 5},
+        {"part": "ci_win_green_flowerbox_2w", "x": 10, "y": 4},
+        {"part": "c01_addon_water_barrel_1x2", "x": 12, "y": 4},
     ])
     buildings.append({
         "id": "c01_twin_dormer_longhouse",

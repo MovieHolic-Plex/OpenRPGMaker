@@ -1347,30 +1347,77 @@ def build_10_arcane_herbal_buildings() -> list[dict[str, Any]]:
     )
 
     # -----------------------------------------------------------------------
-    # 7. `c05_marble_city_library` — 시립 백대리석 도서관 (12w x 10h, large — projecting +1 tile forward pediment portico!)
+    # 7. `c05_marble_city_library` — 시립 백대리석 도서관 (12w x 10h, large — coherent neoclassical flat-parapet + skylights + stepped royal dome + +1-tile projecting columned portico!)
     # -----------------------------------------------------------------------
+    b7_marble_slabs = ["c19_slab_marble_coffer_1x1", "c20_slab_marble_a"]
     b7_stamps: list[dict[str, Any]] = [
-        # Recessed Left & Right Royal Marble Wings (`x=0..11, y=1..8`, baseline y=8!)
-        {
-            "macro": "ridge_span",
-            "x": 0,
-            "y": 1,
-            "w": 12,
-            "left": "rm_roof_l",
-            "mids": ["rm_roof_mA"],
-            "right": "rm_roof_r",
-        },
+        # Solid dressed-stone backing across `x=0..11, y=4..8` so 2px `rm_*` corner quoin notches stay 100% airtight!
         {
             "macro": "wall_span",
             "x": 0,
             "y": 4,
             "w": 12,
-            "left": "rm_wall_marble2f_l",
-            "mids": ["rm_wall_marble2f_mA", "rm_wall_marble2f_mB"],
-            "right": "rm_wall_marble2f_r",
+            "left": "ge_wall_stone_l",
+            "mids": ["ge_wall_stone_mA", "ge_wall_stone_mB"],
+            "right": "ge_wall_stone_r",
         },
+        {
+            "macro": "band_span",
+            "x": 0,
+            "y": 6,
+            "w": 12,
+            "left": "ge_band_stone_l",
+            "mids": ["ge_band_stone_m"],
+            "right": "ge_band_stone_r",
+        },
+        {
+            "macro": "wall_span",
+            "x": 0,
+            "y": 7,
+            "w": 12,
+            "left": "ge_wall_plinth_l",
+            "mids": ["ge_wall_plinth_m"],
+            "right": "ge_wall_plinth_r",
+        },
+        # Coffered White-Marble Flat-Parapet Roof Deck (`x=0..11, y=1..3`) + Twin Reading-Room Skylights + Balustrades
+        {"part": "rd_parapet_north_nw_1x1", "x": 0, "y": 1},
+        *[{"part": "rd_parapet_north_m_1x1", "x": cx, "y": 1} for cx in range(1, 11)],
+        {"part": "rd_parapet_north_ne_1x1", "x": 11, "y": 1},
+        *[
+            {"part": b7_marble_slabs[(cx * 3 + cy) % 2], "x": cx, "y": cy}
+            for cy in (2, 3)
+            for cx in range(12)
+        ],
+        {"part": "rd_parapet_west_1x1", "x": 0, "y": 2},
+        {"part": "rd_parapet_east_1x1", "x": 11, "y": 2},
+        {"part": "rd_parapet_south_sw_1x1", "x": 0, "y": 3},
+        *[{"part": "rd_parapet_south_m_1x1", "x": cx, "y": 3} for cx in range(1, 11)],
+        {"part": "rd_parapet_south_se_1x1", "x": 11, "y": 3},
+        {"part": "c11_roof_skylight_2x1", "x": 1, "y": 2},
+        {"part": "c11_roof_skylight_2x1", "x": 9, "y": 2},
+        {"part": "c08_addon_marble_balustrade_2x1", "x": 1, "y": 3},
+        {"part": "c08_addon_marble_balustrade_2x1", "x": 9, "y": 3},
+        # Unclipped Stepped Royal Rotunda Dome (`x=4..7, y=0..2`) resting cleanly on the flat marble roof deck!
+        {"part": "sl_crown_royal_dome", "x": 4, "y": 0},
+        # 2F Neoclassical Ivory-Marble Facade (`x=0..11, y=4..5`) with Complete Corner & Central-Bay Fluted Pilasters
+        {"part": "rm_wall_marble2f_l", "x": 0, "y": 4},
+        {"part": "rm_wall_marble2f_mA", "x": 1, "y": 4},
+        {"part": "rm_wall_marble2f_mA", "x": 2, "y": 4},
+        {"part": "rm_wall_marble2f_mB", "x": 3, "y": 4},
+        {"part": "rm_wall_marble2f_mA", "x": 4, "y": 4},
+        {"part": "rm_wall_marble2f_mA", "x": 5, "y": 4},
+        {"part": "rm_wall_marble2f_mA", "x": 6, "y": 4},
+        {"part": "rm_wall_marble2f_mA", "x": 7, "y": 4},
+        {"part": "rm_wall_marble2f_mB", "x": 8, "y": 4},
+        {"part": "rm_wall_marble2f_mA", "x": 9, "y": 4},
+        {"part": "rm_wall_marble2f_mA", "x": 10, "y": 4},
+        {"part": "rm_wall_marble2f_r", "x": 11, "y": 4},
         {"part": "rm_win_pediment_day_2w", "x": 1, "y": 4},
+        {"part": "c20_banner_royal_1x2", "x": 4, "y": 4},
+        {"part": "rm_win_rose_oculus_2w", "x": 5, "y": 4},
+        {"part": "c20_banner_royal_1x2", "x": 7, "y": 4},
         {"part": "rm_win_pediment_day_2w", "x": 9, "y": 4},
+        # Continuous Gold-Dentil Marble Entablature (`x=0..11, y=6`) & Recessed 1F Rusticated Wings (`y=7..8`, baseline `y=8`)
         {
             "macro": "band_span",
             "x": 0,
@@ -1391,35 +1438,24 @@ def build_10_arcane_herbal_buildings() -> list[dict[str, Any]]:
         },
         {"part": "rm_win_juliette_lit_2w", "x": 1, "y": 7},
         {"part": "rm_win_juliette_lit_2w", "x": 9, "y": 7},
-        # Vertical AO cast shadows onto the recessed side wings where the central portico projects forward!
-        {"part": "rd_ao_seam_right_1x2", "x": 9, "y": 7},
-        # Central Rotunda Dome (`y=0..3`) + FORWARD-PROJECTING Classical Pediment Roof & Colonnade (`x=3..8, y=3..9`, baseline y=9!)
-        {"part": "cg_rotunda_library_dome_6w", "x": 3, "y": 0},
-        {"part": "cg_gable_valley_6w", "x": 3, "y": 3},
-        {"part": "cg_gable_pediment_6w", "x": 3, "y": 5},
-        {
-            "macro": "wall_span",
-            "x": 3,
-            "y": 7,
-            "w": 6,
-            "left": "rm_wall_marble2f_l",
-            "mids": ["rm_wall_marble2f_mA", "rm_wall_marble2f_mB"],
-            "right": "rm_wall_marble2f_r",
-        },
-        {
-            "macro": "wall_span",
-            "x": 3,
-            "y": 8,
-            "w": 6,
-            "left": "rm_wall_rustic1f_l",
-            "mids": ["rm_wall_rustic1f_mA", "rm_wall_rustic1f_mB"],
-            "right": "rm_wall_rustic1f_r",
-        },
-        {"part": "rs_col_paladin_pier", "x": 3, "y": 7},
-        {"part": "rs_col_paladin_pier", "x": 4, "y": 7},
+        # Vertical AO contact shadows & twin classical marble scholar statues flanking the +1-tile forward portico!
+        {"part": "c12_ao_seam_left_1x3", "x": 3, "y": 6},
+        {"part": "rd_ao_seam_right_1x2", "x": 8, "y": 7},
+        {"part": "c17_addon_marble_statue_1x2", "x": 3, "y": 7},
+        {"part": "c17_addon_marble_statue_1x2", "x": 8, "y": 7},
+        # Forward-Projecting (+1 Tile South, baseline `y=9`!) 4w Classical Columned Portico & Sculpted Pediment Crest (`x=4..7, y=6..9`)
+        {"part": "ge_portico_canopy_l", "x": 4, "y": 6},
+        {"part": "ge_portico_canopy_m", "x": 5, "y": 6},
+        {"part": "ge_portico_canopy_m", "x": 6, "y": 6},
+        {"part": "ge_portico_canopy_r", "x": 7, "y": 6},
+        {"part": "c08_crest_pediment_2x1", "x": 5, "y": 6},
+        {"part": "ge_portico_recess_1x2", "x": 4, "y": 8},
+        {"part": "ge_portico_recess_1x2", "x": 5, "y": 8},
+        {"part": "ge_portico_recess_1x2", "x": 6, "y": 8},
+        {"part": "ge_portico_recess_1x2", "x": 7, "y": 8},
+        {"part": "ge_portico_col_1x2", "x": 4, "y": 8},
         {"part": "cavity_arch_2x2", "x": 5, "y": 8},
-        {"part": "rs_col_paladin_pier", "x": 7, "y": 7},
-        {"part": "rs_col_paladin_pier", "x": 8, "y": 7},
+        {"part": "ge_portico_col_1x2", "x": 7, "y": 8},
     ]
     buildings.append(
         {
