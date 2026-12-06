@@ -1037,6 +1037,598 @@
       "bd-prop-flower_cart": {
         "reason": "구형 저밀도 꽃 수레 → Carbon Medium 꽃장수 수레로 대체 (2026-12-03)",
         "replacedBy": "bd-v8-out-flower-bouquet-wheelbarrow"
+      },
+      "bd-house-cstable": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-smithy": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-barracks": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-manor": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-estable": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-lodge": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-cafe": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-mill1": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-cathedral": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-ware0": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-inn": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-smithy_town": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-h101_0": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-h101_1": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-h101_2": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-h102_0": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-h102_1": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-h102_2": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-h103_0": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-h103_1": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-h103_2": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-h104_0": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-h104_1": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-h106_0": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-h106_1": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-h107_0": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-h107_1": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-h109_0": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-h109_1": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-h110_0": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-h110_1": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-h111_0": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-h111_1": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-h112_0": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-h113_0": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-h113_1": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-h116_0": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-h116_1": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-h117_0": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-h117_1": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-h119_0": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-h120_0": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-h122_0": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-h123_0": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-h123_1": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-h124_0": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-h127_0": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-h129_0": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-h131_0": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-h132_0": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-h134_0": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-h135_0": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-h137_0": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-h138_0": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-h139_0": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-h141_0": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-h144_0": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-h145_0": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-i0": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-i3": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-i6": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-i7": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-i8": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-i9": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-i10": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-i11": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-i12": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-i13": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-i14": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-house-i15": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-castle": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-windmill": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-manor-small": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-manor-timber": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-manor-tower": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-manor-vine": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-out-cabin": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-out-cabin-small": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-out-chimney": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-out-gable-3": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-out-gable-4": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-out-gable-5": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-out-hanging-sign": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-out-house-plank": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-out-log-arch": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-out-log-door": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-out-log-door-blue": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-out-log-door-green": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-out-log-door-red": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-out-log-l": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-out-log-r": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-out-log-wall": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-out-log-window": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-out-log-window-box": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-out-log-window-shut": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-out-logg-arch": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-out-logg-door": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-out-logg-door-blue": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-out-logg-door-green": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-out-logg-door-red": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-out-logg-l": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-out-logg-r": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-out-logg-wall": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-out-logg-window": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-out-logg-window-box": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-out-logg-window-shut": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-out-longhouse": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-out-plank-door": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-out-plank-l": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-out-plank-r": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-out-plank-wall": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-out-plank-window": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-out-plank-window-shut": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-out-ridge-end-l": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-out-ridge-end-r": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-out-roof-hl": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-out-roof-hr": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-out-roof-l": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-out-roof-m": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-out-roof-m2": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-out-roof-r": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-out-woodshed": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-block-res-10x8": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-block-res-10x8-b": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-block-res-14x8-c": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-block-res-20x13": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-block-market-10x8": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-block-church-14x17": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-block-church-20x17": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-bld-ref-plankfarm-a": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-bld-ref-rootcellar-a": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-bld-ref-tavern-a": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-bld-ref-tavern-b": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-bld-ref-guildhall-a": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-bld-ref-stall-blue": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-bld-ref-gatehall-a": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-bld-ref-keep-a": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-bld-ref-cathedral-a": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-v5-bld-witch-atelier": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-v5-bld-mercenary-guild": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-v5-bld-frontier-inn": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-v5-bld-mage-sanctum-tower": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-v5-bld-ruined-keep-watch": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-v6-bld-noble-ballroom-hall": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-v6-bld-blizzard-log-shelter": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-v6-bld-magic-association-hq": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-v6-bld-golden-villa-manor": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
+      },
+      "bd-v6-bld-imperial-palace-pavilion": {
+        "reason": "building-gen-v2 2-Layer 모듈러 건물 210종 도입에 따른 구형 버들항 건물 퇴역 (2026-12-06)",
+        "replacedBy": "building-gen-v2"
       }
     },
     "desert_east": {

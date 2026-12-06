@@ -1,0 +1,202 @@
+{
+  "schema": "oprn-building-gen-v2-seed/1",
+  "version": 2,
+  "tilesetId": "beodeul_city",
+  "palette": "harness/building-gen/palettes/beodeul-city.json",
+  "recommendedModel": {
+    "model": "gemini-4-carbon",
+    "thoughtLevel": "medium"
+  },
+  "spatialDepthLaws": [
+    "SD1: Attached turrets, porticos, vestibules & stepped wings MUST offset ground baseline by ±1~2 tiles with vertical AO shadow seams (never flush alignment).",
+    "SD2: Connected roof volumes share one cohesive palette; windows align on horizontal floor lines & vertical axes with C_NO_OPENING_OVERLAP=0.",
+    "SD3: Glasshouses, domes & pavilions preserve authentic 3/4 top-down bevel (~10px corner taper, ridge plane, eave shadow, stone plinth) — never flat 2D pyramids.",
+    "SD4: 026-style flat-roof parapet & stepped-mass buildings (clean stone/slate/copper/timber flat roofs paired with recessed/elevated accent wings) are a first-class flagship tier.",
+    "SD5: True 2-Layer RPG Maker compilation (lower+upper dedup, pixelDiff=0), door-exclusive solid entrance slots (0 wall collisions), walkable recessed approaches, and 100% assistant tag/interior coverage."
+  ],
+  "goldBenchmarks": [
+    "bd-bgen-m100-rooftop-beer-garden",
+    "bd-bgen-m100-royal-academy-courtyard",
+    "bd-bgen-m100-riverside-twin-gable-inn",
+    "bd-bgen-m100-storybook-country-inn",
+    "bd-bgen-m100-leather-saddlery"
+  ],
+  "packs": [
+    {
+      "slug": "cat01_village_homes",
+      "title": "서민 민가·오두막 10종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat01_village_homes.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat01_village_homes/pack_spec.json",
+      "expectedTypes": 10,
+      "archetypeFocus": "thatch, lean-to, veranda, L-shape farmhouse, half-timber, twin-dormer"
+    },
+    {
+      "slug": "cat02_shops_market",
+      "title": "상점·시장·공방 10종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat02_shops_market.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat02_shops_market/pack_spec.json",
+      "expectedTypes": 10,
+      "archetypeFocus": "bakery, produce stall, narrow brick, 3-color rowhouses, oriel, market arcade"
+    },
+    {
+      "slug": "cat03_inns_taverns",
+      "title": "여관·주점·숙박 10종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat03_inns_taverns.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat03_inns_taverns/pack_spec.json",
+      "expectedTypes": 10,
+      "archetypeFocus": "broad-gable country inn (021), rooftop terrace (026), twin-gable riverside (027), U-coaching inn"
+    },
+    {
+      "slug": "cat04_crafts_industry",
+      "title": "대장간·방앗간·장인 공방 10종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat04_crafts_industry.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat04_crafts_industry/pack_spec.json",
+      "expectedTypes": 10,
+      "archetypeFocus": "smithy, foundry, 4-blade windmill, side waterwheel, kiln, saddlery annex (038)"
+    },
+    {
+      "slug": "cat05_arcane_herbal",
+      "title": "마법·연금·약초·학술 10종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat05_arcane_herbal.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat05_arcane_herbal/pack_spec.json",
+      "expectedTypes": 10,
+      "archetypeFocus": "3/4 glass conservatory (043), offset observatory turret (044), projecting marble library (047), unified slate scriptorium (048), royal academy courtyard (050)"
+    },
+    {
+      "slug": "cat06_harbour_maritime",
+      "title": "항구·선착장·무역 10종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat06_harbour_maritime.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat06_harbour_maritime/pack_spec.json",
+      "expectedTypes": 10,
+      "archetypeFocus": "striped coastal lighthouse, skybridge customs, shipwright boathouse, fish market"
+    },
+    {
+      "slug": "cat07_sacred_civic",
+      "title": "성당·수도원·관청·길드 10종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat07_sacred_civic.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat07_sacred_civic/pack_spec.json",
+      "expectedTypes": 10,
+      "archetypeFocus": "cruciform abbey, twin-transept cathedral, clocktower council hall, marble bank, courier post"
+    },
+    {
+      "slug": "cat08_noble_estates",
+      "title": "귀족 저택·별장·대저택 10종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat08_noble_estates.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat08_noble_estates/pack_spec.json",
+      "expectedTypes": 10,
+      "archetypeFocus": "18w grand estate, marble fountain villa, H-plan manor, tiered hip pavilion"
+    },
+    {
+      "slug": "cat09_fortress_guard",
+      "title": "망루·성채·경비·감옥 10종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat09_fortress_guard.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat09_fortress_guard/pack_spec.json",
+      "expectedTypes": 10,
+      "archetypeFocus": "watchtowers, portcullis gatehouse, iron-bar prison, dual-turret bastion, inner keep"
+    },
+    {
+      "slug": "cat10_rural_ruins",
+      "title": "시골·마구간·폐가·유적 10종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat10_rural_ruins.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat10_rural_ruins/pack_spec.json",
+      "expectedTypes": 10,
+      "archetypeFocus": "horse stable barn, granary, roofed well pavilion, roof-breach ruins, ancient moss shrine"
+    },
+    {
+      "slug": "cat11_flatroof_civic_homes",
+      "title": "026 스타일 평지붕·단차 민가/공방 5종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat11_flatroof_civic_homes.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat11_flatroof_civic_homes/pack_spec.json",
+      "expectedTypes": 5,
+      "archetypeFocus": "clean stone/slate flat-roof parapet volumes + stepped recessed wings + skylights (026 flagship tier)"
+    },
+    {
+      "slug": "cat12_flatroof_commerce_port",
+      "title": "026 스타일 평지붕·단차 상업/항구/초소 5종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat12_flatroof_commerce_port.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat12_flatroof_commerce_port/pack_spec.json",
+      "expectedTypes": 5,
+      "archetypeFocus": "clean copper/timber/stone flat-roof customs, exchange, port warehouse, pergola inn, watch bastion (026 flagship tier)"
+    },
+    {
+      "slug": "cat13_flatroof_compact_homes",
+      "title": "소형·협소 평지붕 민가·골목주택 10종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat13_flatroof_compact_homes.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat13_flatroof_compact_homes/pack_spec.json",
+      "expectedTypes": 10,
+      "archetypeFocus": "small/narrow flat-roof cottages, right-forward plaster homes, moss-parapet stone, timber bungalow, artist loft, split-level duplex"
+    },
+    {
+      "slug": "cat14_flatroof_urban_shops",
+      "title": "평지붕 도심 상가·부티크·시장 10종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat14_flatroof_urban_shops.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat14_flatroof_urban_shops/pack_spec.json",
+      "expectedTypes": 10,
+      "archetypeFocus": "narrow 3F brick tailor, corner coffee shop, skylight florist, marble watchmaker, U-courtyard bazaar, colonnade covered market"
+    },
+    {
+      "slug": "cat15_flatroof_hospitality",
+      "title": "평지붕 여관·카페·온천·사교관 10종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat15_flatroof_hospitality.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat15_flatroof_hospitality/pack_spec.json",
+      "expectedTypes": 10,
+      "archetypeFocus": "wine bistro, marble steam bathhouse, canal teahouse, H-plan hostel, 3F brick pub, marble opera salon, alpine hearth lodge"
+    },
+    {
+      "slug": "cat16_flatroof_workshops",
+      "title": "평지붕 장인 공방·인쇄소·제조소 10종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat16_flatroof_workshops.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat16_flatroof_workshops/pack_spec.json",
+      "expectedTypes": 10,
+      "archetypeFocus": "sawtooth printing press, dual-stack brick foundry, clockwork tinker lab, dyeworks drying deck, bullion mint, bookbindery"
+    },
+    {
+      "slug": "cat17_flatroof_scholars_arcane",
+      "title": "평지붕 학술·천문·연금·온실 10종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat17_flatroof_scholars_arcane.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat17_flatroof_scholars_arcane/pack_spec.json",
+      "expectedTypes": 10,
+      "archetypeFocus": "stargazing tripod terrace, botanical clerestory lab, marble lecture hall, offset-turret mage college, relic museum, 3-tier philosopher tower"
+    },
+    {
+      "slug": "cat18_flatroof_harbour_coast",
+      "title": "평지붕 항구·해안·등대·조선 10종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat18_flatroof_harbour_coast.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat18_flatroof_harbour_coast/pack_spec.json",
+      "expectedTypes": 10,
+      "archetypeFocus": "whitewashed Mediterranean coastal villa, signal-flag harbourmaster, twin skybridge crane depot, offset coastal beacon, breakwater fort"
+    },
+    {
+      "slug": "cat19_flatroof_civic_sacred",
+      "title": "평지붕 관청·신전·길드·은행 10종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat19_flatroof_civic_sacred.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat19_flatroof_civic_sacred/pack_spec.json",
+      "expectedTypes": 10,
+      "archetypeFocus": "colonnade flat sanctuary, 3-tier ziggurat courthouse, marble vault treasury, offset firewatch station, U-cloister, senate hall"
+    },
+    {
+      "slug": "cat20_flatroof_noble_villas",
+      "title": "평지붕 귀족 별장·회랑·궁전 10종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat20_flatroof_noble_villas.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat20_flatroof_noble_villas/pack_spec.json",
+      "expectedTypes": 10,
+      "archetypeFocus": "3-tier marble summer palace, L-plan fountain villa, H-plan slate manor, twin-offset-turret chateau, diplomatic embassy, vineyard estate"
+    },
+    {
+      "slug": "cat21_flatroof_bastions_guard",
+      "title": "평지붕 성채·보루·감옥·병영 10종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat21_flatroof_bastions_guard.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat21_flatroof_bastions_guard/pack_spec.json",
+      "expectedTypes": 10,
+      "archetypeFocus": "square watchblock, crenellated flat gatehouse, basalt flat prison, ballista bastion, offset turret citadel, 3-tier donjon keep"
+    },
+    {
+      "slug": "cat22_flatroof_rural_ruins",
+      "title": "평지붕 농촌·초원지붕·폐가·유적 10종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat22_flatroof_rural_ruins.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat22_flatroof_rural_ruins/pack_spec.json",
+      "expectedTypes": 10,
+      "archetypeFocus": "green turf sod-roof cottage, grain-drying barn, sunlit adobe farmhouse, ferry house, broken-parapet ruins, flat stone mausoleum"
+    }
+  ]
+}

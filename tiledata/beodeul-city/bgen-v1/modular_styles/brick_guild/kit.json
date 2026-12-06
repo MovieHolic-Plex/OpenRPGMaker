@@ -1,0 +1,151 @@
+{
+  "id": "brick_guild",
+  "name": "붉은 적벽돌 · 길드 상가",
+  "partsDir": "parts",
+  "parts": [
+    {
+      "id": "bg_wall_brick2f_l",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "file": "bg_wall_brick2f_l.png"
+    },
+    {
+      "id": "bg_wall_brick2f_mA",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "file": "bg_wall_brick2f_mA.png"
+    },
+    {
+      "id": "bg_wall_brick2f_mB",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "file": "bg_wall_brick2f_mB.png"
+    },
+    {
+      "id": "bg_wall_brick2f_r",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "file": "bg_wall_brick2f_r.png"
+    },
+    {
+      "id": "bg_wall_slate1f_l",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "bg_wall_slate1f_l.png"
+    },
+    {
+      "id": "bg_wall_slate1f_mA",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "bg_wall_slate1f_mA.png"
+    },
+    {
+      "id": "bg_wall_slate1f_mB",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "bg_wall_slate1f_mB.png"
+    },
+    {
+      "id": "bg_wall_slate1f_r",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "bg_wall_slate1f_r.png"
+    },
+    {
+      "id": "bg_band_l",
+      "role": "band_left",
+      "w": 1,
+      "h": 1,
+      "file": "bg_band_l.png"
+    },
+    {
+      "id": "bg_band_m",
+      "role": "band_mid",
+      "w": 1,
+      "h": 1,
+      "file": "bg_band_m.png"
+    },
+    {
+      "id": "bg_band_r",
+      "role": "band_right",
+      "w": 1,
+      "h": 1,
+      "file": "bg_band_r.png"
+    },
+    {
+      "id": "bg_roof_l",
+      "role": "roof_left",
+      "w": 2,
+      "h": 3,
+      "file": "bg_roof_l.png"
+    },
+    {
+      "id": "bg_roof_mA",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3,
+      "file": "bg_roof_mA.png"
+    },
+    {
+      "id": "bg_roof_mB",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3,
+      "file": "bg_roof_mB.png"
+    },
+    {
+      "id": "bg_roof_r",
+      "role": "roof_right",
+      "w": 2,
+      "h": 3,
+      "file": "bg_roof_r.png"
+    },
+    {
+      "id": "bg_stepped_gable_4w",
+      "role": "gable_front",
+      "w": 4,
+      "h": 3,
+      "file": "bg_stepped_gable_4w.png"
+    },
+    {
+      "id": "bg_chimney_2x2",
+      "role": "chimney_topdown",
+      "w": 2,
+      "h": 2,
+      "file": "bg_chimney_2x2.png"
+    },
+    {
+      "id": "bg_win_arch_lit_2w",
+      "role": "window",
+      "w": 2,
+      "h": 2,
+      "file": "bg_win_arch_lit_2w.png"
+    },
+    {
+      "id": "bg_win_balcony_2w",
+      "role": "window",
+      "w": 2,
+      "h": 2,
+      "file": "bg_win_balcony_2w.png"
+    },
+    {
+      "id": "bg_win_merchant_1w",
+      "role": "window",
+      "w": 1,
+      "h": 2,
+      "file": "bg_win_merchant_1w.png"
+    }
+  ]
+}

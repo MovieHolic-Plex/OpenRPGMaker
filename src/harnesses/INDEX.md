@@ -28,6 +28,7 @@
 | `interview-scene-bank` | 인터뷰 선택 배경 | 장르 무관 | `harness-data/interview-scene-bank/seed.json` | `openwiki/harnesses/interview-scene-bank.md` |
 | `battle-trainer-sprites` | 전투 트레이너 스프라이트 (생성형 → 도트화) | 장르 무관 | `harness-data/battle-trainer-sprites/seed.json` | `openwiki/harnesses/battle-trainer-sprites.md` |
 | `building-gen` (별칭: `building-kit`) | 통합 조립형 3/4 건축 부품·다중 시공·번들 굽기 하네스 (building-gen / 별칭 building-kit) | 장르 무관 | `harness-data/building-gen/seed.json` | `openwiki/harnesses/building-gen.md` |
+| `building-gen-v2` (별칭: `bgen-v2`, `catalog100`) | 2-Layer 모듈러 건축 카탈로그·공간감 규율·조수 보증 하네스 (building-gen-v2) | 장르 무관 | `harness-data/building-gen-v2/seed.json` | `openwiki/harnesses/building-gen-v2.md` |
 | `cast-portrait` | 캐스트 대사 흉상 (기존 캐스트와 같은 규격) | 장르 무관 | `harness-data/cast-portrait/seed.json` | `openwiki/harnesses/cast-portrait.md` |
 | `battle-backdrop` | 측면 전투 배경 (맵 캡처 → 생성형 → 도트화) | 장르 무관 | `harness-data/battle-backdrop/seed.json` | `openwiki/harnesses/battle-backdrop.md` |
 | `interactive-props` | 상호작용 오브젝트 멀티프레임 PNG (100종) | 장르 무관 | `harness-data/interactive-props/seed.json` | `openwiki/harnesses/interactive-props.md` |
@@ -531,6 +532,25 @@ GPT 6.1 sol high가 정지·걷기 12프레임을 전부 직접 저작하고 사
 - `vqa` — 시각 검수·선택·3/4 관문: Archetype×Kit 시트·마감·독립 Opus 검수·사람 선택·3/4 관문을 실행한다.
 - `test` — 자체 시험: harness/building-gen/tests 와 src/harnesses/building-gen/tests 파이썬 단위 시험을 모두 실행한다.
 - `sync` — 서브레포 동기화: harness/building-gen/ 와 개별 저장소 MovieHolic-Plex/building-gen 동기화 상태(status|export|import)를 확인한다.
+
+**들어오는 길:** CLI 있음 · 에디터 화면 아직 없음 · 조수 도구 아직 없음
+
+## building-gen-v2 — 2-Layer 모듈러 건축 카탈로그·공간감 규율·조수 보증 하네스 (building-gen-v2) · 별칭: `bgen-v2`, `catalog100`
+
+RPG 메이커 네이티브 2-Layer(lower 벽/지붕 + upper 투명 창/간판/천창 + 4프레임 문 개폐 메타) 기반 100+종 모듈러 건물 카탈로그를 제작·검증·번들 굽기하는 v2 하네스. 5대 공간감 규율(SD1 매스 전후 오프셋 ±1~2칸·SD2 지붕색/창격자 통일·SD3 진짜 3/4 볼륨·SD4 026 평지붕/단차 플래그십·SD5 조수 탐색/다실 실내 보증)을 강제한다.
+
+**이럴 때 쓴다:**
+- 2-Layer 모듈러 방식(lower+upper 중복 제거 타일, 4프레임 문 애니메이션)으로 버들항·중세·항구·성채 건물 유형을 대량 제작·개선할 때
+- 026 스타일 평지붕·단차 매스·U자 중정·쌍박공 등 공간감(SD1~SD5)이 강화된 건축 카탈로그를 추가·검증할 때
+- 구워진 모듈러 건물 킷이 AI 조수(askedBuildingKits·bboxVillage·kitServesBuilding·beodeulInteriorTiers·entranceTiles)에서 100% 작동하는지 자동 검증할 때
+
+**단계** (`npm run harness -- building-gen-v2 <단계>`):
+- `status` — v2 카탈로그 현황: 등록된 모든 2-Layer 모듈러 카테고리 팩·신규 파츠·고유 타일 압축률 및 번들 탑재 수를 출력한다.
+- `inventory` — 공용 파츠 인벤토리 갱신: parts·parts_v2·modular_styles·arch_types·catalog100 의 검증된 16px 파츠 전체 목록을 _part_inventory.txt 로 갱신한다.
+- `build` — 카테고리 빌더 실행: 지정(--pack <slug>) 또는 전체 카테고리 빌더 스크립트를 실행해 2-Layer 프리뷰·GIF·QA 시트·pack_spec.json 을 생성한다.
+- `verify` — 기계·팔레트·공간감 관문: 모든 카테고리 팩의 잠금 팔레트(pv=0·av=0·#000000=0), 개구부 겹침(0), 2-Layer 무손실(pixelDiff=0), 출입구·메타 무결성을 검사한다.
+- `bake` — 2-Layer 번들 굽기 (pinDiff=0): 모든 등록 카테고리를 중복 제거 2-Layer 타일과 입구 전용 슬롯으로 beodeul_city 번들에 굽고 오너 면제 영수증을 기록한다.
+- `verify-assistant` — AI 조수 전수 연동 검증: 실제 TypeScript 조수 모듈(kitTier·beodeulAskedBuildings·bboxVillage·tierPlan·sharedDesignCatalog)로 전 건물 탐색·배치·다실 실내 연결·입구 충돌 0을 검증한다.
 
 **들어오는 길:** CLI 있음 · 에디터 화면 아직 없음 · 조수 도구 아직 없음
 

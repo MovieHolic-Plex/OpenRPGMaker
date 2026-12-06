@@ -117,12 +117,38 @@ const CITY_HOUSES = "h101_0 h101_1 h102_0 h102_1 h103_0 h103_1 h103_2 h104_0 h10
   .split(" ").map((n) => `bd-house-${n}`);
 // 지붕 팔레트(roofs, 2026-10-22 「마을을 시키면 다 비슷하다」): 강가·포구 마을의 집이 늘 붉은 기와(CITY_HOUSES)뿐이었다.
 // AI 는 팔레트 이름 하나만 고르고(실험 H7 — ~/exp-creativity), 함수가 「주색 80%·둘째 20%」로 섞는다. 강조색은 앵커(여관 등)가 맡는다.
-// 청회색·이끼·통나무 집은 사람이 허용한 건물(bd-house-rv-*, beodeul-building-review)에서 가게·탑·교회를 뺀 살림집만 고른다.
-const rv = (names: string): string[] => names.split(/\s+/).filter(Boolean).map((n) => `bd-house-rv-${n}`);
 // 중세 건물(medieval, 2026-10-25): bk-massing-100 덩어리 모형을 손 도트로 그려 3/4 관문 + 독립 검수 둘을 통과한 bd-house-mk-*(beodeulMassing).
 // 아직 설치되지 않은 id 는 have() 가 거른다 — 목록은 이름만 미리 적어 둔다.
 const mk = (names: string): string[] => names.split(/\s+/).filter(Boolean).map((n) => `bd-house-mk-${n}`);
+const m100 = (names: string): string[] => names.split(/\s+/).filter(Boolean).map((n) => `bd-bgen-m100-${n}`);
+const V2_RED_HOUSES = m100(
+  "brick-narrow-shop narrow-slate-alley-home veranda-gable-home asym-vestibule-home timber-2f-townhouse "
+  + "right-step-plaster-cottage laundry-terrace-home brick-corner-stepped-home porch-flat-cottage corner-coffee-pastry oriel-general-store old-bookshop",
+);
+const V2_SLATE_HOUSES = m100(
+  "narrow-slate-alley-home flat-stone-hut-1f tailor-boutique narrow-3f-brick-tailor skylight-artist-loft marble-townhouse "
+  + "jeweler-watchmaker brick-corner-stepped-home skylight-florist-shop marble-watchmaker-shop narrow-alchemist-parapet wand-curio-shop",
+);
+const V2_MOSS_HOUSES = m100(
+  "mossy-stone-cottage mossy-herbalist-hut flat-stone-hut-1f narrow-thatch-gable thatch-cottage-1f moss-parapet-stone-home "
+  + "green-turf-roof-cottage herb-drying-apothecary alley-alehouse fishermans-moss-hut",
+);
+const V2_LOG_HOUSES = m100(
+  "narrow-thatch-gable thatch-cottage-1f timber-deck-bungalow thatch-ext-stair-2f leanto-barrel-home timber-lute-atelier "
+  + "canal-timber-teahouse riverside-ferry-house timber-fish-smokehouse dockside-crane-workshop",
+);
+const V2_MEDIEVAL_HOUSES = m100(
+  "flat-stone-hut-1f narrow-slate-alley-home narrow-apothecary-3f skylight-artist-loft timber-2f-townhouse "
+  + "right-step-plaster-cottage porch-flat-cottage laundry-terrace-home brick-corner-stepped-home corner-coffee-pastry skylight-florist-shop",
+);
+const V2_CIVIC_ANCHORS = m100(
+  "rooftop-beer-garden flatroof-pergola-inn flatroof-sunlit-bakery storybook-country-inn riverside-twin-gable-inn brick-awning-inn sunlit-wine-bistro flatroof-guild-exchange",
+);
+const V2_COAST_ANCHORS = m100(
+  "flatroof-harbour-customs flatroof-maritime-warehouse whitewash-coastal-villa signal-flag-harbourmaster sailor-porch-hostel open-fish-market port-authority-office",
+);
 const BGEN_CIVIC_ANCHORS = [
+  ...V2_CIVIC_ANCHORS,
   "bd-bgen-coaching-inn-courtyard",
   "bd-bgen-grand-arcade-market-hall",
   "bd-bgen-clocktower-city-hall",
@@ -131,6 +157,7 @@ const BGEN_CIVIC_ANCHORS = [
   "bd-bgen-blacksmith-foundry-courtyard",
 ];
 const BGEN_COAST_ANCHORS = [
+  ...V2_COAST_ANCHORS,
   "bd-bgen-harbour-customs-skybridge",
   "bd-bgen-coaching-inn-courtyard",
   "bd-bgen-grand-arcade-market-hall",
@@ -139,21 +166,19 @@ const BGEN_COAST_ANCHORS = [
 const MEDIEVAL_ANCHORS = [...BGEN_CIVIC_ANCHORS, ...mk("town-hall market-hall chapel inn great-hall")];
 export const BEODEUL_ROOF_PALETTES = ["red", "slate", "moss", "log", "medieval"] as const;
 export type BeodeulRoofPalette = (typeof BEODEUL_ROOF_PALETTES)[number];
-export const ROOF_PALETTE_LABEL: Record<BeodeulRoofPalette, string> = { red: "붉은 기와", slate: "청회색 슬레이트", moss: "이끼 초가·너와", log: "통나무집", medieval: "중세 건물(목골·막돌·탑)" };
+export const ROOF_PALETTE_LABEL: Record<BeodeulRoofPalette, string> = { red: "붉은 기와·적벽돌", slate: "청회색 슬레이트·평지붕", moss: "이끼·초원·초가", log: "통나무·목조 평지붕", medieval: "중세 평지붕·반목조(v2)" };
 const ROOF_PALETTES: Record<BeodeulRoofPalette, { main: string[]; accent: string[] }> = {
-  red: { main: CITY_HOUSES, accent: [] },
-  slate: { main: rv("r6-02 r6-08 r9-05 r9-14 r9-16 r7-09 r9-08"), accent: rv("r2-10 r7-01 r9-01 r8-06 r9-17") },
-  moss: { main: rv("r7-02 r8-02 r8-07 r9-02 r9-13 r9-18 r6-01 r6-06 r9-10"), accent: rv("r7-01 r9-01 r2-10") },
-  log: { main: rv("r10-01 r10-03 r10-04 r10-05 r10-06"), accent: rv("r6-01 r8-07 r9-18") },
+  red: { main: V2_RED_HOUSES, accent: m100("village-bakery brick-awning-inn") },
+  slate: { main: V2_SLATE_HOUSES, accent: m100("flatroof-stone-villa flatroof-town-archive") },
+  moss: { main: V2_MOSS_HOUSES, accent: m100("flatroof-apothecary-house sunlit-adobe-farmhouse") },
+  log: { main: V2_LOG_HOUSES, accent: m100("hunters-timber-lodge carpenter-sawmill") },
   medieval: {
-    main: mk("cottage gable-cottage thouse jetty-house merchant-house dormer-house cross-house l-farmhouse longhouse tower-house"),
-    // 비둘기탑·물레방앗간은 집이 아니다(2026-10-25 VQA: 비둘기탑이 길가 집으로, 물레방아 방앗간이 강에서 8칸 떨어진 뭍에 섰다) — 집 목록에서 뺀다
-    accent: mk("inn smithy chapel brewery bakery guildhall market-hall warehouse"),
+    main: V2_MEDIEVAL_HOUSES,
+    accent: m100("rooftop-beer-garden flatroof-pergola-inn flatroof-sunlit-bakery flatroof-brick-atelier village-smithy"),
   },
 };
-/** roofs 를 생략하면 seed 로(붉은 기와 절반·이끼·청회색) — 같은 「평범한 마을」 요청이 늘 붉은 기와가 되지 않게. 늪·사막·설원은 자기 집 키트가 있어 쓰지 않는다. */
-// 통나무(log)는 산골·숲속을 말할 때만 — 장터·성벽 마을이 seed 로 통나무 마을이 되면 어색했다(after2 실측: 생략한 넷 중 셋이 통나무).
-const DEFAULT_ROOFS: Partial<Record<BeodeulVillageTheme, BeodeulRoofPalette[]>> = { river: ["red", "red", "moss", "slate"], coast: ["red", "red", "slate", "moss"] };
+/** roofs 를 생략하면 seed 로(평지붕·중세 v2 · 붉은 기와 · 청회색 · 이끼) — 구형 슬롭 대신 2-Layer building-gen-v2 건물을 우선 배치한다. */
+const DEFAULT_ROOFS: Partial<Record<BeodeulVillageTheme, BeodeulRoofPalette[]>> = { river: ["medieval", "red", "slate", "moss"], coast: ["medieval", "slate", "red", "moss"] };
 export function roofPalettesFor(theme: BeodeulVillageTheme): BeodeulRoofPalette[] { return DEFAULT_ROOFS[theme] ? [...BEODEUL_ROOF_PALETTES] : []; }
 export function resolveRoofPalette(theme: BeodeulVillageTheme, seed: number, roofs?: string): BeodeulRoofPalette | null {
   const xs = DEFAULT_ROOFS[theme];
@@ -238,18 +263,18 @@ export interface BeodeulVillageOptions {
   /** 조수가 자리를 준 높은 곳 건물·큰 건물에 세울 건물(킷 id 나 종류 낱말) — layout.landmark.kit · layout.anchor.kit. */
   layoutKits?: { landmark?: string; anchor?: string };
 }
-/** 지형 먼저: 맨 윗단 길의 높은 곳 건물(망루가 붙은 집·예배당·저택 · 사원·성자 무덤 · 회관·목욕집 · 사당). */
+/** 지형 먼저: 맨 윗단 길의 높은 곳 건물(평지붕 저택·예배당·천문대·등대 · 사원·성자 무덤 · 회관·목욕집 · 사당). */
 const TIER_LANDMARKS: Partial<Record<BeodeulVillageTheme, string[]>> = {
-  river: ["bd-house-mk-tower-house", "bd-house-mk-chapel", "bd-house-mk-manor"],
-  coast: ["bd-house-mk-tower-house", "bd-house-mk-chapel"],
+  river: [...m100("flatroof-stone-villa nested-gable-chapel flatroof-town-archive stargazing-terrace-house colonnade-flat-sanctuary"), "bd-house-mk-tower-house", "bd-house-mk-chapel", "bd-house-mk-manor"],
+  coast: [...m100("coastal-stone-lighthouse offset-beacon-watchhouse flatroof-harbour-customs nested-gable-chapel"), "bd-house-mk-tower-house", "bd-house-mk-chapel"],
   desert: ["bd-pick-desert-oasis-temple", "bd-pick-desert-oasis-shrine"],
   snow: ["bd-pick-snowfield-hall", "bd-pick-snowfield-bath"],
   swamp: ["bd-pick-swamp-stilt-shrine", "bd-pick-swamp-stilt-hall"],
 };
-/** 지형 먼저: 낮은 단 아랫길의 일터 건물(헛간·십일조 헛간·방앗간 곳간). */
+/** 지형 먼저: 낮은 단 아랫길의 일터 건물(대장간·방앗간·풍차·헛간·창고). */
 const LOW_WORKS: Partial<Record<BeodeulVillageTheme, string[]>> = {
-  river: ["bd-farm-barn", "bd-house-mk-tithe-barn", "bd-house-mk-granary-mill"],
-  coast: ["bd-farm-barn", "bd-house-mk-warehouse"],
+  river: [...m100("village-smithy river-watermill grain-windmill farm-granary-barn leather-saddlery grain-drying-flat-barn"), "bd-farm-barn", "bd-house-mk-tithe-barn", "bd-house-mk-granary-mill"],
+  coast: [...m100("dockside-crane-workshop timber-fish-smokehouse flatroof-maritime-warehouse ship-chandlers-hall"), "bd-farm-barn", "bd-house-mk-warehouse"],
   snow: ["bd-pick-snowfield-shed"],
   swamp: ["bd-pick-swamp-stilt-pierhut"],
 };
@@ -263,7 +288,7 @@ const MEADOW = [...pick("deep-forest-path", "wild-a wild-b wild-c heath-a heath-
 const THEMES: Record<BeodeulVillageTheme, ThemeSpec> = {
   river: {
     label: "강가 마을", size: [56, 44], base: { mat: GRASS }, road: { mat: PAVING }, plaza: { mat: PLAZA }, feature: "river",
-    houses: CITY_HOUSES, anchors: ["bd-house-inn", "bd-house-h124_0", "bd-house-h104_1"],
+    houses: [...V2_MEDIEVAL_HOUSES, ...V2_RED_HOUSES, ...CITY_HOUSES], anchors: [...V2_CIVIC_ANCHORS, "bd-house-inn", "bd-house-h124_0", "bd-house-h104_1"],
     plazaCenter: ["bd-prop-well_roofed"], plazaRing: ["bd-prop-stall_veg", "bd-prop-stall_herb_flower", "bd-prop-flower_cart", "bd-prop-veg_cart", "bd-prop-crate_apple", "bd-prop-crate_cabbage", "bd-prop-bench_wood"], plazaLamps: ["bd-prop-lamp_crook"],
     home: ["bd-prop-door_pots", "bd-prop-laundry_rack", ...pick("riverside-mill", "laundry-line"), "bd-prop-flowerbox_long", "bd-out-woodpile", "bd-prop-planter_round"],
     work: [...pick("riverside-mill", "millstones flour-cart haystack wheat-stooks-a wheat-stooks-b"), ...pick("walled-market", "sack-pile hay-bales")],
@@ -272,7 +297,7 @@ const THEMES: Record<BeodeulVillageTheme, ThemeSpec> = {
   },
   coast: {
     label: "포구 마을", size: [56, 40], base: { mat: GRASS }, road: { mat: PAVING }, plaza: { mat: PLAZA }, feature: "coast",
-    houses: CITY_HOUSES, anchors: ["bd-house-inn", "bd-house-h124_0", "bd-house-h122_0"],
+    houses: [...V2_SLATE_HOUSES, ...V2_LOG_HOUSES, ...CITY_HOUSES], anchors: [...V2_COAST_ANCHORS, "bd-house-inn", "bd-house-h124_0", "bd-house-h122_0"],
     plazaCenter: ["bd-prop-well_roofed"], plazaRing: ["bd-prop-fish_crates", "bd-prop-fish_barrel", "bd-prop-crate_fish", "bd-prop-stall_veg", "bd-prop-sandwich_board", "bd-prop-bench_wood", "bd-prop-anchor_display"], plazaLamps: ["bd-prop-lamp_crook"],
     home: ["bd-prop-door_pots", "bd-prop-laundry_rack", "bd-prop-flowerbox_long", "bd-out-woodpile", "bd-prop-net_rack"],
     work: [...pick("fishing-port", "drying-rack-a drying-rack-b lobster-pots upturned-boat"), "bd-prop-net_rack", "bd-prop-fish_crates", "bd-prop-fish_barrel", "bd-prop-mooring_bollard"],

@@ -17,10 +17,11 @@ const isRetired = (kit: StructureKitDef): boolean => Boolean((kit as { ai?: { su
 export function isSeatableBuilding(kit: StructureKitDef): boolean {
   if (isRetired(kit)) return false;
   const doors = (kit.parts ?? []).filter((p) => p.kind === "entrance");
-  if (doors.length !== 1) return false;
+  if (!doors.length) return false;
   const d = doors[0]!;
-  if ((TALL_DOOR.test(kit.id) ? d.dy + Math.max(1, d.h ?? 1) - 1 : d.dy) === kit.height - 1) return true;
-  return kit.id.includes("-bgen-") && d.dy >= 0 && d.dy < kit.height;
+  if (kit.id.includes("-bgen-") && d.dy >= 0 && d.dy < kit.height) return true;
+  if (doors.length !== 1) return false;
+  return (TALL_DOOR.test(kit.id) ? d.dy + Math.max(1, d.h ?? 1) - 1 : d.dy) === kit.height - 1;
 }
 
 const norm = (s: string): string => s.trim().toLowerCase().replace(/^kit:[^/]*\//u, "");

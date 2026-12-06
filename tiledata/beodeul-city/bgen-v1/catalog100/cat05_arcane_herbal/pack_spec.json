@@ -1,0 +1,1911 @@
+{
+  "schema": "oprn-modular-catalog100-pack/1",
+  "packSlug": "cat05_arcane_herbal",
+  "title": "마법·연금·약초·학술 10종",
+  "newPartsCount": 10,
+  "typesCount": 10,
+  "unique2LayerTiles": 585,
+  "pvErrors": 0,
+  "overlapErrors": 0,
+  "buildings": [
+    {
+      "id": "c05_narrow_apothecary_3f",
+      "name": "3층 좁은 약초상점",
+      "enName": "3F Narrow Apothecary Shop",
+      "description": "가파른 청석 세로 박공과 반목조 3층 다락창 아래 포션 플라스크 간판과 약초 화분이 놓인 도심 골목형 약초·물약 상점.",
+      "cat": "town",
+      "interior": [
+        "apothecary",
+        "shop"
+      ],
+      "tags": [
+        "약초상",
+        "포션상점",
+        "물약점",
+        "연금술사",
+        "약방",
+        "3층상가",
+        "apothecary",
+        "herb_shop",
+        "potion_shop",
+        "alchemy",
+        "narrow_rowhouse"
+      ],
+      "width": 5,
+      "height": 11,
+      "stamps": [
+        {
+          "part": "nr_chimney_twinpot_2x2",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "nr_gable_cap_slate_5w",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "nr_gable_slope_slate_5w",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "nr_gable_front_slate_5w",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "nr_wall_timber2f_l",
+          "mids": [
+            "nr_wall_timber2f_mA",
+            "nr_wall_timber2f_mB"
+          ],
+          "right": "nr_wall_timber2f_r"
+        },
+        {
+          "part": "tc_win_flowerbox_lit_2w",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "tc_win_casement_lit_1w",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "left": "nr_band_oak_l",
+          "mids": [
+            "nr_band_oak_m"
+          ],
+          "right": "nr_band_oak_r"
+        },
+        {
+          "part": "nr_hood_slate_2w",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 5,
+          "left": "nr_wall_stone1f_l",
+          "mids": [
+            "nr_wall_stone1f_mA",
+            "nr_wall_stone1f_mB"
+          ],
+          "right": "nr_wall_stone1f_r"
+        },
+        {
+          "part": "cavity_single_1x2",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "c05_sign_potion_1x1",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "nr_win_narrow_shop_1w",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "c05_addon_herb_planters_2x1",
+          "x": 2,
+          "y": 10
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 9,
+          "w": 1,
+          "h": 2,
+          "cavityPart": "cavity_single_1x2",
+          "doorClosed": "door_oak_single_f0",
+          "doorStrip": "door_oak_single_strip"
+        }
+      ],
+      "tier": "medium",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 1,
+          "dy": 10,
+          "w": 1,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 1,
+          "dy": 11
+        }
+      ],
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "preview": "previews/t01_c05_narrow_apothecary_3f.png"
+    },
+    {
+      "id": "c05_mossy_herbalist_hut",
+      "name": "이끼 담쟁이 약초 오두막",
+      "enName": "Mossy Ivy Herbalist Hut",
+      "description": "이끼 낀 돌담과 지붕 양치식물, 덩굴 창문 옆으로 약초 재배 상자와 약병 간판이 어우러진 아늑한 약초꾼의 오두막.",
+      "cat": "town",
+      "interior": [
+        "apothecary"
+      ],
+      "tags": [
+        "약초오두막",
+        "약초꾼",
+        "약초상",
+        "치유사",
+        "오두막",
+        "담쟁이",
+        "herbalist",
+        "apothecary",
+        "cottage",
+        "hut",
+        "healer",
+        "herbs"
+      ],
+      "width": 6,
+      "height": 6,
+      "stamps": [
+        {
+          "part": "mc_chimney_1x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "mc_roof_l",
+          "mids": [
+            "mc_roof_mA",
+            "mc_roof_mB"
+          ],
+          "right": "mc_roof_r"
+        },
+        {
+          "part": "tc2_roof_fern_2w",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "mc_band_l",
+          "mids": [
+            "mc_band_m"
+          ],
+          "right": "mc_band_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "mc_wall_field1f_l",
+          "mids": [
+            "mc_wall_field1f_mA",
+            "mc_wall_field1f_mB"
+          ],
+          "right": "mc_wall_field1f_r"
+        },
+        {
+          "part": "mc_addon_ivy_wall_1x2",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cavity_single_1x2",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "mc_win_ivy_lit_2w",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "c05_sign_potion_1x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "mc_addon_ivy_wall_1x2",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "c05_addon_herb_planters_2x1",
+          "x": 4,
+          "y": 5
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 1,
+          "h": 2,
+          "cavityPart": "cavity_single_1x2",
+          "doorClosed": "door_oak_single_f0",
+          "doorStrip": "door_oak_single_strip"
+        }
+      ],
+      "tier": "small",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 1,
+          "dy": 5,
+          "w": 1,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 1,
+          "dy": 6
+        }
+      ],
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "preview": "previews/t02_c05_mossy_herbalist_hut.png"
+    },
+    {
+      "id": "c05_glass_conservatory",
+      "name": "유리 온실 식물원·약초원",
+      "enName": "Botanical Glass Conservatory",
+      "description": "3/4 탑뷰 연철 모임 유리 지붕과 석조 기단 유리벽, 앞으로 1칸 돌출된 전면 현관 포티코 너머로 약초와 양치식물이 자라는 왕립 식물원 온실.",
+      "cat": "town",
+      "interior": [
+        "apothecary",
+        "study"
+      ],
+      "tags": [
+        "온실",
+        "식물원",
+        "약초원",
+        "유리온실",
+        "연금술",
+        "약초상",
+        "학술",
+        "greenhouse",
+        "conservatory",
+        "botanical",
+        "herbarium",
+        "apothecary",
+        "alchemy"
+      ],
+      "width": 10,
+      "height": 8,
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 10,
+          "left": "c05_greenhouse_roof_l",
+          "mids": [
+            "c05_greenhouse_roof_m"
+          ],
+          "right": "c05_greenhouse_roof_r"
+        },
+        {
+          "part": "rs_addon_arcane_spirelet",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "c05_greenhouse_wall_2w",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "c05_greenhouse_wall_2w",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "c05_greenhouse_wall_2w",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "c05_greenhouse_wall_2w",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "c05_greenhouse_wall_2w",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "c05_addon_herb_planters_2x1",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "c05_addon_herb_planters_2x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "rd_ao_seam_right_1x2",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "c05_greenhouse_gable_4x2",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "c05_greenhouse_wall_2w",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "c05_greenhouse_wall_2w",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "c05_sign_potion_1x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cavity_double_2x2",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 6,
+          "y": 6
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 6,
+          "w": 2,
+          "h": 2,
+          "cavityPart": "cavity_double_2x2",
+          "doorClosed": "door_tavern_double_f0",
+          "doorStrip": "door_tavern_double_strip"
+        }
+      ],
+      "tier": "large",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 4,
+          "dy": 7,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 5,
+          "dy": 8
+        }
+      ],
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "preview": "previews/t03_c05_glass_conservatory.png"
+    },
+    {
+      "id": "c05_astronomer_observatory",
+      "name": "원통 천문 관측소 저택",
+      "enName": "Astronomer's Observatory Manor",
+      "description": "후퇴한 석조 학자 연구동 우측 전방으로 1칸 돌출된 원통 관측탑과 동판 슬릿 망원경 돔이 입체적 공간감을 이루는 왕립 천문 관측소.",
+      "cat": "town",
+      "interior": [
+        "study"
+      ],
+      "tags": [
+        "천문대",
+        "천문관측소",
+        "점성술사",
+        "학자",
+        "마법사",
+        "연구실",
+        "observatory",
+        "astronomer",
+        "telescope",
+        "astrology",
+        "scholar",
+        "mage"
+      ],
+      "width": 11,
+      "height": 10,
+      "stamps": [
+        {
+          "part": "rs_addon_arcane_spirelet",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "sl_roof_hip_l",
+          "mids": [
+            "sl_roof_hip_mA",
+            "sl_roof_hip_mB"
+          ],
+          "right": "sl_roof_hip_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "sl_wall_ashlar_l",
+          "mids": [
+            "sl_wall_ashlar_mA",
+            "sl_wall_ashlar_mB"
+          ],
+          "right": "sl_wall_ashlar_mA"
+        },
+        {
+          "part": "c05_win_arcane_stained_2w",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sl_win_ashlar_lit_2w",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "sl_band_cornice_l",
+          "mids": [
+            "sl_band_cornice_m"
+          ],
+          "right": "sl_band_cornice_m"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "sl_wall_plinth_l",
+          "mids": [
+            "sl_wall_plinth_m"
+          ],
+          "right": "sl_wall_plinth_m"
+        },
+        {
+          "part": "sl_win_ashlar_lit_2w",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "c05_sign_star_wand_1x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cavity_arch_2x2",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "rs_shadow_spire_seam_5h",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "rs_base_arcane_buttress_4w",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "sl_wall_cylinder_lancet_4w",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "rs_tower_arcane_shaft_4w",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "rs_tower_arcane_gallery_4w",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "c05_observatory_dome_4x3",
+          "x": 7,
+          "y": 0
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "cavityPart": "cavity_arch_2x2",
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "large",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 4,
+          "dy": 8,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 5,
+          "dy": 9
+        }
+      ],
+      "dualCells": 25,
+      "pixelDiff": 0,
+      "preview": "previews/t04_c05_astronomer_observatory.png"
+    },
+    {
+      "id": "c05_mage_spire_tower",
+      "name": "마법사 첨탑 연구실",
+      "enName": "Arcane Mage Spire Tower",
+      "description": "본채보다 전방으로 1칸 돌출된 청석 원뿔 고깔 마법사 원통탑과 성좌 스테인드글라스·별지팡이 문장이 빛나는 마도 연구실.",
+      "cat": "town",
+      "interior": [
+        "study"
+      ],
+      "tags": [
+        "마법사탑",
+        "마탑",
+        "첨탑",
+        "마법사",
+        "마도학자",
+        "연구실",
+        "mage_tower",
+        "wizard_spire",
+        "arcane",
+        "sorcerer",
+        "study"
+      ],
+      "width": 7,
+      "height": 10,
+      "stamps": [
+        {
+          "part": "sl_gable_valley_4w",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "rs_gable_arcane_orrery_4w",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 4,
+          "left": "sl_wall_ashlar_mA",
+          "mids": [
+            "sl_wall_ashlar_mB"
+          ],
+          "right": "sl_wall_ashlar_r"
+        },
+        {
+          "part": "c05_win_arcane_stained_2w",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 4,
+          "left": "sl_wall_plinth_m",
+          "mids": [
+            "sl_wall_plinth_m"
+          ],
+          "right": "sl_wall_plinth_r"
+        },
+        {
+          "part": "rd_ao_seam_right_1x2",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cavity_arch_2x2",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "c05_sign_star_wand_1x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "sl_tower_base_cylinder_slit_4x3",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "rs_tower_arcane_shaft_4w",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "rs_tower_arcane_gallery_4w",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "sl_tower_conical_spire",
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "cavityPart": "cavity_arch_2x2",
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "medium",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 4,
+          "dy": 8,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 5,
+          "dy": 9
+        }
+      ],
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "preview": "previews/t05_c05_mage_spire_tower.png"
+    },
+    {
+      "id": "c05_alchemist_flue_lab",
+      "name": "연금술사 굴뚝 실험실",
+      "enName": "Alchemist's Twin-Flue Lab",
+      "description": "한 쌍의 동테 증류 화로 굴뚝과 황금 플라스크 원형창 박공, 마름모 납유리창이 돋보이는 괴짜 연금술사의 실험 공방.",
+      "cat": "town",
+      "interior": [
+        "apothecary",
+        "study"
+      ],
+      "tags": [
+        "연금술사",
+        "연금실험실",
+        "연금공방",
+        "포션",
+        "증류소",
+        "약초상",
+        "alchemist",
+        "alchemy_lab",
+        "potion",
+        "laboratory",
+        "apothecary"
+      ],
+      "width": 7,
+      "height": 9,
+      "stamps": [
+        {
+          "part": "cg_chimney_alchemist_flue",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cg_chimney_alchemist_flue",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "tc_roof_hip_l",
+          "mids": [
+            "tc_roof_hip_mA",
+            "tc_roof_hip_mB",
+            "tc_roof_hip_mA"
+          ],
+          "right": "tc_roof_hip_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "tc_wall_timber2f_l",
+          "mids": [
+            "tc_wall_timber2f_mA"
+          ],
+          "right": "tc_wall_timber2f_mB"
+        },
+        {
+          "part": "tc_win_leaded_tavern_2w",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "tc_band_oak_l",
+          "mids": [
+            "tc_band_oak_m"
+          ],
+          "right": "tc_band_oak_m"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "tc_wall_stone1f_l",
+          "mids": [
+            "tc_wall_stone1f_mA",
+            "tc_wall_stone1f_mB"
+          ],
+          "right": "tc_wall_stone1f_r"
+        },
+        {
+          "part": "cavity_arch_2x2",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "macro": "gable_wing",
+          "x": 3,
+          "y": 2,
+          "valley": "tc_gable_valley_4w",
+          "slope": "tc_gable_slope_4w",
+          "slopeRows": 1,
+          "front": "cg_gable_alchemist_4w"
+        },
+        {
+          "part": "c05_sign_potion_1x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "tc_win_leaded_tavern_2w",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "c05_addon_herb_planters_2x1",
+          "x": 4,
+          "y": 8
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "cavityPart": "cavity_arch_2x2",
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "medium",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 1,
+          "dy": 8,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 2,
+          "dy": 9
+        }
+      ],
+      "dualCells": 18,
+      "pixelDiff": 0,
+      "preview": "previews/t06_c05_alchemist_flue_lab.png"
+    },
+    {
+      "id": "c05_marble_city_library",
+      "name": "시립 백대리석 도서관",
+      "enName": "Municipal White-Marble Library",
+      "description": "청석 로툰다 돔과 좌우 백대리석 열람동 앞으로 고전 페디먼트 지붕과 열주 현관이 1칸 돌출되어 깊은 공간감을 이루는 시립 중앙 도서관.",
+      "cat": "town",
+      "interior": [
+        "study",
+        "great_hall"
+      ],
+      "tags": [
+        "도서관",
+        "시립도서관",
+        "백대리석",
+        "서고",
+        "열람실",
+        "학술",
+        "library",
+        "archive",
+        "rotunda",
+        "marble",
+        "scholar"
+      ],
+      "width": 12,
+      "height": 10,
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "left": "rm_roof_l",
+          "mids": [
+            "rm_roof_mA"
+          ],
+          "right": "rm_roof_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "rm_wall_marble2f_l",
+          "mids": [
+            "rm_wall_marble2f_mA",
+            "rm_wall_marble2f_mB"
+          ],
+          "right": "rm_wall_marble2f_r"
+        },
+        {
+          "part": "rm_win_pediment_day_2w",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "rm_win_pediment_day_2w",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "rm_band_l",
+          "mids": [
+            "rm_band_m"
+          ],
+          "right": "rm_band_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "left": "rm_wall_rustic1f_l",
+          "mids": [
+            "rm_wall_rustic1f_mA",
+            "rm_wall_rustic1f_mB"
+          ],
+          "right": "rm_wall_rustic1f_r"
+        },
+        {
+          "part": "rm_win_juliette_lit_2w",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "rm_win_juliette_lit_2w",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "rd_ao_seam_right_1x2",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "cg_rotunda_library_dome_6w",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cg_gable_valley_6w",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cg_gable_pediment_6w",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 6,
+          "left": "rm_wall_marble2f_l",
+          "mids": [
+            "rm_wall_marble2f_mA",
+            "rm_wall_marble2f_mB"
+          ],
+          "right": "rm_wall_marble2f_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
+          "w": 6,
+          "left": "rm_wall_rustic1f_l",
+          "mids": [
+            "rm_wall_rustic1f_mA",
+            "rm_wall_rustic1f_mB"
+          ],
+          "right": "rm_wall_rustic1f_r"
+        },
+        {
+          "part": "rs_col_paladin_pier",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "rs_col_paladin_pier",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cavity_arch_2x2",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "rs_col_paladin_pier",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "rs_col_paladin_pier",
+          "x": 8,
+          "y": 7
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 8,
+          "w": 2,
+          "h": 2,
+          "cavityPart": "cavity_arch_2x2",
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "large",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 5,
+          "dy": 9,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 6,
+          "dy": 10
+        }
+      ],
+      "dualCells": 44,
+      "pixelDiff": 0,
+      "preview": "previews/t07_c05_marble_city_library.png"
+    },
+    {
+      "id": "c05_gothic_scriptorium",
+      "name": "고딕 서기관 기록보관소",
+      "enName": "Gothic Scriptorium & Archive",
+      "description": "통일된 청석 슬레이트 지붕과 정돈된 1·2층 고딕 랜싯 창문 열, 전방으로 1칸 돌출된 청석 박공 현관과 부벽이 품격을 더하는 서기관 기록보관소.",
+      "cat": "town",
+      "interior": [
+        "study"
+      ],
+      "tags": [
+        "기록보관소",
+        "필사실",
+        "고문서관",
+        "서기관",
+        "도서관",
+        "마도서관",
+        "scriptorium",
+        "archive",
+        "gothic",
+        "manuscript",
+        "scholar",
+        "library"
+      ],
+      "width": 10,
+      "height": 10,
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 10,
+          "left": "sl_roof_hip_l",
+          "mids": [
+            "sl_roof_hip_mA",
+            "sl_roof_hip_mB"
+          ],
+          "right": "sl_roof_hip_r"
+        },
+        {
+          "part": "sl_gable_valley_4w",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "sl_gable_slope_4w",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "sl_gable_front_4w",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "sl_wall_ashlar_l",
+          "mids": [
+            "sl_wall_ashlar_mA",
+            "sl_wall_ashlar_mB"
+          ],
+          "right": "sl_wall_ashlar_r"
+        },
+        {
+          "part": "sl_win_lancet_pair_2w",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "c05_win_arcane_stained_2w",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sl_win_lancet_pair_2w",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "sl_band_cornice_l",
+          "mids": [
+            "sl_band_cornice_m"
+          ],
+          "right": "sl_band_cornice_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "left": "sl_wall_plinth_l",
+          "mids": [
+            "sl_wall_plinth_m"
+          ],
+          "right": "sl_wall_plinth_r"
+        },
+        {
+          "part": "rs_win_stained_lancet",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "rs_win_stained_lancet",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "rs_buttress_sun_pinnacle_5h",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "rs_buttress_sun_pinnacle_5h",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "rd_ao_seam_right_1x2",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "sl_gable_front_4w",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
+          "w": 4,
+          "left": "sl_wall_plinth_l",
+          "mids": [
+            "sl_wall_plinth_m"
+          ],
+          "right": "sl_wall_plinth_r"
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cavity_arch_2x2",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "c05_sign_star_wand_1x1",
+          "x": 6,
+          "y": 8
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 8,
+          "w": 2,
+          "h": 2,
+          "cavityPart": "cavity_arch_2x2",
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "large",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 4,
+          "dy": 9,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 5,
+          "dy": 10
+        }
+      ],
+      "dualCells": 28,
+      "pixelDiff": 0,
+      "preview": "previews/t08_c05_gothic_scriptorium.png"
+    },
+    {
+      "id": "c05_wand_curio_shop",
+      "name": "마법 도구·지팡이 상점",
+      "enName": "Arcane Wand & Curio Shop",
+      "description": "어두운 청석 1층과 반목조 2층 돌출 오리엘 퇴창, 초승달·별지팡이 현판 아래 마법 지팡이와 아티팩트 골동품을 파는 신비로운 잡화점.",
+      "cat": "town",
+      "interior": [
+        "shop",
+        "apothecary"
+      ],
+      "tags": [
+        "마법상점",
+        "지팡이상점",
+        "마도구점",
+        "골동품점",
+        "아티팩트",
+        "마법사",
+        "wand_shop",
+        "curio_shop",
+        "magic_shop",
+        "arcane",
+        "shop"
+      ],
+      "width": 6,
+      "height": 9,
+      "stamps": [
+        {
+          "part": "rs_addon_arcane_spirelet",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "bg_roof_l",
+          "mids": [
+            "bg_roof_mA",
+            "bg_roof_mA"
+          ],
+          "right": "bg_roof_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "tc_wall_timber2f_l",
+          "mids": [
+            "tc_wall_timber2f_mA",
+            "tc_wall_timber2f_mB"
+          ],
+          "right": "tc_wall_timber2f_r"
+        },
+        {
+          "part": "c05_win_arcane_stained_2w",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "tc_win_oriel_bay_2w",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "tc_band_oak_l",
+          "mids": [
+            "tc_band_oak_m"
+          ],
+          "right": "tc_band_oak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "bg_wall_slate1f_l",
+          "mids": [
+            "bg_wall_slate1f_mA",
+            "bg_wall_slate1f_mB"
+          ],
+          "right": "bg_wall_slate1f_r"
+        },
+        {
+          "part": "cavity_single_1x2",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "c05_sign_star_wand_1x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "tc_win_shop_awning_2w",
+          "x": 3,
+          "y": 7
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 1,
+          "h": 2,
+          "cavityPart": "cavity_single_1x2",
+          "doorClosed": "door_oak_single_f0",
+          "doorStrip": "door_oak_single_strip"
+        }
+      ],
+      "tier": "medium",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 1,
+          "dy": 8,
+          "w": 1,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 1,
+          "dy": 9
+        }
+      ],
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "preview": "previews/t09_c05_wand_curio_shop.png"
+    },
+    {
+      "id": "c05_royal_academy_courtyard",
+      "name": "왕립 학술원 중정관",
+      "enName": "Royal Scholar Academy Courtyard",
+      "description": "중앙 종루 큐폴라 본관과 좌우 2층 옥상 테라스 연구익랑이 포석 중정을 U자로 감싸고 성좌 스테인드글라스가 빛나는 왕립 학술원.",
+      "cat": "town",
+      "interior": [
+        "study",
+        "great_hall"
+      ],
+      "tags": [
+        "학술원",
+        "왕립학술원",
+        "마법학교",
+        "아카데미",
+        "대학",
+        "도서관",
+        "중정",
+        "academy",
+        "royal_academy",
+        "magic_academy",
+        "university",
+        "scholar",
+        "courtyard"
+      ],
+      "width": 16,
+      "height": 12,
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 0,
+          "w": 14,
+          "left": "tc2_roof_main_l",
+          "mids": [
+            "tc2_roof_main_mA",
+            "tc2_roof_main_mB"
+          ],
+          "right": "tc2_roof_main_r"
+        },
+        {
+          "part": "tc2_chimney_stone_2x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "tc_crown_belfry_cupola",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "tc2_chimney_stone_2x2",
+          "x": 12,
+          "y": 0
+        },
+        {
+          "macro": "band_span",
+          "x": 1,
+          "y": 3,
+          "w": 14,
+          "left": "tc2_frieze_plaster_l",
+          "mids": [
+            "tc2_frieze_plaster_mA",
+            "tc2_frieze_plaster_mB"
+          ],
+          "right": "tc2_frieze_plaster_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 14,
+          "left": "tc2_wall_plaster2f_l",
+          "mids": [
+            "tc2_wall_plaster2f_mA",
+            "tc2_wall_plaster2f_mB"
+          ],
+          "right": "tc2_wall_plaster2f_r"
+        },
+        {
+          "part": "rs_win_arcane_arch",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "c05_win_arcane_stained_2w",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "tc2_banner_crest_alt_1x2",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "rs_win_arcane_arch",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "tc2_banner_crest_alt_1x2",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "c05_win_arcane_stained_2w",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "rs_win_arcane_arch",
+          "x": 12,
+          "y": 4
+        },
+        {
+          "part": "tc2_wing_outer_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "tc2_wing_outer_r",
+          "x": 15,
+          "y": 4
+        },
+        {
+          "part": "tc2_deck_floor_l",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "tc2_deck_floor_m",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "tc2_deck_floor_r",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "tc2_terrace_rail_3x2",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "tc2_deck_floor_l",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "part": "tc2_deck_floor_m",
+          "x": 13,
+          "y": 6
+        },
+        {
+          "part": "tc2_deck_floor_r",
+          "x": 14,
+          "y": 6
+        },
+        {
+          "part": "tc2_terrace_rail_3x2",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "part": "tc2_valley_hip_l",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "tc2_portico_roof_mA",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "tc2_portico_roof_mB",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "tc2_portico_roof_mA",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "tc2_portico_roof_mB",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "tc2_portico_roof_mA",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "tc2_portico_roof_mB",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "tc2_valley_hip_r",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "tc2_wing_eave_dormer",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "tc2_wing_eave_m",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "tc2_wing_eave_dormer",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "tc2_wing_eave_dormer",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "part": "tc2_wing_eave_m",
+          "x": 13,
+          "y": 8
+        },
+        {
+          "part": "tc2_wing_eave_dormer",
+          "x": 14,
+          "y": 8
+        },
+        {
+          "macro": "band_span",
+          "x": 5,
+          "y": 7,
+          "w": 6,
+          "left": "tc2_frieze_brick_l",
+          "mids": [
+            "tc2_frieze_brick_mA",
+            "tc2_frieze_brick_mB"
+          ],
+          "right": "tc2_frieze_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 6,
+          "left": "tc2_wall_brick1f_l",
+          "mids": [
+            "tc2_wall_brick1f_mA",
+            "tc2_wall_brick1f_mB"
+          ],
+          "right": "tc2_wall_brick1f_r"
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 6,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 7,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 8,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 9,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 10,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 5,
+          "y": 11
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 6,
+          "y": 11
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 7,
+          "y": 11
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 8,
+          "y": 11
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 9,
+          "y": 11
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 10,
+          "y": 11
+        },
+        {
+          "part": "tc2_banner_guild_1x2",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "tc2_portico_pier_1x2",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "cavity_double_2x2",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "c05_sign_star_wand_1x1",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "tc2_banner_guild_1x2",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "tc2_portico_pier_1x2",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "c05_addon_herb_planters_2x1",
+          "x": 5,
+          "y": 11
+        },
+        {
+          "part": "c05_addon_herb_planters_2x1",
+          "x": 9,
+          "y": 11
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 9,
+          "w": 5,
+          "left": "tc2_frieze_brick_l",
+          "mids": [
+            "tc2_frieze_brick_mA",
+            "tc2_frieze_brick_mB",
+            "tc2_frieze_brick_mA"
+          ],
+          "right": "tc2_frieze_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 5,
+          "left": "tc2_wall_brick1f_l",
+          "mids": [
+            "tc2_wall_brick1f_mA",
+            "tc2_wall_brick1f_mB",
+            "tc2_wall_brick1f_mA"
+          ],
+          "right": "tc2_wall_brick1f_r"
+        },
+        {
+          "part": "tc2_win_guild_arch_1w",
+          "x": 0,
+          "y": 10
+        },
+        {
+          "part": "c05_win_arcane_stained_2w",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "tc2_vine_climb_1x2",
+          "x": 3,
+          "y": 10
+        },
+        {
+          "part": "tc2_win_guild_arch_1w",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "macro": "band_span",
+          "x": 11,
+          "y": 9,
+          "w": 5,
+          "left": "tc2_frieze_brick_l",
+          "mids": [
+            "tc2_frieze_brick_mA",
+            "tc2_frieze_brick_mB",
+            "tc2_frieze_brick_mA"
+          ],
+          "right": "tc2_frieze_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 10,
+          "w": 5,
+          "left": "tc2_wall_brick1f_l",
+          "mids": [
+            "tc2_wall_brick1f_mA",
+            "tc2_wall_brick1f_mB",
+            "tc2_wall_brick1f_mA"
+          ],
+          "right": "tc2_wall_brick1f_r"
+        },
+        {
+          "part": "tc2_win_guild_arch_1w",
+          "x": 11,
+          "y": 10
+        },
+        {
+          "part": "tc2_vine_climb_1x2",
+          "x": 12,
+          "y": 10
+        },
+        {
+          "part": "c05_win_arcane_stained_2w",
+          "x": 13,
+          "y": 10
+        },
+        {
+          "part": "tc2_win_guild_arch_1w",
+          "x": 15,
+          "y": 10
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 7,
+          "y": 8,
+          "w": 2,
+          "h": 2,
+          "cavityPart": "cavity_double_2x2",
+          "doorClosed": "door_tavern_double_f0",
+          "doorStrip": "door_tavern_double_strip"
+        }
+      ],
+      "tier": "xlarge",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 7,
+          "dy": 9,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 8,
+          "dy": 10
+        }
+      ],
+      "dualCells": 85,
+      "pixelDiff": 0,
+      "preview": "previews/t10_c05_royal_academy_courtyard.png"
+    }
+  ]
+}
