@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.535.0 — 2026-12-06
+
+### 주요 변경
+
+- **beodeul_city** — 1,000-type 2-layer modular building catalog (building-gen-v2) + blind VQA fixes (#5767) (`19d0b7f`)
+
+### 기능
+
+- **beodeul_city** — 1,000-type 2-layer modular building catalog (building-gen-v2) + blind VQA fixes (#5767) (`19d0b7f`)
+
 ## 0.534.0 — 2026-12-06
 
 ### 주요 변경
