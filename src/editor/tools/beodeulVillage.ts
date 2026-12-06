@@ -122,30 +122,33 @@ const CITY_HOUSES = "h101_0 h101_1 h102_0 h102_1 h103_0 h103_1 h103_2 h104_0 h10
 const mk = (names: string): string[] => names.split(/\s+/).filter(Boolean).map((n) => `bd-house-mk-${n}`);
 const m100 = (names: string): string[] => names.split(/\s+/).filter(Boolean).map((n) => `bd-bgen-m100-${n}`);
 const V2_RED_HOUSES = m100(
-  "brick-narrow-shop narrow-slate-alley-home veranda-gable-home asym-vestibule-home timber-2f-townhouse "
-  + "right-step-plaster-cottage laundry-terrace-home brick-corner-stepped-home porch-flat-cottage corner-coffee-pastry oriel-general-store old-bookshop",
+  "architect-studio-cottage master-cobbler-boot-shop town-barber-shave-parlor whitewashed-sun-cottage "
+  + "minimalist-sandstone-home stone-plinth-log-cabin honey-apiary-parlor savory-pie-tavern "
+  + "stepped-beekeeper-cottage loose-leaf-tea-parlor timber-2f-townhouse porch-flat-cottage",
 );
 const V2_SLATE_HOUSES = m100(
-  "narrow-slate-alley-home flat-stone-hut-1f tailor-boutique narrow-3f-brick-tailor skylight-artist-loft marble-townhouse "
-  + "jeweler-watchmaker brick-corner-stepped-home skylight-florist-shop marble-watchmaker-shop narrow-alchemist-parapet wand-curio-shop",
+  "compact-slate-parapet-studio flat-stone-hut-1f square-flat-watchblock minimalist-sandstone-home "
+  + "boulder-roof-refuge master-cobbler-boot-shop marble-townhouse courier-post-office "
+  + "skylight-artist-loft wand-curio-shop",
 );
 const V2_MOSS_HOUSES = m100(
-  "mossy-stone-cottage mossy-herbalist-hut flat-stone-hut-1f narrow-thatch-gable thatch-cottage-1f moss-parapet-stone-home "
-  + "green-turf-roof-cottage herb-drying-apothecary alley-alehouse fishermans-moss-hut",
+  "thatch-woodcutter-hut turf-shepherd-cabin mossy-stone-cottage mossy-herbalist-hut flat-stone-hut-1f "
+  + "narrow-thatch-gable thatch-cottage-1f moss-parapet-stone-home green-turf-roof-cottage fishermans-moss-hut",
 );
 const V2_LOG_HOUSES = m100(
-  "narrow-thatch-gable thatch-cottage-1f timber-deck-bungalow thatch-ext-stair-2f leanto-barrel-home timber-lute-atelier "
-  + "canal-timber-teahouse riverside-ferry-house timber-fish-smokehouse dockside-crane-workshop",
+  "thatch-woodcutter-hut trailhead-timber-shelter riverbank-angler-shack stone-plinth-log-cabin "
+  + "thatch-cottage-1f narrow-thatch-gable timber-deck-bungalow flatroof-timber-weaver alpine-shingle-hunter",
 );
 const V2_MEDIEVAL_HOUSES = m100(
-  "flat-stone-hut-1f narrow-slate-alley-home narrow-apothecary-3f skylight-artist-loft timber-2f-townhouse "
-  + "right-step-plaster-cottage porch-flat-cottage laundry-terrace-home brick-corner-stepped-home corner-coffee-pastry skylight-florist-shop",
+  "compact-slate-parapet-studio flat-stone-hut-1f master-cobbler-boot-shop town-barber-shave-parlor "
+  + "stone-plinth-log-cabin savory-pie-tavern timber-2f-townhouse porch-flat-cottage "
+  + "marble-townhouse courier-post-office",
 );
 const V2_CIVIC_ANCHORS = m100(
-  "rooftop-beer-garden flatroof-pergola-inn flatroof-sunlit-bakery storybook-country-inn riverside-twin-gable-inn brick-awning-inn sunlit-wine-bistro flatroof-guild-exchange",
+  "brick-awning-inn savory-pie-tavern courier-post-office honey-apiary-parlor marble-townhouse timber-2f-townhouse",
 );
 const V2_COAST_ANCHORS = m100(
-  "flatroof-harbour-customs flatroof-maritime-warehouse whitewash-coastal-villa signal-flag-harbourmaster sailor-porch-hostel open-fish-market port-authority-office",
+  "port-authority-office dockside-crane-workshop fishermans-moss-hut signal-flag-harbourmaster flatroof-harbour-customs flatroof-maritime-warehouse whitewash-coastal-villa",
 );
 const BGEN_CIVIC_ANCHORS = [
   ...V2_CIVIC_ANCHORS,
@@ -532,8 +535,9 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
   // 벌을 쓰는 붉은 기와 목록 마을은 보고의 지붕 이름도 벌 이름으로 적는다 — 조수가 «붉은 기와» 로 읽고 대사를 쓰지 않게.
   const houseSetLabel = roofs === "red" && !roofsAsked && gameLook?.houses ? houseSetTableFor(TS_ID)?.sets[gameLook.houses]?.label : undefined;
   const palette = roofs ? ROOF_PALETTES[roofs] : null;
-  const houses = have(palette ? palette.main : spec.houses).filter(doorAtBottom);
-  const accentHouses = palette ? have(palette.accent).filter(doorAtBottom) : [];
+  // 집 벌 스킨(look.houses)이 켜진 게임은 벌 표가 덮는 CITY_HOUSES를 우선 사용해 스킨이 마을 전체에 반영되게 한다.
+  const houses = have(houseSetLabel ? CITY_HOUSES : (palette ? palette.main : spec.houses)).filter(doorAtBottom);
+  const accentHouses = palette ? have(houseSetLabel ? ["bd-house-inn", ...palette.accent] : palette.accent).filter(doorAtBottom) : [];
   // 통나무(log) 마을의 높은 곳 건물·모이는 곳 건물은 그 지붕 무리의 강조 건물(너와 양조장·돌벽집)에서 고른다(2026-10-31 이세계 고딩 VQA:
   // 고블린 통나무 마을에 유럽식 예배당·원통 망루 집·붉은 기와 광장 여관이 섰다 — 테마 목록(TIER_LANDMARKS·spec.anchors)이 지붕을 보지 않았다).
   const culturePool = (ids: readonly string[]): readonly string[] => (roofs === "log" && accentHouses.length ? accentHouses : ids);

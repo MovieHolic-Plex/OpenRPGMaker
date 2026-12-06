@@ -11344,7 +11344,17 @@
     "bd:m100:up:S:76fcca34dca207aca1568b51": 81792,
     "bd:m100:up:S:f33e39d44c7b1e9f5dd34eb1": 81793,
     "bd:m100:up:S:cf2bf7d0e4875d9613f0bd90": 81794,
-    "bd:m100:up:S:ccbd4ec7f144b39b629cc0ec": 81795
+    "bd:m100:up:S:ccbd4ec7f144b39b629cc0ec": 81795,
+    "bd:m100:door:bd-bgen-m100-orchard-cider-house-c38:3,6:811018964fc399d9554cf107": 81796,
+    "bd:m100:door:bd-bgen-m100-herb-drying-apothecary-c54:5,7:811018964fc399d9554cf107": 81797,
+    "bd:m100:door:bd-bgen-m100-streamside-flour-watermill-c60:5,7:b1a5fb07035537b49555e30c": 81798,
+    "bd:m100:door:bd-bgen-m100-streamside-flour-watermill-c60:6,7:ced753901fa0a64b7baad304": 81799,
+    "bd:m100:door:bd-bgen-m100-horse-breeder-long-stable-c60:10,7:b1a5fb07035537b49555e30c": 81800,
+    "bd:m100:door:bd-bgen-m100-horse-breeder-long-stable-c60:11,7:ced753901fa0a64b7baad304": 81801,
+    "bd:m100:door:bd-bgen-m100-back-alley-pawnshop-fence-c61:4,7:5e39404632387d690b74a761": 81802,
+    "bd:m100:door:bd-bgen-m100-wayside-stone-shrine-c63:1,5:b903c26c3cbee2deb16db7c8": 81803,
+    "bd:m100:door:bd-bgen-m100-harbour-seagate-chain-tower-c65:10,8:85b32b328b36710f8d0b5991": 81804,
+    "bd:m100:door:bd-bgen-m100-harbour-seagate-chain-tower-c65:11,8:a9a2d9ebf989a851b1cb9ddf": 81805
   },
   "baseCount": 70452
 }

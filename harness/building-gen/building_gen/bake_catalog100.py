@@ -242,11 +242,12 @@ def bake_catalog100(*, write_waiver: bool = True, retire_legacy: bool = False) -
     extra_part_dirs = [pp.parent / "parts" for pp in pack_paths if (pp.parent / "parts").is_dir()]
     lib = UnifiedPartLibrary(extra_part_dirs)
 
-    # First pass: compile all 100 buildings into a shared LayeredTileAtlas & collect closed images
+    # First pass: compile all buildings into a shared LayeredTileAtlas & collect closed images
     shared_atlas = LayeredTileAtlas()
     compiled_items: list[dict[str, Any]] = []
     waiver_items: list[dict[str, Any]] = []
     seen_sha: set[str] = set()
+    seen_kit_ids: set[str] = set()
 
     for pp in pack_paths:
         pdoc = json.loads(pp.read_text(encoding="utf-8"))
@@ -256,6 +257,11 @@ def bake_catalog100(*, write_waiver: bool = True, retire_legacy: bool = False) -
             res = lib.compile_building(b, shared_atlas, render_images=True)
             verify_part_png(res["closedImage"], f"{b['id']}:closed")
             kit_id = _kebab_id(str(b["id"]))
+            if kit_id in seen_kit_ids:
+                prefix = str(b["id"]).split("_", 1)[0].lower()
+                kit_id = f"{kit_id}-{prefix}"
+            assert kit_id not in seen_kit_ids, f"Duplicate kit_id after disambiguation: {kit_id}"
+            seen_kit_ids.add(kit_id)
             psha = OG.pixel_sha256(res["closedImage"])
             if psha not in seen_sha:
                 seen_sha.add(psha)
@@ -275,6 +281,7 @@ def bake_catalog100(*, write_waiver: bool = True, retire_legacy: bool = False) -
             })
 
     assert len(compiled_items) >= 100, f"Expected >= 100 buildings, got {len(compiled_items)}"
+    assert len(seen_kit_ids) == len(compiled_items), "Duplicate kit_ids detected!"
 
     # Write owner waiver receipt (matching AGENTS.md object-gate rule)
     waiver_path = REPO / "harness-data" / "object-gate" / "waivers" / f"{WAIVER_ID}.json"

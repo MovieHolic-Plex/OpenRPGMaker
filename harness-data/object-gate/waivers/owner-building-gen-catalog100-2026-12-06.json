@@ -2547,7 +2547,7 @@
     {
       "pixelSha256": "67853320b75afdc906578399b9c1aebf6845226d41151f6b8cae91438849e5c3",
       "kind": "structure",
-      "label": "beodeul_city/bd-bgen-m100-orchard-cider-house",
+      "label": "beodeul_city/bd-bgen-m100-orchard-cider-house-c38",
       "width": 144,
       "height": 112
     },
@@ -4500,7 +4500,7 @@
     {
       "pixelSha256": "9d59712de38a94a7b44d892f271ddc47e9eb6ee541e04842e78d80d20512552e",
       "kind": "structure",
-      "label": "beodeul_city/bd-bgen-m100-herb-drying-apothecary",
+      "label": "beodeul_city/bd-bgen-m100-herb-drying-apothecary-c54",
       "width": 144,
       "height": 128
     },
@@ -5284,7 +5284,7 @@
     {
       "pixelSha256": "5da85bb57b87ad4b499f416e89ab998272f13a123943355073bdedec14a67622",
       "kind": "structure",
-      "label": "beodeul_city/bd-bgen-m100-streamside-flour-watermill",
+      "label": "beodeul_city/bd-bgen-m100-streamside-flour-watermill-c60",
       "width": 176,
       "height": 128
     },
@@ -5333,7 +5333,7 @@
     {
       "pixelSha256": "f007fd8d2c5ae1e3d0d52feecc41673c40f7e157728e2a9db1a4477bdbfdf1ae",
       "kind": "structure",
-      "label": "beodeul_city/bd-bgen-m100-horse-breeder-long-stable",
+      "label": "beodeul_city/bd-bgen-m100-horse-breeder-long-stable-c60",
       "width": 208,
       "height": 128
     },
@@ -5417,7 +5417,7 @@
     {
       "pixelSha256": "62e484aa86da2e0abc97315a6f110c9f81f7a79e2931e840a7608670f14f41ff",
       "kind": "structure",
-      "label": "beodeul_city/bd-bgen-m100-back-alley-pawnshop-fence",
+      "label": "beodeul_city/bd-bgen-m100-back-alley-pawnshop-fence-c61",
       "width": 128,
       "height": 128
     },
@@ -5683,7 +5683,7 @@
     {
       "pixelSha256": "e54e77d79c52cb21dd3f9bd90f29358a50746755025d37ad8743ff877ea86ff0",
       "kind": "structure",
-      "label": "beodeul_city/bd-bgen-m100-wayside-stone-shrine",
+      "label": "beodeul_city/bd-bgen-m100-wayside-stone-shrine-c63",
       "width": 64,
       "height": 96
     },
@@ -6012,7 +6012,7 @@
     {
       "pixelSha256": "fadd4b984cd853f5534e010ccbba4666425adf91bf82334edaad68248a53df7d",
       "kind": "structure",
-      "label": "beodeul_city/bd-bgen-m100-harbour-seagate-chain-tower",
+      "label": "beodeul_city/bd-bgen-m100-harbour-seagate-chain-tower-c65",
       "width": 224,
       "height": 160
     },

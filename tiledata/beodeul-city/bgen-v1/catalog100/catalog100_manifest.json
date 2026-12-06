@@ -4,8 +4,8 @@
   "waiverId": "owner-building-gen-catalog100-2026-12-06",
   "totalTypes": 1000,
   "baseCount": 70452,
-  "newCount": 81796,
-  "addedUniqueTiles": 11102,
+  "newCount": 81806,
+  "addedUniqueTiles": 11104,
   "naiveFlatCells": 86481,
   "tileCompressionRatio": 7.79,
   "pinDiffs": 0,
@@ -8066,7 +8066,7 @@
       "preview": "cat38_estates_orchards_farms/previews/t02_c38_stone_granary_silo.png"
     },
     {
-      "kitId": "bd-bgen-m100-orchard-cider-house",
+      "kitId": "bd-bgen-m100-orchard-cider-house-c38",
       "rawId": "c38_orchard_cider_house",
       "packSlug": "cat38_estates_orchards_farms",
       "packTitle": "농원·포도원·과수원·낙농헛간·방앗간 10종",
@@ -14400,7 +14400,7 @@
       "preview": "cat54_alpine_highland_20/previews/t12_c54_hunters_antler_lodge.png"
     },
     {
-      "kitId": "bd-bgen-m100-herb-drying-apothecary",
+      "kitId": "bd-bgen-m100-herb-drying-apothecary-c54",
       "rawId": "c54_herb_drying_apothecary",
       "packSlug": "cat54_alpine_highland_20",
       "packTitle": "알프스 목조 샬레·고원 레인저 산장·산악 대피소 20종",
@@ -16950,7 +16950,7 @@
       "preview": "cat60_rural_farms_mills_20/previews/t04_c60_timber_windmill_cottage.png"
     },
     {
-      "kitId": "bd-bgen-m100-streamside-flour-watermill",
+      "kitId": "bd-bgen-m100-streamside-flour-watermill-c60",
       "rawId": "c60_streamside_flour_watermill",
       "packSlug": "cat60_rural_farms_mills_20",
       "packTitle": "시골 농장·헛간·사일로·풍차·물레방아·포도원·과수원 20종",
@@ -17109,7 +17109,7 @@
       "preview": "cat60_rural_farms_mills_20/previews/t11_c60_hop_oast_brick_brewery.png"
     },
     {
-      "kitId": "bd-bgen-m100-horse-breeder-long-stable",
+      "kitId": "bd-bgen-m100-horse-breeder-long-stable-c60",
       "rawId": "c60_horse_breeder_long_stable",
       "packSlug": "cat60_rural_farms_mills_20",
       "packTitle": "시골 농장·헛간·사일로·풍차·물레방아·포도원·과수원 20종",
@@ -17374,7 +17374,7 @@
       "preview": "cat61_slums_underworld_20/previews/t03_c61_skinny_stacked_tenement.png"
     },
     {
-      "kitId": "bd-bgen-m100-back-alley-pawnshop-fence",
+      "kitId": "bd-bgen-m100-back-alley-pawnshop-fence-c61",
       "rawId": "c61_back_alley_pawnshop_fence",
       "packSlug": "cat61_slums_underworld_20",
       "packTitle": "Back-Alley Shanties, Crowded Tenements, Pawnshops & Underworld 20",
@@ -18266,7 +18266,7 @@
       "preview": "cat63_compact_micro_20/previews/t01_c63_city_gate_sentry_booth.png"
     },
     {
-      "kitId": "bd-bgen-m100-wayside-stone-shrine",
+      "kitId": "bd-bgen-m100-wayside-stone-shrine-c63",
       "rawId": "c63_wayside_stone_shrine",
       "packSlug": "cat63_compact_micro_20",
       "packTitle": "초소형 거리 부스·키오스크·초소·성소·협소가옥 20종",
@@ -19357,7 +19357,7 @@
       "preview": "cat65_bridges_monuments_20/previews/t08_c65_brick_market_clock_archway.png"
     },
     {
-      "kitId": "bd-bgen-m100-harbour-seagate-chain-tower",
+      "kitId": "bd-bgen-m100-harbour-seagate-chain-tower-c65",
       "rawId": "c65_harbour_seagate_chain_tower",
       "packSlug": "cat65_bridges_monuments_20",
       "packTitle": "교량가옥·개선문·시계탑·공중회랑·기념관문 20종",
