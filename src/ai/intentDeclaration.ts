@@ -801,7 +801,7 @@ export function formatIntentNote(
   if (intent.adventure) lines.push(ADVENTURE_AUTHORING_GUIDE);
   if (intent.actionCombat) lines.push(`[액션 완료 계약] 대상 ${JSON.stringify(intent.actionCombat.targets)}의 필드 전투를 run_action_combat_test로 검증하라. wait/스폰 장면 검사와 턴제 시뮬은 액션 증거가 아니며 계획 교체·수리로 이 의무를 지울 수 없다.`);
   if (intent.statefulNpcs) lines.push("[NPC 완료 계약] 명시적으로 요청된 상태별 NPC 행동을 구현하라. 일반 안내 NPC까지 다중 페이지로 확대하지 않는다.");
-  if (intent.referenceWork) lines.push(`[참조 작품] 사용자가 지목한 작품: "${intent.referenceWork}". 설계 전에 web_search 로 그 작품의 분위기·장소·직업·사건 구조를 확인하라. 모델 암기로 추정하지 말고 검색으로 사실을 고정한 뒤, 그 분위기를 장르·색·구성에 옮겨 담는다. 고유명사(인물·지명·마법 이름)는 그대로 쓰지 않는다 — 새 이름을 짓고 분위기만 가져온다.`);
+  if (intent.referenceWork) lines.push(`[참조 작품] 사용자가 지목한 작품: "${intent.referenceWork}". 설계 전에 웹 검색 도구(내장 웹 검색 또는 web_search)로 그 작품의 분위기·장소·직업·사건 구조를 확인하라. 모델 암기로 추정하지 말고 검색으로 사실을 고정한 뒤, 그 분위기를 장르·색·구성에 옮겨 담는다. 고유명사(인물·지명·마법 이름)는 그대로 쓰지 않는다 — 새 이름을 짓고 분위기만 가져온다.`);
 
   if (intent.functionalAcceptance) lines.push(`[Functional acceptance contract] ${JSON.stringify(intent.functionalAcceptance)}. Immutable request expectations; real engine behavior on applied content decides completion, not images or success prose.`);
   if (intent.npcRewards) {
