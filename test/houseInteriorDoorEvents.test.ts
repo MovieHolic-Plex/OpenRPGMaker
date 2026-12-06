@@ -9,6 +9,7 @@ import { V2Session } from "@/ai/v2/turn/session";
 import { gameContentProblems } from "@/ai/v2/judge/gameChecks";
 import { formatRegionPlaceNote, formatV2RegionNote } from "@/ai/intentDeclaration";
 import { buildingEntrances, isEntranceArt } from "@/ai/v2/place/entrances";
+import { preCheck } from "@/ai/v2/loop/argGuard";
 import { summarizeMapEntrances } from "@/ai/v2/place/doorHouse";
 import { isPassable } from "@/project/collision";
 import { applyPassageGridToTileset, kitPassageGrid, resolveKitParts, validateKitParts } from "@/project/kitSemantics";
@@ -629,5 +630,48 @@ describe("house interior & proper door transfer events", () => {
     const gASet = new Set(sd.gatesA.map((p) => `${p.x},${p.y}`));
     for (const lb of sd.landingsB) expect(gASet.has(`${lb.x},${lb.y}`)).toBe(false);
     expect(inn.width).toBe(10);
+
+    // 6) scene-test-start-passable keeps exact start when interact is followed by same-map expect.playerAt
+    const keepStart = preCheck("run_scene_test", {}, {
+      mapId,
+      start: { x: 8, y: 10 },
+      steps: [{ kind: "interact" }, { kind: "expect", playerAt: { x: 8, y: 10 } }],
+    }, ctx.project);
+    expect(keepStart.kind).toBe("ok");
+    if (keepStart.kind === "ok") {
+      expect((keepStart.args as { start: { x: number; y: number } }).start).toEqual({ x: 8, y: 10 });
+    }
+    const stepOff = preCheck("run_scene_test", {}, {
+      mapId,
+      start: { x: 8, y: 10 },
+      steps: [{ kind: "interact" }, { kind: "expect", mapId: interiorId }],
+    }, ctx.project);
+    expect(stepOff.kind).toBe("ok");
+    if (stepOff.kind === "ok") {
+      expect((stepOff.args as { start: { x: number; y: number } }).start).toEqual({ x: 8, y: 11, direction: "up" });
+    }
+
+    // 7) Page-less root fork transfer event is treated as custom/locked and rejected on partial widening
+    ctx.project.maps[mapId]!.events.push({
+      id: "ev_root_fork_gate",
+      name: "조건 분기 문",
+      x: 14,
+      y: 2,
+      trigger: { kind: "playerTouch" },
+      pages: [],
+      commands: [{
+        kind: "fork",
+        condition: { kind: "switch", switchId: "sw_corner_key", value: true },
+        then: [{ kind: "transfer", mapId: interiorId, x: 4, y: 6, direction: "up", fade: "black" }],
+        else: [{ kind: "text", body: "잠겨 있다." }],
+      }],
+    });
+    const widenRootFork = runTool(ctx, "create_transfer_pair", {
+      a: { mapId, x: 14, y: 2, width: 2 },
+      b: { mapId: interiorId, x: 6, y: 1, width: 2 },
+    }, { dryRun: false });
+    expect(widenRootFork.ok).toBe(false);
+    expect(widenRootFork.issues?.[0]?.code).toBe("transfer-locked-conflict");
+    expect(ctx.project.maps[mapId]!.events.some((e) => e.id === "ev_root_fork_gate")).toBe(true);
   });
 });

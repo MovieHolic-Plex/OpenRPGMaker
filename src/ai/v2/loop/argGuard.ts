@@ -536,13 +536,15 @@ const PRE_RULES: readonly PreRule[] = [
       if (sx < 0 || sy < 0 || sx >= map.width || sy >= map.height) return undefined;
       if (isPassable(project, map, sx, sy)) return undefined;
       const steps = Array.isArray(args.steps) ? args.steps.filter(isObj) : [];
-      // 이동 전 playerAt 단언이 있으면 원래 시작 좌표 테스트이므로 건드리지 않는다.
+      // 이동/위치변경 전 playerAt 단언이 있으면(상호작용 뒤 제자리 확인 포함) 원래 시작 좌표 테스트이므로 건드리지 않는다.
       let seesImmediateInteract = false;
       for (const st of steps) {
         const k = typeof st.kind === "string" ? st.kind : "";
-        if (k === "expect" && st.playerAt !== undefined) return undefined;
-        if (k === "interact" || k === "gift" || k === "present" || k === "useFieldSkill") { seesImmediateInteract = true; break; }
+        if (k === "expect" && st.playerAt !== undefined && (st.mapId === undefined || st.mapId === mapId)) return undefined;
         if (k === "move" || k === "set") break;
+        if (!seesImmediateInteract && (k === "interact" || k === "gift" || k === "present" || k === "useFieldSkill")) {
+          seesImmediateInteract = true;
+        }
       }
       const eventAtStart = (map.events ?? []).some((ev) => ev.x === sx && ev.y === sy);
       if (!seesImmediateInteract || !eventAtStart) return undefined;

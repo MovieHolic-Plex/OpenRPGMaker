@@ -3445,16 +3445,24 @@ function eventHasTouchTrigger(ev: GameEvent): boolean {
 
 const PLAIN_GATE_CMD_KINDS = new Set(["transfer", "playAudio", "wait", "setMoveRoute", "changeGraphic", "changeEventGraphic", "tileChange", "doorAnimation"]);
 
-/** 잠금 조건·복수 페이지·대사/스위치 등 사용자 저작 로직이 있는 이동 이벤트인가(무조건 덮어쓰지 않고 페이지를 보존한다). */
+/** 잠금 조건·복수 페이지·대사/스위치·루트 분기 등 사용자 저작 로직이 있는 이동 이벤트인가(무조건 덮어쓰지 않고 보존한다). */
 function isCustomOrLockedTransfer(ev: GameEvent): boolean {
   const pages = ev.pages ?? [];
   if (pages.length > 1) return true;
-  for (const p of pages) {
-    if ((p.conditions?.length ?? 0) > 0) return true;
-    for (const cmd of p.commands ?? []) {
-      const kind = (cmd as { kind?: unknown })?.kind;
-      if (typeof kind === "string" && !PLAIN_GATE_CMD_KINDS.has(kind)) return true;
+  if (pages.length > 0) {
+    for (const p of pages) {
+      if ((p.conditions?.length ?? 0) > 0) return true;
+      for (const cmd of p.commands ?? []) {
+        const kind = (cmd as { kind?: unknown })?.kind;
+        if (typeof kind === "string" && !PLAIN_GATE_CMD_KINDS.has(kind)) return true;
+      }
     }
+    return false;
+  }
+  if (ev.condition) return true;
+  for (const cmd of ev.commands ?? []) {
+    const kind = (cmd as { kind?: unknown })?.kind;
+    if (typeof kind === "string" && !PLAIN_GATE_CMD_KINDS.has(kind)) return true;
   }
   return false;
 }
