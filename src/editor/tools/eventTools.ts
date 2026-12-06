@@ -3609,6 +3609,9 @@ const createTransferPair: ToolDefinition = {
           }
         }
         const gateSet = new Set(gates.map((g) => `${g.x},${g.y}`));
+        if (explicitShift && pts.some((p) => gateSet.has(`${p.x},${p.y}`))) {
+          throw new ToolError(`출입구 ${label}의 doorAt 방향이 다중 칸 진행 방향과 평행해 문앞 칸이 다른 문 칸과 겹칩니다.`, { code: "transfer-invalid-door-at" });
+        }
 
         // 같은 목적지 맵을 가리키는 기존 전이 이벤트 중 이 구간을 덮는 것은 교체/보존 대상으로 본다.
         const blockingEventAt = (x: number, y: number): GameEvent | undefined =>
@@ -3626,6 +3629,9 @@ const createTransferPair: ToolDefinition = {
           const bump = !isPassable(draft, map, g.x, g.y);
           if (explicitShift || liftToDoorArt) {
             const lp = pts[i]!;
+            if (gateSet.has(`${lp.x},${lp.y}`)) {
+              throw new ToolError(`출입구 ${label}의 doorAt 방향이 다중 칸 진행 방향과 평행해 문앞 칸 (${lp.x},${lp.y})이 다른 문 칸과 겹칩니다.`, { code: "transfer-invalid-door-at" });
+            }
             if (!isPassable(draft, map, lp.x, lp.y) || isLandingBlockedByEvent(map, lp.x, lp.y, gateSet) || avoidLandingCells?.has(`${lp.x},${lp.y}`)) {
               throw new ToolError(`출입구 ${label} 문앞 칸 (${lp.x},${lp.y})에 착지할 수 없습니다(통행 불가 또는 기존 트리거/이벤트 점유).`, { code: "transfer-no-landing" });
             }

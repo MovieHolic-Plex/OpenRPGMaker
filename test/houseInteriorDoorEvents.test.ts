@@ -569,6 +569,14 @@ describe("house interior & proper door transfer events", () => {
     expect(wData.gateA).toEqual({ x: 4, y: 6 });
     expect(wData.landingA).toEqual({ x: 5, y: 6 });
 
+    // 2b) Reject doorAt offset parallel to a multi-cell span (would overlap landing onto sibling gate)
+    const parallelDoorAt = runTool(ctx, "create_transfer_pair", {
+      a: { mapId, x: 5, y: 8, width: 2, doorAt: { x: 6, y: 8 } },
+      b: { mapId: interiorId, x: 4, y: 6, width: 2 },
+    }, { dryRun: false });
+    expect(parallelDoorAt.ok).toBe(false);
+    expect(parallelDoorAt.issues?.[0]?.code).toBe("transfer-invalid-door-at");
+
     // 3) Root commands + playerTouch on blocked door promotes cleanly without double-routing error
     map.upperTiles[10 * map.width + 8] = 3;
     const rootDoor = runTool(ctx, "upsert_event", {

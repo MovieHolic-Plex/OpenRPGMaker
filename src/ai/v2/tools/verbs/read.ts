@@ -13,12 +13,12 @@ import { effectiveSpec, interiorTilesetFor } from "../../place/interiorCatalog";
 import { ROOM_IDEA_RULE, roomIdeasFor } from "../../place/roomIdeas";
 import { summarizeMapEntrances } from "../../place/doorHouse";
 import { isPassable } from "@/project/collision";
-import { decodeImage, encodePng } from "@/editor/cutsceneArt/imageProcess";
+import { pngDataUrl } from "@/ai/dotTextImage";
 import type { GameMap, Project } from "@/project/types";
 import { text, see, withImages } from "../support";
 import type { VerbContext } from "../context";
 
-/** 3×5 비트맵 글꼴(숫자 0–9 및 E/P 배지 — 브라우저·Node/Bun 워커 모두에서 DOM 없이 좌표 눈금을 굽기 위함). */
+/** 3×5 비트맵 글꼴(숫자 0–9 및 E/P 배지 — 브라우저·패키징 Electron·Node/Bun 워커 모두에서 DOM/pngjs 없이 좌표 눈금을 굽기 위함). */
 const GLYPHS_3X5: Readonly<Record<string, readonly number[]>> = {
   "0": [0b111, 0b101, 0b101, 0b101, 0b111],
   "1": [0b010, 0b110, 0b010, 0b010, 0b111],
@@ -34,11 +34,138 @@ const GLYPHS_3X5: Readonly<Record<string, readonly number[]>> = {
   P: [0b111, 0b101, 0b111, 0b100, 0b100],
 };
 
-/** 1x 맵 PNG 위에 5칸 좌표 눈금 · 통행불가 틴트 · 기존 출입구(E)/NPC(P) 박스 오버레이를 그린다(브라우저 canvas · Node/Bun pngjs 공용). */
+function base64ToUint8(b64: string): Uint8Array {
+  const bin = atob(b64);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+function uint8ToBase64(bytes: Uint8Array): string {
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+
+const PNG_CRC_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+
+function pngChunk(type: string, body: Uint8Array): Uint8Array {
+  const out = new Uint8Array(12 + body.length);
+  const view = new DataView(out.buffer);
+  view.setUint32(0, body.length);
+  for (let i = 0; i < 4; i++) out[4 + i] = type.charCodeAt(i);
+  out.set(body, 8);
+  let crc = 0xffffffff;
+  for (let i = 4; i < 8 + body.length; i++) crc = PNG_CRC_TABLE[(crc ^ out[i]!) & 0xff]! ^ (crc >>> 8);
+  view.setUint32(8 + body.length, (crc ^ 0xffffffff) >>> 0);
+  return out;
+}
+
+function paeth(a: number, b: number, c: number): number {
+  const p = a + b - c;
+  const pa = Math.abs(p - a), pb = Math.abs(p - b), pc = Math.abs(p - c);
+  return pa <= pb && pa <= pc ? a : pb <= pc ? b : c;
+}
+
+/** 외부 패키지(pngjs)·DOM 없이 Web Streams(DecompressionStream)만으로 8비트 PNG dataURL 을 RGBA 로 복호화한다(패키징된 Electron 워커에서도 100% 동작). */
+async function decodePngDataUrl(dataUrl: string): Promise<{ width: number; height: number; data: Uint8ClampedArray } | null> {
+  if (!/^data:image\/png;base64,/u.test(dataUrl) || typeof DecompressionStream !== "function") return null;
+  const bytes = base64ToUint8(dataUrl.slice(dataUrl.indexOf(",") + 1));
+  if (bytes.length < 33 || bytes[0] !== 137 || bytes[1] !== 80 || bytes[2] !== 78 || bytes[3] !== 71) return null;
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  let width = 0, height = 0, bitDepth = 0, colorType = 0, interlace = 0;
+  const idatParts: Uint8Array[] = [];
+  let off = 8;
+  while (off + 12 <= bytes.length) {
+    const len = view.getUint32(off);
+    const type = String.fromCharCode(bytes[off + 4]!, bytes[off + 5]!, bytes[off + 6]!, bytes[off + 7]!);
+    const start = off + 8, end = start + len;
+    if (end + 4 > bytes.length) break;
+    if (type === "IHDR" && len >= 13) {
+      width = view.getUint32(start);
+      height = view.getUint32(start + 4);
+      bitDepth = bytes[start + 8]!;
+      colorType = bytes[start + 9]!;
+      interlace = bytes[start + 12]!;
+    } else if (type === "IDAT") {
+      idatParts.push(bytes.subarray(start, end));
+    } else if (type === "IEND") {
+      break;
+    }
+    off = end + 4;
+  }
+  if (!width || !height || bitDepth !== 8 || interlace !== 0) return null;
+  const bpp = colorType === 6 ? 4 : colorType === 2 ? 3 : colorType === 4 ? 2 : colorType === 0 ? 1 : 0;
+  if (!bpp || idatParts.length === 0) return null;
+  const totalIdat = idatParts.reduce((s, p) => s + p.length, 0);
+  const idat = new Uint8Array(totalIdat);
+  let ioff = 0;
+  for (const part of idatParts) { idat.set(part, ioff); ioff += part.length; }
+  const inflated = new Uint8Array(await new Response(new Blob([idat]).stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer());
+  const stride = width * bpp;
+  if (inflated.length < height * (1 + stride)) return null;
+  const raw = new Uint8Array(height * stride);
+  for (let y = 0; y < height; y++) {
+    const filter = inflated[y * (1 + stride)]!;
+    const srcOff = y * (1 + stride) + 1;
+    const dstOff = y * stride;
+    for (let x = 0; x < stride; x++) {
+      const f = inflated[srcOff + x]!;
+      const left = x >= bpp ? raw[dstOff + x - bpp]! : 0;
+      const up = y > 0 ? raw[dstOff - stride + x]! : 0;
+      const upLeft = y > 0 && x >= bpp ? raw[dstOff - stride + x - bpp]! : 0;
+      let val = f;
+      if (filter === 1) val = (f + left) & 255;
+      else if (filter === 2) val = (f + up) & 255;
+      else if (filter === 3) val = (f + ((left + up) >>> 1)) & 255;
+      else if (filter === 4) val = (f + paeth(left, up, upLeft)) & 255;
+      raw[dstOff + x] = val;
+    }
+  }
+  const rgba = new Uint8ClampedArray(width * height * 4);
+  if (colorType === 6) {
+    rgba.set(raw);
+  } else {
+    for (let p = 0, q = 0; p < raw.length; p += bpp, q += 4) {
+      if (colorType === 2) { rgba[q] = raw[p]!; rgba[q + 1] = raw[p + 1]!; rgba[q + 2] = raw[p + 2]!; rgba[q + 3] = 255; }
+      else if (colorType === 4) { rgba[q] = raw[p]!; rgba[q + 1] = raw[p]!; rgba[q + 2] = raw[p]!; rgba[q + 3] = raw[p + 1]!; }
+      else { rgba[q] = raw[p]!; rgba[q + 1] = raw[p]!; rgba[q + 2] = raw[p]!; rgba[q + 3] = 255; }
+    }
+  }
+  return { width, height, data: rgba };
+}
+
+/** 외부 패키지 없이 CompressionStream("deflate") 로 압축 PNG dataURL 을 만든다(미지원 환경은 dotTextImage 의 무압축 PNG 폴백). */
+async function encodePngDataUrl(width: number, height: number, rgba: Uint8ClampedArray): Promise<string> {
+  if (typeof CompressionStream !== "function") return pngDataUrl(width, height, rgba);
+  const stride = 1 + width * 4;
+  const raw = new Uint8Array(stride * height);
+  for (let y = 0; y < height; y++) raw.set(rgba.subarray(y * width * 4, (y + 1) * width * 4), y * stride + 1);
+  const compressed = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream("deflate"))).arrayBuffer());
+  const ihdr = new Uint8Array(13);
+  const hv = new DataView(ihdr.buffer);
+  hv.setUint32(0, width); hv.setUint32(4, height);
+  ihdr[8] = 8; ihdr[9] = 6;
+  const parts = [new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]), pngChunk("IHDR", ihdr), pngChunk("IDAT", compressed), pngChunk("IEND", new Uint8Array())];
+  const png = new Uint8Array(parts.reduce((s, p) => s + p.length, 0));
+  let off = 0;
+  for (const part of parts) { png.set(part, off); off += part.length; }
+  return `data:image/png;base64,${uint8ToBase64(png)}`;
+}
+
+/** 1x 맵 PNG 위에 5칸 좌표 눈금 · 통행불가 틴트 · 기존 출입구(E)/NPC(P) 박스 오버레이를 그린다(패키징 Electron·Node/Bun 워커·브라우저 공용, 외부 패키지 0). */
 async function annotateInspectGrid(dataUrl: string, project: Project, map: GameMap): Promise<string> {
   try {
-    const src = await decodeImage(dataUrl);
-    if (!src.width || !src.height) return dataUrl;
+    const src = await decodePngDataUrl(dataUrl);
+    if (!src || !src.width || !src.height) return dataUrl;
     const tile = Math.max(8, Math.round(src.width / Math.max(1, map.width)));
     const scale = map.width * tile * 2 <= 1400 && map.height * tile * 2 <= 1400 ? 2 : 1;
     const cell = tile * scale;
@@ -147,7 +274,7 @@ async function annotateInspectGrid(dataUrl: string, project: Project, map: GameM
       drawText(isTr ? "E" : "P", bx + 2, by + 1, 11, 13, 18, 2);
     }
 
-    return await encodePng({ width: outW, height: outH, data: out });
+    return await encodePngDataUrl(outW, outH, out);
   } catch {
     return dataUrl;
   }
