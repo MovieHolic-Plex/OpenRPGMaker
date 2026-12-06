@@ -166,13 +166,18 @@ async function annotateInspectGrid(dataUrl: string, project: Project, map: GameM
   try {
     const src = await decodePngDataUrl(dataUrl);
     if (!src || !src.width || !src.height) return dataUrl;
-    const tile = Math.max(8, Math.round(src.width / Math.max(1, map.width)));
-    const scale = map.width * tile * 2 <= 1400 && map.height * tile * 2 <= 1400 ? 2 : 1;
-    const cell = tile * scale;
+    const tileW = src.width / Math.max(1, map.width);
+    const tileH = src.height / Math.max(1, map.height);
+    const hasTopPad = tileW >= 1 && src.height > Math.round(map.height * tileW) + 1;
+    const scale = src.width * 2 <= 1400 && src.height * 2 <= 1400 ? 2 : 1;
+    const cellW = tileW * scale;
+    const cellH = (hasTopPad ? tileW : tileH) * scale;
     const margin = 18;
-    const topPad = Math.max(0, src.height - map.height * tile) * scale;
+    const topPad = hasTopPad ? Math.max(0, src.height - map.height * tileW) * scale : 0;
     const outW = margin + src.width * scale;
     const outH = margin + src.height * scale;
+    const cellX = (x: number): number => margin + Math.round(x * cellW);
+    const cellY = (y: number): number => margin + Math.round(topPad + y * cellH);
     const out = new Uint8ClampedArray(outW * outH * 4);
 
     // 1) 배경(#16181f) 채우기
@@ -242,23 +247,28 @@ async function annotateInspectGrid(dataUrl: string, project: Project, map: GameM
 
     // 3) 통행 불가 칸 옅은 붉은 음영(문·벽·나무와 통행 바닥을 시각적으로 구분)
     for (let y = 0; y < map.height; y++) {
+      const y0 = cellY(y), h = Math.max(1, cellY(y + 1) - y0);
       for (let x = 0; x < map.width; x++) {
         if (!isPassable(project, map, x, y)) {
-          fillRect(margin + x * cell, margin + topPad + y * cell, cell, cell, 255, 45, 45, 0.18);
+          const x0 = cellX(x), w = Math.max(1, cellX(x + 1) - x0);
+          fillRect(x0, y0, w, h, 255, 45, 45, 0.18);
         }
       }
     }
 
     // 4) 1칸 미세 눈금 + 5칸 주 눈금 + 좌표 숫자
+    const topGridY = margin + Math.round(topPad);
     for (let x = 0; x <= map.width; x++) {
       const major = x % 5 === 0 && x < map.width;
-      const gx = margin + x * cell;
-      fillRect(gx, major ? margin : margin + topPad, 1, outH - (major ? margin : margin + topPad), 255, 255, 255, major ? 0.45 : 0.12);
-      if (major) drawText(String(x), gx + 2, 4, 230, 235, 245, 2);
+      if (!major && cellW < 6 && x < map.width) continue;
+      const gx = cellX(x);
+      fillRect(gx, major ? margin : topGridY, 1, outH - (major ? margin : topGridY), 255, 255, 255, major ? 0.45 : 0.12);
+      if (major) drawText(String(x), gx + 2, 4, 230, 235, 245, x >= 100 ? 1 : 2);
     }
     for (let y = 0; y <= map.height; y++) {
       const major = y % 5 === 0 && y < map.height;
-      const gy = margin + topPad + y * cell;
+      if (!major && cellH < 6 && y < map.height) continue;
+      const gy = cellY(y);
       fillRect(margin, gy, outW - margin, 1, 255, 255, 255, major ? 0.45 : 0.12);
       if (major) drawText(String(y), 2, gy + 2, 230, 235, 245, y >= 100 ? 1 : 2);
     }
@@ -266,9 +276,10 @@ async function annotateInspectGrid(dataUrl: string, project: Project, map: GameM
     // 5) 기존 이동 이벤트(파랑 E) · NPC/기타 이벤트(노랑 P) 표시
     for (const ev of map.events ?? []) {
       const isTr = JSON.stringify(ev.pages ?? ev.commands ?? []).includes('"kind":"transfer"');
-      const px = margin + ev.x * cell, py = margin + topPad + ev.y * cell;
+      const px = cellX(ev.x), py = cellY(ev.y);
+      const pw = Math.max(4, cellX(ev.x + 1) - px - 2), ph = Math.max(4, cellY(ev.y + 1) - py - 2);
       const [cr, cg, cb] = isTr ? [59, 130, 246] : [250, 204, 21];
-      strokeRect(px + 1, py + 1, Math.max(4, cell - 2), Math.max(4, cell - 2), 2, cr, cg, cb);
+      strokeRect(px + 1, py + 1, pw, ph, 2, cr, cg, cb);
       const bx = px, by = Math.max(margin, py - 11);
       fillRect(bx, by, 10, 11, cr, cg, cb, 1);
       drawText(isTr ? "E" : "P", bx + 2, by + 1, 11, 13, 18, 2);

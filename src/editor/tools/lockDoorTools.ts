@@ -66,6 +66,12 @@ function transferDests(event: GameEvent): TransferDest[] {
   return out;
 }
 
+function sharesTransferMap(a: GameEvent, b: GameEvent): boolean {
+  const da = transferDests(a);
+  const db = transferDests(b);
+  return da.some((x) => db.some((y) => x.mapId === y.mapId));
+}
+
 function sharesNearbyTransferDest(a: GameEvent, b: GameEvent): boolean {
   const da = transferDests(a);
   const db = transferDests(b);
@@ -88,21 +94,40 @@ function openingStem(eventId: string): string {
   return eventId.replace(/_(?:[lrud]\d+|w\d+)$/u, "");
 }
 
-/** 시작 칸에서 1칸 이내의 이동 이벤트 + 같은 개구부(동일 줄기 ID, 또는 레거시 동일 축 인접·근접 착지) 다중 칸 이동 이벤트 전체를 함께 잠근다. */
+/** 시작 칸에서 1칸 이내의 이동 이벤트 + 같은 개구부(동일 줄기 ID 인접·동일 목적지, 또는 레거시 동일 축 인접·앵커 목적지 공유) 다중 칸 이동 이벤트 전체를 함께 잠근다. */
 function findGateEvents(map: GameMap, x: number, y: number): { anchor: GameEvent; gates: GameEvent[] } | null {
   const transfers = map.events.filter(isTransferEvent);
   const seeds = transfers.filter((event) => Math.abs(event.x - x) + Math.abs(event.y - y) <= 1);
   if (seeds.length === 0) return null;
   const anchor = seeds.find((event) => event.x === x && event.y === y) ?? seeds[0]!;
 
-  // 1) create_transfer_pair / 문 확장이 함께 생성한 개구부 정체성(공통 줄기 ID)이 2칸 이상 있으면 그 개구부 형제만 정확히 묶는다(모서리 너머 별개 문으로 번지지 않음).
+  // 1) create_transfer_pair / 문 확장이 함께 생성한 개구부 정체성(공통 줄기 ID):
+  //    멀리 떨어진 별개 문이나 다른 목적지 맵 문까지 묶지 않도록 앵커와 4방향으로 이어지고 같은 목적지 맵을 가리키는 인접 형제만 묶는다.
   const stem = openingStem(anchor.id);
-  const sameStem = transfers.filter((event) => openingStem(event.id) === stem);
-  if (sameStem.length > 1) {
-    return { anchor, gates: sameStem.slice(0, 16).sort((a, b) => a.y - b.y || a.x - b.x) };
+  const sameStemPool = transfers.filter((event) => openingStem(event.id) === stem && sharesTransferMap(anchor, event));
+  if (sameStemPool.length > 1) {
+    const stemGroup = new Set<GameEvent>([anchor]);
+    let grew = true;
+    while (grew && stemGroup.size < 16) {
+      grew = false;
+      for (const ev of sameStemPool) {
+        if (stemGroup.has(ev)) continue;
+        for (const member of stemGroup) {
+          if (Math.abs(member.x - ev.x) + Math.abs(member.y - ev.y) === 1) {
+            stemGroup.add(ev);
+            grew = true;
+            break;
+          }
+        }
+        if (stemGroup.size >= 16) break;
+      }
+    }
+    if (stemGroup.size > 1) {
+      return { anchor, gates: [...stemGroup].sort((a, b) => a.y - b.y || a.x - b.x) };
+    }
   }
 
-  // 2) 레거시(공통 줄기 ID 없이 수동 배치된 인접 문): 모서리로 꺾이지 않게 같은 행(가로 문) 또는 같은 열(세로 통로)의 인접·근접 착지 형제만 확장한다.
+  // 2) 레거시(공통 줄기 ID 없이 수동 배치된 인접 문): 모서리로 꺾이지 않게 같은 행/열의 인접 형제 중 앵커와 목적지 맵을 공유하고 착지가 가까운 칸만 확장한다.
   const group = new Set<GameEvent>([anchor]);
   const expandAxis = (axis: "row" | "col"): GameEvent[] => {
     const line = new Set<GameEvent>([anchor]);
@@ -113,6 +138,7 @@ function findGateEvents(map: GameMap, x: number, y: number): { anchor: GameEvent
         if (line.has(event)) continue;
         if (axis === "row" && event.y !== anchor.y) continue;
         if (axis === "col" && event.x !== anchor.x) continue;
+        if (!sharesTransferMap(anchor, event)) continue;
         for (const member of line) {
           if (Math.abs(member.x - event.x) + Math.abs(member.y - event.y) === 1 && sharesNearbyTransferDest(member, event)) {
             line.add(event);

@@ -28,7 +28,8 @@ import { EventPlacementAnalysis, eventRequiresPassableTile } from "@/project/eve
 import { canMove, isPassable, tileAt } from "@/project/collision";
 import { unsafeSpawnLines } from "@/project/chaserSpawnSafety";
 import { ensureChaserHidingSpots, HIDING_SPARKLE } from "@/project/chaserHiding";
-import { kitDoorOpenCommands } from "@/project/kitDoors";
+import { findKitDoor, kitDoorOpenCommands } from "@/project/kitDoors";
+import { DOOR_OPEN_FX_ID } from "@/project/containerFx";
 import { detectContiguousOpeningSpan, doorLine, recordDoorForGate } from "./mapDoorTools";
 import { describeEraDriftWarning } from "@/project/mapSettingIntent";
 import { strandedByRemoval, strandedRefusal } from "./strandedSwitches";
@@ -102,7 +103,7 @@ import { movementKeyProblems, movementKeyRejectMessage, pageKeyFindings, pageKey
 import { CHANGE_TILE_USAGE, changeTileProblems, collectChangeTileCommands } from "@/project/changeTileValidation";
 import { josa } from "@/util/josa";
 import { npcStandReach } from "./npcStandReach";
-import { assertDoorExitWidths, playerAnchors, reachableGateCandidates, transferGatesStayApproachable, transferTileSeversWalk, walkableFromAnchors } from "./transferReachability";
+import { assertDoorExitWidths, largestWalkGroup, playerAnchors, reachableGateCandidates, touchBlockedCells, transferGatesStayApproachable, transferTileSeversWalk, walkableFromAnchors } from "./transferReachability";
 import {
   COMMAND_SCHEMA_COMPACT,
   COORD_SCHEMA,
@@ -1510,12 +1511,12 @@ const upsertEvent: ToolDefinition = {
       if (inMapBounds(map, requested.x, requested.y)
         && !isPassable(draft, map, requested.x, requested.y)
         && (isEntranceArt(roDoorView, map, requested.x, requested.y) || isDoorArtCell(roDoorView, map, requested.x, requested.y))) {
-        const hasTransferCmd = JSON.stringify(event.pages?.length ? event.pages : event.commands ?? []).includes('"kind":"transfer"');
-        if (hasTransferCmd && Array.isArray(event.pages) && event.pages.length > 0) {
+        if (Array.isArray(event.pages) && event.pages.length > 0) {
           let promoted = false;
           for (const pg of event.pages) {
             const tk = pg.trigger?.kind;
-            if ((tk === "playerTouch" || tk === "touch") && (pg.priority !== "same" || pg.overlapForbidden !== true)) {
+            const pageHasTransfer = JSON.stringify(pg.commands ?? []).includes('"kind":"transfer"');
+            if (pageHasTransfer && (tk === "playerTouch" || tk === "touch") && (pg.priority !== "same" || pg.overlapForbidden !== true)) {
               pg.priority = "same";
               pg.overlapForbidden = true;
               promoted = true;
@@ -3443,28 +3444,52 @@ function eventHasTouchTrigger(ev: GameEvent): boolean {
   return tk === "playerTouch" || tk === "touch" || tk === "eventTouch";
 }
 
-const PLAIN_GATE_CMD_KINDS = new Set(["transfer", "playAudio", "wait", "setMoveRoute", "changeGraphic", "changeEventGraphic", "tileChange", "doorAnimation"]);
+const PLAIN_GATE_CMD_KINDS = new Set(["transfer", "playAudio", "wait", "setMoveRoute", "changeGraphic", "changeEventGraphic"]);
 
-/** 잠금 조건·복수 페이지·대사/스위치·루트 분기 등 사용자 저작 로직이 있는 이동 이벤트인가(무조건 덮어쓰지 않고 보존한다). */
-function isCustomOrLockedTransfer(ev: GameEvent): boolean {
+/** buildGateEvent + kitDoorOpenCommands 가 앞쪽에 붙인 자동 문 열기 시퀀스(showAnimation(DOOR_OPEN_FX_ID) + 해당 키트 문 changeTile들)를 벗긴 나머지 명령을 돌려준다. */
+function stripGeneratedKitDoorPrefix(commands: readonly Command[], project: Project, map: GameMap, at: Point): readonly Command[] {
+  const first = commands[0] as { kind?: unknown; animationId?: unknown; target?: { x?: unknown; y?: unknown } } | undefined;
+  if (!first || first.kind !== "showAnimation" || first.animationId !== DOOR_OPEN_FX_ID) return commands;
+  if (first.target?.x !== at.x || first.target?.y !== at.y) return commands;
+  const door = findKitDoor(project, map, at);
+  if (!door) return commands;
+  let idx = 1;
+  const remaining = new Set(door.changes.map((c) => `${c.layer}:${c.x},${c.y}:${c.open}`));
+  while (idx < commands.length && remaining.size > 0) {
+    const cmd = commands[idx] as { kind?: unknown; mapId?: unknown; layer?: unknown; x?: unknown; y?: unknown; tile?: unknown };
+    if (cmd.kind !== "changeTile" || cmd.mapId !== map.id) break;
+    const key = `${String(cmd.layer)}:${String(cmd.x)},${String(cmd.y)}:${String(cmd.tile)}`;
+    if (!remaining.has(key)) break;
+    remaining.delete(key);
+    idx += 1;
+  }
+  return remaining.size === 0 ? commands.slice(idx) : commands;
+}
+
+/** 잠금 조건·복수 페이지·action/autorun 저작 트리거·대사/스위치·루트 분기 등 사용자 저작 로직이 있는 이동 이벤트인가(무조건 덮어쓰지 않고 보존한다). */
+function isCustomOrLockedTransfer(ev: GameEvent, project: Project, map: GameMap): boolean {
+  const isTouchKind = (tk: unknown): boolean => tk === "playerTouch" || tk === "touch";
+  const hasNonPlainCommands = (cmds: readonly Command[] | undefined): boolean => {
+    const rest = stripGeneratedKitDoorPrefix(cmds ?? [], project, map, { x: ev.x, y: ev.y });
+    for (const cmd of rest) {
+      const kind = (cmd as { kind?: unknown })?.kind;
+      if (typeof kind === "string" && !PLAIN_GATE_CMD_KINDS.has(kind)) return true;
+    }
+    return false;
+  };
   const pages = ev.pages ?? [];
   if (pages.length > 1) return true;
   if (pages.length > 0) {
     for (const p of pages) {
       if ((p.conditions?.length ?? 0) > 0) return true;
-      for (const cmd of p.commands ?? []) {
-        const kind = (cmd as { kind?: unknown })?.kind;
-        if (typeof kind === "string" && !PLAIN_GATE_CMD_KINDS.has(kind)) return true;
-      }
+      if (!isTouchKind(p.trigger?.kind)) return true;
+      if (hasNonPlainCommands(p.commands)) return true;
     }
     return false;
   }
   if (ev.condition) return true;
-  for (const cmd of ev.commands ?? []) {
-    const kind = (cmd as { kind?: unknown })?.kind;
-    if (typeof kind === "string" && !PLAIN_GATE_CMD_KINDS.has(kind)) return true;
-  }
-  return false;
+  if (!isTouchKind(ev.trigger?.kind)) return true;
+  return hasNonPlainCommands(ev.commands);
 }
 
 /** 기존 잠금/커스텀 이동 이벤트의 페이지·조건을 보존하면서 대상 맵으로 가는 transfer 목적지만 갱신한다. */
@@ -3625,9 +3650,16 @@ const createTransferPair: ToolDefinition = {
         const blockingEventAt = (x: number, y: number): GameEvent | undefined =>
           (map.events ?? []).find((ev) => ev.x === x && ev.y === y && !eventTransfersToMap(ev, otherMapId));
 
+        const existingBlocked = touchBlockedCells(map);
+        for (const key of gateSet) existingBlocked.add(key);
+        const floorGroup = map.worldmapSource
+          ? transferGatesStayApproachable(draft, map).group
+          : largestWalkGroup(draft, map, existingBlocked);
+
         const horizontal = new Set(gates.map((g) => g.y)).size === 1;
         const vertical = new Set(gates.map((g) => g.x)).size === 1;
-        const lanes: ResolvedLane[] = [];
+        const bumps: boolean[] = [];
+        const candidatesPerLane: Point[][] = [];
         for (let i = 0; i < gates.length; i++) {
           const g = gates[i]!;
           const conflict = blockingEventAt(g.x, g.y);
@@ -3635,15 +3667,22 @@ const createTransferPair: ToolDefinition = {
             throw new ToolError(`출입구 ${label} 칸 (${g.x},${g.y})에 다른 이벤트 '${conflict.name || conflict.id}'가 이미 있습니다.`, { code: "transfer-occupied" });
           }
           const bump = !isPassable(draft, map, g.x, g.y);
+          bumps.push(bump);
           if (explicitShift || liftToDoorArt) {
+            // anchor(i=0)는 명시 doorAt 을 존중하고, 이동된 형제 칸(i>0)이 막힌 벽이면 문·입구 그림을 요구한다.
+            if (bump && i > 0 && !isEntranceArt(roTilesets, map, g.x, g.y) && !isDoorArtCell(roTilesets, map, g.x, g.y)) {
+              throw new ToolError(`출입구 ${label}의 이동된 형제 문 칸 (${g.x},${g.y})은 통행 불가 벽이며 문·출입구 그림이 아닙니다.`, { code: "transfer-blocked-non-door" });
+            }
             const lp = pts[i]!;
             if (gateSet.has(`${lp.x},${lp.y}`)) {
               throw new ToolError(`출입구 ${label}의 doorAt 방향이 다중 칸 진행 방향과 평행해 문앞 칸 (${lp.x},${lp.y})이 다른 문 칸과 겹칩니다.`, { code: "transfer-invalid-door-at" });
             }
-            if (!isPassable(draft, map, lp.x, lp.y) || isLandingBlockedByEvent(map, lp.x, lp.y, gateSet) || avoidLandingCells?.has(`${lp.x},${lp.y}`)) {
-              throw new ToolError(`출입구 ${label} 문앞 칸 (${lp.x},${lp.y})에 착지할 수 없습니다(통행 불가 또는 기존 트리거/이벤트 점유).`, { code: "transfer-no-landing" });
+            const dirOk = bump || (canMove(draft, map, lp.x, lp.y, g.x, g.y) && canMove(draft, map, g.x, g.y, lp.x, lp.y));
+            const reachableFloor = floorGroup.size === 0 || floorGroup.has(lp.y * map.width + lp.x);
+            if (!isPassable(draft, map, lp.x, lp.y) || !dirOk || !reachableFloor || isLandingBlockedByEvent(map, lp.x, lp.y, gateSet) || avoidLandingCells?.has(`${lp.x},${lp.y}`)) {
+              throw new ToolError(`출입구 ${label} 문앞 칸 (${lp.x},${lp.y})에 안전하게 착지할 수 없습니다(통행 불가·고립 주머니·방향 차단 또는 기존 트리거/이벤트 점유).`, { code: "transfer-no-landing" });
             }
-            lanes.push({ gate: g, landing: lp, bump });
+            candidatesPerLane.push([lp]);
             continue;
           }
           if (bump && !explicitDoor && !isEntranceArt(roTilesets, map, g.x, g.y) && !isDoorArtCell(roTilesets, map, g.x, g.y)) {
@@ -3657,23 +3696,46 @@ const createTransferPair: ToolDefinition = {
             : horizontal ? [[0, 1], [0, -1], [1, 0], [-1, 0]]
             : vertical ? [[1, 0], [-1, 0], [0, 1], [0, -1]]
             : [[0, 1], [0, -1], [1, 0], [-1, 0]];
-          let landing: Point | null = null;
+          const cands: Point[] = [];
           for (const [dx, dy] of dirs) {
             const lx = g.x + dx, ly = g.y + dy;
             const lKey = `${lx},${ly}`;
             if (!inMapBounds(map, lx, ly) || gateSet.has(lKey) || avoidLandingCells?.has(lKey)) continue;
             if (!isPassable(draft, map, lx, ly)) continue;
+            if (!bump && (!canMove(draft, map, lx, ly, g.x, g.y) || !canMove(draft, map, g.x, g.y, lx, ly))) continue;
+            if (floorGroup.size > 0 && !floorGroup.has(ly * map.width + lx)) continue;
             // 다른 맵으로 즉시 재전이되거나 접촉 트리거·통행 차단 이벤트가 있는 칸 위 착지 회피
             if (isLandingBlockedByEvent(map, lx, ly, gateSet)) continue;
-            landing = { x: lx, y: ly };
-            break;
+            cands.push({ x: lx, y: ly });
           }
-          if (!landing) {
-            throw new ToolError(`출입구 ${label} 칸 (${g.x},${g.y}) 주변에 걸어서 접근·착지할 통행 가능 칸이 없습니다(벽·나무·장애물 또는 다른 트리거로 막혀 있는지 확인하세요).`, { code: "transfer-no-landing" });
+          if (cands.length === 0) {
+            throw new ToolError(`출입구 ${label} 칸 (${g.x},${g.y}) 주변에 걸어서 접근·착지할 통행 가능 칸이 없습니다(벽·나무·고립 주머니 또는 다른 트리거로 막혀 있는지 확인하세요).`, { code: "transfer-no-landing" });
           }
-          lanes.push({ gate: g, landing, bump });
+          candidatesPerLane.push(cands);
         }
-        return lanes;
+        // 차선별 1:1 고유 착지 칸 배정(이분 매칭, 최대 16차선) — 서로 다른 문 칸이 같은 착지 칸을 중복 점유하지 않는다.
+        const ownerOfLanding = new Map<string, number>();
+        const assignedLandings = new Array<Point | null>(gates.length).fill(null);
+        const tryAssign = (laneIdx: number, visited: Set<string>): boolean => {
+          for (const cand of candidatesPerLane[laneIdx]!) {
+            const key = `${cand.x},${cand.y}`;
+            if (visited.has(key)) continue;
+            visited.add(key);
+            const prev = ownerOfLanding.get(key);
+            if (prev === undefined || tryAssign(prev, visited)) {
+              ownerOfLanding.set(key, laneIdx);
+              assignedLandings[laneIdx] = cand;
+              return true;
+            }
+          }
+          return false;
+        };
+        for (let i = 0; i < gates.length; i++) {
+          if (!tryAssign(i, new Set<string>())) {
+            throw new ToolError(`출입구 ${label}의 모든 칸에 서로 겹치지 않는 안전한 착지 칸을 배정할 수 없습니다.`, { code: "transfer-no-landing" });
+          }
+        }
+        return gates.map((gate, i) => ({ gate, landing: assignedLandings[i]!, bump: bumps[i]! }));
       };
 
       const sameMap = rawA.mapId === rawB.mapId;
@@ -3713,11 +3775,11 @@ const createTransferPair: ToolDefinition = {
       const preservedB = new Map<string, GameEvent>();
       for (const ev of mapA.events ?? []) {
         const key = `${ev.x},${ev.y}`;
-        if (gateSetA.has(key) && eventTransfersToMap(ev, mapB.id) && isCustomOrLockedTransfer(ev)) preservedA.set(key, ev);
+        if (gateSetA.has(key) && eventTransfersToMap(ev, mapB.id) && isCustomOrLockedTransfer(ev, draft, mapA)) preservedA.set(key, ev);
       }
       for (const ev of mapB.events ?? []) {
         const key = `${ev.x},${ev.y}`;
-        if (gateSetB.has(key) && eventTransfersToMap(ev, mapA.id) && isCustomOrLockedTransfer(ev)) preservedB.set(key, ev);
+        if (gateSetB.has(key) && eventTransfersToMap(ev, mapA.id) && isCustomOrLockedTransfer(ev, draft, mapB)) preservedB.set(key, ev);
       }
       if ((preservedA.size > 0 && preservedA.size < lanesA.length) || (preservedB.size > 0 && preservedB.size < lanesB.length)) {
         throw new ToolError(
@@ -3786,10 +3848,17 @@ const createTransferPair: ToolDefinition = {
       recordDoorForGate(draft, mapB, lanesB[0]!.gate, { explicitSpan: true });
 
       const sealedAfter: string[] = [];
-      for (const map of rawA.mapId === rawB.mapId ? [mapA] : [mapA, mapB]) {
+      for (const [map, lanes] of rawA.mapId === rawB.mapId ? [[mapA, [...lanesA, ...lanesB]] as const] : [[mapA, lanesA] as const, [mapB, lanesB] as const]) {
         const check = transferGatesStayApproachable(draft, map);
         const fresh = check.sealed.filter((entry) => !sealedBefore.has(`${map.id}:${entry.replace(/\(.*$/u, "")}`));
         if (fresh.length) sealedAfter.push(`${map.name}: ${fresh.join(", ")}`);
+        if (check.group.size > 0) {
+          for (const lane of lanes) {
+            if (!check.group.has(lane.landing.y * map.width + lane.landing.x)) {
+              throw new ToolError(`출입구 착지 칸 (${lane.landing.x},${lane.landing.y})이 맵 ${map.name}의 주 통행 바닥에서 고립되어 있습니다.`, { code: "transfer-no-landing" });
+            }
+          }
+        }
       }
       if (sealedAfter.length) throw new ToolError(`출입구 설치로 기존 문이 봉쇄됩니다: ${sealedAfter.join(" / ")}`, { code: "transfer-sealed" });
 

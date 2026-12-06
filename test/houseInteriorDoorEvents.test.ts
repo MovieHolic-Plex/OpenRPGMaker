@@ -445,6 +445,9 @@ describe("house interior & proper door transfer events", () => {
       b: { mapId: interiorId, x: 8, y: 5 },
     }, { dryRun: false });
     expect(westLink.ok, westLink.summary).toBe(true);
+    const westData = westLink.data as { gateA: { x: number; y: number }; landingA: { x: number; y: number } };
+    expect(westData.gateA).toEqual({ x: 12, y: 5 });
+    expect(westData.landingA).toEqual({ x: 11, y: 5 });
 
     // Direct upsert_event with playerTouch transfer on a solid door cell auto-promotes to bump (same + overlapForbidden) and stays on door cell
     ctx.project.maps[mapId]!.upperTiles[9 * mapAfterLink.width + 10] = 3;
@@ -634,28 +637,72 @@ describe("house interior & proper door transfer events", () => {
     for (const lb of sd.landingsB) expect(gASet.has(`${lb.x},${lb.y}`)).toBe(false);
     expect(ctx.project.maps[interiorId]!.width).toBe(10);
 
-    // 6) scene-test-start-passable keeps exact start when interact is followed by same-map expect.playerAt
-    const keepStart = preCheck("run_scene_test", {}, {
-      mapId,
-      start: { x: 8, y: 10 },
-      steps: [{ kind: "interact" }, { kind: "expect", playerAt: { x: 8, y: 10 } }],
-    }, ctx.project);
-    expect(keepStart.kind).toBe("ok");
-    if (keepStart.kind === "ok") {
-      expect((keepStart.args as { start: { x: number; y: number } }).start).toEqual({ x: 8, y: 10 });
-    }
-    const stepOff = preCheck("run_scene_test", {}, {
+    // 6) scene-test-start-passable: only relocates for action events (not playerTouch doors), stops at walk/face/same-map playerAt, and prepends supported {kind:"face"} step
+    const touchDoorInteract = preCheck("run_scene_test", {}, {
       mapId,
       start: { x: 8, y: 10 },
       steps: [{ kind: "interact" }, { kind: "expect", mapId: interiorId }],
     }, ctx.project);
+    expect(touchDoorInteract.kind).toBe("ok");
+    if (touchDoorInteract.kind === "ok") {
+      expect((touchDoorInteract.args as { start: { x: number; y: number } }).start).toEqual({ x: 8, y: 10 });
+    }
+    curMap().upperTiles[10 * curMap().width + 16] = 1;
+    curMap().events.push({
+      id: "ev_blocked_action",
+      name: "잠긴 조사 대상",
+      x: 16,
+      y: 10,
+      trigger: { kind: "action" },
+      commands: [],
+      pages: [{ id: "p0", name: "p0", conditions: [], trigger: { kind: "action" }, priority: "same", graphic: {}, movement: { type: "fixed", speed: 3, frequency: 3 }, commands: [{ kind: "setSwitch", switchId: "sw_corner_key", value: true }] }],
+    });
+    for (const keptSteps of [
+      [{ kind: "interact" }, { kind: "expect", playerAt: { x: 16, y: 10 } }],
+      [{ kind: "walk", to: { x: 16, y: 11 } }, { kind: "interact" }],
+      [{ kind: "face", dir: "down" }, { kind: "interact" }],
+    ]) {
+      const keepRes = preCheck("run_scene_test", {}, { mapId, start: { x: 16, y: 10 }, steps: keptSteps }, ctx.project);
+      expect(keepRes.kind).toBe("ok");
+      if (keepRes.kind === "ok") {
+        expect((keepRes.args as { start: { x: number; y: number } }).start).toEqual({ x: 16, y: 10 });
+      }
+    }
+    const stepOff = preCheck("run_scene_test", {}, {
+      mapId,
+      start: { x: 16, y: 10 },
+      steps: [{ kind: "interact" }, { kind: "expect", switchOn: "sw_corner_key" }],
+    }, ctx.project);
     expect(stepOff.kind).toBe("ok");
     if (stepOff.kind === "ok") {
-      expect((stepOff.args as { start: { x: number; y: number } }).start).toEqual({ x: 8, y: 11, direction: "up" });
+      const a = stepOff.args as { start: Record<string, unknown>; steps: Array<Record<string, unknown>> };
+      expect(a.start).toEqual({ x: 16, y: 11 });
+      expect(a.steps[0]).toEqual({ kind: "face", dir: "up" });
+    }
+    // Native fork.then alias normalization in argGuard
+    const forkAlias = preCheck("upsert_event", {}, {
+      mapId,
+      event: {
+        id: "ev_fork_alias",
+        x: 1,
+        y: 1,
+        pages: [{
+          id: "p0",
+          conditions: [],
+          trigger: { kind: "action" },
+          commands: [{ kind: "fork", condition: { kind: "switch", switchId: "sw_corner_key", value: true }, then: [{ kind: "setSwitch", id: "sw_corner_key", value: false }] }],
+        }],
+      },
+    }, ctx.project);
+    expect(forkAlias.kind).toBe("ok");
+    if (forkAlias.kind === "ok") {
+      const thenCmd = (((forkAlias.args as { event: { pages: Array<{ commands: Array<{ then: Array<Record<string, unknown>> }> }> } }).event.pages[0]!.commands[0]!.then[0])!);
+      expect(thenCmd.switchId).toBe("sw_corner_key");
+      expect(thenCmd.id).toBeUndefined();
     }
 
     // 7) Page-less root fork transfer event is treated as custom/locked and rejected on partial widening
-    ctx.project.maps[mapId]!.events.push({
+    curMap().events.push({
       id: "ev_root_fork_gate",
       name: "조건 분기 문",
       x: 14,
@@ -675,6 +722,86 @@ describe("house interior & proper door transfer events", () => {
     }, { dryRun: false });
     expect(widenRootFork.ok).toBe(false);
     expect(widenRootFork.issues?.[0]?.code).toBe("transfer-locked-conflict");
-    expect(ctx.project.maps[mapId]!.events.some((e) => e.id === "ev_root_fork_gate")).toBe(true);
+    expect(curMap().events.some((e) => e.id === "ev_root_fork_gate")).toBe(true);
+
+    // 8) Blocked-door touch promotion only promotes touch pages that actually contain a transfer command
+    curMap().upperTiles[13 * curMap().width + 16] = 3;
+    const mixedDoor = runTool(ctx, "upsert_event", {
+      mapId,
+      event: {
+        id: "ev_mixed_door",
+        x: 16,
+        y: 13,
+        pages: [
+          { id: "p_msg", conditions: [], trigger: { kind: "playerTouch" }, priority: "below", commands: [{ kind: "text", body: "안내" }] },
+          { id: "p_tr", conditions: [{ kind: "switch", switchId: "sw_corner_key", value: true }], trigger: { kind: "playerTouch" }, priority: "below", commands: [{ kind: "transfer", mapId: interiorId, x: 4, y: 6, direction: "up" }] },
+        ],
+      },
+    }, { dryRun: false });
+    expect(mixedDoor.ok, mixedDoor.summary).toBe(true);
+    const savedMixed = curMap().events.find((e) => e.id === "ev_mixed_door")!;
+    expect(savedMixed.pages?.[0]?.priority).toBe("below");
+    expect(savedMixed.pages?.[1]?.priority).toBe("same");
+    expect(savedMixed.pages?.[1]?.overlapForbidden).toBe(true);
+
+    // 9) Multi-cell doorAt rejects shifted sibling landing on a solid non-door wall
+    curMap().upperTiles[13 * curMap().width + 1] = 3; // door art at anchor (1,13)
+    curMap().upperTiles[13 * curMap().width + 2] = 1; // solid wall at sibling (2,13)
+    const wallSibling = runTool(ctx, "create_transfer_pair", {
+      a: { mapId, x: 1, y: 14, width: 2, doorAt: { x: 1, y: 13 } },
+      b: { mapId: interiorId, x: 6, y: 1, width: 2 },
+    }, { dryRun: false });
+    expect(wallSibling.ok).toBe(false);
+    expect(wallSibling.issues?.[0]?.code).toBe("transfer-blocked-non-door");
+
+    // 10) Authored action-triggered transfer event is treated as custom and protected on partial widening
+    curMap().events.push({
+      id: "ev_action_transfer",
+      name: "조사 이동 문",
+      x: 14,
+      y: 13,
+      trigger: { kind: "action" },
+      commands: [],
+      pages: [{ id: "p0", name: "p0", conditions: [], trigger: { kind: "action" }, priority: "same", graphic: {}, movement: { type: "fixed", speed: 3, frequency: 3 }, commands: [{ kind: "transfer", mapId: interiorId, x: 4, y: 6, direction: "up", fade: "black" }] }],
+    });
+    const widenAction = runTool(ctx, "create_transfer_pair", {
+      a: { mapId, x: 14, y: 13, width: 2 },
+      b: { mapId: interiorId, x: 6, y: 1, width: 2 },
+    }, { dryRun: false });
+    expect(widenAction.ok).toBe(false);
+    expect(widenAction.issues?.[0]?.code).toBe("transfer-locked-conflict");
+
+    // 11) lock_door does not group distant unrelated doors that happen to share an openingStem
+    curMap().events.push(
+      {
+        id: "ev_stem_near",
+        name: "북쪽 문",
+        x: 18,
+        y: 2,
+        trigger: { kind: "playerTouch" },
+        commands: [],
+        pages: [{ id: "p0", name: "p0", conditions: [], trigger: { kind: "playerTouch" }, priority: "below", graphic: {}, movement: { type: "fixed", speed: 3, frequency: 3 }, commands: [{ kind: "transfer", mapId: interiorId, x: 4, y: 6, direction: "up", fade: "black" }] }],
+      },
+      {
+        id: "ev_stem_near_r1",
+        name: "남쪽 별개 문",
+        x: 18,
+        y: 14,
+        trigger: { kind: "playerTouch" },
+        commands: [],
+        pages: [{ id: "p0", name: "p0", conditions: [], trigger: { kind: "playerTouch" }, priority: "below", graphic: {}, movement: { type: "fixed", speed: 3, frequency: 3 }, commands: [{ kind: "transfer", mapId: interiorId, x: 4, y: 6, direction: "up", fade: "black" }] }],
+      },
+    );
+    const lockStemNear = runTool(ctx, "lock_door", {
+      mapId,
+      x: 18,
+      y: 2,
+      unlockWhen: { switchId: "sw_corner_key" },
+      lockedText: "잠겨 있다.",
+    }, { dryRun: false });
+    expect(lockStemNear.ok, lockStemNear.summary).toBe(true);
+    expect((lockStemNear.data as { eventIds: string[] }).eventIds).toEqual(["ev_stem_near"]);
+    const distantStemEv = curMap().events.find((e) => e.id === "ev_stem_near_r1")!;
+    expect(distantStemEv.pages?.some((p) => p.id.endsWith("_locked"))).toBe(false);
   });
 });

@@ -222,7 +222,7 @@ function normalizeEventPayload(node: unknown, notes: string[]): boolean {
         notes.push(`${path}: transfer 'targetMapId' → 'mapId'`); changed = true;
       }
       if (isObj(raw.condition)) fixConditions([raw.condition], `${path}.condition`);
-      for (const bk of ["thenBranch", "elseBranch", "branch", "victoryBranch", "defeatBranch", "escapeBranch", "otherwiseBranch", "cancelBranch"] as const) {
+      for (const bk of ["then", "else", "body", "thenBranch", "elseBranch", "branch", "victoryBranch", "defeatBranch", "escapeBranch", "otherwiseBranch", "cancelBranch"] as const) {
         if (Array.isArray(raw[bk])) fixCommands(raw[bk], `${path}.${bk}`);
       }
       if (Array.isArray(raw.options)) {
@@ -524,8 +524,9 @@ const PRE_RULES: readonly PreRule[] = [
     },
   },
   {
-    // run_scene_test: 시작 칸 start 를 막힌 문/가구 이벤트 칸 자체에 두고 바로 interact 를 걸면 실패한다(key-gated-door-built 실측 2026-12-05).
-    // 시작 칸에 이벤트가 있고 첫 행동이 interact/face 등 상호작용이며 이동 전 exact playerAt 단언이 없을 때만 인접한 통행 가능 칸으로 1칸 물리고 바라보게 보정한다.
+    // run_scene_test: 시작 칸 start 를 막힌 조사(action) 이벤트 칸 자체에 두고 바로 interact 를 걸면 실패한다(key-gated-door-built 실측 2026-12-05).
+    // 시작 칸에 action 이벤트가 있고 이동/방향전환(move/walk/set/face)이나 동일 맵 playerAt 단언 없이 바로 상호작용할 때만
+    // 인접한 통행 가능 칸으로 1칸 물리고 실제 러너가 읽는 {kind:"face",dir} 스텝을 맨 앞에 넣는다.
     tools: ["run_scene_test"], id: "scene-test-start-passable",
     apply(args, project) {
       const mapId = typeof args.mapId === "string" ? args.mapId : project.startMapId;
@@ -535,19 +536,26 @@ const PRE_RULES: readonly PreRule[] = [
       const sx = start.x, sy = start.y;
       if (sx < 0 || sy < 0 || sx >= map.width || sy >= map.height) return undefined;
       if (isPassable(project, map, sx, sy)) return undefined;
-      const steps = Array.isArray(args.steps) ? args.steps.filter(isObj) : [];
-      // 이동/위치변경 전 playerAt 단언이 있으면(상호작용 뒤 제자리 확인 포함) 원래 시작 좌표 테스트이므로 건드리지 않는다.
+      const rawSteps = Array.isArray(args.steps) ? args.steps : [];
+      const steps = rawSteps.filter(isObj);
+      // 이동·위치변경(move/walk/set) 전 동일 맵 playerAt 단언이 있거나 명시적 face 가 앞서면 원래 시작 좌표를 건드리지 않는다.
       let seesImmediateInteract = false;
       for (const st of steps) {
         const k = typeof st.kind === "string" ? st.kind : "";
         if (k === "expect" && st.playerAt !== undefined && (st.mapId === undefined || st.mapId === mapId)) return undefined;
-        if (k === "move" || k === "set") break;
+        if (!seesImmediateInteract && k === "face") return undefined;
+        if (k === "move" || k === "walk" || k === "set") break;
         if (!seesImmediateInteract && (k === "interact" || k === "gift" || k === "present" || k === "useFieldSkill")) {
           seesImmediateInteract = true;
         }
       }
-      const eventAtStart = (map.events ?? []).some((ev) => ev.x === sx && ev.y === sy);
-      if (!seesImmediateInteract || !eventAtStart) return undefined;
+      const actionEventAtStart = (map.events ?? []).some((ev) => {
+        if (ev.x !== sx || ev.y !== sy) return false;
+        const pages = ev.pages ?? [];
+        if (pages.length > 0) return pages.some((p) => p.trigger?.kind === "action" || Boolean(p.interaction));
+        return !ev.trigger || ev.trigger.kind === "action";
+      });
+      if (!seesImmediateInteract || !actionEventAtStart) return undefined;
       const dirs: readonly { dx: number; dy: number; face: "up" | "down" | "left" | "right" }[] = [
         { dx: 0, dy: 1, face: "up" },
         { dx: 0, dy: -1, face: "down" },
@@ -558,8 +566,8 @@ const PRE_RULES: readonly PreRule[] = [
         const nx = sx + d.dx, ny = sy + d.dy;
         if (nx >= 0 && ny >= 0 && nx < map.width && ny < map.height && isPassable(project, map, nx, ny)) {
           return {
-            args: { ...args, start: { ...start, x: nx, y: ny, direction: start.direction ?? d.face } },
-            note: `start (${sx},${sy}) is an impassable event cell — stepped to adjacent walkable (${nx},${ny}) facing ${d.face}`,
+            args: { ...args, start: { ...start, x: nx, y: ny }, steps: [{ kind: "face", dir: d.face }, ...rawSteps] },
+            note: `start (${sx},${sy}) is an impassable action-event cell — stepped to adjacent walkable (${nx},${ny}) and prepended {kind:"face",dir:"${d.face}"}`,
           };
         }
       }
