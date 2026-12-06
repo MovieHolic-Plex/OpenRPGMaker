@@ -1,0 +1,1342 @@
+{
+  "schema": "oprn-modular-catalog100-pack/1",
+  "packSlug": "cat04_crafts_industry",
+  "title": "대장간·방앗간·장인 공방 10종",
+  "newPartsCount": 10,
+  "typesCount": 10,
+  "unique2LayerTiles": 455,
+  "pvErrors": 0,
+  "overlapErrors": 0,
+  "buildings": [
+    {
+      "id": "c04_village_smithy",
+      "name": "화덕·모루 마을 대장간",
+      "enName": "Village Anvil & Hearth Smithy",
+      "description": "활활 타오르는 석탄 화덕 아케이드와 야외 모루·담금질 물통 작업장, 망치·모루 철제 간판과 묵직한 벽돌 연통을 갖춘 마을 대장간.",
+      "cat": "town",
+      "interior": [
+        "smithy"
+      ],
+      "tags": [
+        "대장간",
+        "화덕",
+        "모루",
+        "무기점",
+        "철공소",
+        "장인",
+        "공방",
+        "smithy",
+        "forge",
+        "blacksmith",
+        "anvil",
+        "weaponsmith",
+        "craft",
+        "industry"
+      ],
+      "width": 10,
+      "height": 7,
+      "stamps": [
+        {
+          "part": "c04_chimney_smokestack_2x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "tc_roof_hip_l",
+          "mids": [
+            "tc_roof_hip_mA",
+            "tc_roof_hip_mB"
+          ],
+          "right": "tc_roof_hip_r"
+        },
+        {
+          "part": "ci_dormer_terracotta_2x2",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "tc_band_oak_l",
+          "mids": [
+            "tc_band_oak_m"
+          ],
+          "right": "tc_band_oak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "tc_wall_stone1f_l",
+          "mids": [
+            "tc_wall_stone1f_mA",
+            "tc_wall_stone1f_mB"
+          ],
+          "right": "tc_wall_stone1f_r"
+        },
+        {
+          "part": "tc_arcade_forge_bay",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cavity_arch_2x2",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "c04_sign_smithy_1x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "c04_addon_anvil_forge_2x2",
+          "x": 8,
+          "y": 5
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 5,
+          "w": 2,
+          "h": 2,
+          "cavity": "cavity_arch_2x2",
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "medium",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 5,
+          "dy": 6,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 6,
+          "dy": 7
+        }
+      ],
+      "dualCells": 6,
+      "pixelDiff": 0,
+      "preview": "previews/t01_c04_village_smithy.png"
+    },
+    {
+      "id": "c04_guild_foundry",
+      "name": "대형 길드 주조소",
+      "enName": "Grand Guild Blast Foundry",
+      "description": "붉은 벽돌과 슬레이트 지붕의 2층 길드 제련 홀에 용광로 주조 철문, 쌍둥이 고로 굴뚝, 철제 아치 출입구를 갖춘 대형 주조소.",
+      "cat": "town",
+      "interior": [
+        "smithy"
+      ],
+      "tags": [
+        "주조소",
+        "제련소",
+        "대장간",
+        "길드",
+        "용광로",
+        "공방",
+        "산업",
+        "foundry",
+        "smelter",
+        "blast-furnace",
+        "smithy",
+        "guild",
+        "forge",
+        "industry"
+      ],
+      "width": 12,
+      "height": 9,
+      "stamps": [
+        {
+          "part": "cg_chimney_blast_furnace",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "c04_chimney_smokestack_2x2",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "left": "bg_roof_l",
+          "mids": [
+            "bg_roof_mB",
+            "bg_roof_mA",
+            "bg_roof_mB"
+          ],
+          "right": "bg_roof_r"
+        },
+        {
+          "part": "bg_stepped_gable_4w",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "bg_wall_brick2f_l",
+          "mids": [
+            "bg_wall_brick2f_mA",
+            "bg_wall_brick2f_mB"
+          ],
+          "right": "bg_wall_brick2f_r"
+        },
+        {
+          "part": "bg_win_arch_lit_2w",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "bg_win_arch_lit_2w",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "bg_win_arch_lit_2w",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "bg_band_l",
+          "mids": [
+            "bg_band_m"
+          ],
+          "right": "bg_band_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "left": "bg_wall_slate1f_l",
+          "mids": [
+            "bg_wall_slate1f_mA",
+            "bg_wall_slate1f_mB"
+          ],
+          "right": "bg_wall_slate1f_r"
+        },
+        {
+          "part": "cg_portal_foundry_furnace_gate",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cavity_arch_2x2",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "tc_arcade_forge_bay",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "c04_sign_smithy_1x1",
+          "x": 11,
+          "y": 7
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "cavity": "cavity_arch_2x2",
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "large",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 5,
+          "dy": 8,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 6,
+          "dy": 9
+        }
+      ],
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "preview": "previews/t02_c04_guild_foundry.png"
+    },
+    {
+      "id": "c04_grain_windmill",
+      "name": "풍차 제분 방앗간",
+      "enName": "Stone Tower Grain Windmill",
+      "description": "원통형 석조 탑과 원뿔 지붕 위에 거대한 4엽 크림색 돛 풍차 날개가 돌아가고 입구 양옆에 밀가루·곡물 포대가 쌓인 제분 방앗간.",
+      "cat": "town",
+      "interior": [
+        "shop"
+      ],
+      "tags": [
+        "풍차",
+        "방앗간",
+        "제분소",
+        "밀가루",
+        "곡물",
+        "농가",
+        "장인",
+        "windmill",
+        "mill",
+        "gristmill",
+        "grain",
+        "flour",
+        "bakery",
+        "craft"
+      ],
+      "width": 6,
+      "height": 9,
+      "stamps": [
+        {
+          "part": "sl_tower_conical_spire",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "sl_wall_cylinder_shutter_4w",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sl_tower_base_cylinder_cavity_4x3",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "c04_windmill_sails_4x4",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "c04_addon_grain_sacks_2x1",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "c04_addon_grain_sacks_2x1",
+          "x": 4,
+          "y": 8
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "cavity": "cavity_arch_2x2",
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "medium",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 2,
+          "dy": 8,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 3,
+          "dy": 9
+        }
+      ],
+      "dualCells": 6,
+      "pixelDiff": 0,
+      "preview": "previews/t03_c04_grain_windmill.png"
+    },
+    {
+      "id": "c04_river_watermill",
+      "name": "강변 물레방앗간",
+      "enName": "Riverside Timber & Cobble Watermill",
+      "description": "이끼 낀 강돌과 풍화된 목재로 지은 방앗간 우측 외벽에 나무 수로와 물보라 치는 대형 목재 물레방아 바퀴가 결합된 강변 방앗간.",
+      "cat": "town",
+      "interior": [
+        "shop"
+      ],
+      "tags": [
+        "물레방아",
+        "물레방앗간",
+        "방앗간",
+        "제분소",
+        "강변",
+        "수차",
+        "공방",
+        "watermill",
+        "waterwheel",
+        "mill",
+        "river",
+        "gristmill",
+        "craft",
+        "industry"
+      ],
+      "width": 9,
+      "height": 7,
+      "stamps": [
+        {
+          "part": "wt_chimney_stone_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "lf_roof_shingle_l",
+          "mids": [
+            "lf_roof_shingle_mA",
+            "lf_roof_shingle_mB"
+          ],
+          "right": "lf_roof_shingle_r"
+        },
+        {
+          "part": "lf_dormer_pointed_2w",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "wt_band_l",
+          "mids": [
+            "wt_band_m"
+          ],
+          "right": "wt_band_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "wt_wall_cobble1f_l",
+          "mids": [
+            "wt_wall_cobble1f_mA",
+            "wt_wall_cobble1f_mB"
+          ],
+          "right": "wt_wall_cobble1f_r"
+        },
+        {
+          "part": "wt_win_timber_lit_2w",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cavity_double_2x2",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "c04_addon_grain_sacks_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "c04_waterwheel_side_2x3",
+          "x": 7,
+          "y": 4
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 2,
+          "h": 2,
+          "cavity": "cavity_double_2x2",
+          "doorClosed": "door_tavern_double_f0",
+          "doorStrip": "door_tavern_double_strip"
+        }
+      ],
+      "tier": "medium",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 3,
+          "dy": 6,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 4,
+          "dy": 7
+        }
+      ],
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "preview": "previews/t04_c04_river_watermill.png"
+    },
+    {
+      "id": "c04_carpenter_sawmill",
+      "name": "목수·제재소 작업장",
+      "enName": "Carpenter & Timber Sawmill Yard",
+      "description": "풍화된 비늘판자 목공소 본채 좌측에 헛간 가섭지붕을 달고 우측 마당에 켜낸 통나무·판재 더미와 톱틀을 배치한 목수 제재소.",
+      "cat": "town",
+      "interior": [
+        "smithy",
+        "shop"
+      ],
+      "tags": [
+        "목수",
+        "제재소",
+        "목공소",
+        "목재소",
+        "가구공방",
+        "통나무",
+        "공방",
+        "carpenter",
+        "sawmill",
+        "lumber",
+        "woodworker",
+        "timber",
+        "workshop",
+        "craft"
+      ],
+      "width": 10,
+      "height": 7,
+      "stamps": [
+        {
+          "part": "wt_chimney_stone_2x2",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "lf_leanto_roof_l_2w",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "lf_leanto_barrels_l_2w",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 1,
+          "w": 6,
+          "left": "wt_roof_l",
+          "mids": [
+            "wt_roof_mA",
+            "wt_roof_mB"
+          ],
+          "right": "wt_roof_r"
+        },
+        {
+          "macro": "band_span",
+          "x": 2,
+          "y": 4,
+          "w": 6,
+          "left": "wt_band_l",
+          "mids": [
+            "wt_band_m"
+          ],
+          "right": "wt_band_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 6,
+          "left": "wt_wall_clap2f_l",
+          "mids": [
+            "wt_wall_clap2f_mA",
+            "wt_wall_clap2f_mB"
+          ],
+          "right": "wt_wall_clap2f_r"
+        },
+        {
+          "part": "cavity_double_2x2",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "wt_win_timber_lit_2w",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "c04_addon_lumber_logs_2x1",
+          "x": 8,
+          "y": 6
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 2,
+          "h": 2,
+          "cavity": "cavity_double_2x2",
+          "doorClosed": "door_tavern_double_f0",
+          "doorStrip": "door_tavern_double_strip"
+        }
+      ],
+      "tier": "medium",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 3,
+          "dy": 6,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 4,
+          "dy": 7
+        }
+      ],
+      "dualCells": 8,
+      "pixelDiff": 0,
+      "preview": "previews/t05_c04_carpenter_sawmill.png"
+    },
+    {
+      "id": "c04_pottery_kiln_studio",
+      "name": "도자기·가마 공방",
+      "enName": "Terracotta Pottery & Beehive Kiln Studio",
+      "description": "따뜻한 회벽과 적갈색 테라코타 박공지붕 공방 옆에 불길이 타오르는 둥근 벌집형 벽돌 도자기 가마와 유약 항아리를 갖춘 도예 공방.",
+      "cat": "town",
+      "interior": [
+        "shop"
+      ],
+      "tags": [
+        "도자기",
+        "가마",
+        "도예",
+        "옹기",
+        "항아리",
+        "공방",
+        "장인",
+        "pottery",
+        "kiln",
+        "ceramics",
+        "potter",
+        "terracotta",
+        "workshop",
+        "craft"
+      ],
+      "width": 8,
+      "height": 8,
+      "stamps": [
+        {
+          "part": "lf_chimney_stone_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "lf_gable_ridge_6w",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "lf_gable_tympanum_6w",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "lf_win_attic_oculus_2w",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "lf_wall_plaster1f_l",
+          "mids": [
+            "lf_wall_plaster1f_mA",
+            "lf_wall_plaster1f_mB"
+          ],
+          "right": "lf_wall_plaster1f_r"
+        },
+        {
+          "part": "tc_win_shop_awning_2w",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cavity_arch_2x2",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "c04_addon_pottery_kiln_2x2",
+          "x": 6,
+          "y": 6
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 6,
+          "w": 2,
+          "h": 2,
+          "cavity": "cavity_arch_2x2",
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "medium",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 3,
+          "dy": 7,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 4,
+          "dy": 8
+        }
+      ],
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "preview": "previews/t06_c04_pottery_kiln_studio.png"
+    },
+    {
+      "id": "c04_glassblower_works",
+      "name": "유리 세공 공방",
+      "enName": "Master Glassblower & Stained-Glass Works",
+      "description": "고열 유리 용해로 벽돌 굴뚝과 연금 배기통 아래 화려한 스테인드글라스 장미창과 주홍빛 아치 노(爐) 창문이 빛나는 유리 세공 공방.",
+      "cat": "town",
+      "interior": [
+        "smithy",
+        "shop"
+      ],
+      "tags": [
+        "유리공방",
+        "유리세공",
+        "스테인드글라스",
+        "세공소",
+        "공방",
+        "장인",
+        "glassblower",
+        "glassworks",
+        "stained-glass",
+        "artisan",
+        "furnace",
+        "workshop",
+        "craft"
+      ],
+      "width": 8,
+      "height": 8,
+      "stamps": [
+        {
+          "part": "c04_chimney_smokestack_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cg_chimney_alchemist_flue",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "bg_roof_l",
+          "mids": [
+            "bg_roof_mA",
+            "bg_roof_mB",
+            "bg_roof_mB",
+            "bg_roof_mA"
+          ],
+          "right": "bg_roof_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "bg_wall_brick2f_l",
+          "mids": [
+            "bg_wall_brick2f_mA",
+            "bg_wall_brick2f_mB"
+          ],
+          "right": "bg_wall_brick2f_r"
+        },
+        {
+          "part": "sl_win_lancet_stained",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cc_win_rose_chapel_2w",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sl_win_lancet_stained",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "bg_wall_slate1f_l",
+          "mids": [
+            "bg_wall_slate1f_mA",
+            "bg_wall_slate1f_mB"
+          ],
+          "right": "bg_wall_slate1f_r"
+        },
+        {
+          "part": "bg_win_arch_lit_2w",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cavity_arch_2x2",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "bg_win_arch_lit_2w",
+          "x": 5,
+          "y": 6
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 6,
+          "w": 2,
+          "h": 2,
+          "cavity": "cavity_arch_2x2",
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "medium",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 3,
+          "dy": 7,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 4,
+          "dy": 8
+        }
+      ],
+      "dualCells": 24,
+      "pixelDiff": 0,
+      "preview": "previews/t07_c04_glassblower_works.png"
+    },
+    {
+      "id": "c04_leather_saddlery",
+      "name": "가죽·마구간 공방",
+      "enName": "Tanner & Saddlery Timber Workshop",
+      "description": "줄무늬 차양 진열창이 달린 석조·목조 마구 공방과 무두질 통·화물 상자가 가득 쌓인 우측 목조 처마 가섭 작업장으로 이루어진 가죽·안장 공방.",
+      "cat": "town",
+      "interior": [
+        "shop"
+      ],
+      "tags": [
+        "가죽공방",
+        "마구간",
+        "마구점",
+        "안장",
+        "무두질",
+        "방어구",
+        "공방",
+        "leatherworker",
+        "tannery",
+        "saddlery",
+        "leather",
+        "harness",
+        "workshop",
+        "craft"
+      ],
+      "width": 10,
+      "height": 7,
+      "stamps": [
+        {
+          "part": "ci_chimney_hearth_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "tc_roof_hip_l",
+          "mids": [
+            "tc_roof_hip_mA",
+            "tc_roof_hip_mB"
+          ],
+          "right": "tc_roof_hip_r"
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "tc_band_oak_l",
+          "mids": [
+            "tc_band_oak_m"
+          ],
+          "right": "tc_band_oak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "tc_wall_stone1f_l",
+          "mids": [
+            "tc_wall_stone1f_mA",
+            "tc_wall_stone1f_mB"
+          ],
+          "right": "tc_wall_stone1f_r"
+        },
+        {
+          "part": "tc_win_shop_awning_2w",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cavity_single_1x2",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "macro": "band_span",
+          "x": 6,
+          "y": 4,
+          "w": 4,
+          "left": "lf_wall_frieze_l",
+          "mids": [
+            "lf_wall_frieze_mA",
+            "lf_wall_frieze_mB"
+          ],
+          "right": "lf_wall_frieze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 4,
+          "left": "lf_wall_plaster1f_l",
+          "mids": [
+            "lf_wall_plaster1f_mA",
+            "lf_wall_plaster1f_mB"
+          ],
+          "right": "lf_wall_plaster1f_r"
+        },
+        {
+          "part": "lf_woodshed_logs_barrels_4w",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "lf_veranda_roof_l",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "lf_veranda_roof_mA",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "lf_veranda_roof_mB",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "lf_veranda_roof_r",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "lf_veranda_post_l",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "lf_veranda_post_r",
+          "x": 9,
+          "y": 4
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 1,
+          "h": 2,
+          "cavity": "cavity_single_1x2",
+          "doorClosed": "door_oak_single_f0",
+          "doorStrip": "door_oak_single_strip"
+        }
+      ],
+      "tier": "medium",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 3,
+          "dy": 6,
+          "w": 1,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 3,
+          "dy": 7
+        }
+      ],
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "preview": "previews/t08_c04_leather_saddlery.png"
+    },
+    {
+      "id": "c04_cask_brewery",
+      "name": "양조장·오크통 창고",
+      "enName": "Oak-Cask Brewery & Malt Warehouse",
+      "description": "지하 숙성고 철창 환기구, 오크통·홉 양조장 간판, 아치형 오크통 저장고와 측면 술통 헛간을 거느린 대형 맥아·에일 양조장.",
+      "cat": "town",
+      "interior": [
+        "shop",
+        "tavern"
+      ],
+      "tags": [
+        "양조장",
+        "도가",
+        "오크통",
+        "맥주",
+        "술창고",
+        "주조장",
+        "선술집",
+        "brewery",
+        "brewhouse",
+        "cask",
+        "barrel",
+        "tavern",
+        "alehouse",
+        "warehouse",
+        "craft"
+      ],
+      "width": 13,
+      "height": 8,
+      "stamps": [
+        {
+          "part": "c04_chimney_smokestack_2x2",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "ci_chimney_hearth_2x2",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "part": "lf_leanto_roof_l_2w",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "lf_leanto_barrels_l_2w",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 1,
+          "w": 11,
+          "left": "mc_roof_l",
+          "mids": [
+            "mc_roof_mA",
+            "mc_roof_mB"
+          ],
+          "right": "mc_roof_r"
+        },
+        {
+          "part": "ci_gable_front_6w",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 11,
+          "left": "mc_wall_stucco2f_l",
+          "mids": [
+            "mc_wall_stucco2f_mA",
+            "mc_wall_stucco2f_mB"
+          ],
+          "right": "mc_wall_stucco2f_r"
+        },
+        {
+          "part": "tc_win_leaded_tavern_2w",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "ci_win_green_shutter_2w",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "tc_win_leaded_tavern_2w",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 11,
+          "left": "mc_wall_field1f_l",
+          "mids": [
+            "mc_wall_field1f_mA",
+            "mc_wall_field1f_mB"
+          ],
+          "right": "mc_wall_field1f_r"
+        },
+        {
+          "part": "mc_win_cellar_grate_1w",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "mc_win_cellar_grate_1w",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cavity_double_2x2",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "c04_sign_brewery_1x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "tc_arcade_market_bayB",
+          "x": 8,
+          "y": 6
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 6,
+          "w": 2,
+          "h": 2,
+          "cavity": "cavity_double_2x2",
+          "doorClosed": "door_tavern_double_f0",
+          "doorStrip": "door_tavern_double_strip"
+        }
+      ],
+      "tier": "large",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 5,
+          "dy": 7,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 6,
+          "dy": 8
+        }
+      ],
+      "dualCells": 25,
+      "pixelDiff": 0,
+      "preview": "previews/t09_c04_cask_brewery.png"
+    },
+    {
+      "id": "c04_stonemason_yard",
+      "name": "석공·조각가 작업장",
+      "enName": "Ashlar Stonemason & Hoist Yard",
+      "description": "정교하게 다듬은 백회석 마름돌 박공 작업실 옆 마당에 조각 중인 석재 블록·정 작업대와 대형 목제 인양 크레인을 배치한 석공소.",
+      "cat": "town",
+      "interior": [
+        "smithy",
+        "shop"
+      ],
+      "tags": [
+        "석공",
+        "석공소",
+        "조각가",
+        "석재소",
+        "채석",
+        "크레인",
+        "공방",
+        "stonemason",
+        "mason",
+        "sculptor",
+        "ashlar",
+        "stonework",
+        "crane",
+        "workshop",
+        "craft"
+      ],
+      "width": 10,
+      "height": 7,
+      "stamps": [
+        {
+          "part": "tg_gable5_north_cap_5x2",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "tg_gable5_front_ashlar_5x3",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "sl_wall_ashlar_l",
+          "mids": [
+            "sl_wall_ashlar_mA",
+            "sl_wall_ashlar_mB"
+          ],
+          "right": "sl_wall_ashlar_r"
+        },
+        {
+          "part": "cavity_arch_2x2",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sl_win_balustrade_1w",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "c04_addon_stone_blocks_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "tc_addon_harbour_crane",
+          "x": 7,
+          "y": 4
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 2,
+          "cavity": "cavity_arch_2x2",
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "medium",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 1,
+          "dy": 6,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 2,
+          "dy": 7
+        }
+      ],
+      "dualCells": 6,
+      "pixelDiff": 0,
+      "preview": "previews/t10_c04_stonemason_yard.png"
+    }
+  ]
+}

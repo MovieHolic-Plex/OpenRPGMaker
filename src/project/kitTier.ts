@@ -47,16 +47,21 @@ const tagOf = (kit: KitLike, head: string): string | undefined => kit.ai?.tags?.
 export function bgenBuildingSemantics(tags: readonly string[] | undefined): { readonly interior?: readonly string[]; readonly cat?: string } | undefined {
   if (!tags?.includes("building-gen")) return undefined;
   const has = (...words: string[]) => words.some((w) => tags.includes(w));
-  const cat = has("citadel", "fortress", "palace", "bastion") ? "castle" : has("harbour", "customs") ? "harbour" : "town";
+  const cat = has("citadel", "fortress", "palace", "bastion", "castle", "barracks", "prison", "watchtower") ? "castle" : has("harbour", "customs", "lighthouse", "port", "shipyard") ? "harbour" : "town";
   const interior: string[] = [];
-  if (has("inn", "tavern")) interior.push("tavern");
-  if (has("cathedral", "chapel", "abbey", "sacred")) interior.push("chapel");
-  if (has("palace", "citadel", "fortress", "guild", "market", "academy", "library", "city-hall")) interior.push("great_hall");
-  if (has("city-hall", "government", "harbour", "customs")) interior.push("waiting_room");
-  if (has("library", "academy", "city-hall")) interior.push("study");
-  if (has("smithy", "blacksmith", "foundry", "forge")) interior.push("smithy");
-  if (has("alchemist", "apothecary")) interior.push("apothecary", "shop");
-  if (has("market", "shop")) interior.push("shop");
+  if (has("inn", "tavern", "pub", "lodging")) interior.push("tavern");
+  if (has("cathedral", "chapel", "abbey", "sacred", "shrine")) interior.push("chapel");
+  if (has("palace", "citadel", "fortress", "guild", "market", "academy", "library", "city-hall", "mansion", "estate", "bank")) interior.push("great_hall");
+  if (has("city-hall", "government", "harbour", "customs", "lighthouse", "bank", "post")) interior.push("waiting_room");
+  if (has("library", "academy", "city-hall", "observatory", "mage", "study")) interior.push("study");
+  if (has("smithy", "blacksmith", "foundry", "forge", "sawmill", "carpenter", "shipyard")) interior.push("smithy");
+  if (has("alchemist", "apothecary", "herbal", "greenhouse")) interior.push("apothecary", "shop");
+  if (has("market", "shop", "bakery", "store", "tailor", "jeweler", "bookshop", "windmill", "watermill")) interior.push("shop");
+  if (has("prison", "jail", "barracks", "guardhouse", "watchtower", "armory")) interior.push("guard_room", "jail", "barracks");
+  if (has("warehouse", "granary", "barn")) interior.push("storeroom", "warehouse");
+  if (has("stable")) interior.push("stable");
+  if (has("cottage", "house", "farmhouse", "villa", "manor")) interior.push("living", "house");
+  if (has("ruin", "abandoned", "cellar")) interior.push("cellar");
   return { ...(interior.length ? { interior: [...new Set(interior)] } : {}), cat };
 }
 

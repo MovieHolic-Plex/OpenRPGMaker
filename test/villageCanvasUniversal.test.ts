@@ -301,18 +301,18 @@ describe("Track C: v2 routing, make_place bounce, and map diversity", () => {
     expect(cat).toContain("bd-bgen-royal-terrace-palace");
     expect(cat).toContain("bd-bgen-twin-spire-cathedral");
     expect(cat).toContain("bd-bgen-harbour-customs-skybridge");
-    expect(cat).toContain("bd-bld-ref-tavern-a");
-    expect(cat).toContain("bd-bld-ref-keep-a");
-    expect(cat).toContain("bd-v5-bld-frontier-inn");
-    expect(cat).toContain("bd-v6-bld-magic-association-hq");
-    expect(cat).toContain("bd-house-h106_1");
+    expect(cat).toContain("bd-bgen-m100-balcony-grand-tavern");
+    expect(cat).toContain("bd-bgen-m100-inner-castle-keep");
+    expect(cat).toContain("bd-bgen-m100-storybook-country-inn");
+    expect(cat).toContain("bd-bgen-m100-tshape-town-hall");
+    expect(cat).toContain("bd-bgen-m100-thatch-cottage-1f");
     expect(cat).toContain("beodeul_grass");
     expect(cat).toContain("beodeul_stone_court");
     expect(cat).toContain("beodeul_plaza_autotile");
     expect(cat).toContain("beodeul_canal_lake_47");
     expect(cat).not.toContain("bd-object:sig_");
-    expect(cat).toContain("bd-house-mk-town-hall");
-    expect(cat).toContain("bd-house-rv-r6-02");
+    expect(cat).toContain("bd-bgen-m100-village-bakery");
+    expect(cat).toContain("bd-bgen-m100-timber-2f-townhouse");
     expect(cat).not.toContain("bd-block-shop-20x13");
     expect(cat).not.toContain("bd-block-port-14x8");
     expect(cat).not.toContain("beodeul_water_deep_sea");
@@ -455,7 +455,7 @@ describe("Track C: v2 routing, make_place bounce, and map diversity", () => {
     expect(bounce.notFailure).toBe(true);
     expect(bounce.cardText).toContain("beodeul_city");
     expect(bounce.cardText).toContain("bd-bgen-royal-terrace-palace");
-    expect(bounce.cardText).toContain("bd-bld-ref-tavern-a");
+    expect(bounce.cardText).toContain("bd-bgen-m100-balcony-grand-tavern");
     expect(bounce.cardText).not.toContain("bd-block-shop-20x13");
 
     const built = await call("make_place", {
@@ -636,7 +636,7 @@ describe("Track C: v2 routing, make_place bounce, and map diversity", () => {
       buildings: [
         { kitId: "bd-bgen-coaching-inn-courtyard", x: 4, y: 6, label: "중정 여관" },
         { kitId: "bd-bgen-royal-terrace-palace", x: 24, y: 6, label: "테라스 궁전" },
-        { kitId: "bd-v5-bld-frontier-inn", x: 46, y: 14, label: "국경 주점" },
+        { kitId: "bd-bgen-m100-brick-awning-inn", x: 44, y: 14, label: "벽돌 여관" },
       ],
     }, {
       tilesetId: "beodeul_city",

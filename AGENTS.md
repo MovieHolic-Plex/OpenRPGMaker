@@ -127,6 +127,11 @@ This repository uses a project-local OpenWiki layer so coding agents can underst
   → 시드 `harness-data/building-gen/seed.json` · `npm run harness -- building-gen status|topologies|init-kit|verify|assemble|sheet|pack|bake|ledger|test|sync` · 문서 `openwiki/harnesses/building-gen.md` · 스킬 `assistant-skills/building-gen/SKILL.md`
   → 소형 부품 관문(`P1~P10`: 잠금 팔레트·무먹테 재질 명암·16px/사선 이음·박공 골 `^`·2층고 대형 포털·개방 통로·3/4 투영·접지 기단·윗구멍 굴뚝·통기둥 무결성) + 단지 조립 관문(`C1~C6`: 체급·비상자·문접근·토폴로지 다양성·기둥 상하단 직결·계단 오버바이트 연속성)을 통과한 뒤 Track 1(`oprn-store-pack/1`)과 Track 2(`bake`: 번들 칩셋 굽기 + 미참조 구형 건물 퇴역, `pin_diffs == 0`)로 배포한다(구형 에디터 '공방' 경로는 폐기됨). 번들·스토어 출구에는 `object-gate` 규칙이 그대로 적용된다.
 
+- **2-Layer 모듈러(lower 벽/지붕 + upper 투명 창/간판/천창 + 4프레임 문 메타) 기반 건축 카탈로그(026 평지붕·단차 매스 포함)를 공간감 규율(SD1~SD5)에 맞춰 제작·검증·번들 굽기 및 AI 조수 전수 연동을 확인할 때**
+  → `building-gen-v2` (별칭 `bgen-v2`, `catalog100`) · 시드 `harness-data/building-gen-v2/seed.json`
+  → `npm run harness -- building-gen-v2 status|inventory|build|verify|bake|verify-assistant` · 문서 `openwiki/harnesses/building-gen-v2.md` · 스킬 `assistant-skills/building-gen-v2/SKILL.md`
+  → 권장 LLM은 `gemini-4-carbon` (`thought_level: medium`)이며, 5대 공간감 규율(`SD1` 망루·포티코 `±1~2`칸 전후 오프셋 · `SD2` 지붕색/창격자 통일 · `SD3` 진짜 3/4 볼륨 · `SD4` `026` 평지붕/단차 플래그십 · `SD5` 2-Layer 중복 제거·입구 전용 슬롯·조수 `verify-assistant` 100% 통과)을 강제한다. 번들·스토어 출구에는 `object-gate` 규칙이 그대로 적용된다.
+
 ## 코딩 에이전트의 에셋 스토어 제출 (hard rule, 2026-10-20)
 
 **코딩 에이전트(Claude Code·omp·Codex 등)가 만든 그림·소리를 store.openrpgmaker.com 에 올릴 때는 `npm run -s store -- publish <팩 폴더> --agent "<도구·모델>"` 하나만 쓴다.**

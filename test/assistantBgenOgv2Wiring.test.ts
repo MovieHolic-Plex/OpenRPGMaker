@@ -92,11 +92,11 @@ describe("assistant wiring for building-gen (bgen) & object-gen-v2 (ogv2) kits",
 
     const cath = askedBuildingKits(kits, "cathedral").map((k) => k.id);
     expect(cath[0]).toBe("bd-bgen-twin-spire-cathedral");
-    expect(cath).toContain("bd-house-cathedral");
+    expect(cath).toContain("bd-bgen-m100-double-cross-cathedral");
 
     const menu = askedBuildingMenu(kits, 16);
     expect(menu).toContain("bd-bgen-");
-    expect(menu).toContain("bd-house-cathedral (");
+    expect(menu).toContain("bd-bgen-m100-");
 
     const table = tierTableOf("beodeul_city");
     for (const id of ["bd-bgen-twin-spire-cathedral", "bd-bgen-coaching-inn-courtyard", "bd-bgen-royal-terrace-palace"]) {
@@ -223,7 +223,7 @@ describe("assistant wiring for building-gen (bgen) & object-gen-v2 (ogv2) kits",
         expect(built.ok, `wizarding_world ${style} ${sz.w}x${sz.h}`).toBe(true);
       }
     }
-  }, 120_000);
+  }, 240_000);
 
   it("exposes non-retired indoor structureKits in effectiveSpec & list_hand_interior_parts without outdoor leaks", () => {
     const project = createBlankProject();

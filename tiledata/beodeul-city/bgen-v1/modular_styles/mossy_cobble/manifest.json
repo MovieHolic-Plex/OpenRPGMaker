@@ -1,0 +1,115 @@
+{
+  "style": "mossy_cobble",
+  "title": "이끼 석조 · 회반죽 농가/수도원",
+  "partsCount": 24,
+  "unique2LayerTilesFor4Houses": 116,
+  "estimatedCombinatorialSets": 2674,
+  "pvErrors": 0,
+  "overlapErrors": 0,
+  "houses": [
+    {
+      "id": "mc-house-01-farmhouse",
+      "file": "house_01_farmhouse.png",
+      "name": "이끼 석조·회반죽 2층 시골 농가 (10×9)",
+      "archetype": "farmhouse_2f",
+      "mood": "cozy_ivy_lit",
+      "widthTiles": 10,
+      "heightTiles": 9,
+      "lowerOnlyCells": 28,
+      "upperOnlyCells": 23,
+      "dualLayerCells": 30,
+      "fallbackCompositeCells": 1,
+      "pixelDiffVsFlat": 0,
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "cavityPart": "cavity_double_2x2",
+          "doorStrip": "door_tavern_double_strip",
+          "doorClosedPart": "door_tavern_double_f0",
+          "frames": 4
+        }
+      ]
+    },
+    {
+      "id": "mc-house-02-herbalist-cottage",
+      "file": "house_02_herbalist_cottage.png",
+      "name": "약초꾼의 이끼 넝쿨 오두막 (8×9)",
+      "archetype": "herbalist_cottage",
+      "mood": "herbalist_ivy",
+      "widthTiles": 8,
+      "heightTiles": 9,
+      "lowerOnlyCells": 22,
+      "upperOnlyCells": 21,
+      "dualLayerCells": 22,
+      "fallbackCompositeCells": 1,
+      "pixelDiffVsFlat": 0,
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "cavityPart": "cavity_arch_2x2",
+          "doorStrip": "door_arch_iron_strip",
+          "doorClosedPart": "door_arch_iron_f0",
+          "frames": 4
+        }
+      ]
+    },
+    {
+      "id": "mc-house-03-bell-chapel",
+      "file": "house_03_bell_chapel.png",
+      "name": "전방돌출 석조 종탑 마을 예배당 (11×9 · +2칸 돌출)",
+      "archetype": "projecting_bell_chapel",
+      "mood": "chapel_sacred",
+      "widthTiles": 11,
+      "heightTiles": 9,
+      "lowerOnlyCells": 35,
+      "upperOnlyCells": 26,
+      "dualLayerCells": 17,
+      "fallbackCompositeCells": 6,
+      "pixelDiffVsFlat": 0,
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 2,
+          "h": 2,
+          "cavityPart": "cavity_arch_2x2",
+          "doorStrip": "door_arch_iron_strip",
+          "doorClosedPart": "door_arch_iron_f0",
+          "frames": 4
+        }
+      ]
+    },
+    {
+      "id": "mc-house-04-mossy-ruin",
+      "file": "house_04_mossy_ruin.png",
+      "name": "덩굴 우거진 버려진 석조·회반죽 폐가 (8×9)",
+      "archetype": "mossy_ruin",
+      "mood": "abandoned_overgrown",
+      "widthTiles": 8,
+      "heightTiles": 9,
+      "lowerOnlyCells": 22,
+      "upperOnlyCells": 21,
+      "dualLayerCells": 22,
+      "fallbackCompositeCells": 1,
+      "pixelDiffVsFlat": 0,
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "cavityPart": "cavity_arch_2x2",
+          "doorStrip": "door_arch_iron_strip",
+          "doorClosedPart": "door_arch_weathered_f0",
+          "frames": 4
+        }
+      ]
+    }
+  ]
+}

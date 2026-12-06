@@ -1,0 +1,108 @@
+{
+  "slug": "01_thatch_gable",
+  "title": "황금 초가 · 세로 박공 & 외벽 계단",
+  "partsCount": 19,
+  "unique2LayerTiles": 138,
+  "pvErrors": 0,
+  "avErrors": 0,
+  "overlapErrors": 0,
+  "maxInteriorDark0Ratio": 0.0,
+  "houses": [
+    {
+      "id": "house_01_narrow_thatch",
+      "name": "황금 초가 세로 박공 좁은 2층집 (6w)",
+      "archetype": "narrow_front_thatch_gable",
+      "file": "house_01_narrow_thatch.png",
+      "widthTiles": 6,
+      "heightTiles": 11,
+      "buildingPixelSize": [
+        96,
+        176
+      ],
+      "scenePixelSize": [
+        128,
+        216
+      ],
+      "lowerOnlyCells": 26,
+      "upperOnlyCells": 20,
+      "dualLayerCells": 20,
+      "pixelDiffVsFlat": 0,
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 9,
+          "w": 2,
+          "h": 2,
+          "cavityPart": "cavity_arch_2x2",
+          "doorStrip": "door_arch_iron_strip",
+          "doorClosedPart": "door_arch_iron_f0",
+          "frames": 4
+        }
+      ]
+    },
+    {
+      "id": "house_02_thatch_ext_stairs",
+      "name": "외벽 나무 계단·다락창 황금 초가집 (10w)",
+      "archetype": "thatch_ext_stair_cottage",
+      "file": "house_02_thatch_ext_stairs.png",
+      "widthTiles": 10,
+      "heightTiles": 9,
+      "buildingPixelSize": [
+        160,
+        144
+      ],
+      "scenePixelSize": [
+        192,
+        184
+      ],
+      "lowerOnlyCells": 24,
+      "upperOnlyCells": 28,
+      "dualLayerCells": 24,
+      "pixelDiffVsFlat": 0,
+      "doorEvents": [
+        {
+          "x": 7,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "cavityPart": "cavity_double_2x2",
+          "doorStrip": "door_tavern_double_strip",
+          "doorClosedPart": "door_tavern_double_f0",
+          "frames": 4
+        }
+      ]
+    },
+    {
+      "id": "house_03_thatch_farmstead",
+      "name": "오크통·장작 벽감 황금 초가 농가 (10w 1층)",
+      "archetype": "thatch_barrel_farmstead",
+      "file": "house_03_thatch_farmstead.png",
+      "widthTiles": 10,
+      "heightTiles": 6,
+      "buildingPixelSize": [
+        160,
+        96
+      ],
+      "scenePixelSize": [
+        192,
+        136
+      ],
+      "lowerOnlyCells": 26,
+      "upperOnlyCells": 18,
+      "dualLayerCells": 8,
+      "pixelDiffVsFlat": 0,
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 4,
+          "w": 2,
+          "h": 2,
+          "cavityPart": "cavity_arch_2x2",
+          "doorStrip": "door_arch_iron_strip",
+          "doorClosedPart": "door_arch_iron_f0",
+          "frames": 4
+        }
+      ]
+    }
+  ]
+}

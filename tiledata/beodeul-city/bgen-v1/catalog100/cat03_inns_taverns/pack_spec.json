@@ -1,0 +1,2862 @@
+{
+  "schema": "oprn-modular-catalog100-pack/1",
+  "packSlug": "cat03_inns_taverns",
+  "title": "여관·주점·숙박 10종",
+  "newPartsCount": 15,
+  "typesCount": 10,
+  "unique2LayerTiles": 610,
+  "pvErrors": 0,
+  "overlapErrors": 0,
+  "buildings": [
+    {
+      "id": "c03_storybook_country_inn",
+      "name": "동화풍 대형 앞박공 여관",
+      "enName": "Storybook Country Inn",
+      "description": "풍향계와 벽난로 굴뚝이 솟은 넓은 6칸 햇살 앞박공 본관 양옆으로 다락창·사다리 날개채와 야외 맥주 테이블이 펼쳐진 동화풍 전원 대여관.",
+      "cat": "town",
+      "interior": [
+        "tavern"
+      ],
+      "tags": [
+        "building-gen",
+        "cat03_inns_taverns",
+        "여관",
+        "주점",
+        "선술집",
+        "숙소",
+        "호텔",
+        "tavern",
+        "inn",
+        "pub",
+        "lodging",
+        "전원여관",
+        "앞박공",
+        "풍향계",
+        "country-inn",
+        "storybook",
+        "weathervane"
+      ],
+      "width": 16,
+      "height": 9,
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 16,
+          "left": "ci_roof_hip_l",
+          "mids": [
+            "ci_roof_hip_mA",
+            "ci_roof_hip_mB",
+            "ci_roof_hip_mA",
+            "ci_roof_hip_mB",
+            "ci_roof_hip_mA",
+            "ci_roof_hip_mB",
+            "ci_roof_hip_mA",
+            "ci_roof_hip_mB",
+            "ci_roof_hip_mA",
+            "ci_roof_hip_mB",
+            "ci_roof_hip_mA",
+            "ci_roof_hip_mB"
+          ],
+          "right": "ci_roof_hip_r"
+        },
+        {
+          "part": "ci_dormer_terracotta_2x2",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "ci_dormer_terracotta_2x2",
+          "x": 12,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "ci_wall_plaster2f_l",
+          "mids": [
+            "ci_wall_plaster2f_mA",
+            "ci_wall_plaster2f_mB",
+            "ci_wall_plaster2f_mA",
+            "ci_wall_plaster2f_mB"
+          ],
+          "right": "ci_wall_plaster2f_mA"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "ci_wall_plaster1f_l",
+          "mids": [
+            "ci_wall_plaster1f_mA",
+            "ci_wall_plaster1f_mB",
+            "ci_wall_plaster1f_mA",
+            "ci_wall_plaster1f_mB"
+          ],
+          "right": "ci_wall_plaster1f_mA"
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "ci_win_green_flowerbox_2w",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "ci_win_green_1w",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "c03_win_warm_hearth_2w",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "c03_sign_inn_bed_1x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "c03_addon_tavern_table_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 4,
+          "w": 6,
+          "left": "ci_wall_plaster2f_mA",
+          "mids": [
+            "ci_wall_plaster2f_mB",
+            "ci_wall_plaster2f_mB",
+            "ci_wall_plaster2f_mA",
+            "ci_wall_plaster2f_mB"
+          ],
+          "right": "ci_wall_plaster2f_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 6,
+          "w": 6,
+          "left": "ci_wall_plaster1f_mA",
+          "mids": [
+            "ci_wall_plaster1f_mB",
+            "ci_wall_plaster1f_mA",
+            "ci_wall_plaster1f_mB",
+            "ci_wall_plaster1f_mA"
+          ],
+          "right": "ci_wall_plaster1f_r"
+        },
+        {
+          "part": "ci_win_green_1w",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "ci_addon_roof_ladder_1x4",
+          "x": 12,
+          "y": 4
+        },
+        {
+          "part": "ci_win_green_shutter_2w",
+          "x": 13,
+          "y": 4
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 13,
+          "y": 6
+        },
+        {
+          "part": "cavity_single_1x2",
+          "x": 14,
+          "y": 6
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "part": "c03_addon_keg_rack_2x1",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "ci_chimney_hearth_2x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "ci_gable_valley_6w",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "ci_crown_weathervane_2x2",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "ci_gable_front_6w",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 6,
+          "left": "ci_wall_plaster2f_l",
+          "mids": [
+            "ci_wall_plaster2f_mA",
+            "ci_wall_plaster2f_mB",
+            "ci_wall_plaster2f_mA",
+            "ci_wall_plaster2f_mB"
+          ],
+          "right": "ci_wall_plaster2f_r"
+        },
+        {
+          "part": "ci_win_green_flowerbox_2w",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "ci_win_green_flowerbox_2w",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "ci_win_green_flowerbox_2w",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 6,
+          "left": "ci_wall_plaster1f_l",
+          "mids": [
+            "ci_wall_plaster1f_mA",
+            "ci_wall_plaster1f_mB",
+            "ci_wall_plaster1f_mA",
+            "ci_wall_plaster1f_mB"
+          ],
+          "right": "ci_wall_plaster1f_r"
+        },
+        {
+          "part": "ci_win_green_1w",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "ci_addon_twin_lamp_1w",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cavity_double_2x2",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "c03_sign_mug_1x1",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "c03_addon_lantern_post_1x2",
+          "x": 10,
+          "y": 7
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 7,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "cavity": "cavity_double_2x2",
+          "doorClosed": "door_tavern_double_f0",
+          "doorStrip": "door_tavern_double_strip"
+        },
+        {
+          "x": 14,
+          "y": 6,
+          "w": 1,
+          "h": 2,
+          "cavity": "cavity_single_1x2",
+          "doorClosed": "door_oak_single_f0",
+          "doorStrip": "door_oak_single_strip"
+        }
+      ],
+      "tier": "large",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 7,
+          "dy": 8,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        },
+        {
+          "id": "door_2",
+          "kind": "entrance",
+          "dx": 14,
+          "dy": 7,
+          "w": 1,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 8,
+          "dy": 9
+        },
+        {
+          "dx": 14,
+          "dy": 8
+        }
+      ],
+      "dualCells": 63,
+      "pixelDiff": 0,
+      "preview": "previews/t01_c03_storybook_country_inn.png"
+    },
+    {
+      "id": "c03_brick_awning_inn",
+      "name": "적벽돌 차양 2층 여관",
+      "enName": "Brick Stepped-Gable Awning Inn",
+      "description": "플랑드르풍 계단박공 적벽돌 2층 돌출창 아래 줄무늬 상점 차양과 양개 주점문·메뉴 칠판을 갖춘 도심 상인 거리 여관.",
+      "cat": "town",
+      "interior": [
+        "tavern"
+      ],
+      "tags": [
+        "building-gen",
+        "cat03_inns_taverns",
+        "여관",
+        "주점",
+        "선술집",
+        "숙소",
+        "호텔",
+        "tavern",
+        "inn",
+        "pub",
+        "lodging",
+        "적벽돌",
+        "계단박공",
+        "차양",
+        "brick-inn",
+        "stepped-gable",
+        "awning"
+      ],
+      "width": 8,
+      "height": 8,
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "bg_roof_l",
+          "mids": [
+            "bg_roof_mA",
+            "bg_roof_mB",
+            "bg_roof_mB",
+            "bg_roof_mA"
+          ],
+          "right": "bg_roof_r"
+        },
+        {
+          "part": "bg_stepped_gable_4w",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "bg_wall_brick2f_l",
+          "mids": [
+            "bg_wall_brick2f_mA",
+            "bg_wall_brick2f_mB",
+            "bg_wall_brick2f_mB",
+            "bg_wall_brick2f_mA"
+          ],
+          "right": "bg_wall_brick2f_r"
+        },
+        {
+          "part": "tc_win_oriel_bay_2w",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "bg_win_arch_lit_2w",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "tc_win_oriel_bay_2w",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "bg_band_l",
+          "mids": [
+            "bg_band_m"
+          ],
+          "right": "bg_band_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "bg_wall_slate1f_l",
+          "mids": [
+            "bg_wall_slate1f_mA",
+            "bg_wall_slate1f_mB",
+            "bg_wall_slate1f_mB",
+            "bg_wall_slate1f_mA"
+          ],
+          "right": "bg_wall_slate1f_r"
+        },
+        {
+          "part": "tc_win_shop_awning_2w",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cavity_double_2x2",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "tc_win_shop_awning_2w",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "c03_sign_inn_bed_1x1",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "c03_sign_mug_1x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "c03_addon_menu_board_1x1",
+          "x": 0,
+          "y": 7
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 6,
+          "w": 2,
+          "h": 2,
+          "cavity": "cavity_double_2x2",
+          "doorClosed": "door_tavern_double_f0",
+          "doorStrip": "door_tavern_double_strip"
+        }
+      ],
+      "tier": "medium",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 3,
+          "dy": 7,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 4,
+          "dy": 8
+        }
+      ],
+      "dualCells": 28,
+      "pixelDiff": 0,
+      "preview": "previews/t02_c03_brick_awning_inn.png"
+    },
+    {
+      "id": "c03_sailor_porch_hostel",
+      "name": "선원 포치 하숙집",
+      "enName": "Sailor's Porch Harbour Hostel",
+      "description": "바닷바람에 풍화된 비늘판자 2층과 조약돌 1층 앞으로 목조 포치 지붕과 연철 가로등 기둥이 선원들을 맞이하는 부두 하숙집.",
+      "cat": "town",
+      "interior": [
+        "tavern"
+      ],
+      "tags": [
+        "building-gen",
+        "cat03_inns_taverns",
+        "여관",
+        "주점",
+        "선술집",
+        "숙소",
+        "호텔",
+        "tavern",
+        "inn",
+        "pub",
+        "lodging",
+        "하숙집",
+        "선원여관",
+        "포치",
+        "항구숙소",
+        "hostel",
+        "boarding-house",
+        "sailor",
+        "porch"
+      ],
+      "width": 10,
+      "height": 9,
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 6,
+          "y": 4,
+          "w": 4,
+          "left": "wt_roof_l",
+          "mids": [],
+          "right": "wt_roof_r"
+        },
+        {
+          "part": "wt_wall_cobble1f_mA",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "wt_wall_cobble1f_r",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "cavity_single_1x2",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "c03_addon_lantern_post_1x2",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "wt_chimney_stone_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "wt_roof_l",
+          "mids": [
+            "wt_roof_mA",
+            "wt_roof_mB",
+            "wt_roof_mA",
+            "wt_roof_mB"
+          ],
+          "right": "wt_roof_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "wt_wall_clap2f_l",
+          "mids": [
+            "wt_wall_clap2f_mA",
+            "wt_wall_clap2f_mB"
+          ],
+          "right": "wt_wall_clap2f_r"
+        },
+        {
+          "part": "wt_win_net_shutter_2w",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "tc_win_ajar_laundry_2w",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "wt_win_timber_lit_2w",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "wt_band_l",
+          "mids": [
+            "wt_band_m"
+          ],
+          "right": "wt_band_m"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "wt_wall_cobble1f_l",
+          "mids": [
+            "wt_wall_cobble1f_mA",
+            "wt_wall_cobble1f_mB"
+          ],
+          "right": "wt_wall_cobble1f_mB"
+        },
+        {
+          "part": "wt_win_porthole_1w",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cavity_double_2x2",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "wt_porch_roof_4w",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "wt_win_porthole_1w",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "c03_sign_inn_bed_1x1",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "c03_sign_mug_1x1",
+          "x": 7,
+          "y": 7
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "cavity": "cavity_double_2x2",
+          "doorClosed": "door_tavern_double_f0",
+          "doorStrip": "door_tavern_double_strip"
+        },
+        {
+          "x": 8,
+          "y": 7,
+          "w": 1,
+          "h": 2,
+          "cavity": "cavity_single_1x2",
+          "doorClosed": "door_oak_single_f0",
+          "doorStrip": "door_oak_single_strip"
+        }
+      ],
+      "tier": "medium",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 3,
+          "dy": 8,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        },
+        {
+          "id": "door_2",
+          "kind": "entrance",
+          "dx": 8,
+          "dy": 8,
+          "w": 1,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 4,
+          "dy": 9
+        },
+        {
+          "dx": 8,
+          "dy": 9
+        }
+      ],
+      "dualCells": 28,
+      "pixelDiff": 0,
+      "preview": "previews/t03_c03_sailor_porch_hostel.png"
+    },
+    {
+      "id": "c03_coaching_courtyard_inn",
+      "name": "U자 중정 마차 여관",
+      "enName": "Grand U-Courtyard Coaching Inn",
+      "description": "쌍둥이 박공 익랑이 감싸는 넓은 포석 U자 중정 안에 돌출 마차 캐노피 대문과 오크 맥주통 선반·야외 주점석을 갖춘 가도 역참 대여관.",
+      "cat": "town",
+      "interior": [
+        "tavern"
+      ],
+      "tags": [
+        "building-gen",
+        "cat03_inns_taverns",
+        "여관",
+        "주점",
+        "선술집",
+        "숙소",
+        "호텔",
+        "tavern",
+        "inn",
+        "pub",
+        "lodging",
+        "마차여관",
+        "역참",
+        "중정여관",
+        "오크통",
+        "coaching-inn",
+        "courtyard",
+        "carriage-inn"
+      ],
+      "width": 16,
+      "height": 12,
+      "stamps": [
+        {
+          "part": "tc_addon_chimney_pair",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "tc_addon_chimney_pair",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 16,
+          "left": "tc_roof_hip_l",
+          "mids": [
+            "tc_roof_hip_mA",
+            "tc_roof_hip_mB"
+          ],
+          "right": "tc_roof_hip_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 16,
+          "left": "tc_wall_timber2f_l",
+          "mids": [
+            "tc_wall_timber2f_mA",
+            "tc_wall_timber2f_mB"
+          ],
+          "right": "tc_wall_timber2f_r"
+        },
+        {
+          "part": "tc_win_flowerbox_lit_2w",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "c03_win_warm_hearth_2w",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "tc_win_flowerbox_lit_2w",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 6,
+          "w": 16,
+          "left": "tc_band_oak_l",
+          "mids": [
+            "tc_band_oak_m"
+          ],
+          "right": "tc_band_oak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 16,
+          "left": "tc_wall_stone1f_l",
+          "mids": [
+            "tc_wall_stone1f_mA",
+            "tc_wall_stone1f_mB"
+          ],
+          "right": "tc_wall_stone1f_r"
+        },
+        {
+          "part": "tc_win_amber_lit",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "tc_win_amber_lit",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 11,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 6,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 7,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 8,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 9,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 10,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 11,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 4,
+          "y": 11
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 5,
+          "y": 11
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 6,
+          "y": 11
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 7,
+          "y": 11
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 8,
+          "y": 11
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 9,
+          "y": 11
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 10,
+          "y": 11
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 11,
+          "y": 11
+        },
+        {
+          "part": "tc_portal_carriage_canopy",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "c03_addon_keg_rack_2x1",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "c03_addon_keg_rack_2x1",
+          "x": 10,
+          "y": 11
+        },
+        {
+          "part": "c03_addon_tavern_table_2x1",
+          "x": 5,
+          "y": 11
+        },
+        {
+          "part": "c03_addon_lantern_post_1x2",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "macro": "gable_wing",
+          "x": 0,
+          "y": 2,
+          "valley": "tc_gable_valley_4w",
+          "slope": "tc_gable_slope_4w",
+          "slopeRows": 1,
+          "front": "tc_gable_front_4w"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "tc_wall_timber2f_l",
+          "mids": [
+            "tc_wall_timber2f_mA",
+            "tc_wall_timber2f_mB"
+          ],
+          "right": "tc_wall_timber2f_r"
+        },
+        {
+          "part": "tc_win_twin_post_lit_2w",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
+          "left": "tc_band_oak_l",
+          "mids": [
+            "tc_band_oak_m"
+          ],
+          "right": "tc_band_oak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 4,
+          "left": "tc_wall_stone1f_l",
+          "mids": [
+            "tc_wall_stone1f_mA",
+            "tc_wall_stone1f_mB"
+          ],
+          "right": "tc_wall_stone1f_r"
+        },
+        {
+          "part": "cavity_double_2x2",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "c03_sign_inn_bed_1x1",
+          "x": 3,
+          "y": 10
+        },
+        {
+          "macro": "gable_wing",
+          "x": 12,
+          "y": 2,
+          "valley": "tc_gable_valley_4w",
+          "slope": "tc_gable_slope_4w",
+          "slopeRows": 1,
+          "front": "tc_gable_front_4w"
+        },
+        {
+          "macro": "wall_span",
+          "x": 12,
+          "y": 7,
+          "w": 4,
+          "left": "tc_wall_timber2f_l",
+          "mids": [
+            "tc_wall_timber2f_mB",
+            "tc_wall_timber2f_mA"
+          ],
+          "right": "tc_wall_timber2f_r"
+        },
+        {
+          "part": "tc_win_twin_post_lit_2w",
+          "x": 13,
+          "y": 7
+        },
+        {
+          "macro": "band_span",
+          "x": 12,
+          "y": 9,
+          "w": 4,
+          "left": "tc_band_oak_l",
+          "mids": [
+            "tc_band_oak_m"
+          ],
+          "right": "tc_band_oak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 12,
+          "y": 10,
+          "w": 4,
+          "left": "tc_wall_stone1f_l",
+          "mids": [
+            "tc_wall_stone1f_mB",
+            "tc_wall_stone1f_mA"
+          ],
+          "right": "tc_wall_stone1f_r"
+        },
+        {
+          "part": "tc_win_leaded_tavern_2w",
+          "x": 13,
+          "y": 10
+        },
+        {
+          "part": "c03_sign_mug_1x1",
+          "x": 12,
+          "y": 10
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 10,
+          "w": 2,
+          "h": 2,
+          "cavity": "cavity_double_2x2",
+          "doorClosed": "door_tavern_double_f0",
+          "doorStrip": "door_tavern_double_strip"
+        }
+      ],
+      "tier": "xlarge",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 1,
+          "dy": 11,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 2,
+          "dy": 12
+        }
+      ],
+      "dualCells": 65,
+      "pixelDiff": 0,
+      "preview": "previews/t04_c03_coaching_courtyard_inn.png"
+    },
+    {
+      "id": "c03_alley_alehouse",
+      "name": "납유리창 골목 선술집",
+      "enName": "Leaded-Window Alley Alehouse",
+      "description": "호박빛 다이아몬드 납유리창과 거품 맥주잔 간판 아래 오크통 생맥주 야외 테이블이 놓인 아늑한 뒷골목 선술집.",
+      "cat": "town",
+      "interior": [
+        "tavern"
+      ],
+      "tags": [
+        "building-gen",
+        "cat03_inns_taverns",
+        "여관",
+        "주점",
+        "선술집",
+        "숙소",
+        "호텔",
+        "tavern",
+        "inn",
+        "pub",
+        "lodging",
+        "골목술집",
+        "맥주집",
+        "납유리창",
+        "alehouse",
+        "alley-pub",
+        "taproom"
+      ],
+      "width": 6,
+      "height": 6,
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "mc_roof_l",
+          "mids": [
+            "mc_roof_mA",
+            "mc_roof_mB"
+          ],
+          "right": "mc_roof_r"
+        },
+        {
+          "part": "mc_chimney_1x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "ci_dormer_terracotta_1w",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "mc_wall_field1f_l",
+          "mids": [
+            "mc_wall_field1f_mA",
+            "mc_wall_field1f_mB",
+            "mc_wall_field1f_mA",
+            "mc_wall_field1f_mB"
+          ],
+          "right": "mc_wall_field1f_r"
+        },
+        {
+          "part": "nr_hood_wood_2w",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "tc_win_leaded_tavern_2w",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cavity_double_2x2",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "c03_sign_mug_1x1",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "c03_addon_menu_board_1x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "c03_addon_tavern_table_2x1",
+          "x": 1,
+          "y": 5
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 3,
+          "w": 2,
+          "h": 2,
+          "cavity": "cavity_double_2x2",
+          "doorClosed": "door_tavern_double_f0",
+          "doorStrip": "door_tavern_double_strip"
+        }
+      ],
+      "tier": "small",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 3,
+          "dy": 4,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 4,
+          "dy": 5
+        }
+      ],
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "preview": "previews/t05_c03_alley_alehouse.png"
+    },
+    {
+      "id": "c03_rooftop_beer_garden",
+      "name": "옥상 테라스 루프탑 주점",
+      "enName": "Rooftop Terrace Beer Garden",
+      "description": "석조 난간으로 둘러싸인 2층 조약돌 옥상 테라스에 야외 맥주 테이블과 오크통이 펼쳐지고 포도주·맥주 간판이 내걸린 루프탑 와인·비어가든 주점.",
+      "cat": "town",
+      "interior": [
+        "tavern"
+      ],
+      "tags": [
+        "building-gen",
+        "cat03_inns_taverns",
+        "여관",
+        "주점",
+        "선술집",
+        "숙소",
+        "호텔",
+        "tavern",
+        "inn",
+        "pub",
+        "lodging",
+        "루프탑",
+        "옥상주점",
+        "비어가든",
+        "와인바",
+        "beer-garden",
+        "rooftop-tavern",
+        "wine-tavern"
+      ],
+      "width": 12,
+      "height": 9,
+      "stamps": [
+        {
+          "part": "rd_deck_west_hip_1x5",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_nw_1x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_ne_1x1",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "rd_cobble_deck_mB",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "rd_cobble_deck_mC",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "rd_cobble_deck_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "rd_cobble_deck_mD",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "rd_cobble_deck_mB",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "rd_cobble_deck_mC",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "rd_cobble_deck_mD",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "rd_cobble_deck_mB",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "rd_cobble_deck_mC",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "rd_cobble_deck_mA",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "rd_cobble_deck_mD",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "rd_cobble_deck_mB",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "rd_cobble_deck_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "rd_cobble_deck_mD",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "rd_cobble_deck_mB",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "rd_cobble_deck_mC",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "rd_cobble_deck_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "rd_cobble_deck_mD",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "rd_parapet_west_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_west_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_east_1x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_east_1x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_sw_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "rd_parapet_south_se_1x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "c03_addon_tavern_table_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "c03_addon_tavern_table_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "c03_addon_keg_rack_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "c03_addon_menu_board_1x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "rd_skirt_eave_mA",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "rd_skirt_eave_mB",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "rd_skirt_eave_mA",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "rd_skirt_eave_mB",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "rd_skirt_eave_mA",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "rd_skirt_eave_mB",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "rd_skirt_eave_r",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "rd_gable_cap_4x2",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "rd_penthouse_back_l_1x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "rd_penthouse_back_r_1x1",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "tc_gable_front_4w",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "rd_penthouse_wall_4x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "rd_wing_east_hip_1x4",
+          "x": 11,
+          "y": 2
+        },
+        {
+          "part": "rd_l_valley_step_1x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "rd_skirt_eave_mA",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "rd_skirt_eave_mB",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "rd_skirt_eave_mA",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "tc_wall_stone1f_l",
+          "mids": [
+            "tc_wall_stone1f_mA",
+            "tc_wall_stone1f_mB"
+          ],
+          "right": "tc_wall_stone1f_r"
+        },
+        {
+          "part": "c03_addon_lantern_post_1x2",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "tc_win_leaded_tavern_2w",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "c03_sign_wine_cask_1x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cavity_double_2x2",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "c03_sign_mug_1x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "c03_addon_menu_board_1x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 4,
+          "left": "tc_wall_stone1f_mA",
+          "mids": [
+            "tc_wall_stone1f_mB",
+            "tc_wall_stone1f_mA"
+          ],
+          "right": "tc_wall_stone1f_r"
+        },
+        {
+          "part": "rd_ao_seam_right_1x2",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "c03_win_warm_hearth_2w",
+          "x": 9,
+          "y": 6
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "cavity": "cavity_double_2x2",
+          "doorClosed": "door_tavern_double_f0",
+          "doorStrip": "door_tavern_double_strip"
+        }
+      ],
+      "tier": "large",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 4,
+          "dy": 8,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 5,
+          "dy": 9
+        }
+      ],
+      "dualCells": 35,
+      "pixelDiff": 0,
+      "preview": "previews/t06_c03_rooftop_beer_garden.png"
+    },
+    {
+      "id": "c03_riverside_twin_gable_inn",
+      "name": "쌍박공 강변 여관",
+      "enName": "Riverside Twin-Gable Inn",
+      "description": "담쟁이 낀 석축과 하프팀버 쌍둥이 수직박공 양익 사이 아늑한 강변 전정에 황금빛 벽난로 불빛 창문이 빛나는 수변 여관.",
+      "cat": "town",
+      "interior": [
+        "tavern"
+      ],
+      "tags": [
+        "building-gen",
+        "cat03_inns_taverns",
+        "여관",
+        "주점",
+        "선술집",
+        "숙소",
+        "호텔",
+        "tavern",
+        "inn",
+        "pub",
+        "lodging",
+        "강변여관",
+        "쌍박공",
+        "수변숙소",
+        "riverside-inn",
+        "twin-gable",
+        "waterfront-inn"
+      ],
+      "width": 12,
+      "height": 10,
+      "stamps": [
+        {
+          "part": "tc_addon_chimney_pair",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "tc_roof_hip_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "tc_roof_hip_mB",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "tc_roof_hip_mA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "tc_roof_hip_mA",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "tc_roof_hip_mB",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "tc_roof_hip_mA",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "tg_courtyard_roof_shadow_l_2x3",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "tg_courtyard_roof_shadow_l_2x3",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "tg_band_stone_shaded_m",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "tg_band_stone_m",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "tg_band_stone_m",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "tg_band_stone_m",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "tg_band_stone_m",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "tg_band_stone_shaded_m",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "tg_wall_stone1f_shaded_m",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "tc_wall_stone1f_mB",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "tc_wall_stone1f_mA",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "tc_wall_stone1f_mA",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "tc_wall_stone1f_mB",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "tg_wall_stone1f_shaded_m",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "tg_courtyard_wall_shadow_l_1x3",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "c03_sign_inn_bed_1x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cavity_double_2x2",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "c03_addon_lantern_post_1x2",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "tg_gable4_north_cap_4x2",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "tc_gable_slope_4w",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "tc_gable_front_4w",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "tc_wall_timber2f_l",
+          "mids": [
+            "tc_wall_timber2f_mA",
+            "tc_wall_timber2f_mB"
+          ],
+          "right": "tc_wall_timber2f_r"
+        },
+        {
+          "part": "c03_win_warm_hearth_2w",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "tc_band_oak_l",
+          "mids": [
+            "tc_band_oak_m"
+          ],
+          "right": "tc_band_oak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "tc_wall_stone1f_l",
+          "mids": [
+            "tc_wall_stone1f_mA",
+            "tc_wall_stone1f_mB"
+          ],
+          "right": "tc_wall_stone1f_r"
+        },
+        {
+          "part": "mc_addon_ivy_wall_1x2",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "c03_win_warm_hearth_2w",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "tg_gable4_north_cap_4x2",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "tc_gable_slope_4w",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "tc_gable_front_4w",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 4,
+          "left": "tc_wall_timber2f_l",
+          "mids": [
+            "tc_wall_timber2f_mB",
+            "tc_wall_timber2f_mA"
+          ],
+          "right": "tc_wall_timber2f_r"
+        },
+        {
+          "part": "c03_win_warm_hearth_2w",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "macro": "band_span",
+          "x": 8,
+          "y": 7,
+          "w": 4,
+          "left": "tc_band_oak_l",
+          "mids": [
+            "tc_band_oak_m"
+          ],
+          "right": "tc_band_oak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
+          "w": 4,
+          "left": "tc_wall_stone1f_l",
+          "mids": [
+            "tc_wall_stone1f_mB",
+            "tc_wall_stone1f_mA"
+          ],
+          "right": "tc_wall_stone1f_r"
+        },
+        {
+          "part": "tc_win_flowerbox_lit_2w",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "mc_addon_ivy_wall_1x2",
+          "x": 11,
+          "y": 8
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "cavity": "cavity_double_2x2",
+          "doorClosed": "door_tavern_double_f0",
+          "doorStrip": "door_tavern_double_strip"
+        }
+      ],
+      "tier": "large",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 5,
+          "dy": 8,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 6,
+          "dy": 9
+        }
+      ],
+      "dualCells": 39,
+      "pixelDiff": 0,
+      "preview": "previews/t07_c03_riverside_twin_gable_inn.png"
+    },
+    {
+      "id": "c03_hunters_timber_lodge",
+      "name": "통나무 사냥꾼 산장 여관",
+      "enName": "Hunter's Thatch & Timber Lodge",
+      "description": "두터운 황금 초가지붕과 연기 피어오르는 화덕 굴뚝 아래 장작더미·오크통 벽감과 따뜻한 난로 창문이 반기는 숲속 사냥꾼 산장 여관.",
+      "cat": "town",
+      "interior": [
+        "tavern"
+      ],
+      "tags": [
+        "building-gen",
+        "cat03_inns_taverns",
+        "여관",
+        "주점",
+        "선술집",
+        "숙소",
+        "호텔",
+        "tavern",
+        "inn",
+        "pub",
+        "lodging",
+        "산장",
+        "사냥꾼여관",
+        "통나무집",
+        "초가여관",
+        "lodge",
+        "hunting-lodge",
+        "cabin-inn"
+      ],
+      "width": 10,
+      "height": 7,
+      "stamps": [
+        {
+          "part": "ci_chimney_hearth_2x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 10,
+          "left": "tg_roof_l",
+          "mids": [
+            "tg_roof_mA",
+            "tg_roof_mB",
+            "tg_roof_mA",
+            "tg_roof_mB",
+            "tg_roof_mA",
+            "tg_roof_mB"
+          ],
+          "right": "tg_roof_r"
+        },
+        {
+          "part": "tg_dormer_thatch_2w",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "wt_band_l",
+          "mids": [
+            "wt_band_m"
+          ],
+          "right": "wt_band_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "tg_wall_farm1f_l",
+          "mids": [
+            "tg_wall_farm1f_mA",
+            "tg_wall_farm1f_mB",
+            "tg_wall_farm1f_mA",
+            "tg_wall_farm1f_mA",
+            "tg_wall_farm1f_mB",
+            "tg_wall_farm1f_mA",
+            "tg_wall_farm1f_mB",
+            "tg_wall_farm1f_mA"
+          ],
+          "right": "tg_wall_farm1f_r"
+        },
+        {
+          "part": "c03_sign_mug_1x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "c03_win_warm_hearth_2w",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cavity_double_2x2",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "tg_entry_hood_4x3",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "tg_alcove_barrel_3x2",
+          "x": 7,
+          "y": 5
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 5,
+          "w": 2,
+          "h": 2,
+          "cavity": "cavity_double_2x2",
+          "doorClosed": "door_tavern_double_f0",
+          "doorStrip": "door_tavern_double_strip"
+        }
+      ],
+      "tier": "medium",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 4,
+          "dy": 6,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 5,
+          "dy": 7
+        }
+      ],
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "preview": "previews/t08_c03_hunters_timber_lodge.png"
+    },
+    {
+      "id": "c03_noble_boutique_hotel",
+      "name": "귀족 부티크 호텔",
+      "enName": "Royal Marble Boutique Hotel",
+      "description": "망사르드 지붕 위 왕실 돔과 백대리석 고전 페디먼트 현관, 연철 줄리에트 발코니 객실창을 갖춘 상류층 귀족 부티크 호텔.",
+      "cat": "town",
+      "interior": [
+        "tavern"
+      ],
+      "tags": [
+        "building-gen",
+        "cat03_inns_taverns",
+        "여관",
+        "주점",
+        "선술집",
+        "숙소",
+        "호텔",
+        "tavern",
+        "inn",
+        "pub",
+        "lodging",
+        "부티크호텔",
+        "귀족호텔",
+        "대리석호텔",
+        "영빈관",
+        "hotel",
+        "boutique-hotel",
+        "grand-hotel",
+        "noble-inn"
+      ],
+      "width": 12,
+      "height": 10,
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "left": "rm_roof_l",
+          "mids": [
+            "rm_roof_mA",
+            "rm_roof_mB",
+            "rm_roof_mA",
+            "rm_roof_mA",
+            "rm_roof_mA",
+            "rm_roof_mA",
+            "rm_roof_mB",
+            "rm_roof_mA"
+          ],
+          "right": "rm_roof_r"
+        },
+        {
+          "part": "sl_crown_royal_dome",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "rm_wall_marble2f_l",
+          "mids": [
+            "rm_wall_marble2f_mA",
+            "rm_wall_marble2f_mB"
+          ],
+          "right": "rm_wall_marble2f_r"
+        },
+        {
+          "part": "rm_win_juliette_lit_2w",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "rm_win_juliette_lit_2w",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "rm_band_l",
+          "mids": [
+            "rm_band_m"
+          ],
+          "right": "rm_band_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "left": "rm_wall_rustic1f_l",
+          "mids": [
+            "rm_wall_rustic1f_mA",
+            "rm_wall_rustic1f_mB"
+          ],
+          "right": "rm_wall_rustic1f_r"
+        },
+        {
+          "part": "sl_win_ashlar_lit_2w",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sl_win_ashlar_lit_2w",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "c03_addon_tavern_table_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "c03_addon_tavern_table_2x1",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "c03_addon_lantern_post_1x2",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "c03_addon_lantern_post_1x2",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "rm_pediment_4w",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 4,
+          "left": "rm_wall_marble2f_l",
+          "mids": [
+            "rm_wall_marble2f_mA"
+          ],
+          "right": "rm_wall_marble2f_r"
+        },
+        {
+          "part": "rm_win_juliette_lit_2w",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "macro": "band_span",
+          "x": 4,
+          "y": 7,
+          "w": 4,
+          "left": "rm_band_l",
+          "mids": [
+            "rm_band_m"
+          ],
+          "right": "rm_band_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 4,
+          "left": "rm_wall_rustic1f_l",
+          "mids": [
+            "rm_wall_rustic1f_mA"
+          ],
+          "right": "rm_wall_rustic1f_r"
+        },
+        {
+          "part": "c03_sign_wine_cask_1x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "rm_cavity_marble_2x2",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "c03_sign_inn_bed_1x1",
+          "x": 7,
+          "y": 8
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 8,
+          "w": 2,
+          "h": 2,
+          "cavity": "rm_cavity_marble_2x2",
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "large",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 5,
+          "dy": 9,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 6,
+          "dy": 10
+        }
+      ],
+      "dualCells": 50,
+      "pixelDiff": 0,
+      "preview": "previews/t09_c03_noble_boutique_hotel.png"
+    },
+    {
+      "id": "c03_balcony_grand_tavern",
+      "name": "2층 발코니 대여관",
+      "enName": "Twin-Balcony Grand Guild Tavern",
+      "description": "통일된 청슬레이트 지붕과 좌우 대칭 2층 참나무 발코니, 1층 석조 기단과 중앙 돌출 포치 입구, 전정 야외 맥주석을 갖춘 초대형 길드 대여관.",
+      "cat": "town",
+      "interior": [
+        "tavern"
+      ],
+      "tags": [
+        "building-gen",
+        "cat03_inns_taverns",
+        "여관",
+        "주점",
+        "선술집",
+        "숙소",
+        "호텔",
+        "tavern",
+        "inn",
+        "pub",
+        "lodging",
+        "대여관",
+        "발코니여관",
+        "길드주점",
+        "연회장",
+        "grand-tavern",
+        "balcony-inn",
+        "guild-tavern"
+      ],
+      "width": 16,
+      "height": 10,
+      "stamps": [
+        {
+          "part": "tc2_chimney_stone_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "tc2_chimney_stone_2x2",
+          "x": 13,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 16,
+          "left": "tc2_roof_main_l",
+          "mids": [
+            "tc2_roof_main_mA",
+            "tc2_roof_main_mB",
+            "tc2_roof_main_mA",
+            "tc2_roof_main_mB",
+            "tc2_roof_main_mA",
+            "tc2_roof_main_mB",
+            "tc2_roof_main_mA",
+            "tc2_roof_main_mB",
+            "tc2_roof_main_mA",
+            "tc2_roof_main_mB",
+            "tc2_roof_main_mA",
+            "tc2_roof_main_mB"
+          ],
+          "right": "tc2_roof_main_r"
+        },
+        {
+          "part": "c03_dormer_slate_oak_2x2",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "c03_dormer_slate_oak_2x2",
+          "x": 12,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "tc_wall_timber2f_l",
+          "mids": [
+            "tc_wall_timber2f_mA",
+            "tc_wall_timber2f_mB",
+            "tc_wall_timber2f_mA"
+          ],
+          "right": "tc_wall_timber2f_mB"
+        },
+        {
+          "part": "c03_win_warm_hearth_2w",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "tc_win_casement_lit_1w",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "tc_band_oak_l",
+          "mids": [
+            "tc_band_oak_m"
+          ],
+          "right": "tc_band_oak_m"
+        },
+        {
+          "part": "c03_balcony_oak_3x2",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "tc_wall_stone1f_l",
+          "mids": [
+            "tc_wall_stone1f_mA",
+            "tc_wall_stone1f_mB",
+            "tc_wall_stone1f_mA"
+          ],
+          "right": "tc_wall_stone1f_mB"
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "tc_win_leaded_tavern_2w",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "c03_sign_inn_bed_1x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "c03_addon_lantern_post_1x2",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "c03_addon_tavern_table_2x1",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 4,
+          "w": 5,
+          "left": "tc_wall_timber2f_mA",
+          "mids": [
+            "tc_wall_timber2f_mB",
+            "tc_wall_timber2f_mA",
+            "tc_wall_timber2f_mB"
+          ],
+          "right": "tc_wall_timber2f_r"
+        },
+        {
+          "part": "tc_win_casement_lit_1w",
+          "x": 12,
+          "y": 4
+        },
+        {
+          "part": "c03_win_warm_hearth_2w",
+          "x": 13,
+          "y": 4
+        },
+        {
+          "macro": "band_span",
+          "x": 11,
+          "y": 6,
+          "w": 5,
+          "left": "tc_band_oak_m",
+          "mids": [
+            "tc_band_oak_m"
+          ],
+          "right": "tc_band_oak_r"
+        },
+        {
+          "part": "c03_balcony_oak_3x2",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 7,
+          "w": 5,
+          "left": "tc_wall_stone1f_mA",
+          "mids": [
+            "tc_wall_stone1f_mB",
+            "tc_wall_stone1f_mA",
+            "tc_wall_stone1f_mB"
+          ],
+          "right": "tc_wall_stone1f_r"
+        },
+        {
+          "part": "c03_sign_wine_cask_1x1",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "tc_win_leaded_tavern_2w",
+          "x": 12,
+          "y": 7
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 15,
+          "y": 7
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 11,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 12,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 13,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 14,
+          "y": 9
+        },
+        {
+          "part": "c03_addon_keg_rack_2x1",
+          "x": 12,
+          "y": 9
+        },
+        {
+          "part": "c03_addon_lantern_post_1x2",
+          "x": 14,
+          "y": 8
+        },
+        {
+          "part": "c03_pavilion_seam_l_1x4",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "ci_crown_weathervane_2x2",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "c03_gable_slate_grand_6x4",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 6,
+          "left": "tc_wall_timber2f_l",
+          "mids": [
+            "tc_wall_timber2f_mA",
+            "tc_wall_timber2f_mB",
+            "tc_wall_timber2f_mA",
+            "tc_wall_timber2f_mB"
+          ],
+          "right": "tc_wall_timber2f_r"
+        },
+        {
+          "part": "tc2_banner_guild_1x2",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "c03_win_warm_hearth_2w",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "c03_win_warm_hearth_2w",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "c03_balcony_oak_4x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "tc2_banner_guild_1x2",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "macro": "band_span",
+          "x": 5,
+          "y": 7,
+          "w": 6,
+          "left": "tc_band_oak_l",
+          "mids": [
+            "tc_band_oak_m"
+          ],
+          "right": "tc_band_oak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 6,
+          "left": "tc_wall_stone1f_l",
+          "mids": [
+            "tc_wall_stone1f_mA",
+            "tc_wall_stone1f_mB",
+            "tc_wall_stone1f_mA",
+            "tc_wall_stone1f_mB"
+          ],
+          "right": "tc_wall_stone1f_r"
+        },
+        {
+          "part": "c03_ao_pavilion_r_2x5",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "c03_sign_mug_1x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "cavity_double_2x2",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "c03_porch_slate_4x3",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "c03_addon_menu_board_1x1",
+          "x": 10,
+          "y": 9
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 7,
+          "y": 8,
+          "w": 2,
+          "h": 2,
+          "cavity": "cavity_double_2x2",
+          "doorClosed": "door_tavern_double_f0",
+          "doorStrip": "door_tavern_double_strip"
+        }
+      ],
+      "tier": "xlarge",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 7,
+          "dy": 9,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 8,
+          "dy": 10
+        }
+      ],
+      "dualCells": 70,
+      "pixelDiff": 0,
+      "preview": "previews/t10_c03_balcony_grand_tavern.png"
+    }
+  ]
+}

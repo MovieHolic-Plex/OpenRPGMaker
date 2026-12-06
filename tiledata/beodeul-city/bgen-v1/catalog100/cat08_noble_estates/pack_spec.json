@@ -1,0 +1,3431 @@
+{
+  "schema": "oprn-modular-catalog100-pack/1",
+  "packSlug": "cat08_noble_estates",
+  "title": "귀족 저택·별장·대저택 10종",
+  "newPartsCount": 8,
+  "typesCount": 10,
+  "unique2LayerTiles": 494,
+  "pvErrors": 0,
+  "overlapErrors": 0,
+  "buildings": [
+    {
+      "id": "c08_lords_grand_estate",
+      "name": "영주의 다중매스 슬레이트 대저택",
+      "enName": "Lord's Multi-Mass Grand Estate",
+      "description": "전방 돌출 쌍슬레이트 박공익·중앙 쿠폴라와 도리스 열주 포티코·우측 원통 첨탑이 결합된 18칸 규모 영주 대저택.",
+      "cat": "town",
+      "interior": [
+        "great_hall",
+        "study"
+      ],
+      "tags": [
+        "저택",
+        "대저택",
+        "귀족",
+        "별장",
+        "영주관",
+        "장원",
+        "mansion",
+        "manor",
+        "estate",
+        "villa",
+        "noble",
+        "aristocratic",
+        "영주대저택",
+        "슬레이트",
+        "다중매스",
+        "첨탑",
+        "쿠폴라",
+        "lords-estate",
+        "slate-roof",
+        "turret"
+      ],
+      "width": 18,
+      "height": 11,
+      "stamps": [
+        {
+          "part": "sl_tower_conical_spire",
+          "x": 14,
+          "y": 0
+        },
+        {
+          "part": "ge_turret_shaft_4x2",
+          "x": 14,
+          "y": 4
+        },
+        {
+          "part": "ge_turret_base_4x3",
+          "x": 14,
+          "y": 6
+        },
+        {
+          "part": "ge_win_turret_1x2",
+          "x": 16,
+          "y": 4
+        },
+        {
+          "part": "ge_win_turret_1x2",
+          "x": 16,
+          "y": 6
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 15,
+          "left": "sl_roof_hip_l",
+          "mids": [
+            "tc2_roof_main_mA",
+            "tc2_roof_main_mB"
+          ],
+          "right": "tc2_roof_main_r"
+        },
+        {
+          "part": "c08_chimney_noble_pair_2x2",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "c08_crown_estate_cupola_2x2",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "c08_chimney_noble_pair_2x2",
+          "x": 11,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 15,
+          "left": "ge_wall_stone_l",
+          "mids": [
+            "ge_wall_stone_mA",
+            "ge_wall_stone_mB"
+          ],
+          "right": "ge_wall_stone_r"
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 7,
+          "w": 15,
+          "left": "ge_band_stone_l",
+          "mids": [
+            "ge_band_stone_m"
+          ],
+          "right": "ge_band_stone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 15,
+          "left": "ge_wall_plinth_l",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_r"
+        },
+        {
+          "part": "sl_win_balustrade_1w",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "c08_addon_topiary_urn_1x2",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "sl_win_balustrade_1w",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "c08_addon_topiary_urn_1x2",
+          "x": 14,
+          "y": 8
+        },
+        {
+          "part": "c08_win_french_balcony_2w",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "ge_portico_canopy_l",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "ge_portico_canopy_m",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "ge_portico_canopy_m",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "ge_portico_canopy_r",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "c08_crest_pediment_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "ge_portico_recess_1x2",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "ge_portico_recess_1x2",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "ge_portico_recess_1x2",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "ge_portico_recess_1x2",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "ge_portico_col_1x2",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "cavity_arch_2x2",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "ge_portico_col_1x2",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "macro": "gable_wing",
+          "x": 2,
+          "y": 2,
+          "valley": "sl_gable_valley_4w",
+          "slope": "sl_gable_slope_4w",
+          "slopeRows": 0,
+          "front": "sl_gable_front_4w"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 4,
+          "left": "ge_wall_stone_l",
+          "mids": [
+            "ge_wall_stone_mA"
+          ],
+          "right": "ge_wall_stone_r"
+        },
+        {
+          "part": "c08_win_french_balcony_2w",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "macro": "band_span",
+          "x": 2,
+          "y": 8,
+          "w": 4,
+          "left": "ge_band_stone_l",
+          "mids": [
+            "ge_band_stone_m"
+          ],
+          "right": "ge_band_stone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 9,
+          "w": 4,
+          "left": "ge_wall_plinth_l",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_r"
+        },
+        {
+          "part": "sl_win_ashlar_lit_2w",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "macro": "gable_wing",
+          "x": 10,
+          "y": 2,
+          "valley": "sl_gable_valley_4w",
+          "slope": "sl_gable_slope_4w",
+          "slopeRows": 0,
+          "front": "sl_gable_front_4w"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 6,
+          "w": 4,
+          "left": "ge_wall_stone_l",
+          "mids": [
+            "ge_wall_stone_mA"
+          ],
+          "right": "ge_wall_stone_r"
+        },
+        {
+          "part": "c08_win_french_balcony_2w",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "macro": "band_span",
+          "x": 10,
+          "y": 8,
+          "w": 4,
+          "left": "ge_band_stone_l",
+          "mids": [
+            "ge_band_stone_m"
+          ],
+          "right": "ge_band_stone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 9,
+          "w": 4,
+          "left": "ge_wall_plinth_l",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_r"
+        },
+        {
+          "part": "sl_win_ashlar_lit_2w",
+          "x": 11,
+          "y": 9
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 7,
+          "y": 9,
+          "w": 2,
+          "h": 2,
+          "cavityPart": "cavity_arch_2x2",
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "xlarge",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 7,
+          "dy": 10,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 8,
+          "dy": 11
+        }
+      ],
+      "dualCells": 50,
+      "pixelDiff": 0,
+      "preview": "previews/t01_c08_lords_grand_estate.png"
+    },
+    {
+      "id": "c08_twin_pavilion_manor",
+      "name": "쌍 파빌리온 애슐러 석조 저택",
+      "enName": "Twin-Pavilion Ashlar Manor",
+      "description": "좌우 대칭 돌출 파빌리온과 중앙 열주 포티코·대리석 난간 화단이 조화를 이루는 정통 석조 매너하우스.",
+      "cat": "town",
+      "interior": [
+        "great_hall",
+        "study"
+      ],
+      "tags": [
+        "저택",
+        "대저택",
+        "귀족",
+        "별장",
+        "영주관",
+        "장원",
+        "mansion",
+        "manor",
+        "estate",
+        "villa",
+        "noble",
+        "aristocratic",
+        "쌍파빌리온",
+        "석조저택",
+        "매너하우스",
+        "포티코",
+        "대칭",
+        "palladian",
+        "twin-pavilion",
+        "ashlar"
+      ],
+      "width": 14,
+      "height": 11,
+      "stamps": [
+        {
+          "part": "ge_roof_main_l",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "ge_roof_main_mA",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "ge_roof_main_mB",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "ge_roof_main_mA",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "ge_roof_main_mA",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "ge_roof_main_mB",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "ge_roof_main_mA",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "ge_roof_main_r",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "c08_chimney_noble_pair_2x2",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "c08_chimney_noble_pair_2x2",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "ge_dormer_1x2",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "ge_dormer_1x2",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 8,
+          "left": "ge_wall_stone_mA",
+          "mids": [
+            "ge_wall_stone_mB",
+            "ge_wall_stone_mA"
+          ],
+          "right": "ge_wall_stone_mA"
+        },
+        {
+          "part": "c08_win_french_balcony_2w",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "c08_win_french_balcony_2w",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "c08_win_french_balcony_2w",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "ge_band_stone_m",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "ge_band_stone_m",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "ge_band_stone_m",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "ge_band_stone_m",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "ge_wall_plinth_m",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "ge_wall_plinth_m",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "ge_wall_plinth_m",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "ge_wall_plinth_m",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "sl_win_ashlar_day_2w",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "sl_win_ashlar_day_2w",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 3,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 9,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 10,
+          "y": 10
+        },
+        {
+          "part": "c08_addon_marble_balustrade_2x1",
+          "x": 3,
+          "y": 10
+        },
+        {
+          "part": "c08_addon_marble_balustrade_2x1",
+          "x": 9,
+          "y": 10
+        },
+        {
+          "part": "ge_portico_canopy_l",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "ge_portico_canopy_m",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "ge_portico_canopy_m",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "ge_portico_canopy_r",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "c08_crest_pediment_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "ge_portico_recess_1x2",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "ge_portico_recess_1x2",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "ge_portico_recess_1x2",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "ge_portico_recess_1x2",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "ge_portico_col_1x2",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "cavity_double_2x2",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "ge_portico_col_1x2",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "ge_pavilion_finial_3x1",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "ge_pavilion_roof_3x3",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "ge_wall_stone_l",
+          "mids": [
+            "ge_wall_stone_mA"
+          ],
+          "right": "ge_wall_stone_r"
+        },
+        {
+          "part": "ge_win_pavilion_2f_3x2",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 8,
+          "w": 3,
+          "left": "ge_band_stone_l",
+          "mids": [
+            "ge_band_stone_m"
+          ],
+          "right": "ge_band_stone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 3,
+          "left": "ge_wall_plinth_l",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_r"
+        },
+        {
+          "part": "ge_win_pavilion_1f_3x2",
+          "x": 0,
+          "y": 9
+        },
+        {
+          "part": "ge_pavilion_finial_3x1",
+          "x": 11,
+          "y": 2
+        },
+        {
+          "part": "ge_pavilion_roof_3x3",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 6,
+          "w": 3,
+          "left": "ge_wall_stone_l",
+          "mids": [
+            "ge_wall_stone_mA"
+          ],
+          "right": "ge_wall_stone_r"
+        },
+        {
+          "part": "ge_win_pavilion_2f_3x2",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "macro": "band_span",
+          "x": 11,
+          "y": 8,
+          "w": 3,
+          "left": "ge_band_stone_l",
+          "mids": [
+            "ge_band_stone_m"
+          ],
+          "right": "ge_band_stone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 9,
+          "w": 3,
+          "left": "ge_wall_plinth_l",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_r"
+        },
+        {
+          "part": "ge_win_pavilion_1f_3x2",
+          "x": 11,
+          "y": 9
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 6,
+          "y": 9,
+          "w": 2,
+          "h": 2,
+          "cavityPart": "cavity_double_2x2",
+          "doorClosed": "door_tavern_double_f0",
+          "doorStrip": "door_tavern_double_strip"
+        }
+      ],
+      "tier": "xlarge",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 6,
+          "dy": 10,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 7,
+          "dy": 11
+        }
+      ],
+      "dualCells": 66,
+      "pixelDiff": 0,
+      "preview": "previews/t02_c08_twin_pavilion_manor.png"
+    },
+    {
+      "id": "c08_marble_townhouse",
+      "name": "백대리석 귀족 타운하우스",
+      "enName": "Royal Marble Noble Townhouse",
+      "description": "고전 삼각 페디먼트와 금장 가문 문장, 정교하게 다듬은 토피어리 화분이 현관을 수놓는 도심형 백대리석 귀족 저택.",
+      "cat": "town",
+      "interior": [
+        "house",
+        "study"
+      ],
+      "tags": [
+        "저택",
+        "대저택",
+        "귀족",
+        "별장",
+        "영주관",
+        "장원",
+        "mansion",
+        "manor",
+        "estate",
+        "villa",
+        "noble",
+        "aristocratic",
+        "백대리석",
+        "타운하우스",
+        "페디먼트",
+        "토피어리",
+        "도심저택",
+        "marble",
+        "townhouse",
+        "topiary"
+      ],
+      "width": 8,
+      "height": 8,
+      "stamps": [
+        {
+          "part": "rm_roof_l",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "rm_roof_mA",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "rm_roof_mA",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "rm_roof_mA",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "rm_roof_mA",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "rm_roof_r",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "rm_pediment_4w",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "rm_wall_marble2f_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "rm_wall_marble2f_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "rm_wall_marble2f_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "rm_wall_marble2f_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "rm_wall_marble2f_mA",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "rm_wall_marble2f_mB",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "rm_wall_marble2f_mA",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "rm_wall_marble2f_r",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "sl_win_balustrade_1w",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "c08_win_french_balcony_2w",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "sl_win_balustrade_1w",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "rm_band_l",
+          "mids": [
+            "rm_band_m"
+          ],
+          "right": "rm_band_r"
+        },
+        {
+          "part": "c08_crest_pediment_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "rm_wall_rustic1f_l",
+          "mids": [
+            "rm_wall_rustic1f_mA",
+            "rm_wall_rustic1f_mB"
+          ],
+          "right": "rm_wall_rustic1f_r"
+        },
+        {
+          "part": "c08_addon_topiary_urn_1x2",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "sl_win_ashlar_lit_2w",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "rm_cavity_marble_2x2",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "sl_win_ashlar_lit_2w",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "c08_addon_topiary_urn_1x2",
+          "x": 7,
+          "y": 6
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 6,
+          "w": 2,
+          "h": 2,
+          "cavityPart": "rm_cavity_marble_2x2",
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "medium",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 3,
+          "dy": 7,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 4,
+          "dy": 8
+        }
+      ],
+      "dualCells": 28,
+      "pixelDiff": 0,
+      "preview": "previews/t03_c08_marble_townhouse.png"
+    },
+    {
+      "id": "c08_marble_courtyard_villa",
+      "name": "백대리석 중정 대별장",
+      "enName": "Palatial Marble Courtyard Villa",
+      "description": "왕실 돔과 삼각 페디먼트를 얹은 중앙 본관 양옆으로 망사르드 양익이 돌출해 분수 중정(Cour d'Honneur)을 감싸는 백대리석 대별장.",
+      "cat": "town",
+      "interior": [
+        "great_hall",
+        "house"
+      ],
+      "tags": [
+        "저택",
+        "대저택",
+        "귀족",
+        "별장",
+        "영주관",
+        "장원",
+        "mansion",
+        "manor",
+        "estate",
+        "villa",
+        "noble",
+        "aristocratic",
+        "백대리석",
+        "중정별장",
+        "분수대",
+        "돔",
+        "망사르드",
+        "marble",
+        "courtyard-villa",
+        "palace",
+        "dome"
+      ],
+      "width": 14,
+      "height": 11,
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 1,
+          "w": 8,
+          "left": "rm_roof_l",
+          "mids": [
+            "rm_roof_mA"
+          ],
+          "right": "rm_roof_r"
+        },
+        {
+          "part": "sl_crown_royal_dome",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "rm_pediment_4w",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "rm_wall_marble2f_mA",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "rm_wall_marble2f_mB",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "rm_wall_marble2f_mA",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "rm_wall_marble2f_mA",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "rm_wall_marble2f_mA",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "rm_wall_marble2f_mA",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "rm_wall_marble2f_mB",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "rm_wall_marble2f_mA",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "c08_win_french_balcony_2w",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "macro": "band_span",
+          "x": 3,
+          "y": 6,
+          "w": 8,
+          "left": "rm_band_m",
+          "mids": [
+            "rm_band_m"
+          ],
+          "right": "rm_band_m"
+        },
+        {
+          "part": "c08_crest_pediment_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "rm_wall_rustic1f_mA",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "rm_wall_rustic1f_mB",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "rm_wall_rustic1f_mA",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "rm_wall_rustic1f_mA",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "rm_wall_rustic1f_mA",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "rm_wall_rustic1f_mA",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "rm_wall_rustic1f_mB",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "rm_wall_rustic1f_mA",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "rm_cavity_marble_2x2",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 6,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 7,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 8,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 9,
+          "y": 10
+        },
+        {
+          "part": "c08_addon_fountain_basin_2x2",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "c08_addon_topiary_urn_1x2",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "rm_roof_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "rm_roof_r",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "rm_wall_marble2f_l",
+          "mids": [
+            "rm_wall_marble2f_mA"
+          ],
+          "right": "rm_wall_marble2f_r"
+        },
+        {
+          "part": "rm_win_pediment_day_2w",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "rm_band_l",
+          "mids": [
+            "rm_band_m"
+          ],
+          "right": "rm_band_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
+          "left": "rm_wall_rustic1f_l",
+          "mids": [
+            "rm_wall_rustic1f_mB"
+          ],
+          "right": "rm_wall_rustic1f_r"
+        },
+        {
+          "part": "rm_win_juliette_lit_2w",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "rm_roof_l",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "rm_roof_r",
+          "x": 12,
+          "y": 3
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 6,
+          "w": 4,
+          "left": "rm_wall_marble2f_l",
+          "mids": [
+            "rm_wall_marble2f_mA"
+          ],
+          "right": "rm_wall_marble2f_r"
+        },
+        {
+          "part": "rm_win_pediment_day_2w",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "macro": "band_span",
+          "x": 10,
+          "y": 8,
+          "w": 4,
+          "left": "rm_band_l",
+          "mids": [
+            "rm_band_m"
+          ],
+          "right": "rm_band_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 9,
+          "w": 4,
+          "left": "rm_wall_rustic1f_l",
+          "mids": [
+            "rm_wall_rustic1f_mB"
+          ],
+          "right": "rm_wall_rustic1f_r"
+        },
+        {
+          "part": "rm_win_juliette_lit_2w",
+          "x": 11,
+          "y": 9
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 6,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "cavityPart": "rm_cavity_marble_2x2",
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "xlarge",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 6,
+          "dy": 8,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 7,
+          "dy": 9
+        }
+      ],
+      "dualCells": 52,
+      "pixelDiff": 0,
+      "preview": "previews/t04_c08_marble_courtyard_villa.png"
+    },
+    {
+      "id": "c08_turret_noble_house",
+      "name": "좌측 원통첨탑 슬레이트 귀족관",
+      "enName": "Turreted Slate Noble House",
+      "description": "좌측 전방에 솟은 원통형 석조 첨탑과 청회색 슬레이트 본관, 프렌치 발코니가 위엄을 자아내는 귀족 서재관.",
+      "cat": "town",
+      "interior": [
+        "study",
+        "house"
+      ],
+      "tags": [
+        "저택",
+        "대저택",
+        "귀족",
+        "별장",
+        "영주관",
+        "장원",
+        "mansion",
+        "manor",
+        "estate",
+        "villa",
+        "noble",
+        "aristocratic",
+        "원통첨탑",
+        "귀족관",
+        "슬레이트",
+        "서재",
+        "첨탑저택",
+        "turret",
+        "conical-spire",
+        "slate-manor"
+      ],
+      "width": 12,
+      "height": 10,
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 1,
+          "w": 9,
+          "left": "tc2_roof_main_l",
+          "mids": [
+            "tc2_roof_main_mA",
+            "tc2_roof_main_mB"
+          ],
+          "right": "tc2_roof_main_r"
+        },
+        {
+          "part": "c08_chimney_noble_pair_2x2",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "part": "ge_dormer_1x2",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "ge_dormer_1x2",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 9,
+          "left": "ge_wall_stone_l",
+          "mids": [
+            "ge_wall_stone_mA",
+            "ge_wall_stone_mB"
+          ],
+          "right": "ge_wall_stone_r"
+        },
+        {
+          "part": "c08_win_french_balcony_2w",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "c08_win_french_balcony_2w",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "macro": "band_span",
+          "x": 3,
+          "y": 6,
+          "w": 9,
+          "left": "ge_band_stone_l",
+          "mids": [
+            "ge_band_stone_m"
+          ],
+          "right": "ge_band_stone_r"
+        },
+        {
+          "part": "c08_crest_pediment_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 9,
+          "left": "ge_wall_plinth_l",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_r"
+        },
+        {
+          "part": "c08_addon_topiary_urn_1x2",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cavity_arch_2x2",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "sl_win_ashlar_lit_2w",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "c08_addon_topiary_urn_1x2",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "ao_seam_right_1x6",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "ao_seam_right_1x6",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "sl_tower_base_cylinder_slit_4x3",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "sl_wall_cylinder_lancet_4w",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "sl_tower_conical_spire",
+          "x": 0,
+          "y": 1
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 6,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "cavityPart": "cavity_arch_2x2",
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "large",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 6,
+          "dy": 8,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 7,
+          "dy": 9
+        }
+      ],
+      "dualCells": 35,
+      "pixelDiff": 0,
+      "preview": "previews/t05_c08_turret_noble_house.png"
+    },
+    {
+      "id": "c08_terrace_merchant_manor",
+      "name": "2층 옥상테라스 대상인 저택",
+      "enName": "Rooftop-Terrace Merchant Manor",
+      "description": "적벽돌·반목조 본채와 우측 2층 전망 옥상 테라스, 석조 열주 중정 현관을 갖춘 부유한 대상인의 저택.",
+      "cat": "town",
+      "interior": [
+        "house",
+        "great_hall"
+      ],
+      "tags": [
+        "저택",
+        "대저택",
+        "귀족",
+        "별장",
+        "영주관",
+        "장원",
+        "mansion",
+        "manor",
+        "estate",
+        "villa",
+        "noble",
+        "aristocratic",
+        "상인저택",
+        "옥상테라스",
+        "적벽돌",
+        "반목조",
+        "대상인",
+        "merchant-manor",
+        "rooftop-terrace",
+        "brick-timber"
+      ],
+      "width": 13,
+      "height": 12,
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "left": "tc2_roof_main_l",
+          "mids": [
+            "tc2_roof_main_mA",
+            "tc2_roof_main_mB"
+          ],
+          "right": "tc2_roof_main_r"
+        },
+        {
+          "part": "tc2_roof_hatch_2w",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "left": "tc2_frieze_plaster_l",
+          "mids": [
+            "tc2_frieze_plaster_mA",
+            "tc2_frieze_plaster_mB"
+          ],
+          "right": "tc2_frieze_plaster_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "tc2_wall_plaster2f_l",
+          "mids": [
+            "tc2_wall_plaster2f_mA",
+            "tc2_wall_plaster2f_mB"
+          ],
+          "right": "tc2_wall_plaster2f_r"
+        },
+        {
+          "part": "c08_win_french_balcony_2w",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "tc2_banner_guild_1x2",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "tc2_win_guild_flower_2w",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "tc2_win_guild_arch_2w",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "cavity_single_1x2",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "tc2_portico_roof_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "tc2_portico_roof_mA",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "tc2_portico_roof_mB",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "tc2_portico_roof_mA",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "tc2_portico_roof_mB",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "tc2_portico_roof_mA",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "tc2_portico_roof_mB",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "c08_chimney_noble_pair_2x2",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "tc2_frieze_brick_l",
+          "mids": [
+            "tc2_frieze_brick_mA",
+            "tc2_frieze_brick_mB"
+          ],
+          "right": "tc2_frieze_brick_r"
+        },
+        {
+          "part": "c08_crest_pediment_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
+          "left": "tc2_wall_brick1f_l",
+          "mids": [
+            "tc2_wall_brick1f_mA",
+            "tc2_wall_brick1f_mB"
+          ],
+          "right": "tc2_wall_brick1f_r"
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 0,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 2,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 3,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 6,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 0,
+          "y": 11
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 2,
+          "y": 11
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 3,
+          "y": 11
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 4,
+          "y": 11
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 5,
+          "y": 11
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 6,
+          "y": 11
+        },
+        {
+          "part": "c08_addon_topiary_urn_1x2",
+          "x": 0,
+          "y": 9
+        },
+        {
+          "part": "tc2_portico_pier_1x2",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "cavity_double_2x2",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "tc2_portico_pier_1x2",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "tc2_valley_hip_r",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "tc2_deck_floor_l",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "tc2_deck_floor_m",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "tc2_deck_floor_m",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "tc2_deck_floor_r",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "tc2_terrace_rail_3x2",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "c08_addon_marble_balustrade_2x1",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "tc2_wing_outer_r",
+          "x": 12,
+          "y": 4
+        },
+        {
+          "part": "tc2_wing_eave_dormer",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "tc2_wing_eave_m",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "tc2_wing_eave_m",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "tc2_wing_eave_dormer",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "macro": "band_span",
+          "x": 7,
+          "y": 9,
+          "w": 6,
+          "left": "tc2_frieze_brick_l",
+          "mids": [
+            "tc2_frieze_brick_mA",
+            "tc2_frieze_brick_mB"
+          ],
+          "right": "tc2_frieze_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 10,
+          "w": 6,
+          "left": "tc2_wall_brick1f_l",
+          "mids": [
+            "tc2_wall_brick1f_mA",
+            "tc2_wall_brick1f_mB"
+          ],
+          "right": "tc2_wall_brick1f_r"
+        },
+        {
+          "part": "bg_win_arch_lit_2w",
+          "x": 8,
+          "y": 10
+        },
+        {
+          "part": "tc2_vine_climb_2x2",
+          "x": 10,
+          "y": 10
+        },
+        {
+          "part": "c08_addon_topiary_urn_1x2",
+          "x": 12,
+          "y": 10
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 8,
+          "w": 2,
+          "h": 2,
+          "cavityPart": "cavity_double_2x2",
+          "doorClosed": "door_tavern_double_f0",
+          "doorStrip": "door_tavern_double_strip"
+        },
+        {
+          "x": 10,
+          "y": 4,
+          "w": 1,
+          "h": 2,
+          "cavityPart": "cavity_single_1x2",
+          "doorClosed": "door_oak_single_f0",
+          "doorStrip": "door_oak_single_strip"
+        }
+      ],
+      "tier": "large",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 3,
+          "dy": 9,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        },
+        {
+          "id": "door_2",
+          "kind": "entrance",
+          "dx": 10,
+          "dy": 5,
+          "w": 1,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 4,
+          "dy": 10
+        },
+        {
+          "dx": 10,
+          "dy": 6
+        }
+      ],
+      "dualCells": 58,
+      "pixelDiff": 0,
+      "preview": "previews/t06_c08_terrace_merchant_manor.png"
+    },
+    {
+      "id": "c08_lshape_stone_terrace",
+      "name": "L자 석조 옥상테라스 저택",
+      "enName": "L-Shaped Stone Terrace House",
+      "description": "좌측 조약돌 옥상 데크와 대리석 난간 화단, 우측 2층 박공 다락동이 L자 단차로 맞물린 애슐러 석조 저택.",
+      "cat": "town",
+      "interior": [
+        "house",
+        "study"
+      ],
+      "tags": [
+        "저택",
+        "대저택",
+        "귀족",
+        "별장",
+        "영주관",
+        "장원",
+        "mansion",
+        "manor",
+        "estate",
+        "villa",
+        "noble",
+        "aristocratic",
+        "L자저택",
+        "옥상데크",
+        "조약돌테라스",
+        "석조난간",
+        "l-shape",
+        "rooftop-deck",
+        "balustrade"
+      ],
+      "width": 11,
+      "height": 10,
+      "stamps": [
+        {
+          "part": "sl_roof_hip_l",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "sl_roof_hip_r",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "part": "ge_dormer_1x2",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "dw_chimney_limestone_1x2",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "macro": "band_span",
+          "x": 6,
+          "y": 3,
+          "w": 5,
+          "left": "ge_band_stone_l",
+          "mids": [
+            "ge_band_stone_m"
+          ],
+          "right": "ge_band_stone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 5,
+          "left": "ge_wall_stone_l",
+          "mids": [
+            "ge_wall_stone_mA",
+            "ge_wall_stone_mB"
+          ],
+          "right": "ge_wall_stone_r"
+        },
+        {
+          "part": "c08_win_french_balcony_2w",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "sl_win_balustrade_1w",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "macro": "band_span",
+          "x": 6,
+          "y": 6,
+          "w": 5,
+          "left": "ge_band_stone_l",
+          "mids": [
+            "ge_band_stone_m"
+          ],
+          "right": "ge_band_stone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 5,
+          "left": "ge_wall_plinth_l",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_r"
+        },
+        {
+          "part": "sl_win_ashlar_lit_2w",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "c08_addon_topiary_urn_1x2",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "c08_addon_marble_balustrade_2x1",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "c08_addon_topiary_urn_1x2",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "rd_parapet_north_nw_1x1",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "rd_cobble_deck_mA",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "rd_cobble_deck_mD",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "rd_cobble_deck_mB",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "rd_cobble_deck_mC",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "rd_cobble_deck_mA",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "rd_cobble_deck_mD",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "rd_cobble_deck_mC",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "rd_cobble_deck_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "rd_cobble_deck_mD",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "rd_cobble_deck_mB",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "rd_cobble_deck_mC",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "rd_cobble_deck_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "rd_cobble_deck_mB",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "rd_cobble_deck_mC",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "rd_cobble_deck_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "rd_cobble_deck_mD",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "rd_cobble_deck_mB",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "rd_cobble_deck_mC",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "rd_parapet_west_1x1",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_west_1x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "rd_parapet_south_sw_1x1",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "c12_roof_pergola_2x2",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "c08_addon_topiary_urn_1x2",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "c11_roof_hatch_1x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "c08_addon_marble_balustrade_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "c08_addon_marble_balustrade_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "c20_marble_eave_1x1",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "c20_marble_eave_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "c20_marble_eave_1x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "c20_marble_eave_1x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "c20_marble_eave_1x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "c20_marble_eave_1x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "c08_crest_pediment_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
+          "left": "ge_wall_plinth_l",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_r"
+        },
+        {
+          "part": "c08_win_french_balcony_2w",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cavity_arch_2x2",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "c12_ao_seam_left_1x3",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "rd_ao_seam_right_1x2",
+          "x": 6,
+          "y": 7
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 8,
+          "w": 2,
+          "h": 2,
+          "cavityPart": "cavity_arch_2x2",
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "large",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 3,
+          "dy": 9,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 4,
+          "dy": 10
+        }
+      ],
+      "dualCells": 48,
+      "pixelDiff": 0,
+      "preview": "previews/t07_c08_lshape_stone_terrace.png"
+    },
+    {
+      "id": "c08_tiered_hip_pavilion",
+      "name": "2단 계단식 모임지붕 여름 별궁",
+      "enName": "Tiered Stepped-Hip Summer Pavilion",
+      "description": "팔각 슬레이트 쿠폴라를 이고 2단 계단식 모임지붕과 프렌치 발코니 채광층이 겹쳐진 화려한 귀족 여름 별궁.",
+      "cat": "town",
+      "interior": [
+        "great_hall"
+      ],
+      "tags": [
+        "저택",
+        "대저택",
+        "귀족",
+        "별장",
+        "영주관",
+        "장원",
+        "mansion",
+        "manor",
+        "estate",
+        "villa",
+        "noble",
+        "aristocratic",
+        "별궁",
+        "여름별장",
+        "2단지붕",
+        "모임지붕",
+        "쿠폴라",
+        "프렌치발코니",
+        "summer-palace",
+        "pavilion",
+        "cupola"
+      ],
+      "width": 12,
+      "height": 10,
+      "stamps": [
+        {
+          "part": "rd_upper_hip_l_2x3",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "rd_upper_hip_m_1x3",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "rd_upper_hip_m_1x3",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "rd_upper_hip_m_1x3",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "rd_upper_hip_m_1x3",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "rd_upper_hip_r_2x3",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "c08_crown_estate_cupola_2x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "rd_lower_hip_west_2x4",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "rd_lower_hip_east_2x4",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 8,
+          "left": "rd_clerestory_wall_l",
+          "mids": [
+            "rd_clerestory_wall_mA",
+            "rd_clerestory_wall_mB"
+          ],
+          "right": "rd_clerestory_wall_r"
+        },
+        {
+          "part": "c08_win_french_balcony_2w",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "rm_win_rose_oculus_2w",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "c08_win_french_balcony_2w",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "rd_lower_skirt_mid_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "rd_lower_skirt_mid_mB",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "rd_lower_skirt_mid_mA",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "rd_lower_skirt_mid_mB",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "rd_lower_skirt_mid_mA",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "rd_lower_skirt_mid_mB",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "rd_lower_skirt_mid_mA",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "rd_lower_skirt_mid_mB",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "c08_crest_pediment_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 12,
+          "left": "ge_wall_plinth_l",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_r"
+        },
+        {
+          "part": "c08_win_french_balcony_2w",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "c08_addon_topiary_urn_1x2",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "rm_cavity_marble_2x2",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "c08_addon_topiary_urn_1x2",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "c08_win_french_balcony_2w",
+          "x": 9,
+          "y": 8
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 8,
+          "w": 2,
+          "h": 2,
+          "cavityPart": "rm_cavity_marble_2x2",
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "large",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 5,
+          "dy": 9,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 6,
+          "dy": 10
+        }
+      ],
+      "dualCells": 34,
+      "pixelDiff": 0,
+      "preview": "previews/t08_c08_tiered_hip_pavilion.png"
+    },
+    {
+      "id": "c08_hshape_twin_gable_manor",
+      "name": "H자 쌍박공 귀족 대장원",
+      "enName": "H-Plan Twin-Gable Noble Manor",
+      "description": "전후방으로 돌출된 5칸 쌍둥이 대형 석재 박공 날개동과 연철 장미아치 중정 현관을 품은 H자 평면 귀족 장원.",
+      "cat": "town",
+      "interior": [
+        "great_hall",
+        "study"
+      ],
+      "tags": [
+        "저택",
+        "대저택",
+        "귀족",
+        "별장",
+        "영주관",
+        "장원",
+        "mansion",
+        "manor",
+        "estate",
+        "villa",
+        "noble",
+        "aristocratic",
+        "H자장원",
+        "쌍박공",
+        "중정",
+        "정원아치",
+        "대장원",
+        "h-plan",
+        "twin-gable",
+        "garden-arch"
+      ],
+      "width": 16,
+      "height": 11,
+      "stamps": [
+        {
+          "part": "ge_roof_main_mA",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "ge_roof_main_mA",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "ge_roof_main_mB",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "ge_roof_main_mA",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "ge_roof_main_mA",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "ge_roof_main_mB",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "ge_roof_main_mA",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "ge_roof_main_mA",
+          "x": 11,
+          "y": 2
+        },
+        {
+          "part": "c08_chimney_noble_pair_2x2",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "tg_courtyard_roof_shadow_l_2x3",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "tg_wall_plaster2f_shaded_m",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "tg_wall_plaster2f_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "tg_wall_plaster2f_mB",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "tg_wall_plaster2f_mA",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "tg_wall_plaster2f_mA",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "tg_wall_plaster2f_mB",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "tg_wall_plaster2f_mA",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "tg_wall_plaster2f_shaded_m",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "tc2_banner_crest_alt_1x2",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "c08_win_french_balcony_2w",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "tc2_banner_crest_alt_1x2",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "tg_band_stone_shaded_m",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "tg_band_stone_m",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "tg_band_stone_m",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "tg_band_stone_m",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "tg_band_stone_m",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "tg_band_stone_m",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "tg_band_stone_m",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "tg_band_stone_shaded_m",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "c08_crest_pediment_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "tg_wall_stone1f_shaded_m",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "ge_wall_plinth_m",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "ge_wall_plinth_m",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "ge_wall_plinth_m",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "ge_wall_plinth_m",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "ge_wall_plinth_m",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "ge_wall_plinth_m",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "tg_wall_stone1f_shaded_m",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "tg_courtyard_wall_shadow_l_1x3",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "cavity_arch_2x2",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 6,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 7,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 8,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 9,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 10,
+          "y": 10
+        },
+        {
+          "part": "c08_addon_garden_arch_2x2",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "c08_addon_topiary_urn_1x2",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "tg_gable5_north_cap_5x2",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "tg_gable5_slope_5x1",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "tg_gable5_front_ashlar_5x3",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "tg_wall_plaster2f_l",
+          "mids": [
+            "tg_wall_plaster2f_mA"
+          ],
+          "right": "tg_wall_plaster2f_r"
+        },
+        {
+          "part": "tg_win_mullion_3x2_lit",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "left": "tg_band_stone_l",
+          "mids": [
+            "tg_band_stone_m"
+          ],
+          "right": "tg_band_stone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 5,
+          "left": "ge_wall_plinth_l",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_r"
+        },
+        {
+          "part": "ge_win_pavilion_1f_3x2",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "tg_gable5_north_cap_5x2",
+          "x": 11,
+          "y": 0
+        },
+        {
+          "part": "tg_gable5_slope_5x1",
+          "x": 11,
+          "y": 2
+        },
+        {
+          "part": "tg_gable5_front_ashlar_5x3",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 6,
+          "w": 5,
+          "left": "tg_wall_plaster2f_l",
+          "mids": [
+            "tg_wall_plaster2f_mA"
+          ],
+          "right": "tg_wall_plaster2f_r"
+        },
+        {
+          "part": "tg_win_mullion_3x2_lit",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "macro": "band_span",
+          "x": 11,
+          "y": 8,
+          "w": 5,
+          "left": "tg_band_stone_l",
+          "mids": [
+            "tg_band_stone_m"
+          ],
+          "right": "tg_band_stone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 9,
+          "w": 5,
+          "left": "ge_wall_plinth_l",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_r"
+        },
+        {
+          "part": "ge_win_pavilion_1f_3x2",
+          "x": 12,
+          "y": 9
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 7,
+          "y": 8,
+          "w": 2,
+          "h": 2,
+          "cavityPart": "cavity_arch_2x2",
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "xlarge",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 7,
+          "dy": 9,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 8,
+          "dy": 10
+        }
+      ],
+      "dualCells": 64,
+      "pixelDiff": 0,
+      "preview": "previews/t09_c08_hshape_twin_gable_manor.png"
+    },
+    {
+      "id": "c08_ushape_front_gable_villa",
+      "name": "U자 전방돌출 쌍박공 귀족 별장",
+      "enName": "U-Plan Projecting Twin-Gable Villa",
+      "description": "12칸 슬레이트 본관 앞으로 쌍둥이 석조 박공 날개가 돌출해 U자 중정을 이루며 가문 문장과 토피어리 화분이 어우러진 별장.",
+      "cat": "town",
+      "interior": [
+        "house",
+        "study"
+      ],
+      "tags": [
+        "저택",
+        "대저택",
+        "귀족",
+        "별장",
+        "영주관",
+        "장원",
+        "mansion",
+        "manor",
+        "estate",
+        "villa",
+        "noble",
+        "aristocratic",
+        "U자별장",
+        "전방돌출",
+        "쌍박공",
+        "가문문장",
+        "토피어리",
+        "u-plan",
+        "projecting-gables",
+        "noble-villa"
+      ],
+      "width": 12,
+      "height": 11,
+      "stamps": [
+        {
+          "part": "sl_roof_hip_l",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "sl_roof_hip_mB",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "sl_roof_hip_mB",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "sl_roof_hip_r",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "part": "c08_chimney_noble_pair_2x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "c08_chimney_noble_pair_2x2",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "ge_wall_stone_l",
+          "mids": [
+            "ge_wall_stone_mA",
+            "ge_wall_stone_mB"
+          ],
+          "right": "ge_wall_stone_r"
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "ge_band_stone_l",
+          "mids": [
+            "ge_band_stone_m"
+          ],
+          "right": "ge_band_stone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "left": "ge_wall_plinth_l",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_r"
+        },
+        {
+          "part": "tg_u_flank_shadow_l_1x5",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "c08_win_french_balcony_2w",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "c08_crest_pediment_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cavity_double_2x2",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 6,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 0,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 0,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 11,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 11,
+          "y": 10
+        },
+        {
+          "part": "c08_addon_topiary_urn_1x2",
+          "x": 0,
+          "y": 9
+        },
+        {
+          "part": "c08_addon_topiary_urn_1x2",
+          "x": 11,
+          "y": 9
+        },
+        {
+          "macro": "gable_wing",
+          "x": 1,
+          "y": 2,
+          "valley": "sl_gable_valley_4w",
+          "slope": "sl_gable_slope_4w",
+          "slopeRows": 0,
+          "front": "sl_gable_front_4w"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 6,
+          "w": 4,
+          "left": "ge_wall_stone_l",
+          "mids": [
+            "ge_wall_stone_mA"
+          ],
+          "right": "ge_wall_stone_r"
+        },
+        {
+          "part": "c08_win_french_balcony_2w",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "macro": "band_span",
+          "x": 1,
+          "y": 8,
+          "w": 4,
+          "left": "ge_band_stone_l",
+          "mids": [
+            "ge_band_stone_m"
+          ],
+          "right": "ge_band_stone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 9,
+          "w": 4,
+          "left": "ge_wall_plinth_l",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_r"
+        },
+        {
+          "part": "sl_win_ashlar_lit_2w",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "macro": "gable_wing",
+          "x": 7,
+          "y": 2,
+          "valley": "sl_gable_valley_4w",
+          "slope": "sl_gable_slope_4w",
+          "slopeRows": 0,
+          "front": "sl_gable_front_4w"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 4,
+          "left": "ge_wall_stone_l",
+          "mids": [
+            "ge_wall_stone_mA"
+          ],
+          "right": "ge_wall_stone_r"
+        },
+        {
+          "part": "c08_win_french_balcony_2w",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "macro": "band_span",
+          "x": 7,
+          "y": 8,
+          "w": 4,
+          "left": "ge_band_stone_l",
+          "mids": [
+            "ge_band_stone_m"
+          ],
+          "right": "ge_band_stone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 9,
+          "w": 4,
+          "left": "ge_wall_plinth_l",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_r"
+        },
+        {
+          "part": "sl_win_ashlar_lit_2w",
+          "x": 8,
+          "y": 9
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "cavityPart": "cavity_double_2x2",
+          "doorClosed": "door_tavern_double_f0",
+          "doorStrip": "door_tavern_double_strip"
+        }
+      ],
+      "tier": "large",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 5,
+          "dy": 8,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 6,
+          "dy": 9
+        }
+      ],
+      "dualCells": 46,
+      "pixelDiff": 0,
+      "preview": "previews/t10_c08_ushape_front_gable_villa.png"
+    }
+  ]
+}
