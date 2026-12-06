@@ -556,7 +556,7 @@ describe("house interior & proper door transfer events", () => {
       b: { mapId: interiorId, x: 4, y: 7, width: 2 },
     }, { dryRun: false });
     expect(wallAttempt.ok).toBe(false);
-    expect(wallAttempt.code).toBe("transfer-blocked-non-door");
+    expect(wallAttempt.issues?.[0]?.code).toBe("transfer-blocked-non-door");
 
     // 2) Honor west doorAt on single-cell A when B is widened to width:2
     map.upperTiles[6 * map.width + 4] = 3; // solid door tile at (4,6)
