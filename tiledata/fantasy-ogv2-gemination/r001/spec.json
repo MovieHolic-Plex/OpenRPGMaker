@@ -1,0 +1,920 @@
+{
+  "packId": "fantasy-ogv2-gemination-r001",
+  "title": "Gemination 판타지 기물 r001 (47종)",
+  "summary": "Carbon Medium 1-Pass 3/4 판타지 기물 47종 — Gemination 경유 gemini-web-carbon, object-gate workshop 적대적 VQA 통과분만",
+  "model": "gemini-web-carbon (thinking: medium, via Gemination)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "pieces",
+  "tags": [
+    "objects",
+    "3/4",
+    "object-gen-v2",
+    "carbon",
+    "fantasy",
+    "gemination"
+  ],
+  "items": [
+    {
+      "id": "fa-alchemy-table",
+      "name": "연금술 작업대",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "alchemy",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "연금술 작업대",
+        "fa-alchemy-table"
+      ],
+      "description": "연금술 작업대 — wooden alchemy workbench crowded with round flasks of green, blue and pink liquids, a brass burner, open notebook and a skull",
+      "gateKind": "low_furniture"
+    },
+    {
+      "id": "fa-potion-shelf",
+      "name": "물약 선반",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "fantasy",
+        "alchemy",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "물약 선반",
+        "fa-potion-shelf"
+      ],
+      "description": "물약 선반 — tall wooden shelf with three rows of corked potion bottles in red, blue, green and purple, some glowing faintly",
+      "gateKind": "tall_furniture"
+    },
+    {
+      "id": "fa-alembic",
+      "name": "증류기",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "alchemy",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "증류기",
+        "fa-alembic"
+      ],
+      "description": "증류기 — copper alembic distiller: round boiling pot on a small fire, curved copper pipe dripping into a glass flask Reviewer rejected the previous drawing: front_elevation: The copper boiler broadens at rows 12–14, but its shading continues down the front through row 20. No front rim or edge line separates a visible top from that face. Draw a foreshortened shoulder at least 3 rows deep around the neck, with a distinct front edge above the boiler wall. / front_elevation: The copper boiler widens at rows 12–14, then continues at full width through row ",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r001/p10b00-r0.py",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-herb-rack",
+      "name": "약초 건조대",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "alchemy",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "약초 건조대",
+        "fa-herb-rack"
+      ],
+      "description": "약초 건조대 — wooden drying rack with bundles of green and purple herbs and garlic hanging upside down",
+      "gateKind": "frame"
+    },
+    {
+      "id": "fa-mortar-stump",
+      "name": "막자사발과 그루터기",
+      "type": "prop",
+      "w": 1,
+      "h": 1,
+      "tags": [
+        "fantasy",
+        "alchemy",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "막자사발과 그루터기",
+        "fa-mortar-stump"
+      ],
+      "description": "막자사발과 그루터기 — stone mortar and pestle full of glowing green paste sitting on a short tree stump",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-potion-crate",
+      "name": "물약 상자",
+      "type": "prop",
+      "w": 1,
+      "h": 1,
+      "tags": [
+        "fantasy",
+        "alchemy",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "물약 상자",
+        "fa-potion-crate"
+      ],
+      "description": "물약 상자 — open wooden crate packed with glowing potion bottles nested in straw",
+      "gateKind": "box"
+    },
+    {
+      "id": "fa-runestone",
+      "name": "룬석",
+      "type": "prop",
+      "w": 1,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "magic",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "룬석",
+        "fa-runestone"
+      ],
+      "description": "룬석 — tall weathered standing stone carved with glowing cyan runes, moss at the base Reviewer rejected the previous drawing: front_elevation: The crown widens from rows 1–5 and stays full width through row 12. It forms a rounded upper outline, with no narrowing front rim or distinct front-edge line separating a top plane from the rune-bearing face. Give the crown a visible top plane at least 3 rows deep and mark its south edge above the rune. / front_elevation: The crown widens from rows 2–6 and stays that width through",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r001/p10b01-r0.py",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-portal-frame",
+      "name": "차원문",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "fantasy",
+        "magic",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "차원문",
+        "fa-portal-frame"
+      ],
+      "description": "차원문 — arched stone portal frame on a dais with a swirling violet-blue magic vortex inside",
+      "gateKind": "frame"
+    },
+    {
+      "id": "fa-orb-brazier",
+      "name": "수정구 화로",
+      "type": "prop",
+      "w": 1,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "magic",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "수정구 화로",
+        "fa-orb-brazier"
+      ],
+      "description": "수정구 화로 — iron tripod brazier holding a floating glowing teal orb with small sparkles",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-wizard-telescope",
+      "name": "마법사 망원경",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "magic",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "마법사 망원경",
+        "fa-wizard-telescope"
+      ],
+      "description": "마법사 망원경 — brass telescope on a carved wooden tripod pointed upward, with a star chart on a stand beside it",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-enchanted-mirror",
+      "name": "마법 거울",
+      "type": "prop",
+      "w": 1,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "magic",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "마법 거울",
+        "fa-enchanted-mirror"
+      ],
+      "description": "마법 거울 — tall standing mirror in an ornate gold frame with a shimmering violet glass surface Reviewer rejected the previous drawing: front_elevation: Rows 2–7 widen from the crown into the upright frame. The dark contour at rows 6–7 follows the inner arch above the glass in rows 8–22. It does not mark the front edge of a horizontal surface. Give the frame a visible top plane at least 3 rows deep, with a distinct front-edge line above the arch. / front_elevation: The crown widens through rows 2–7 and continues into the side rail",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r001/p10b02-r0.py",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-crystal-cluster",
+      "name": "마력 수정 군집",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "magic",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "마력 수정 군집",
+        "fa-crystal-cluster"
+      ],
+      "description": "마력 수정 군집 — cluster of large purple and pink crystals growing from a gray rock, bright facet highlights",
+      "gateKind": "organic"
+    },
+    {
+      "id": "fa-scroll-rack",
+      "name": "두루마리 선반",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "magic",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "두루마리 선반",
+        "fa-scroll-rack"
+      ],
+      "description": "두루마리 선반 — wooden rack of diamond-shaped cubbies holding rolled parchment scrolls tied with red ribbons",
+      "gateKind": "tall_furniture"
+    },
+    {
+      "id": "fa-skull-pile",
+      "name": "해골 더미",
+      "type": "prop",
+      "w": 2,
+      "h": 1,
+      "tags": [
+        "fantasy",
+        "dungeon",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "해골 더미",
+        "fa-skull-pile"
+      ],
+      "description": "해골 더미 — a low heap of 4-5 distinct bone-ivory skulls stacked in two rows (3 below, 2 on top) with a couple of crossed long bones poking out; each skull clearly readable: dark eye-socket pairs, nasal hole, teeth row, darker ivory shading between skulls so they separate; not a single blob",
+      "gateKind": "debris"
+    },
+    {
+      "id": "fa-torch-stand",
+      "name": "횃불 받침대",
+      "type": "prop",
+      "w": 1,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "dungeon",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "횃불 받침대",
+        "fa-torch-stand"
+      ],
+      "description": "횃불 받침대 — iron floor torch stand with a burning orange flame on top and a tripod base",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-iron-cage",
+      "name": "철창",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "fantasy",
+        "dungeon",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "철창",
+        "fa-iron-cage"
+      ],
+      "description": "철창 — hanging-style iron cage with vertical bars standing on the floor, open door, a chain at the top Reviewer rejected the previous drawing: missing_part_top: The bars meet the lower crossbeam at rows 39–40. Across the span between the feet, rows 40–42 show a one-row lip, the beam’s front face and its dark underside. Give the base a visible top plane by setting the bar ends back from the front edge and leaving exposed iron between them and that edge. / missing_part_top: The bottom crossbeam between the feet shows only a one-row upper r",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r001/p10b03-r0.py",
+      "gateKind": "frame"
+    },
+    {
+      "id": "fa-dungeon-lever",
+      "name": "던전 레버",
+      "type": "prop",
+      "w": 1,
+      "h": 1,
+      "tags": [
+        "fantasy",
+        "dungeon",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "던전 레버",
+        "fa-dungeon-lever"
+      ],
+      "description": "던전 레버 — iron lever switch on a stone block base, wooden handle tilted to one side",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-portcullis",
+      "name": "내리닫이 철문",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "fantasy",
+        "dungeon",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "내리닫이 철문",
+        "fa-portcullis"
+      ],
+      "description": "내리닫이 철문 — iron portcullis gate set in a stone arch frame, crossed iron grid with pointed bottom spikes",
+      "gateKind": "frame"
+    },
+    {
+      "id": "fa-sarcophagus",
+      "name": "석관",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "fantasy",
+        "dungeon",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "석관",
+        "fa-sarcophagus"
+      ],
+      "description": "석관 — stone sarcophagus with a carved knight lid figure, cracked corners and dust",
+      "gateKind": "box"
+    },
+    {
+      "id": "fa-gold-hoard",
+      "name": "금화 더미",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "dungeon",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "금화 더미",
+        "fa-gold-hoard"
+      ],
+      "description": "금화 더미 — glittering pile of gold coins with a jeweled crown, gems and a goblet on top",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-tavern-table",
+      "name": "선술집 테이블",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "tavern",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "선술집 테이블",
+        "fa-tavern-table"
+      ],
+      "description": "선술집 테이블 — round heavy wooden tavern table with foaming ale mugs, a candle and a plate of bread",
+      "gateKind": "low_furniture"
+    },
+    {
+      "id": "fa-ale-keg",
+      "name": "맥주 통 받침대",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "tavern",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "맥주 통 받침대",
+        "fa-ale-keg"
+      ],
+      "description": "맥주 통 받침대 — large oak ale keg lying on a wooden cradle with a brass tap and a mug beneath it",
+      "gateKind": "round_body"
+    },
+    {
+      "id": "fa-bar-counter",
+      "name": "바 카운터",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "tavern",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "바 카운터",
+        "fa-bar-counter"
+      ],
+      "description": "바 카운터 — wooden tavern bar counter with three brass beer taps, mugs and a bottle",
+      "gateKind": "low_furniture"
+    },
+    {
+      "id": "fa-tavern-stools",
+      "name": "나무 의자 둘",
+      "type": "prop",
+      "w": 2,
+      "h": 1,
+      "tags": [
+        "fantasy",
+        "tavern",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "나무 의자 둘",
+        "fa-tavern-stools"
+      ],
+      "description": "나무 의자 둘 — two round three-legged wooden stools side by side",
+      "gateKind": "seat"
+    },
+    {
+      "id": "fa-hearth",
+      "name": "벽난로",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "fantasy",
+        "tavern",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "벽난로",
+        "fa-hearth"
+      ],
+      "description": "벽난로 — stone hearth fireplace with a roaring fire, a cooking pot on a hook and logs stacked beside it",
+      "gateKind": "tall_furniture"
+    },
+    {
+      "id": "fa-forge",
+      "name": "대장간 화로",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "forge",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "대장간 화로",
+        "fa-forge"
+      ],
+      "description": "대장간 화로 — stone forge furnace glowing orange-hot with leather bellows on one side and tongs resting on the edge",
+      "gateKind": "tall_furniture"
+    },
+    {
+      "id": "fa-grindstone",
+      "name": "숫돌 바퀴",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "forge",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "숫돌 바퀴",
+        "fa-grindstone"
+      ],
+      "description": "숫돌 바퀴 — large round grindstone wheel on a wooden frame with a foot pedal and sparks",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-armor-stand",
+      "name": "갑옷 거치대",
+      "type": "prop",
+      "w": 1,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "forge",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "갑옷 거치대",
+        "fa-armor-stand"
+      ],
+      "description": "갑옷 거치대 — steel plate armor with helmet displayed on a wooden stand Reviewer rejected the previous drawing: front_elevation: The plinth has a one-row upper outline at row 24. Rows 25–30 form a single shaded front face down to the bottom outline at row 31. No front-edge line or elliptical rim marks a top surface around the post. Draw a top plane at least 3 rows deep beneath the post, with a clear front edge and at least 3 rows of front face below it. / front_elevation: Row 24 gives the plinth a one-row u",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r001/p11b00-r0.py",
+      "gateKind": "figure"
+    },
+    {
+      "id": "fa-quench-barrel",
+      "name": "담금질 통",
+      "type": "prop",
+      "w": 1,
+      "h": 1,
+      "tags": [
+        "fantasy",
+        "forge",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "담금질 통",
+        "fa-quench-barrel"
+      ],
+      "description": "담금질 통 — wooden barrel of dark water with steam and iron tongs holding a glowing blade",
+      "gateKind": "container"
+    },
+    {
+      "id": "fa-giant-mushroom",
+      "name": "거대 버섯",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "fantasy",
+        "wilds",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "거대 버섯",
+        "fa-giant-mushroom"
+      ],
+      "description": "거대 버섯 — giant red-capped mushroom with white spots and a thick pale stalk",
+      "gateKind": "organic"
+    },
+    {
+      "id": "fa-glow-mushrooms",
+      "name": "빛나는 버섯 군락",
+      "type": "prop",
+      "w": 2,
+      "h": 1,
+      "tags": [
+        "fantasy",
+        "wilds",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "빛나는 버섯 군락",
+        "fa-glow-mushrooms"
+      ],
+      "description": "빛나는 버섯 군락 — cluster of small glowing cyan mushrooms of different heights on mossy ground",
+      "gateKind": "organic"
+    },
+    {
+      "id": "fa-mossy-log",
+      "name": "이끼 낀 통나무",
+      "type": "prop",
+      "w": 3,
+      "h": 1,
+      "tags": [
+        "fantasy",
+        "wilds",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "이끼 낀 통나무",
+        "fa-mossy-log"
+      ],
+      "description": "이끼 낀 통나무 — fallen hollow log covered in green moss with small ferns and a mushroom",
+      "gateKind": "organic"
+    },
+    {
+      "id": "fa-crystal-flowers",
+      "name": "수정 꽃덤불",
+      "type": "prop",
+      "w": 2,
+      "h": 1,
+      "tags": [
+        "fantasy",
+        "wilds",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "수정 꽃덤불",
+        "fa-crystal-flowers"
+      ],
+      "description": "수정 꽃덤불 — bush with blue crystal-like flowers that sparkle among dark green leaves",
+      "gateKind": "organic"
+    },
+    {
+      "id": "fa-beehive",
+      "name": "꿀벌 통",
+      "type": "prop",
+      "w": 1,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "wilds",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "꿀벌 통",
+        "fa-beehive"
+      ],
+      "description": "꿀벌 통 — woven straw skep beehive on a wooden post with a few yellow bees and honey drips",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-dragon-egg-nest",
+      "name": "용알 둥지",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "wilds",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "용알 둥지",
+        "fa-dragon-egg-nest"
+      ],
+      "description": "용알 둥지 — nest of twigs and stones holding three large scaled dragon eggs in red, green and gold",
+      "gateKind": "organic"
+    },
+    {
+      "id": "fa-gothic-fence",
+      "name": "고딕 철책",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "dark",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "고딕 철책",
+        "fa-gothic-fence"
+      ],
+      "description": "고딕 철책 — wrought iron graveyard fence segment with spear-tipped bars and stone posts Reviewer rejected the previous drawing: front_elevation: On the upper rail, row 10 is a single light stripe between dark rows 9 and 11. The end posts also read face-on: their crowns widen through rows 1–3, then meet the broad stone faces in rows 4–8 without narrowing to form a front rim. Give the post caps a visible top plane at least 3 rows deep, with a distinct front edge above the stone face.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r001/p10b06-r0.py",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-angel-statue",
+      "name": "천사 석상",
+      "type": "prop",
+      "w": 1,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "dark",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "천사 석상",
+        "fa-angel-statue"
+      ],
+      "description": "천사 석상 — weathered stone angel statue with folded wings and bowed head on a plinth, moss streaks",
+      "gateKind": "figure"
+    },
+    {
+      "id": "fa-coffin",
+      "name": "관",
+      "type": "prop",
+      "w": 1,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "dark",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "관",
+        "fa-coffin"
+      ],
+      "description": "관 — dark wooden coffin standing upright with a silver cross on the lid",
+      "gateKind": "box"
+    },
+    {
+      "id": "fa-cursed-altar",
+      "name": "저주받은 제단",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "dark",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "저주받은 제단",
+        "fa-cursed-altar"
+      ],
+      "description": "저주받은 제단 — black stone altar with red glowing runes, two lit candles and a dark tome",
+      "gateKind": "box"
+    },
+    {
+      "id": "fa-throne",
+      "name": "왕좌",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "fantasy",
+        "castle",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "왕좌",
+        "fa-throne"
+      ],
+      "description": "왕좌 — royal gold throne with red velvet cushions and a tall carved back with a crown emblem, on a stone step",
+      "gateKind": "seat"
+    },
+    {
+      "id": "fa-banner-stand",
+      "name": "문장 깃발대",
+      "type": "prop",
+      "w": 1,
+      "h": 3,
+      "tags": [
+        "fantasy",
+        "castle",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "문장 깃발대",
+        "fa-banner-stand"
+      ],
+      "description": "문장 깃발대 — tall pole with a hanging blue heraldic banner showing a gold lion, gold finial on top",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-candelabra",
+      "name": "촛대",
+      "type": "prop",
+      "w": 1,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "castle",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "촛대",
+        "fa-candelabra"
+      ],
+      "description": "촛대 — tall standing iron candelabra with five lit white candles Reviewer rejected the previous drawing: front_elevation: Rows 22–23 form a two-row collar. Below it, rows 24–30 flare into the foot without a front edge separating a top surface from the face. The step inward at row 31 is the foot’s bottom outline. Draw an oval top at least three rows deep around the shaft, with a visible front rim and the foot’s face below. / front_elevation: The base flares outward from the stem in rows 22–28 and hold",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r001/p10b07-r0.py",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-war-table",
+      "name": "작전 탁자",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "castle",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "작전 탁자",
+        "fa-war-table"
+      ],
+      "description": "작전 탁자 — wooden war table with an unrolled map, small army figures and a dagger pinning the map",
+      "gateKind": "low_furniture"
+    },
+    {
+      "id": "fa-grimoire-shelf",
+      "name": "마도서 책장",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "fantasy",
+        "castle",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "마도서 책장",
+        "fa-grimoire-shelf"
+      ],
+      "description": "마도서 책장 — dark wood bookshelf of thick leather grimoires, one glowing purple, with a candle and skull",
+      "gateKind": "tall_furniture"
+    },
+    {
+      "id": "fa-bedroll",
+      "name": "야영 침낭",
+      "type": "prop",
+      "w": 2,
+      "h": 1,
+      "tags": [
+        "fantasy",
+        "camp",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "야영 침낭",
+        "fa-bedroll"
+      ],
+      "description": "야영 침낭 — rolled-out adventurer bedroll with a leather backpack and a waterskin at its head",
+      "gateKind": "flat"
+    },
+    {
+      "id": "fa-training-dummy",
+      "name": "훈련용 허수아비",
+      "type": "prop",
+      "w": 1,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "camp",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "훈련용 허수아비",
+        "fa-training-dummy"
+      ],
+      "description": "훈련용 허수아비 — straw training dummy on a wooden post with a burlap face and a target painted on its chest",
+      "gateKind": "figure"
+    },
+    {
+      "id": "fa-archery-target",
+      "name": "양궁 과녁",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "camp",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "양궁 과녁",
+        "fa-archery-target"
+      ],
+      "description": "양궁 과녁 — round straw archery target with red, white and yellow rings on a wooden easel, two arrows stuck in it Reviewer rejected the previous drawing: front_elevation: The stand’s horizontal beam has a top outline on row 21, one lighter wood row on 22, a darker front strip on 23, and a bottom outline on 24. The supports below show the front of the stand, but the beam shows at most one row of top surface. Expand its top plane to at least 3 source rows and mark its front edge above the darker apron. / front_elevation: The stand’s crossbeam has a d",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r001/p10b08-r0.py",
+      "gateKind": "frame"
+    }
+  ]
+}
