@@ -2,7 +2,7 @@
 //
 // - 차례 하나 = `codex exec --json` 프로세스 하나. 뒤이은 차례는 `codex exec resume <thread>` 로 같은 대화를 잇는다
 //   (그래서 --ephemeral 은 쓰지 않는다 — 대화 기록은 사용자의 ~/.codex 에 남는다, codex 를 직접 쓸 때와 같다).
-// - 잠금(D3): 셸·파일 쓰기·웹·브라우저·플러그인·하위 에이전트를 끈다. sandbox read-only + approval never 라 남은 apply_patch 도
+// - 잠금(D3): 셸·파일 쓰기·브라우저·플러그인·하위 에이전트를 끈다(허용된 조수 세션에서만 내장 web_search 만 선별 허용). sandbox read-only + approval never 라 남은 apply_patch 도
 //   쓰기가 거절된다(2026-10-20 실측). 사용자 config.toml·규칙 파일은 읽지 않는다(--ignore-user-config, 로그인은 그대로).
 // - 기본 지시문(코딩 에이전트용)은 model_instructions_file 로 우리 지시문으로 바꾼다.
 // - "Selected model is at capacity" 가 자주 섞인다(실측: 같은 명령이 번갈아 성공/실패) — 도구 호출 전 실패면 잠시 뒤 다시 보낸다.
@@ -29,14 +29,15 @@ const FALLBACK_MODELS: LocalCliModel[] = [
   { id: "gpt-6-luna", label: "GPT-6 Luna (빠름·가벼움)" },
 ];
 
-export function buildCodexArgs(work: string, instructionsPath: string, mcpUrl: string | undefined, options: { model?: string; effort?: string; resume?: string; images?: readonly string[] }): string[] {
+export function buildCodexArgs(work: string, instructionsPath: string, mcpUrl: string | undefined, options: { model?: string; effort?: string; resume?: string; images?: readonly string[]; webSearch?: boolean }): string[] {
+  const allowWebSearch = options.webSearch ?? Boolean(mcpUrl);
   return [
     "exec", ...(options.resume ? ["resume", options.resume] : []),
     "--json", "--skip-git-repo-check", "--ignore-user-config", "--ignore-rules",
     ...(options.resume ? [] : ["-s", "read-only", "-C", work]),
     "-c", `approval_policy="never"`,
     "-c", `sandbox_mode="read-only"`,
-    "-c", `web_search="disabled"`,
+    "-c", `web_search="${allowWebSearch ? "live" : "disabled"}"`,
     "-c", `model_instructions_file=${JSON.stringify(instructionsPath)}`,
     ...(mcpUrl ? [
       "-c", `mcp_servers.oprn.url=${JSON.stringify(mcpUrl)}`,
@@ -117,10 +118,12 @@ function openCodexSession(options: LocalCliSessionOptions, toolsEnabled = true):
       options.onEvent({ kind: "assistant", messageId: `${thread ?? "codex"}:${messageSeq}`, newRequest: afterDelivery, blocks: blocks as never });
       afterDelivery = false;
     };
+    const allowWebSearch = toolsEnabled && options.webSearch !== false;
     current = spawnJsonLines({
       binary: options.binary ?? "codex",
       args: buildCodexArgs(work.dir, instructionsPath, toolsEnabled ? options.mcpUrl : undefined, {
         model: options.model || ASSISTANT_CHATGPT_MODEL, effort: options.effort ?? ASSISTANT_CHATGPT_EFFORT,
+        webSearch: allowWebSearch,
         ...(thread ? { resume: thread } : {}), ...(imageFiles.length ? { images: imageFiles } : {}),
       }),
       cwd: work.dir,
@@ -128,12 +131,28 @@ function openCodexSession(options: LocalCliSessionOptions, toolsEnabled = true):
       stdin: text,
       onJson: (line) => {
         options.onRaw?.(line);
-        const item = line.item as { type?: string; text?: string; tool?: string; server?: string; result?: unknown; error?: { message?: string } | null; message?: string } | undefined;
+        const item = line.item as { type?: string; id?: string; text?: string; tool?: string; server?: string; query?: string; action?: { type?: string; query?: string }; results?: unknown[]; result?: unknown; error?: { message?: string } | null; message?: string } | undefined;
         if (line.type === "thread.started" && typeof line.thread_id === "string") thread = line.thread_id;
         else if (line.type === "item.started" && item?.type === "mcp_tool_call") { toolCalls += 1; assistant([{ type: "tool_use", name: String(item.tool ?? "") }]); }
         else if (line.type === "item.completed" && item?.type === "mcp_tool_call") {
           const delivered = item.error ? { type: "tool_result", is_error: true, content: [{ type: "text", text: item.error.message ?? "" }] } : mcpResultAsDelivered(item.result);
           if (delivered) options.onEvent({ kind: "delivered", payload: [delivered] });
+          afterDelivery = true;
+        } else if (line.type === "item.started" && item?.type === "web_search") {
+          toolCalls += 1;
+          const id = String(item.id ?? `codex_ws_${toolCalls}`);
+          const query = (typeof item.query === "string" && item.query.trim()) ? item.query.trim() : (typeof item.action?.query === "string" ? item.action.query.trim() : "");
+          assistant([{ type: "tool_use", name: "web_search" }]);
+          options.onEvent({ kind: "native_tool_start", id, name: "web_search", ...(query ? { args: { query } } : {}) });
+        } else if (line.type === "item.completed" && item?.type === "web_search") {
+          const id = String(item.id ?? `codex_ws_${toolCalls}`);
+          const query = (typeof item.query === "string" && item.query.trim()) ? item.query.trim() : (typeof item.action?.query === "string" ? item.action.query.trim() : "");
+          const count = Array.isArray(item.results) ? item.results.length : 0;
+          const ok = !item.error;
+          const summary = ok
+            ? (query ? `웹 검색: ${query}${count ? ` (${count}건)` : ""}` : count ? `웹 검색 결과 ${count}건` : "웹 검색 완료")
+            : (item.error?.message || "웹 검색 실패");
+          options.onEvent({ kind: "native_tool_end", id, name: "web_search", ok, summary });
           afterDelivery = true;
         } else if (line.type === "item.completed" && item?.type === "agent_message" && typeof item.text === "string") assistant([{ type: "text", text: item.text }]);
         else if (line.type === "item.completed" && item?.type === "reasoning" && typeof item.text === "string") assistant([{ type: "thinking", text: item.text }]);

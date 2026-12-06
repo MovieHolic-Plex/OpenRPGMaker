@@ -42,6 +42,8 @@ export interface LocalCliLoopSetup {
   readonly promptKey?: string;
   /** 앞선 워커 실행의 CLI 대화. 지시문·도구·모델이 같을 때만 클라이언트가 싣는다(sessionResume.ts). */
   readonly resumeSessionId?: string;
+  /** CLI 내장 웹 검색을 선별 허용할지 여부. 기본 true(smallTask·리드 오케스트레이터 등은 false). */
+  readonly webSearch?: boolean;
 }
 
 export interface LocalCliLoopStats {
@@ -250,6 +252,24 @@ export async function createLocalCliLoop(setup: LocalCliLoopSetup): Promise<Loca
       if (index >= 0) { const [row] = sentResults.splice(index, 1); if (event.ok && !row!.isError) pendingDelivered.push(asDelivered(row!)); }
       return;
     }
+    if (event.kind === "native_tool_start") {
+      lastActivity = Date.now();
+      emit({ type: "tool_execution_start", toolCallId: event.id, toolName: event.name, args: event.args ?? {} });
+      return;
+    }
+    if (event.kind === "native_tool_end") {
+      lastActivity = Date.now();
+      const summary = event.summary ?? (event.ok ? "웹 검색 완료" : "웹 검색 실패");
+      weigh(event.name, [{ type: "text", text: summary }]);
+      emit({
+        type: "tool_execution_end",
+        toolCallId: event.id,
+        toolName: event.name,
+        isError: !event.ok,
+        result: { content: [{ type: "text", text: summary }] },
+      });
+      return;
+    }
     if (event.kind === "stderr") { stderrTail = (stderrTail + event.text).slice(-2000); return; }
     if (event.kind === "assistant") {
       if (event.newRequest) {
@@ -295,6 +315,7 @@ export async function createLocalCliLoop(setup: LocalCliLoopSetup): Promise<Loca
     ...(setup.signal ? { signal: setup.signal } : {}), ...(setup.onRaw ? { onRaw: setup.onRaw } : {}),
     ...(setup.promptKey ? { promptKey: setup.promptKey } : {}),
     ...(setup.resumeSessionId ? { resumeSessionId: setup.resumeSessionId } : {}),
+    ...(setup.webSearch !== undefined ? { webSearch: setup.webSearch } : {}),
     onEvent: onCliEvent,
   });
 

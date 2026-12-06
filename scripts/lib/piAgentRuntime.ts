@@ -869,6 +869,7 @@ async function runPiSmallTask(request: PiAgentRequest, scope: NonNullable<PiAgen
   const local = cli ? await createLocalCliLoop({
     cli, model: request.model, signal, systemPrompt: [systemPrompt], tools, resolveFallbackTool,
     effort: effort === "low" || effort === "medium" || effort === "high" ? effort : undefined,
+    webSearch: false,
     onPayload,
   }) : undefined;
   let smallTaskContext: { tools?: PiToolShape[] } | null = null;
@@ -1025,8 +1026,10 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
   const allowedDefinitions = selectPiToolDefinitions(undefined, {
     readOnly: isReadOnly, toolNames: effectiveToolNames,
   }).filter(tool => !toolHiddenByMonsterLock(ctx.project, tool.name, ctx));
+  // 로컬 CLI 는 Codex OAuth 에 묶인 MCP web_search 대신 각 CLI 자신의 내장 웹 검색(WebSearch / web_search / search_web / google_web_search)을 선별 허용한다.
+  const nativeCliWebSearch = Boolean(localCli) && !isLeadOrchestrator && allowedDefinitions.some(tool => tool.name === WEB_SEARCH_TOOL);
   // find_tools 는 레지스트리 전체를 찾는다 — 결과를 이 실행의 경계로 걸러 「찾았는데 못 부르는」 이름을 막는다.
-  const allowedNames = new Set(allowedDefinitions.map(tool => tool.name));
+  const allowedNames = new Set(allowedDefinitions.map(tool => tool.name).filter(name => !(localCli && name === WEB_SEARCH_TOOL)));
   // 공간 시공 실행인가 — 선언 모델이 고른 첫 노출 도구로 판정한다. 목록이 없으면(전체 카탈로그) 모른다고 보고 싣는다.
   // 공간 규칙·밑그림 도구는 대사·가격·이름 고치기에도 매번 실렸다(2026-10-07 조수 시험: 호출마다 약 6만 토큰).
   const spatialWork = isLeadOrchestrator
@@ -1073,9 +1076,10 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
         },
       }));
     }
-    // 웹 검색은 레지스트리 셰이프가 순수 핸드오프라 네트워크가 없다 — 발견 경로도 실제 실행으로 보낸다.
+    // 웹 검색은 레지스트리 셰이프가 순수 핸드오프라 네트워크가 없다 — 비-CLI(직접 API) 경로에서만 실제 실행 셰이프로 보낸다.
+    // 로컬 CLI 경로는 각 CLI 내장 웹 검색을 쓰므로 MCP web_search 를 선언하지 않는다.
     if (name === WEB_SEARCH_TOOL) {
-      return allowedDefinitions.some(tool => tool.name === WEB_SEARCH_TOOL)
+      return !localCli && allowedDefinitions.some(tool => tool.name === WEB_SEARCH_TOOL)
         ? wrapTool(createWebSearchTool({ codexApiKey: options.codexApiKey, onCall: recordCall }))
         : undefined;
     }
@@ -2117,8 +2121,9 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
     const shape = shapeFor(name);
     if (shape) declare(shape);
   }
-  if (!isLeadOrchestrator && allowedDefinitions.some(tool => tool.name === WEB_SEARCH_TOOL)) {
-    // Codex 자격이 없어도 선언한다 — 툴이 실패 이유를 말하는 편이 "없는 툴" 보다 정직하다.
+  if (!isLeadOrchestrator && !localCli && allowedDefinitions.some(tool => tool.name === WEB_SEARCH_TOOL)) {
+    // 비-CLI 경로에서는 Codex 자격이 없어도 선언한다 — 툴이 실패 이유를 말하는 편이 "없는 툴" 보다 정직하다.
+    // 로컬 CLI 경로는 각 CLI 내장 웹 검색(nativeCliWebSearch)을 쓰므로 MCP web_search 를 중복 노출하지 않는다.
     declare(wrapTool(createWebSearchTool({ codexApiKey: options.codexApiKey, onCall: recordCall })));
   }
   if (incremental && request.applyMode === "step") tools.push(wrapTool({
@@ -2314,7 +2319,9 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
         ...systemPrompt,
       ]
     : [
-        "너는 OPRN 에디터(RPG 제작 도구)의 조수다. 프로젝트는 oprn MCP 서버의 도구로만 읽고 고친다. 파일·셸·웹 도구는 없다.",
+        nativeCliWebSearch
+          ? "너는 OPRN 에디터(RPG 제작 도구)의 조수다. 프로젝트는 oprn MCP 서버의 도구로만 읽고 고친다. 파일·셸·브라우저·웹페치 도구는 없다. 최신 사실이나 실존 작품 레퍼런스 확인이 필요할 때는 이 CLI의 내장 웹 검색 도구를 쓴다."
+          : "너는 OPRN 에디터(RPG 제작 도구)의 조수다. 프로젝트는 oprn MCP 서버의 도구로만 읽고 고친다. 파일·셸·웹 도구는 없다.",
         cliToolFreezeOn()
           ? `${CLI_LAZY_TOOLS_LINE} When done, briefly tell the user in Korean what you changed.`
           : "find_tools 로 찾은 도구는 다음 단계부터 도구 목록에 나타난다(이름 앞에 CLI 가 붙이는 접두가 있을 수 있다). 끝나면 사용자에게 한국어로 무엇을 바꿨는지 짧게 보고한다.",
@@ -2340,6 +2347,7 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
     cli: localCli,
     systemPrompt: localLoopSystemPrompt,
     tools, onPayload, resolveFallbackTool,
+    webSearch: nativeCliWebSearch,
     ...(options.v2?.callSchema ? { callSchema: options.v2.callSchema } : {}),
     ...(request.model ? { model: request.model } : {}),
     ...(request.thinkingLevel === "low" || request.thinkingLevel === "medium" || request.thinkingLevel === "high" ? { effort: request.thinkingLevel } : {}),
@@ -2598,7 +2606,7 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
         // 실패 사유를 요약에 싣는다 — 일반 문구만 남기면 녹화(tools.jsonl)로 원인을 알 수 없었다
         // (r0735: rename_switch·set_build_spec 의 인자 오류, show_map_region 의 이미지 경로 부재).
         summary: withErrorDetail(
-          publicationFailed ? "변경 적용 실패 또는 실행 중단" : record?.summary ?? (event.isError ? "실행 실패(인자 검증 또는 예외)" : ""),
+          publicationFailed ? "변경 적용 실패 또는 실행 중단" : record?.summary ?? (event.isError ? "실행 실패(인자 검증 또는 예외)" : (name === WEB_SEARCH_TOOL ? modelText : "")),
           event.isError && (publicationFailed || !record) ? toolErrorText(event.result) : "",
         ),
       });
