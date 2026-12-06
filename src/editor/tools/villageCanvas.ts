@@ -205,6 +205,7 @@ export interface CanvasDoorRecord {
   readonly door: readonly [number, number];
   readonly step: readonly [number, number];
   readonly front: readonly [number, number];
+  readonly width?: number;
 }
 
 export interface CanvasPlacedBuilding {
@@ -678,6 +679,43 @@ function entrancePartOf(k: StructureKitDef): KitEntrancePart | undefined {
 function entranceStepDy(k: StructureKitDef, ent: KitEntrancePart): number {
   if (ent.h && ent.h > 1 && ent.dy + ent.h <= k.height) return ent.dy + ent.h - 1;
   return ent.dy;
+}
+
+/** 타일셋 메타만 보고 건물의 실제 문 앞 접근 칸 상대 y 를 계산한다(중정/테라스 건물은 kit.height 가 아니라 문 바로 아래). */
+function entranceFrontDy(ts: TilesetDef | undefined, k: StructureKitDef, ent: KitEntrancePart): number {
+  const sy = entranceStepDy(k, ent);
+  const row = k.rows[sy];
+  const tLow = row?.tiles?.[ent.dx] ?? -1;
+  const tUp = row?.upperTiles?.[ent.dx] ?? -1;
+  const meta = ts?.tileMeta;
+  const blocked = (t: number) => t >= 0 && meta?.[t]?.passage !== undefined && meta[t]!.passage !== "passable" && meta[t]!.passage !== "star";
+  // 디딤돌(passable) entrance(조선·bd-v5-bld-*)면 sy 자체가 문 앞 칸이고, 막힌 문 칸(전 야외 칩셋 대부분)이면 sy + 1 이 문 앞 칸이다.
+  return blocked(tLow) || blocked(tUp) ? sy + 1 : sy;
+}
+
+/** 맵에 실제로 찍힌 건물 입구의 (문 칸, 문 앞 접근 칸) — solid 문은 step 자체가 door, passable 디딤돌은 바로 위 solid 칸이 door. */
+function resolveCanvasDoorPair(
+  draft: Project,
+  map: GameMap,
+  bx: number,
+  by: number,
+  kit: StructureKitDef,
+  ent: KitEntrancePart,
+): { door: readonly [number, number]; step: readonly [number, number]; front: readonly [number, number]; width: number } {
+  const stepX = bx + ent.dx;
+  const stepY = by + entranceStepDy(kit, ent);
+  const width = Math.max(1, ent.w ?? 1);
+  if (stepX >= 0 && stepY >= 0 && stepX < map.width && stepY < map.height && !isPassable(draft, map, stepX, stepY)) {
+    return { door: [stepX, stepY], step: [stepX, stepY], front: [stepX, stepY + 1], width };
+  }
+  // passable 디딤돌(joseon_baram · bd-v5-bld-*): 위쪽 첫 막힌 칸이 문, 그 바로 아래가 문 앞.
+  let doorY = Math.max(0, stepY - 1);
+  for (let dy = 1; dy <= 3; dy++) {
+    const ty = stepY - dy;
+    if (ty >= 0 && ty < map.height && !isPassable(draft, map, stepX, ty)) { doorY = ty; break; }
+  }
+  const frontY = Math.min(map.height - 1, doorY + 1);
+  return { door: [stepX, doorY], step: [stepX, stepY], front: [stepX, frontY], width };
 }
 
 function isSignatureBuildingKit(kitId: string): boolean {
@@ -1905,7 +1943,7 @@ function filteredCanvasCatalog(ts: TilesetDef, query: string, tag: string, rawMa
 
   const fmtLine = (k: StructureKitDef) => {
     const ent = entrancePartOf(k);
-    const door = ent ? ` door(${ent.dx},${entranceStepDy(k, ent)}) front(x+${ent.dx},y+${k.height})` : "";
+    const door = ent ? ` door(${ent.dx},${entranceStepDy(k, ent)}) front(x+${ent.dx},y+${entranceFrontDy(ts, k, ent)})` : "";
     return `- ${k.id} (${k.width}×${k.height}${door}) — ${k.name ?? k.id}`;
   };
 
@@ -3528,7 +3566,7 @@ function polishBeodeulCanvas(
   for (const b of placedBuildings) {
     const ent = entrancePartOf(b.kit);
     const fx = ent ? b.x + ent.dx : isSignatureBuildingKit(b.kitId) ? b.x + Math.floor(b.kit.width / 2) : -1;
-    const fy = b.y + b.kit.height;
+    const fy = ent ? b.y + entranceFrontDy(ts, b.kit, ent) : b.y + b.kit.height;
     if (fx >= 0 && fy >= 0 && fx < W && fy < H) worn.push(fy * W + fx);
   }
   try {
@@ -3965,9 +4003,10 @@ export function layVillageCanvasInDraft(
     for (const b of placedBuildings) {
       for (const ent of entrancePartsOf(b.kit)) {
         const fx = b.x + ent.dx;
-        const fy = b.y + b.kit.height;
+        const fy = b.y + entranceFrontDy(ts, b.kit, ent);
+        const w = Math.max(1, ent.w ?? 1);
         for (let dy = -1; dy <= 1; dy++) {
-          for (let dx = -1; dx <= 1; dx++) {
+          for (let dx = -1; dx <= w; dx++) {
             const gx = fx + dx, gy = fy + dy;
             if (gx >= 0 && gy >= 0 && gx < W && gy < H) protectedCells.add(gy * W + gx);
           }
@@ -4040,7 +4079,10 @@ export function layVillageCanvasInDraft(
       if (locName) {
         const ent = entrancePartOf(b.kit);
         const note = ent
-          ? `종류 ${b.kitId} · 문 (${b.x + ent.dx},${b.y + entranceStepDy(b.kit, ent)}) · 문 앞 접근칸 (${b.x + ent.dx},${b.y + b.kit.height})`
+          ? (() => {
+            const pair = resolveCanvasDoorPair(draft, map, b.x, b.y, b.kit, ent);
+            return `종류 ${b.kitId} · 문 (${pair.door[0]},${pair.door[1]}) · 문 앞 접근칸 (${pair.front[0]},${pair.front[1]})`;
+          })()
           : isSignatureBuildingKit(b.kitId)
             ? `종류 ${b.kitId} · 문 앞 접근칸 (${b.x + Math.floor(b.kit.width / 2)},${b.y + b.kit.height})`
             : `종류 ${b.kitId}`;
@@ -4190,29 +4232,24 @@ export function layVillageCanvasInDraft(
 
     if (!ba.background && ents.length === 1) {
       const ent = ents[0]!;
-      const stepX = ba.x + ent.dx;
-      const stepY = ba.y + entranceStepDy(ba.kit, ent);
-      const frontX = ba.x + ent.dx;
-      const frontY = ba.y + ba.kit.height;
+      const resolved = resolveCanvasDoorPair(draft, map, ba.x, ba.y, ba.kit, ent);
+      const [frontX, frontY] = resolved.front;
+      const [stepX, stepY] = resolved.step;
       const frontOccludedBySouthBuilding = placedBuildings.some((other, idx) =>
         idx !== a && (other.y + other.kit.height) > (ba.y + ba.kit.height)
         && frontX >= other.x && frontX < other.x + other.kit.width
         && frontY >= other.y && frontY < other.y + other.kit.height,
       );
       if (!frontOccludedBySouthBuilding) {
-        let doorY = Math.max(0, stepY - 1);
-        for (let dy = 1; dy <= 3; dy++) {
-          const ty = stepY - dy;
-          if (ty >= 0 && !isPassable(draft, map, stepX, ty)) { doorY = ty; break; }
-        }
-        doorPair = [stepX, doorY];
-        frontPair = [frontX, frontY];
+        doorPair = resolved.door;
+        frontPair = resolved.front;
         doors.push({
           piece: ba.kitId,
           name: ba.label?.trim() || ba.kit.name || ba.kitId,
           door: doorPair,
-          step: [stepX, stepY],
+          step: resolved.step,
           front: frontPair,
+          ...(resolved.width > 1 ? { width: resolved.width } : {}),
         });
         doorsTotal++;
         const inB = frontX >= 0 && frontY >= 0 && frontX < W && frontY < H;
@@ -4256,46 +4293,46 @@ export function layVillageCanvasInDraft(
     } else if (!ba.background && ents.length > 1) {
       const baseName = ba.label?.trim() || ba.kit.name || ba.kitId;
       let anyReached = false;
-      const bottomEnts = ents.filter((e) => e.dy === ba.kit.height - 1);
+      const bottomEnts = ents.filter((e) => entranceStepDy(ba.kit, e) === ba.kit.height - 1);
       const checked = bottomEnts.length ? bottomEnts : [entrancePartOf(ba.kit)!];
       for (const ent of ents) {
-        const stepX = ba.x + ent.dx;
-        const stepY = ba.y + ent.dy;
-        const frontX = stepX;
-        const frontY = ent.dy === ba.kit.height - 1 ? ba.y + ba.kit.height : stepY + 1;
+        const resolved = resolveCanvasDoorPair(draft, map, ba.x, ba.y, ba.kit, ent);
+        const [frontX, frontY] = resolved.front;
+        const [stepX, stepY] = resolved.step;
         const inB = frontX >= 0 && frontY >= 0 && frontX < W && frontY < H;
         const reach = (inB && visited[frontY * W + frontX] === 1)
           || (stepX >= 0 && stepX < W && stepY >= 0 && stepY < H && visited[stepY * W + stepX] === 1);
         if (reach) {
           anyReached = true;
           if (!doorPair) {
-            doorPair = [stepX, Math.max(0, stepY - 1)];
-            frontPair = [frontX, frontY];
+            doorPair = resolved.door;
+            frontPair = resolved.front;
           }
           doors.push({
             piece: ba.kitId,
             name: baseName,
-            door: [stepX, Math.max(0, stepY - 1)],
-            step: [stepX, stepY],
-            front: [frontX, frontY],
+            door: resolved.door,
+            step: resolved.step,
+            front: resolved.front,
+            ...(resolved.width > 1 ? { width: resolved.width } : {}),
           });
         }
       }
-      const primary = checked[0]!;
-      const pFrontX = ba.x + primary.dx;
-      const pFrontY = ba.y + ba.kit.height;
+      const primary = resolveCanvasDoorPair(draft, map, ba.x, ba.y, ba.kit, checked[0]!);
+      const [pFrontX, pFrontY] = primary.front;
       doorsTotal++;
       if (anyReached) {
         doorsReachable++;
       } else {
-        doorPair = [pFrontX, Math.max(0, ba.y + primary.dy - 1)];
-        frontPair = [pFrontX, pFrontY];
+        doorPair = primary.door;
+        frontPair = primary.front;
         doors.push({
           piece: ba.kitId,
           name: baseName,
           door: doorPair,
-          step: [pFrontX, ba.y + primary.dy],
+          step: primary.step,
           front: frontPair,
+          ...(primary.width > 1 ? { width: primary.width } : {}),
         });
         unreachableDoors.push(`${ba.kitId}@(${ba.x},${ba.y}) front=(${pFrontX},${pFrontY})`);
       }

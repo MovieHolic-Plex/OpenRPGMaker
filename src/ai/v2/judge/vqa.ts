@@ -75,7 +75,14 @@ export interface VqaShotPlanOptions {
   readonly changedMapIds?: ReadonlySet<string>;
 }
 
-/** 맵 화면 렌더에 실제로 보이는 데이터만 뽑는다 — BGM·조우율·대사 텍스트만 바뀐 턴은 제외한다. */
+function hasVisibleEventGraphic(graphic: unknown): boolean {
+  if (!graphic || typeof graphic !== "object") return false;
+  const g = graphic as Record<string, unknown>;
+  if (g.transparent === true) return false;
+  return Boolean(g.sprite || g.appearanceId || g.tileId !== undefined || g.objectId || g.interactivePropId || g.iconResourceId);
+}
+
+/** 맵 화면 렌더에 실제로 보이는 데이터만 뽑는다 — BGM·조우율·대사·조건 페이지만 바뀐 턴은 제외한다. */
 function mapVisualSnapshot(map: GameMap): unknown {
   return {
     width: map.width,
@@ -96,18 +103,26 @@ function mapVisualSnapshot(map: GameMap): unknown {
     background: map.background ?? null,
     worldmapSource: map.worldmapSource ?? null,
     climate: map.climate ?? null,
-    events: (map.events ?? []).map((ev) => ({
-      id: ev.id,
-      x: ev.x,
-      y: ev.y,
-      sprite: ev.sprite ?? null,
-      pages: (ev.pages ?? []).map((p) => ({
-        graphic: p.graphic,
-        priority: p.priority,
-        footprint: p.footprint ?? null,
-        conditions: p.conditions,
-      })),
-    })),
+    events: (map.events ?? []).flatMap((ev) => {
+      // 투명 이벤트(pages가 있고 가시 그래픽이 전혀 없는 이동 발판·조사 지점 등)의 추가·수정은
+      // 맵 스크린샷 픽셀을 1px도 바꾸지 않으므로 시각 스냅샷에서 제외해 불필요한 VQA·타일 훼손을 막는다.
+      const visiblePages: unknown[] = [];
+      const seen = new Set<string>();
+      for (const p of ev.pages ?? []) {
+        if (!hasVisibleEventGraphic(p.graphic)) continue;
+        const entry = { graphic: p.graphic, priority: p.priority, footprint: p.footprint ?? null };
+        const key = JSON.stringify(entry);
+        if (!seen.has(key)) { seen.add(key); visiblePages.push(entry); }
+      }
+      if (!ev.sprite && (ev.pages?.length ?? 0) > 0 && visiblePages.length === 0) return [];
+      return [{
+        id: ev.id,
+        x: ev.x,
+        y: ev.y,
+        sprite: ev.sprite ?? null,
+        pages: visiblePages,
+      }];
+    }),
   };
 }
 

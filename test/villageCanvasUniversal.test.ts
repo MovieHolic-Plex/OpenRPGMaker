@@ -621,4 +621,39 @@ describe("Track C: v2 routing, make_place bounce, and map diversity", () => {
       expect(audit.defects, `${tid} defects: ${JSON.stringify(audit.defects)}`).toEqual([]);
     }
   });
+
+  it("reports exact door & front coordinates (front = door.y + 1) for recessed courtyard, terrace, and passable-threshold buildings", () => {
+    const project = createBlankProject();
+    let mapId = "";
+    const res = layVillageCanvasInDraft(project, {
+      tilesetId: "beodeul_city",
+      width: 56,
+      height: 44,
+      baseMaterial: "beodeul_grass",
+      surfaces: [
+        { material: "beodeul_road_autotile", paths: [{ points: [{ x: 28, y: 43 }, { x: 28, y: 20 }, { x: 10, y: 20 }, { x: 46, y: 20 }], width: 3 }] },
+      ],
+      buildings: [
+        { kitId: "bd-bgen-coaching-inn-courtyard", x: 4, y: 6, label: "중정 여관" },
+        { kitId: "bd-bgen-royal-terrace-palace", x: 24, y: 6, label: "테라스 궁전" },
+        { kitId: "bd-v5-bld-frontier-inn", x: 46, y: 14, label: "국경 주점" },
+      ],
+    }, {
+      tilesetId: "beodeul_city",
+      prepare: (W, H, tid) => {
+        mapId = (createMapTool.run(project, { name: "문 좌표 검증 마을", width: W, height: H, tilesetId: tid, border: "none" }).data as { mapId: string }).mapId;
+        return { map: project.maps[mapId]! };
+      },
+    });
+    const doors = ((res.data as { doors?: { piece: string; door: [number, number]; front: [number, number] }[] } | undefined)?.doors) ?? [];
+    expect(doors.length).toBeGreaterThanOrEqual(3);
+    for (const d of doors) {
+      expect(d.front[0], `${d.piece} front.x == door.x`).toBe(d.door[0]);
+      expect(d.front[1], `${d.piece} front.y == door.y + 1`).toBe(d.door[1] + 1);
+    }
+    const courtyard = doors.find((d) => d.piece === "bd-bgen-coaching-inn-courtyard")!;
+    // bd-bgen-coaching-inn-courtyard (16x13) has solid door at dy=9 (not dy=8, and front is dy=10, not y+13)
+    expect(courtyard.door[1]).toBeLessThan(6 + 12);
+    expect(courtyard.front[1]).toBe(courtyard.door[1] + 1);
+  });
 });

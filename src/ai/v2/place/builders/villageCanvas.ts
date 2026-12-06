@@ -239,11 +239,13 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
   const doors = (data.doors ?? []).map((d) => ({
     x: d.front[0],
     y: d.front[1],
-    kit: `${d.piece} ${d.name}`.trim(),
+    door: d.door,
+    front: d.front,
+    kit: d.piece,
     label: d.name,
   }));
   const doorSummary = doors.length
-    ? ` — 문 앞: ${doors.slice(0, 8).map((d) => `${d.label}(${d.x},${d.y})`).join(", ")}${doors.length > 8 ? ` 외 ${doors.length - 8}곳` : ""}`
+    ? ` — 건물 문: ${doors.slice(0, 8).map((d) => `${d.label} door(${d.door[0]},${d.door[1]}) front(${d.front[0]},${d.front[1]})`).join(", ")}${doors.length > 8 ? ` 외 ${doors.length - 8}곳` : ""}`
     : "";
   const s = data.stats ?? {};
   return {
@@ -254,7 +256,7 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
     warnings,
     missingArt: [],
     calls: run.calls.slice(first),
-    state: { canvas: true, tilesetId, doors: doors.map(({ x, y, kit }) => ({ x, y, kit })) },
+    state: { canvas: true, tilesetId, doors: doors.map(({ x, y, door, front, kit, label }) => ({ x, y, door, front, kit, label })) },
   };
 }
 
