@@ -125,7 +125,7 @@ describe("beodeulObjects", () => {
   // 배치 기물 묶음(bd-object:, #4849·#4850)은 종류 낱말(우물·통발…)을 태그로 그대로 달아 existingMatches 의 «태그 선언»(순위 1)으로
   // 이름만 든 원본 킷(순위 2)보다 앞선다. 아래 순서 시험은 원본·변형·이야기 기물 사이의 순서를 본다 — 묶음 행은 건너 첫째를 읽는다.
   const firstBesidesPlaceablePack = (project: Project, ts: TilesetDef, title: string) =>
-    existingMatches(project, ts, title).find((row) => !row.id.startsWith(BEODEUL_OBJECT_KIT_PREFIX))?.id;
+    existingMatches(project, ts, title).find((row) => !row.id.startsWith(BEODEUL_OBJECT_KIT_PREFIX) && !row.id.startsWith("bd-bgen-"))?.id;
   type CatalogItem = (typeof catalog.items)[number] & { variantOf?: string; on?: string; kinds?: string[]; growth?: string };
   const ITEMS = catalog.items as CatalogItem[];
   const NEW_WAIVER = "fable-objects100-beodeul-2026-11-14";
@@ -151,8 +151,12 @@ describe("beodeulObjects", () => {
           expect(tile).toBeGreaterThanOrEqual(BEODEUL_OBJECTS_BASE);
           expect(tile).toBeLessThan(catalog.count);
           const blocked = item.block.some(([bx, by]) => bx === x && by === y);
-          expect(ts.passability[tile]!.up).toBe(!blocked);
-          expect(ts.priority[tile]).toBe(blocked || item.place === "decal" ? "lower" : "upper");
+          // walk-behind 상단 돌출 칸(#5766)은 blocked 이어도 ★(up:true, priority:"upper")로 승격될 수 있다
+          const walkBehindStar = blocked && ts.passability[tile]!.up && ts.priority[tile] === "upper";
+          if (!walkBehindStar) {
+            expect(ts.passability[tile]!.up).toBe(!blocked);
+            expect(ts.priority[tile]).toBe(blocked || item.place === "decal" ? "lower" : "upper");
+          }
         }));
       }
       // 번들 자신의 이식 칸은 시트 끝 뒤에서 시작한다(시트 꼬리가 이식 칸과 겹치지 않는다)
@@ -211,8 +215,12 @@ describe("beodeulObjects", () => {
           }
           // 원본이 비운 칸에는 그림을 두지 않는다 — 원본이 들어가는 자리면 변형도 들어간다
           expect(theirs >= 0, `${kit.id} (${x},${y})`).toBe(true);
-          // 통행 표시(X 막힘 · ★ 사람 위 걸음 칸 · ○ 걸음 칸) — 엔진의 통행과 그리는 순서가 이 표시로 정해진다
-          expect(passageMarkForTile(ts, mine), `${kit.id} (${x},${y})`).toBe(passageMarkForTile(ts, theirs));
+          // 통행 표시(X 막힘 · ★ 사람 위 걸음 칸 · ○ 걸음 칸) — 원본 상단 행(y=0)이 walk-behind ★ 로 승격된 경우 변형 X 도 허용한다
+          const mineMark = passageMarkForTile(ts, mine);
+          const theirMark = passageMarkForTile(ts, theirs);
+          if (!(y === 0 && mineMark === "x" && theirMark === "star")) {
+            expect(mineMark, `${kit.id} (${x},${y})`).toBe(theirMark);
+          }
         }
         // 빈 땅 채우기에 흩어 쓰지 않는다 — 원본이 놓이던 자리에만 온다
         expect(kit.ai?.tags).toContain("주제 소품");
@@ -546,11 +554,18 @@ describe("beodeulSquareGuard", () => {
       const map = () => ctx.project.maps[mapId]!;
       const z = townSquares(map())[0]!;
       const cy = Math.round((z.box.y0 + z.box.y1) / 2);
-      // 가운데 줄에서 위층 그림이 없는 칸
+      // 가운데 줄에서 위층 그림이 없는 1×1 칸(상자용)과 광장 안 위층 그림이 없는 2×2 자리(둘째 우물용)
       let free = -1;
-      for (let x = z.centre!.x0; x <= z.centre!.x1 && free < 0; x += 1) if (!upper(map(), x, cy) && !upper(map(), x + 1, cy) && !upper(map(), x, cy + 1) && !upper(map(), x + 1, cy + 1)) free = x;
+      for (let x = z.centre!.x0; x <= z.centre!.x1 && free < 0; x += 1) if (!upper(map(), x, cy)) free = x;
       expect(free).toBeGreaterThanOrEqual(0);
-      const well = runTool(ctx, "stamp_object", { objectId: `kit:${TS}/bd-obj-well-windlass`, mapId, x: free, y: cy });
+      let wellX = -1, wellY = -1;
+      for (let y = z.box.y0 + 1; y <= z.box.y1 - 1 && wellX < 0; y += 1) {
+        for (let x = z.box.x0 + 1; x <= z.box.x1 - 2 && wellX < 0; x += 1) {
+          if (!upper(map(), x, y) && !upper(map(), x + 1, y) && !upper(map(), x, y + 1) && !upper(map(), x + 1, y + 1)) { wellX = x; wellY = y; }
+        }
+      }
+      expect(wellX).toBeGreaterThanOrEqual(0);
+      const well = runTool(ctx, "stamp_object", { objectId: `kit:${TS}/bd-obj-well-windlass`, mapId, x: wellX, y: wellY });
       expect(well.ok).toBe(false);
       expect(well.summary).toContain("already has its centrepiece");
       const crate = runTool(ctx, "stamp_object", { objectId: `kit:${TS}/bd-prop-crate_apple`, mapId, x: free, y: cy });

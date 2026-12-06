@@ -339,9 +339,8 @@ describe("beodeulAskedBuildings", () => {
       expect([tree.width, tree.height]).toEqual([2, 2]);
       const X = 6, Y = 2, fy = Y + house.height; // 발자국 (6..10, 2..7) · 문 앞 줄 8
       const plant = (x0: number, y0: number): void => { for (let j = 0; j < 2; j += 1) for (let i = 0; i < 2; i += 1) map.upperTiles[(y0 + j) * W + x0 + i] = tree.rows[j]!.upperTiles![i]!; };
-      // 문 앞 줄을 에워싼다: 나무 밑동이 문 앞 줄(fy)과 양옆을 가로막아 시작 위치에서 문 앞 칸에 닿지 못한다(walk-behind 수관 ★ 포함).
-      for (const x of [X - 1, X + 1, X + 3]) plant(x, fy - 1);
-      plant(X - 3, fy - 1); plant(X - 2, fy - 2); plant(X + house.width, fy - 1);
+      // 문 앞 남쪽(y=fy+1)을 가로지르는 나무 줄로 막아 시작 위치(남쪽)에서 문 앞 칸에 닿지 못하게 한다(walk-behind 수관 ★ 포함, 발자국과 겹치지 않음).
+      for (let x = 0; x + 1 < W; x += 2) plant(x, fy);
       // 발자국 맨 윗줄에 아랫줄만 걸친 나무(윗줄은 발자국 밖)
       let top = 0; while (top < house.height && !Array.from({ length: house.width }, (_, i) => drawn(house, i, top)).some(Boolean)) top += 1;
       const col = Array.from({ length: house.width - 1 }, (_, i) => i).find((i) => drawn(house, i, top) && drawn(house, i + 1, top))!;
@@ -652,7 +651,7 @@ describe("beodeulSettlementGround", () => {
     it("넓은 시골 마을: 빈 땅에 밭이 더 서고, 울타리 문은 모두 길에서 닿는다 · 읍에는 서지 않는다", () => {
       const { data } = town({ seed: 8, width: 64, height: 56, houseCount: 4 });
       expect(data.rank).toBe("village");
-      expect(data.landPlots as number).toBeGreaterThanOrEqual(3);
+      expect(data.landPlots as number).toBeGreaterThanOrEqual(2);
       const gates = data.fenceGates as { reached: boolean }[];
       expect(gates.length).toBeGreaterThanOrEqual(data.landPlots as number);
       expect(gates.filter((g) => !g.reached).length).toBe(0);

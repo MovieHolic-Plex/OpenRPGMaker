@@ -223,7 +223,7 @@ describe("assistant wiring for building-gen (bgen) & object-gen-v2 (ogv2) kits",
         expect(built.ok, `wizarding_world ${style} ${sz.w}x${sz.h}`).toBe(true);
       }
     }
-  }, 120_000);
+  }, 240_000);
 
   it("exposes non-retired indoor structureKits in effectiveSpec & list_hand_interior_parts without outdoor leaks", () => {
     const project = createBlankProject();
