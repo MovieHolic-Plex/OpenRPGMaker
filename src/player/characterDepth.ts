@@ -77,7 +77,13 @@ export function characterDepth(priority: EventPriority, worldY: number): number 
  * - ×(솔리드 upper): same-priority 캐릭터와 타일 하단 y 로 정렬 — 책상/가구.
  */
 function isWalkableStairTile(tileset: TilesetDef, tile: number): boolean {
-  const tags = tileset.tileMeta?.[tile]?.tags ?? [];
+  const meta = tileset.tileMeta?.[tile];
+  if (!meta) return false;
+  // 건물 지붕/처마("비상계단 아파트", "외벽계단 주택", "계단·종형박공")나 키 큰 책장/진열대("계단 진열대", "bookcase/stairs")는
+  // 밟고 올라가는 계단이 아니라 뒤로 지나가는 ★ 오버행이므로 계단 예외에서 뺀다.
+  if (meta.role === "building") return false;
+  const tags = meta.tags ?? [];
+  if (tags.some((tag) => /^(building|tall-furniture|bookcase|seed-rack|stepped-gable)$/i.test(tag))) return false;
   return tags.some((tag) => /stair/i.test(tag) || tag.includes("계단") || tag.includes("사다리"));
 }
 /**

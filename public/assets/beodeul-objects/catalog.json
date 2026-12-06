@@ -5138,8 +5138,8 @@
     "widthTiles": 1,
     "heightTiles": 3,
     "footprint": [
-      "X",
-      "X",
+      "*",
+      "*",
       "X"
     ],
     "tags": [
@@ -20735,7 +20735,7 @@
     "widthTiles": 2,
     "heightTiles": 6,
     "footprint": [
-      "XX",
+      "**",
       "XX",
       "XX",
       "XX",
@@ -20785,7 +20785,7 @@
     "widthTiles": 2,
     "heightTiles": 4,
     "footprint": [
-      "XX",
+      "**",
       "XX",
       "XX",
       "XX"
@@ -20810,7 +20810,7 @@
     "widthTiles": 2,
     "heightTiles": 4,
     "footprint": [
-      "XX",
+      "**",
       "XX",
       "XX",
       "XX"

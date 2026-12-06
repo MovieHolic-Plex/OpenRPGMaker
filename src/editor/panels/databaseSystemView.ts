@@ -64,6 +64,11 @@ import { enableGenreLockSettled } from "@/project/genreLockCharsets";
 import { genreLockVisualSummary } from "@/project/genreLockVisuals";
 import { monsterAssetStatus } from "@/project/genreLockMonsterAssets";
 import { PEOPLE_CHIP_FAMILIES, isPeopleChipFamily, peopleChipFamilyLabel, peopleChipLockStatus } from "@/project/peopleChipLock";
+import {
+  normalizeOcclusionSilhouetteMode,
+  resolveOcclusionSilhouetteEnabled,
+  resolveOcclusionSilhouetteMode,
+} from "@/project/occlusionSilhouette";
 import { DEFAULT_ROLLING_HP_PER_SECOND, normalizeRollingHpSpeed, ROLLING_HP_SPEED_LIMITS } from "@/player/rollingHp";
 import type {
   ActionCombatHudConfig,
@@ -528,6 +533,31 @@ function systemSectionNodes(
             else delete draft.system.pointerMovement;
           });
         }),
+        (() => {
+          const mode = resolveOcclusionSilhouetteMode(project.system);
+          const autoEnabled = resolveOcclusionSilhouetteEnabled({ ...project.system, occlusionSilhouette: "auto" });
+          const select = el("select", {
+            dataset: { testid: "db-field-system-occlusion-silhouette" },
+            children: [
+              el("option", {
+                text: `자동 (현재 장르 기준: ${autoEnabled ? "표시" : "숨김 · 은폐"})`,
+                attrs: { value: "auto" },
+              }),
+              el("option", { text: "항상 표시 (탐험·액션·수집용)", attrs: { value: "on" } }),
+              el("option", { text: "표시 안 함 (호러·스텔스·완전 은폐)", attrs: { value: "off" } }),
+            ],
+          }) as HTMLSelectElement;
+          select.style.maxWidth = "340px";
+          select.value = mode;
+          select.addEventListener("change", () => {
+            const normalized = normalizeOcclusionSilhouetteMode(select.value);
+            updateSystem((draft) => {
+              if (normalized) draft.system.occlusionSilhouette = normalized;
+              else delete draft.system.occlusionSilhouette;
+            });
+          });
+          return field("오브젝트 뒤 반투명 실루엣", select);
+        })(),
         ...touchControlFields(project),
         // 마더식 롤링 HP: 표시 HP 가 서서히 흐르고, 치명타를 받아도 미터가 0 에 닿기 전에 이기면 살아남는다.
         checkboxField("롤링 HP 미터", "db-field-system-rolling-hp", project.system.battleRollingHp === true, (checked) => {
