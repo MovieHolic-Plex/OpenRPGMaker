@@ -546,12 +546,11 @@ describe("house interior & proper door transfer events", () => {
 
   it("enforces multi-cell safety guards: rejects blocked non-door walls, honors doorAt, avoids third-map touch landings, avoids same-map gate landings, and keeps lock_door within one opening", () => {
     const { ctx, mapId, interiorId } = makeOutdoorProjectWithKits();
-    const map = ctx.project.maps[mapId]!;
-    const inn = ctx.project.maps[interiorId]!;
+    const curMap = () => ctx.project.maps[mapId]!;
 
     // 1) Reject blocked non-door wall span (tile 1 = solid wall, not door art)
-    map.upperTiles[3 * map.width + 4] = 1;
-    map.upperTiles[3 * map.width + 5] = 1;
+    curMap().upperTiles[3 * curMap().width + 4] = 1;
+    curMap().upperTiles[3 * curMap().width + 5] = 1;
     const wallAttempt = runTool(ctx, "create_transfer_pair", {
       a: { mapId, x: 4, y: 3, width: 2 },
       b: { mapId: interiorId, x: 4, y: 7, width: 2 },
@@ -560,7 +559,7 @@ describe("house interior & proper door transfer events", () => {
     expect(wallAttempt.issues?.[0]?.code).toBe("transfer-blocked-non-door");
 
     // 2) Honor west doorAt on single-cell A when B is widened to width:2
-    map.upperTiles[6 * map.width + 4] = 3; // solid door tile at (4,6)
+    curMap().upperTiles[6 * curMap().width + 4] = 3; // solid door tile at (4,6)
     const westWithWideB = runTool(ctx, "create_transfer_pair", {
       a: { mapId, x: 5, y: 6, doorAt: { x: 4, y: 6 } },
       b: { mapId: interiorId, x: 4, y: 7, width: 2 },
@@ -579,7 +578,7 @@ describe("house interior & proper door transfer events", () => {
     expect(parallelDoorAt.issues?.[0]?.code).toBe("transfer-invalid-door-at");
 
     // 3) Root commands + playerTouch on blocked door promotes cleanly without double-routing error
-    map.upperTiles[10 * map.width + 8] = 3;
+    curMap().upperTiles[10 * curMap().width + 8] = 3;
     const rootDoor = runTool(ctx, "upsert_event", {
       mapId,
       event: {
@@ -591,7 +590,9 @@ describe("house interior & proper door transfer events", () => {
       },
     }, { dryRun: false });
     expect(rootDoor.ok, rootDoor.summary).toBe(true);
-    const savedRoot = ctx.project.maps[mapId]!.events.find((e) => e.id === "ev_root_door")!;
+    const savedRoot = curMap().events.find((e) => e.id === "ev_root_door")!;
+    expect(savedRoot.x).toBe(8);
+    expect(savedRoot.y).toBe(10);
     expect(savedRoot.pages?.[0]?.priority).toBe("same");
     expect(savedRoot.pages?.[0]?.overlapForbidden).toBe(true);
 
@@ -617,7 +618,7 @@ describe("house interior & proper door transfer events", () => {
     expect(lockCorner.ok, lockCorner.summary).toBe(true);
     expect((lockCorner.data as { eventIds: string[] }).eventIds.length).toBe(2);
     // Separate gate at (11,1) stays unlocked
-    const sepEv = ctx.project.maps[mapId]!.events.find((e) => e.x === 11 && e.y === 1)!;
+    const sepEv = curMap().events.find((e) => e.x === 11 && e.y === 1)!;
     expect(sepEv.pages?.some((p) => p.id.endsWith("_locked"))).toBe(false);
 
     // 5) Same-map multi-cell pair never lands on the other side's gate
@@ -629,7 +630,7 @@ describe("house interior & proper door transfer events", () => {
     const sd = sameMapPair.data as { gatesA: { x: number; y: number }[]; landingsB: { x: number; y: number }[] };
     const gASet = new Set(sd.gatesA.map((p) => `${p.x},${p.y}`));
     for (const lb of sd.landingsB) expect(gASet.has(`${lb.x},${lb.y}`)).toBe(false);
-    expect(inn.width).toBe(10);
+    expect(ctx.project.maps[interiorId]!.width).toBe(10);
 
     // 6) scene-test-start-passable keeps exact start when interact is followed by same-map expect.playerAt
     const keepStart = preCheck("run_scene_test", {}, {
