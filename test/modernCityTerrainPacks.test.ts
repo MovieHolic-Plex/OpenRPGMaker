@@ -1,0 +1,140 @@
+import { describe, expect, it } from "vitest";
+import modernCityTileset from "../src/assets/modernCityTileset.json";
+import {
+  MODERN_CLIFF_SETS,
+  MODERN_FENCE_AUTOTILES,
+  MODERN_TRACK_AUTOTILES,
+  MODERN_WATER_AUTOTILES,
+  resolveModernCliffSet,
+  resolveModernFenceAutotile,
+  resolveModernTrackAutotile,
+  resolveModernWaterAutotile,
+} from "../src/project/modernCityTerrainPacks";
+import { tilesetSurface } from "../src/project/tilesetSurface";
+import type { TilesetDef } from "../src/project/types";
+
+const ts = modernCityTileset as unknown as TilesetDef;
+const autotilesById = new Map((ts.autotileGroups ?? []).map((g) => [g.id, g]));
+const groupsById = new Map((ts.tileGroups ?? []).map((g) => [g.id, g]));
+const kitsById = new Map((ts.structureKits ?? []).map((k) => [k.id, k]));
+
+describe("modern_city object-gen-v2 terrain expansion packs A-D", () => {
+  it("bakes all 10 Pack A water 8-way 47-blob autotiles with passability & outer banks", () => {
+    expect(MODERN_WATER_AUTOTILES).toHaveLength(10);
+    for (const def of MODERN_WATER_AUTOTILES) {
+      const at = autotilesById.get(def.autotileId);
+      expect(at, `missing autotile ${def.autotileId}`).toBeDefined();
+      expect(at!.neighborhood).toBe(8);
+      expect(at!.layer).toBe("lower");
+      expect(Object.keys(at!.variantMap)).toHaveLength(256);
+      expect(at!.interiorVariants?.[0]).toHaveLength(16);
+
+      const tg = groupsById.get(def.tileGroupId);
+      expect(tg, `missing tileGroup ${def.tileGroupId}`).toBeDefined();
+      expect(tg!.tileIds.length).toBeGreaterThanOrEqual(51);
+
+      const outerTg = groupsById.get(def.outerGroupId);
+      expect(outerTg, `missing outerGroup ${def.outerGroupId}`).toBeDefined();
+      expect(outerTg!.tileIds).toHaveLength(1);
+
+      const sampleTid = at!.variantMap["255"];
+      const pf = ts.passability[sampleTid];
+      expect(pf.up).toBe(def.passable);
+      expect(pf.down).toBe(def.passable);
+      expect(pf.left).toBe(def.passable);
+      expect(pf.right).toBe(def.passable);
+    }
+  });
+
+  it("bakes all 12 Pack B fence & barricade 4-way 16-mask upper-layer solid autotiles", () => {
+    expect(MODERN_FENCE_AUTOTILES).toHaveLength(12);
+    for (const def of MODERN_FENCE_AUTOTILES) {
+      const at = autotilesById.get(def.autotileId);
+      expect(at, `missing fence autotile ${def.autotileId}`).toBeDefined();
+      expect(at!.neighborhood).toBe(4);
+      expect(at!.layer).toBe("upper");
+      expect(Object.keys(at!.variantMap)).toHaveLength(16);
+
+      const tg = groupsById.get(def.tileGroupId);
+      expect(tg, `missing fence tileGroup ${def.tileGroupId}`).toBeDefined();
+      expect(tg!.defaultLayer).toBe("upper");
+      expect(tg!.tileIds).toHaveLength(16);
+
+      for (const tid of at!.memberTileIds) {
+        const pf = ts.passability[tid];
+        expect(pf.up || pf.down || pf.left || pf.right).toBe(false);
+        expect(ts.priority[tid]).toBe("lower");
+      }
+    }
+  });
+
+  it("bakes all 8 Pack C cliff, retaining wall & walkable stair sets with section kits", () => {
+    expect(MODERN_CLIFF_SETS).toHaveLength(8);
+    const surface = tilesetSurface(ts);
+    for (const def of MODERN_CLIFF_SETS) {
+      const cg = groupsById.get(def.cliffGroupId);
+      const sg = groupsById.get(def.stairGroupId);
+      const fk = kitsById.get(def.facadeKitId);
+      const sk = kitsById.get(def.stairKitId);
+
+      expect(cg, `missing cliff group ${def.cliffGroupId}`).toBeDefined();
+      expect(cg!.tileIds).toHaveLength(14);
+      expect(sg, `missing stair group ${def.stairGroupId}`).toBeDefined();
+      expect(sg!.tileIds).toHaveLength(2);
+
+      expect(fk, `missing facade kit ${def.facadeKitId}`).toBeDefined();
+      expect(fk!.width).toBe(3);
+      expect(fk!.height).toBe(2);
+      expect(sk, `missing stair kit ${def.stairKitId}`).toBeDefined();
+      expect(sk!.width).toBe(1);
+      expect(sk!.height).toBe(2);
+
+      // Walkable stairs must be passable & detected by tilesetSurface.stairs
+      for (const tid of sg!.tileIds) {
+        const pf = ts.passability[tid];
+        expect(pf).toEqual({ up: true, down: true, left: true, right: true });
+        expect(surface.stairs.has(tid)).toBe(true);
+      }
+      // Solid cliff faces must block movement and NOT be misclassified as stairs
+      for (const row of fk!.rows) {
+        for (const tid of row.tiles) {
+          expect(ts.passability[tid]).toEqual({ up: false, down: false, left: false, right: false });
+          expect(surface.stairs.has(tid)).toBe(false);
+        }
+      }
+    }
+  });
+
+  it("bakes all 6 Pack D rail, drain & conduit 4-way 16-mask upper-layer walkable autotiles", () => {
+    expect(MODERN_TRACK_AUTOTILES).toHaveLength(6);
+    for (const def of MODERN_TRACK_AUTOTILES) {
+      const at = autotilesById.get(def.autotileId);
+      expect(at, `missing track autotile ${def.autotileId}`).toBeDefined();
+      expect(at!.neighborhood).toBe(4);
+      expect(at!.layer).toBe("upper");
+      expect(Object.keys(at!.variantMap)).toHaveLength(16);
+
+      const tg = groupsById.get(def.tileGroupId);
+      expect(tg, `missing track tileGroup ${def.tileGroupId}`).toBeDefined();
+      expect(tg!.defaultLayer).toBe("upper");
+      expect(tg!.tileIds).toHaveLength(16);
+
+      for (const tid of at!.memberTileIds) {
+        expect(ts.passability[tid]).toEqual({ up: true, down: true, left: true, right: true });
+        expect(ts.priority[tid]).toBe("lower");
+      }
+    }
+  });
+
+  it("resolves Korean and English natural-language aliases across Packs A-D", () => {
+    expect(resolveModernWaterAutotile("용암")?.slug).toBe("molten-lava");
+    expect(resolveModernWaterAutotile("독늪")?.slug).toBe("toxic-sludge");
+    expect(resolveModernWaterAutotile("빙판")?.passable).toBe(true);
+    expect(resolveModernFenceAutotile("모래주머니")?.slug).toBe("sandbag-barricade");
+    expect(resolveModernFenceAutotile("한옥담")?.slug).toBe("hanok-wall");
+    expect(resolveModernCliffSet("바위절벽")?.slug).toBe("grass-cliff");
+    expect(resolveModernCliffSet("방파제")?.slug).toBe("seawall-quay");
+    expect(resolveModernTrackAutotile("폐선로")?.slug).toBe("rail-rusted");
+    expect(resolveModernTrackAutotile("그레이팅")?.slug).toBe("drain-grate");
+  });
+});
