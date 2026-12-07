@@ -76,7 +76,7 @@ import {
 // ★ 수관은 upperTileLayer(고정 250k). 솔리드 가구(×)는 root display list + y-sort.
 import type { AutonomousMover, PlaySceneContext } from "@/player/playSceneTypes";
 import { applySeatedPose } from "@/player/seatedPoseRender";
-import { isSeatedGraphic } from "@/project/seatedPose";
+import { cellHasChair, isSeatedGraphic } from "@/project/seatedPose";
 import { keptEventOpacity } from "@/player/eventOpacityOverrides";
 import { syncScreenEffects } from "@/player/playSceneScreenEffects";
 import { runtimeMoverSnapshots } from "@/player/runtimeMoverSnapshots";
@@ -1101,7 +1101,10 @@ function renderEvents<TImage extends RenderedTileImage, TSprite extends Rendered
     setCharacterBaseOrigin(marker, spriteTexture?.origin);
     placeCharacterSprite(marker, view.priority);
     marker.setScale(eventSpriteScale(spriteTexture, marker, view.page?.graphic.scale, mapTileSize(scene.map), view.page?.graphic.scaleMode, projectReferenceTileSize(store.getCurrent()), mapCharacterSizeFactor(scene.map)));
-    if (isSeatedGraphic(view.page?.graphic) && marker.scaleY !== undefined) applySeatedPose(marker as Parameters<typeof applySeatedPose>[0], size);
+    const currentProject = store.getCurrent();
+    if (isSeatedGraphic(view.page?.graphic) && marker.scaleY !== undefined && (!currentProject || cellHasChair(currentProject, scene.map, view.x, view.y))) {
+      applySeatedPose(marker as Parameters<typeof applySeatedPose>[0], size);
+    }
     scene.eventSprites.set(event.id, marker);
     orderedSprites.push([event.id, marker]);
   }

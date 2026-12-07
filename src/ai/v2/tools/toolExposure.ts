@@ -74,7 +74,7 @@ const WHOLE_GAME_FIRST_BUILD: ReadonlySet<string> = new Set(["set_world_canon"])
 const WHOLE_GAME_REPAIR: ReadonlySet<string> = new Set([
   "todo", "ask_user", "get_event", "find_events", "inspect", "find_switch_usage", "get_story_state", "get_database_records", "read_npc_layout", "run_scene_test", "list_endings",
   "create_transfer_pair", "lock_door", "add_event", "add_event_page",
-  "patch_event_page", "move_event", "remove_event", "restore_event", "declare_story_flag", "set_objective", "set_field_hud", "define_ending", "generate_art", "generate_character_appearance", "generate_battle_backdrop",
+  "patch_event_page", "move_event", "remove_event", "restore_event", "declare_story_flag", "set_objective", "set_field_hud", "define_ending", "generate_art", "generate_character_appearance", "generate_battle_backdrop", "author_pixel_art", "stamp_tileset_object",
   "stamp_object", "find_empty_ground", "list_resources", "list_spatial_designs",
 ]);
 /** 청사진의 단계마다 지은 이벤트가 적혀 있나(GameBlueprintStep.built — build_blueprint_path 가 적는다). 하나라도 비면 아직 짓는 턴이다. */

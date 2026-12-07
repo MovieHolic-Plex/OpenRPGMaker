@@ -62,9 +62,30 @@ function heroBust(project: Project): { readonly name: string; readonly bust: str
   return actor && bust ? { name: actor.name.trim(), bust } : undefined;
 }
 
-/** 이름 → 흉상 — 맵에 선 사람(이벤트 이름 = 그 사람)과 주인공. 같은 이름은 먼저 선 모습. */
+/** 프로젝트에 생성·업로드된 전용 외형(characterAppearances)의 이름 → 커스텀 흉상 resourceId. 기본 번들 흉상보다 항상 우선한다. */
+function customAppearanceBusts(project: Project): Map<string, string> {
+  const out = new Map<string, string>();
+  const uploaded = project.assets?.uploaded ?? {};
+  const isCustom = (id: string | undefined): id is string => typeof id === "string" && !!id && !!uploaded[id];
+  const appearances = project.database.characterAppearances ?? [];
+  for (const app of appearances) {
+    const bust = appearancePrimaryPortrait(app, "bust")?.resourceId;
+    if (!isCustom(bust)) continue;
+    const name = app.name.trim();
+    if (name && !out.has(name)) out.set(name, bust);
+  }
+  for (const actor of project.database.actors ?? []) {
+    const app = actor.appearanceId ? getCharacterAppearance(project, actor.appearanceId) : undefined;
+    const bust = appearancePrimaryPortrait(app, "bust")?.resourceId ?? (isCustom(actor.faceResourceId) ? actor.faceResourceId : undefined);
+    const name = actor.name.trim();
+    if (name && isCustom(bust)) out.set(name, bust);
+  }
+  return out;
+}
+
+/** 이름 → 흉상 — 전용 생성 외형(characterAppearances)을 최우선으로, 없으면 맵에 선 사람(이벤트 이름 = 그 사람)과 주인공. */
 function castBusts(project: Project): Map<string, string> {
-  const cast = new Map<string, string>();
+  const cast = customAppearanceBusts(project);
   for (const map of Object.values(project.maps)) for (const ev of map.events ?? []) {
     const name = (ev.name ?? "").trim();
     if (!name || cast.has(name)) continue;
@@ -76,6 +97,20 @@ function castBusts(project: Project): Map<string, string> {
   return cast;
 }
 
+const isStockBustResource = (id: string | undefined): boolean =>
+  typeof id === "string" && /^(?:shared-|easyrpg-|generated-faceset-)/u.test(id);
+
+function customBustForSpeaker(custom: ReadonlyMap<string, string>, speaker: string | undefined): string | undefined {
+  const name = (speaker ?? "").trim();
+  if (!name) return undefined;
+  const exact = custom.get(name);
+  if (exact) return exact;
+  for (const [k, v] of custom) {
+    if (k.length >= 2 && (name.includes(k) || k.includes(name))) return v;
+  }
+  return undefined;
+}
+
 const isCmd = (v: unknown): v is Command => !!v && typeof v === "object" && typeof (v as Obj).kind === "string";
 const isCmdList = (v: unknown): v is Command[] => Array.isArray(v) && v.length > 0 && v.every(isCmd);
 
@@ -85,16 +120,28 @@ function hasKind(list: readonly Command[], kind: string): boolean {
     || (Array.isArray(v) && v.some((o) => o && typeof o === "object" && Object.values(o as Obj).some((b) => isCmdList(b) && hasKind(b, kind))))));
 }
 
-/** 이미 있는 얼굴 명령의 낱장 얼굴을 같은 인물의 흉상으로(모양을 직접 정한 명령은 그대로). 바뀐 수를 센다. */
-function upgradeFaces(list: readonly Command[], count: { n: number }, project: Pick<Project, "database">): Command[] {
-  return list.map((c) => {
+/** 이미 있는 얼굴 명령의 낱장 얼굴을 같은 인물의 흉상으로, 또 기본 번들 흉상(shared- · easyrpg-)이 붙어 있는데 그 화자의 전용 생성 흉상이 있으면 전용 흉상으로 교체한다. */
+function upgradeFaces(list: readonly Command[], count: { n: number }, project: Pick<Project, "database">, custom: ReadonlyMap<string, string>): Command[] {
+  return list.map((c, idx) => {
     if (c.kind === "changeFace") {
-      const bust = !c.presentation && !c.appearanceId && c.resourceId ? bustOfFace(c.resourceId, project) : undefined;
-      if (!bust || bust === c.resourceId) return c;
-      count.n += 1;
-      return { ...c, resourceId: bust };
+      if (!c.presentation && !c.appearanceId && c.resourceId) {
+        if (isStockBustResource(c.resourceId) && custom.size > 0) {
+          const nextText = list.slice(idx + 1).find((cmd) => cmd.kind === "text") as { speaker?: string } | undefined;
+          const customBust = customBustForSpeaker(custom, nextText?.speaker);
+          if (customBust && customBust !== c.resourceId) {
+            count.n += 1;
+            return { ...c, resourceId: customBust };
+          }
+        }
+        const bust = bustOfFace(c.resourceId, project);
+        if (bust && bust !== c.resourceId) {
+          count.n += 1;
+          return { ...c, resourceId: bust };
+        }
+      }
+      return c;
     }
-    return nested(c, (branch) => upgradeFaces(branch, count, project));
+    return nested(c, (branch) => upgradeFaces(branch, count, project, custom));
   });
 }
 
@@ -136,23 +183,24 @@ function placeBusts(list: readonly Command[], bustFor: (speaker: string | undefi
 }
 
 /** 이 페이지의 명령을 흉상 규칙으로 맞춘 사본(바뀐 것이 없으면 undefined). */
-function settlePage(page: EventPage, cast: ReadonlyMap<string, string>, count: { n: number }, project: Pick<Project, "database">): EventPage | undefined {
+function settlePage(page: EventPage, cast: ReadonlyMap<string, string>, custom: ReadonlyMap<string, string>, count: { n: number }, project: Pick<Project, "database">): EventPage | undefined {
   const commands = (page.commands ?? []) as Command[];
   if (!commands.length) return undefined;
   const before = count.n;
   const next = hasKind(commands, "changeFace")
-    ? upgradeFaces(commands, count, project)
+    ? upgradeFaces(commands, count, project, custom)
     : placeBusts(commands, (speaker) => cast.get((speaker ?? "").trim()) ?? "", "", true, count);
   return count.n === before ? undefined : { ...page, commands: next };
 }
 
 /**
  * 프로젝트(또는 그 이벤트들)의 대사에 화자 흉상을 건다. 되풀이 안전 — 이미 흉상이 걸린 페이지는 그대로다.
- *  - 얼굴 명령이 이미 있는 페이지: 낱장 얼굴을 같은 인물의 흉상으로만 바꾼다(자리는 저작 그대로).
+ *  - 얼굴 명령이 이미 있는 페이지: 낱장 얼굴을 같은 인물의 흉상으로, 기본 번들 흉상은 해당 화자의 전용 생성 흉상으로 바꾼다.
  *  - 얼굴 명령이 없는 페이지: 화자 이름이 맵에 선 사람·주인공이면 그 줄 앞에 흉상을 건다.
  * 바꾼 것 한 줄(없으면 빈 목록).
  */
 export function settleSpeakerBustsIn(project: Project, only?: readonly { readonly mapId: string; readonly eventId: string }[]): string[] {
+  const custom = customAppearanceBusts(project);
   const cast = castBusts(project);
   const wanted = only ? new Set(only.map((r) => `${r.mapId}\u0000${r.eventId}`)) : undefined;
   const count = { n: 0 };
@@ -162,7 +210,7 @@ export function settleSpeakerBustsIn(project: Project, only?: readonly { readonl
     const next = (map.events ?? []).map((ev): GameEvent => {
       if (wanted && !wanted.has(`${map.id}\u0000${ev.id}`)) return ev;
       let changed = false;
-      const pages = (ev.pages ?? []).map((page) => { const settled = settlePage(page, cast, count, project); if (settled) changed = true; return settled ?? page; });
+      const pages = (ev.pages ?? []).map((page) => { const settled = settlePage(page, cast, custom, count, project); if (settled) changed = true; return settled ?? page; });
       if (!changed) return ev;
       touched = true; events += 1;
       return { ...ev, pages };

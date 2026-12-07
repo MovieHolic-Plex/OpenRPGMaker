@@ -136,6 +136,8 @@ export function wantsOutdoorCanvas(
   if (spec.villageLayout || (spec.hints && typeof spec.hints.layout === "object") || (spec.hints && (spec.hints.terrainSeed !== undefined || spec.hints.terrainGen !== undefined))) return undefined;
   const rawStyle = (spec.style ?? "").trim().toLowerCase();
   if (rawStyle === "monster") return undefined;
+  // 전용 선박 갑판 구성기(world:pirate_isles:deck)는 수동 villageCanvas 대신 compose_pirate_isles_map{kind:"deck"} 로 직행한다.
+  if (rawStyle === "world:pirate_isles:deck") return undefined;
   const tid = canvasTilesetFor(spec, project, currentMapId);
   if (!tid || !CANVAS_FIRST_TILESETS.has(tid) || !project.tilesets[tid]) return undefined;
   if (!rawStyle && !worldOf(project)) {

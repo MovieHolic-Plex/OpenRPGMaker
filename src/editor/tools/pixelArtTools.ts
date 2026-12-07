@@ -115,7 +115,7 @@ async function buildObject(args: Record<string, unknown>): Promise<Prepared> {
   const warnings: string[] = [];
   if (stats.colors < 4) warnings.push(`색이 ${stats.colors}가지뿐이라 입체감이 없습니다 — 한 재질에 어두운 외곽선·그림자·바탕·밝은 면 4단 이상을 쓰세요.`);
   if (stats.coverage < 0.2) warnings.push(`캔버스의 ${Math.round(stats.coverage * 100)}%만 칠해졌습니다 — 캔버스를 그림에 맞게 줄이세요.`);
-  const kindArg = typeof args.kind === "string" && args.kind in OBJECT_KINDS ? (args.kind as keyof typeof OBJECT_KINDS) : "standing";
+  const kindArg = typeof args.objectKind === "string" && args.objectKind in OBJECT_KINDS ? (args.objectKind as keyof typeof OBJECT_KINDS) : "standing";
   if ((kindArg === "standing" || kindArg === "wall_front") && !touchesBottom(raw)) throw new PixelArtError("서 있는 물체는 발밑이 캔버스 맨 아래 줄에 닿아야 합니다(바닥에 붙어 보이게) — 마지막 줄에 칠한 화소를 두거나, 떠 있는 그림이면 kind 를 flat 이나 wall_hung 으로 하세요.");
   const { image, padTop } = padToTiles(raw, TILE);
   const tiles = sliceTiles(image, TILE);

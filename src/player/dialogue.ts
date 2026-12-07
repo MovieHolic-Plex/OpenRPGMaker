@@ -163,7 +163,7 @@ const DIALOGUE_CONFIRM_REPEAT_MS = 160;
 const WHEEL_OPEN_WINDOW_MS = 300;
 const WHEEL_OPEN_THRESHOLD = 40;
 /** 말풍선 본문 폭(논리 px). 넘으면 줄을 바꾸고, 세 줄을 넘으면 상자로 간다. */
-const DIALOGUE_BALLOON_TEXT_WIDTH = 150;
+const DIALOGUE_BALLOON_TEXT_WIDTH = 168;
 const DIALOGUE_BALLOON_MAX_LINES = 3;
 const DIALOGUE_BALLOON_EDGE = 4;
 const DIALOGUE_BALLOON_TAIL = 7;
@@ -982,12 +982,12 @@ export function createDialogueUI(
         box = dialogueBox("", "dialogue-box");
         const activeProject = (request.textContext?.project && "system" in request.textContext.project ? request.textContext.project as Project : undefined) ?? store.getCurrent();
         applyDialogueLook(overlay, box, look);
-        const rawVnLook = resolveVnLook(activeProject);
-        const effectiveVnLook = look.style === DUAL_FULLBODY_VEIL_PRESET_ID && (!rawVnLook || rawVnLook.source === "setting-default")
+        const rawVnLook = balloon ? undefined : resolveVnLook(activeProject);
+        const effectiveVnLook = !balloon && look.style === DUAL_FULLBODY_VEIL_PRESET_ID && (!rawVnLook || rawVnLook.source === "setting-default")
           ? resolveAuthoredVnLook({ version: 1, preset: DUAL_FULLBODY_VEIL_PRESET_ID }, "setting-default")
           : rawVnLook;
         const vnLook = applyVnLook(overlay, effectiveVnLook);
-        const isDualFullbodyVeil = look.style === DUAL_FULLBODY_VEIL_PRESET_ID || vnLook?.preset === DUAL_FULLBODY_VEIL_PRESET_ID;
+        const isDualFullbodyVeil = !balloon && (look.style === DUAL_FULLBODY_VEIL_PRESET_ID || vnLook?.preset === DUAL_FULLBODY_VEIL_PRESET_ID);
         const uiScale = isDualFullbodyVeil ? Math.max(1, Math.round((logicalHostHeight(host) / PLAY_RESOLUTION.height) * 1000) / 1000) : 1;
         if (isDualFullbodyVeil) {
           overlay.dataset.dialogueStage = DUAL_FULLBODY_VEIL_PRESET_ID;
@@ -1210,12 +1210,12 @@ export function createDialogueUI(
             );
         const maxLines = balloon ? DIALOGUE_BALLOON_MAX_LINES : dialogueMaxLines(bodyEl);
         pages = paginateDialogueSegments(segmentsAll, { maxWidth: baseWidth, measure, maxLines, fallbackCharWidth: DIALOGUE_FALLBACK_CHAR_WIDTH });
-        // 안전망: 글꼴 폭 측정이 실제 렌더와 어긋나 한 줄이 더 접히면 페이지가 상자보다 길어진다. 실제로 붙여 보고
-        // 넘치면 폭을 조금씩 줄여 다시 나눈다(글이 소리 없이 잘리는 것보다 줄이 조금 일찍 접히는 편이 낫다).
+        // 안전망: 글꼴 폭 측정이 실제 렌더와 어긋나 한 줄이 더 접히면 페이지가 상자보다 길어지거나 어절이 깨진다.
+        // 말풍선과 대사창 모두 넘치면 폭을 조금씩 줄여 다시 나눈다.
+        for (let shrink = 1; shrink <= (balloon ? 6 : 8) && dialoguePagesOverflowBody(bodyEl, pages); shrink += 1) {
+          pages = paginateDialogueSegments(segmentsAll, { maxWidth: Math.max(1, baseWidth - shrink * 4), measure, maxLines, fallbackCharWidth: DIALOGUE_FALLBACK_CHAR_WIDTH });
+        }
         if (!balloon) {
-          for (let shrink = 1; shrink <= 8 && dialoguePagesOverflowBody(bodyEl, pages); shrink += 1) {
-            pages = paginateDialogueSegments(segmentsAll, { maxWidth: Math.max(1, baseWidth - shrink * 4), measure, maxLines, fallbackCharWidth: DIALOGUE_FALLBACK_CHAR_WIDTH });
-          }
           // 페이지를 나눈 **뒤에** 높이를 줄인다 — 줄 수 계산이 상자 높이를 먼저 봐야 하므로 순서가 바뀌면 순환한다.
           if (!face) fitDialogueBoxToPages(overlay, box, bodyEl, pages);
         }

@@ -128,18 +128,26 @@ export function applyLookDefaults(project: Project, story = "", lookSeed = ""): 
       applied.push("미교체 기본 왕국 오프닝을 끔(인맵 자동 컷신과 충돌·장르 누출 방지)");
     }
   }
-  // 소형·세로형 실내 맵(가로 ≤22 또는 세로 ≤13 이고 26×24 이하)에 cameraZoom 이 비어 있거나 null/0 이면 2배 줌을 채워 검은 레터박스/필러박스를 없앤다.
-  // 중·대형 실내(예: 25×17 강당, 29×21 법정)는 1×(30×16.875칸)로 자연스럽게 프레임한다.
-  const globalZoom = typeof project.system.cameraZoom === "number" && project.system.cameraZoom > 0 ? project.system.cameraZoom : 1;
-  for (const map of Object.values(project.maps)) {
-    if (globalZoom >= 2) break;
-    if (typeof map.cameraZoom === "number" && map.cameraZoom > 0) continue;
-    if ((map.events ?? []).length === 0 && map.id === "map_blank_start") continue;
-    if ((map.width <= 22 || map.height <= 13) && map.width <= 26 && map.height <= 24) {
-      map.cameraZoom = 2;
-      applied.push(`소형 맵 「${map.name || map.id}」(${map.width}×${map.height}) 카메라 배율 cameraZoom=2 자동 맞춤`);
+  // 타이틀·오프닝 BGM이 공장 기본 중세곡(cc0-bgm-rtp-ttl-001) 그대로면 시작 맵의 맞춤 BGM으로 동기화한다.
+  {
+    const startMapBgm = project.maps[project.startMapId]?.bgm;
+    const fallbackMapBgm = Object.values(project.maps).map((m) => m.bgm).find((b) => b?.mode === "custom" && !!b.resourceId && b.resourceId !== "cc0-bgm-rtp-ttl-001");
+    const chosenId = (startMapBgm?.mode === "custom" && startMapBgm.resourceId && startMapBgm.resourceId !== "cc0-bgm-rtp-ttl-001")
+      ? startMapBgm.resourceId
+      : fallbackMapBgm?.resourceId;
+    if (chosenId) {
+      const isFactory = (id: string | undefined): boolean => !id || id === "cc0-bgm-rtp-ttl-001";
+      if (project.system.titleScreen && isFactory(project.system.titleScreen.musicResourceId)) {
+        project.system.titleScreen.musicResourceId = chosenId;
+        applied.push(`타이틀 BGM → 시작 맵 맞춤 곡(${chosenId})으로 동기화`);
+      }
+      if (project.system.opening && isFactory(project.system.opening.musicResourceId)) {
+        project.system.opening.musicResourceId = chosenId;
+        applied.push(`오프닝 BGM → 시작 맵 맞춤 곡(${chosenId})으로 동기화`);
+      }
     }
   }
+  // 오너 결정(2026-11-04 · 2026-12-07): 작은 방도 1× 자연 배율로 가운데 배치한다 — 자동 cameraZoom=2 과대 확대 금지.
   // 제목 그림·엔딩 그림은 함수가 번들 스틸로 대신 깔지 않는다 — 출하 검사(title-image·ending-bg·ending-screen)가 막고 모델이 그림 단계에서 고르거나 만든다.
   return applied;
 }
@@ -195,6 +203,7 @@ function attachEndingToLastStep(project: Project): string[] {
     if (Array.isArray(node)) { node.forEach(scan); return; }
     const o = node as Obj;
     if (o.kind === "triggerEnding" || o.kind === "ending") { calls = true; return; }
+    if (o.kind === "script" && typeof o.source === "string" && /\btriggerEnding\s*\(/u.test(o.source)) { calls = true; return; }
     Object.values(o).forEach(scan);
   };
   for (const map of Object.values(project.maps)) scan(map.events ?? []);

@@ -149,7 +149,15 @@ export function bundledPictureLeft(project: Project): ShipBlocker[] {
   const out: ShipBlocker[] = [];
   // 연애 키아트는 «연애 게임»에서만 예외다 — 학교 추리 게임이 엔딩에 oprn-title-romance-school 을 걸어 통과했다(2026-11-09 b1 school-1 재실행).
   const romance = isRomanceTitleTarget(project);
-  const bundled = (id: string | undefined): id is string => !!id && isBundledPictureId(id, project) && !(romance && ROMANCE_TITLE_BACKGROUNDS.includes(id));
+  const nonCampusSetting = /(?:일본|축제|신사|전철|도쿄|조선|한양|궁궐|무림|무협|객잔|사이버펑크|네온|우주|정거장|관측소|무도회|귀족|마법|도서관|농장|비공정|하늘섬|눈보라|산장|설원)/u.test(
+    `${project.meta?.title ?? ""} ${project.gameBlueprint?.title ?? ""} ${project.gameBlueprint?.playerGoal ?? ""} ${Object.values(project.maps).map((m) => m.name).join(" ")}`,
+  );
+  const romanceBackdropAllowed = (id: string): boolean => {
+    if (!romance || !ROMANCE_TITLE_BACKGROUNDS.includes(id)) return false;
+    if (id === "oprn-title-romance-campus" && nonCampusSetting) return false;
+    return true;
+  };
+  const bundled = (id: string | undefined): id is string => !!id && isBundledPictureId(id, project) && !romanceBackdropAllowed(id);
   // 아직 아무것도 짓지 않은 빈 맵의 화면은 단색이라 «이 게임의 그림»이 아니다 — 맵 화면도 지은 맵이어야 한다.
   const blankView = (id: string | undefined): id is string => { const mapId = openingMapViewMapId(id); const map = mapId ? project.maps[mapId] : undefined; return !!map && blankMap(map); };
   const title = (project.system.titleScreen ?? {}) as { backgroundResourceId?: string };

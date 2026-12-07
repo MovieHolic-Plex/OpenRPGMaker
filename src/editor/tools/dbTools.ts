@@ -1900,6 +1900,23 @@ const upsertEnemy: ToolDefinition = {
           warnings.push(`피해 행동이 없어 종 ${species.name} Lv${level} 습득 기술을 넣었습니다(${added.join(", ")}). 다른 기술을 쓰려면 actions 에 피해 기술을 지정하세요.`);
         }
       }
+    } else if ((record.actions ?? []).length === 0 && (record.skillIds ?? []).length === 0) {
+      const basicAttack = draft.database.skills.find((s) => s.id === "skill_attack")
+        ?? draft.database.skills.find((s) => skillDamagesFoe(draft, s.id));
+      if (basicAttack) {
+        const filled = normalizeEnemyRecord({
+          ...record,
+          actions: [{
+            skillId: basicAttack.id,
+            priority: 5,
+            condition: { kind: "always" as const },
+            switchOnAfterAction: { enabled: false },
+            switchOffAfterAction: { enabled: false },
+          }],
+        });
+        record.actions = filled.actions;
+        record.skillIds = filled.skillIds;
+      }
     }
     const existed = draft.database.enemies.some(entry => entry.id === record.id);
     const outcome = upsertById(draft.database.enemies, record);
@@ -2305,6 +2322,19 @@ const upsertActor: ToolDefinition = {
     // 쌍둥이 곡선 갈아끼우기는 새 배우에만 — 이미 있는 배우의 이름만 고치는 부분 수정이 곡선을 바꾸면 안 된다
     // (2026-10-24 비교: {id,name} 만 보낸 개명이 주인공 maxHp 514→560 으로 바꿨다).
     const existed = draft.database.actors.some((entry) => entry.id === record.id);
+    // 새로 만든 액터에 걷기 시트(characterResourceId)가 비어 있으면(__MISSING 녹색 박스 방지, rom1-17)
+    // 주인공 또는 장르 기본 걷기 칩으로 안전하게 채워 둔다.
+    if (!existed && !record.characterResourceId?.trim()) {
+      const lead = draft.database.actors.find((entry) => entry.id === "actor_hero") ?? draft.database.actors[0];
+      if (lead?.characterResourceId?.trim()) {
+        record.characterResourceId = lead.characterResourceId;
+        record.characterIndex = lead.characterIndex ?? 0;
+      } else {
+        record.characterResourceId = draft.system.genreLock?.preset === "romance" ? "oprn-charset-modern1" : "oprn-charset-heroes1";
+        record.characterIndex = 0;
+      }
+      warnings.push(`새 액터 '${record.name}' 에 걷기 시트가 비어 있어 기본 걷기 시트(${record.characterResourceId}:${record.characterIndex})를 안전하게 채웠습니다.`);
+    }
     const twin = existed ? undefined : actorCurveTwin(draft.database.actors, record);
     if (twin && !("parameterCurves" in actorPatch)) {
       const roleHint = `${record.id} ${record.classId} ${record.name} ${record.nickname ?? ""}`;

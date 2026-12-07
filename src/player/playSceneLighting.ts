@@ -125,8 +125,20 @@ export function syncLightingLayer(scene: PlaySceneContext): void {
           }
         }
       }
-      // 강·호수·분수는 걸을 수는 없지만 빛이 통과하는 투명 수면이다.
-      return !isWaterTagged(project, map, tx, ty);
+      // 강·호수·분수 및 낮은 가구·소품(의자·탁자·책상·벤치·가로등·등불·울타리·화분·표지판)은 빛이 넘어 지나간다(45° 삼각 그림자 쐐기 방지).
+      if (isWaterTagged(project, map, tx, ty)) return false;
+      if (tileset) {
+        const cell = tileAt(map, tx, ty);
+        const meta = tileset.tileMeta as unknown as readonly ({ label?: string; tags?: readonly string[] } | undefined)[] | undefined;
+        const lowPropRe = /(?:의자|벤치|걸상|스툴|탁자|테이블|책상|카운터|분수|가로등|등불|랜턴|촛대|울타리|펜스|화분|꽃|표지판|간판|안내판|자판기|쓰레기통|chair|bench|stool|table|desk|counter|fountain|lamp|lantern|fence|flower|sign|vending)/iu;
+        for (const tid of [cell.layers[3], cell.upper, cell.layers[1], cell.lower]) {
+          if (tid < 0 || !meta?.[tid]) continue;
+          const label = meta[tid]?.label ?? "";
+          const tags = (meta[tid]?.tags ?? []).join(" ");
+          if (lowPropRe.test(`${label} ${tags}`)) return false;
+        }
+      }
+      return true;
     }
     : undefined;
   const transitLights = transitLightSources(scene, isOpaqueTile);

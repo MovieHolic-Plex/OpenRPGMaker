@@ -52,7 +52,7 @@
   --runtime-dialogue-speaker-inset: calc(15px * var(--dialogue-ui-scale, 1));
 }
 
-.dialogue-overlay[data-vn-look="dual-fullbody-veil"][data-vn-look] .dialogue-box:not(.transparent):not(.choices-prompt) {
+.dialogue-overlay[data-vn-look="dual-fullbody-veil"][data-vn-look]:not(.balloon-active) .dialogue-box:not(.transparent):not(.choices-prompt):not(.dialogue-balloon) {
   backdrop-filter: none;
   background: linear-gradient(
     180deg,
@@ -172,16 +172,16 @@
 }
 
 /* bubble: 가운데로 모인 말풍선과 꼬리. */
-.dialogue-overlay[data-vn-layout="bubble"][data-vn-look] .dialogue-box:not(.choices) {
+.dialogue-overlay[data-vn-layout="bubble"][data-vn-look]:not(.balloon-active) .dialogue-box:not(.choices):not(.dialogue-balloon) {
   margin-inline: auto;
   max-width: 88%;
 }
 
-.dialogue-overlay[data-vn-layout="bubble"][data-vn-look].position-bottom {
+.dialogue-overlay[data-vn-layout="bubble"][data-vn-look]:not(.balloon-active).position-bottom {
   padding-bottom: 14px;
 }
 
-.dialogue-overlay[data-vn-layout="bubble"][data-vn-look] .dialogue-box:not(.choices):not(.transparent)::after {
+.dialogue-overlay[data-vn-layout="bubble"][data-vn-look]:not(.balloon-active) .dialogue-box:not(.choices):not(.transparent):not(.dialogue-balloon)::after {
   border: 7px solid transparent;
   border-bottom: 0;
   border-top-color: var(--vn-bg-strong);
@@ -194,7 +194,7 @@
   width: 0;
 }
 
-.dialogue-overlay[data-vn-layout="bubble"][data-vn-look].position-top .dialogue-box:not(.choices):not(.transparent)::after {
+.dialogue-overlay[data-vn-layout="bubble"][data-vn-look]:not(.balloon-active).position-top .dialogue-box:not(.choices):not(.transparent):not(.dialogue-balloon)::after {
   border-bottom: 7px solid var(--vn-bg-strong);
   border-top: 0;
   bottom: auto;

@@ -192,6 +192,7 @@ export function settersOf(commands: unknown): Setter {
     else if (cmd.kind === "changeItem" && cmd.op !== "-=") s.items.add(String(cmd.itemId));
     else if (cmd.kind === "setVariable" && cmd.op !== "-=") s.variables.add(String(cmd.variableId));
     else if (cmd.kind === "triggerEnding") s.ends = true;
+    else if (cmd.kind === "script" && typeof cmd.source === "string" && /\btriggerEnding\s*\(/u.test(cmd.source)) s.ends = true;
     else if (cmd.kind === "callCommonEvent") s.commonEvents.add(String(cmd.commonEventId));
     // 상점 구입도 물건을 준다.
     else if (cmd.kind === "shop") for (const id of (cmd.itemIds as unknown[] | undefined) ?? []) s.items.add(String(id));

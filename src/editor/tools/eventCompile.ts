@@ -648,7 +648,22 @@ function normalizeCommands(raw: unknown, path: string, warnings: string[] | unde
     `SimplePage 정규화: ${path} null을 빈 배열로 처리했습니다.`,
     warnings
   );
-  return values.map((value, index) => normalizeCommand(value, `${path}[${index}]`, warnings));
+  const out: Command[] = [];
+  values.forEach((value, index) => {
+    const cmd = normalizeCommand(value, `${path}[${index}]`, warnings) as RecordValue;
+    if (cmd.kind === "text") {
+      const inlineFace = [cmd.faceResourceId, cmd.portraitResourceId, cmd.face]
+        .find((v): v is string => typeof v === "string" && v.trim().length > 0)?.trim();
+      if (inlineFace) {
+        out.push({ kind: "changeFace", resourceId: inlineFace, position: "left", flipHorizontally: false } as Command);
+      }
+      for (const stray of ["faceResourceId", "portraitResourceId", "face", "portraitMode", "actorId"]) {
+        if (stray in cmd) delete cmd[stray];
+      }
+    }
+    out.push(cmd as Command);
+  });
+  return out;
 }
 
 function normalizeCondition(raw: unknown, path: string, warnings: string[] | undefined): EventPageCondition {

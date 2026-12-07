@@ -3131,6 +3131,22 @@ const removeMapTool: ToolDefinition = {
       throw new ToolError("시작 맵은 삭제할 수 없습니다 — 먼저 set_start_position으로 시작 맵을 옮기세요. (빈 시드 맵에서 시작이 자동으로 옮겨진 맵을 다시 지으려는 것이면, 잠깐 옮겼다 지우고 새로 지으면 새 맵이 다시 시작 맵이 된다 — 보고 전 get_project_summary 의 startMapId 로 확인)", { code: "start-map" });
     }
     const wasStartMap = draft.startMapId === map.id;
+    // 지울 맵을 가리키는 map-view:<mapId> 참조가 오프닝·타이틀·엔딩에 남아 있으면 남은 맵으로 자동 이관해
+    // 빈 시작 맵 삭제 시 오프닝을 통째로 날리는 회귀를 막는다(rom1-12).
+    const fallbackViewMapId = draft.startMapId !== map.id && draft.maps[draft.startMapId]
+      ? draft.startMapId
+      : Object.keys(draft.maps).find((id) => id !== map.id);
+    if (fallbackViewMapId) {
+      const staleView = `map-view:${map.id}`;
+      const nextView = `map-view:${fallbackViewMapId}`;
+      const sysJson = JSON.stringify(draft.system);
+      if (sysJson.includes(`"${staleView}"`)) {
+        draft.system = JSON.parse(sysJson.split(`"${staleView}"`).join(`"${nextView}"`));
+      }
+      if (Array.isArray(draft.endings) && JSON.stringify(draft.endings).includes(`"${staleView}"`)) {
+        draft.endings = JSON.parse(JSON.stringify(draft.endings).split(`"${staleView}"`).join(`"${nextView}"`));
+      }
+    }
     let impact;
     if (isToolCommitLintEnabled(draft)) {
       const plan = planMapDeletion(draft, map.id);

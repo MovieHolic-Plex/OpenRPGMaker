@@ -1,0 +1,32 @@
+{
+  "batch": "owner-ogv2-r12-rooftop-cvs-skydock-2026-12-07",
+  "themes": {
+    "modern_campus": {
+      "tiles_before": 3492,
+      "tiles_after": 3492,
+      "kits_added": 9,
+      "sheet_size": [
+        768,
+        1168
+      ]
+    },
+    "modern_city": {
+      "tiles_before": 28948,
+      "tiles_after": 28948,
+      "kits_added": 12,
+      "sheet_size": [
+        768,
+        9664
+      ]
+    },
+    "sky_island": {
+      "tiles_before": 3425,
+      "tiles_after": 3425,
+      "kits_added": 5,
+      "sheet_size": [
+        768,
+        1152
+      ]
+    }
+  }
+}

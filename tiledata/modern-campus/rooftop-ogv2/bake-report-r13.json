@@ -1,0 +1,41 @@
+{
+  "batch": "owner-ogv2-r13-cabin-fences-pojang-sky-2026-12-07",
+  "themes": {
+    "pirate_isles": {
+      "tiles_before": 2594,
+      "tiles_after": 2608,
+      "kits_added": 4,
+      "sheet_size": [
+        768,
+        880
+      ]
+    },
+    "modern_campus": {
+      "tiles_before": 3492,
+      "tiles_after": 3499,
+      "kits_added": 3,
+      "sheet_size": [
+        768,
+        1168
+      ]
+    },
+    "modern_city": {
+      "tiles_before": 28948,
+      "tiles_after": 28967,
+      "kits_added": 4,
+      "sheet_size": [
+        768,
+        9664
+      ]
+    },
+    "sky_island": {
+      "tiles_before": 3425,
+      "tiles_after": 3447,
+      "kits_added": 4,
+      "sheet_size": [
+        768,
+        1152
+      ]
+    }
+  }
+}

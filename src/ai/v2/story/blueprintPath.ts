@@ -342,8 +342,8 @@ function buildBlueprintPathCore(run: BuildRun, text: readonly PathStepText[] = [
     const twin = personal && step.kind !== "battle" ? samePersonStep(steps, k, (i) => stepLink.has(i) && mapFor(run.ctx.project, steps[i]!.place)?.id === map!.id) : -1;
     const joins = twin >= 0 && (!existing || existing.id === ids[twin] || existing.id.startsWith("ev_chain_")) ? stepLink.get(twin) : undefined;
     if (joins !== undefined && existing) {
-      // 앞선 빌드가 따로 세운 둘째 몸은 걷는다(함수가 지은 것만).
-      if (existing.id !== ids[twin]) { const gone = existing.id; run.call("remove_event", { mapId: map.id, eventId: gone }); warnings.push(`${step.id}: 「${who}」 는 앞 단계의 그 사람이다 — 따로 서 있던 둘째 이벤트(${gone})를 걷고 한 이벤트로 이었다`); }
+      // 앞선 빌드가 따로 세운 둘째 몸은 걷는다(함수가 지은 ev_chain_* 만 — 모델이 직접 배치한 NPC 는 절대 지우지 않는다).
+      if (existing.id !== ids[twin] && existing.id.startsWith("ev_chain_")) { const gone = existing.id; run.call("remove_event", { mapId: map.id, eventId: gone }); warnings.push(`${step.id}: 「${who}」 는 앞 단계의 그 사람이다 — 따로 서 있던 둘째 이벤트(${gone})를 걷고 한 이벤트로 이었다`); }
       existing = undefined;
     }
     // 자물쇠(puzzle)의 다음 단계가 다른 장소면 그 자물쇠는 그리로 가는 입구에 달린다(story/stepWayOut) — 걸음 수로 고른 자리가 아니다.
@@ -366,7 +366,10 @@ function buildBlueprintPathCore(run: BuildRun, text: readonly PathStepText[] = [
     // 번호·암호 단계인데 입력 없이 넘어가는 이벤트는 그대로 두지 않는다(mt3 flash: 「비밀번호 입력」이 조사만으로 엔딩).
     const bypass = existing && isCodeStep(step) ? codeStepBypass(run.ctx.project, existing) : undefined;
     const own = !!existing && rich.has(step.id);
-    if (existing && !shopOnly.has(step.id) && (own || (!text.length && !bypass && !carried.renamed.has(existing.id) && (existing.pages ?? []).some((p) => (p.commands ?? []).length) && (!last || eventGives(run.ctx.project, existing).ends)))) {
+    // 모델이 직접 저작한 비-ev_chain_* 이벤트(명령 있음)는 대사 인자가 없을 때 절대 스텁으로 덮어쓰지 않는다(rom1-09 7일 루프 파괴 방지).
+    const modelAuthoredWithCommands = !!existing && !existing.id.startsWith("ev_chain_") && (existing.pages ?? []).some((p) => (p.commands ?? []).length > 0);
+    const anyOtherEnding = last && Object.values(run.ctx.project.maps).some((m) => (m.events ?? []).some((e) => !e.id.startsWith("ev_chain_") && eventGives(run.ctx.project, e).ends));
+    if (existing && !shopOnly.has(step.id) && (own || (!text.length && !bypass && !carried.renamed.has(existing.id) && (existing.pages ?? []).some((p) => (p.commands ?? []).length) && (!last || eventGives(run.ctx.project, existing).ends || (modelAuthoredWithCommands && anyOtherEnding))))) {
       const g = eventGives(run.ctx.project, existing);
       // 싸움이면 이겨야 켜지는 스위치가 이 단계의 결과다(말만 걸어도 켜지는 스위치가 아니라).
       const won = own ? victoryGatedSwitches(run.ctx.project) : undefined;

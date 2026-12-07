@@ -408,6 +408,10 @@ export function ensureSupplyShop(run: BuildRun): string[] {
   if (allCommands(project).some((r) => r.cmd.kind === "shop" || r.cmd.kind === "changeEquipment" || (r.cmd.kind === "changeGold" && r.cmd.op === "-="))) return [];
   const map = project.maps[project.startMapId];
   if (!map || map.events.some((e) => e.id === SUPPLY_SHOP_ID)) return [];
+  // 선박·갑판·선실·우주선·잠수함·열차·옥상 같은 폐쇄/특수 무대에는 중세 떠돌이 상인 NPC 를 억지로 세우지 않는다(시작 회복약·샘으로 회복 경로 보장).
+  if (/(?:해적선|갑판|선실|선창|우주선|잠수함|기차|열차|비공정|옥상|ship|deck|cabin|airship|train|submarine|rooftop)/iu.test(
+    `${map.name ?? ""} ${project.meta.title ?? ""}`,
+  )) return [];
   const goods = supplyGoods(project);
   if (!goods.length) return [];
   const isModernMap = /(?:modern|jp_city|hunter|city|station|office|cafe|school|hospital|bunker|sf|서울|현대|도시|헌터|편의점|학교|병원|연구실|로비|지하철)/iu.test(

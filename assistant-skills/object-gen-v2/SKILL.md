@@ -1,10 +1,11 @@
 ---
 name: object-gen-v2
-description: "Batch-produce authentic 16px-grid 3/4 top-down RPG objects, furniture, props, vehicles, and buildings in pure 1-pass Carbon Medium (gemini-4-carbon, medium) batches via OpenRPGMaker's harness/object-gen-v2 subrepo (`npm run harness -- object-gen-v2`). 권장 LLM: Carbon (gemini-4-carbon, medium) 전용."
+description: "Batch-produce authentic 16px-grid 3/4 top-down RPG objects, furniture, props, vehicles, railings, and terrains in pure 1-pass Carbon Medium (gemini-4-carbon, medium) batches via OpenRPGMaker's harness/object-gen-v2 subrepo (`npm run harness -- object-gen-v2`). 건물·선루·옥탑·노점 등 건축 구조물은 단품으로 찍지 말고 `building-gen` 조립식으로 제작한다. 권장 LLM: Carbon (gemini-4-carbon, medium) 전용."
 ---
 
-# object-gen-v2 — Carbon Medium 1-Pass 오브젝트 서브레포 스킬
+# object-gen-v2 — Carbon Medium 1-Pass 오브젝트·지형 서브레포 스킬
 
+> **적용 범위 경고 (필수, `2026-12-07` 오너 확정):** 건물·선루·옥탑·노점 등 **건축 구조물은 `object-gen-v2` 단품 PNG 로 찍지 않고 반드시 `building-gen` 조립식 부품 키트로 제작한다.** `object-gen-v2` 는 가구·소품·차량·가로수·난간/펜스·간판·지형 전용이다.
 > **모델 경고 (필수):** 이 파이프라인은 **`gemini-4-carbon` (`thought_level: "medium"`)** 전용으로 튜닝되었다. 하위 모델이나 낮은 추론 단계에서 실행하면 평면 `fillRect` 직사각형과 단색 검은 테두리로 퇴행한다.
 
 ## 모노레포 서브레포 위치 & 진입점
