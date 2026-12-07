@@ -1,13 +1,14 @@
 // Phaser 텍스처용 타일셋 베이크(투명색 + 타일 이식 합성).
 // 에디터와 export 플레이어가 동일한 tilesetImage.ts 의 ensureTilesetTexture 를 공유한다.
-import { rememberedChipsetImage } from "@/assets/chipsetTextureBands";
+import { chipsetBandRects, rememberedChipsetImage } from "@/assets/chipsetTextureBands";
 import {
+  applyTransparentColorKeyToCanvas,
   createTransparentColorKeyCanvas,
   isColorKeyedChipsetTextureKey,
   isTransparentColorKeySourceImage,
   rawChipsetTextureKey,
 } from "@/assets/chipsetTransparency";
-import { activeTileGrafts, createGraftedTilesetCanvas, graftSourceGeometry, hasActiveTileGrafts } from "@/assets/tileGrafts";
+import { activeTileGrafts, createGraftedTilesetCanvas, graftSourceGeometry, hasActiveTileGrafts, tileCountWithGrafts } from "@/assets/tileGrafts";
 import { normalizeRgbHexColor } from "@/assets/transparentColorKey";
 import type { TilesetDef } from "@/project/types";
 import type Phaser from "phaser";
@@ -280,6 +281,134 @@ export function tilesetTextureNeedsBake(tileset: TilesetDef): boolean {
     !!normalizeRgbHexColor(tileset.transparentColor ?? "") ||
     hasActiveTileGrafts(tileset)
   );
+}
+
+export type BakedTilesetBands = {
+  readonly canvases: HTMLCanvasElement[];
+  readonly columns: number;
+  readonly width: number;
+  readonly height: number;
+  readonly bandRects: readonly PatchableGraftBandRect[] | null;
+};
+
+function bakeSourceSize(source: BakeSource): { width: number; height: number } {
+  if (source instanceof HTMLImageElement) {
+    return { width: source.naturalWidth || source.width, height: source.naturalHeight || source.height };
+  }
+  return { width: source.width, height: source.height };
+}
+
+/**
+ * 2048px 를 넘는 대형 타일셋은 전체 크기(33~84MB) 중간 캔버스를 만들지 않고
+ * 처음부터 ≤2048px 띠 캔버스들에 직접 베이스 복사 → 색상키 → 타일 이식을 굽는다.
+ * (모바일 Safari Canvas2D 면적 한도·메모리 스파이크 방지)
+ */
+export function bakeTilesetTextureBands(
+  scene: Phaser.Scene,
+  tileset: TilesetDef,
+  baseKey: string,
+  expectedMissing?: ReadonlySet<string>,
+): BakedTilesetBands | null {
+  if (typeof document === "undefined") return null;
+  let rawBase: BakeSource | null = null;
+  let colorKeyTarget: string | Pick<TilesetDef, "image" | "transparentColor"> | null = null;
+  if (normalizeRgbHexColor(tileset.transparentColor ?? "")) {
+    rawBase = fullSheetImage(scene, preferRawTextureKey(scene, baseKey));
+    colorKeyTarget = tileset;
+  } else {
+    const processed = fullSheetImage(scene, baseKey);
+    if (processed) {
+      rawBase = processed;
+    } else {
+      const raw = fullSheetImage(scene, rawChipsetTextureKey(baseKey));
+      if (raw) {
+        rawBase = raw;
+        if (isColorKeyedChipsetTextureKey(baseKey)) colorKeyTarget = baseKey;
+      }
+    }
+  }
+  if (!rawBase) return null;
+
+  const tileSize = tileset.tileSize;
+  const tilesPerRow = Math.max(1, tileset.tilesPerRow);
+  const { width: baseW, height: baseH } = bakeSourceSize(rawBase);
+  const totalRows = Math.ceil(tileCountWithGrafts(tileset) / tilesPerRow);
+  const totalW = Math.max(baseW, tilesPerRow * tileSize);
+  const totalH = Math.max(baseH, totalRows * tileSize);
+  const rects = chipsetBandRects(totalW, totalH, tileSize);
+
+  // 2048px 이하 단일 장 시트는 기존 단일 캔버스 경로(+색상키 캐시)를 그대로 사용한다.
+  if (!rects || rects.length < 2) {
+    const single = bakeTilesetTextureCanvas(scene, tileset, baseKey, expectedMissing);
+    if (!single) return null;
+    return { canvases: [single], columns: 1, width: single.width, height: single.height, bandRects: null };
+  }
+
+  const canvases: HTMLCanvasElement[] = [];
+  const contexts: CanvasRenderingContext2D[] = [];
+  for (const rect of rects) {
+    const canvas = document.createElement("canvas");
+    canvas.width = rect.width;
+    canvas.height = rect.height;
+    const ctx = canvas.getContext("2d", colorKeyTarget ? { willReadFrequently: true } : undefined);
+    if (!ctx) return null;
+    ctx.imageSmoothingEnabled = false;
+    const overlapW = Math.min(rect.width, Math.max(0, baseW - rect.x));
+    const overlapH = Math.min(rect.height, Math.max(0, baseH - rect.y));
+    if (overlapW > 0 && overlapH > 0) {
+      ctx.drawImage(rawBase, rect.x, rect.y, overlapW, overlapH, 0, 0, overlapW, overlapH);
+      if (colorKeyTarget) applyTransparentColorKeyToCanvas(colorKeyTarget, canvas);
+    }
+    canvases.push(canvas);
+    contexts.push(ctx);
+  }
+
+  const grafts = activeTileGrafts(tileset);
+  if (grafts.length > 0) {
+    const bandW = rects[0]!.width;
+    const bandH = rects[0]!.height;
+    const bandCols = rects[0]!.columns;
+    const resolvedSources = new Map<string, BakeSource | null>();
+    const missing = new Map<string, number>();
+
+    for (let i = 0; i < grafts.length; i += 1) {
+      const graft = grafts[i]!;
+      let sourceImg = resolvedSources.get(graft.sourceChipset);
+      if (sourceImg === undefined) {
+        sourceImg = resolveGraftSourceImage(scene, graft.sourceChipset);
+        resolvedSources.set(graft.sourceChipset, sourceImg);
+      }
+      if (!sourceImg) {
+        if (!expectedMissing?.has(graft.sourceChipset)) {
+          missing.set(graft.sourceChipset, (missing.get(graft.sourceChipset) ?? 0) + 1);
+        }
+        continue;
+      }
+      const dstX = (graft.targetTile % tilesPerRow) * tileSize;
+      const dstY = Math.floor(graft.targetTile / tilesPerRow) * tileSize;
+      const bx = bandW > 0 ? Math.floor(dstX / bandW) : 0;
+      const by = bandH > 0 ? Math.floor(dstY / bandH) : 0;
+      const bandIndex = by * bandCols + bx;
+      const rect = rects[bandIndex];
+      const ctx = contexts[bandIndex];
+      if (!rect || !ctx) continue;
+      const localX = dstX - rect.x;
+      const localY = dstY - rect.y;
+      const geometry = graftSourceGeometry(graft);
+      const srcCols = Math.max(1, geometry.tilesPerRow);
+      const srcX = (graft.sourceTile % srcCols) * geometry.tileSize;
+      const srcY = Math.floor(graft.sourceTile / srcCols) * geometry.tileSize;
+      ctx.clearRect(localX, localY, tileSize, tileSize);
+      ctx.drawImage(sourceImg, srcX, srcY, geometry.tileSize, geometry.tileSize, localX, localY, tileSize, tileSize);
+    }
+    if (missing.size > 0) {
+      const skipped = [...missing.values()].reduce((sum, count) => sum + count, 0);
+      const sample = [...missing.keys()].slice(0, 5).join(", ");
+      console.warn(`[tileGrafts] 소스 타일 그림판 ${missing.size}장을 찾지 못해 이식 ${skipped}칸을 건너뜁니다: ${sample}${missing.size > 5 ? " …" : ""}`);
+    }
+  }
+
+  return { canvases, columns: rects[0]!.columns, width: totalW, height: totalH, bandRects: rects };
 }
 
 // 베이스 이미지(+투명색 처리) 위에 graft 를 16×16 blit 한 캔버스를 만든다.

@@ -10,6 +10,7 @@ export interface SunlightTextureLike {
   readonly key?: string;
   readonly frames?: Record<string, SunlightTextureFrameLike | undefined>;
   readonly source?: ReadonlyArray<{ readonly image?: CanvasImageSource | null }>;
+  get?(name?: string | number): SunlightTextureFrameLike | undefined;
   getSourceImage?(name?: string | number): unknown;
 }
 
@@ -60,7 +61,7 @@ export function textureSunlightArt(
       return undefined;
     }
   }
-  if (!texture.frames || typeof document === "undefined") return undefined;
+  if ((!texture.frames && typeof texture.get !== "function") || typeof document === "undefined") return undefined;
   const cached = frameSources.get(texture)?.get(tileSize);
   if (cached) return cached;
   const canvas = document.createElement("canvas");
@@ -71,7 +72,12 @@ export function textureSunlightArt(
   const source: SunlightArtSource = {
     tileMask(tile) {
       if (masks.has(tile)) return masks.get(tile) ?? null;
-      const frame = texture.frames?.[String(tile)];
+      const tileName = `tile_${tile}`;
+      const rawFrame = typeof texture.get === "function" ? texture.get(tileName) : undefined;
+      const frame =
+        (rawFrame && rawFrame.source?.image ? rawFrame : undefined)
+        ?? texture.frames?.[tileName]
+        ?? texture.frames?.[String(tile)];
       const image = frame?.source?.image;
       if (!image) {
         masks.set(tile, null);

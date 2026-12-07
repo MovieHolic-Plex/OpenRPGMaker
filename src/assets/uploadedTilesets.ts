@@ -1,7 +1,13 @@
 import { ensureSceneImageTexture } from "@/player/playSceneImageTexture";
 import type Phaser from "phaser";
 import { withInlineAsset } from "./inlineAssetStore";
-import { applyRememberedChipsetBands, frameOriginForTexture, markChipsetTextureKey } from "@/assets/chipsetTextureBands";
+import {
+  applyRememberedChipsetBands,
+  frameOriginForTexture,
+  installLazyTileFrames,
+  LAZY_TILE_FRAME_THRESHOLD,
+  markChipsetTextureKey,
+} from "@/assets/chipsetTextureBands";
 import { bundledChipsetTileSize } from "@/assets/bundledChipsetGeometry";
 import { uploadedAssetUrl } from "@/project/persistence/assetAccessors";
 import { isPendingLazyTileset } from "@/project/bundledTilesetLazy";
@@ -148,12 +154,16 @@ export function registerUploadedTilesetFrames(
   if (!scene.textures.exists(key)) return;
   const texture = scene.textures.get(key);
   applyRememberedChipsetBands(texture);
-  const existing = new Set(texture.getFrameNames());
-  for (let tile = 0; tile < tileset.count; tile++) {
-    const name = `tile_${tile}`;
-    if (!existing.has(name)) {
-      const origin = frameOriginForTexture(texture, tile, tileset.tilesPerRow, tileset.tileSize);
-      texture.add(name, origin.sourceIndex, origin.x, origin.y, tileset.tileSize, tileset.tileSize);
+  if (tileset.count > LAZY_TILE_FRAME_THRESHOLD) {
+    installLazyTileFrames(texture, tileset.count, tileset.tileSize, tileset.tilesPerRow);
+  } else {
+    const existing = new Set(texture.getFrameNames());
+    for (let tile = 0; tile < tileset.count; tile++) {
+      const name = `tile_${tile}`;
+      if (!existing.has(name)) {
+        const origin = frameOriginForTexture(texture, tile, tileset.tilesPerRow, tileset.tileSize);
+        texture.add(name, origin.sourceIndex, origin.x, origin.y, tileset.tileSize, tileset.tileSize);
+      }
     }
   }
   registerTilesetStripAnimations(scene, tileset, key);
