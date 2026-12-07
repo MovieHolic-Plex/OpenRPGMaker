@@ -83,6 +83,27 @@ class TerrainPacksTest(unittest.TestCase):
             im = Image.open(single_qa)
             self.assertEqual(im.size, (20 * 16 * 3, 14 * 16 * 3))
 
+    def test_packs_a_through_d_registry_and_build_verify(self) -> None:
+        packs = {p["packId"]: p for p in list_terrain_packs()}
+        expected = {
+            "pack-a-water": (10, "water"),
+            "pack-b-fences": (12, "fence"),
+            "pack-c-cliffs": (8, "cliff"),
+            "pack-d-tracks": (6, "track"),
+        }
+        for pid, (count, kind) in expected.items():
+            self.assertIn(pid, packs)
+            self.assertEqual(packs[pid]["slugs"], count)
+            self.assertEqual(packs[pid]["kind"], kind)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for pid, (count, _kind) in expected.items():
+                out_dir = root / pid
+                res = build_terrain_pack(pid, out_root=out_dir)
+                self.assertEqual(len(res), count)
+                self.assertTrue(all(info["ok"] for info in res.values()), f"{pid} failed: {res}")
+
 
 if __name__ == "__main__":
     unittest.main()
