@@ -111,8 +111,46 @@ describe("compose_modern_city_street regional catalog mode", () => {
 
       const tagged = (builtMap.locations ?? []).filter((l) => l.tags?.includes(`mc-region:${reg.id}`));
       expect(tagged).toHaveLength(data.buildings.length);
+
+      // Regional streetscape kits & ground tiles must actually be used on the composed map
+      const swGroup = new Set((ts.tileGroups ?? []).find((g) => g.id === `mc:reg-${reg.id}:sidewalk`)?.tileIds ?? []);
+      expect(swGroup.size, `${reg.id} sidewalk group`).toBeGreaterThanOrEqual(2);
+      expect(builtMap.lowerTiles.some((t) => swGroup.has(t)), `${reg.id} map uses regional sidewalk`).toBe(true);
+
+      const regRoadKit = kitsById.get(`mc-reg-${reg.id}-street-ew`);
+      expect(regRoadKit, `${reg.id} street-ew kit`).toBeDefined();
+      const regRoadTile = regRoadKit!.rows[3]!.tiles[0]!;
+      expect(builtMap.lowerTiles.includes(regRoadTile), `${reg.id} map uses regional road tile`).toBe(true);
+      const roadTags = ts.tileMeta?.[regRoadTile]?.tags ?? [];
+      expect(roadTags, `${reg.id} road tile tags`).toContain("road");
+      expect(roadTags, `${reg.id} road tile not walk`).not.toContain("walk");
+
+      const regPlacements = (builtMap.structurePlacements ?? []).filter((p) => p.kitId.startsWith(`mc-reg-${reg.id}-`));
+      expect(regPlacements.length, `${reg.id} placed regional streetscape props`).toBeGreaterThanOrEqual(8);
     }
   }, 60_000);
+
+  it("ships complete distinct regional streetscape kits and groups for all 10 regions", () => {
+    const expectedSlugs = [
+      "street-ew", "street-ns", "intersection",
+      "tree-a", "tree-b", "shrub", "hedge",
+      "lamp", "parklamp", "fountain", "bench",
+      "small-a", "small-b", "kiosk", "terrace",
+    ];
+    const seenRoadTiles = new Set<number>();
+    for (const reg of MODERN_CITY_REGIONS) {
+      for (const slug of expectedSlugs) {
+        expect(kitsById.has(`mc-reg-${reg.id}-${slug}`), `missing mc-reg-${reg.id}-${slug}`).toBe(true);
+      }
+      for (const g of ["sidewalk", "plaza", "verge"]) {
+        const grp = (ts.tileGroups ?? []).find((x) => x.id === `mc:reg-${reg.id}:${g}`);
+        expect(grp?.tileIds.length ?? 0, `missing tileGroup mc:reg-${reg.id}:${g}`).toBeGreaterThanOrEqual(2);
+      }
+      const roadTile = kitsById.get(`mc-reg-${reg.id}-street-ew`)!.rows[3]!.tiles[0]!;
+      expect(seenRoadTiles.has(roadTile), `duplicate road tile across regions for ${reg.id}`).toBe(false);
+      seenRoadTiles.add(roadTile);
+    }
+  });
 
   it("accepts city aliases, regional shop keywords, landmarks, and rejects unknown regions", () => {
     const mapId = "paris_street";

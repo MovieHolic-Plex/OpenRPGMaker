@@ -1,7 +1,27 @@
 // project/modernCityRegions.ts
-// 전 세계 10권역 현대 건축 2,000종 카탈로그(mc-bgen-g2000-*) 메타데이터·별칭 해석·실내 program/종류 매핑.
+// 전 세계 10권역 현대 건축 2,000종 카탈로그(mc-bgen-g2000-*) 메타데이터·별칭 해석·실내 program/종류 매핑·권역별 거리 풍경 키트 해석.
 // compose_modern_city_street({ region }) 와 조수 v2 빌더가 공용으로 읽는다.
-import type { MCKit } from "./modernCityBoard";
+import type { MCKit, MCPalette } from "./modernCityBoard";
+
+export interface ModernCityStreetscape {
+  readonly region: ModernCityRegionId;
+  readonly sidewalkGroup: string;
+  readonly plazaGroup: string;
+  readonly vergeGroup?: string;
+  readonly streetEw: string;
+  readonly streetNs: string;
+  readonly intersection: string;
+  readonly trees: readonly string[];
+  readonly shrub?: string;
+  readonly hedge?: string;
+  readonly lamp: string;
+  readonly parklamp: string;
+  readonly fountain: string;
+  readonly bench: string;
+  readonly smallProps: readonly string[];
+  readonly kiosk?: string;
+  readonly terrace?: string;
+}
 
 export const MODERN_CITY_REGION_IDS = [
   "jp",
@@ -252,4 +272,33 @@ export function regionalLandmarkMatches(kit: MCKit, landmark?: string): boolean 
   }
   const cat = regionalBuildingCategory(kit);
   return cat === "landmark" || cat === "culture" || cat === "hotel" || kit.height >= 11 || kit.width >= 12;
+}
+
+/** 권역 전용 도로·보도·지표·가로수·가로등·분수·거리 소품 키트(`mc-reg-<id>-*`)를 사전에서 해석한다. 칩셋에 없으면 기본 도쿄 키트로 안전하게 폴백한다. */
+export function regionalStreetscape(region: ModernCityRegionId, pal: MCPalette): ModernCityStreetscape {
+  const pfx = `mc-reg-${region}`;
+  const gPfx = `mc:reg-${region}`;
+  const hasKit = (id: string) => Boolean(pal.kit(id));
+  const pickKit = (id: string, fallback: string) => (hasKit(id) ? id : fallback);
+  const trees = [`${pfx}-tree-a`, `${pfx}-tree-b`].filter(hasKit);
+  const smallProps = [`${pfx}-small-a`, `${pfx}-small-b`].filter(hasKit);
+  return {
+    region,
+    sidewalkGroup: pal.group(`${gPfx}:sidewalk`).length ? `${gPfx}:sidewalk` : "mc:sidewalk",
+    plazaGroup: pal.group(`${gPfx}:plaza`).length ? `${gPfx}:plaza` : "mc:plaza",
+    ...(pal.group(`${gPfx}:verge`).length ? { vergeGroup: `${gPfx}:verge` } : {}),
+    streetEw: pickKit(`${pfx}-street-ew`, "mc-street-ew-section"),
+    streetNs: pickKit(`${pfx}-street-ns`, "mc-street-ns-section"),
+    intersection: pickKit(`${pfx}-intersection`, "mc-intersection-12x12"),
+    trees,
+    ...(hasKit(`${pfx}-shrub`) ? { shrub: `${pfx}-shrub` } : {}),
+    ...(hasKit(`${pfx}-hedge`) ? { hedge: `${pfx}-hedge` } : {}),
+    lamp: pickKit(`${pfx}-lamp`, "mc-prop-lamp-a"),
+    parklamp: pickKit(`${pfx}-parklamp`, "mc-prop-park-lamp-a"),
+    fountain: pickKit(`${pfx}-fountain`, "mc-prop-fountain-a"),
+    bench: pickKit(`${pfx}-bench`, "mc-prop-bench-a"),
+    smallProps,
+    ...(hasKit(`${pfx}-kiosk`) ? { kiosk: `${pfx}-kiosk` } : {}),
+    ...(hasKit(`${pfx}-terrace`) ? { terrace: `${pfx}-terrace` } : {}),
+  };
 }
