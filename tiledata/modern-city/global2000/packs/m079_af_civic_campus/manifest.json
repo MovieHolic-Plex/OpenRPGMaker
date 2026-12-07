@@ -4,7 +4,7 @@
   "region": "af",
   "title": "아프리카 시청·대학·병원·문화센터 20종",
   "count": 20,
-  "uniqueTilesInPack": 211,
+  "uniqueTilesInPack": 234,
   "buildings": [
     {
       "id": "m079_af_city_hall",
@@ -17,24 +17,24 @@
       "style": "af_modern_civic",
       "interior": "civic",
       "width": 14,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -45,8 +45,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m079_af_civic_campus",
         "country:af",
@@ -61,7 +59,9 @@
         "행정청",
         "city-hall",
         "municipal",
-        "pan-african"
+        "pan-african",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -123,6 +123,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 14,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 14,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -225,6 +236,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 9,
+          "w": 8,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 10,
           "w": 8,
           "left": "af_wall_conc_gf_l",
           "mids": [
@@ -443,34 +465,35 @@
           "y": 8
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 6,
           "y": 9
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 8,
           "y": 9
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 11,
           "y": 9
         }
       ],
-      "dualCells": 62,
+      "dualCells": 72,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m079_af_civic_campus/assembled/m079_af_city_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m079_af_civic_campus/assembled/m079_af_city_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m079_af_courthouse",
@@ -483,24 +506,24 @@
       "style": "af_neoclassical_civic",
       "interior": "court",
       "width": 12,
-      "height": 9,
-      "tier": "small",
+      "height": 10,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 1,
           "h": 1
         },
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 8,
+          "y": 9,
           "w": 1,
           "h": 1
         }
@@ -511,8 +534,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:civic",
         "pack:m079_af_civic_campus",
         "country:af",
@@ -527,7 +548,9 @@
         "관공서",
         "courthouse",
         "neoclassical",
-        "justice"
+        "justice",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -592,6 +615,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 12,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 12,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -682,6 +716,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 8,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 9,
           "w": 6,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -850,34 +895,35 @@
           "y": 7
         },
         {
-          "part": "af_door_arch_1x1",
+          "part": "af_door_arch_1x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "af_win_casement",
+          "part": "af_win_casement_gf2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "af_win_casement",
+          "part": "af_win_casement_gf2",
           "x": 9,
           "y": 8
         },
         {
-          "part": "af_door_arch_1x1",
+          "part": "af_door_arch_1x2",
           "x": 10,
           "y": 8
         }
       ],
-      "dualCells": 46,
+      "dualCells": 52,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m079_af_civic_campus/assembled/m079_af_courthouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m079_af_civic_campus/assembled/m079_af_courthouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m079_af_univ_science_hall",
@@ -890,24 +936,24 @@
       "style": "af_tropical_modernist",
       "interior": "lab",
       "width": 14,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -918,8 +964,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:education",
         "pack:m079_af_civic_campus",
         "country:af",
@@ -934,7 +978,9 @@
         "모더니즘",
         "university",
         "science-hall",
-        "arcade"
+        "arcade",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1008,6 +1054,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 14,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 14,
           "left": "af_wall_white_gf_l",
           "mids": [
@@ -1276,34 +1333,35 @@
           "y": 7
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 6,
           "y": 8
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 8,
           "y": 8
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 11,
           "y": 8
         }
       ],
-      "dualCells": 64,
+      "dualCells": 74,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m079_af_civic_campus/assembled/m079_af_univ_science_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m079_af_civic_campus/assembled/m079_af_univ_science_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m079_af_univ_library",
@@ -1316,18 +1374,18 @@
       "style": "af_modern_campus",
       "interior": "library",
       "width": 13,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -1338,8 +1396,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:education",
         "pack:m079_af_civic_campus",
         "country:af",
@@ -1353,7 +1409,9 @@
         "열람실",
         "university-library",
         "campus",
-        "education"
+        "education",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1415,6 +1473,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 13,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 13,
           "left": "af_wall_adobe_gf_l",
           "mids": [
@@ -1505,6 +1574,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 8,
+          "w": 7,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 9,
           "w": 7,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -1673,29 +1753,30 @@
           "y": 7
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "af_win_casement_lit",
+          "part": "af_win_casement_lit_gf2",
           "x": 8,
           "y": 8
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 10,
           "y": 8
         }
       ],
-      "dualCells": 49,
+      "dualCells": 56,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m079_af_civic_campus/assembled/m079_af_univ_library.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m079_af_civic_campus/assembled/m079_af_univ_library.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m079_af_high_school",
@@ -1708,24 +1789,24 @@
       "style": "af_school_brick",
       "interior": "school",
       "width": 12,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1736,8 +1817,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:education",
         "pack:m079_af_civic_campus",
         "country:af",
@@ -1752,7 +1831,9 @@
         "교육",
         "high-school",
         "school",
-        "classroom"
+        "classroom",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -1817,6 +1898,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 12,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 12,
           "left": "af_wall_bokaap_orange_gf_l",
           "mids": [
@@ -1895,6 +1987,17 @@
           "macro": "wall_span",
           "x": 4,
           "y": 6,
+          "w": 4,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
           "w": 4,
           "left": "af_wall_conc_gf_l",
           "mids": [
@@ -2013,24 +2116,25 @@
           "y": 5
         },
         {
-          "part": "af_door_shutter_2x1",
+          "part": "af_door_shutter_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 5,
           "y": 6
         },
         {
-          "part": "af_door_shutter_2x1",
+          "part": "af_door_shutter_2x2",
           "x": 9,
           "y": 6
         }
       ],
-      "dualCells": 32,
+      "dualCells": 38,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m079_af_civic_campus/assembled/m079_af_high_school.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m079_af_civic_campus/assembled/m079_af_high_school.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m079_af_rural_solar_school",
@@ -2043,18 +2147,18 @@
       "style": "af_rural_solar_school",
       "interior": "school",
       "width": 10,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         }
@@ -2065,8 +2169,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:education",
         "pack:m079_af_civic_campus",
         "country:af",
@@ -2081,7 +2183,9 @@
         "커뮤니티스쿨",
         "rural-school",
         "solar-school",
-        "community"
+        "community",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2147,6 +2251,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "af_wall_adobe_gf_l",
           "mids": [
             "af_wall_adobe_gf_m"
@@ -2200,6 +2315,17 @@
           "macro": "wall_span",
           "x": 5,
           "y": 5,
+          "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
           "w": 5,
           "left": "af_wall_white_gf_l",
           "mids": [
@@ -2283,29 +2409,30 @@
           "y": 4
         },
         {
-          "part": "af_door_carved_2x1",
+          "part": "af_door_carved_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "af_win_casement_lit",
+          "part": "af_win_casement_lit_gf2",
           "x": 4,
           "y": 5
         },
         {
-          "part": "af_door_arch_1x1",
+          "part": "af_door_arch_1x2",
           "x": 6,
           "y": 5
         },
         {
-          "part": "af_win_casement_lit",
+          "part": "af_win_casement_lit_gf2",
           "x": 8,
           "y": 5
         }
       ],
-      "dualCells": 23,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m079_af_civic_campus/assembled/m079_af_rural_solar_school.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m079_af_civic_campus/assembled/m079_af_rural_solar_school.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m079_af_general_hospital",
@@ -2318,24 +2445,24 @@
       "style": "af_modern_hospital",
       "interior": "hospital",
       "width": 15,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 12,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -2346,8 +2473,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:medical",
         "pack:m079_af_civic_campus",
         "country:af",
@@ -2362,7 +2487,9 @@
         "의료센터",
         "hospital",
         "helipad",
-        "medical"
+        "medical",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2436,6 +2563,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 15,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 15,
           "left": "af_wall_conc_gf_l",
           "mids": [
@@ -2538,6 +2676,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 10,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 11,
           "w": 9,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -2811,34 +2960,35 @@
           "y": 9
         },
         {
-          "part": "m079_door_firebay_af_2x1",
+          "part": "m079_door_firebay_af_2x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 4,
           "y": 10
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 6,
           "y": 10
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 9,
           "y": 10
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 12,
           "y": 10
         }
       ],
-      "dualCells": 77,
+      "dualCells": 87,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m079_af_civic_campus/assembled/m079_af_general_hospital.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m079_af_civic_campus/assembled/m079_af_general_hospital.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m079_af_maternal_clinic",
@@ -2851,18 +3001,18 @@
       "style": "af_community_clinic",
       "interior": "clinic",
       "width": 9,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 6,
+          "y": 7,
           "w": 1,
           "h": 1
         }
@@ -2873,8 +3023,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:medical",
         "pack:m079_af_civic_campus",
         "country:af",
@@ -2889,7 +3037,9 @@
         "진료소",
         "clinic",
         "maternal-health",
-        "medical"
+        "medical",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2967,6 +3117,17 @@
           "x": 0,
           "y": 6,
           "w": 6,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
           "left": "af_wall_white_gf_l",
           "mids": [
             "af_wall_white_gf_m"
@@ -3032,6 +3193,17 @@
           "macro": "wall_span",
           "x": 5,
           "y": 6,
+          "w": 4,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
           "w": 4,
           "left": "af_wall_bokaap_teal_gf_l",
           "mids": [
@@ -3130,29 +3302,30 @@
           "y": 5
         },
         {
-          "part": "af_win_casement",
+          "part": "af_win_casement_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "af_door_arch_1x1",
+          "part": "af_door_arch_1x2",
           "x": 6,
           "y": 6
         },
         {
-          "part": "af_win_casement_lit",
+          "part": "af_win_casement_lit_gf2",
           "x": 7,
           "y": 6
         }
       ],
-      "dualCells": 27,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m079_af_civic_campus/assembled/m079_af_maternal_clinic.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m079_af_civic_campus/assembled/m079_af_maternal_clinic.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m079_af_pharmacy_lab",
@@ -3165,12 +3338,12 @@
       "style": "af_neighborhood_pharmacy",
       "interior": "clinic",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -3181,8 +3354,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:medical",
         "pack:m079_af_civic_campus",
         "country:af",
@@ -3196,7 +3367,9 @@
         "의원",
         "pharmacy",
         "lab",
-        "clinic"
+        "clinic",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3258,6 +3431,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 5,
+          "w": 6,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
           "w": 6,
           "left": "af_wall_bokaap_teal_gf_l",
           "mids": [
@@ -3326,19 +3510,20 @@
           "y": 4
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 3,
           "y": 5
         }
       ],
-      "dualCells": 19,
+      "dualCells": 23,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m079_af_civic_campus/assembled/m079_af_pharmacy_lab.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m079_af_civic_campus/assembled/m079_af_pharmacy_lab.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m079_af_police_station",
@@ -3351,18 +3536,18 @@
       "style": "af_civic_safety",
       "interior": "police_station",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -3373,8 +3558,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m079_af_civic_campus",
         "country:af",
@@ -3388,7 +3571,9 @@
         "관공서",
         "police",
         "police-station",
-        "safety"
+        "safety",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3450,6 +3635,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 10,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 10,
           "left": "af_wall_conc_gf_l",
           "mids": [
@@ -3626,24 +3822,25 @@
           "y": 6
         },
         {
-          "part": "af_door_shutter_2x1",
+          "part": "af_door_shutter_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 35,
+      "dualCells": 41,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m079_af_civic_campus/assembled/m079_af_police_station.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m079_af_civic_campus/assembled/m079_af_police_station.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m079_af_fire_station",
@@ -3656,24 +3853,24 @@
       "style": "af_fire_brigade",
       "interior": "fire_station",
       "width": 11,
-      "height": 8,
+      "height": 9,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1
         }
@@ -3684,8 +3881,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:civic",
         "pack:m079_af_civic_campus",
         "country:af",
@@ -3700,7 +3895,9 @@
         "안전센터",
         "fire-station",
         "fire-brigade",
-        "emergency"
+        "emergency",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -3765,6 +3962,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 8,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 8,
           "left": "af_wall_white_gf_l",
           "mids": [
@@ -3855,6 +4063,17 @@
           "macro": "wall_span",
           "x": 7,
           "y": 7,
+          "w": 4,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 8,
           "w": 4,
           "left": "af_wall_bokaap_orange_gf_l",
           "mids": [
@@ -3973,29 +4192,30 @@
           "y": 6
         },
         {
-          "part": "m079_door_firebay_af_2x1",
+          "part": "m079_door_firebay_af_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "m079_door_firebay_af_2x1",
+          "part": "m079_door_firebay_af_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "gl_door_apt_1x1",
+          "part": "gl_door_apt_1x2",
           "x": 8,
           "y": 7
         },
         {
-          "part": "af_win_casement",
+          "part": "af_win_casement_gf2",
           "x": 9,
           "y": 7
         }
       ],
-      "dualCells": 32,
+      "dualCells": 38,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m079_af_civic_campus/assembled/m079_af_fire_station.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m079_af_civic_campus/assembled/m079_af_fire_station.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m079_af_post_telecom",
@@ -4008,18 +4228,18 @@
       "style": "af_post_telecom",
       "interior": "post_office",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -4030,8 +4250,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m079_af_civic_campus",
         "country:af",
@@ -4046,7 +4264,9 @@
         "관공서",
         "post-office",
         "telecom",
-        "civic"
+        "civic",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4108,6 +4328,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 10,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -4259,24 +4490,25 @@
           "y": 6
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 32,
+      "dualCells": 38,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m079_af_civic_campus/assembled/m079_af_post_telecom.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m079_af_civic_campus/assembled/m079_af_post_telecom.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m079_af_national_museum",
@@ -4289,24 +4521,24 @@
       "style": "af_heritage_museum",
       "interior": "museum",
       "width": 14,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -4317,8 +4549,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:culture",
         "pack:m079_af_civic_campus",
         "country:af",
@@ -4333,7 +4563,9 @@
         "문화유산",
         "museum",
         "art-history",
-        "culture"
+        "culture",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4395,6 +4627,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 14,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 14,
           "left": "af_wall_adobe_gf_l",
           "mids": [
@@ -4485,6 +4728,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 8,
+          "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 9,
           "w": 8,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -4663,34 +4917,35 @@
           "y": 7
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "af_door_carved_2x1",
+          "part": "af_door_carved_2x2",
           "x": 6,
           "y": 8
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 8,
           "y": 8
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 11,
           "y": 8
         }
       ],
-      "dualCells": 56,
+      "dualCells": 66,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m079_af_civic_campus/assembled/m079_af_national_museum.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m079_af_civic_campus/assembled/m079_af_national_museum.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m079_af_cultural_center",
@@ -4703,24 +4958,24 @@
       "style": "af_contemporary_culture",
       "interior": "gallery",
       "width": 13,
-      "height": 9,
-      "tier": "small",
+      "height": 10,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -4731,8 +4986,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:culture",
         "pack:m079_af_civic_campus",
         "country:af",
@@ -4747,7 +5000,9 @@
         "현대건축",
         "cultural-center",
         "contemporary",
-        "arts"
+        "arts",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4824,6 +5079,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 5,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 5,
           "left": "af_wall_bokaap_teal_gf_l",
           "mids": [
@@ -4915,6 +5181,17 @@
           "x": 4,
           "y": 8,
           "w": 6,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
+          "w": 6,
           "left": "af_wall_bokaap_orange_gf_l",
           "mids": [
             "af_wall_bokaap_orange_gf_m"
@@ -4992,6 +5269,17 @@
           "macro": "wall_span",
           "x": 9,
           "y": 8,
+          "w": 4,
+          "left": "af_wall_glass_l",
+          "mids": [
+            "af_wall_glass_mA"
+          ],
+          "right": "af_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 9,
           "w": 4,
           "left": "af_wall_glass_gf_l",
           "mids": [
@@ -5140,24 +5428,25 @@
           "y": 7
         },
         {
-          "part": "af_door_carved_2x1",
+          "part": "af_door_carved_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 6,
           "y": 8
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 10,
           "y": 8
         }
       ],
-      "dualCells": 47,
+      "dualCells": 53,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m079_af_civic_campus/assembled/m079_af_cultural_center.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m079_af_civic_campus/assembled/m079_af_cultural_center.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m079_af_community_mosque",
@@ -5170,24 +5459,24 @@
       "style": "af_urban_mosque",
       "interior": "temple",
       "width": 12,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 1,
           "h": 1
         },
         {
           "x": 5,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 9,
+          "y": 10,
           "w": 1,
           "h": 1
         }
@@ -5198,8 +5487,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:culture",
         "pack:m079_af_civic_campus",
         "country:af",
@@ -5214,7 +5501,9 @@
         "커뮤니티홀",
         "mosque",
         "dome",
-        "community-hall"
+        "community-hall",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5288,6 +5577,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 12,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 12,
           "left": "af_wall_white_gf_l",
           "mids": [
@@ -5390,6 +5690,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 9,
+          "w": 6,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 10,
           "w": 6,
           "left": "af_wall_white_gf_l",
           "mids": [
@@ -5578,44 +5889,45 @@
           "y": 8
         },
         {
-          "part": "af_door_arch_1x1",
+          "part": "af_door_arch_1x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "af_win_arch_maghreb",
+          "part": "af_win_arch_maghreb_gf2",
           "x": 2,
           "y": 9
         },
         {
-          "part": "af_win_arch_maghreb",
+          "part": "af_win_arch_maghreb_gf2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "af_door_carved_2x1",
+          "part": "af_door_carved_2x2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "af_win_arch_maghreb",
+          "part": "af_win_arch_maghreb_gf2",
           "x": 7,
           "y": 9
         },
         {
-          "part": "af_win_arch_maghreb",
+          "part": "af_win_arch_maghreb_gf2",
           "x": 9,
           "y": 9
         },
         {
-          "part": "af_door_arch_1x1",
+          "part": "af_door_arch_1x2",
           "x": 10,
           "y": 9
         }
       ],
-      "dualCells": 50,
+      "dualCells": 58,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m079_af_civic_campus/assembled/m079_af_community_mosque.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m079_af_civic_campus/assembled/m079_af_community_mosque.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m079_af_parish_church",
@@ -5628,12 +5940,12 @@
       "style": "af_parish_church",
       "interior": "temple",
       "width": 10,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -5644,8 +5956,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:culture",
         "pack:m079_af_civic_campus",
         "country:af",
@@ -5660,7 +5970,9 @@
         "예배당",
         "church",
         "parish",
-        "chapel"
+        "chapel",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -5725,6 +6037,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 10,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 10,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -5830,6 +6153,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 8,
+          "w": 4,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 9,
           "w": 4,
           "left": "af_wall_adobe_gf_l",
           "mids": [
@@ -5943,24 +6277,25 @@
           "y": 7
         },
         {
-          "part": "af_win_casement",
+          "part": "af_win_casement_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "af_door_carved_2x1",
+          "part": "af_door_carved_2x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "af_win_casement",
+          "part": "af_win_casement_gf2",
           "x": 8,
           "y": 8
         }
       ],
-      "dualCells": 26,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m079_af_civic_campus/assembled/m079_af_parish_church.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m079_af_civic_campus/assembled/m079_af_parish_church.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m079_af_sports_clubhouse",
@@ -5973,18 +6308,18 @@
       "style": "af_youth_clubhouse",
       "interior": "gym",
       "width": 11,
-      "height": 7,
-      "tier": "small",
+      "height": 8,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -5995,8 +6330,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:entertainment",
         "pack:m079_af_civic_campus",
         "country:af",
@@ -6010,7 +6343,9 @@
         "클럽하우스",
         "football",
         "sports-club",
-        "youth-center"
+        "youth-center",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -6088,6 +6423,17 @@
           "x": 0,
           "y": 6,
           "w": 7,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
           "left": "af_wall_bokaap_teal_gf_l",
           "mids": [
             "af_wall_bokaap_teal_gf_m"
@@ -6153,6 +6499,17 @@
           "macro": "wall_span",
           "x": 6,
           "y": 6,
+          "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
           "w": 5,
           "left": "af_wall_white_gf_l",
           "mids": [
@@ -6271,24 +6628,25 @@
           "y": 5
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "af_door_shutter_2x1",
+          "part": "af_door_shutter_2x2",
           "x": 8,
           "y": 6
         }
       ],
-      "dualCells": 33,
+      "dualCells": 39,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m079_af_civic_campus/assembled/m079_af_sports_clubhouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m079_af_civic_campus/assembled/m079_af_sports_clubhouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m079_af_digital_library",
@@ -6301,12 +6659,12 @@
       "style": "af_digital_hub",
       "interior": "library",
       "width": 10,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -6317,8 +6675,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:education",
         "pack:m079_af_civic_campus",
         "country:af",
@@ -6333,7 +6689,9 @@
         "청년허브",
         "public-library",
         "digital-hub",
-        "tech-hub"
+        "tech-hub",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -6407,6 +6765,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 10,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 10,
           "left": "af_wall_white_gf_l",
           "mids": [
@@ -6550,24 +6919,25 @@
           "y": 5
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 7,
           "y": 6
         }
       ],
-      "dualCells": 40,
+      "dualCells": 46,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m079_af_civic_campus/assembled/m079_af_digital_library.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m079_af_civic_campus/assembled/m079_af_digital_library.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m079_af_radio_tv_station",
@@ -6580,24 +6950,24 @@
       "style": "af_broadcast_media",
       "interior": "studio",
       "width": 11,
-      "height": 10,
-      "tier": "small",
+      "height": 11,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 4,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 9,
+          "y": 10,
           "w": 1,
           "h": 1
         }
@@ -6608,8 +6978,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:civic",
         "pack:m079_af_civic_campus",
         "country:af",
@@ -6624,7 +6992,9 @@
         "송신탑",
         "radio-station",
         "tv-station",
-        "broadcast"
+        "broadcast",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -6698,6 +7068,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 11,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 11,
           "left": "af_wall_conc_gf_l",
           "mids": [
@@ -6800,6 +7181,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 9,
+          "w": 6,
+          "left": "af_wall_glass_l",
+          "mids": [
+            "af_wall_glass_mA"
+          ],
+          "right": "af_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 10,
           "w": 6,
           "left": "af_wall_glass_gf_l",
           "mids": [
@@ -6973,29 +7365,30 @@
           "y": 8
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 6,
           "y": 9
         },
         {
-          "part": "gl_door_apt_1x1",
+          "part": "gl_door_apt_1x2",
           "x": 9,
           "y": 9
         }
       ],
-      "dualCells": 48,
+      "dualCells": 55,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m079_af_civic_campus/assembled/m079_af_radio_tv_station.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m079_af_civic_campus/assembled/m079_af_radio_tv_station.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m079_af_grand_civic_palace",
@@ -7008,24 +7401,24 @@
       "style": "af_grand_palace",
       "interior": "civic",
       "width": 14,
-      "height": 12,
+      "height": 13,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -7036,8 +7429,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m079_af_civic_campus",
         "country:af",
@@ -7052,7 +7443,9 @@
         "대청사",
         "civic-palace",
         "pan-african",
-        "landmark"
+        "landmark",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -7126,6 +7519,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 11,
+          "w": 14,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
           "w": 14,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -7240,6 +7644,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 11,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 12,
           "w": 8,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -7561,34 +7976,35 @@
           "y": 10
         },
         {
-          "part": "af_door_carved_2x1",
+          "part": "af_door_carved_2x2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 4,
           "y": 11
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 6,
           "y": 11
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 8,
           "y": 11
         },
         {
-          "part": "af_door_carved_2x1",
+          "part": "af_door_carved_2x2",
           "x": 11,
           "y": 11
         }
       ],
-      "dualCells": 78,
+      "dualCells": 88,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m079_af_civic_campus/assembled/m079_af_grand_civic_palace.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m079_af_civic_campus/assembled/m079_af_grand_civic_palace.png",
+      "tallGroundFloor": true
     }
   ]
 }

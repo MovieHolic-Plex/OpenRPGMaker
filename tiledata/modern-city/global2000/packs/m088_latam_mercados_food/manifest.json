@@ -4,7 +4,7 @@
   "region": "latam",
   "title": "라틴아메리카 중앙 메르카도 시장홀·아사도/세비체 상가·빵집·티엔다 20종",
   "count": 20,
-  "uniqueTilesInPack": 170,
+  "uniqueTilesInPack": 189,
   "buildings": [
     {
       "id": "m088_mercado_central_santiago",
@@ -17,24 +17,24 @@
       "style": "latam-mercado-central",
       "interior": "market_hall",
       "width": 14,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -45,8 +45,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m088_latam_mercados_food",
         "country:latam",
@@ -67,7 +65,9 @@
         "cast-iron",
         "santiago",
         "chile",
-        "food-hall"
+        "food-hall",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -166,6 +166,17 @@
           "x": 3,
           "y": 9,
           "w": 8,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 10,
+          "w": 8,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -259,6 +270,17 @@
           "x": 0,
           "y": 9,
           "w": 3,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 3,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -351,6 +373,17 @@
           "macro": "wall_span",
           "x": 11,
           "y": 9,
+          "w": 3,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 10,
           "w": 3,
           "left": "la_wall_brick_gf_l",
           "mids": [
@@ -429,34 +462,35 @@
           "y": 8
         },
         {
-          "part": "m088_door_mercado_arch_2x1",
+          "part": "m088_door_mercado_arch_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "m088_win_produce_stall_2x1",
+          "part": "m088_win_produce_stall_2x1_gf2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "m088_door_mercado_arch_2x1",
+          "part": "m088_door_mercado_arch_2x2",
           "x": 6,
           "y": 9
         },
         {
-          "part": "m088_win_produce_stall_2x1",
+          "part": "m088_win_produce_stall_2x1_gf2",
           "x": 8,
           "y": 9
         },
         {
-          "part": "m088_door_mercado_arch_2x1",
+          "part": "m088_door_mercado_arch_2x2",
           "x": 11,
           "y": 9
         }
       ],
-      "dualCells": 34,
+      "dualCells": 44,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m088_latam_mercados_food/assembled/m088_mercado_central_santiago.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m088_latam_mercados_food/assembled/m088_mercado_central_santiago.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m088_san_telmo_covered_market",
@@ -469,18 +503,18 @@
       "style": "latam-mercado-brick",
       "interior": "market_hall",
       "width": 13,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -491,8 +525,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m088_latam_mercados_food",
         "country:latam",
@@ -512,7 +544,9 @@
         "brick-arcade",
         "mercado",
         "buenos-aires",
-        "argentina"
+        "argentina",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -599,6 +633,17 @@
           "x": 0,
           "y": 8,
           "w": 13,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 13,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -681,29 +726,30 @@
           "y": 7
         },
         {
-          "part": "m088_door_mercado_arch_2x1",
+          "part": "m088_door_mercado_arch_2x2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "m088_win_produce_stall_2x1",
+          "part": "m088_win_produce_stall_2x1_gf2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 7,
           "y": 8
         },
         {
-          "part": "m088_door_mercado_arch_2x1",
+          "part": "m088_door_mercado_arch_2x2",
           "x": 9,
           "y": 8
         }
       ],
-      "dualCells": 32,
+      "dualCells": 40,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m088_latam_mercados_food/assembled/m088_san_telmo_covered_market.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m088_latam_mercados_food/assembled/m088_san_telmo_covered_market.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m088_sao_paulo_mercadao_hall",
@@ -716,24 +762,24 @@
       "style": "latam-mercadao",
       "interior": "market_hall",
       "width": 14,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -744,8 +790,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m088_latam_mercados_food",
         "country:latam",
@@ -765,7 +809,9 @@
         "brazil",
         "central-market",
         "food-hall",
-        "produce"
+        "produce",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -863,6 +909,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 8,
+          "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 9,
           "w": 8,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -954,6 +1011,17 @@
           "x": 0,
           "y": 8,
           "w": 3,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 3,
           "left": "la_wall_yellow_gf_l",
           "mids": [
             "la_wall_yellow_gf_m"
@@ -1044,6 +1112,17 @@
           "x": 11,
           "y": 8,
           "w": 3,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 9,
+          "w": 3,
           "left": "la_wall_yellow_gf_l",
           "mids": [
             "la_wall_yellow_gf_m"
@@ -1131,34 +1210,35 @@
           "y": 7
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "m088_win_produce_stall_2x1",
+          "part": "m088_win_produce_stall_2x1_gf2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "m088_door_mercado_arch_2x1",
+          "part": "m088_door_mercado_arch_2x2",
           "x": 6,
           "y": 8
         },
         {
-          "part": "m088_win_produce_stall_2x1",
+          "part": "m088_win_produce_stall_2x1_gf2",
           "x": 8,
           "y": 8
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 11,
           "y": 8
         }
       ],
-      "dualCells": 36,
+      "dualCells": 46,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m088_latam_mercados_food/assembled/m088_sao_paulo_mercadao_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m088_latam_mercados_food/assembled/m088_sao_paulo_mercadao_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m088_lima_cevicheria_azul",
@@ -1171,12 +1251,12 @@
       "style": "latam-cevicheria",
       "interior": "seafood_restaurant",
       "width": 9,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1187,8 +1267,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:restaurant",
         "pack:m088_latam_mercados_food",
         "country:latam",
@@ -1209,7 +1287,9 @@
         "lima",
         "peru",
         "azulejo",
-        "restaurant"
+        "restaurant",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1284,6 +1364,17 @@
           "x": 0,
           "y": 6,
           "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -1336,24 +1427,25 @@
           "y": 5
         },
         {
-          "part": "la_door_cantina_2x1",
+          "part": "la_door_cantina_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "m088_win_produce_stall_2x1",
+          "part": "m088_win_produce_stall_2x1_gf2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 20,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m088_latam_mercados_food/assembled/m088_lima_cevicheria_azul.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m088_latam_mercados_food/assembled/m088_lima_cevicheria_azul.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m088_buenos_aires_parrilla_asado",
@@ -1366,18 +1458,18 @@
       "style": "latam-parrilla",
       "interior": "steakhouse",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -1388,8 +1480,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:restaurant",
         "pack:m088_latam_mercados_food",
         "country:latam",
@@ -1410,7 +1500,9 @@
         "grill",
         "buenos-aires",
         "argentina",
-        "restaurant"
+        "restaurant",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1497,6 +1589,17 @@
           "x": 0,
           "y": 7,
           "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -1578,6 +1681,17 @@
           "x": 4,
           "y": 7,
           "w": 6,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 6,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -1635,29 +1749,30 @@
           "y": 6
         },
         {
-          "part": "la_door_cantina_2x1",
+          "part": "la_door_cantina_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 6,
           "y": 7
         },
         {
-          "part": "la_win_casement_lit",
+          "part": "la_win_casement_lit_gf2",
           "x": 8,
           "y": 7
         }
       ],
-      "dualCells": 23,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m088_latam_mercados_food/assembled/m088_buenos_aires_parrilla_asado.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m088_latam_mercados_food/assembled/m088_buenos_aires_parrilla_asado.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m088_gaucho_churrascaria_hall",
@@ -1670,18 +1785,18 @@
       "style": "latam-churrascaria",
       "interior": "steakhouse",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 5,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -1692,8 +1807,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:restaurant",
         "pack:m088_latam_mercados_food",
         "country:latam",
@@ -1714,7 +1827,9 @@
         "gaucho",
         "bbq",
         "grill-hall",
-        "restaurant"
+        "restaurant",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1804,6 +1919,17 @@
           "x": 3,
           "y": 7,
           "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
+          "w": 6,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -1882,6 +2008,17 @@
           "x": 0,
           "y": 7,
           "w": 3,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 3,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -1960,6 +2097,17 @@
           "x": 9,
           "y": 7,
           "w": 3,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 8,
+          "w": 3,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -2017,34 +2165,35 @@
           "y": 6
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "la_win_casement_lit",
+          "part": "la_win_casement_lit_gf2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "m088_door_mercado_arch_2x1",
+          "part": "m088_door_mercado_arch_2x2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "la_win_casement_lit",
+          "part": "la_win_casement_lit_gf2",
           "x": 7,
           "y": 7
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 9,
           "y": 7
         }
       ],
-      "dualCells": 24,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m088_latam_mercados_food/assembled/m088_gaucho_churrascaria_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m088_latam_mercados_food/assembled/m088_gaucho_churrascaria_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m088_oaxaca_taqueria_tlayuda",
@@ -2057,12 +2206,12 @@
       "style": "latam-taqueria",
       "interior": "taqueria",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -2073,8 +2222,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:restaurant",
         "pack:m088_latam_mercados_food",
         "country:latam",
@@ -2095,7 +2242,9 @@
         "oaxaca",
         "mexico",
         "street-food",
-        "restaurant"
+        "restaurant",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2158,6 +2307,17 @@
           "x": 0,
           "y": 5,
           "w": 8,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
           "left": "la_wall_pink_gf_l",
           "mids": [
             "la_wall_pink_gf_m"
@@ -2200,24 +2360,25 @@
           "y": 4
         },
         {
-          "part": "la_door_cantina_2x1",
+          "part": "la_door_cantina_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "m088_win_produce_stall_2x1",
+          "part": "m088_win_produce_stall_2x1_gf2",
           "x": 4,
           "y": 5
         },
         {
-          "part": "la_win_casement_lit",
+          "part": "la_win_casement_lit_gf2",
           "x": 6,
           "y": 5
         }
       ],
-      "dualCells": 16,
+      "dualCells": 21,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m088_latam_mercados_food/assembled/m088_oaxaca_taqueria_tlayuda.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m088_latam_mercados_food/assembled/m088_oaxaca_taqueria_tlayuda.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m088_cdmx_mercado_frutas",
@@ -2230,18 +2391,18 @@
       "style": "latam-fruit-market",
       "interior": "produce_market",
       "width": 11,
-      "height": 7,
-      "tier": "small",
+      "height": 8,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2252,8 +2413,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m088_latam_mercados_food",
         "country:latam",
@@ -2274,7 +2433,9 @@
         "cdmx",
         "mexico",
         "tin-roof",
-        "stalls"
+        "stalls",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2352,6 +2513,17 @@
           "x": 0,
           "y": 6,
           "w": 11,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 11,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -2394,29 +2566,30 @@
           "y": 5
         },
         {
-          "part": "m088_door_mercado_arch_2x1",
+          "part": "m088_door_mercado_arch_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "m088_win_produce_stall_2x1",
+          "part": "m088_win_produce_stall_2x1_gf2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "m088_win_produce_stall_2x1",
+          "part": "m088_win_produce_stall_2x1_gf2",
           "x": 5,
           "y": 6
         },
         {
-          "part": "la_door_shutter_2x1",
+          "part": "la_door_shutter_2x2",
           "x": 8,
           "y": 6
         }
       ],
-      "dualCells": 20,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m088_latam_mercados_food/assembled/m088_cdmx_mercado_frutas.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m088_latam_mercados_food/assembled/m088_cdmx_mercado_frutas.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m088_panaderia_horno_barro",
@@ -2429,12 +2602,12 @@
       "style": "latam-panaderia",
       "interior": "bakery",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2445,8 +2618,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cafe",
         "pack:m088_latam_mercados_food",
         "country:latam",
@@ -2467,7 +2638,9 @@
         "horno",
         "bread",
         "pastry",
-        "cafe"
+        "cafe",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2532,6 +2705,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 5,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 5,
           "left": "la_wall_yellow_gf_l",
           "mids": [
@@ -2611,6 +2795,17 @@
           "x": 5,
           "y": 6,
           "w": 3,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 3,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -2653,24 +2848,25 @@
           "y": 5
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "la_win_casement_lit",
+          "part": "la_win_casement_lit_gf2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 16,
+      "dualCells": 21,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m088_latam_mercados_food/assembled/m088_panaderia_horno_barro.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m088_latam_mercados_food/assembled/m088_panaderia_horno_barro.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m088_barrio_tienda_abarrotes",
@@ -2683,12 +2879,12 @@
       "style": "latam-tienda",
       "interior": "grocery",
       "width": 6,
-      "height": 5,
+      "height": 6,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 4,
+          "y": 5,
           "w": 2,
           "h": 1
         }
@@ -2699,8 +2895,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m088_latam_mercados_food",
         "country:latam",
@@ -2720,7 +2914,9 @@
         "bodega",
         "corner-shop",
         "grocery",
-        "barrio"
+        "barrio",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2771,6 +2967,17 @@
           "x": 0,
           "y": 4,
           "w": 6,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -2813,19 +3020,20 @@
           "y": 3
         },
         {
-          "part": "la_door_shutter_2x1",
+          "part": "la_door_shutter_2x2",
           "x": 1,
           "y": 4
         },
         {
-          "part": "m088_win_produce_stall_2x1",
+          "part": "m088_win_produce_stall_2x1_gf2",
           "x": 3,
           "y": 4
         }
       ],
-      "dualCells": 14,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m088_latam_mercados_food/assembled/m088_barrio_tienda_abarrotes.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m088_latam_mercados_food/assembled/m088_barrio_tienda_abarrotes.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m088_medellin_areperia_corner",
@@ -2838,12 +3046,12 @@
       "style": "latam-areperia",
       "interior": "diner",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -2854,8 +3062,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:restaurant",
         "pack:m088_latam_mercados_food",
         "country:latam",
@@ -2876,7 +3082,9 @@
         "medellin",
         "colombia",
         "brick",
-        "restaurant"
+        "restaurant",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2942,6 +3150,17 @@
           "x": 0,
           "y": 5,
           "w": 7,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -2979,19 +3198,20 @@
           "y": 4
         },
         {
-          "part": "la_door_cantina_2x1",
+          "part": "la_door_cantina_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 4,
           "y": 5
         }
       ],
-      "dualCells": 14,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m088_latam_mercados_food/assembled/m088_medellin_areperia_corner.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m088_latam_mercados_food/assembled/m088_medellin_areperia_corner.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m088_cartagena_empanada_cafe",
@@ -3004,12 +3224,12 @@
       "style": "latam-colonial-cafe",
       "interior": "cafe",
       "width": 7,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3020,8 +3240,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cafe",
         "pack:m088_latam_mercados_food",
         "country:latam",
@@ -3041,7 +3259,9 @@
         "cafe",
         "colombia",
         "colonial-balcony",
-        "bougainvillea"
+        "bougainvillea",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3119,6 +3339,17 @@
           "x": 0,
           "y": 6,
           "w": 7,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
           "left": "la_wall_pink_gf_l",
           "mids": [
             "la_wall_pink_gf_m"
@@ -3156,19 +3387,20 @@
           "y": 5
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 4,
           "y": 6
         }
       ],
-      "dualCells": 13,
+      "dualCells": 17,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m088_latam_mercados_food/assembled/m088_cartagena_empanada_cafe.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m088_latam_mercados_food/assembled/m088_cartagena_empanada_cafe.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m088_paleteria_heladeria_pastel",
@@ -3181,12 +3413,12 @@
       "style": "latam-heladeria",
       "interior": "ice_cream_shop",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -3197,8 +3429,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:cafe",
         "pack:m088_latam_mercados_food",
         "country:latam",
@@ -3218,7 +3448,9 @@
         "ice-cream",
         "dessert",
         "pastel",
-        "cafe"
+        "cafe",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3281,6 +3513,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "la_wall_teal_gf_l",
           "mids": [
             "la_wall_teal_gf_m"
@@ -3323,19 +3566,20 @@
           "y": 4
         },
         {
-          "part": "la_door_glass_2x1",
+          "part": "la_door_glass_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 3,
           "y": 5
         }
       ],
-      "dualCells": 15,
+      "dualCells": 19,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m088_latam_mercados_food/assembled/m088_paleteria_heladeria_pastel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m088_latam_mercados_food/assembled/m088_paleteria_heladeria_pastel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m088_valparaiso_tin_seafood_bistro",
@@ -3348,18 +3592,18 @@
       "style": "latam-valparaiso",
       "interior": "seafood_restaurant",
       "width": 8,
-      "height": 8,
+      "height": 9,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1
         }
@@ -3370,8 +3614,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:restaurant",
         "pack:m088_latam_mercados_food",
         "country:latam",
@@ -3391,7 +3633,9 @@
         "seafood-bistro",
         "tin-roof",
         "hillside",
-        "restaurant"
+        "restaurant",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -3481,6 +3725,17 @@
           "x": 0,
           "y": 7,
           "w": 5,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
           "left": "la_wall_teal_gf_l",
           "mids": [
             "la_wall_teal_gf_m"
@@ -3547,6 +3802,17 @@
           "x": 5,
           "y": 7,
           "w": 3,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 3,
           "left": "la_wall_yellow_gf_l",
           "mids": [
             "la_wall_yellow_gf_m"
@@ -3589,24 +3855,25 @@
           "y": 6
         },
         {
-          "part": "la_door_cantina_2x1",
+          "part": "la_door_cantina_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "la_win_casement_lit",
+          "part": "la_win_casement_lit_gf2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "la_door_house_1x1",
+          "part": "la_door_house_1x2",
           "x": 6,
           "y": 7
         }
       ],
-      "dualCells": 14,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m088_latam_mercados_food/assembled/m088_valparaiso_tin_seafood_bistro.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m088_latam_mercados_food/assembled/m088_valparaiso_tin_seafood_bistro.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m088_bogota_pan_cafe_roastery",
@@ -3619,12 +3886,12 @@
       "style": "latam-roastery",
       "interior": "coffee_shop",
       "width": 9,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -3635,8 +3902,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:cafe",
         "pack:m088_latam_mercados_food",
         "country:latam",
@@ -3657,7 +3922,9 @@
         "cafe",
         "bakery",
         "brick",
-        "modern"
+        "modern",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3744,6 +4011,17 @@
           "x": 0,
           "y": 7,
           "w": 9,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
           "left": "la_wall_glass_gf_l",
           "mids": [
             "la_wall_glass_gf_m"
@@ -3811,24 +4089,25 @@
           "y": 6
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "la_door_glass_2x1",
+          "part": "la_door_glass_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 6,
           "y": 7
         }
       ],
-      "dualCells": 23,
+      "dualCells": 29,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m088_latam_mercados_food/assembled/m088_bogota_pan_cafe_roastery.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m088_latam_mercados_food/assembled/m088_bogota_pan_cafe_roastery.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m088_guadalajara_birrieria_cantina",
@@ -3841,12 +4120,12 @@
       "style": "latam-cantina",
       "interior": "tavern",
       "width": 9,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3857,8 +4136,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:restaurant",
         "pack:m088_latam_mercados_food",
         "country:latam",
@@ -3879,7 +4156,9 @@
         "mexico",
         "bell-gable",
         "tavern",
-        "restaurant"
+        "restaurant",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3954,6 +4233,17 @@
           "x": 0,
           "y": 6,
           "w": 9,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -4001,24 +4291,25 @@
           "y": 5
         },
         {
-          "part": "m088_win_produce_stall_2x1",
+          "part": "m088_win_produce_stall_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "la_door_cantina_2x1",
+          "part": "la_door_cantina_2x2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 20,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m088_latam_mercados_food/assembled/m088_guadalajara_birrieria_cantina.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m088_latam_mercados_food/assembled/m088_guadalajara_birrieria_cantina.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m088_cusco_andean_chicheria",
@@ -4031,12 +4322,12 @@
       "style": "latam-andean",
       "interior": "tavern",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -4047,8 +4338,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:restaurant",
         "pack:m088_latam_mercados_food",
         "country:latam",
@@ -4069,7 +4358,9 @@
         "chicheria",
         "terracotta",
         "tavern",
-        "restaurant"
+        "restaurant",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4135,6 +4426,17 @@
           "x": 0,
           "y": 5,
           "w": 8,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -4167,24 +4469,25 @@
           "y": 4
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 3,
           "y": 5
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 6,
           "y": 5
         }
       ],
-      "dualCells": 12,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m088_latam_mercados_food/assembled/m088_cusco_andean_chicheria.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m088_latam_mercados_food/assembled/m088_cusco_andean_chicheria.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m088_rio_suco_juice_bar",
@@ -4197,12 +4500,12 @@
       "style": "latam-juice-bar",
       "interior": "juice_bar",
       "width": 5,
-      "height": 5,
+      "height": 6,
       "tier": "small",
       "doorEvents": [
         {
           "x": 3,
-          "y": 4,
+          "y": 5,
           "w": 1,
           "h": 1
         }
@@ -4213,8 +4516,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:cafe",
         "pack:m088_latam_mercados_food",
         "country:latam",
@@ -4236,7 +4537,9 @@
         "brazil",
         "tropical",
         "kiosk",
-        "cafe"
+        "cafe",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -4287,6 +4590,17 @@
           "x": 0,
           "y": 4,
           "w": 5,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
           "left": "la_wall_yellow_gf_l",
           "mids": [
             "la_wall_yellow_gf_m"
@@ -4314,19 +4628,20 @@
           "y": 3
         },
         {
-          "part": "m088_win_produce_stall_2x1",
+          "part": "m088_win_produce_stall_2x1_gf2",
           "x": 1,
           "y": 4
         },
         {
-          "part": "la_door_house_1x1",
+          "part": "la_door_house_1x2",
           "x": 3,
           "y": 4
         }
       ],
-      "dualCells": 9,
+      "dualCells": 12,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m088_latam_mercados_food/assembled/m088_rio_suco_juice_bar.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m088_latam_mercados_food/assembled/m088_rio_suco_juice_bar.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m088_montevideo_puerto_grill_hall",
@@ -4339,24 +4654,24 @@
       "style": "latam-mercado-puerto",
       "interior": "food_hall",
       "width": 12,
-      "height": 9,
-      "tier": "small",
+      "height": 10,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -4367,8 +4682,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:restaurant",
         "pack:m088_latam_mercados_food",
         "country:latam",
@@ -4388,7 +4701,9 @@
         "mercado-del-puerto",
         "asado",
         "grill-hall",
-        "port-market"
+        "port-market",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4475,6 +4790,17 @@
           "x": 3,
           "y": 8,
           "w": 6,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 9,
+          "w": 6,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -4553,6 +4879,17 @@
           "x": 0,
           "y": 8,
           "w": 3,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 3,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -4630,6 +4967,17 @@
           "macro": "wall_span",
           "x": 9,
           "y": 8,
+          "w": 3,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 9,
           "w": 3,
           "left": "la_wall_brick_gf_l",
           "mids": [
@@ -4693,34 +5041,35 @@
           "y": 7
         },
         {
-          "part": "la_door_cantina_2x1",
+          "part": "la_door_cantina_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 3,
           "y": 8
         },
         {
-          "part": "m088_door_mercado_arch_2x1",
+          "part": "m088_door_mercado_arch_2x2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 8,
           "y": 8
         },
         {
-          "part": "m088_door_mercado_arch_2x1",
+          "part": "m088_door_mercado_arch_2x2",
           "x": 9,
           "y": 8
         }
       ],
-      "dualCells": 29,
+      "dualCells": 37,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m088_latam_mercados_food/assembled/m088_montevideo_puerto_grill_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m088_latam_mercados_food/assembled/m088_montevideo_puerto_grill_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m088_modern_latam_gastro_hall",
@@ -4733,18 +5082,18 @@
       "style": "latam-modern-gastro",
       "interior": "food_hall",
       "width": 11,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -4755,8 +5104,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m088_latam_mercados_food",
         "country:latam",
@@ -4776,7 +5123,9 @@
         "modernist",
         "brise-soleil",
         "gastronomy",
-        "market"
+        "market",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4863,6 +5212,17 @@
           "x": 0,
           "y": 7,
           "w": 7,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
           "left": "la_wall_glass_gf_l",
           "mids": [
             "la_wall_glass_gf_m"
@@ -4928,6 +5288,17 @@
           "macro": "wall_span",
           "x": 7,
           "y": 7,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 8,
           "w": 4,
           "left": "la_wall_yellow_gf_l",
           "mids": [
@@ -4996,24 +5367,25 @@
           "y": 6
         },
         {
-          "part": "la_door_glass_2x1",
+          "part": "la_door_glass_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "m088_win_produce_stall_2x1",
+          "part": "m088_win_produce_stall_2x1_gf2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "m088_door_mercado_arch_2x1",
+          "part": "m088_door_mercado_arch_2x2",
           "x": 8,
           "y": 7
         }
       ],
-      "dualCells": 24,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m088_latam_mercados_food/assembled/m088_modern_latam_gastro_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m088_latam_mercados_food/assembled/m088_modern_latam_gastro_hall.png",
+      "tallGroundFloor": true
     }
   ]
 }

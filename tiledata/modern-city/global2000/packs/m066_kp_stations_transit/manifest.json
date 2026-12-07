@@ -4,7 +4,7 @@
   "region": "kp",
   "title": "북한 기차역·지하철·우체국·교통 20종",
   "count": 20,
-  "uniqueTilesInPack": 193,
+  "uniqueTilesInPack": 222,
   "buildings": [
     {
       "id": "m066_kp_pyongyang_station",
@@ -17,24 +17,24 @@
       "style": "kp_neoclassical_station",
       "interior": "station",
       "width": 14,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -45,8 +45,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:transit",
         "pack:m066_kp_stations_transit",
         "country:kp",
@@ -63,7 +61,9 @@
         "철도터미널",
         "pyongyang-station",
         "rail-terminal",
-        "clock-tower"
+        "clock-tower",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -137,6 +137,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 14,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 14,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -251,6 +262,17 @@
           "macro": "wall_span",
           "x": 4,
           "y": 10,
+          "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 11,
           "w": 6,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -494,44 +516,45 @@
           "y": 9
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 3,
           "y": 10
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 5,
           "y": 10
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 6,
           "y": 10
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 8,
           "y": 10
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 10,
           "y": 10
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 11,
           "y": 10
         }
       ],
-      "dualCells": 66,
+      "dualCells": 76,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_pyongyang_station.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_pyongyang_station.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m066_kp_provincial_station",
@@ -544,24 +567,24 @@
       "style": "kp_provincial_station",
       "interior": "station",
       "width": 10,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 1,
           "h": 1
         },
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 6,
+          "y": 7,
           "w": 1,
           "h": 1
         }
@@ -572,8 +595,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:transit",
         "pack:m066_kp_stations_transit",
         "country:kp",
@@ -590,7 +611,9 @@
         "철도",
         "provincial-station",
         "train-station",
-        "railway"
+        "railway",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -643,6 +666,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 10,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 10,
           "left": "kp_wall_rural_gf_l",
           "mids": [
@@ -725,6 +759,17 @@
           "x": 3,
           "y": 6,
           "w": 4,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 4,
           "left": "kp_wall_coral_gf_l",
           "mids": [
             "kp_wall_coral_gf_m"
@@ -802,34 +847,35 @@
           "y": 5
         },
         {
-          "part": "kp_door_rural_1x1",
+          "part": "kp_door_rural_1x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 7,
           "y": 6
         },
         {
-          "part": "kp_door_rural_1x1",
+          "part": "kp_door_rural_1x2",
           "x": 8,
           "y": 6
         }
       ],
-      "dualCells": 22,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_provincial_station.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_provincial_station.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m066_kp_deep_metro_marble",
@@ -842,12 +888,12 @@
       "style": "kp_classical_metro",
       "interior": "station",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -858,8 +904,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:transit",
         "pack:m066_kp_stations_transit",
         "country:kp",
@@ -875,7 +919,9 @@
         "출입구",
         "metro",
         "subway-pavilion",
-        "marble"
+        "marble",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -937,6 +983,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 8,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 8,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -1025,24 +1082,25 @@
           "y": 5
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 26,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_deep_metro_marble.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_deep_metro_marble.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m066_kp_modern_metro_glass",
@@ -1055,12 +1113,12 @@
       "style": "kp_modern_metro",
       "interior": "station",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -1071,8 +1129,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:transit",
         "pack:m066_kp_stations_transit",
         "country:kp",
@@ -1087,7 +1143,9 @@
         "전철",
         "metro-headhouse",
         "glass-pavilion",
-        "subway"
+        "subway",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1149,6 +1207,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 5,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
           "w": 8,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
@@ -1232,24 +1301,25 @@
           "y": 4
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 3,
           "y": 5
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 5,
           "y": 5
         }
       ],
-      "dualCells": 26,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_modern_metro_glass.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_modern_metro_glass.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m066_kp_trolleybus_depot",
@@ -1262,24 +1332,24 @@
       "style": "kp_industrial_depot",
       "interior": "garage",
       "width": 12,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1290,8 +1360,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:transit",
         "pack:m066_kp_stations_transit",
         "country:kp",
@@ -1307,7 +1375,9 @@
         "버스기지",
         "trolleybus",
         "depot",
-        "maintenance-barn"
+        "maintenance-barn",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -1360,6 +1430,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 12,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 12,
           "left": "kp_wall_panel_gf_l",
           "mids": [
@@ -1439,6 +1520,17 @@
           "x": 4,
           "y": 6,
           "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 4,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
             "gl_wall_industrial_gf_m"
@@ -1511,24 +1603,25 @@
           "y": 5
         },
         {
-          "part": "m066_door_depot_bay_2x1",
+          "part": "m066_door_depot_bay_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 5,
           "y": 6
         },
         {
-          "part": "m066_door_depot_bay_2x1",
+          "part": "m066_door_depot_bay_2x2",
           "x": 9,
           "y": 6
         }
       ],
-      "dualCells": 24,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_trolleybus_depot.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_trolleybus_depot.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m066_kp_tramway_dispatch",
@@ -1541,18 +1634,18 @@
       "style": "kp_pastel_transit",
       "interior": "station",
       "width": 9,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1563,8 +1656,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:transit",
         "pack:m066_kp_stations_transit",
         "country:kp",
@@ -1580,7 +1671,9 @@
         "전차기지",
         "tramway",
         "dispatch",
-        "transit"
+        "transit",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -1630,6 +1723,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 6,
           "left": "kp_wall_mint_gf_l",
           "mids": [
@@ -1708,6 +1812,17 @@
           "macro": "wall_span",
           "x": 5,
           "y": 6,
+          "w": 4,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
           "w": 4,
           "left": "kp_wall_panel_gf_l",
           "mids": [
@@ -1791,19 +1906,20 @@
           "y": 5
         },
         {
-          "part": "m066_door_depot_bay_2x1",
+          "part": "m066_door_depot_bay_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 22,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_tramway_dispatch.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_tramway_dispatch.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m066_kp_intercity_bus_terminal",
@@ -1816,24 +1932,24 @@
       "style": "kp_modern_terminal",
       "interior": "station",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -1844,8 +1960,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:transit",
         "pack:m066_kp_stations_transit",
         "country:kp",
@@ -1860,7 +1974,9 @@
         "대합실",
         "bus-terminal",
         "intercity",
-        "transit-hall"
+        "transit-hall",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -1922,6 +2038,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 12,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 12,
           "left": "kp_wall_mint_gf_l",
           "mids": [
@@ -2012,6 +2139,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 7,
+          "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
           "w": 6,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -2150,24 +2288,25 @@
           "y": 6
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 9,
           "y": 7
         }
       ],
-      "dualCells": 41,
+      "dualCells": 47,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_intercity_bus_terminal.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_intercity_bus_terminal.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m066_kp_central_post_telegraph",
@@ -2180,24 +2319,24 @@
       "style": "kp_neoclassical_civic",
       "interior": "office",
       "width": 12,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -2208,8 +2347,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m066_kp_stations_transit",
         "country:kp",
@@ -2225,7 +2362,9 @@
         "우편국",
         "post-office",
         "telegraph",
-        "civic-stone"
+        "civic-stone",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2299,6 +2438,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 12,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 12,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -2401,6 +2551,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 9,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 10,
           "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -2599,34 +2760,35 @@
           "y": 8
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 7,
           "y": 9
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 9,
           "y": 9
         }
       ],
-      "dualCells": 54,
+      "dualCells": 62,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_central_post_telegraph.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_central_post_telegraph.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m066_kp_neighborhood_post",
@@ -2639,12 +2801,12 @@
       "style": "kp_neighborhood_civic",
       "interior": "office",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -2655,8 +2817,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m066_kp_stations_transit",
         "country:kp",
@@ -2671,7 +2831,9 @@
         "청기와",
         "post-office",
         "neighborhood",
-        "postal"
+        "postal",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2737,6 +2899,17 @@
           "x": 0,
           "y": 5,
           "w": 8,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
           "left": "kp_wall_coral_gf_l",
           "mids": [
             "kp_wall_coral_gf_m"
@@ -2794,24 +2967,25 @@
           "y": 4
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 3,
           "y": 5
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 6,
           "y": 5
         }
       ],
-      "dualCells": 16,
+      "dualCells": 20,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_neighborhood_post.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_neighborhood_post.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m066_kp_telecom_radio_tower",
@@ -2824,12 +2998,12 @@
       "style": "kp_telecom_tower",
       "interior": "office",
       "width": 10,
-      "height": 12,
+      "height": 13,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -2840,8 +3014,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:civic",
         "pack:m066_kp_stations_transit",
         "country:kp",
@@ -2857,7 +3029,9 @@
         "중계국",
         "telecom",
         "radio-tower",
-        "broadcast"
+        "broadcast",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2931,6 +3105,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 11,
+          "w": 10,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
           "w": 10,
           "left": "kp_wall_panel_gf_l",
           "mids": [
@@ -3057,6 +3242,17 @@
           "macro": "wall_span",
           "x": 2,
           "y": 11,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 12,
           "w": 6,
           "left": "kp_wall_mint_gf_l",
           "mids": [
@@ -3265,24 +3461,25 @@
           "y": 10
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 4,
           "y": 11
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 8,
           "y": 11
         }
       ],
-      "dualCells": 50,
+      "dualCells": 54,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_telecom_radio_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_telecom_radio_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m066_kp_railway_freight_customs",
@@ -3295,24 +3492,24 @@
       "style": "kp_rail_freight",
       "interior": "warehouse",
       "width": 12,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3323,8 +3520,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:industrial",
         "pack:m066_kp_stations_transit",
         "country:kp",
@@ -3340,7 +3535,9 @@
         "물류",
         "freight-shed",
         "customs",
-        "railway-cargo"
+        "railway-cargo",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -3393,6 +3590,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 9,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 9,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
@@ -3472,6 +3680,17 @@
           "x": 8,
           "y": 6,
           "w": 4,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 7,
+          "w": 4,
           "left": "kp_wall_panel_gf_l",
           "mids": [
             "kp_wall_panel_gf_m"
@@ -3549,24 +3768,25 @@
           "y": 5
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "m066_door_depot_bay_2x1",
+          "part": "m066_door_depot_bay_2x2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 9,
           "y": 6
         }
       ],
-      "dualCells": 24,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_railway_freight_customs.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_railway_freight_customs.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m066_kp_taedong_ferry_terminal",
@@ -3579,18 +3799,18 @@
       "style": "kp_riverfront_pavilion",
       "interior": "station",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -3601,8 +3821,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:transit",
         "pack:m066_kp_stations_transit",
         "country:kp",
@@ -3618,7 +3836,9 @@
         "청기와누각",
         "ferry-terminal",
         "river-pier",
-        "taedong"
+        "taedong",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3680,6 +3900,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 12,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 12,
           "left": "kp_wall_mint_gf_l",
           "mids": [
@@ -3773,6 +4004,17 @@
           "macro": "wall_span",
           "x": 2,
           "y": 7,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 8,
           "w": 8,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -3926,34 +4168,35 @@
           "y": 6
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 7,
           "y": 7
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 10,
           "y": 7
         }
       ],
-      "dualCells": 42,
+      "dualCells": 50,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_taedong_ferry_terminal.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_taedong_ferry_terminal.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m066_kp_coastal_port_station",
@@ -3966,18 +4209,18 @@
       "style": "kp_maritime_terminal",
       "interior": "station",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -3988,8 +4231,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:transit",
         "pack:m066_kp_stations_transit",
         "country:kp",
@@ -4005,7 +4246,9 @@
         "남포항",
         "port-station",
         "ferry",
-        "maritime"
+        "maritime",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4055,6 +4298,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 12,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -4133,6 +4387,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 7,
+          "w": 6,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
           "w": 6,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
@@ -4256,29 +4521,30 @@
           "y": 6
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 6,
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 9,
           "y": 7
         }
       ],
-      "dualCells": 38,
+      "dualCells": 46,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_coastal_port_station.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_coastal_port_station.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m066_kp_border_rail_station",
@@ -4291,24 +4557,24 @@
       "style": "kp_border_station",
       "interior": "station",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1
         },
         {
           "x": 5,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1
         }
@@ -4319,8 +4585,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:transit",
         "pack:m066_kp_stations_transit",
         "country:kp",
@@ -4336,7 +4600,9 @@
         "검문청사",
         "border-station",
         "rail-customs",
-        "train-station"
+        "train-station",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -4398,6 +4664,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 12,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 12,
           "left": "kp_wall_panel_gf_l",
           "mids": [
@@ -4491,6 +4768,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 7,
+          "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
           "w": 6,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -4634,44 +4922,45 @@
           "y": 6
         },
         {
-          "part": "kp_door_rural_1x1",
+          "part": "kp_door_rural_1x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 7,
           "y": 7
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 9,
           "y": 7
         },
         {
-          "part": "kp_door_rural_1x1",
+          "part": "kp_door_rural_1x2",
           "x": 10,
           "y": 7
         }
       ],
-      "dualCells": 38,
+      "dualCells": 46,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_border_rail_station.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_border_rail_station.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m066_kp_aviation_ticket_annex",
@@ -4684,18 +4973,18 @@
       "style": "kp_aviation_modern",
       "interior": "station",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -4706,8 +4995,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:transit",
         "pack:m066_kp_stations_transit",
         "country:kp",
@@ -4722,7 +5009,9 @@
         "항공청사",
         "airport-annex",
         "aviation",
-        "ticket-office"
+        "ticket-office",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4784,6 +5073,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 10,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -4874,6 +5174,17 @@
           "macro": "wall_span",
           "x": 2,
           "y": 7,
+          "w": 6,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 8,
           "w": 6,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
@@ -5002,24 +5313,25 @@
           "y": 6
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 6,
           "y": 7
         }
       ],
-      "dualCells": 36,
+      "dualCells": 42,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_aviation_ticket_annex.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_aviation_ticket_annex.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m066_kp_transit_control_center",
@@ -5032,12 +5344,12 @@
       "style": "kp_transit_command",
       "interior": "office",
       "width": 10,
-      "height": 10,
+      "height": 11,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -5048,8 +5360,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:civic",
         "pack:m066_kp_stations_transit",
         "country:kp",
@@ -5064,7 +5374,9 @@
         "관제탑",
         "transit-control",
         "dispatch-center",
-        "command"
+        "command",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -5126,6 +5438,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 10,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 10,
           "left": "kp_wall_panel_gf_l",
           "mids": [
@@ -5228,6 +5551,17 @@
           "macro": "wall_span",
           "x": 2,
           "y": 9,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 10,
           "w": 6,
           "left": "kp_wall_mint_gf_l",
           "mids": [
@@ -5396,24 +5730,25 @@
           "y": 8
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 8,
           "y": 9
         }
       ],
-      "dualCells": 42,
+      "dualCells": 46,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_transit_control_center.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_transit_control_center.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m066_kp_locomotive_repair_hall",
@@ -5426,24 +5761,24 @@
       "style": "kp_heavy_rail_depot",
       "interior": "warehouse",
       "width": 14,
-      "height": 8,
-      "tier": "small",
+      "height": 9,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -5454,8 +5789,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:industrial",
         "pack:m066_kp_stations_transit",
         "country:kp",
@@ -5471,7 +5804,9 @@
         "검수고",
         "locomotive",
         "repair-hall",
-        "rail-depot"
+        "rail-depot",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5536,6 +5871,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 14,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 14,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
@@ -5626,6 +5972,17 @@
           "macro": "wall_span",
           "x": 4,
           "y": 7,
+          "w": 6,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
           "w": 6,
           "left": "kp_wall_panel_gf_l",
           "mids": [
@@ -5739,24 +6096,25 @@
           "y": 6
         },
         {
-          "part": "m066_door_depot_bay_2x1",
+          "part": "m066_door_depot_bay_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "m066_door_depot_bay_2x1",
+          "part": "m066_door_depot_bay_2x2",
           "x": 6,
           "y": 7
         },
         {
-          "part": "m066_door_depot_bay_2x1",
+          "part": "m066_door_depot_bay_2x2",
           "x": 11,
           "y": 7
         }
       ],
-      "dualCells": 38,
+      "dualCells": 44,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_locomotive_repair_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_locomotive_repair_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m066_kp_bridgehead_guard_pavilion",
@@ -5769,12 +6127,12 @@
       "style": "kp_bridge_pavilion",
       "interior": "office",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -5785,8 +6143,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:transit",
         "pack:m066_kp_stations_transit",
         "country:kp",
@@ -5802,7 +6158,9 @@
         "누각",
         "bridgehead",
         "toll-pavilion",
-        "checkpoint"
+        "checkpoint",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5868,6 +6226,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "kp_wall_cream_gf_l",
           "mids": [
             "kp_wall_cream_gf_m"
@@ -5920,24 +6289,25 @@
           "y": 4
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 2,
           "y": 5
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 4,
           "y": 5
         }
       ],
-      "dualCells": 16,
+      "dualCells": 20,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_bridgehead_guard_pavilion.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_bridgehead_guard_pavilion.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m066_kp_taxi_motorpool_garage",
@@ -5950,24 +6320,24 @@
       "style": "kp_motorpool_garage",
       "interior": "garage",
       "width": 9,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         },
         {
           "x": 4,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         }
@@ -5978,8 +6348,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:transit",
         "pack:m066_kp_stations_transit",
         "country:kp",
@@ -5994,7 +6362,9 @@
         "정비소",
         "taxi-garage",
         "motor-pool",
-        "depot"
+        "depot",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -6056,6 +6426,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 5,
+          "w": 9,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
           "w": 9,
           "left": "kp_wall_coral_gf_l",
           "mids": [
@@ -6149,24 +6530,25 @@
           "y": 4
         },
         {
-          "part": "m066_door_depot_bay_2x1",
+          "part": "m066_door_depot_bay_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "m066_door_depot_bay_2x1",
+          "part": "m066_door_depot_bay_2x2",
           "x": 4,
           "y": 5
         },
         {
-          "part": "kp_door_rural_1x1",
+          "part": "kp_door_rural_1x2",
           "x": 7,
           "y": 5
         }
       ],
-      "dualCells": 27,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_taxi_motorpool_garage.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_taxi_motorpool_garage.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m066_kp_grand_railway_hq",
@@ -6179,30 +6561,30 @@
       "style": "kp_monumental_landmark",
       "interior": "office",
       "width": 15,
-      "height": 12,
+      "height": 13,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -6213,8 +6595,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m066_kp_stations_transit",
         "country:kp",
@@ -6231,7 +6611,9 @@
         "랜드마크",
         "railway-hq",
         "grand-hall",
-        "landmark"
+        "landmark",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -6305,6 +6687,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 11,
+          "w": 15,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
           "w": 15,
           "left": "kp_wall_mint_gf_l",
           "mids": [
@@ -6408,6 +6801,17 @@
           "x": 1,
           "y": 11,
           "w": 4,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 12,
+          "w": 4,
           "left": "kp_wall_cream_gf_l",
           "mids": [
             "kp_wall_cream_gf_m"
@@ -6509,6 +6913,17 @@
           "macro": "wall_span",
           "x": 10,
           "y": 11,
+          "w": 4,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 12,
           "w": 4,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -6651,6 +7066,17 @@
           "x": 5,
           "y": 11,
           "w": 5,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 12,
+          "w": 5,
           "left": "kp_wall_cream_gf_l",
           "mids": [
             "kp_wall_cream_gf_m"
@@ -6883,34 +7309,35 @@
           "y": 10
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 2,
           "y": 11
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 5,
           "y": 11
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 7,
           "y": 11
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 8,
           "y": 11
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 11,
           "y": 11
         }
       ],
-      "dualCells": 70,
+      "dualCells": 79,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_grand_railway_hq.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_grand_railway_hq.png",
+      "tallGroundFloor": true
     }
   ]
 }

@@ -4,7 +4,7 @@
   "region": "latam",
   "title": "브라질 리우·상파울루 계단식 파벨라 주택·코너 바·삼바 카페 20종",
   "count": 20,
-  "uniqueTilesInPack": 123,
+  "uniqueTilesInPack": 142,
   "buildings": [
     {
       "id": "m081_rocinha_stepped_brick_house",
@@ -17,18 +17,18 @@
       "style": "br-favela-brick",
       "interior": "house",
       "width": 7,
-      "height": 8,
+      "height": 9,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1
         }
@@ -39,8 +39,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m081_latam_favela_rio",
         "country:latam",
@@ -65,7 +63,9 @@
         "rocinha",
         "brick-house",
         "stepped",
-        "laje"
+        "laje",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -152,6 +152,17 @@
           "x": 0,
           "y": 7,
           "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -221,6 +232,17 @@
           "x": 4,
           "y": 7,
           "w": 3,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 3,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -263,19 +285,20 @@
           "y": 6
         },
         {
-          "part": "m081_door_hillside_stair_2x1",
+          "part": "m081_door_hillside_stair_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "la_door_house_1x1",
+          "part": "la_door_house_1x2",
           "x": 5,
           "y": 7
         }
       ],
-      "dualCells": 12,
+      "dualCells": 15,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_rocinha_stepped_brick_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_rocinha_stepped_brick_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m081_boteco_esquina_samba",
@@ -288,18 +311,18 @@
       "style": "br-boteco-bar",
       "interior": "bar",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -310,8 +333,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:restaurant",
         "pack:m081_latam_favela_rio",
         "country:latam",
@@ -336,7 +357,9 @@
         "boteco",
         "corner-bar",
         "samba",
-        "pub"
+        "pub",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -414,6 +437,17 @@
           "x": 0,
           "y": 6,
           "w": 5,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
           "left": "la_wall_teal_gf_l",
           "mids": [
             "la_wall_teal_gf_m"
@@ -468,6 +502,17 @@
           "x": 5,
           "y": 6,
           "w": 3,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 3,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -510,24 +555,25 @@
           "y": 5
         },
         {
-          "part": "la_door_cantina_2x1",
+          "part": "la_door_cantina_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "m081_win_cobogo_louver_1x1",
+          "part": "m081_win_cobogo_louver_1x1_gf2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "la_door_shutter_2x1",
+          "part": "la_door_shutter_2x2",
           "x": 5,
           "y": 6
         }
       ],
-      "dualCells": 16,
+      "dualCells": 21,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_boteco_esquina_samba.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_boteco_esquina_samba.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m081_santa_teresa_samba_cafe",
@@ -540,18 +586,18 @@
       "style": "br-santa-teresa",
       "interior": "cafe",
       "width": 8,
-      "height": 8,
+      "height": 9,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -562,8 +608,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:cafe",
         "pack:m081_latam_favela_rio",
         "country:latam",
@@ -588,7 +632,9 @@
         "santa-teresa",
         "samba-cafe",
         "terrace",
-        "cafe"
+        "cafe",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -677,6 +723,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 5,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 5,
           "left": "la_wall_pink_gf_l",
           "mids": [
@@ -744,6 +801,17 @@
           "x": 5,
           "y": 7,
           "w": 3,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 3,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -791,24 +859,25 @@
           "y": 6
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "la_win_casement_lit",
+          "part": "la_win_casement_lit_gf2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "la_door_cantina_2x1",
+          "part": "la_door_cantina_2x2",
           "x": 5,
           "y": 7
         }
       ],
-      "dualCells": 17,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_santa_teresa_samba_cafe.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_santa_teresa_samba_cafe.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m081_vidigal_duplex_laje",
@@ -821,12 +890,12 @@
       "style": "br-favela-duplex",
       "interior": "house",
       "width": 6,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -837,8 +906,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m081_latam_favela_rio",
         "country:latam",
@@ -863,7 +930,9 @@
         "vidigal",
         "duplex",
         "laje",
-        "hillside"
+        "hillside",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -950,6 +1019,17 @@
           "x": 0,
           "y": 7,
           "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -1007,6 +1087,17 @@
           "x": 4,
           "y": 7,
           "w": 2,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 2,
           "left": "la_wall_yellow_gf_l",
           "mids": [
             "la_wall_yellow_gf_m"
@@ -1049,14 +1140,15 @@
           "y": 6
         },
         {
-          "part": "m081_door_hillside_stair_2x1",
+          "part": "m081_door_hillside_stair_2x2",
           "x": 1,
           "y": 7
         }
       ],
-      "dualCells": 11,
+      "dualCells": 13,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_vidigal_duplex_laje.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_vidigal_duplex_laje.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m081_padaria_morro_bakery",
@@ -1069,18 +1161,18 @@
       "style": "br-padaria-shop",
       "interior": "bakery",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -1091,8 +1183,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:cafe",
         "pack:m081_latam_favela_rio",
         "country:latam",
@@ -1117,7 +1207,9 @@
         "padaria",
         "bakery",
         "cafe",
-        "storefront"
+        "storefront",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -1183,6 +1275,17 @@
           "x": 0,
           "y": 5,
           "w": 5,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
           "left": "la_wall_yellow_gf_l",
           "mids": [
             "la_wall_yellow_gf_m"
@@ -1237,6 +1340,17 @@
           "x": 5,
           "y": 5,
           "w": 3,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 3,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -1279,24 +1393,25 @@
           "y": 4
         },
         {
-          "part": "la_door_glass_2x1",
+          "part": "la_door_glass_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 3,
           "y": 5
         },
         {
-          "part": "la_door_shutter_2x1",
+          "part": "la_door_shutter_2x2",
           "x": 5,
           "y": 5
         }
       ],
-      "dualCells": 15,
+      "dualCells": 21,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_padaria_morro_bakery.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_padaria_morro_bakery.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m081_barbearia_lapa_shop",
@@ -1309,12 +1424,12 @@
       "style": "br-lapa-shop",
       "interior": "barbershop",
       "width": 6,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1325,8 +1440,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:service",
         "pack:m081_latam_favela_rio",
         "country:latam",
@@ -1351,7 +1464,9 @@
         "lapa",
         "barbershop",
         "barbearia",
-        "service"
+        "service",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1429,6 +1544,17 @@
           "x": 0,
           "y": 6,
           "w": 4,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
           "left": "la_wall_teal_gf_l",
           "mids": [
             "la_wall_teal_gf_m"
@@ -1483,6 +1609,17 @@
           "x": 4,
           "y": 6,
           "w": 2,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 2,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -1520,19 +1657,20 @@
           "y": 5
         },
         {
-          "part": "la_door_shutter_2x1",
+          "part": "la_door_shutter_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "m081_win_cobogo_louver_1x1",
+          "part": "m081_win_cobogo_louver_1x1_gf2",
           "x": 4,
           "y": 6
         }
       ],
-      "dualCells": 11,
+      "dualCells": 14,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_barbearia_lapa_shop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_barbearia_lapa_shop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m081_selaron_mosaic_townhouse",
@@ -1545,18 +1683,18 @@
       "style": "br-selaron-hillside",
       "interior": "house",
       "width": 7,
-      "height": 9,
+      "height": 10,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 1,
           "h": 1
         }
@@ -1567,8 +1705,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m081_latam_favela_rio",
         "country:latam",
@@ -1593,7 +1729,9 @@
         "selaron",
         "mosaic",
         "townhouse",
-        "hillside"
+        "hillside",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -1692,6 +1830,17 @@
           "x": 0,
           "y": 8,
           "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -1772,6 +1921,17 @@
           "macro": "wall_span",
           "x": 4,
           "y": 8,
+          "w": 3,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
           "w": 3,
           "left": "la_wall_brick_gf_l",
           "mids": [
@@ -1820,19 +1980,20 @@
           "y": 7
         },
         {
-          "part": "m081_door_hillside_stair_2x1",
+          "part": "m081_door_hillside_stair_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "la_door_house_1x1",
+          "part": "la_door_house_1x2",
           "x": 5,
           "y": 8
         }
       ],
-      "dualCells": 15,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_selaron_mosaic_townhouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_selaron_mosaic_townhouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m081_heliopolis_sp_corner_bar",
@@ -1845,18 +2006,18 @@
       "style": "br-sp-favela",
       "interior": "bar",
       "width": 9,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1867,8 +2028,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m081_latam_favela_rio",
         "country:latam",
@@ -1893,7 +2052,9 @@
         "heliopolis",
         "corner-bar",
         "market",
-        "mixed-use"
+        "mixed-use",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -1968,6 +2129,17 @@
           "x": 0,
           "y": 6,
           "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -2037,6 +2209,17 @@
           "x": 4,
           "y": 6,
           "w": 3,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 3,
           "left": "la_wall_yellow_gf_l",
           "mids": [
             "la_wall_yellow_gf_m"
@@ -2091,6 +2274,17 @@
           "x": 7,
           "y": 6,
           "w": 2,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 2,
           "left": "la_wall_teal_gf_l",
           "mids": [
             "la_wall_teal_gf_m"
@@ -2138,24 +2332,25 @@
           "y": 5
         },
         {
-          "part": "la_door_shutter_2x1",
+          "part": "la_door_shutter_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "la_door_cantina_2x1",
+          "part": "la_door_cantina_2x2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 7,
           "y": 6
         }
       ],
-      "dualCells": 17,
+      "dualCells": 23,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_heliopolis_sp_corner_bar.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_heliopolis_sp_corner_bar.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m081_favela_acai_juice_kiosk",
@@ -2168,12 +2363,12 @@
       "style": "br-juice-kiosk",
       "interior": "cafe",
       "width": 5,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -2184,8 +2379,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:cafe",
         "pack:m081_latam_favela_rio",
         "country:latam",
@@ -2210,7 +2403,9 @@
         "acai",
         "juice-bar",
         "kiosk",
-        "tropical"
+        "tropical",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2276,6 +2471,17 @@
           "x": 0,
           "y": 5,
           "w": 3,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
           "left": "la_wall_pink_gf_l",
           "mids": [
             "la_wall_pink_gf_m"
@@ -2318,6 +2524,17 @@
           "x": 3,
           "y": 5,
           "w": 2,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 2,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -2345,19 +2562,20 @@
           "y": 4
         },
         {
-          "part": "la_door_cantina_2x1",
+          "part": "la_door_cantina_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "la_win_casement_lit",
+          "part": "la_win_casement_lit_gf2",
           "x": 3,
           "y": 5
         }
       ],
-      "dualCells": 7,
+      "dualCells": 10,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_favela_acai_juice_kiosk.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_favela_acai_juice_kiosk.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m081_morro_azul_terrace_duplex",
@@ -2370,18 +2588,18 @@
       "style": "br-favela-tin",
       "interior": "house",
       "width": 7,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 6,
+          "y": 7,
           "w": 1,
           "h": 1
         }
@@ -2392,8 +2610,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m081_latam_favela_rio",
         "country:latam",
@@ -2418,7 +2634,9 @@
         "tin-roof",
         "hillside",
         "duplex",
-        "terrace"
+        "terrace",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2496,6 +2714,17 @@
           "x": 0,
           "y": 6,
           "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -2550,6 +2779,17 @@
           "x": 4,
           "y": 6,
           "w": 3,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 3,
           "left": "la_wall_yellow_gf_l",
           "mids": [
             "la_wall_yellow_gf_m"
@@ -2587,19 +2827,20 @@
           "y": 5
         },
         {
-          "part": "m081_door_hillside_stair_2x1",
+          "part": "m081_door_hillside_stair_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "la_door_house_1x1",
+          "part": "la_door_house_1x2",
           "x": 5,
           "y": 6
         }
       ],
-      "dualCells": 11,
+      "dualCells": 14,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_morro_azul_terrace_duplex.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_morro_azul_terrace_duplex.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m081_churrasquinho_laje_grill",
@@ -2612,18 +2853,18 @@
       "style": "br-laje-pub",
       "interior": "restaurant",
       "width": 9,
-      "height": 8,
-      "tier": "small",
+      "height": 9,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -2634,8 +2875,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:restaurant",
         "pack:m081_latam_favela_rio",
         "country:latam",
@@ -2660,7 +2899,9 @@
         "churrasco",
         "bbq",
         "laje",
-        "grill-pub"
+        "grill-pub",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2735,6 +2976,17 @@
           "x": 0,
           "y": 7,
           "w": 6,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -2804,6 +3056,17 @@
           "x": 6,
           "y": 7,
           "w": 3,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 8,
+          "w": 3,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -2856,24 +3119,25 @@
           "y": 6
         },
         {
-          "part": "la_door_cantina_2x1",
+          "part": "la_door_cantina_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "la_door_shutter_2x1",
+          "part": "la_door_shutter_2x2",
           "x": 6,
           "y": 7
         }
       ],
-      "dualCells": 21,
+      "dualCells": 27,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_churrasquinho_laje_grill.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_churrasquinho_laje_grill.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m081_vila_madalena_art_cafe",
@@ -2886,18 +3150,18 @@
       "style": "br-sp-art-cafe",
       "interior": "cafe",
       "width": 8,
-      "height": 8,
+      "height": 9,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1
         }
@@ -2908,8 +3172,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:cafe",
         "pack:m081_latam_favela_rio",
         "country:latam",
@@ -2934,7 +3196,9 @@
         "vila-madalena",
         "mural",
         "art-cafe",
-        "brise-soleil"
+        "brise-soleil",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -3021,6 +3285,17 @@
           "x": 0,
           "y": 7,
           "w": 5,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
           "left": "la_wall_teal_gf_l",
           "mids": [
             "la_wall_teal_gf_m"
@@ -3087,6 +3362,17 @@
           "x": 5,
           "y": 7,
           "w": 3,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 3,
           "left": "la_wall_pink_gf_l",
           "mids": [
             "la_wall_pink_gf_m"
@@ -3144,24 +3430,25 @@
           "y": 6
         },
         {
-          "part": "la_door_glass_2x1",
+          "part": "la_door_glass_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "m081_win_cobogo_louver_1x1",
+          "part": "m081_win_cobogo_louver_1x1_gf2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "la_door_house_1x1",
+          "part": "la_door_house_1x2",
           "x": 6,
           "y": 7
         }
       ],
-      "dualCells": 19,
+      "dualCells": 23,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_vila_madalena_art_cafe.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_vila_madalena_art_cafe.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m081_compact_tijolo_starter_home",
@@ -3174,12 +3461,12 @@
       "style": "br-favela-compact",
       "interior": "house",
       "width": 4,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -3190,8 +3477,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m081_latam_favela_rio",
         "country:latam",
@@ -3216,7 +3501,9 @@
         "compact",
         "brick-home",
         "laje",
-        "starter"
+        "starter",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -3279,6 +3566,17 @@
           "x": 0,
           "y": 5,
           "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -3306,14 +3604,15 @@
           "y": 4
         },
         {
-          "part": "m081_door_hillside_stair_2x1",
+          "part": "m081_door_hillside_stair_2x2",
           "x": 1,
           "y": 5
         }
       ],
-      "dualCells": 8,
+      "dualCells": 10,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_compact_tijolo_starter_home.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_compact_tijolo_starter_home.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m081_mini_pastelaria_corner",
@@ -3326,12 +3625,12 @@
       "style": "br-pastelaria",
       "interior": "snack_shop",
       "width": 5,
-      "height": 5,
+      "height": 6,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 4,
+          "y": 5,
           "w": 2,
           "h": 1
         }
@@ -3342,8 +3641,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:restaurant",
         "pack:m081_latam_favela_rio",
         "country:latam",
@@ -3367,7 +3664,9 @@
         "코너상점",
         "pastelaria",
         "snack-shop",
-        "street-food"
+        "street-food",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -3421,6 +3720,17 @@
           "x": 0,
           "y": 4,
           "w": 5,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -3448,19 +3758,20 @@
           "y": 3
         },
         {
-          "part": "la_door_shutter_2x1",
+          "part": "la_door_shutter_2x2",
           "x": 1,
           "y": 4
         },
         {
-          "part": "la_win_casement_lit",
+          "part": "la_win_casement_lit_gf2",
           "x": 3,
           "y": 4
         }
       ],
-      "dualCells": 9,
+      "dualCells": 12,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_mini_pastelaria_corner.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_mini_pastelaria_corner.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m081_favela_samba_school_hall",
@@ -3473,18 +3784,18 @@
       "style": "br-samba-quadra",
       "interior": "community_hall",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1
         }
@@ -3495,8 +3806,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cultural",
         "pack:m081_latam_favela_rio",
         "country:latam",
@@ -3522,7 +3831,9 @@
         "samba-school",
         "quadra",
         "carnival",
-        "music-hall"
+        "music-hall",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3612,6 +3923,17 @@
           "x": 2,
           "y": 7,
           "w": 6,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 8,
+          "w": 6,
           "left": "la_wall_pink_gf_l",
           "mids": [
             "la_wall_pink_gf_m"
@@ -3678,6 +4000,17 @@
           "x": 0,
           "y": 7,
           "w": 2,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 2,
           "left": "la_wall_teal_gf_l",
           "mids": [
             "la_wall_teal_gf_m"
@@ -3743,6 +4076,17 @@
           "macro": "wall_span",
           "x": 8,
           "y": 7,
+          "w": 2,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
           "w": 2,
           "left": "la_wall_brick_gf_l",
           "mids": [
@@ -3816,29 +4160,30 @@
           "y": 6
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "la_door_cantina_2x1",
+          "part": "la_door_cantina_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 6,
           "y": 7
         },
         {
-          "part": "la_door_house_1x1",
+          "part": "la_door_house_1x2",
           "x": 8,
           "y": 7
         }
       ],
-      "dualCells": 23,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_favela_samba_school_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_favela_samba_school_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m081_bixiga_sp_cantina_duplex",
@@ -3851,18 +4196,18 @@
       "style": "br-bixiga-cantina",
       "interior": "restaurant",
       "width": 9,
-      "height": 8,
-      "tier": "small",
+      "height": 9,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -3873,8 +4218,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:restaurant",
         "pack:m081_latam_favela_rio",
         "country:latam",
@@ -3899,7 +4242,9 @@
         "bixiga",
         "cantina",
         "trattoria",
-        "duplex"
+        "duplex",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3989,6 +4334,17 @@
           "x": 0,
           "y": 7,
           "w": 5,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
           "left": "la_wall_pink_gf_l",
           "mids": [
             "la_wall_pink_gf_m"
@@ -4067,6 +4423,17 @@
           "x": 5,
           "y": 7,
           "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 4,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -4119,24 +4486,25 @@
           "y": 6
         },
         {
-          "part": "la_door_cantina_2x1",
+          "part": "la_door_cantina_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "m081_door_hillside_stair_2x1",
+          "part": "m081_door_hillside_stair_2x2",
           "x": 6,
           "y": 7
         }
       ],
-      "dualCells": 19,
+      "dualCells": 24,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_bixiga_sp_cantina_duplex.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_bixiga_sp_cantina_duplex.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m081_mercadinho_terrace_house",
@@ -4149,18 +4517,18 @@
       "style": "br-mercadinho",
       "interior": "grocery",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -4171,8 +4539,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m081_latam_favela_rio",
         "country:latam",
@@ -4197,7 +4563,9 @@
         "mercadinho",
         "grocery",
         "mini-market",
-        "storefront"
+        "storefront",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -4272,6 +4640,17 @@
           "x": 0,
           "y": 6,
           "w": 5,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -4329,6 +4708,17 @@
           "x": 5,
           "y": 6,
           "w": 3,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 3,
           "left": "la_wall_yellow_gf_l",
           "mids": [
             "la_wall_yellow_gf_m"
@@ -4376,24 +4766,25 @@
           "y": 5
         },
         {
-          "part": "la_door_shutter_2x1",
+          "part": "la_door_shutter_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "m081_door_hillside_stair_2x1",
+          "part": "m081_door_hillside_stair_2x2",
           "x": 5,
           "y": 6
         }
       ],
-      "dualCells": 17,
+      "dualCells": 23,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_mercadinho_terrace_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_mercadinho_terrace_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m081_laje_music_bar_terrace",
@@ -4406,24 +4797,24 @@
       "style": "br-laje-rooftop-bar",
       "interior": "bar",
       "width": 10,
-      "height": 9,
+      "height": 10,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 8,
+          "y": 9,
           "w": 1,
           "h": 1
         }
@@ -4434,8 +4825,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:restaurant",
         "pack:m081_latam_favela_rio",
         "country:latam",
@@ -4460,7 +4849,9 @@
         "rooftop-bar",
         "laje",
         "samba-bar",
-        "nightlife"
+        "nightlife",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -4558,6 +4949,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 4,
           "left": "la_wall_brick_gf_l",
           "mids": [
@@ -4649,6 +5051,17 @@
           "x": 4,
           "y": 8,
           "w": 4,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
+          "w": 4,
           "left": "la_wall_teal_gf_l",
           "mids": [
             "la_wall_teal_gf_m"
@@ -4718,6 +5131,17 @@
           "x": 8,
           "y": 8,
           "w": 2,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 9,
+          "w": 2,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -4785,24 +5209,25 @@
           "y": 7
         },
         {
-          "part": "m081_door_hillside_stair_2x1",
+          "part": "m081_door_hillside_stair_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "la_door_cantina_2x1",
+          "part": "la_door_cantina_2x2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "la_door_house_1x1",
+          "part": "la_door_house_1x2",
           "x": 8,
           "y": 8
         }
       ],
-      "dualCells": 25,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_laje_music_bar_terrace.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_laje_music_bar_terrace.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m081_oficina_moto_brick_house",
@@ -4815,18 +5240,18 @@
       "style": "br-favela-workshop",
       "interior": "workshop",
       "width": 6,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 1,
           "h": 1
         }
@@ -4837,8 +5262,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:service",
         "pack:m081_latam_favela_rio",
         "country:latam",
@@ -4863,7 +5286,9 @@
         "oficina",
         "workshop",
         "moto-repair",
-        "brick"
+        "brick",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -4941,6 +5366,17 @@
           "x": 0,
           "y": 6,
           "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -4995,6 +5431,17 @@
           "x": 4,
           "y": 6,
           "w": 2,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 2,
           "left": "la_wall_teal_gf_l",
           "mids": [
             "la_wall_teal_gf_m"
@@ -5027,19 +5474,20 @@
           "y": 5
         },
         {
-          "part": "la_door_shutter_2x1",
+          "part": "la_door_shutter_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "la_door_house_1x1",
+          "part": "la_door_house_1x2",
           "x": 4,
           "y": 6
         }
       ],
-      "dualCells": 8,
+      "dualCells": 11,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_oficina_moto_brick_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_oficina_moto_brick_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m081_escadaria_triple_favela_row",
@@ -5052,24 +5500,24 @@
       "style": "br-favela-cluster",
       "interior": "apartment",
       "width": 10,
-      "height": 9,
+      "height": 10,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 1,
           "h": 1
         },
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 8,
+          "y": 9,
           "w": 1,
           "h": 1
         }
@@ -5080,8 +5528,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m081_latam_favela_rio",
         "country:latam",
@@ -5106,7 +5552,9 @@
         "stepped-row",
         "colorful",
         "hillside-cluster",
-        "escadaria"
+        "escadaria",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -5207,6 +5655,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 3,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 3,
           "left": "la_wall_pink_gf_l",
           "mids": [
@@ -5298,6 +5757,17 @@
           "x": 3,
           "y": 8,
           "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 9,
+          "w": 4,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -5367,6 +5837,17 @@
           "x": 7,
           "y": 8,
           "w": 3,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 9,
+          "w": 3,
           "left": "la_wall_teal_gf_l",
           "mids": [
             "la_wall_teal_gf_m"
@@ -5419,24 +5900,25 @@
           "y": 7
         },
         {
-          "part": "la_door_house_1x1",
+          "part": "la_door_house_1x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "m081_door_hillside_stair_2x1",
+          "part": "m081_door_hillside_stair_2x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "la_door_house_1x1",
+          "part": "la_door_house_1x2",
           "x": 8,
           "y": 8
         }
       ],
-      "dualCells": 17,
+      "dualCells": 21,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_escadaria_triple_favela_row.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_escadaria_triple_favela_row.png",
+      "tallGroundFloor": true
     }
   ]
 }

@@ -4,7 +4,7 @@
   "region": "jp",
   "title": "일본 신사·센토·료칸·문화관 20종",
   "count": 20,
-  "uniqueTilesInPack": 168,
+  "uniqueTilesInPack": 191,
   "buildings": [
     {
       "id": "m009_urban_shinto_haiden",
@@ -17,12 +17,12 @@
       "style": "jp",
       "interior": "shrine",
       "width": 10,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -33,8 +33,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:culture",
         "pack:m009_jp_shrine_sento",
         "country:jp",
@@ -52,7 +50,9 @@
         "shrine",
         "haiden",
         "torii",
-        "cultural"
+        "cultural",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -117,6 +117,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 10,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 10,
           "left": "jp_wall_machiya_gf_l",
           "mids": [
@@ -194,24 +205,25 @@
           "y": 5
         },
         {
-          "part": "m009_door_shrine_2x1",
+          "part": "m009_door_shrine_2x2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "jp_win_shoji",
+          "part": "jp_win_shoji_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "jp_win_shoji",
+          "part": "jp_win_shoji_gf2",
           "x": 8,
           "y": 6
         }
       ],
-      "dualCells": 14,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m009_jp_shrine_sento/assembled/m009_urban_shinto_haiden.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m009_jp_shrine_sento/assembled/m009_urban_shinto_haiden.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m009_shrine_shamusho",
@@ -224,12 +236,12 @@
       "style": "jp",
       "interior": "shrine",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         }
@@ -240,8 +252,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:culture",
         "pack:m009_jp_shrine_sento",
         "country:jp",
@@ -257,7 +267,9 @@
         "종교",
         "shamusho",
         "shrine-office",
-        "omamori"
+        "omamori",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -323,6 +335,17 @@
           "x": 0,
           "y": 5,
           "w": 7,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
           "left": "jp_wall_machiya_gf_l",
           "mids": [
             "jp_wall_machiya_gf_m"
@@ -355,24 +378,25 @@
           "y": 4
         },
         {
-          "part": "jp_door_sliding_1x1",
+          "part": "jp_door_sliding_1x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 3,
           "y": 5
         },
         {
-          "part": "jp_win_lattice",
+          "part": "jp_win_lattice_gf2",
           "x": 5,
           "y": 5
         }
       ],
-      "dualCells": 9,
+      "dualCells": 13,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m009_jp_shrine_sento/assembled/m009_shrine_shamusho.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m009_jp_shrine_sento/assembled/m009_shrine_shamusho.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m009_neighborhood_temple_hall",
@@ -385,12 +409,12 @@
       "style": "jp",
       "interior": "temple",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -401,8 +425,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:culture",
         "pack:m009_jp_shrine_sento",
         "country:jp",
@@ -420,7 +442,9 @@
         "temple",
         "buddhist",
         "hondo",
-        "kawara"
+        "kawara",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -485,6 +509,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 12,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 12,
           "left": "jp_wall_machiya_gf_l",
           "mids": [
@@ -596,34 +631,35 @@
           "y": 6
         },
         {
-          "part": "m009_door_shrine_2x1",
+          "part": "m009_door_shrine_2x2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "jp_win_lattice",
+          "part": "jp_win_lattice_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "jp_win_lattice",
+          "part": "jp_win_lattice_gf2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "jp_win_lattice",
+          "part": "jp_win_lattice_gf2",
           "x": 8,
           "y": 7
         },
         {
-          "part": "jp_win_lattice",
+          "part": "jp_win_lattice_gf2",
           "x": 10,
           "y": 7
         }
       ],
-      "dualCells": 16,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m009_jp_shrine_sento/assembled/m009_neighborhood_temple_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m009_jp_shrine_sento/assembled/m009_neighborhood_temple_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m009_modern_temple_annex",
@@ -636,12 +672,12 @@
       "style": "jp",
       "interior": "temple",
       "width": 8,
-      "height": 8,
-      "tier": "medium",
+      "height": 9,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -652,8 +688,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:culture",
         "pack:m009_jp_shrine_sento",
         "country:jp",
@@ -669,7 +703,9 @@
         "콘크리트",
         "temple-annex",
         "modern-temple",
-        "concrete"
+        "concrete",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -754,6 +790,17 @@
           "x": 0,
           "y": 7,
           "w": 8,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
           "left": "jp_wall_stucco_gf_l",
           "mids": [
             "jp_wall_stucco_gf_m"
@@ -806,24 +853,25 @@
           "y": 6
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "jp_win_lattice",
+          "part": "jp_win_lattice_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "jp_win_lattice",
+          "part": "jp_win_lattice_gf2",
           "x": 6,
           "y": 7
         }
       ],
-      "dualCells": 17,
+      "dualCells": 21,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m009_jp_shrine_sento/assembled/m009_modern_temple_annex.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m009_jp_shrine_sento/assembled/m009_modern_temple_annex.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m009_classic_sento_bathhouse",
@@ -836,12 +884,12 @@
       "style": "jp",
       "interior": "sento",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -852,8 +900,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:service",
         "pack:m009_jp_shrine_sento",
         "country:jp",
@@ -871,7 +917,9 @@
         "sento",
         "bathhouse",
         "chimney",
-        "onsen"
+        "onsen",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -966,6 +1014,17 @@
           "x": 0,
           "y": 7,
           "w": 10,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
           "left": "jp_wall_tile_gf_l",
           "mids": [
             "jp_wall_tile_gf_m"
@@ -1018,24 +1077,25 @@
           "y": 6
         },
         {
-          "part": "m009_door_ryokan_2x1",
+          "part": "m009_door_ryokan_2x2",
           "x": 4,
           "y": 7
         },
         {
           "part": "jp_prop_vending_1x1",
           "x": 2,
-          "y": 7
+          "y": 8
         },
         {
-          "part": "jp_win_lattice",
+          "part": "jp_win_lattice_gf2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 15,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m009_jp_shrine_sento/assembled/m009_classic_sento_bathhouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m009_jp_shrine_sento/assembled/m009_classic_sento_bathhouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m009_super_sento_spa",
@@ -1048,18 +1108,18 @@
       "style": "jp",
       "interior": "sento",
       "width": 12,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -1070,8 +1130,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:service",
         "pack:m009_jp_shrine_sento",
         "country:jp",
@@ -1088,7 +1146,9 @@
         "super-sento",
         "spa",
         "onsen",
-        "bathhouse"
+        "bathhouse",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1195,6 +1255,17 @@
           "x": 0,
           "y": 8,
           "w": 12,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 12,
           "left": "jp_wall_machiya_gf_l",
           "mids": [
             "jp_wall_machiya_gf_m"
@@ -1277,29 +1348,30 @@
           "y": 7
         },
         {
-          "part": "m009_door_ryokan_2x1",
+          "part": "m009_door_ryokan_2x2",
           "x": 3,
           "y": 8
         },
         {
-          "part": "jp_door_konbini_2x1",
+          "part": "jp_door_konbini_2x2",
           "x": 8,
           "y": 8
         },
         {
           "part": "jp_prop_vending_1x1",
           "x": 1,
-          "y": 8
+          "y": 9
         },
         {
           "part": "jp_prop_vending_1x1",
           "x": 10,
-          "y": 8
+          "y": 9
         }
       ],
-      "dualCells": 31,
+      "dualCells": 35,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m009_jp_shrine_sento/assembled/m009_super_sento_spa.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m009_jp_shrine_sento/assembled/m009_super_sento_spa.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m009_hotspring_ryokan_inn",
@@ -1312,12 +1384,12 @@
       "style": "jp",
       "interior": "ryokan",
       "width": 11,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -1328,8 +1400,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:hospitality",
         "pack:m009_jp_shrine_sento",
         "country:jp",
@@ -1347,7 +1417,9 @@
         "ryokan",
         "onsen",
         "inn",
-        "hot-spring"
+        "hot-spring",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1454,6 +1526,17 @@
           "x": 0,
           "y": 8,
           "w": 11,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 11,
           "left": "jp_wall_machiya_gf_l",
           "mids": [
             "jp_wall_machiya_gf_m"
@@ -1526,34 +1609,35 @@
           "y": 7
         },
         {
-          "part": "m009_door_ryokan_2x1",
+          "part": "m009_door_ryokan_2x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "jp_win_lattice",
+          "part": "jp_win_lattice_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "jp_win_lattice",
+          "part": "jp_win_lattice_gf2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "jp_win_lattice",
+          "part": "jp_win_lattice_gf2",
           "x": 8,
           "y": 8
         },
         {
-          "part": "jp_win_lattice",
+          "part": "jp_win_lattice_gf2",
           "x": 9,
           "y": 8
         }
       ],
-      "dualCells": 22,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m009_jp_shrine_sento/assembled/m009_hotspring_ryokan_inn.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m009_jp_shrine_sento/assembled/m009_hotspring_ryokan_inn.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m009_riverside_wood_ryokan",
@@ -1566,12 +1650,12 @@
       "style": "jp",
       "interior": "ryokan",
       "width": 9,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -1582,8 +1666,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:hospitality",
         "pack:m009_jp_shrine_sento",
         "country:jp",
@@ -1600,7 +1682,9 @@
         "ryokan",
         "wooden-inn",
         "riverside",
-        "machiya"
+        "machiya",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1690,6 +1774,17 @@
           "x": 0,
           "y": 7,
           "w": 9,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
           "left": "jp_wall_machiya_gf_l",
           "mids": [
             "jp_wall_machiya_gf_m"
@@ -1747,24 +1842,25 @@
           "y": 6
         },
         {
-          "part": "m009_door_ryokan_2x1",
+          "part": "m009_door_ryokan_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "jp_win_lattice",
+          "part": "jp_win_lattice_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 6,
           "y": 7
         }
       ],
-      "dualCells": 17,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m009_jp_shrine_sento/assembled/m009_riverside_wood_ryokan.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m009_jp_shrine_sento/assembled/m009_riverside_wood_ryokan.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m009_tea_ceremony_pavilion",
@@ -1777,12 +1873,12 @@
       "style": "jp",
       "interior": "teahouse",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         }
@@ -1793,8 +1889,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:culture",
         "pack:m009_jp_shrine_sento",
         "country:jp",
@@ -1811,7 +1905,9 @@
         "전통",
         "chashitsu",
         "tea-pavilion",
-        "teahouse"
+        "teahouse",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1882,6 +1978,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "jp_wall_machiya_gf_l",
           "mids": [
             "jp_wall_machiya_gf_m"
@@ -1904,24 +2011,25 @@
           "y": 4
         },
         {
-          "part": "jp_door_sliding_1x1",
+          "part": "jp_door_sliding_1x2",
           "x": 2,
           "y": 5
         },
         {
-          "part": "jp_win_lattice",
+          "part": "jp_win_lattice_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "jp_win_lattice",
+          "part": "jp_win_lattice_gf2",
           "x": 4,
           "y": 5
         }
       ],
-      "dualCells": 7,
+      "dualCells": 10,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m009_jp_shrine_sento/assembled/m009_tea_ceremony_pavilion.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m009_jp_shrine_sento/assembled/m009_tea_ceremony_pavilion.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m009_kabuki_noh_theater",
@@ -1934,18 +2042,18 @@
       "style": "jp",
       "interior": "theater",
       "width": 13,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -1956,8 +2064,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:culture",
         "pack:m009_jp_shrine_sento",
         "country:jp",
@@ -1974,7 +2080,9 @@
         "kabuki",
         "noh",
         "theater",
-        "landmark"
+        "landmark",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2063,6 +2171,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 13,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 13,
           "left": "jp_wall_machiya_gf_l",
           "mids": [
@@ -2211,39 +2330,40 @@
           "y": 8
         },
         {
-          "part": "m009_door_ryokan_2x1",
+          "part": "m009_door_ryokan_2x2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "jp_door_noren_2x1",
+          "part": "jp_door_noren_2x2",
           "x": 7,
           "y": 9
         },
         {
-          "part": "jp_win_lattice",
+          "part": "jp_win_lattice_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "jp_win_lattice",
+          "part": "jp_win_lattice_gf2",
           "x": 2,
           "y": 9
         },
         {
-          "part": "jp_win_lattice",
+          "part": "jp_win_lattice_gf2",
           "x": 10,
           "y": 9
         },
         {
-          "part": "jp_win_lattice",
+          "part": "jp_win_lattice_gf2",
           "x": 11,
           "y": 9
         }
       ],
-      "dualCells": 26,
+      "dualCells": 34,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m009_jp_shrine_sento/assembled/m009_kabuki_noh_theater.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m009_jp_shrine_sento/assembled/m009_kabuki_noh_theater.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m009_contemporary_art_museum",
@@ -2256,12 +2376,12 @@
       "style": "jp",
       "interior": "museum",
       "width": 12,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -2272,8 +2392,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:culture",
         "pack:m009_jp_shrine_sento",
         "country:jp",
@@ -2289,7 +2407,9 @@
         "전시관",
         "art-museum",
         "contemporary",
-        "gallery"
+        "gallery",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2391,6 +2511,17 @@
           "x": 0,
           "y": 8,
           "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 12,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -2461,6 +2592,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 8,
+          "w": 6,
+          "left": "jp_wall_glass_l",
+          "mids": [
+            "jp_wall_glass_mA"
+          ],
+          "right": "jp_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 9,
           "w": 6,
           "left": "jp_wall_glass_gf_l",
           "mids": [
@@ -2534,24 +2676,25 @@
           "y": 7
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 9,
           "y": 8
         }
       ],
-      "dualCells": 26,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m009_jp_shrine_sento/assembled/m009_contemporary_art_museum.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m009_jp_shrine_sento/assembled/m009_contemporary_art_museum.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m009_local_history_museum",
@@ -2564,12 +2707,12 @@
       "style": "jp",
       "interior": "museum",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -2580,8 +2723,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:culture",
         "pack:m009_jp_shrine_sento",
         "country:jp",
@@ -2598,7 +2739,9 @@
         "벽돌",
         "history-museum",
         "brick",
-        "heritage"
+        "heritage",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2693,6 +2836,17 @@
           "x": 0,
           "y": 7,
           "w": 10,
+          "left": "jp_wall_brick_l",
+          "mids": [
+            "jp_wall_brick_mA"
+          ],
+          "right": "jp_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
           "left": "jp_wall_brick_gf_l",
           "mids": [
             "jp_wall_brick_gf_m"
@@ -2745,34 +2899,35 @@
           "y": 6
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 7,
           "y": 7
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 8,
           "y": 7
         }
       ],
-      "dualCells": 16,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m009_jp_shrine_sento/assembled/m009_local_history_museum.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m009_jp_shrine_sento/assembled/m009_local_history_museum.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m009_sumo_kendo_dojo",
@@ -2785,12 +2940,12 @@
       "style": "jp",
       "interior": "dojo",
       "width": 10,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2801,8 +2956,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:culture",
         "pack:m009_jp_shrine_sento",
         "country:jp",
@@ -2820,7 +2973,9 @@
         "dojo",
         "kendo",
         "sumo",
-        "martial-arts"
+        "martial-arts",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2903,6 +3058,17 @@
           "x": 0,
           "y": 6,
           "w": 10,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
           "left": "jp_wall_machiya_gf_l",
           "mids": [
             "jp_wall_machiya_gf_m"
@@ -2940,34 +3106,35 @@
           "y": 5
         },
         {
-          "part": "m009_door_ryokan_2x1",
+          "part": "m009_door_ryokan_2x2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "jp_win_lattice",
+          "part": "jp_win_lattice_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "jp_win_lattice",
+          "part": "jp_win_lattice_gf2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "jp_win_lattice",
+          "part": "jp_win_lattice_gf2",
           "x": 7,
           "y": 6
         },
         {
-          "part": "jp_win_lattice",
+          "part": "jp_win_lattice_gf2",
           "x": 8,
           "y": 6
         }
       ],
-      "dualCells": 14,
+      "dualCells": 20,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m009_jp_shrine_sento/assembled/m009_sumo_kendo_dojo.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m009_jp_shrine_sento/assembled/m009_sumo_kendo_dojo.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m009_judo_martial_gym",
@@ -2980,12 +3147,12 @@
       "style": "jp",
       "interior": "dojo",
       "width": 9,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2996,8 +3163,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:culture",
         "pack:m009_jp_shrine_sento",
         "country:jp",
@@ -3014,7 +3179,9 @@
         "judo",
         "martial-arts",
         "gym",
-        "budokan"
+        "budokan",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3092,6 +3259,17 @@
           "x": 0,
           "y": 6,
           "w": 9,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
           "left": "jp_wall_tile_gf_l",
           "mids": [
             "jp_wall_tile_gf_m"
@@ -3139,24 +3317,25 @@
           "y": 5
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 3,
           "y": 6
         },
         {
           "part": "jp_prop_vending_1x1",
           "x": 1,
-          "y": 6
+          "y": 7
         },
         {
-          "part": "jp_win_casement_lit",
+          "part": "jp_win_casement_lit_gf2",
           "x": 7,
           "y": 6
         }
       ],
-      "dualCells": 13,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m009_jp_shrine_sento/assembled/m009_judo_martial_gym.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m009_jp_shrine_sento/assembled/m009_judo_martial_gym.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m009_matsuri_float_storehouse",
@@ -3169,12 +3348,12 @@
       "style": "jp",
       "interior": "warehouse",
       "width": 6,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -3185,8 +3364,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:culture",
         "pack:m009_jp_shrine_sento",
         "country:jp",
@@ -3203,7 +3380,9 @@
         "축제",
         "matsuri",
         "kura",
-        "float-storehouse"
+        "float-storehouse",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3298,6 +3477,17 @@
           "x": 0,
           "y": 7,
           "w": 6,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
           "left": "jp_wall_machiya_gf_l",
           "mids": [
             "jp_wall_machiya_gf_m"
@@ -3330,14 +3520,15 @@
           "y": 6
         },
         {
-          "part": "jp_door_shutter_2x1",
+          "part": "jp_door_shutter_2x2",
           "x": 2,
           "y": 7
         }
       ],
-      "dualCells": 8,
+      "dualCells": 10,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m009_jp_shrine_sento/assembled/m009_matsuri_float_storehouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m009_jp_shrine_sento/assembled/m009_matsuri_float_storehouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m009_community_cultural_hall",
@@ -3350,12 +3541,12 @@
       "style": "jp",
       "interior": "civic",
       "width": 11,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -3366,8 +3557,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:civic",
         "pack:m009_jp_shrine_sento",
         "country:jp",
@@ -3383,7 +3572,9 @@
         "공공",
         "kominkan",
         "cultural-hall",
-        "community"
+        "community",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3473,6 +3664,17 @@
           "x": 0,
           "y": 7,
           "w": 11,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 11,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -3550,24 +3752,25 @@
           "y": 6
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 4,
           "y": 7
         },
         {
           "part": "jp_prop_vending_1x1",
           "x": 2,
-          "y": 7
+          "y": 8
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 28,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m009_jp_shrine_sento/assembled/m009_community_cultural_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m009_jp_shrine_sento/assembled/m009_community_cultural_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m009_bonsai_greenhouse_gallery",
@@ -3580,12 +3783,12 @@
       "style": "jp",
       "interior": "gallery",
       "width": 8,
-      "height": 8,
-      "tier": "medium",
+      "height": 9,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -3596,8 +3799,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:culture",
         "pack:m009_jp_shrine_sento",
         "country:jp",
@@ -3614,7 +3815,9 @@
         "bonsai",
         "greenhouse",
         "gallery",
-        "botanical"
+        "botanical",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3699,6 +3902,17 @@
           "x": 0,
           "y": 7,
           "w": 8,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
           "left": "jp_wall_machiya_gf_l",
           "mids": [
             "jp_wall_machiya_gf_m"
@@ -3751,24 +3965,25 @@
           "y": 6
         },
         {
-          "part": "jp_door_noren_2x1",
+          "part": "jp_door_noren_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "jp_win_lattice",
+          "part": "jp_win_lattice_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "jp_win_lattice",
+          "part": "jp_win_lattice_gf2",
           "x": 6,
           "y": 7
         }
       ],
-      "dualCells": 18,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m009_jp_shrine_sento/assembled/m009_bonsai_greenhouse_gallery.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m009_jp_shrine_sento/assembled/m009_bonsai_greenhouse_gallery.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m009_craft_pottery_museum",
@@ -3781,12 +3996,12 @@
       "style": "jp",
       "interior": "museum",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3797,8 +4012,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:culture",
         "pack:m009_jp_shrine_sento",
         "country:jp",
@@ -3816,7 +4029,9 @@
         "pottery",
         "ceramics",
         "craft-museum",
-        "kiln"
+        "kiln",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3899,6 +4114,17 @@
           "x": 0,
           "y": 6,
           "w": 8,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
           "left": "jp_wall_machiya_gf_l",
           "mids": [
             "jp_wall_machiya_gf_m"
@@ -3926,19 +4152,20 @@
           "y": 5
         },
         {
-          "part": "jp_door_noren_2x1",
+          "part": "jp_door_noren_2x2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 5,
           "y": 6
         }
       ],
-      "dualCells": 10,
+      "dualCells": 14,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m009_jp_shrine_sento/assembled/m009_craft_pottery_museum.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m009_jp_shrine_sento/assembled/m009_craft_pottery_museum.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m009_lantern_festival_pavilion",
@@ -3951,12 +4178,12 @@
       "style": "jp",
       "interior": "pavilion",
       "width": 9,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -3967,8 +4194,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:culture",
         "pack:m009_jp_shrine_sento",
         "country:jp",
@@ -3985,7 +4210,9 @@
         "전통",
         "lantern-festival",
         "pavilion",
-        "matsuri"
+        "matsuri",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4038,6 +4265,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 9,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 9,
           "left": "jp_wall_machiya_gf_l",
           "mids": [
@@ -4122,24 +4360,25 @@
           "y": 6
         },
         {
-          "part": "m009_door_shrine_2x1",
+          "part": "m009_door_shrine_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "jp_win_shoji",
+          "part": "jp_win_shoji_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "jp_win_shoji",
+          "part": "jp_win_shoji_gf2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 12,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m009_jp_shrine_sento/assembled/m009_lantern_festival_pavilion.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m009_jp_shrine_sento/assembled/m009_lantern_festival_pavilion.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m009_grand_civic_concert_hall",
@@ -4152,18 +4391,18 @@
       "style": "jp",
       "interior": "concert_hall",
       "width": 14,
-      "height": 12,
+      "height": 13,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -4174,8 +4413,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:culture",
         "pack:m009_jp_shrine_sento",
         "country:jp",
@@ -4193,7 +4430,9 @@
         "concert-hall",
         "symphony",
         "civic",
-        "landmark"
+        "landmark",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4292,6 +4531,17 @@
           "x": 0,
           "y": 11,
           "w": 14,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 14,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -4417,6 +4667,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 11,
+          "w": 8,
+          "left": "jp_wall_glass_l",
+          "mids": [
+            "jp_wall_glass_mA"
+          ],
+          "right": "jp_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 12,
           "w": 8,
           "left": "jp_wall_glass_gf_l",
           "mids": [
@@ -4565,29 +4826,30 @@
           "y": 10
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 4,
           "y": 11
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 8,
           "y": 11
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 11,
           "y": 11
         }
       ],
-      "dualCells": 42,
+      "dualCells": 50,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m009_jp_shrine_sento/assembled/m009_grand_civic_concert_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m009_jp_shrine_sento/assembled/m009_grand_civic_concert_hall.png",
+      "tallGroundFloor": true
     }
   ]
 }

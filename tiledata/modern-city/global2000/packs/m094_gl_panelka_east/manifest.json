@@ -4,7 +4,7 @@
   "region": "global",
   "title": "동유럽·중앙아시아·러시아 파넬카/흐루쇼프카 아파트·상점·문화회관 20종",
   "count": 20,
-  "uniqueTilesInPack": 137,
+  "uniqueTilesInPack": 158,
   "buildings": [
     {
       "id": "m094_khrushchevka_5f_slab",
@@ -17,18 +17,18 @@
       "style": "eeu-khrushchevka",
       "interior": "apartment",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -39,8 +39,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m094_gl_panelka_east",
         "country:global",
@@ -69,7 +67,9 @@
         "apartment",
         "slab",
         "precast",
-        "residential"
+        "residential",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -156,6 +156,17 @@
           "x": 0,
           "y": 7,
           "w": 12,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 12,
           "left": "gl_wall_panelka_gf_l",
           "mids": [
             "gl_wall_panelka_gf_m"
@@ -238,39 +249,40 @@
           "y": 5
         },
         {
-          "part": "gl_win_casement",
+          "part": "gl_win_casement_gf2",
           "x": 0,
           "y": 7
         },
         {
-          "part": "m094_door_podezd_canopy_2x1",
+          "part": "m094_door_podezd_canopy_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "gl_win_casement_lit",
+          "part": "gl_win_casement_lit_gf2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "gl_win_casement",
+          "part": "gl_win_casement_gf2",
           "x": 6,
           "y": 7
         },
         {
-          "part": "m094_door_podezd_canopy_2x1",
+          "part": "m094_door_podezd_canopy_2x2",
           "x": 8,
           "y": 7
         },
         {
-          "part": "gl_win_casement_lit",
+          "part": "gl_win_casement_lit_gf2",
           "x": 11,
           "y": 7
         }
       ],
-      "dualCells": 32,
+      "dualCells": 40,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_khrushchevka_5f_slab.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_khrushchevka_5f_slab.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m094_brezhnevka_9f_tower",
@@ -283,12 +295,12 @@
       "style": "eeu-brezhnevka",
       "interior": "apartment",
       "width": 8,
-      "height": 12,
+      "height": 13,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -299,8 +311,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m094_gl_panelka_east",
         "country:global",
@@ -328,7 +338,9 @@
         "brezhnevka",
         "point-tower",
         "highrise",
-        "apartment"
+        "apartment",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -462,6 +474,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 11,
+          "w": 8,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
           "w": 8,
           "left": "gl_wall_panelka_gf_l",
           "mids": [
@@ -575,24 +598,25 @@
           "y": 10
         },
         {
-          "part": "gl_win_casement",
+          "part": "gl_win_casement_gf2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "m094_door_podezd_canopy_2x1",
+          "part": "m094_door_podezd_canopy_2x2",
           "x": 3,
           "y": 11
         },
         {
-          "part": "gl_win_casement_lit",
+          "part": "gl_win_casement_lit_gf2",
           "x": 6,
           "y": 11
         }
       ],
-      "dualCells": 34,
+      "dualCells": 38,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_brezhnevka_9f_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_brezhnevka_9f_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m094_panelka_corner_gastronom",
@@ -605,18 +629,18 @@
       "style": "eeu-panelka-gastronom",
       "interior": "grocery",
       "width": 11,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -627,8 +651,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m094_gl_panelka_east",
         "country:global",
@@ -656,7 +678,9 @@
         "gastronom",
         "grocery",
         "corner-shop",
-        "mixed-use"
+        "mixed-use",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -767,6 +791,17 @@
           "x": 0,
           "y": 9,
           "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 8,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -820,6 +855,17 @@
           "macro": "wall_span",
           "x": 8,
           "y": 9,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 10,
           "w": 3,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -888,29 +934,30 @@
           "y": 8
         },
         {
-          "part": "m094_door_podezd_canopy_2x1",
+          "part": "m094_door_podezd_canopy_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "gl_win_casement_lit",
+          "part": "gl_win_casement_lit_gf2",
           "x": 3,
           "y": 9
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "m094_win_gastronom_bay_2x1",
+          "part": "m094_win_gastronom_bay_2x1_gf2",
           "x": 8,
           "y": 9
         }
       ],
-      "dualCells": 29,
+      "dualCells": 36,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_panelka_corner_gastronom.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_panelka_corner_gastronom.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m094_house_of_culture_mosaic",
@@ -923,24 +970,24 @@
       "style": "eeu-house-of-culture",
       "interior": "cultural_center",
       "width": 14,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -951,8 +998,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cultural",
         "pack:m094_gl_panelka_east",
         "country:global",
@@ -981,7 +1026,9 @@
         "house-of-culture",
         "dom-kultury",
         "mosaic",
-        "civic-hall"
+        "civic-hall",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1080,6 +1127,17 @@
           "x": 4,
           "y": 9,
           "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 10,
+          "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -1170,6 +1228,17 @@
           "x": 0,
           "y": 9,
           "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 4,
           "left": "gl_wall_panelka_gf_l",
           "mids": [
             "gl_wall_panelka_gf_m"
@@ -1260,6 +1329,17 @@
           "x": 10,
           "y": 9,
           "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 10,
+          "w": 4,
           "left": "gl_wall_panelka_gf_l",
           "mids": [
             "gl_wall_panelka_gf_m"
@@ -1337,34 +1417,35 @@
           "y": 7
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "gl_win_casement_lit",
+          "part": "gl_win_casement_lit_gf2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 6,
           "y": 9
         },
         {
-          "part": "gl_win_casement_lit",
+          "part": "gl_win_casement_lit_gf2",
           "x": 9,
           "y": 9
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 11,
           "y": 9
         }
       ],
-      "dualCells": 30,
+      "dualCells": 38,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_house_of_culture_mosaic.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_house_of_culture_mosaic.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m094_polyclinic_district",
@@ -1377,18 +1458,18 @@
       "style": "eeu-polyclinic",
       "interior": "clinic",
       "width": 12,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -1399,8 +1480,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m094_gl_panelka_east",
         "country:global",
@@ -1429,7 +1508,9 @@
         "polyclinic",
         "clinic",
         "hospital",
-        "medical"
+        "medical",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1528,6 +1609,17 @@
           "x": 0,
           "y": 8,
           "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 8,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -1605,6 +1697,17 @@
           "macro": "wall_span",
           "x": 8,
           "y": 8,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 9,
           "w": 4,
           "left": "gl_wall_panelka_gf_l",
           "mids": [
@@ -1688,29 +1791,30 @@
           "y": 7
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 3,
           "y": 8
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 9,
           "y": 8
         }
       ],
-      "dualCells": 32,
+      "dualCells": 40,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_polyclinic_district.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_polyclinic_district.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m094_khrushchevka_pitched_steel",
@@ -1723,18 +1827,18 @@
       "style": "eeu-khrushchevka-pitched",
       "interior": "apartment",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -1745,8 +1849,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m094_gl_panelka_east",
         "country:global",
@@ -1775,7 +1877,9 @@
         "khrushchevka",
         "pitched-roof",
         "dormer",
-        "walk-up"
+        "walk-up",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1865,6 +1969,17 @@
           "x": 0,
           "y": 7,
           "w": 10,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
           "left": "gl_wall_panelka_gf_l",
           "mids": [
             "gl_wall_panelka_gf_m"
@@ -1917,29 +2032,30 @@
           "y": 5
         },
         {
-          "part": "m094_door_podezd_canopy_2x1",
+          "part": "m094_door_podezd_canopy_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "gl_win_casement",
+          "part": "gl_win_casement_gf2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "gl_win_casement_lit",
+          "part": "gl_win_casement_lit_gf2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "m094_door_podezd_canopy_2x1",
+          "part": "m094_door_podezd_canopy_2x2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 20,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_khrushchevka_pitched_steel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_khrushchevka_pitched_steel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m094_central_asia_seismic_panelka",
@@ -1952,18 +2068,18 @@
       "style": "ca-seismic-panelka",
       "interior": "apartment",
       "width": 11,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 10,
+          "y": 11,
           "w": 1,
           "h": 1
         }
@@ -1974,8 +2090,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m094_gl_panelka_east",
         "country:global",
@@ -2003,7 +2117,9 @@
         "almaty",
         "tashkent",
         "seismic-panelka",
-        "sun-screen"
+        "sun-screen",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2126,6 +2242,17 @@
           "x": 0,
           "y": 10,
           "w": 11,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 11,
           "left": "gl_wall_panelka_gf_l",
           "mids": [
             "gl_wall_panelka_gf_m"
@@ -2203,24 +2330,25 @@
           "y": 8
         },
         {
-          "part": "m094_door_podezd_canopy_2x1",
+          "part": "m094_door_podezd_canopy_2x2",
           "x": 2,
           "y": 10
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 5,
           "y": 10
         },
         {
-          "part": "gl_door_apt_1x1",
+          "part": "gl_door_apt_1x2",
           "x": 8,
           "y": 10
         }
       ],
-      "dualCells": 29,
+      "dualCells": 34,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_central_asia_seismic_panelka.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_central_asia_seismic_panelka.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m094_bulochaya_corner_bakery",
@@ -2233,12 +2361,12 @@
       "style": "eeu-bakery-shop",
       "interior": "bakery",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -2249,8 +2377,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cafe",
         "pack:m094_gl_panelka_east",
         "country:global",
@@ -2279,7 +2405,9 @@
         "bulochnaya",
         "bakery",
         "cafe",
-        "corner-shop"
+        "corner-shop",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2345,6 +2473,17 @@
           "x": 0,
           "y": 5,
           "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -2382,19 +2521,20 @@
           "y": 4
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "m094_win_gastronom_bay_2x1",
+          "part": "m094_win_gastronom_bay_2x1_gf2",
           "x": 4,
           "y": 5
         }
       ],
-      "dualCells": 13,
+      "dualCells": 17,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_bulochaya_corner_bakery.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_bulochaya_corner_bakery.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m094_dvor_courtyard_u_block",
@@ -2407,24 +2547,24 @@
       "style": "eeu-dvor-courtyard",
       "interior": "apartment",
       "width": 14,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -2435,8 +2575,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m094_gl_panelka_east",
         "country:global",
@@ -2464,7 +2602,9 @@
         "dvor",
         "courtyard-block",
         "microdistrict",
-        "apartment"
+        "apartment",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2574,6 +2714,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 4,
           "left": "gl_wall_panelka_gf_l",
           "mids": [
@@ -2688,6 +2839,17 @@
           "macro": "wall_span",
           "x": 10,
           "y": 9,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 10,
           "w": 4,
           "left": "gl_wall_panelka_gf_l",
           "mids": [
@@ -2778,6 +2940,17 @@
           "macro": "wall_span",
           "x": 4,
           "y": 9,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 10,
           "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -2856,34 +3029,35 @@
           "y": 7
         },
         {
-          "part": "m094_door_podezd_canopy_2x1",
+          "part": "m094_door_podezd_canopy_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "gl_win_casement",
+          "part": "gl_win_casement_gf2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "m094_door_podezd_canopy_2x1",
+          "part": "m094_door_podezd_canopy_2x2",
           "x": 6,
           "y": 9
         },
         {
-          "part": "gl_win_casement_lit",
+          "part": "gl_win_casement_lit_gf2",
           "x": 9,
           "y": 9
         },
         {
-          "part": "m094_door_podezd_canopy_2x1",
+          "part": "m094_door_podezd_canopy_2x2",
           "x": 11,
           "y": 9
         }
       ],
-      "dualCells": 38,
+      "dualCells": 46,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_dvor_courtyard_u_block.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_dvor_courtyard_u_block.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m094_univermag_dept_store",
@@ -2896,18 +3070,18 @@
       "style": "eeu-univermag",
       "interior": "department_store",
       "width": 12,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -2918,8 +3092,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m094_gl_panelka_east",
         "country:global",
@@ -2946,7 +3118,9 @@
         "대형상가",
         "univermag",
         "department-store",
-        "modernist-retail"
+        "modernist-retail",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3044,6 +3218,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 12,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -3152,24 +3337,25 @@
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "m094_win_gastronom_bay_2x1",
+          "part": "m094_win_gastronom_bay_2x1_gf2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 8,
           "y": 8
         }
       ],
-      "dualCells": 39,
+      "dualCells": 45,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_univermag_dept_store.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_univermag_dept_store.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m094_kinoteatr_modernist_cinema",
@@ -3182,18 +3368,18 @@
       "style": "eeu-kinoteatr",
       "interior": "cinema",
       "width": 11,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -3204,8 +3390,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cultural",
         "pack:m094_gl_panelka_east",
         "country:global",
@@ -3233,7 +3417,9 @@
         "kinoteatr",
         "cinema",
         "theater",
-        "retro-modernist"
+        "retro-modernist",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3319,6 +3505,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 7,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 7,
           "left": "gl_wall_panelka_gf_l",
           "mids": [
@@ -3386,6 +3583,17 @@
           "x": 7,
           "y": 7,
           "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 8,
+          "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -3438,24 +3646,25 @@
           "y": 6
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 8,
           "y": 7
         }
       ],
-      "dualCells": 22,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_kinoteatr_modernist_cinema.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_kinoteatr_modernist_cinema.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m094_panelka_stepped_tower_13h",
@@ -3468,18 +3677,18 @@
       "style": "eeu-panelka-highrise",
       "interior": "apartment",
       "width": 10,
-      "height": 13,
+      "height": 14,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         }
@@ -3490,8 +3699,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m094_gl_panelka_east",
         "country:global",
@@ -3518,7 +3725,9 @@
         "P-44",
         "highrise-panelka",
         "stepped-tower",
-        "apartment"
+        "apartment",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3665,6 +3874,17 @@
           "x": 0,
           "y": 12,
           "w": 6,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
+          "w": 6,
           "left": "gl_wall_panelka_gf_l",
           "mids": [
             "gl_wall_panelka_gf_m"
@@ -3778,6 +3998,17 @@
           "macro": "wall_span",
           "x": 6,
           "y": 12,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 13,
           "w": 4,
           "left": "gl_wall_panelka_gf_l",
           "mids": [
@@ -3871,24 +4102,25 @@
           "y": 11
         },
         {
-          "part": "m094_door_podezd_canopy_2x1",
+          "part": "m094_door_podezd_canopy_2x2",
           "x": 2,
           "y": 12
         },
         {
-          "part": "gl_win_casement_lit",
+          "part": "gl_win_casement_lit_gf2",
           "x": 5,
           "y": 12
         },
         {
-          "part": "m094_door_podezd_canopy_2x1",
+          "part": "m094_door_podezd_canopy_2x2",
           "x": 7,
           "y": 12
         }
       ],
-      "dualCells": 36,
+      "dualCells": 41,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_panelka_stepped_tower_13h.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_panelka_stepped_tower_13h.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m094_apteka_neighborhood_pharmacy",
@@ -3901,12 +4133,12 @@
       "style": "eeu-apteka",
       "interior": "pharmacy",
       "width": 6,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3917,8 +4149,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m094_gl_panelka_east",
         "country:global",
@@ -3946,7 +4176,9 @@
         "apteka",
         "pharmacy",
         "drugstore",
-        "corner-flats"
+        "corner-flats",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4024,6 +4256,17 @@
           "x": 0,
           "y": 6,
           "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -4061,19 +4304,20 @@
           "y": 5
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "m094_win_gastronom_bay_2x1",
+          "part": "m094_win_gastronom_bay_2x1_gf2",
           "x": 3,
           "y": 6
         }
       ],
-      "dualCells": 12,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_apteka_neighborhood_pharmacy.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_apteka_neighborhood_pharmacy.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m094_central_asia_cultural_dom",
@@ -4086,24 +4330,24 @@
       "style": "ca-dom-kultury",
       "interior": "cultural_center",
       "width": 12,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 1,
           "h": 1
         },
         {
           "x": 5,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 9,
+          "y": 10,
           "w": 1,
           "h": 1
         }
@@ -4114,8 +4358,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cultural",
         "pack:m094_gl_panelka_east",
         "country:global",
@@ -4143,7 +4385,9 @@
         "비슈케크",
         "domed-palace",
         "central-asian-modernism",
-        "cultural-center"
+        "cultural-center",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4242,6 +4486,17 @@
           "x": 3,
           "y": 9,
           "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 10,
+          "w": 6,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -4323,6 +4578,17 @@
           "x": 0,
           "y": 9,
           "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 3,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -4404,6 +4670,17 @@
           "x": 9,
           "y": 9,
           "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 10,
+          "w": 3,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -4456,34 +4733,35 @@
           "y": 7
         },
         {
-          "part": "gl_door_apt_1x1",
+          "part": "gl_door_apt_1x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 3,
           "y": 9
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 8,
           "y": 9
         },
         {
-          "part": "gl_door_apt_1x1",
+          "part": "gl_door_apt_1x2",
           "x": 10,
           "y": 9
         }
       ],
-      "dualCells": 20,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_central_asia_cultural_dom.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_central_asia_cultural_dom.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m094_post_telegraph_office",
@@ -4496,18 +4774,18 @@
       "style": "eeu-post-office",
       "interior": "post_office",
       "width": 9,
-      "height": 8,
-      "tier": "small",
+      "height": 9,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -4518,8 +4796,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:civic",
         "pack:m094_gl_panelka_east",
         "country:global",
@@ -4548,7 +4824,9 @@
         "pochta",
         "post-office",
         "telegraph",
-        "civic"
+        "civic",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4635,6 +4913,17 @@
           "x": 0,
           "y": 7,
           "w": 9,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
           "left": "gl_wall_panelka_gf_l",
           "mids": [
             "gl_wall_panelka_gf_m"
@@ -4702,24 +4991,25 @@
           "y": 6
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "gl_win_casement_lit",
+          "part": "gl_win_casement_lit_gf2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 6,
           "y": 7
         }
       ],
-      "dualCells": 23,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_post_telegraph_office.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_post_telegraph_office.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m094_stalinist_terra_apt",
@@ -4732,18 +5022,18 @@
       "style": "eeu-stalinka",
       "interior": "apartment",
       "width": 11,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -4754,8 +5044,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m094_gl_panelka_east",
         "country:global",
@@ -4783,7 +5071,9 @@
         "stalinka",
         "neoclassical-apt",
         "masonry",
-        "apartment"
+        "apartment",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4909,6 +5199,18 @@
           "x": 0,
           "y": 10,
           "w": 11,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 11,
           "left": "gl_wall_panelka_gf_l",
           "mids": [
             "gl_wall_panelka_gf_m"
@@ -4976,29 +5278,30 @@
           "y": 8
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "m094_win_gastronom_bay_2x1",
+          "part": "m094_win_gastronom_bay_2x1_gf2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "gl_win_casement",
+          "part": "gl_win_casement_gf2",
           "x": 6,
           "y": 9
         },
         {
-          "part": "m094_door_podezd_canopy_2x1",
+          "part": "m094_door_podezd_canopy_2x2",
           "x": 8,
           "y": 9
         }
       ],
-      "dualCells": 24,
+      "dualCells": 31,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_stalinist_terra_apt.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_stalinist_terra_apt.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m094_panelka_kindergarten_school",
@@ -5011,18 +5314,18 @@
       "style": "eeu-det-sad",
       "interior": "school",
       "width": 11,
-      "height": 7,
-      "tier": "small",
+      "height": 8,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -5033,8 +5336,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:civic",
         "pack:m094_gl_panelka_east",
         "country:global",
@@ -5062,7 +5363,9 @@
         "kindergarten",
         "det-sad",
         "school",
-        "microdistrict"
+        "microdistrict",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5137,6 +5440,17 @@
           "x": 0,
           "y": 6,
           "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -5203,6 +5517,17 @@
           "x": 5,
           "y": 6,
           "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -5245,29 +5570,30 @@
           "y": 5
         },
         {
-          "part": "m094_door_podezd_canopy_2x1",
+          "part": "m094_door_podezd_canopy_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 7,
           "y": 6
         },
         {
-          "part": "gl_win_casement_lit",
+          "part": "gl_win_casement_lit_gf2",
           "x": 9,
           "y": 6
         }
       ],
-      "dualCells": 21,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_panelka_kindergarten_school.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_panelka_kindergarten_school.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m094_district_heating_banya",
@@ -5280,18 +5606,18 @@
       "style": "eeu-banya-boiler",
       "interior": "bathhouse",
       "width": 9,
-      "height": 8,
-      "tier": "small",
+      "height": 9,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -5302,8 +5628,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:service",
         "pack:m094_gl_panelka_east",
         "country:global",
@@ -5331,7 +5655,9 @@
         "banya",
         "bathhouse",
         "heating-plant",
-        "utility"
+        "utility",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5418,6 +5744,17 @@
           "x": 0,
           "y": 7,
           "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
             "gl_wall_industrial_gf_m"
@@ -5487,6 +5824,17 @@
           "x": 4,
           "y": 7,
           "w": 5,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 5,
           "left": "gl_wall_panelka_gf_l",
           "mids": [
             "gl_wall_panelka_gf_m"
@@ -5524,24 +5872,25 @@
           "y": 6
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "gl_win_casement",
+          "part": "gl_win_casement_gf2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "m094_door_podezd_canopy_2x1",
+          "part": "m094_door_podezd_canopy_2x2",
           "x": 6,
           "y": 7
         }
       ],
-      "dualCells": 17,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_district_heating_banya.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_district_heating_banya.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m094_panelka_terrace_duplex",
@@ -5554,18 +5903,18 @@
       "style": "eeu-panelka-stepped",
       "interior": "apartment",
       "width": 8,
-      "height": 9,
-      "tier": "small",
+      "height": 10,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 8,
+          "y": 9,
           "w": 1,
           "h": 1
         }
@@ -5576,8 +5925,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m094_gl_panelka_east",
         "country:global",
@@ -5604,7 +5951,9 @@
         "연립",
         "midrise-panelka",
         "terraced-flats",
-        "apartment"
+        "apartment",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5703,6 +6052,17 @@
           "x": 0,
           "y": 8,
           "w": 5,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 5,
           "left": "gl_wall_panelka_gf_l",
           "mids": [
             "gl_wall_panelka_gf_m"
@@ -5780,6 +6140,17 @@
           "macro": "wall_span",
           "x": 5,
           "y": 8,
+          "w": 3,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 9,
           "w": 3,
           "left": "gl_wall_panelka_gf_l",
           "mids": [
@@ -5838,24 +6209,25 @@
           "y": 7
         },
         {
-          "part": "m094_door_podezd_canopy_2x1",
+          "part": "m094_door_podezd_canopy_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "gl_win_casement_lit",
+          "part": "gl_win_casement_lit_gf2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "gl_door_apt_1x1",
+          "part": "gl_door_apt_1x2",
           "x": 6,
           "y": 8
         }
       ],
-      "dualCells": 19,
+      "dualCells": 23,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_panelka_terrace_duplex.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_panelka_terrace_duplex.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m094_eurasian_trade_arcade",
@@ -5868,24 +6240,24 @@
       "style": "eeu-trade-arcade",
       "interior": "shopping_mall",
       "width": 13,
-      "height": 9,
-      "tier": "small",
+      "height": 10,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -5896,8 +6268,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m094_gl_panelka_east",
         "country:global",
@@ -5926,7 +6296,9 @@
         "universam",
         "trade-center",
         "arcade",
-        "commercial"
+        "commercial",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -6024,6 +6396,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 13,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 13,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -6127,34 +6510,35 @@
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "m094_win_gastronom_bay_2x1",
+          "part": "m094_win_gastronom_bay_2x1_gf2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 6,
           "y": 8
         },
         {
-          "part": "m094_win_gastronom_bay_2x1",
+          "part": "m094_win_gastronom_bay_2x1_gf2",
           "x": 8,
           "y": 8
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 10,
           "y": 8
         }
       ],
-      "dualCells": 41,
+      "dualCells": 51,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_eurasian_trade_arcade.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m094_gl_panelka_east/assembled/m094_eurasian_trade_arcade.png",
+      "tallGroundFloor": true
     }
   ]
 }

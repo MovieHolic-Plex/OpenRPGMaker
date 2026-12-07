@@ -4,7 +4,7 @@
   "region": "sea",
   "title": "동남아 교통·관공서·병원·학교 20종",
   "count": 20,
-  "uniqueTilesInPack": 258,
+  "uniqueTilesInPack": 292,
   "buildings": [
     {
       "id": "m059_sea_bts_mrt_station",
@@ -17,24 +17,24 @@
       "style": "sea_modern_transit",
       "interior": "station",
       "width": 14,
-      "height": 8,
-      "tier": "small",
+      "height": 9,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -45,8 +45,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:transit",
         "pack:m059_sea_civic_transit",
         "country:sea",
@@ -62,7 +60,9 @@
         "전철역",
         "bangkok",
         "skytrain",
-        "elevated-station"
+        "elevated-station",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -124,6 +124,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 14,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 14,
           "left": "sea_wall_conc_gf_l",
           "mids": [
@@ -217,6 +228,17 @@
           "macro": "wall_span",
           "x": 2,
           "y": 7,
+          "w": 10,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 8,
           "w": 10,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
@@ -425,44 +447,45 @@
           "y": 6
         },
         {
-          "part": "sea_win_breeze",
+          "part": "sea_win_breeze_gf2",
           "x": 0,
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "sea_door_glass_2x1",
+          "part": "sea_door_glass_2x2",
           "x": 6,
           "y": 7
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 8,
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 10,
           "y": 7
         },
         {
-          "part": "sea_win_breeze",
+          "part": "sea_win_breeze_gf2",
           "x": 13,
           "y": 7
         }
       ],
-      "dualCells": 56,
+      "dualCells": 68,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_bts_mrt_station.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_bts_mrt_station.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m059_sea_sg_mrt_hall",
@@ -475,12 +498,12 @@
       "style": "sea_garden_transit",
       "interior": "station",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -491,8 +514,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:transit",
         "pack:m059_sea_civic_transit",
         "country:sea",
@@ -507,7 +528,9 @@
         "정원지붕",
         "singapore",
         "mrt",
-        "metro-entrance"
+        "metro-entrance",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -569,6 +592,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 5,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
           "w": 8,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
@@ -652,24 +686,25 @@
           "y": 4
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 3,
           "y": 5
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 5,
           "y": 5
         }
       ],
-      "dualCells": 26,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_sg_mrt_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_sg_mrt_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m059_sea_bus_terminal",
@@ -682,24 +717,24 @@
       "style": "sea_tropical_transit",
       "interior": "station",
       "width": 12,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -710,8 +745,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:transit",
         "pack:m059_sea_civic_transit",
         "country:sea",
@@ -725,7 +758,9 @@
         "교통허브",
         "bus-terminal",
         "ticket-hall",
-        "transit"
+        "transit",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -775,6 +810,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 12,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 12,
           "left": "sea_wall_yellow_gf_l",
           "mids": [
@@ -856,6 +902,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 6,
+          "w": 6,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
           "w": 6,
           "left": "sea_wall_conc_gf_l",
           "mids": [
@@ -964,29 +1021,30 @@
           "y": 5
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 6,
           "y": 6
         },
         {
-          "part": "sea_door_shutter_2x1",
+          "part": "sea_door_shutter_2x2",
           "x": 9,
           "y": 6
         }
       ],
-      "dualCells": 36,
+      "dualCells": 44,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_bus_terminal.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_bus_terminal.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m059_sea_ferry_pier_terminal",
@@ -999,18 +1057,18 @@
       "style": "sea_coastal_transit",
       "interior": "station",
       "width": 12,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1021,8 +1079,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:transit",
         "pack:m059_sea_civic_transit",
         "country:sea",
@@ -1037,7 +1093,9 @@
         "섬교통",
         "ferry-terminal",
         "pier",
-        "harbor"
+        "harbor",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1087,6 +1145,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 12,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 12,
           "left": "sea_wall_teal_gf_l",
           "mids": [
@@ -1168,6 +1237,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 6,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
           "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -1281,29 +1361,30 @@
           "y": 5
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "sea_door_glass_2x1",
+          "part": "sea_door_glass_2x2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "sea_door_glass_2x1",
+          "part": "sea_door_glass_2x2",
           "x": 6,
           "y": 6
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 9,
           "y": 6
         }
       ],
-      "dualCells": 36,
+      "dualCells": 44,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_ferry_pier_terminal.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_ferry_pier_terminal.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m059_sea_city_hall",
@@ -1316,24 +1397,24 @@
       "style": "sea_colonial_civic",
       "interior": "office",
       "width": 14,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -1344,8 +1425,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m059_sea_civic_transit",
         "country:sea",
@@ -1360,7 +1439,9 @@
         "콜로니얼",
         "city-hall",
         "municipal",
-        "civic"
+        "civic",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1422,6 +1503,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 14,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 14,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -1524,6 +1616,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 9,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 10,
           "w": 8,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -1747,34 +1850,35 @@
           "y": 8
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 6,
           "y": 9
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 8,
           "y": 9
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 11,
           "y": 9
         }
       ],
-      "dualCells": 62,
+      "dualCells": 72,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_city_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_city_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m059_sea_courthouse",
@@ -1787,24 +1891,24 @@
       "style": "sea_colonial_civic",
       "interior": "office",
       "width": 12,
-      "height": 9,
-      "tier": "small",
+      "height": 10,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -1815,8 +1919,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:civic",
         "pack:m059_sea_civic_transit",
         "country:sea",
@@ -1831,7 +1933,9 @@
         "돔",
         "courthouse",
         "justice",
-        "civic"
+        "civic",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1896,6 +2000,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 12,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 12,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -1986,6 +2101,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 8,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 9,
           "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -2154,34 +2280,35 @@
           "y": 7
         },
         {
-          "part": "sea_door_teak_2x1",
+          "part": "sea_door_teak_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "gl_win_casement",
+          "part": "gl_win_casement_gf2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "gl_win_casement",
+          "part": "gl_win_casement_gf2",
           "x": 7,
           "y": 8
         },
         {
-          "part": "sea_door_teak_2x1",
+          "part": "sea_door_teak_2x2",
           "x": 9,
           "y": 8
         }
       ],
-      "dualCells": 46,
+      "dualCells": 54,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_courthouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_courthouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m059_sea_police_precinct",
@@ -2194,18 +2321,18 @@
       "style": "sea_civic_safety",
       "interior": "office",
       "width": 9,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2216,8 +2343,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:civic",
         "pack:m059_sea_civic_transit",
         "country:sea",
@@ -2231,7 +2356,9 @@
         "관공서",
         "police",
         "precinct",
-        "safety"
+        "safety",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2281,6 +2408,17 @@
           "macro": "wall_span",
           "x": 5,
           "y": 6,
+          "w": 4,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
           "w": 4,
           "left": "sea_wall_conc_gf_l",
           "mids": [
@@ -2359,6 +2497,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -2467,29 +2616,30 @@
           "y": 5
         },
         {
-          "part": "gl_win_casement",
+          "part": "gl_win_casement_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "gl_win_casement",
+          "part": "gl_win_casement_gf2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "sea_door_shutter_2x1",
+          "part": "sea_door_shutter_2x2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 29,
+      "dualCells": 35,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_police_precinct.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_police_precinct.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m059_sea_fire_station",
@@ -2502,24 +2652,24 @@
       "style": "sea_civic_safety",
       "interior": "office",
       "width": 10,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 6,
+          "y": 7,
           "w": 1,
           "h": 1
         }
@@ -2530,8 +2680,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:civic",
         "pack:m059_sea_civic_transit",
         "country:sea",
@@ -2545,7 +2693,9 @@
         "망루",
         "fire-station",
         "firehouse",
-        "emergency"
+        "emergency",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2598,6 +2748,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 7,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -2676,6 +2837,17 @@
           "macro": "wall_span",
           "x": 6,
           "y": 6,
+          "w": 4,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
           "w": 4,
           "left": "sea_wall_conc_gf_l",
           "mids": [
@@ -2759,29 +2931,30 @@
           "y": 5
         },
         {
-          "part": "m059_door_firebay_sea_2x1",
+          "part": "m059_door_firebay_sea_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "m059_door_firebay_sea_2x1",
+          "part": "m059_door_firebay_sea_2x2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "sea_door_wood_1x1",
+          "part": "sea_door_wood_1x2",
           "x": 7,
           "y": 6
         },
         {
-          "part": "gl_win_casement",
+          "part": "gl_win_casement_gf2",
           "x": 8,
           "y": 6
         }
       ],
-      "dualCells": 24,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_fire_station.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_fire_station.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m059_sea_post_hub",
@@ -2794,18 +2967,18 @@
       "style": "sea_colonial_civic",
       "interior": "office",
       "width": 11,
-      "height": 7,
-      "tier": "small",
+      "height": 8,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2816,8 +2989,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:civic",
         "pack:m059_sea_civic_transit",
         "country:sea",
@@ -2831,7 +3002,9 @@
         "물류허브",
         "post-office",
         "parcel-hub",
-        "civic"
+        "civic",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2881,6 +3054,17 @@
           "macro": "wall_span",
           "x": 7,
           "y": 6,
+          "w": 4,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
           "w": 4,
           "left": "sea_wall_conc_gf_l",
           "mids": [
@@ -2962,6 +3146,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 7,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 7,
           "left": "sea_wall_yellow_gf_l",
           "mids": [
@@ -3070,24 +3265,25 @@
           "y": 5
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 8,
           "y": 6
         }
       ],
-      "dualCells": 31,
+      "dualCells": 37,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_post_hub.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_post_hub.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m059_sea_intl_hospital",
@@ -3100,24 +3296,24 @@
       "style": "sea_modern_medical",
       "interior": "hospital",
       "width": 15,
-      "height": 12,
+      "height": 13,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 12,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -3128,8 +3324,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:medical",
         "pack:m059_sea_civic_transit",
         "country:sea",
@@ -3144,7 +3338,9 @@
         "헬기장",
         "hospital",
         "medical-center",
-        "helipad"
+        "helipad",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3218,6 +3414,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 11,
+          "w": 15,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
           "w": 15,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -3332,6 +3539,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 11,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 12,
           "w": 9,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -3615,34 +3833,35 @@
           "y": 10
         },
         {
-          "part": "sea_door_glass_2x1",
+          "part": "sea_door_glass_2x2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 4,
           "y": 11
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 6,
           "y": 11
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 9,
           "y": 11
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 12,
           "y": 11
         }
       ],
-      "dualCells": 86,
+      "dualCells": 96,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_intl_hospital.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_intl_hospital.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m059_sea_community_clinic",
@@ -3655,12 +3874,12 @@
       "style": "sea_shophouse_medical",
       "interior": "hospital",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -3671,8 +3890,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:medical",
         "pack:m059_sea_civic_transit",
         "country:sea",
@@ -3687,7 +3904,9 @@
         "병원",
         "clinic",
         "pharmacy",
-        "medical"
+        "medical",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3753,6 +3972,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "sea_wall_teal_gf_l",
           "mids": [
             "sea_wall_teal_gf_m"
@@ -3805,19 +4035,20 @@
           "y": 4
         },
         {
-          "part": "sea_door_glass_2x1",
+          "part": "sea_door_glass_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 3,
           "y": 5
         }
       ],
-      "dualCells": 16,
+      "dualCells": 20,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_community_clinic.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_community_clinic.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m059_sea_public_high_school",
@@ -3830,18 +4061,18 @@
       "style": "sea_tropical_school",
       "interior": "school",
       "width": 13,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -3852,8 +4083,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:education",
         "pack:m059_sea_civic_transit",
         "country:sea",
@@ -3868,7 +4097,9 @@
         "회랑",
         "high-school",
         "school",
-        "education"
+        "education",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3933,6 +4164,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 13,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 13,
           "left": "sea_wall_yellow_gf_l",
           "mids": [
@@ -4026,6 +4268,17 @@
           "macro": "wall_span",
           "x": 4,
           "y": 7,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
           "w": 5,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -4189,29 +4442,30 @@
           "y": 6
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 7,
           "y": 7
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 10,
           "y": 7
         }
       ],
-      "dualCells": 41,
+      "dualCells": 49,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_public_high_school.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_public_high_school.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m059_sea_univ_engineering",
@@ -4224,18 +4478,18 @@
       "style": "sea_modern_campus",
       "interior": "school",
       "width": 12,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -4246,8 +4500,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:education",
         "pack:m059_sea_civic_transit",
         "country:sea",
@@ -4262,7 +4514,9 @@
         "태양광",
         "university",
         "engineering-hall",
-        "campus"
+        "campus",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4336,6 +4590,17 @@
           "macro": "wall_span",
           "x": 6,
           "y": 9,
+          "w": 6,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 10,
           "w": 6,
           "left": "sea_wall_conc_gf_l",
           "mids": [
@@ -4438,6 +4703,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 7,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
@@ -4626,34 +4902,35 @@
           "y": 8
         },
         {
-          "part": "gl_win_casement",
+          "part": "gl_win_casement_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 2,
           "y": 9
         },
         {
-          "part": "gl_win_casement",
+          "part": "gl_win_casement_gf2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "sea_door_glass_2x1",
+          "part": "sea_door_glass_2x2",
           "x": 7,
           "y": 9
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 9,
           "y": 9
         }
       ],
-      "dualCells": 55,
+      "dualCells": 63,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_univ_engineering.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_univ_engineering.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m059_sea_univ_library",
@@ -4666,12 +4943,12 @@
       "style": "sea_tropical_modernist",
       "interior": "library",
       "width": 10,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -4682,8 +4959,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:education",
         "pack:m059_sea_civic_transit",
         "country:sea",
@@ -4698,7 +4973,9 @@
         "캠퍼스",
         "university-library",
         "brise-soleil",
-        "library"
+        "library",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4784,6 +5061,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 10,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -4952,24 +5240,25 @@
           "y": 7
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 7,
           "y": 8
         }
       ],
-      "dualCells": 50,
+      "dualCells": 56,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_univ_library.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_univ_library.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m059_sea_heritage_museum",
@@ -4982,24 +5271,24 @@
       "style": "sea_heritage_landmark",
       "interior": "hall",
       "width": 12,
-      "height": 9,
-      "tier": "small",
+      "height": 10,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -5010,8 +5299,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:civic",
         "pack:m059_sea_civic_transit",
         "country:sea",
@@ -5026,7 +5313,9 @@
         "첨탑",
         "heritage-museum",
         "museum",
-        "culture"
+        "culture",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5091,6 +5380,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 12,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 12,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -5181,6 +5481,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 8,
+          "w": 6,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 9,
           "w": 6,
           "left": "sea_wall_teak_gf_l",
           "mids": [
@@ -5329,34 +5640,35 @@
           "y": 7
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "sea_win_louver",
+          "part": "sea_win_louver_gf2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "sea_door_teak_2x1",
+          "part": "sea_door_teak_2x2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "sea_win_louver",
+          "part": "sea_win_louver_gf2",
           "x": 7,
           "y": 8
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 9,
           "y": 8
         }
       ],
-      "dualCells": 42,
+      "dualCells": 50,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_heritage_museum.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_heritage_museum.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m059_sea_public_library",
@@ -5369,12 +5681,12 @@
       "style": "sea_peranakan_civic",
       "interior": "library",
       "width": 10,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -5385,8 +5697,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m059_sea_civic_transit",
         "country:sea",
@@ -5400,7 +5710,9 @@
         "페라나칸",
         "public-library",
         "library",
-        "civic"
+        "civic",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -5477,6 +5789,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 10,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 10,
           "left": "sea_wall_pink_gf_l",
           "mids": [
@@ -5595,24 +5918,25 @@
           "y": 5
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 7,
           "y": 6
         }
       ],
-      "dualCells": 34,
+      "dualCells": 40,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_public_library.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_public_library.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m059_sea_badminton_arena",
@@ -5625,24 +5949,24 @@
       "style": "sea_modern_arena",
       "interior": "hall",
       "width": 14,
-      "height": 8,
-      "tier": "small",
+      "height": 9,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -5653,8 +5977,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:civic",
         "pack:m059_sea_civic_transit",
         "country:sea",
@@ -5668,7 +5990,9 @@
         "경기장",
         "badminton-arena",
         "sports-hall",
-        "stadium"
+        "stadium",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5718,6 +6042,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 14,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 14,
           "left": "sea_wall_teal_gf_l",
           "mids": [
@@ -5811,6 +6146,17 @@
           "macro": "wall_span",
           "x": 2,
           "y": 7,
+          "w": 10,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 8,
           "w": 10,
           "left": "sea_wall_conc_gf_l",
           "mids": [
@@ -5929,34 +6275,35 @@
           "y": 6
         },
         {
-          "part": "sea_win_casement_lit",
+          "part": "sea_win_casement_lit_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 6,
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 9,
           "y": 7
         },
         {
-          "part": "sea_win_casement_lit",
+          "part": "sea_win_casement_lit_gf2",
           "x": 12,
           "y": 7
         }
       ],
-      "dualCells": 38,
+      "dualCells": 46,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_badminton_arena.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_badminton_arena.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m059_sea_customs_immigration",
@@ -5969,18 +6316,18 @@
       "style": "sea_civic_port",
       "interior": "office",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -5991,8 +6338,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m059_sea_civic_transit",
         "country:sea",
@@ -6007,7 +6352,9 @@
         "항만청",
         "customs",
         "immigration",
-        "civic"
+        "civic",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -6081,6 +6428,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 10,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 10,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -6224,24 +6582,25 @@
           "y": 6
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 42,
+      "dualCells": 48,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_customs_immigration.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_customs_immigration.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m059_sea_waterworks_utility",
@@ -6254,18 +6613,18 @@
       "style": "sea_urban_utility",
       "interior": "office",
       "width": 9,
-      "height": 8,
-      "tier": "small",
+      "height": 9,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1
         }
@@ -6276,8 +6635,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:civic",
         "pack:m059_sea_civic_transit",
         "country:sea",
@@ -6292,7 +6649,9 @@
         "인프라",
         "waterworks",
         "utility",
-        "infrastructure"
+        "infrastructure",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -6354,6 +6713,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 6,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 6,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
@@ -6432,6 +6802,17 @@
           "macro": "wall_span",
           "x": 5,
           "y": 7,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
           "w": 4,
           "left": "gl_wall_panelka_gf_l",
           "mids": [
@@ -6545,29 +6926,30 @@
           "y": 6
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "sea_win_breeze",
+          "part": "sea_win_breeze_gf2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "gl_door_apt_1x1",
+          "part": "gl_door_apt_1x2",
           "x": 6,
           "y": 7
         },
         {
-          "part": "gl_win_casement",
+          "part": "gl_win_casement_gf2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 32,
+      "dualCells": 37,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_waterworks_utility.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_waterworks_utility.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m059_sea_grand_civic_transit",
@@ -6580,24 +6962,24 @@
       "style": "sea_modern_landmark",
       "interior": "station",
       "width": 15,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 12,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -6608,8 +6990,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:transit",
         "pack:m059_sea_civic_transit",
         "country:sea",
@@ -6624,7 +7004,9 @@
         "랜드마크",
         "transit-hub",
         "civic-center",
-        "landmark"
+        "landmark",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -6698,6 +7080,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 15,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 15,
           "left": "sea_wall_conc_gf_l",
           "mids": [
@@ -6812,6 +7205,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 10,
+          "w": 9,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 11,
           "w": 9,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
@@ -7100,39 +7504,40 @@
           "y": 9
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 4,
           "y": 10
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 6,
           "y": 10
         },
         {
-          "part": "gl_win_casement_lit",
+          "part": "gl_win_casement_lit_gf2",
           "x": 8,
           "y": 10
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 9,
           "y": 10
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 12,
           "y": 10
         }
       ],
-      "dualCells": 83,
+      "dualCells": 94,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_grand_civic_transit.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m059_sea_civic_transit/assembled/m059_sea_grand_civic_transit.png",
+      "tallGroundFloor": true
     }
   ]
 }

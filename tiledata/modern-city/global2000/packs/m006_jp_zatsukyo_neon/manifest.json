@@ -4,7 +4,7 @@
   "region": "jp",
   "title": "일본 네온 잡거빌딩·아케이드 20종",
   "count": 20,
-  "uniqueTilesInPack": 148,
+  "uniqueTilesInPack": 165,
   "buildings": [
     {
       "id": "m006_01_karaoke_tower",
@@ -17,12 +17,12 @@
       "style": "jp_neon_zatsukyo",
       "interior": "karaoke",
       "width": 5,
-      "height": 12,
+      "height": 13,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -33,8 +33,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:entertainment",
         "pack:m006_jp_zatsukyo_neon",
         "country:jp",
@@ -53,7 +51,9 @@
         "zatsukyo",
         "neon",
         "shinjuku",
-        "pencil-tower"
+        "pencil-tower",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -187,6 +187,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 11,
+          "w": 5,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
           "w": 5,
           "left": "jp_wall_tile_gf_l",
           "mids": [
@@ -295,19 +306,20 @@
           "y": 10
         },
         {
-          "part": "m006_door_arcade_2x1",
+          "part": "m006_door_arcade_2x2",
           "x": 1,
           "y": 11
         },
         {
           "part": "jp_prop_vending_1x1",
           "x": 3,
-          "y": 11
+          "y": 12
         }
       ],
-      "dualCells": 30,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m006_jp_zatsukyo_neon/assembled/m006_01_karaoke_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m006_jp_zatsukyo_neon/assembled/m006_01_karaoke_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m006_02_game_center_arcade",
@@ -320,18 +332,18 @@
       "style": "jp_neon_arcade",
       "interior": "arcade",
       "width": 9,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -342,8 +354,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:entertainment",
         "pack:m006_jp_zatsukyo_neon",
         "country:jp",
@@ -361,7 +371,9 @@
         "arcade",
         "game-center",
         "neon",
-        "akihabara"
+        "akihabara",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -447,6 +459,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 9,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 9,
           "left": "jp_wall_tile_gf_l",
           "mids": [
@@ -545,29 +568,30 @@
           "y": 6
         },
         {
-          "part": "m006_door_arcade_2x1",
+          "part": "m006_door_arcade_2x2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "m006_door_arcade_2x1",
+          "part": "m006_door_arcade_2x2",
           "x": 5,
           "y": 8
         },
         {
           "part": "jp_prop_vending_1x1",
           "x": 0,
-          "y": 8
+          "y": 9
         },
         {
           "part": "jp_prop_vending_1x1",
           "x": 8,
-          "y": 8
+          "y": 9
         }
       ],
-      "dualCells": 35,
+      "dualCells": 39,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m006_jp_zatsukyo_neon/assembled/m006_02_game_center_arcade.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m006_jp_zatsukyo_neon/assembled/m006_02_game_center_arcade.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m006_03_akiba_electronics",
@@ -580,12 +604,12 @@
       "style": "jp_neon_zatsukyo",
       "interior": "electronics_shop",
       "width": 8,
-      "height": 11,
+      "height": 12,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -596,8 +620,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m006_jp_zatsukyo_neon",
         "country:jp",
@@ -615,7 +637,9 @@
         "akihabara",
         "electronics",
         "multi-tenant",
-        "neon"
+        "neon",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -737,6 +761,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 8,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 8,
           "left": "jp_wall_tile_gf_l",
           "mids": [
@@ -959,24 +994,25 @@
           "y": 9
         },
         {
-          "part": "jp_door_konbini_2x1",
+          "part": "jp_door_konbini_2x2",
           "x": 3,
           "y": 10
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 1,
           "y": 10
         },
         {
           "part": "jp_prop_vending_1x1",
           "x": 6,
-          "y": 10
+          "y": 11
         }
       ],
-      "dualCells": 43,
+      "dualCells": 47,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m006_jp_zatsukyo_neon/assembled/m006_03_akiba_electronics.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m006_jp_zatsukyo_neon/assembled/m006_03_akiba_electronics.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m006_04_shibuya_boutique",
@@ -989,12 +1025,12 @@
       "style": "jp_shibuya_modern",
       "interior": "boutique",
       "width": 7,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -1005,8 +1041,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m006_jp_zatsukyo_neon",
         "country:jp",
@@ -1024,7 +1058,9 @@
         "shibuya",
         "fashion",
         "boutique",
-        "shopping"
+        "shopping",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1123,6 +1159,17 @@
           "x": 0,
           "y": 8,
           "w": 7,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 7,
           "left": "jp_wall_stucco_gf_l",
           "mids": [
             "jp_wall_stucco_gf_m"
@@ -1210,19 +1257,20 @@
           "y": 7
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 4,
           "y": 8
         }
       ],
-      "dualCells": 30,
+      "dualCells": 34,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m006_jp_zatsukyo_neon/assembled/m006_04_shibuya_boutique.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m006_jp_zatsukyo_neon/assembled/m006_04_shibuya_boutique.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m006_05_neon_izakaya_tower",
@@ -1235,12 +1283,12 @@
       "style": "jp_neon_zatsukyo",
       "interior": "izakaya",
       "width": 6,
-      "height": 11,
-      "tier": "medium",
+      "height": 12,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -1251,8 +1299,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:dining",
         "pack:m006_jp_zatsukyo_neon",
         "country:jp",
@@ -1271,7 +1317,9 @@
         "izakaya",
         "dining",
         "neon",
-        "kabukicho"
+        "kabukicho",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1394,6 +1442,17 @@
           "x": 0,
           "y": 10,
           "w": 6,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 6,
           "left": "jp_wall_machiya_gf_l",
           "mids": [
             "jp_wall_machiya_gf_m"
@@ -1511,19 +1570,20 @@
           "y": 8
         },
         {
-          "part": "jp_door_noren_2x1",
+          "part": "jp_door_noren_2x2",
           "x": 2,
           "y": 10
         },
         {
           "part": "jp_prop_vending_1x1",
           "x": 4,
-          "y": 10
+          "y": 11
         }
       ],
-      "dualCells": 31,
+      "dualCells": 33,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m006_jp_zatsukyo_neon/assembled/m006_05_neon_izakaya_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m006_jp_zatsukyo_neon/assembled/m006_05_neon_izakaya_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m006_06_hobby_figure_mall",
@@ -1536,12 +1596,12 @@
       "style": "jp_akiba_neon",
       "interior": "hobby_shop",
       "width": 8,
-      "height": 10,
+      "height": 11,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -1552,8 +1612,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m006_jp_zatsukyo_neon",
         "country:jp",
@@ -1571,7 +1629,9 @@
         "hobby",
         "figure",
         "akihabara",
-        "mall"
+        "mall",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1682,6 +1742,17 @@
           "x": 0,
           "y": 9,
           "w": 8,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 8,
           "left": "jp_wall_tile_gf_l",
           "mids": [
             "jp_wall_tile_gf_m"
@@ -1774,29 +1845,30 @@
           "y": 5
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "jp_door_konbini_2x1",
+          "part": "jp_door_konbini_2x2",
           "x": 3,
           "y": 9
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 5,
           "y": 9
         },
         {
           "part": "jp_prop_vending_1x1",
           "x": 7,
-          "y": 9
+          "y": 10
         }
       ],
-      "dualCells": 39,
+      "dualCells": 45,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m006_jp_zatsukyo_neon/assembled/m006_06_hobby_figure_mall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m006_jp_zatsukyo_neon/assembled/m006_06_hobby_figure_mall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m006_07_anime_goods_tower",
@@ -1809,12 +1881,12 @@
       "style": "jp_akiba_neon",
       "interior": "anime_shop",
       "width": 6,
-      "height": 13,
+      "height": 14,
       "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         }
@@ -1825,8 +1897,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m006_jp_zatsukyo_neon",
         "country:jp",
@@ -1845,7 +1915,9 @@
         "anime",
         "goods",
         "tower",
-        "akihabara"
+        "akihabara",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1991,6 +2063,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 12,
+          "w": 6,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
           "w": 6,
           "left": "jp_wall_tile_gf_l",
           "mids": [
@@ -2124,19 +2207,20 @@
           "y": 11
         },
         {
-          "part": "m006_door_arcade_2x1",
+          "part": "m006_door_arcade_2x2",
           "x": 2,
           "y": 12
         },
         {
           "part": "jp_prop_vending_1x1",
           "x": 4,
-          "y": 12
+          "y": 13
         }
       ],
-      "dualCells": 42,
+      "dualCells": 44,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m006_jp_zatsukyo_neon/assembled/m006_07_anime_goods_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m006_jp_zatsukyo_neon/assembled/m006_07_anime_goods_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m006_08_jazz_club_brick",
@@ -2149,12 +2233,12 @@
       "style": "jp_retro_brick",
       "interior": "jazz_club",
       "width": 7,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -2165,8 +2249,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:entertainment",
         "pack:m006_jp_zatsukyo_neon",
         "country:jp",
@@ -2185,7 +2267,9 @@
         "club",
         "brick",
         "bar",
-        "retro"
+        "retro",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2275,6 +2359,17 @@
           "x": 0,
           "y": 7,
           "w": 7,
+          "left": "jp_wall_brick_l",
+          "mids": [
+            "jp_wall_brick_mA"
+          ],
+          "right": "jp_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
           "left": "jp_wall_brick_gf_l",
           "mids": [
             "jp_wall_brick_gf_m"
@@ -2332,19 +2427,20 @@
           "y": 6
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 4,
           "y": 7
         }
       ],
-      "dualCells": 17,
+      "dualCells": 21,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m006_jp_zatsukyo_neon/assembled/m006_08_jazz_club_brick.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m006_jp_zatsukyo_neon/assembled/m006_08_jazz_club_brick.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m006_09_livehouse_venue",
@@ -2357,12 +2453,12 @@
       "style": "jp_livehouse",
       "interior": "livehouse",
       "width": 8,
-      "height": 8,
-      "tier": "medium",
+      "height": 9,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -2373,8 +2469,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:entertainment",
         "pack:m006_jp_zatsukyo_neon",
         "country:jp",
@@ -2392,7 +2486,9 @@
         "livehouse",
         "music",
         "venue",
-        "concert"
+        "concert",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2479,6 +2575,17 @@
           "x": 0,
           "y": 7,
           "w": 8,
+          "left": "jp_wall_brick_l",
+          "mids": [
+            "jp_wall_brick_mA"
+          ],
+          "right": "jp_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
           "left": "jp_wall_brick_gf_l",
           "mids": [
             "jp_wall_brick_gf_m"
@@ -2551,19 +2658,20 @@
           "y": 3
         },
         {
-          "part": "m006_door_arcade_2x1",
+          "part": "m006_door_arcade_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "jp_door_shutter_2x1",
+          "part": "jp_door_shutter_2x2",
           "x": 5,
           "y": 7
         }
       ],
-      "dualCells": 25,
+      "dualCells": 29,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m006_jp_zatsukyo_neon/assembled/m006_09_livehouse_venue.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m006_jp_zatsukyo_neon/assembled/m006_09_livehouse_venue.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m006_10_capsule_hotel_tower",
@@ -2576,12 +2684,12 @@
       "style": "jp_capsule_hotel",
       "interior": "hotel",
       "width": 6,
-      "height": 12,
+      "height": 13,
       "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -2592,8 +2700,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:hospitality",
         "pack:m006_jp_zatsukyo_neon",
         "country:jp",
@@ -2611,7 +2717,9 @@
         "capsule-hotel",
         "hotel",
         "lodging",
-        "tower"
+        "tower",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2745,6 +2853,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 11,
+          "w": 6,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
           "w": 6,
           "left": "jp_wall_tile_gf_l",
           "mids": [
@@ -2863,19 +2982,20 @@
           "y": 10
         },
         {
-          "part": "jp_door_konbini_2x1",
+          "part": "jp_door_konbini_2x2",
           "x": 2,
           "y": 11
         },
         {
           "part": "jp_prop_vending_1x1",
           "x": 4,
-          "y": 11
+          "y": 12
         }
       ],
-      "dualCells": 29,
+      "dualCells": 31,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m006_jp_zatsukyo_neon/assembled/m006_10_capsule_hotel_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m006_jp_zatsukyo_neon/assembled/m006_10_capsule_hotel_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m006_11_internet_cafe_bldg",
@@ -2888,12 +3008,12 @@
       "style": "jp_neon_zatsukyo",
       "interior": "internet_cafe",
       "width": 7,
-      "height": 10,
-      "tier": "medium",
+      "height": 11,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -2904,8 +3024,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:entertainment",
         "pack:m006_jp_zatsukyo_neon",
         "country:jp",
@@ -2922,7 +3040,9 @@
         "네온",
         "internet-cafe",
         "manga-cafe",
-        "24h"
+        "24h",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3032,6 +3152,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 7,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 7,
           "left": "jp_wall_tile_gf_l",
           "mids": [
@@ -3145,24 +3276,25 @@
           "y": 8
         },
         {
-          "part": "jp_door_konbini_2x1",
+          "part": "jp_door_konbini_2x2",
           "x": 2,
           "y": 9
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 4,
           "y": 9
         },
         {
           "part": "jp_prop_vending_1x1",
           "x": 1,
-          "y": 9
+          "y": 10
         }
       ],
-      "dualCells": 31,
+      "dualCells": 35,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m006_jp_zatsukyo_neon/assembled/m006_11_internet_cafe_bldg.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m006_jp_zatsukyo_neon/assembled/m006_11_internet_cafe_bldg.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m006_12_rooftop_beergarden",
@@ -3175,12 +3307,12 @@
       "style": "jp_rooftop_garden",
       "interior": "beer_garden",
       "width": 9,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -3191,8 +3323,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:dining",
         "pack:m006_jp_zatsukyo_neon",
         "country:jp",
@@ -3210,7 +3340,9 @@
         "beer-garden",
         "rooftop",
         "dining",
-        "terrace"
+        "terrace",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3296,6 +3428,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 9,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 9,
           "left": "jp_wall_tile_gf_l",
           "mids": [
@@ -3399,24 +3542,25 @@
           "y": 4
         },
         {
-          "part": "jp_door_noren_2x1",
+          "part": "jp_door_noren_2x2",
           "x": 3,
           "y": 8
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 6,
           "y": 8
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 1,
           "y": 8
         }
       ],
-      "dualCells": 34,
+      "dualCells": 40,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m006_jp_zatsukyo_neon/assembled/m006_12_rooftop_beergarden.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m006_jp_zatsukyo_neon/assembled/m006_12_rooftop_beergarden.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m006_13_bowling_billiards",
@@ -3429,18 +3573,18 @@
       "style": "jp_neon_arcade",
       "interior": "bowling_alley",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -3451,8 +3595,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:entertainment",
         "pack:m006_jp_zatsukyo_neon",
         "country:jp",
@@ -3470,7 +3612,9 @@
         "bowling",
         "billiards",
         "entertainment",
-        "arcade"
+        "arcade",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3556,6 +3700,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 10,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 10,
           "left": "jp_wall_tile_gf_l",
           "mids": [
@@ -3669,29 +3824,30 @@
           "y": 6
         },
         {
-          "part": "m006_door_arcade_2x1",
+          "part": "m006_door_arcade_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "jp_door_konbini_2x1",
+          "part": "jp_door_konbini_2x2",
           "x": 7,
           "y": 7
         },
         {
           "part": "jp_prop_vending_1x1",
           "x": 0,
-          "y": 7
+          "y": 8
         }
       ],
-      "dualCells": 39,
+      "dualCells": 45,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m006_jp_zatsukyo_neon/assembled/m006_13_bowling_billiards.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m006_jp_zatsukyo_neon/assembled/m006_13_bowling_billiards.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m006_14_corner_billboard_block",
@@ -3704,12 +3860,12 @@
       "style": "jp_shibuya_neon",
       "interior": "shop",
       "width": 8,
-      "height": 10,
+      "height": 11,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -3720,8 +3876,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m006_jp_zatsukyo_neon",
         "country:jp",
@@ -3740,7 +3894,9 @@
         "billboard",
         "corner",
         "shibuya",
-        "neon"
+        "neon",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3802,6 +3958,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 8,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 8,
           "left": "jp_wall_tile_gf_l",
           "mids": [
@@ -3965,24 +4132,25 @@
           "y": 7
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "jp_door_konbini_2x1",
+          "part": "jp_door_konbini_2x2",
           "x": 3,
           "y": 9
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 5,
           "y": 9
         }
       ],
-      "dualCells": 38,
+      "dualCells": 44,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m006_jp_zatsukyo_neon/assembled/m006_14_corner_billboard_block.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m006_jp_zatsukyo_neon/assembled/m006_14_corner_billboard_block.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m006_15_retro_movie_theater",
@@ -3995,12 +4163,12 @@
       "style": "jp_retro_cinema",
       "interior": "cinema",
       "width": 9,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -4011,8 +4179,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:entertainment",
         "pack:m006_jp_zatsukyo_neon",
         "country:jp",
@@ -4030,7 +4196,9 @@
         "cinema",
         "movie-theater",
         "retro",
-        "marquee"
+        "marquee",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4116,6 +4284,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 9,
+          "left": "jp_wall_brick_l",
+          "mids": [
+            "jp_wall_brick_mA"
+          ],
+          "right": "jp_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 9,
           "left": "jp_wall_brick_gf_l",
           "mids": [
@@ -4194,24 +4373,25 @@
           "y": 6
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "m006_door_arcade_2x1",
+          "part": "m006_door_arcade_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 6,
           "y": 7
         }
       ],
-      "dualCells": 30,
+      "dualCells": 36,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m006_jp_zatsukyo_neon/assembled/m006_15_retro_movie_theater.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m006_jp_zatsukyo_neon/assembled/m006_15_retro_movie_theater.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m006_16_comedy_club_bldg",
@@ -4224,12 +4404,12 @@
       "style": "jp_yose_neon",
       "interior": "theater",
       "width": 7,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -4240,8 +4420,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:entertainment",
         "pack:m006_jp_zatsukyo_neon",
         "country:jp",
@@ -4259,7 +4437,9 @@
         "comedy-club",
         "theater",
         "yose",
-        "entertainment"
+        "entertainment",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4357,6 +4537,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 7,
+          "left": "jp_wall_brick_l",
+          "mids": [
+            "jp_wall_brick_mA"
+          ],
+          "right": "jp_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 7,
           "left": "jp_wall_brick_gf_l",
           "mids": [
@@ -4440,19 +4631,20 @@
           "y": 7
         },
         {
-          "part": "jp_door_noren_2x1",
+          "part": "jp_door_noren_2x2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 4,
           "y": 8
         }
       ],
-      "dualCells": 26,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m006_jp_zatsukyo_neon/assembled/m006_16_comedy_club_bldg.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m006_jp_zatsukyo_neon/assembled/m006_16_comedy_club_bldg.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m006_17_latenight_dining_tower",
@@ -4465,18 +4657,18 @@
       "style": "jp_neon_zatsukyo",
       "interior": "restaurant",
       "width": 7,
-      "height": 12,
+      "height": 13,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 4,
-          "y": 11,
+          "y": 12,
           "w": 1,
           "h": 1
         }
@@ -4487,8 +4679,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:dining",
         "pack:m006_jp_zatsukyo_neon",
         "country:jp",
@@ -4507,7 +4697,9 @@
         "dining",
         "late-night",
         "tower",
-        "neon"
+        "neon",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4641,6 +4833,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 11,
+          "w": 7,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
           "w": 7,
           "left": "jp_wall_machiya_gf_l",
           "mids": [
@@ -4789,24 +4992,25 @@
           "y": 8
         },
         {
-          "part": "jp_door_noren_2x1",
+          "part": "jp_door_noren_2x2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "jp_door_sliding_1x1",
+          "part": "jp_door_sliding_1x2",
           "x": 4,
           "y": 11
         },
         {
           "part": "jp_prop_vending_1x1",
           "x": 5,
-          "y": 11
+          "y": 12
         }
       ],
-      "dualCells": 40,
+      "dualCells": 43,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m006_jp_zatsukyo_neon/assembled/m006_17_latenight_dining_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m006_jp_zatsukyo_neon/assembled/m006_17_latenight_dining_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m006_18_youth_fashion_complex",
@@ -4819,18 +5023,18 @@
       "style": "jp_shibuya_modern",
       "interior": "fashion_mall",
       "width": 10,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -4841,8 +5045,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m006_jp_zatsukyo_neon",
         "country:jp",
@@ -4861,7 +5063,9 @@
         "fashion-complex",
         "shibuya",
         "harajuku",
-        "mall"
+        "mall",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4923,6 +5127,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 10,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -5118,24 +5333,25 @@
           "y": 9
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 3,
           "y": 10
         },
         {
-          "part": "jp_door_konbini_2x1",
+          "part": "jp_door_konbini_2x2",
           "x": 6,
           "y": 10
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 1,
           "y": 10
         }
       ],
-      "dualCells": 43,
+      "dualCells": 49,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m006_jp_zatsukyo_neon/assembled/m006_18_youth_fashion_complex.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m006_jp_zatsukyo_neon/assembled/m006_18_youth_fashion_complex.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m006_19_bowling_plaza_bldg",
@@ -5148,18 +5364,18 @@
       "style": "jp_neon_plaza",
       "interior": "bowling_plaza",
       "width": 11,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -5170,8 +5386,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:entertainment",
         "pack:m006_jp_zatsukyo_neon",
         "country:jp",
@@ -5189,7 +5403,9 @@
         "bowling-plaza",
         "entertainment",
         "arcade",
-        "shinjuku"
+        "shinjuku",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5275,6 +5491,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 11,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 11,
           "left": "jp_wall_tile_gf_l",
           "mids": [
@@ -5398,34 +5625,35 @@
           "y": 3
         },
         {
-          "part": "m006_door_arcade_2x1",
+          "part": "m006_door_arcade_2x2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 7,
           "y": 8
         },
         {
           "part": "jp_prop_vending_1x1",
           "x": 0,
-          "y": 8
+          "y": 9
         },
         {
           "part": "jp_prop_vending_1x1",
           "x": 10,
-          "y": 8
+          "y": 9
         }
       ],
-      "dualCells": 47,
+      "dualCells": 53,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m006_jp_zatsukyo_neon/assembled/m006_19_bowling_plaza_bldg.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m006_jp_zatsukyo_neon/assembled/m006_19_bowling_plaza_bldg.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m006_20_shinjuku_flagship_tower",
@@ -5438,18 +5666,18 @@
       "style": "jp_shinjuku_flagship",
       "interior": "entertainment_tower",
       "width": 11,
-      "height": 13,
-      "tier": "medium",
+      "height": 14,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         }
@@ -5460,8 +5688,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:landmark",
         "pack:m006_jp_zatsukyo_neon",
         "country:jp",
@@ -5481,7 +5707,9 @@
         "kabukicho",
         "flagship",
         "landmark",
-        "neon"
+        "neon",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -5555,6 +5783,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 12,
+          "w": 11,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
           "w": 11,
           "left": "jp_wall_tile_gf_l",
           "mids": [
@@ -5837,34 +6076,35 @@
           "y": 11
         },
         {
-          "part": "m006_door_arcade_2x1",
+          "part": "m006_door_arcade_2x2",
           "x": 2,
           "y": 12
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 5,
           "y": 12
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 7,
           "y": 12
         },
         {
           "part": "jp_prop_vending_1x1",
           "x": 0,
-          "y": 12
+          "y": 13
         },
         {
           "part": "jp_prop_vending_1x1",
           "x": 10,
-          "y": 12
+          "y": 13
         }
       ],
-      "dualCells": 61,
+      "dualCells": 67,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m006_jp_zatsukyo_neon/assembled/m006_20_shinjuku_flagship_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m006_jp_zatsukyo_neon/assembled/m006_20_shinjuku_flagship_tower.png",
+      "tallGroundFloor": true
     }
   ]
 }

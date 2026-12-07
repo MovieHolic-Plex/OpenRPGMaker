@@ -4,7 +4,7 @@
   "region": "cn",
   "title": "중국 사찰·정원·전통 문화관 20종",
   "count": 20,
-  "uniqueTilesInPack": 147,
+  "uniqueTilesInPack": 168,
   "buildings": [
     {
       "id": "m028_urban_buddhist_hall",
@@ -17,12 +17,12 @@
       "style": "cn",
       "interior": "temple",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -33,8 +33,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:culture",
         "pack:m028_cn_temple_garden",
         "country:cn",
@@ -52,7 +50,9 @@
         "buddhist-temple",
         "mahavira",
         "gold-roof",
-        "heritage"
+        "heritage",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -117,6 +117,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 12,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 12,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
@@ -233,34 +244,35 @@
           "y": 6
         },
         {
-          "part": "m028_door_temple_gate_2x1",
+          "part": "m028_door_temple_gate_2x2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "cn_win_lattice",
+          "part": "cn_win_lattice_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "cn_win_lattice",
+          "part": "cn_win_lattice_gf2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "cn_win_lattice",
+          "part": "cn_win_lattice_gf2",
           "x": 8,
           "y": 7
         },
         {
-          "part": "cn_win_lattice",
+          "part": "cn_win_lattice_gf2",
           "x": 10,
           "y": 7
         }
       ],
-      "dualCells": 20,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_urban_buddhist_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_urban_buddhist_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m028_taoist_temple_pavilion",
@@ -273,12 +285,12 @@
       "style": "cn",
       "interior": "temple",
       "width": 10,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -289,8 +301,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:culture",
         "pack:m028_cn_temple_garden",
         "country:cn",
@@ -308,7 +318,9 @@
         "taoist-temple",
         "daoism",
         "teal-roof",
-        "pavilion"
+        "pavilion",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -373,6 +385,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 10,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 10,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
@@ -487,24 +510,25 @@
           "y": 7
         },
         {
-          "part": "m028_door_temple_gate_2x1",
+          "part": "m028_door_temple_gate_2x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "m028_win_moon_lattice_1x1",
+          "part": "m028_win_moon_lattice_1x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "m028_win_moon_lattice_1x1",
+          "part": "m028_win_moon_lattice_1x1_gf2",
           "x": 8,
           "y": 8
         }
       ],
-      "dualCells": 20,
+      "dualCells": 24,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_taoist_temple_pavilion.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_taoist_temple_pavilion.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m028_confucius_academy_hall",
@@ -517,12 +541,12 @@
       "style": "cn",
       "interior": "academy",
       "width": 12,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -533,8 +557,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:culture",
         "pack:m028_cn_temple_garden",
         "country:cn",
@@ -552,7 +574,9 @@
         "confucius",
         "academy",
         "wenmiao",
-        "heritage"
+        "heritage",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -605,6 +629,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 12,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 12,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
@@ -731,34 +766,35 @@
           "y": 7
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 7,
           "y": 8
         },
         {
-          "part": "cn_door_crimson_2x1",
+          "part": "cn_door_crimson_2x2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "cn_win_arched",
+          "part": "cn_win_arched_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "cn_win_arched",
+          "part": "cn_win_arched_gf2",
           "x": 10,
           "y": 8
         }
       ],
-      "dualCells": 20,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_confucius_academy_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_confucius_academy_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m028_suzhou_garden_teahouse",
@@ -771,12 +807,12 @@
       "style": "cn",
       "interior": "teahouse",
       "width": 9,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -787,8 +823,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:food",
         "pack:m028_cn_temple_garden",
         "country:cn",
@@ -806,7 +840,9 @@
         "suzhou",
         "garden-teahouse",
         "jiangnan",
-        "moon-gate"
+        "moon-gate",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -859,6 +895,17 @@
           "macro": "wall_span",
           "x": 5,
           "y": 6,
+          "w": 4,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
           "w": 4,
           "left": "cn_wall_tonglau_gf_l",
           "mids": [
@@ -941,6 +988,17 @@
           "x": 0,
           "y": 6,
           "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -973,19 +1031,20 @@
           "y": 5
         },
         {
-          "part": "m028_door_moon_gate_2x1",
+          "part": "m028_door_moon_gate_2x2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "m028_win_moon_lattice_1x1",
+          "part": "m028_win_moon_lattice_1x1_gf2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 11,
+      "dualCells": 14,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_suzhou_garden_teahouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_suzhou_garden_teahouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m028_octagonal_tiered_pavilion",
@@ -998,12 +1057,12 @@
       "style": "cn",
       "interior": "pavilion",
       "width": 8,
-      "height": 10,
+      "height": 11,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -1014,8 +1073,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:culture",
         "pack:m028_cn_temple_garden",
         "country:cn",
@@ -1033,7 +1090,9 @@
         "octagonal",
         "hexagonal",
         "tiered-pavilion",
-        "garden"
+        "garden",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1074,6 +1133,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 8,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 8,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
@@ -1221,24 +1291,25 @@
           "y": 8
         },
         {
-          "part": "m028_door_temple_gate_2x1",
+          "part": "m028_door_temple_gate_2x2",
           "x": 3,
           "y": 9
         },
         {
-          "part": "cn_win_lattice",
+          "part": "cn_win_lattice_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "cn_win_lattice",
+          "part": "cn_win_lattice_gf2",
           "x": 6,
           "y": 9
         }
       ],
-      "dualCells": 22,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_octagonal_tiered_pavilion.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_octagonal_tiered_pavilion.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m028_crimson_incense_gatehouse",
@@ -1251,12 +1322,12 @@
       "style": "cn",
       "interior": "gatehouse",
       "width": 10,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1267,8 +1338,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:culture",
         "pack:m028_cn_temple_garden",
         "country:cn",
@@ -1286,7 +1355,9 @@
         "gatehouse",
         "incense",
         "courtyard-gate",
-        "temple"
+        "temple",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1369,6 +1440,17 @@
           "x": 0,
           "y": 6,
           "w": 10,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
             "cn_wall_hutong_gf_m"
@@ -1401,24 +1483,25 @@
           "y": 5
         },
         {
-          "part": "m028_door_temple_gate_2x1",
+          "part": "m028_door_temple_gate_2x2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "m028_win_moon_lattice_1x1",
+          "part": "m028_win_moon_lattice_1x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "m028_win_moon_lattice_1x1",
+          "part": "m028_win_moon_lattice_1x1_gf2",
           "x": 8,
           "y": 6
         }
       ],
-      "dualCells": 12,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_crimson_incense_gatehouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_crimson_incense_gatehouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m028_opera_stage_hall",
@@ -1431,18 +1514,18 @@
       "style": "cn",
       "interior": "theater",
       "width": 11,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -1453,8 +1536,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:culture",
         "pack:m028_cn_temple_garden",
         "country:cn",
@@ -1472,7 +1553,9 @@
         "opera-stage",
         "theater",
         "xilou",
-        "cultural"
+        "cultural",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1567,6 +1650,17 @@
           "x": 0,
           "y": 7,
           "w": 11,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 11,
           "left": "cn_wall_tonglau_gf_l",
           "mids": [
             "cn_wall_tonglau_gf_m"
@@ -1624,24 +1718,25 @@
           "y": 6
         },
         {
-          "part": "cn_door_crimson_2x1",
+          "part": "cn_door_crimson_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "cn_door_crimson_2x1",
+          "part": "cn_door_crimson_2x2",
           "x": 7,
           "y": 7
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 5,
           "y": 7
         }
       ],
-      "dualCells": 21,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_opera_stage_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_opera_stage_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m028_calligraphy_painting_museum",
@@ -1654,12 +1749,12 @@
       "style": "cn",
       "interior": "museum",
       "width": 11,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -1670,8 +1765,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:culture",
         "pack:m028_cn_temple_garden",
         "country:cn",
@@ -1689,7 +1782,9 @@
         "calligraphy",
         "painting",
         "museum",
-        "gallery"
+        "gallery",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1754,6 +1849,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 11,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 11,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -1862,24 +1968,25 @@
           "y": 6
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 8,
           "y": 7
         }
       ],
-      "dualCells": 13,
+      "dualCells": 19,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_calligraphy_painting_museum.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_calligraphy_painting_museum.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m028_traditional_pharmacy_hall",
@@ -1892,12 +1999,12 @@
       "style": "cn",
       "interior": "pharmacy",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1908,8 +2015,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m028_cn_temple_garden",
         "country:cn",
@@ -1927,7 +2032,9 @@
         "pharmacy",
         "tcm",
         "herbal",
-        "heritage-shop"
+        "heritage-shop",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2010,6 +2117,17 @@
           "x": 0,
           "y": 6,
           "w": 8,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
             "cn_wall_hutong_gf_m"
@@ -2047,19 +2165,20 @@
           "y": 5
         },
         {
-          "part": "cn_door_crimson_2x1",
+          "part": "cn_door_crimson_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 4,
           "y": 6
         }
       ],
-      "dualCells": 13,
+      "dualCells": 17,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_traditional_pharmacy_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_traditional_pharmacy_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m028_lantern_street_heritage_shop",
@@ -2072,12 +2191,12 @@
       "style": "cn",
       "interior": "shop",
       "width": 6,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2088,8 +2207,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m028_cn_temple_garden",
         "country:cn",
@@ -2105,7 +2222,9 @@
         "고거리",
         "lantern-street",
         "heritage-shop",
-        "souvenir"
+        "souvenir",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2183,6 +2302,17 @@
           "x": 0,
           "y": 6,
           "w": 6,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
           "left": "cn_wall_shikumen_gf_l",
           "mids": [
             "cn_wall_shikumen_gf_m"
@@ -2215,19 +2345,20 @@
           "y": 5
         },
         {
-          "part": "cn_door_shop_2x1",
+          "part": "cn_door_shop_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "m028_win_moon_lattice_1x1",
+          "part": "m028_win_moon_lattice_1x1_gf2",
           "x": 4,
           "y": 6
         }
       ],
-      "dualCells": 11,
+      "dualCells": 14,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_lantern_street_heritage_shop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_lantern_street_heritage_shop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m028_riverside_scenic_tower",
@@ -2240,12 +2371,12 @@
       "style": "cn",
       "interior": "tower",
       "width": 8,
-      "height": 12,
+      "height": 13,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -2256,8 +2387,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:culture",
         "pack:m028_cn_temple_garden",
         "country:cn",
@@ -2275,7 +2404,9 @@
         "riverside-tower",
         "scenic-tower",
         "pagoda",
-        "landmark"
+        "landmark",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2328,6 +2459,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 11,
+          "w": 8,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
           "w": 8,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
@@ -2480,24 +2622,25 @@
           "y": 10
         },
         {
-          "part": "m028_door_temple_gate_2x1",
+          "part": "m028_door_temple_gate_2x2",
           "x": 3,
           "y": 11
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 6,
           "y": 11
         }
       ],
-      "dualCells": 14,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_riverside_scenic_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_riverside_scenic_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m028_lotus_garden_veranda_hall",
@@ -2510,12 +2653,12 @@
       "style": "cn",
       "interior": "pavilion",
       "width": 11,
-      "height": 7,
+      "height": 8,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2526,8 +2669,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:culture",
         "pack:m028_cn_temple_garden",
         "country:cn",
@@ -2545,7 +2686,9 @@
         "lotus-garden",
         "veranda",
         "shuixie",
-        "pavilion"
+        "pavilion",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2611,6 +2754,17 @@
           "x": 0,
           "y": 6,
           "w": 11,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 11,
           "left": "cn_wall_tonglau_gf_l",
           "mids": [
             "cn_wall_tonglau_gf_m"
@@ -2675,24 +2829,25 @@
           "y": 5
         },
         {
-          "part": "m028_door_moon_gate_2x1",
+          "part": "m028_door_moon_gate_2x2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "cn_win_lattice",
+          "part": "cn_win_lattice_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "cn_win_lattice",
+          "part": "cn_win_lattice_gf2",
           "x": 8,
           "y": 6
         }
       ],
-      "dualCells": 14,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_lotus_garden_veranda_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_lotus_garden_veranda_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m028_bamboo_court_cultural_center",
@@ -2705,18 +2860,18 @@
       "style": "cn",
       "interior": "civic",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -2727,8 +2882,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m028_cn_temple_garden",
         "country:cn",
@@ -2745,7 +2898,9 @@
         "옥상정원",
         "bamboo-court",
         "cultural-center",
-        "rooftop-garden"
+        "rooftop-garden",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2835,6 +2990,17 @@
           "x": 0,
           "y": 7,
           "w": 10,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
             "cn_wall_hutong_gf_m"
@@ -2887,24 +3053,25 @@
           "y": 6
         },
         {
-          "part": "m028_door_moon_gate_2x1",
+          "part": "m028_door_moon_gate_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "cn_win_lattice",
+          "part": "cn_win_lattice_gf2",
           "x": 8,
           "y": 7
         }
       ],
-      "dualCells": 23,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_bamboo_court_cultural_center.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_bamboo_court_cultural_center.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m028_bell_drum_heritage_tower",
@@ -2917,12 +3084,12 @@
       "style": "cn",
       "interior": "tower",
       "width": 9,
-      "height": 11,
+      "height": 12,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -2933,8 +3100,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:culture",
         "pack:m028_cn_temple_garden",
         "country:cn",
@@ -2952,7 +3117,9 @@
         "bell-tower",
         "drum-tower",
         "zhonggulou",
-        "heritage"
+        "heritage",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3017,6 +3184,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 9,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 9,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
@@ -3140,24 +3318,25 @@
           "y": 9
         },
         {
-          "part": "cn_door_shikumen_2x1",
+          "part": "cn_door_shikumen_2x2",
           "x": 3,
           "y": 10
         },
         {
-          "part": "cn_win_arched",
+          "part": "cn_win_arched_gf2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "cn_win_arched",
+          "part": "cn_win_arched_gf2",
           "x": 7,
           "y": 10
         }
       ],
-      "dualCells": 17,
+      "dualCells": 21,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_bell_drum_heritage_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_bell_drum_heritage_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m028_tea_ceremony_hall",
@@ -3170,12 +3349,12 @@
       "style": "cn",
       "interior": "teahouse",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3186,8 +3365,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:culture",
         "pack:m028_cn_temple_garden",
         "country:cn",
@@ -3204,7 +3381,9 @@
         "tea-ceremony",
         "tea-hall",
         "chadao",
-        "cultural"
+        "cultural",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3282,6 +3461,17 @@
           "x": 0,
           "y": 6,
           "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -3314,24 +3504,25 @@
           "y": 5
         },
         {
-          "part": "m028_door_moon_gate_2x1",
+          "part": "m028_door_moon_gate_2x2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "cn_win_lattice",
+          "part": "cn_win_lattice_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "cn_win_lattice",
+          "part": "cn_win_lattice_gf2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 12,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_tea_ceremony_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_tea_ceremony_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m028_ancestral_clan_hall",
@@ -3344,12 +3535,12 @@
       "style": "cn",
       "interior": "temple",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -3360,8 +3551,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:culture",
         "pack:m028_cn_temple_garden",
         "country:cn",
@@ -3378,7 +3567,9 @@
         "ancestral-hall",
         "clan-hall",
         "zongci",
-        "heritage"
+        "heritage",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3443,6 +3634,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 10,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 10,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
@@ -3525,34 +3727,35 @@
           "y": 6
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 6,
           "y": 7
         },
         {
-          "part": "cn_door_crimson_2x1",
+          "part": "cn_door_crimson_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "m028_win_moon_lattice_1x1",
+          "part": "m028_win_moon_lattice_1x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "m028_win_moon_lattice_1x1",
+          "part": "m028_win_moon_lattice_1x1_gf2",
           "x": 8,
           "y": 7
         }
       ],
-      "dualCells": 16,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_ancestral_clan_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_ancestral_clan_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m028_jade_lacquerware_gallery",
@@ -3565,12 +3768,12 @@
       "style": "cn",
       "interior": "gallery",
       "width": 9,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -3581,8 +3784,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:culture",
         "pack:m028_cn_temple_garden",
         "country:cn",
@@ -3600,7 +3801,9 @@
         "jade",
         "lacquerware",
         "gallery",
-        "craft"
+        "craft",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3690,6 +3893,17 @@
           "x": 0,
           "y": 7,
           "w": 9,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
           "left": "cn_wall_shikumen_gf_l",
           "mids": [
             "cn_wall_shikumen_gf_m"
@@ -3737,19 +3951,20 @@
           "y": 6
         },
         {
-          "part": "cn_door_shop_2x1",
+          "part": "cn_door_shop_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 5,
           "y": 7
         }
       ],
-      "dualCells": 15,
+      "dualCells": 19,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_jade_lacquerware_gallery.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_jade_lacquerware_gallery.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m028_folk_art_workshop_hall",
@@ -3762,12 +3977,12 @@
       "style": "cn",
       "interior": "workshop",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -3778,8 +3993,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:culture",
         "pack:m028_cn_temple_garden",
         "country:cn",
@@ -3796,7 +4009,9 @@
         "folk-art",
         "workshop",
         "artisan",
-        "heritage"
+        "heritage",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3862,6 +4077,17 @@
           "x": 0,
           "y": 5,
           "w": 8,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
           "left": "cn_wall_shikumen_gf_l",
           "mids": [
             "cn_wall_shikumen_gf_m"
@@ -3894,19 +4120,20 @@
           "y": 4
         },
         {
-          "part": "cn_door_shikumen_2x1",
+          "part": "cn_door_shikumen_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 4,
           "y": 5
         }
       ],
-      "dualCells": 11,
+      "dualCells": 15,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_folk_art_workshop_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_folk_art_workshop_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m028_stone_plinth_heritage_gate",
@@ -3919,12 +4146,12 @@
       "style": "cn",
       "interior": "gatehouse",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -3935,8 +4162,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:culture",
         "pack:m028_cn_temple_garden",
         "country:cn",
@@ -3954,7 +4179,9 @@
         "heritage-gate",
         "city-gate",
         "stone-plinth",
-        "landmark"
+        "landmark",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4004,6 +4231,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 10,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 10,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -4093,34 +4331,35 @@
           "y": 6
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 6,
           "y": 7
         },
         {
-          "part": "cn_door_shikumen_2x1",
+          "part": "cn_door_shikumen_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "cn_win_arched",
+          "part": "cn_win_arched_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "cn_win_arched",
+          "part": "cn_win_arched_gf2",
           "x": 8,
           "y": 7
         }
       ],
-      "dualCells": 16,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_stone_plinth_heritage_gate.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_stone_plinth_heritage_gate.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m028_grand_chinese_garden_complex",
@@ -4133,18 +4372,18 @@
       "style": "cn",
       "interior": "garden_complex",
       "width": 14,
-      "height": 12,
+      "height": 13,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -4155,8 +4394,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:culture",
         "pack:m028_cn_temple_garden",
         "country:cn",
@@ -4174,7 +4411,9 @@
         "grand-garden",
         "yu-garden",
         "palace-garden",
-        "landmark"
+        "landmark",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4236,6 +4475,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 11,
+          "w": 14,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
           "w": 14,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
@@ -4453,49 +4703,50 @@
           "y": 10
         },
         {
-          "part": "m028_door_temple_gate_2x1",
+          "part": "m028_door_temple_gate_2x2",
           "x": 4,
           "y": 11
         },
         {
-          "part": "m028_door_moon_gate_2x1",
+          "part": "m028_door_moon_gate_2x2",
           "x": 8,
           "y": 11
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 6,
           "y": 11
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 7,
           "y": 11
         },
         {
-          "part": "m028_win_moon_lattice_1x1",
+          "part": "m028_win_moon_lattice_1x1_gf2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "m028_win_moon_lattice_1x1",
+          "part": "m028_win_moon_lattice_1x1_gf2",
           "x": 2,
           "y": 11
         },
         {
-          "part": "m028_win_moon_lattice_1x1",
+          "part": "m028_win_moon_lattice_1x1_gf2",
           "x": 11,
           "y": 11
         },
         {
-          "part": "m028_win_moon_lattice_1x1",
+          "part": "m028_win_moon_lattice_1x1_gf2",
           "x": 12,
           "y": 11
         }
       ],
-      "dualCells": 44,
+      "dualCells": 54,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_grand_chinese_garden_complex.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_grand_chinese_garden_complex.png",
+      "tallGroundFloor": true
     }
   ]
 }

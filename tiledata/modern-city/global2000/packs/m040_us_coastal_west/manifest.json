@@ -4,7 +4,7 @@
   "region": "us",
   "title": "미국 서부·마이애미·지역 건축 20종",
   "count": 20,
-  "uniqueTilesInPack": 209,
+  "uniqueTilesInPack": 241,
   "buildings": [
     {
       "id": "m040_sf_victorian_house",
@@ -17,12 +17,12 @@
       "style": "us-victorian",
       "interior": "house",
       "width": 6,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -33,8 +33,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m040_us_coastal_west",
         "country:us",
@@ -50,7 +48,9 @@
         "west-coast",
         "샌프란시스코",
         "빅토리안",
-        "주택"
+        "주택",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -133,6 +133,17 @@
           "x": 0,
           "y": 6,
           "w": 6,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
           "left": "us_wall_suburb_blue_gf_l",
           "mids": [
             "us_wall_suburb_blue_gf_m"
@@ -170,19 +181,20 @@
           "y": 5
         },
         {
-          "part": "us_door_stoop_2x1",
+          "part": "us_door_stoop_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "m040_win_sf_bay_2x1",
+          "part": "m040_win_sf_bay_2x1_gf2",
           "x": 3,
           "y": 6
         }
       ],
-      "dualCells": 13,
+      "dualCells": 17,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_sf_victorian_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_sf_victorian_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m040_sf_painted_ladies",
@@ -195,18 +207,18 @@
       "style": "us-victorian",
       "interior": "apartment",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -217,8 +229,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m040_us_coastal_west",
         "country:us",
@@ -234,7 +244,9 @@
         "victorian",
         "샌프란시스코",
         "연립주택",
-        "빅토리안"
+        "빅토리안",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -328,6 +340,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 5,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 5,
           "left": "us_wall_suburb_blue_gf_l",
           "mids": [
@@ -415,6 +438,17 @@
           "x": 5,
           "y": 7,
           "w": 5,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 5,
           "left": "us_wall_clapboard_gf_l",
           "mids": [
             "us_wall_clapboard_gf_m"
@@ -447,12 +481,12 @@
           "y": 5
         },
         {
-          "part": "us_door_stoop_2x1",
+          "part": "us_door_stoop_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "us_win_sash_lit",
+          "part": "us_win_sash_lit_gf2",
           "x": 3,
           "y": 7
         },
@@ -477,19 +511,20 @@
           "y": 5
         },
         {
-          "part": "us_door_stoop_2x1",
+          "part": "us_door_stoop_2x2",
           "x": 6,
           "y": 7
         },
         {
-          "part": "us_win_sash_lit",
+          "part": "us_win_sash_lit_gf2",
           "x": 8,
           "y": 7
         }
       ],
-      "dualCells": 22,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_sf_painted_ladies.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_sf_painted_ladies.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m040_miami_artdeco_hotel",
@@ -502,12 +537,12 @@
       "style": "us-miami-deco",
       "interior": "hotel",
       "width": 10,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -518,8 +553,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m040_us_coastal_west",
         "country:us",
@@ -536,7 +569,9 @@
         "pastel",
         "마이애미",
         "아르데코",
-        "호텔"
+        "호텔",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -640,6 +675,17 @@
           "x": 2,
           "y": 8,
           "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 9,
+          "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -718,6 +764,17 @@
           "x": 0,
           "y": 8,
           "w": 2,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 2,
           "left": "us_wall_artdeco_gf_l",
           "mids": [
             "us_wall_artdeco_gf_m"
@@ -796,6 +853,17 @@
           "x": 8,
           "y": 8,
           "w": 2,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 9,
+          "w": 2,
           "left": "us_wall_artdeco_gf_l",
           "mids": [
             "us_wall_artdeco_gf_m"
@@ -905,32 +973,33 @@
         {
           "part": "m040_prop_palm_terrace_1x2",
           "x": 0,
-          "y": 7
+          "y": 8
         },
         {
           "part": "m040_prop_palm_terrace_1x2",
           "x": 9,
-          "y": 7
+          "y": 8
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "us_door_lobby_2x1",
+          "part": "us_door_lobby_2x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 6,
           "y": 8
         }
       ],
-      "dualCells": 38,
+      "dualCells": 44,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_miami_artdeco_hotel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_miami_artdeco_hotel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m040_miami_neon_cafe",
@@ -943,12 +1012,12 @@
       "style": "us-miami-deco",
       "interior": "cafe",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -959,8 +1028,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m040_us_coastal_west",
         "country:us",
@@ -977,7 +1044,9 @@
         "art-deco",
         "마이애미",
         "네온",
-        "카페"
+        "카페",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1050,6 +1119,17 @@
           "x": 0,
           "y": 5,
           "w": 8,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
           "left": "us_wall_artdeco_gf_l",
           "mids": [
             "us_wall_artdeco_gf_m"
@@ -1104,32 +1184,33 @@
         {
           "part": "m040_prop_palm_terrace_1x2",
           "x": 0,
-          "y": 4
+          "y": 5
         },
         {
           "part": "m040_prop_palm_terrace_1x2",
           "x": 7,
-          "y": 4
+          "y": 5
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "us_door_diner_2x1",
+          "part": "us_door_diner_2x2",
           "x": 3,
           "y": 5
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 5,
           "y": 5
         }
       ],
-      "dualCells": 25,
+      "dualCells": 31,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_miami_neon_cafe.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_miami_neon_cafe.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m040_nola_french_quarter",
@@ -1142,12 +1223,12 @@
       "style": "us-new-orleans",
       "interior": "apartment",
       "width": 8,
-      "height": 8,
-      "tier": "medium",
+      "height": 9,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -1158,8 +1239,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m040_us_coastal_west",
         "country:us",
@@ -1175,7 +1254,9 @@
         "wrought-iron",
         "뉴올리언스",
         "프렌치쿼터",
-        "발코니"
+        "발코니",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1275,6 +1356,17 @@
           "x": 0,
           "y": 7,
           "w": 8,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
             "us_wall_brownstone_gf_m"
@@ -1362,24 +1454,25 @@
           "y": 6
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "us_door_stoop_2x1",
+          "part": "us_door_stoop_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 5,
           "y": 7
         }
       ],
-      "dualCells": 32,
+      "dualCells": 38,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_nola_french_quarter.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_nola_french_quarter.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m040_nola_jazz_hall",
@@ -1392,12 +1485,12 @@
       "style": "us-new-orleans",
       "interior": "tavern",
       "width": 9,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -1408,8 +1501,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m040_us_coastal_west",
         "country:us",
@@ -1426,7 +1517,9 @@
         "bourbon-street",
         "뉴올리언스",
         "재즈홀",
-        "공연장"
+        "공연장",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1523,6 +1616,17 @@
           "x": 0,
           "y": 7,
           "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
             "us_wall_brownstone_gf_m"
@@ -1589,6 +1693,17 @@
           "x": 7,
           "y": 7,
           "w": 2,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 8,
+          "w": 2,
           "left": "us_wall_artdeco_gf_l",
           "mids": [
             "us_wall_artdeco_gf_m"
@@ -1651,24 +1766,25 @@
           "y": 6
         },
         {
-          "part": "us_door_lobby_2x1",
+          "part": "us_door_lobby_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "us_win_sash_lit",
+          "part": "us_win_sash_lit_gf2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 24,
+      "dualCells": 29,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_nola_jazz_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_nola_jazz_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m040_seattle_coffee_roaster",
@@ -1681,12 +1797,12 @@
       "style": "us-pacific-nw",
       "interior": "cafe",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1697,8 +1813,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m040_us_coastal_west",
         "country:us",
@@ -1715,7 +1829,9 @@
         "cafe",
         "시애틀",
         "커피",
-        "로스터리"
+        "로스터리",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1798,6 +1914,17 @@
           "x": 0,
           "y": 6,
           "w": 6,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
             "us_wall_brownstone_gf_m"
@@ -1869,6 +1996,17 @@
           "x": 6,
           "y": 6,
           "w": 2,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 2,
           "left": "us_wall_glass_gf_l",
           "mids": [
             "us_wall_glass_gf_m"
@@ -1921,24 +2059,25 @@
           "y": 5
         },
         {
-          "part": "us_door_lobby_2x1",
+          "part": "us_door_lobby_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "us_win_sash_lit",
+          "part": "us_win_sash_lit_gf2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 19,
+      "dualCells": 24,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_seattle_coffee_roaster.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_seattle_coffee_roaster.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m040_portland_food_hall",
@@ -1951,18 +2090,18 @@
       "style": "us-pacific-nw",
       "interior": "market",
       "width": 11,
-      "height": 7,
-      "tier": "small",
+      "height": 8,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1973,8 +2112,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m040_us_coastal_west",
         "country:us",
@@ -1991,7 +2128,9 @@
         "warehouse",
         "포틀랜드",
         "푸드홀",
-        "마켓"
+        "마켓",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2086,6 +2225,17 @@
           "x": 0,
           "y": 6,
           "w": 11,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 11,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
             "us_wall_brownstone_gf_m"
@@ -2128,34 +2278,35 @@
           "y": 5
         },
         {
-          "part": "us_win_sash_lit",
+          "part": "us_win_sash_lit_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "us_door_warehouse_2x1",
+          "part": "us_door_warehouse_2x2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "us_door_diner_2x1",
+          "part": "us_door_diner_2x2",
           "x": 7,
           "y": 6
         },
         {
-          "part": "us_win_sash_lit",
+          "part": "us_win_sash_lit_gf2",
           "x": 9,
           "y": 6
         }
       ],
-      "dualCells": 28,
+      "dualCells": 36,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_portland_food_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_portland_food_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m040_ca_mission_villa",
@@ -2168,12 +2319,12 @@
       "style": "us-spanish-mission",
       "interior": "house",
       "width": 9,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2184,8 +2335,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m040_us_coastal_west",
         "country:us",
@@ -2202,7 +2351,9 @@
         "terracotta",
         "캘리포니아",
         "스패니시",
-        "빌라"
+        "빌라",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2267,6 +2418,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 7,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 7,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -2351,6 +2513,17 @@
           "x": 7,
           "y": 6,
           "w": 2,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 2,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -2390,27 +2563,28 @@
         {
           "part": "m040_prop_palm_terrace_1x2",
           "x": 0,
-          "y": 5
+          "y": 6
         },
         {
           "part": "m040_prop_palm_terrace_1x2",
           "x": 8,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "us_win_bay_2x1",
+          "part": "us_win_bay_2x1_gf2",
           "x": 4,
           "y": 6
         }
       ],
-      "dualCells": 17,
+      "dualCells": 21,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_ca_mission_villa.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_ca_mission_villa.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m040_la_courtyard_apt",
@@ -2423,12 +2597,12 @@
       "style": "us-la-courtyard",
       "interior": "apartment",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -2439,8 +2613,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m040_us_coastal_west",
         "country:us",
@@ -2457,7 +2629,9 @@
         "california",
         "로스앤젤레스",
         "중정",
-        "아파트"
+        "아파트",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2547,6 +2721,17 @@
           "x": 0,
           "y": 7,
           "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -2640,6 +2825,17 @@
           "x": 6,
           "y": 7,
           "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 8,
+          "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -2717,6 +2913,17 @@
           "macro": "wall_span",
           "x": 4,
           "y": 7,
+          "w": 2,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
           "w": 2,
           "left": "us_wall_artdeco_gf_l",
           "mids": [
@@ -2792,32 +2999,33 @@
         {
           "part": "m040_prop_palm_terrace_1x2",
           "x": 0,
-          "y": 6
+          "y": 7
         },
         {
           "part": "m040_prop_palm_terrace_1x2",
           "x": 9,
-          "y": 6
+          "y": 7
         },
         {
-          "part": "us_win_bay_2x1",
+          "part": "us_win_bay_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "us_door_lobby_2x1",
+          "part": "us_door_lobby_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "us_win_bay_2x1",
+          "part": "us_win_bay_2x1_gf2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 26,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_la_courtyard_apt.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_la_courtyard_apt.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m040_santafe_adobe_gallery",
@@ -2830,12 +3038,12 @@
       "style": "us-southwest-adobe",
       "interior": "gallery",
       "width": 9,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -2846,8 +3054,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cultural",
         "pack:m040_us_coastal_west",
         "country:us",
@@ -2864,7 +3070,9 @@
         "new-mexico",
         "산타페",
         "어도비",
-        "갤러리"
+        "갤러리",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2914,6 +3122,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 5,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
           "w": 3,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -2968,6 +3187,17 @@
           "macro": "wall_span",
           "x": 6,
           "y": 5,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
           "w": 3,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -3040,6 +3270,17 @@
           "x": 2,
           "y": 5,
           "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 5,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -3072,24 +3313,25 @@
           "y": 4
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 3,
           "y": 5
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 6,
           "y": 5
         }
       ],
-      "dualCells": 14,
+      "dualCells": 20,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_santafe_adobe_gallery.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_santafe_adobe_gallery.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m040_texas_ranch_house",
@@ -3102,12 +3344,12 @@
       "style": "us-texas-ranch",
       "interior": "house",
       "width": 10,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -3118,8 +3360,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m040_us_coastal_west",
         "country:us",
@@ -3136,7 +3376,9 @@
         "southwest",
         "텍사스",
         "랜치하우스",
-        "석조주택"
+        "석조주택",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3212,6 +3454,17 @@
           "x": 0,
           "y": 5,
           "w": 10,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -3254,24 +3507,25 @@
           "y": 4
         },
         {
-          "part": "us_win_bay_2x1",
+          "part": "us_win_bay_2x1_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "us_door_stoop_2x1",
+          "part": "us_door_stoop_2x2",
           "x": 4,
           "y": 5
         },
         {
-          "part": "us_win_bay_2x1",
+          "part": "us_win_bay_2x1_gf2",
           "x": 7,
           "y": 5
         }
       ],
-      "dualCells": 18,
+      "dualCells": 24,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_texas_ranch_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_texas_ranch_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m040_austin_honkytonk",
@@ -3284,12 +3538,12 @@
       "style": "us-texas-music",
       "interior": "tavern",
       "width": 10,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3300,8 +3554,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m040_us_coastal_west",
         "country:us",
@@ -3318,7 +3570,9 @@
         "neon",
         "오스틴",
         "라이브뮤직",
-        "공연장"
+        "공연장",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3420,6 +3674,17 @@
           "x": 0,
           "y": 6,
           "w": 10,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
           "left": "us_wall_clapboard_gf_l",
           "mids": [
             "us_wall_clapboard_gf_m"
@@ -3477,24 +3742,25 @@
           "y": 5
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "us_door_diner_2x1",
+          "part": "us_door_diner_2x2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 7,
           "y": 6
         }
       ],
-      "dualCells": 23,
+      "dualCells": 29,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_austin_honkytonk.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_austin_honkytonk.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m040_coastal_surf_shop",
@@ -3507,12 +3773,12 @@
       "style": "us-coastal",
       "interior": "shop",
       "width": 7,
-      "height": 5,
-      "tier": "small",
+      "height": 6,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 4,
+          "y": 5,
           "w": 1,
           "h": 1
         }
@@ -3523,8 +3789,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m040_us_coastal_west",
         "country:us",
@@ -3541,7 +3805,9 @@
         "shop",
         "서핑샵",
         "해변",
-        "상점"
+        "상점",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3600,6 +3866,17 @@
           "x": 0,
           "y": 4,
           "w": 7,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
           "left": "us_wall_suburb_blue_gf_l",
           "mids": [
             "us_wall_suburb_blue_gf_m"
@@ -3624,27 +3901,28 @@
         {
           "part": "m040_prop_palm_terrace_1x2",
           "x": 0,
-          "y": 3
+          "y": 4
         },
         {
           "part": "m040_prop_palm_terrace_1x2",
           "x": 6,
-          "y": 3
+          "y": 4
         },
         {
-          "part": "us_door_porch_1x1",
+          "part": "us_door_porch_1x2",
           "x": 2,
           "y": 4
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 3,
           "y": 4
         }
       ],
-      "dualCells": 15,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_coastal_surf_shop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_coastal_surf_shop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m040_capecod_lighthouse_cottage",
@@ -3657,18 +3935,18 @@
       "style": "us-coastal-newengland",
       "interior": "house",
       "width": 8,
-      "height": 8,
+      "height": 9,
       "tier": "small",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1
         },
         {
           "x": 6,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1
         }
@@ -3679,8 +3957,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m040_us_coastal_west",
         "country:us",
@@ -3697,7 +3973,9 @@
         "new-england",
         "케이프코드",
         "등대",
-        "코티지"
+        "코티지",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -3789,6 +4067,17 @@
           "x": 6,
           "y": 7,
           "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 8,
+          "w": 2,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -3851,6 +4140,17 @@
           "x": 0,
           "y": 7,
           "w": 6,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
           "left": "us_wall_suburb_blue_gf_l",
           "mids": [
             "us_wall_suburb_blue_gf_m"
@@ -3878,29 +4178,30 @@
           "y": 5
         },
         {
-          "part": "us_win_bay_2x1",
+          "part": "us_win_bay_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "us_door_porch_1x1",
+          "part": "us_door_porch_1x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "us_win_sash_lit",
+          "part": "us_win_sash_lit_gf2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "gl_door_apt_1x1",
+          "part": "gl_door_apt_1x2",
           "x": 6,
           "y": 7
         }
       ],
-      "dualCells": 12,
+      "dualCells": 17,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_capecod_lighthouse_cottage.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_capecod_lighthouse_cottage.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m040_wharf_seafood_house",
@@ -3913,12 +4214,12 @@
       "style": "us-waterfront",
       "interior": "restaurant",
       "width": 10,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3929,8 +4230,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m040_us_coastal_west",
         "country:us",
@@ -3947,7 +4246,9 @@
         "waterfront",
         "피셔맨스워프",
         "해산물",
-        "식당"
+        "식당",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4037,6 +4338,17 @@
           "x": 0,
           "y": 6,
           "w": 10,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
           "left": "us_wall_clapboard_gf_l",
           "mids": [
             "us_wall_clapboard_gf_m"
@@ -4069,24 +4381,25 @@
           "y": 5
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "us_door_diner_2x1",
+          "part": "us_door_diner_2x2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 7,
           "y": 6
         }
       ],
-      "dualCells": 20,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_wharf_seafood_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_wharf_seafood_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m040_hollywood_neon_theater",
@@ -4099,12 +4412,12 @@
       "style": "us-hollywood-deco",
       "interior": "cinema",
       "width": 10,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -4115,8 +4428,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:cultural",
         "pack:m040_us_coastal_west",
         "country:us",
@@ -4134,7 +4445,9 @@
         "art-deco",
         "할리우드",
         "극장",
-        "네온"
+        "네온",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4243,6 +4556,17 @@
           "x": 2,
           "y": 8,
           "w": 6,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 9,
+          "w": 6,
           "left": "us_wall_artdeco_gf_l",
           "mids": [
             "us_wall_artdeco_gf_m"
@@ -4321,6 +4645,17 @@
           "x": 0,
           "y": 8,
           "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 2,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -4399,6 +4734,17 @@
           "x": 8,
           "y": 8,
           "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 9,
+          "w": 2,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -4443,32 +4789,33 @@
         {
           "part": "m040_prop_palm_terrace_1x2",
           "x": 0,
-          "y": 7
+          "y": 8
         },
         {
           "part": "m040_prop_palm_terrace_1x2",
           "x": 9,
-          "y": 7
+          "y": 8
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 6,
           "y": 8
         }
       ],
-      "dualCells": 26,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_hollywood_neon_theater.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_hollywood_neon_theater.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m040_silicon_valley_office",
@@ -4481,12 +4828,12 @@
       "style": "us-silicon-valley",
       "interior": "office",
       "width": 11,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -4497,8 +4844,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m040_us_coastal_west",
         "country:us",
@@ -4516,7 +4861,9 @@
         "glass",
         "실리콘밸리",
         "테크오피스",
-        "사옥"
+        "사옥",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4628,6 +4975,17 @@
           "x": 0,
           "y": 7,
           "w": 11,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 11,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -4737,32 +5095,33 @@
         {
           "part": "m040_prop_palm_terrace_1x2",
           "x": 0,
-          "y": 6
+          "y": 7
         },
         {
           "part": "m040_prop_palm_terrace_1x2",
           "x": 10,
-          "y": 6
+          "y": 7
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 41,
+      "dualCells": 47,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_silicon_valley_office.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_silicon_valley_office.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m040_pacific_beach_hotel",
@@ -4775,12 +5134,12 @@
       "style": "us-pacific-resort",
       "interior": "hotel",
       "width": 10,
-      "height": 10,
+      "height": 11,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -4791,8 +5150,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m040_us_coastal_west",
         "country:us",
@@ -4810,7 +5167,9 @@
         "oceanfront",
         "태평양",
         "비치호텔",
-        "리조트"
+        "리조트",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -5065,6 +5424,17 @@
           "x": 0,
           "y": 9,
           "w": 10,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 10,
           "left": "us_wall_artdeco_gf_l",
           "mids": [
             "us_wall_artdeco_gf_m"
@@ -5154,32 +5524,33 @@
         {
           "part": "m040_prop_palm_terrace_1x2",
           "x": 0,
-          "y": 8
+          "y": 9
         },
         {
           "part": "m040_prop_palm_terrace_1x2",
           "x": 9,
-          "y": 8
+          "y": 9
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 2,
           "y": 9
         },
         {
-          "part": "us_door_lobby_2x1",
+          "part": "us_door_lobby_2x2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 6,
           "y": 9
         }
       ],
-      "dualCells": 36,
+      "dualCells": 42,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_pacific_beach_hotel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_pacific_beach_hotel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m040_grand_western_hotel",
@@ -5192,18 +5563,18 @@
       "style": "us-western-landmark",
       "interior": "hotel",
       "width": 13,
-      "height": 11,
-      "tier": "medium",
+      "height": 12,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -5214,8 +5585,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m040_us_coastal_west",
         "country:us",
@@ -5232,7 +5601,9 @@
         "resort",
         "historic",
         "랜드마크",
-        "그랜드호텔"
+        "그랜드호텔",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -5505,6 +5876,17 @@
           "x": 0,
           "y": 10,
           "w": 13,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 13,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -5619,42 +6001,43 @@
         {
           "part": "m040_prop_palm_terrace_1x2",
           "x": 0,
-          "y": 9
+          "y": 10
         },
         {
           "part": "m040_prop_palm_terrace_1x2",
           "x": 12,
-          "y": 9
+          "y": 10
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 4,
           "y": 10
         },
         {
-          "part": "us_win_arched",
+          "part": "us_win_arched_gf2",
           "x": 6,
           "y": 10
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 7,
           "y": 10
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 10,
           "y": 10
         }
       ],
-      "dualCells": 50,
+      "dualCells": 59,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_grand_western_hotel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_grand_western_hotel.png",
+      "tallGroundFloor": true
     }
   ]
 }

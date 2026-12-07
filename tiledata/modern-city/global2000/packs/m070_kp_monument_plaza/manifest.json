@@ -4,7 +4,7 @@
   "region": "kp",
   "title": "북한 대광장 열주관·대동강변 랜드마크 20종",
   "count": 20,
-  "uniqueTilesInPack": 175,
+  "uniqueTilesInPack": 191,
   "buildings": [
     {
       "id": "m070_kp_plaza_colonnade_hall",
@@ -17,24 +17,24 @@
       "style": "kp_monument_neoclassical",
       "interior": "hall",
       "width": 15,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 12,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -45,8 +45,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m070_kp_monument_plaza",
         "country:kp",
@@ -63,7 +61,9 @@
         "plaza",
         "colonnade",
         "neoclassical",
-        "landmark"
+        "landmark",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -137,6 +137,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 15,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 15,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -254,6 +265,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 9,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 10,
           "w": 9,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -507,34 +529,35 @@
           "y": 8
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "m070_door_monument_arch_2x1",
+          "part": "m070_door_monument_arch_2x2",
           "x": 6,
           "y": 9
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 10,
           "y": 9
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 12,
           "y": 9
         }
       ],
-      "dualCells": 63,
+      "dualCells": 71,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m070_kp_monument_plaza/assembled/m070_kp_plaza_colonnade_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m070_kp_monument_plaza/assembled/m070_kp_plaza_colonnade_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m070_kp_granite_spire_landmark",
@@ -547,12 +570,12 @@
       "style": "kp_monument_spire",
       "interior": "hall",
       "width": 10,
-      "height": 13,
+      "height": 14,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         }
@@ -563,8 +586,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:landmark",
         "pack:m070_kp_monument_plaza",
         "country:kp",
@@ -581,7 +602,9 @@
         "spire",
         "obelisk",
         "granite",
-        "landmark"
+        "landmark",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -631,6 +654,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 12,
+          "w": 10,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
           "w": 10,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -899,24 +933,25 @@
           "y": 11
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 1,
           "y": 12
         },
         {
-          "part": "m070_door_monument_arch_2x1",
+          "part": "m070_door_monument_arch_2x2",
           "x": 4,
           "y": 12
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 8,
           "y": 12
         }
       ],
-      "dualCells": 41,
+      "dualCells": 45,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m070_kp_monument_plaza/assembled/m070_kp_granite_spire_landmark.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m070_kp_monument_plaza/assembled/m070_kp_granite_spire_landmark.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m070_kp_taedong_observatory_hotel",
@@ -929,12 +964,12 @@
       "style": "kp_riverfront_tower",
       "interior": "hotel",
       "width": 12,
-      "height": 14,
+      "height": 15,
       "tier": "xlarge",
       "doorEvents": [
         {
           "x": 5,
-          "y": 13,
+          "y": 14,
           "w": 2,
           "h": 1
         }
@@ -945,8 +980,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:xlarge",
-        "xlarge",
         "cat:hospitality",
         "pack:m070_kp_monument_plaza",
         "country:kp",
@@ -962,7 +995,9 @@
         "taedong",
         "riverfront",
         "observatory",
-        "hotel"
+        "hotel",
+        "tier:xlarge",
+        "xlarge"
       ],
       "stamps": [
         {
@@ -1012,6 +1047,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 13,
+          "w": 12,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 14,
           "w": 12,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -1138,6 +1184,17 @@
           "macro": "wall_span",
           "x": 2,
           "y": 13,
+          "w": 8,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 14,
           "w": 8,
           "left": "kp_wall_mint_gf_l",
           "mids": [
@@ -1459,24 +1516,25 @@
           "y": 12
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 0,
           "y": 13
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 5,
           "y": 13
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 10,
           "y": 13
         }
       ],
-      "dualCells": 66,
+      "dualCells": 72,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m070_kp_monument_plaza/assembled/m070_kp_taedong_observatory_hotel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m070_kp_monument_plaza/assembled/m070_kp_taedong_observatory_hotel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m070_kp_teal_riverside_pavilion",
@@ -1489,12 +1547,12 @@
       "style": "kp_pastel_riverfront",
       "interior": "hall",
       "width": 11,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -1505,8 +1563,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:cultural",
         "pack:m070_kp_monument_plaza",
         "country:kp",
@@ -1522,7 +1578,9 @@
         "pastel-teal",
         "riverside",
         "recreation",
-        "pavilion"
+        "pavilion",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1584,6 +1642,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 11,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 11,
           "left": "kp_wall_mint_gf_l",
           "mids": [
@@ -1677,6 +1746,17 @@
           "macro": "wall_span",
           "x": 2,
           "y": 7,
+          "w": 7,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 8,
           "w": 7,
           "left": "kp_wall_mint_gf_l",
           "mids": [
@@ -1785,24 +1865,25 @@
           "y": 6
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 8,
           "y": 7
         }
       ],
-      "dualCells": 29,
+      "dualCells": 35,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m070_kp_monument_plaza/assembled/m070_kp_teal_riverside_pavilion.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m070_kp_monument_plaza/assembled/m070_kp_teal_riverside_pavilion.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m070_kp_marble_archway_hall",
@@ -1815,24 +1896,24 @@
       "style": "kp_monument_neoclassical",
       "interior": "hall",
       "width": 13,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -1843,8 +1924,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m070_kp_monument_plaza",
         "country:kp",
@@ -1861,7 +1940,9 @@
         "marble",
         "archway",
         "monumental",
-        "hall"
+        "hall",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1947,6 +2028,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 13,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 13,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -2061,6 +2153,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 9,
+          "w": 7,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 10,
           "w": 7,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -2229,24 +2332,25 @@
           "y": 8
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "m070_door_monument_arch_2x1",
+          "part": "m070_door_monument_arch_2x2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 10,
           "y": 9
         }
       ],
-      "dualCells": 47,
+      "dualCells": 53,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m070_kp_monument_plaza/assembled/m070_kp_marble_archway_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m070_kp_monument_plaza/assembled/m070_kp_marble_archway_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m070_kp_twin_wing_boulevard",
@@ -2259,24 +2363,24 @@
       "style": "kp_boulevard_showcase",
       "interior": "hall",
       "width": 16,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 13,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -2287,8 +2391,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m070_kp_monument_plaza",
         "country:kp",
@@ -2304,7 +2406,9 @@
         "대칭건물",
         "twin-wing",
         "boulevard",
-        "showcase"
+        "showcase",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2390,6 +2494,17 @@
           "macro": "wall_span",
           "x": 4,
           "y": 9,
+          "w": 8,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 10,
           "w": 8,
           "left": "kp_wall_mint_gf_l",
           "mids": [
@@ -2508,6 +2623,17 @@
           "x": 0,
           "y": 9,
           "w": 5,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 5,
           "left": "kp_wall_cream_gf_l",
           "mids": [
             "kp_wall_cream_gf_m"
@@ -2624,6 +2750,17 @@
           "macro": "wall_span",
           "x": 11,
           "y": 9,
+          "w": 5,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 10,
           "w": 5,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -2862,34 +2999,35 @@
           "y": 8
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "m070_door_monument_arch_2x1",
+          "part": "m070_door_monument_arch_2x2",
           "x": 7,
           "y": 9
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 9,
           "y": 9
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 13,
           "y": 9
         }
       ],
-      "dualCells": 65,
+      "dualCells": 75,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m070_kp_monument_plaza/assembled/m070_kp_twin_wing_boulevard.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m070_kp_monument_plaza/assembled/m070_kp_twin_wing_boulevard.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m070_kp_mosaic_exhibition_hall",
@@ -2902,12 +3040,12 @@
       "style": "kp_modern_mosaic",
       "interior": "museum",
       "width": 13,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -2918,8 +3056,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:cultural",
         "pack:m070_kp_monument_plaza",
         "country:kp",
@@ -2936,7 +3072,9 @@
         "mosaic",
         "exhibition",
         "gallery",
-        "cultural"
+        "cultural",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3022,6 +3160,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 13,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 13,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -3210,24 +3359,25 @@
           "y": 7
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 10,
           "y": 8
         }
       ],
-      "dualCells": 56,
+      "dualCells": 62,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m070_kp_monument_plaza/assembled/m070_kp_mosaic_exhibition_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m070_kp_monument_plaza/assembled/m070_kp_mosaic_exhibition_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m070_kp_riverside_waterpark_hall",
@@ -3240,24 +3390,24 @@
       "style": "kp_riverfront_leisure",
       "interior": "bath",
       "width": 14,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -3268,8 +3418,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:leisure",
         "pack:m070_kp_monument_plaza",
         "country:kp",
@@ -3286,7 +3434,9 @@
         "waterpark",
         "bathhouse",
         "leisure",
-        "riverside"
+        "riverside",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3363,6 +3513,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 14,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 14,
           "left": "kp_wall_mint_gf_l",
           "mids": [
@@ -3453,6 +3614,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 8,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 9,
           "w": 8,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
@@ -3646,24 +3818,25 @@
           "y": 7
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 6,
           "y": 8
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 11,
           "y": 8
         }
       ],
-      "dualCells": 52,
+      "dualCells": 58,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m070_kp_monument_plaza/assembled/m070_kp_riverside_waterpark_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m070_kp_monument_plaza/assembled/m070_kp_riverside_waterpark_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m070_kp_promenade_cafe",
@@ -3676,12 +3849,12 @@
       "style": "kp_riverfront_cafe",
       "interior": "cafe",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3692,8 +3865,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m070_kp_monument_plaza",
         "country:kp",
@@ -3710,7 +3881,9 @@
         "promenade",
         "cafe",
         "neoclassical",
-        "riverside"
+        "riverside",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3787,6 +3960,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 8,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 8,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -3865,24 +4049,25 @@
           "y": 5
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 5,
           "y": 6
         }
       ],
-      "dualCells": 24,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m070_kp_monument_plaza/assembled/m070_kp_promenade_cafe.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m070_kp_monument_plaza/assembled/m070_kp_promenade_cafe.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m070_kp_futurist_pyramid_tower",
@@ -3895,18 +4080,18 @@
       "style": "kp_futurist_pyramid",
       "interior": "hotel",
       "width": 13,
-      "height": 14,
+      "height": 15,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 13,
+          "y": 14,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 13,
+          "y": 14,
           "w": 2,
           "h": 1
         }
@@ -3917,8 +4102,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:landmark",
         "pack:m070_kp_monument_plaza",
         "country:kp",
@@ -3935,7 +4118,9 @@
         "pyramid",
         "futurist",
         "tower",
-        "landmark"
+        "landmark",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3973,6 +4158,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 13,
+          "w": 13,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 14,
           "w": 13,
           "left": "kp_wall_panel_gf_l",
           "mids": [
@@ -4245,29 +4441,30 @@
           "y": 12
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 1,
           "y": 13
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 4,
           "y": 13
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 7,
           "y": 13
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 10,
           "y": 13
         }
       ],
-      "dualCells": 42,
+      "dualCells": 50,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m070_kp_monument_plaza/assembled/m070_kp_futurist_pyramid_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m070_kp_monument_plaza/assembled/m070_kp_futurist_pyramid_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m070_kp_symmetry_forum_hall",
@@ -4280,24 +4477,24 @@
       "style": "kp_monument_forum",
       "interior": "hall",
       "width": 15,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 12,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -4308,8 +4505,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m070_kp_monument_plaza",
         "country:kp",
@@ -4326,7 +4521,9 @@
         "forum",
         "symmetry",
         "monumental",
-        "civic"
+        "civic",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4412,6 +4609,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 15,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 15,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -4526,6 +4734,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 10,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 11,
           "w": 9,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -4824,34 +5043,35 @@
           "y": 9
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 4,
           "y": 10
         },
         {
-          "part": "m070_door_monument_arch_2x1",
+          "part": "m070_door_monument_arch_2x2",
           "x": 6,
           "y": 10
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 10,
           "y": 10
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 12,
           "y": 10
         }
       ],
-      "dualCells": 77,
+      "dualCells": 85,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m070_kp_monument_plaza/assembled/m070_kp_symmetry_forum_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m070_kp_monument_plaza/assembled/m070_kp_symmetry_forum_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m070_kp_granite_museum_pavilion",
@@ -4864,12 +5084,12 @@
       "style": "kp_giwa_monument",
       "interior": "museum",
       "width": 11,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -4880,8 +5100,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:cultural",
         "pack:m070_kp_monument_plaza",
         "country:kp",
@@ -4898,7 +5116,9 @@
         "granite",
         "memorial",
         "museum",
-        "pavilion"
+        "pavilion",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4963,6 +5183,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 11,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 11,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -5068,6 +5299,17 @@
           "macro": "wall_span",
           "x": 2,
           "y": 8,
+          "w": 7,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 9,
           "w": 7,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -5181,24 +5423,25 @@
           "y": 7
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "m070_door_monument_arch_2x1",
+          "part": "m070_door_monument_arch_2x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 9,
           "y": 8
         }
       ],
-      "dualCells": 29,
+      "dualCells": 33,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m070_kp_monument_plaza/assembled/m070_kp_granite_museum_pavilion.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m070_kp_monument_plaza/assembled/m070_kp_granite_museum_pavilion.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m070_kp_river_cruise_terminal",
@@ -5211,18 +5454,18 @@
       "style": "kp_riverfront_transit",
       "interior": "station",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -5233,8 +5476,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:transit",
         "pack:m070_kp_monument_plaza",
         "country:kp",
@@ -5251,7 +5492,9 @@
         "boat-cruise",
         "river-terminal",
         "ferry",
-        "transit"
+        "transit",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5313,6 +5556,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 12,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 12,
           "left": "kp_wall_mint_gf_l",
           "mids": [
@@ -5406,6 +5660,17 @@
           "macro": "wall_span",
           "x": 2,
           "y": 7,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 8,
           "w": 8,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
@@ -5544,34 +5809,35 @@
           "y": 6
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 8,
           "y": 7
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 10,
           "y": 7
         }
       ],
-      "dualCells": 36,
+      "dualCells": 44,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m070_kp_monument_plaza/assembled/m070_kp_river_cruise_terminal.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m070_kp_monument_plaza/assembled/m070_kp_river_cruise_terminal.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m070_kp_hillside_belvedere",
@@ -5584,12 +5850,12 @@
       "style": "kp_hillside_belvedere",
       "interior": "hall",
       "width": 9,
-      "height": 10,
+      "height": 11,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -5600,8 +5866,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:landmark",
         "pack:m070_kp_monument_plaza",
         "country:kp",
@@ -5618,7 +5882,9 @@
         "hillside",
         "terraced",
         "belvedere",
-        "pavilion"
+        "pavilion",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -5656,6 +5922,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 9,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 9,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -5820,24 +6097,25 @@
           "y": 8
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "m070_door_monument_arch_2x1",
+          "part": "m070_door_monument_arch_2x2",
           "x": 3,
           "y": 9
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 7,
           "y": 9
         }
       ],
-      "dualCells": 22,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m070_kp_monument_plaza/assembled/m070_kp_hillside_belvedere.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m070_kp_monument_plaza/assembled/m070_kp_hillside_belvedere.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m070_kp_avenue_symphony_hall",
@@ -5850,24 +6128,24 @@
       "style": "kp_palace_symphony",
       "interior": "theater",
       "width": 14,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -5878,8 +6156,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cultural",
         "pack:m070_kp_monument_plaza",
         "country:kp",
@@ -5896,7 +6172,9 @@
         "symphony",
         "banquet",
         "concert-hall",
-        "theater"
+        "theater",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5985,6 +6263,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 14,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 14,
           "left": "kp_wall_coral_gf_l",
           "mids": [
@@ -6114,6 +6403,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 10,
+          "w": 8,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 11,
           "w": 8,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -6352,34 +6652,35 @@
           "y": 9
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 4,
           "y": 10
         },
         {
-          "part": "m070_door_monument_arch_2x1",
+          "part": "m070_door_monument_arch_2x2",
           "x": 6,
           "y": 10
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 9,
           "y": 10
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 11,
           "y": 10
         }
       ],
-      "dualCells": 60,
+      "dualCells": 68,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m070_kp_monument_plaza/assembled/m070_kp_avenue_symphony_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m070_kp_monument_plaza/assembled/m070_kp_avenue_symphony_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m070_kp_coral_wellness_center",
@@ -6392,18 +6693,18 @@
       "style": "kp_pastel_coral",
       "interior": "clinic",
       "width": 10,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -6414,8 +6715,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m070_kp_monument_plaza",
         "country:kp",
@@ -6432,7 +6731,9 @@
         "pastel-coral",
         "wellness",
         "riverside",
-        "clinic"
+        "clinic",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -6506,6 +6807,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 10,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 10,
           "left": "kp_wall_coral_gf_l",
           "mids": [
@@ -6608,6 +6920,17 @@
           "macro": "wall_span",
           "x": 2,
           "y": 8,
+          "w": 6,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 9,
           "w": 6,
           "left": "kp_wall_coral_gf_l",
           "mids": [
@@ -6731,24 +7054,25 @@
           "y": 7
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 7,
           "y": 8
         }
       ],
-      "dualCells": 36,
+      "dualCells": 42,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m070_kp_monument_plaza/assembled/m070_kp_coral_wellness_center.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m070_kp_monument_plaza/assembled/m070_kp_coral_wellness_center.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m070_kp_plaza_tribune_hall",
@@ -6761,24 +7085,24 @@
       "style": "kp_plaza_tribune",
       "interior": "hall",
       "width": 15,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 12,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -6789,8 +7113,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m070_kp_monument_plaza",
         "country:kp",
@@ -6807,7 +7129,9 @@
         "ceremonial",
         "plaza",
         "tribune",
-        "grandstand"
+        "grandstand",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -6869,6 +7193,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 15,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 15,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -6959,6 +7294,17 @@
           "macro": "wall_span",
           "x": 4,
           "y": 7,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
           "w": 7,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -7117,24 +7463,25 @@
           "y": 6
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "m070_door_monument_arch_2x1",
+          "part": "m070_door_monument_arch_2x2",
           "x": 6,
           "y": 7
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 12,
           "y": 7
         }
       ],
-      "dualCells": 46,
+      "dualCells": 52,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m070_kp_monument_plaza/assembled/m070_kp_plaza_tribune_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m070_kp_monument_plaza/assembled/m070_kp_plaza_tribune_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m070_kp_glass_granite_tower",
@@ -7147,12 +7494,12 @@
       "style": "kp_modern_innovation",
       "interior": "office",
       "width": 11,
-      "height": 14,
+      "height": 15,
       "tier": "xlarge",
       "doorEvents": [
         {
           "x": 4,
-          "y": 13,
+          "y": 14,
           "w": 2,
           "h": 1
         }
@@ -7163,8 +7510,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:xlarge",
-        "xlarge",
         "cat:office",
         "pack:m070_kp_monument_plaza",
         "country:kp",
@@ -7181,7 +7526,9 @@
         "glass-granite",
         "innovation",
         "tower",
-        "office"
+        "office",
+        "tier:xlarge",
+        "xlarge"
       ],
       "stamps": [
         {
@@ -7231,6 +7578,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 13,
+          "w": 11,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 14,
           "w": 11,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -7357,6 +7715,17 @@
           "macro": "wall_span",
           "x": 1,
           "y": 13,
+          "w": 9,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 14,
           "w": 9,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
@@ -7688,24 +8057,25 @@
           "y": 12
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 1,
           "y": 13
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 4,
           "y": 13
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 8,
           "y": 13
         }
       ],
-      "dualCells": 68,
+      "dualCells": 74,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m070_kp_monument_plaza/assembled/m070_kp_glass_granite_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m070_kp_monument_plaza/assembled/m070_kp_glass_granite_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m070_kp_twin_spire_gateway",
@@ -7718,24 +8088,24 @@
       "style": "kp_twin_spire_gateway",
       "interior": "hall",
       "width": 15,
-      "height": 12,
+      "height": 13,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 12,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -7746,8 +8116,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:landmark",
         "pack:m070_kp_monument_plaza",
         "country:kp",
@@ -7764,7 +8132,9 @@
         "twin-spire",
         "gateway",
         "avenue",
-        "landmark"
+        "landmark",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -7850,6 +8220,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 11,
+          "w": 9,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 12,
           "w": 9,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -7989,6 +8370,17 @@
           "x": 0,
           "y": 11,
           "w": 4,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 4,
           "left": "kp_wall_mint_gf_l",
           "mids": [
             "kp_wall_mint_gf_m"
@@ -8126,6 +8518,17 @@
           "macro": "wall_span",
           "x": 11,
           "y": 11,
+          "w": 4,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 12,
           "w": 4,
           "left": "kp_wall_mint_gf_l",
           "mids": [
@@ -8434,34 +8837,35 @@
           "y": 10
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 4,
           "y": 11
         },
         {
-          "part": "m070_door_monument_arch_2x1",
+          "part": "m070_door_monument_arch_2x2",
           "x": 6,
           "y": 11
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 10,
           "y": 11
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 12,
           "y": 11
         }
       ],
-      "dualCells": 80,
+      "dualCells": 88,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m070_kp_monument_plaza/assembled/m070_kp_twin_spire_gateway.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m070_kp_monument_plaza/assembled/m070_kp_twin_spire_gateway.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m070_kp_riverfront_grand_landmark",
@@ -8474,24 +8878,24 @@
       "style": "kp_flagship_landmark",
       "interior": "hall",
       "width": 16,
-      "height": 13,
-      "tier": "medium",
+      "height": 14,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 1,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         },
         {
           "x": 13,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         }
@@ -8502,8 +8906,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:landmark",
         "pack:m070_kp_monument_plaza",
         "country:kp",
@@ -8518,7 +8920,9 @@
         "열주관",
         "flagship",
         "riverfront",
-        "grand-landmark"
+        "grand-landmark",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -8607,6 +9011,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 12,
+          "w": 16,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
           "w": 16,
           "left": "kp_wall_mint_gf_l",
           "mids": [
@@ -8733,6 +9148,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 12,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 13,
           "w": 10,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -9146,34 +9572,35 @@
           "y": 11
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 1,
           "y": 12
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 4,
           "y": 12
         },
         {
-          "part": "m070_door_monument_arch_2x1",
+          "part": "m070_door_monument_arch_2x2",
           "x": 7,
           "y": 12
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 10,
           "y": 12
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 13,
           "y": 12
         }
       ],
-      "dualCells": 88,
+      "dualCells": 98,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m070_kp_monument_plaza/assembled/m070_kp_riverfront_grand_landmark.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m070_kp_monument_plaza/assembled/m070_kp_riverfront_grand_landmark.png",
+      "tallGroundFloor": true
     }
   ]
 }

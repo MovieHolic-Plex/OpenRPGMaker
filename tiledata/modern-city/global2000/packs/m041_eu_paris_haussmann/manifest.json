@@ -4,7 +4,7 @@
   "region": "eu",
   "title": "유럽 파리 오스만·블랑제리 20종",
   "count": 20,
-  "uniqueTilesInPack": 109,
+  "uniqueTilesInPack": 126,
   "buildings": [
     {
       "id": "m041_01_haussmann_apt_5f",
@@ -17,12 +17,12 @@
       "style": "eu_haussmann",
       "interior": "apartment",
       "width": 8,
-      "height": 10,
+      "height": 11,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1,
           "label": "오스만 현관"
@@ -34,8 +34,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m041_eu_paris_haussmann",
         "country:eu",
@@ -52,7 +50,9 @@
         "paris",
         "haussmann",
         "apartment",
-        "mansard"
+        "mansard",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -165,6 +165,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 8,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 8,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -363,24 +374,25 @@
           "y": 8
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 3,
           "y": 9
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 6,
           "y": 9
         }
       ],
-      "dualCells": 34,
+      "dualCells": 38,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_01_haussmann_apt_5f.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_01_haussmann_apt_5f.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m041_02_corner_boulangerie",
@@ -393,12 +405,12 @@
       "style": "eu_haussmann",
       "interior": "bakery",
       "width": 8,
-      "height": 8,
-      "tier": "medium",
+      "height": 9,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1,
           "label": "블랑제리 입구"
@@ -410,8 +422,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m041_eu_paris_haussmann",
         "country:eu",
@@ -427,7 +437,9 @@
         "boulangerie",
         "patisserie",
         "bakery",
-        "paris"
+        "paris",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -516,6 +528,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 8,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 8,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -649,24 +672,25 @@
           "y": 6
         },
         {
-          "part": "m041_win_boulangerie_2x1",
+          "part": "m041_win_boulangerie_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 5,
           "y": 7
         }
       ],
-      "dualCells": 31,
+      "dualCells": 37,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_02_corner_boulangerie.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_02_corner_boulangerie.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m041_03_leftbank_cafe",
@@ -679,12 +703,12 @@
       "style": "eu_haussmann",
       "interior": "cafe",
       "width": 9,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1,
           "label": "비스트로 입구"
@@ -696,8 +720,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m041_eu_paris_haussmann",
         "country:eu",
@@ -713,7 +735,9 @@
         "left-bank",
         "cafe",
         "bistro",
-        "saint-germain"
+        "saint-germain",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -802,6 +826,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 9,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 9,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -940,24 +975,25 @@
           "y": 6
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "eu_door_pub_2x1",
+          "part": "eu_door_pub_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "m041_win_boulangerie_2x1",
+          "part": "m041_win_boulangerie_2x1_gf2",
           "x": 6,
           "y": 7
         }
       ],
-      "dualCells": 33,
+      "dualCells": 39,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_03_leftbank_cafe.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_03_leftbank_cafe.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m041_04_fashion_boutique",
@@ -970,12 +1006,12 @@
       "style": "eu_haussmann",
       "interior": "boutique",
       "width": 9,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1,
           "label": "메종 부티크 입구"
@@ -987,8 +1023,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m041_eu_paris_haussmann",
         "country:eu",
@@ -1004,7 +1038,9 @@
         "boutique",
         "fashion",
         "luxury",
-        "maison"
+        "maison",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1105,6 +1141,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 9,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 9,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -1243,24 +1290,25 @@
           "y": 7
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 3,
           "y": 8
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 6,
           "y": 8
         }
       ],
-      "dualCells": 32,
+      "dualCells": 38,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_04_fashion_boutique.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_04_fashion_boutique.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m041_05_bookshop_brasserie",
@@ -1273,19 +1321,19 @@
       "style": "eu_haussmann",
       "interior": "shop",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1,
           "label": "고서점 입구"
         },
         {
           "x": 6,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1,
           "label": "브라세리 입구"
@@ -1297,8 +1345,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m041_eu_paris_haussmann",
         "country:eu",
@@ -1314,7 +1360,9 @@
         "bookshop",
         "librairie",
         "brasserie",
-        "paris"
+        "paris",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1403,6 +1451,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 5,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 5,
           "left": "eu_wall_ochre_gf_l",
           "mids": [
@@ -1496,6 +1555,17 @@
           "macro": "wall_span",
           "x": 5,
           "y": 7,
+          "w": 5,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
           "w": 5,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -1619,29 +1689,30 @@
           "y": 6
         },
         {
-          "part": "eu_door_med_1x1",
+          "part": "eu_door_med_1x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "eu_door_pub_2x1",
+          "part": "eu_door_pub_2x2",
           "x": 6,
           "y": 7
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 8,
           "y": 7
         }
       ],
-      "dualCells": 29,
+      "dualCells": 35,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_05_bookshop_brasserie.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_05_bookshop_brasserie.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m041_06_boulevard_hotel",
@@ -1654,12 +1725,12 @@
       "style": "eu_haussmann",
       "interior": "hotel",
       "width": 11,
-      "height": 11,
+      "height": 12,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1,
           "label": "그랜드 호텔 로비"
@@ -1671,8 +1742,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m041_eu_paris_haussmann",
         "country:eu",
@@ -1688,7 +1757,9 @@
         "hotel",
         "grand-boulevard",
         "haussmann",
-        "cupola"
+        "cupola",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1842,6 +1913,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 11,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 11,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -2080,24 +2162,25 @@
           "y": 9
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 4,
           "y": 10
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 8,
           "y": 10
         }
       ],
-      "dualCells": 58,
+      "dualCells": 64,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_06_boulevard_hotel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_06_boulevard_hotel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m041_07_art_gallery_townhouse",
@@ -2110,12 +2193,12 @@
       "style": "eu_haussmann",
       "interior": "gallery",
       "width": 7,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1,
           "label": "갤러리 입구"
@@ -2127,8 +2210,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m041_eu_paris_haussmann",
         "country:eu",
@@ -2144,7 +2225,9 @@
         "gallery",
         "marais",
         "art",
-        "townhouse"
+        "townhouse",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2230,6 +2313,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 7,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 7,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -2328,24 +2422,25 @@
           "y": 7
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 4,
           "y": 8
         }
       ],
-      "dualCells": 26,
+      "dualCells": 31,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_07_art_gallery_townhouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_07_art_gallery_townhouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m041_08_perfumery_florist",
@@ -2358,19 +2453,19 @@
       "style": "eu_haussmann",
       "interior": "shop",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1,
           "label": "파르퓌므리 입구"
         },
         {
           "x": 6,
-          "y": 6,
+          "y": 7,
           "w": 1,
           "h": 1,
           "label": "플로리스트 입구"
@@ -2382,8 +2477,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m041_eu_paris_haussmann",
         "country:eu",
@@ -2399,7 +2492,9 @@
         "perfumery",
         "florist",
         "paris",
-        "flowers"
+        "flowers",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2476,6 +2571,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 8,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 8,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -2579,24 +2685,25 @@
           "y": 5
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "m041_win_boulangerie_2x1",
+          "part": "m041_win_boulangerie_2x1_gf2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "eu_door_med_1x1",
+          "part": "eu_door_med_1x2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 25,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_08_perfumery_florist.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_08_perfumery_florist.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m041_09_cupola_brasserie",
@@ -2609,12 +2716,12 @@
       "style": "eu_haussmann",
       "interior": "restaurant",
       "width": 9,
-      "height": 10,
+      "height": 11,
       "tier": "large",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1,
           "label": "코너 브라세리 입구"
@@ -2626,8 +2733,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m041_eu_paris_haussmann",
         "country:eu",
@@ -2643,7 +2748,9 @@
         "brasserie",
         "cupola",
         "corner",
-        "paris"
+        "paris",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2764,6 +2871,17 @@
           "x": 0,
           "y": 9,
           "w": 9,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 9,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
             "eu_wall_haussmann_gf_m"
@@ -2951,24 +3069,25 @@
           "y": 8
         },
         {
-          "part": "eu_door_pub_2x1",
+          "part": "eu_door_pub_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 6,
           "y": 9
         }
       ],
-      "dualCells": 43,
+      "dualCells": 49,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_09_cupola_brasserie.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_09_cupola_brasserie.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m041_10_montmartre_studio",
@@ -2981,12 +3100,12 @@
       "style": "eu_montmartre",
       "interior": "studio",
       "width": 7,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1,
           "label": "아틀리에 현관"
@@ -2998,8 +3117,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m041_eu_paris_haussmann",
         "country:eu",
@@ -3015,7 +3132,9 @@
         "montmartre",
         "atelier",
         "artist-studio",
-        "paris"
+        "paris",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3105,6 +3224,17 @@
           "x": 0,
           "y": 7,
           "w": 7,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
           "left": "eu_wall_ochre_gf_l",
           "mids": [
             "eu_wall_ochre_gf_m"
@@ -3192,24 +3322,25 @@
           "y": 6
         },
         {
-          "part": "eu_door_med_1x1",
+          "part": "eu_door_med_1x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 5,
           "y": 7
         }
       ],
-      "dualCells": 21,
+      "dualCells": 25,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_10_montmartre_studio.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_10_montmartre_studio.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m041_11_winebar_fromagerie",
@@ -3222,12 +3353,12 @@
       "style": "eu_haussmann",
       "interior": "bar",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1,
           "label": "와인바 입구"
@@ -3239,8 +3370,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m041_eu_paris_haussmann",
         "country:eu",
@@ -3256,7 +3385,9 @@
         "wine-bar",
         "fromagerie",
         "bistro",
-        "paris"
+        "paris",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3321,6 +3452,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 5,
+          "w": 8,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
           "w": 8,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -3419,24 +3561,25 @@
           "y": 4
         },
         {
-          "part": "eu_door_pub_2x1",
+          "part": "eu_door_pub_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "m041_win_boulangerie_2x1",
+          "part": "m041_win_boulangerie_2x1_gf2",
           "x": 3,
           "y": 5
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 5,
           "y": 5
         }
       ],
-      "dualCells": 24,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_11_winebar_fromagerie.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_11_winebar_fromagerie.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m041_12_porte_cochere_res",
@@ -3449,12 +3592,12 @@
       "style": "eu_haussmann",
       "interior": "mansion",
       "width": 10,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1,
           "label": "포르트 코셰르 중정문"
@@ -3466,8 +3609,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m041_eu_paris_haussmann",
         "country:eu",
@@ -3482,7 +3623,9 @@
         "파리저택",
         "porte-cochere",
         "courtyard",
-        "hotel-particulier"
+        "hotel-particulier",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3584,6 +3727,17 @@
           "x": 0,
           "y": 8,
           "w": 10,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 10,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
             "eu_wall_haussmann_gf_m"
@@ -3781,34 +3935,35 @@
           "y": 7
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "m041_door_porte_cochere_2x1",
+          "part": "m041_door_porte_cochere_2x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 7,
           "y": 8
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 8,
           "y": 8
         }
       ],
-      "dualCells": 38,
+      "dualCells": 44,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_12_porte_cochere_res.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_12_porte_cochere_res.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m041_13_historic_theater",
@@ -3821,19 +3976,19 @@
       "style": "eu_beauxarts",
       "interior": "theater",
       "width": 11,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1,
           "label": "극장 중앙 로비"
         },
         {
           "x": 6,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1,
           "label": "매표소 입구"
@@ -3845,8 +4000,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cultural",
         "pack:m041_eu_paris_haussmann",
         "country:eu",
@@ -3862,7 +4015,9 @@
         "theater",
         "theatre",
         "belle-epoque",
-        "paris"
+        "paris",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4004,6 +4159,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 11,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 11,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -4187,29 +4353,30 @@
           "y": 8
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 3,
           "y": 9
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 6,
           "y": 9
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 8,
           "y": 9
         }
       ],
-      "dualCells": 50,
+      "dualCells": 58,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_13_historic_theater.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_13_historic_theater.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m041_14_champs_elysees_flagship",
@@ -4222,19 +4389,19 @@
       "style": "eu_haussmann",
       "interior": "department",
       "width": 12,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1,
           "label": "좌측 플래그십 입구"
         },
         {
           "x": 7,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1,
           "label": "우측 플래그십 입구"
@@ -4246,8 +4413,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m041_eu_paris_haussmann",
         "country:eu",
@@ -4262,7 +4427,9 @@
         "파리명품거리",
         "champs-elysees",
         "flagship",
-        "department-store"
+        "department-store",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4375,6 +4542,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 12,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 12,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -4613,34 +4791,35 @@
           "y": 8
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 3,
           "y": 9
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 7,
           "y": 9
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 9,
           "y": 9
         }
       ],
-      "dualCells": 60,
+      "dualCells": 70,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_14_champs_elysees_flagship.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_14_champs_elysees_flagship.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m041_15_haussmann_office",
@@ -4653,12 +4832,12 @@
       "style": "eu_haussmann",
       "interior": "office",
       "width": 10,
-      "height": 10,
+      "height": 11,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1,
           "label": "오스만 오피스 로비"
@@ -4670,8 +4849,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:office",
         "pack:m041_eu_paris_haussmann",
         "country:eu",
@@ -4687,7 +4864,9 @@
         "office",
         "bank",
         "opera",
-        "haussmann"
+        "haussmann",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4801,6 +4980,17 @@
           "x": 0,
           "y": 9,
           "w": 10,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 10,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
             "eu_wall_haussmann_gf_m"
@@ -5023,34 +5213,35 @@
           "y": 8
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 2,
           "y": 9
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 7,
           "y": 9
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 8,
           "y": 9
         }
       ],
-      "dualCells": 46,
+      "dualCells": 52,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_15_haussmann_office.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_15_haussmann_office.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m041_16_latin_quarter_walkup",
@@ -5063,12 +5254,12 @@
       "style": "eu_haussmann",
       "interior": "apartment",
       "width": 6,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 1,
           "h": 1,
           "label": "라탱 워크업 현관"
@@ -5080,8 +5271,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m041_eu_paris_haussmann",
         "country:eu",
@@ -5097,7 +5286,9 @@
         "latin-quarter",
         "walkup",
         "narrow",
-        "paris"
+        "paris",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5198,6 +5389,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 6,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 6,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -5301,19 +5503,20 @@
           "y": 7
         },
         {
-          "part": "eu_door_med_1x1",
+          "part": "eu_door_med_1x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 3,
           "y": 8
         }
       ],
-      "dualCells": 20,
+      "dualCells": 23,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_16_latin_quarter_walkup.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_16_latin_quarter_walkup.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m041_17_penthouse_terrace",
@@ -5326,12 +5529,12 @@
       "style": "eu_haussmann",
       "interior": "penthouse",
       "width": 9,
-      "height": 10,
+      "height": 11,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1,
           "label": "펜트하우스 중정문"
@@ -5343,8 +5546,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m041_eu_paris_haussmann",
         "country:eu",
@@ -5359,7 +5560,9 @@
         "오스만레지던스",
         "penthouse",
         "rooftop-terrace",
-        "paris"
+        "paris",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -5457,6 +5660,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 9,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 9,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -5625,29 +5839,30 @@
           "y": 8
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "m041_door_porte_cochere_2x1",
+          "part": "m041_door_porte_cochere_2x2",
           "x": 3,
           "y": 9
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 6,
           "y": 9
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 7,
           "y": 9
         }
       ],
-      "dualCells": 36,
+      "dualCells": 41,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_17_penthouse_terrace.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_17_penthouse_terrace.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m041_18_antique_passage",
@@ -5660,12 +5875,12 @@
       "style": "eu_haussmann",
       "interior": "arcade",
       "width": 11,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1,
           "label": "파사주 중앙 아치"
@@ -5677,8 +5892,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m041_eu_paris_haussmann",
         "country:eu",
@@ -5694,7 +5907,9 @@
         "passage-couvert",
         "arcade",
         "antique",
-        "paris"
+        "paris",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -5824,6 +6039,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 11,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 11,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -5987,24 +6213,25 @@
           "y": 6
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "m041_door_porte_cochere_2x1",
+          "part": "m041_door_porte_cochere_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "m041_win_boulangerie_2x1",
+          "part": "m041_win_boulangerie_2x1_gf2",
           "x": 8,
           "y": 7
         }
       ],
-      "dualCells": 38,
+      "dualCells": 44,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_18_antique_passage.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_18_antique_passage.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m041_19_twin_mansard_corner",
@@ -6017,19 +6244,19 @@
       "style": "eu_haussmann",
       "interior": "apartment",
       "width": 12,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1,
           "label": "좌측 오스만 입구"
         },
         {
           "x": 8,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1,
           "label": "우측 브라세리 입구"
@@ -6041,8 +6268,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:mixed",
         "pack:m041_eu_paris_haussmann",
         "country:eu",
@@ -6057,7 +6282,9 @@
         "오스만거리",
         "twin-mansard",
         "corner-block",
-        "mixed-use"
+        "mixed-use",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -6171,6 +6398,17 @@
           "x": 0,
           "y": 9,
           "w": 6,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 6,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
             "eu_wall_haussmann_gf_m"
@@ -6275,6 +6513,17 @@
           "macro": "wall_span",
           "x": 6,
           "y": 9,
+          "w": 6,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 10,
           "w": 6,
           "left": "eu_wall_ochre_gf_l",
           "mids": [
@@ -6498,39 +6747,40 @@
           "y": 8
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 2,
           "y": 9
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 7,
           "y": 9
         },
         {
-          "part": "eu_door_pub_2x1",
+          "part": "eu_door_pub_2x2",
           "x": 8,
           "y": 9
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 10,
           "y": 9
         }
       ],
-      "dualCells": 47,
+      "dualCells": 55,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_19_twin_mansard_corner.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_19_twin_mansard_corner.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m041_20_palace_hotel_landmark",
@@ -6543,12 +6793,12 @@
       "style": "eu_beauxarts",
       "interior": "palace_hotel",
       "width": 13,
-      "height": 12,
+      "height": 13,
       "tier": "xlarge",
       "doorEvents": [
         {
           "x": 5,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1,
           "label": "팔라스 호텔 정문"
@@ -6560,8 +6810,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:xlarge",
-        "xlarge",
         "cat:commercial",
         "pack:m041_eu_paris_haussmann",
         "country:eu",
@@ -6577,7 +6825,9 @@
         "palace-hotel",
         "vendome",
         "landmark",
-        "paris"
+        "paris",
+        "tier:xlarge",
+        "xlarge"
       ],
       "stamps": [
         {
@@ -6768,6 +7018,17 @@
           "x": 4,
           "y": 11,
           "w": 5,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 12,
+          "w": 5,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
             "eu_wall_haussmann_gf_m"
@@ -6863,6 +7124,17 @@
           "x": 0,
           "y": 11,
           "w": 4,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 4,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
             "eu_wall_haussmann_gf_m"
@@ -6957,6 +7229,17 @@
           "macro": "wall_span",
           "x": 9,
           "y": 11,
+          "w": 4,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 12,
           "w": 4,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -7300,34 +7583,35 @@
           "y": 10
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 3,
           "y": 11
         },
         {
-          "part": "m041_door_porte_cochere_2x1",
+          "part": "m041_door_porte_cochere_2x2",
           "x": 5,
           "y": 11
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 8,
           "y": 11
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 10,
           "y": 11
         }
       ],
-      "dualCells": 75,
+      "dualCells": 83,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_20_palace_hotel_landmark.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m041_eu_paris_haussmann/assembled/m041_20_palace_hotel_landmark.png",
+      "tallGroundFloor": true
     }
   ]
 }

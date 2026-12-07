@@ -4,7 +4,7 @@
   "region": "kr",
   "title": "한국 성수·홍대·이태원·복합문화 20종",
   "count": 20,
-  "uniqueTilesInPack": 225,
+  "uniqueTilesInPack": 253,
   "buildings": [
     {
       "id": "m020_seongsu_roastery",
@@ -17,12 +17,12 @@
       "style": "kr-seongsu",
       "interior": "cafe",
       "width": 11,
-      "height": 7,
+      "height": 8,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -33,8 +33,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:cafe",
         "pack:m020_kr_seongsu_hip",
         "country:kr",
@@ -53,7 +51,9 @@
         "seongsu",
         "roastery",
         "cafe",
-        "brick"
+        "brick",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -115,6 +115,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 7,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 7,
           "left": "kr_wall_brick_gf_l",
           "mids": [
@@ -182,6 +193,17 @@
           "x": 7,
           "y": 6,
           "w": 4,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 4,
           "left": "kr_wall_brick_gf_l",
           "mids": [
             "kr_wall_brick_gf_m"
@@ -239,24 +261,25 @@
           "y": 5
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "kr_door_sangga_2x1",
+          "part": "kr_door_sangga_2x2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 8,
           "y": 6
         }
       ],
-      "dualCells": 23,
+      "dualCells": 29,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m020_kr_seongsu_hip/assembled/m020_seongsu_roastery.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m020_kr_seongsu_hip/assembled/m020_seongsu_roastery.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m020_popup_flagship_cube",
@@ -269,12 +292,12 @@
       "style": "kr-seongsu",
       "interior": "shop",
       "width": 8,
-      "height": 8,
-      "tier": "medium",
+      "height": 9,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -285,8 +308,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m020_kr_seongsu_hip",
         "country:kr",
@@ -303,7 +324,9 @@
         "전시",
         "popup",
         "flagship",
-        "modern"
+        "modern",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -378,6 +401,17 @@
           "x": 0,
           "y": 7,
           "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -440,24 +474,25 @@
           "y": 5
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "kr_door_apt_2x1",
+          "part": "kr_door_apt_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 5,
           "y": 7
         }
       ],
-      "dualCells": 21,
+      "dualCells": 27,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m020_kr_seongsu_hip/assembled/m020_popup_flagship_cube.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m020_kr_seongsu_hip/assembled/m020_popup_flagship_cube.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m020_hongdae_live_club",
@@ -470,12 +505,12 @@
       "style": "kr-hongdae",
       "interior": "club",
       "width": 7,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -486,8 +521,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:entertainment",
         "pack:m020_kr_seongsu_hip",
         "country:kr",
@@ -505,7 +538,9 @@
         "hongdae",
         "indie",
         "live-music",
-        "club"
+        "club",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -580,6 +615,17 @@
           "x": 0,
           "y": 7,
           "w": 7,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
           "left": "kr_wall_brick_gf_l",
           "mids": [
             "kr_wall_brick_gf_m"
@@ -632,19 +678,20 @@
           "y": 6
         },
         {
-          "part": "kr_door_shutter_2x1",
+          "part": "kr_door_shutter_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 4,
           "y": 7
         }
       ],
-      "dualCells": 16,
+      "dualCells": 20,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m020_kr_seongsu_hip/assembled/m020_hongdae_live_club.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m020_kr_seongsu_hip/assembled/m020_hongdae_live_club.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m020_rooftop_craft_pub",
@@ -657,12 +704,12 @@
       "style": "kr-itaewon",
       "interior": "pub",
       "width": 9,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -673,8 +720,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:restaurant",
         "pack:m020_kr_seongsu_hip",
         "country:kr",
@@ -692,7 +737,9 @@
         "itaewon",
         "rooftop",
         "craft-beer",
-        "pub"
+        "pub",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -767,6 +814,17 @@
           "x": 0,
           "y": 7,
           "w": 9,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
           "left": "kr_wall_brick_gf_l",
           "mids": [
             "kr_wall_brick_gf_m"
@@ -829,24 +887,25 @@
           "y": 6
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "kr_door_sangga_2x1",
+          "part": "kr_door_sangga_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 6,
           "y": 7
         }
       ],
-      "dualCells": 25,
+      "dualCells": 31,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m020_kr_seongsu_hip/assembled/m020_rooftop_craft_pub.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m020_kr_seongsu_hip/assembled/m020_rooftop_craft_pub.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m020_contemporary_gallery",
@@ -859,12 +918,12 @@
       "style": "kr-seongsu",
       "interior": "gallery",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -875,8 +934,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:cultural",
         "pack:m020_kr_seongsu_hip",
         "country:kr",
@@ -893,7 +950,9 @@
         "로프트",
         "gallery",
         "contemporary-art",
-        "loft"
+        "loft",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -967,6 +1026,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 7,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -1049,6 +1119,17 @@
           "x": 7,
           "y": 7,
           "w": 5,
+          "left": "kr_wall_glass_l",
+          "mids": [
+            "kr_wall_glass_mA"
+          ],
+          "right": "kr_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 8,
+          "w": 5,
           "left": "kr_wall_glass_gf_l",
           "mids": [
             "kr_wall_glass_gf_m"
@@ -1096,24 +1177,25 @@
           "y": 5
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 8,
           "y": 7
         }
       ],
-      "dualCells": 19,
+      "dualCells": 25,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m020_kr_seongsu_hip/assembled/m020_contemporary_gallery.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m020_kr_seongsu_hip/assembled/m020_contemporary_gallery.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m020_vintage_showroom",
@@ -1126,12 +1208,12 @@
       "style": "kr-seongsu",
       "interior": "shop",
       "width": 7,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1142,8 +1224,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m020_kr_seongsu_hip",
         "country:kr",
@@ -1161,7 +1241,9 @@
         "부티크",
         "vintage",
         "fashion",
-        "showroom"
+        "showroom",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1239,6 +1321,17 @@
           "x": 0,
           "y": 6,
           "w": 7,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
           "left": "kr_wall_brick_gf_l",
           "mids": [
             "kr_wall_brick_gf_m"
@@ -1276,19 +1369,20 @@
           "y": 5
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "kr_door_sangga_2x1",
+          "part": "kr_door_sangga_2x2",
           "x": 4,
           "y": 6
         }
       ],
-      "dualCells": 13,
+      "dualCells": 17,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m020_kr_seongsu_hip/assembled/m020_vintage_showroom.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m020_kr_seongsu_hip/assembled/m020_vintage_showroom.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m020_itaewon_bistro",
@@ -1301,12 +1395,12 @@
       "style": "kr-itaewon",
       "interior": "restaurant",
       "width": 8,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -1317,8 +1411,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:restaurant",
         "pack:m020_kr_seongsu_hip",
         "country:kr",
@@ -1335,7 +1427,9 @@
         "언덕길",
         "itaewon",
         "bistro",
-        "restaurant"
+        "restaurant",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1422,6 +1516,17 @@
           "x": 0,
           "y": 8,
           "w": 8,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 8,
           "left": "kr_wall_brick_gf_l",
           "mids": [
             "kr_wall_brick_gf_m"
@@ -1494,24 +1599,25 @@
           "y": 7
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "kr_door_sangga_2x1",
+          "part": "kr_door_sangga_2x2",
           "x": 3,
           "y": 8
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 5,
           "y": 8
         }
       ],
-      "dualCells": 24,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m020_kr_seongsu_hip/assembled/m020_itaewon_bistro.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m020_kr_seongsu_hip/assembled/m020_itaewon_bistro.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m020_brick_bakery_factory",
@@ -1524,12 +1630,12 @@
       "style": "kr-seongsu",
       "interior": "bakery",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -1540,8 +1646,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:cafe",
         "pack:m020_kr_seongsu_hip",
         "country:kr",
@@ -1559,7 +1663,9 @@
         "유리온실",
         "bakery",
         "factory",
-        "cafe"
+        "cafe",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1634,6 +1740,17 @@
           "x": 0,
           "y": 7,
           "w": 8,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
           "left": "kr_wall_brick_gf_l",
           "mids": [
             "kr_wall_brick_gf_m"
@@ -1703,6 +1820,17 @@
           "x": 8,
           "y": 7,
           "w": 4,
+          "left": "kr_wall_glass_l",
+          "mids": [
+            "kr_wall_glass_mA"
+          ],
+          "right": "kr_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
+          "w": 4,
           "left": "kr_wall_glass_gf_l",
           "mids": [
             "kr_wall_glass_gf_m"
@@ -1760,29 +1888,30 @@
           "y": 6
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "kr_door_sangga_2x1",
+          "part": "kr_door_sangga_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "m020_win_arch_cafe_2x1",
+          "part": "m020_win_arch_cafe_2x1_gf2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 9,
           "y": 7
         }
       ],
-      "dualCells": 25,
+      "dualCells": 33,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m020_kr_seongsu_hip/assembled/m020_brick_bakery_factory.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m020_kr_seongsu_hip/assembled/m020_brick_bakery_factory.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m020_lp_vinyl_bar",
@@ -1795,12 +1924,12 @@
       "style": "kr-modern-hanok",
       "interior": "bar",
       "width": 6,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1811,8 +1940,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:entertainment",
         "pack:m020_kr_seongsu_hip",
         "country:kr",
@@ -1830,7 +1957,9 @@
         "모던한옥",
         "vinyl",
         "listening-bar",
-        "bar"
+        "bar",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1908,6 +2037,17 @@
           "x": 0,
           "y": 6,
           "w": 6,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
           "left": "kr_wall_hanok_gf_l",
           "mids": [
             "kr_wall_hanok_gf_m"
@@ -1940,24 +2080,25 @@
           "y": 5
         },
         {
-          "part": "kr_win_hanok_lattice",
+          "part": "kr_win_hanok_lattice_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "kr_door_hanok_2x1",
+          "part": "kr_door_hanok_2x2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "kr_win_hanok_lattice",
+          "part": "kr_win_hanok_lattice_gf2",
           "x": 4,
           "y": 6
         }
       ],
-      "dualCells": 10,
+      "dualCells": 14,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m020_kr_seongsu_hip/assembled/m020_lp_vinyl_bar.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m020_kr_seongsu_hip/assembled/m020_lp_vinyl_bar.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m020_modern_jjimjilbang",
@@ -1970,12 +2111,12 @@
       "style": "kr-urban",
       "interior": "sauna",
       "width": 11,
-      "height": 10,
+      "height": 11,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -1986,8 +2127,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:wellness",
         "pack:m020_kr_seongsu_hip",
         "country:kr",
@@ -2004,7 +2143,9 @@
         "불가마",
         "jjimjilbang",
         "sauna",
-        "spa"
+        "spa",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2102,6 +2243,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 11,
+          "left": "kr_wall_sangga_l",
+          "mids": [
+            "kr_wall_sangga_mA"
+          ],
+          "right": "kr_wall_sangga_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 11,
           "left": "kr_wall_sangga_gf_l",
           "mids": [
@@ -2210,24 +2362,25 @@
           "y": 8
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 2,
           "y": 9
         },
         {
-          "part": "kr_door_sangga_2x1",
+          "part": "kr_door_sangga_2x2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 7,
           "y": 9
         }
       ],
-      "dualCells": 39,
+      "dualCells": 45,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m020_kr_seongsu_hip/assembled/m020_modern_jjimjilbang.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m020_kr_seongsu_hip/assembled/m020_modern_jjimjilbang.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m020_retro_bathhouse",
@@ -2240,12 +2393,12 @@
       "style": "kr-retro",
       "interior": "bathhouse",
       "width": 9,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -2256,8 +2409,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:wellness",
         "pack:m020_kr_seongsu_hip",
         "country:kr",
@@ -2274,7 +2425,9 @@
         "동네목욕탕",
         "bathhouse",
         "chimney",
-        "retro"
+        "retro",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2349,6 +2502,17 @@
           "x": 0,
           "y": 7,
           "w": 9,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
           "left": "kr_wall_brick_gf_l",
           "mids": [
             "kr_wall_brick_gf_m"
@@ -2411,24 +2575,25 @@
           "y": 6
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "kr_door_sangga_2x1",
+          "part": "kr_door_sangga_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 6,
           "y": 7
         }
       ],
-      "dualCells": 21,
+      "dualCells": 27,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m020_kr_seongsu_hip/assembled/m020_retro_bathhouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m020_kr_seongsu_hip/assembled/m020_retro_bathhouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m020_hypermarket_mart",
@@ -2441,18 +2606,18 @@
       "style": "kr-urban",
       "interior": "mart",
       "width": 15,
-      "height": 9,
-      "tier": "medium",
+      "height": 10,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -2463,8 +2628,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m020_kr_seongsu_hip",
         "country:kr",
@@ -2481,7 +2644,9 @@
         "마트",
         "hypermarket",
         "supermarket",
-        "mart"
+        "mart",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2567,6 +2732,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 15,
+          "left": "kr_wall_apt_l",
+          "mids": [
+            "kr_wall_apt_mA"
+          ],
+          "right": "kr_wall_apt_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 15,
           "left": "kr_wall_apt_gf_l",
           "mids": [
@@ -2665,29 +2841,30 @@
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 8,
           "y": 8
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 11,
           "y": 8
         }
       ],
-      "dualCells": 41,
+      "dualCells": 49,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m020_kr_seongsu_hip/assembled/m020_hypermarket_mart.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m020_kr_seongsu_hip/assembled/m020_hypermarket_mart.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m020_multiplex_cinema",
@@ -2700,18 +2877,18 @@
       "style": "kr-urban",
       "interior": "cinema",
       "width": 13,
-      "height": 11,
-      "tier": "medium",
+      "height": 12,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -2722,8 +2899,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:entertainment",
         "pack:m020_kr_seongsu_hip",
         "country:kr",
@@ -2740,7 +2915,9 @@
         "복합관",
         "cinema",
         "multiplex",
-        "theater"
+        "theater",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2850,6 +3027,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 13,
+          "left": "kr_wall_glass_l",
+          "mids": [
+            "kr_wall_glass_mA"
+          ],
+          "right": "kr_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 13,
           "left": "kr_wall_glass_gf_l",
           "mids": [
@@ -2953,29 +3141,30 @@
           "y": 9
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 4,
           "y": 10
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 7,
           "y": 10
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 10,
           "y": 10
         }
       ],
-      "dualCells": 41,
+      "dualCells": 49,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m020_kr_seongsu_hip/assembled/m020_multiplex_cinema.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m020_kr_seongsu_hip/assembled/m020_multiplex_cinema.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m020_bowling_arcade",
@@ -2988,12 +3177,12 @@
       "style": "kr-hongdae",
       "interior": "arcade",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -3004,8 +3193,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:entertainment",
         "pack:m020_kr_seongsu_hip",
         "country:kr",
@@ -3022,7 +3209,9 @@
         "라운지",
         "bowling",
         "arcade",
-        "lounge"
+        "lounge",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3097,6 +3286,17 @@
           "x": 0,
           "y": 7,
           "w": 10,
+          "left": "kr_wall_sangga_l",
+          "mids": [
+            "kr_wall_sangga_mA"
+          ],
+          "right": "kr_wall_sangga_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
           "left": "kr_wall_sangga_gf_l",
           "mids": [
             "kr_wall_sangga_gf_m"
@@ -3169,24 +3369,25 @@
           "y": 6
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "kr_door_sangga_2x1",
+          "part": "kr_door_sangga_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 26,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m020_kr_seongsu_hip/assembled/m020_bowling_arcade.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m020_kr_seongsu_hip/assembled/m020_bowling_arcade.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m020_boutique_design_hotel",
@@ -3199,12 +3400,12 @@
       "style": "kr-seongsu",
       "interior": "hotel",
       "width": 10,
-      "height": 12,
+      "height": 13,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -3215,8 +3416,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:hospitality",
         "pack:m020_kr_seongsu_hip",
         "country:kr",
@@ -3233,7 +3432,9 @@
         "호텔",
         "루프탑",
         "boutique-hotel",
-        "hotel"
+        "hotel",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3538,6 +3739,17 @@
           "x": 0,
           "y": 11,
           "w": 10,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 10,
           "left": "kr_wall_brick_gf_l",
           "mids": [
             "kr_wall_brick_gf_m"
@@ -3620,24 +3832,25 @@
           "y": 10
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 4,
           "y": 11
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 7,
           "y": 11
         }
       ],
-      "dualCells": 26,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m020_kr_seongsu_hip/assembled/m020_boutique_design_hotel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m020_kr_seongsu_hip/assembled/m020_boutique_design_hotel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m020_artist_studio_loft",
@@ -3650,12 +3863,12 @@
       "style": "kr-seongsu",
       "interior": "studio",
       "width": 10,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -3666,8 +3879,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:cultural",
         "pack:m020_kr_seongsu_hip",
         "country:kr",
@@ -3685,7 +3896,9 @@
         "공방",
         "artist",
         "studio",
-        "loft"
+        "loft",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3787,6 +4000,17 @@
           "x": 0,
           "y": 8,
           "w": 10,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 10,
           "left": "kr_wall_brick_gf_l",
           "mids": [
             "kr_wall_brick_gf_m"
@@ -3839,24 +4063,25 @@
           "y": 7
         },
         {
-          "part": "gl_win_factory_2x1",
+          "part": "gl_win_factory_2x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "kr_door_shutter_2x1",
+          "part": "kr_door_shutter_2x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 7,
           "y": 8
         }
       ],
-      "dualCells": 24,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m020_kr_seongsu_hip/assembled/m020_artist_studio_loft.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m020_kr_seongsu_hip/assembled/m020_artist_studio_loft.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m020_rooftop_brunch_house",
@@ -3869,12 +4094,12 @@
       "style": "kr-seongsu",
       "interior": "cafe",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3885,8 +4110,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cafe",
         "pack:m020_kr_seongsu_hip",
         "country:kr",
@@ -3903,7 +4126,9 @@
         "정원카페",
         "brunch",
         "rooftop-garden",
-        "cafe"
+        "cafe",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3966,6 +4191,17 @@
           "x": 0,
           "y": 6,
           "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -4013,24 +4249,25 @@
           "y": 5
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "kr_door_hanok_2x1",
+          "part": "kr_door_hanok_2x2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 5,
           "y": 6
         }
       ],
-      "dualCells": 22,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m020_kr_seongsu_hip/assembled/m020_rooftop_brunch_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m020_kr_seongsu_hip/assembled/m020_rooftop_brunch_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m020_cosmetics_flagship",
@@ -4043,12 +4280,12 @@
       "style": "kr-seongsu",
       "interior": "shop",
       "width": 9,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -4059,8 +4296,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m020_kr_seongsu_hip",
         "country:kr",
@@ -4077,7 +4312,9 @@
         "플래그십스토어",
         "cosmetics",
         "k-beauty",
-        "flagship"
+        "flagship",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4164,6 +4401,17 @@
           "x": 0,
           "y": 8,
           "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 9,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -4246,24 +4494,25 @@
           "y": 7
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 3,
           "y": 8
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 6,
           "y": 8
         }
       ],
-      "dualCells": 29,
+      "dualCells": 35,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m020_kr_seongsu_hip/assembled/m020_cosmetics_flagship.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m020_kr_seongsu_hip/assembled/m020_cosmetics_flagship.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m020_street_fashion_multishop",
@@ -4276,12 +4525,12 @@
       "style": "kr-hongdae",
       "interior": "shop",
       "width": 7,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -4292,8 +4541,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m020_kr_seongsu_hip",
         "country:kr",
@@ -4310,7 +4557,9 @@
         "패션",
         "streetwear",
         "fashion",
-        "multi-shop"
+        "multi-shop",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4385,6 +4634,17 @@
           "x": 0,
           "y": 7,
           "w": 7,
+          "left": "kr_wall_glass_l",
+          "mids": [
+            "kr_wall_glass_mA"
+          ],
+          "right": "kr_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
           "left": "kr_wall_glass_gf_l",
           "mids": [
             "kr_wall_glass_gf_m"
@@ -4437,19 +4697,20 @@
           "y": 6
         },
         {
-          "part": "kr_door_sangga_2x1",
+          "part": "kr_door_sangga_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 4,
           "y": 7
         }
       ],
-      "dualCells": 19,
+      "dualCells": 23,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m020_kr_seongsu_hip/assembled/m020_street_fashion_multishop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m020_kr_seongsu_hip/assembled/m020_street_fashion_multishop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m020_seongsu_cultural_hall",
@@ -4462,18 +4723,18 @@
       "style": "kr-seongsu",
       "interior": "cultural_hall",
       "width": 15,
-      "height": 11,
+      "height": 12,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -4484,8 +4745,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:cultural",
         "pack:m020_kr_seongsu_hip",
         "country:kr",
@@ -4503,7 +4762,9 @@
         "랜드마크",
         "cultural-complex",
         "hall",
-        "seongsu"
+        "seongsu",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4629,6 +4890,17 @@
           "x": 3,
           "y": 10,
           "w": 9,
+          "left": "kr_wall_glass_l",
+          "mids": [
+            "kr_wall_glass_mA"
+          ],
+          "right": "kr_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 11,
+          "w": 9,
           "left": "kr_wall_glass_gf_l",
           "mids": [
             "kr_wall_glass_gf_m"
@@ -4719,6 +4991,17 @@
           "x": 0,
           "y": 10,
           "w": 3,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 3,
           "left": "kr_wall_brick_gf_l",
           "mids": [
             "kr_wall_brick_gf_m"
@@ -4808,6 +5091,17 @@
           "macro": "wall_span",
           "x": 12,
           "y": 10,
+          "w": 3,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 12,
+          "y": 11,
           "w": 3,
           "left": "kr_wall_brick_gf_l",
           "mids": [
@@ -4926,34 +5220,35 @@
           "y": 8
         },
         {
-          "part": "kr_win_casement_lit",
+          "part": "kr_win_casement_lit_gf2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 4,
           "y": 10
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 6,
           "y": 10
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 9,
           "y": 10
         },
         {
-          "part": "kr_win_casement_lit",
+          "part": "kr_win_casement_lit_gf2",
           "x": 13,
           "y": 10
         }
       ],
-      "dualCells": 36,
+      "dualCells": 44,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m020_kr_seongsu_hip/assembled/m020_seongsu_cultural_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m020_kr_seongsu_hip/assembled/m020_seongsu_cultural_hall.png",
+      "tallGroundFloor": true
     }
   ]
 }

@@ -4,7 +4,7 @@
   "region": "sea",
   "title": "동남아 야시장·스트리트푸드 상가 20종",
   "count": 20,
-  "uniqueTilesInPack": 176,
+  "uniqueTilesInPack": 199,
   "buildings": [
     {
       "id": "m053_sea_padthai_corner",
@@ -17,12 +17,12 @@
       "style": "sea",
       "interior": "restaurant",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -33,8 +33,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m053_sea_nightmarket",
         "country:sea",
@@ -50,7 +48,9 @@
         "bangkok",
         "pad-thai",
         "wok",
-        "street-food"
+        "street-food",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -121,6 +121,17 @@
           "x": 0,
           "y": 5,
           "w": 7,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
           "left": "sea_wall_yellow_gf_l",
           "mids": [
             "sea_wall_yellow_gf_m"
@@ -168,24 +179,25 @@
           "y": 4
         },
         {
-          "part": "m053_win_foodstall_2x1",
+          "part": "m053_win_foodstall_2x1_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "sea_door_shutter_2x1",
+          "part": "sea_door_shutter_2x2",
           "x": 3,
           "y": 5
         },
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 5,
-          "y": 5
+          "y": 6
         }
       ],
-      "dualCells": 17,
+      "dualCells": 21,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m053_sea_nightmarket/assembled/m053_sea_padthai_corner.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m053_sea_nightmarket/assembled/m053_sea_padthai_corner.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m053_sea_chiangmai_craft",
@@ -198,12 +210,12 @@
       "style": "sea",
       "interior": "market",
       "width": 10,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -214,8 +226,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m053_sea_nightmarket",
         "country:sea",
@@ -230,7 +240,9 @@
         "티크",
         "chiang-mai",
         "night-bazaar",
-        "craft-hall"
+        "craft-hall",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -313,6 +325,17 @@
           "x": 0,
           "y": 6,
           "w": 10,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
           "left": "sea_wall_teak_gf_l",
           "mids": [
             "sea_wall_teak_gf_m"
@@ -375,24 +398,25 @@
           "y": 5
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "sea_door_teak_2x1",
+          "part": "sea_door_teak_2x2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 7,
           "y": 6
         }
       ],
-      "dualCells": 24,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m053_sea_nightmarket/assembled/m053_sea_chiangmai_craft.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m053_sea_nightmarket/assembled/m053_sea_chiangmai_craft.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m053_sea_fruit_market",
@@ -405,12 +429,12 @@
       "style": "sea",
       "interior": "market",
       "width": 9,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -421,8 +445,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m053_sea_nightmarket",
         "country:sea",
@@ -437,7 +459,9 @@
         "청과",
         "mango",
         "durian",
-        "fruit-market"
+        "fruit-market",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -503,6 +527,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "sea_wall_yellow_gf_l",
           "mids": [
             "sea_wall_yellow_gf_m"
@@ -547,15 +582,15 @@
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 0,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 2,
           "y": 5
         },
         {
-          "part": "m053_win_foodstall_2x1",
+          "part": "m053_win_foodstall_2x1_gf2",
           "x": 4,
           "y": 5
         },
@@ -600,6 +635,17 @@
           "x": 6,
           "y": 5,
           "w": 3,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 3,
           "left": "sea_wall_conc_gf_l",
           "mids": [
             "sea_wall_conc_gf_m"
@@ -612,14 +658,15 @@
           "y": 4
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 6,
           "y": 5
         }
       ],
-      "dualCells": 20,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m053_sea_nightmarket/assembled/m053_sea_fruit_market.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m053_sea_nightmarket/assembled/m053_sea_fruit_market.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m053_sea_thai_massage",
@@ -632,12 +679,12 @@
       "style": "sea",
       "interior": "spa",
       "width": 6,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -648,8 +695,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m053_sea_nightmarket",
         "country:sea",
@@ -664,7 +709,9 @@
         "방콕",
         "thai-massage",
         "spa",
-        "shophouse"
+        "shophouse",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -742,6 +789,17 @@
           "x": 0,
           "y": 6,
           "w": 6,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
           "left": "sea_wall_pink_gf_l",
           "mids": [
             "sea_wall_pink_gf_m"
@@ -791,32 +849,33 @@
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 0,
-          "y": 6
+          "y": 7
         },
         {
-          "part": "sea_win_casement_lit",
+          "part": "sea_win_casement_lit_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "sea_door_teak_2x1",
+          "part": "sea_door_teak_2x2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "sea_win_casement_lit",
+          "part": "sea_win_casement_lit_gf2",
           "x": 4,
           "y": 6
         },
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 5,
-          "y": 6
+          "y": 7
         }
       ],
-      "dualCells": 17,
+      "dualCells": 21,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m053_sea_nightmarket/assembled/m053_sea_thai_massage.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m053_sea_nightmarket/assembled/m053_sea_thai_massage.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m053_sea_khaosan_pub",
@@ -829,12 +888,12 @@
       "style": "sea",
       "interior": "bar",
       "width": 7,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -845,8 +904,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m053_sea_nightmarket",
         "country:sea",
@@ -863,7 +920,9 @@
         "khao-san",
         "neon",
         "pub",
-        "backpacker"
+        "backpacker",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -965,6 +1024,17 @@
           "x": 0,
           "y": 7,
           "w": 7,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
           "left": "sea_wall_teal_gf_l",
           "mids": [
             "sea_wall_teal_gf_m"
@@ -1032,19 +1102,20 @@
           "y": 6
         },
         {
-          "part": "sea_door_glass_2x1",
+          "part": "sea_door_glass_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 4,
           "y": 7
         }
       ],
-      "dualCells": 25,
+      "dualCells": 29,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m053_sea_nightmarket/assembled/m053_sea_khaosan_pub.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m053_sea_nightmarket/assembled/m053_sea_khaosan_pub.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m053_sea_hawker_center",
@@ -1057,18 +1128,18 @@
       "style": "sea",
       "interior": "food_court",
       "width": 11,
-      "height": 7,
-      "tier": "small",
+      "height": 8,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1079,8 +1150,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m053_sea_nightmarket",
         "country:sea",
@@ -1095,7 +1164,9 @@
         "쿠알라룸푸르",
         "hawker-center",
         "food-court",
-        "street-food"
+        "street-food",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1188,6 +1259,17 @@
           "x": 0,
           "y": 6,
           "w": 11,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 11,
           "left": "sea_wall_conc_gf_l",
           "mids": [
             "sea_wall_conc_gf_m"
@@ -1260,29 +1342,30 @@
           "y": 5
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "m053_win_foodstall_2x1",
+          "part": "m053_win_foodstall_2x1_gf2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "m053_win_foodstall_2x1",
+          "part": "m053_win_foodstall_2x1_gf2",
           "x": 6,
           "y": 6
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 8,
           "y": 6
         }
       ],
-      "dualCells": 32,
+      "dualCells": 40,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m053_sea_nightmarket/assembled/m053_sea_hawker_center.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m053_sea_nightmarket/assembled/m053_sea_hawker_center.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m053_sea_satay_grill",
@@ -1295,12 +1378,12 @@
       "style": "sea",
       "interior": "restaurant",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -1311,8 +1394,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m053_sea_nightmarket",
         "country:sea",
@@ -1328,7 +1409,9 @@
         "satay",
         "grill",
         "bbq",
-        "shophouse"
+        "shophouse",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1401,6 +1484,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "sea_wall_conc_gf_l",
           "mids": [
             "sea_wall_conc_gf_m"
@@ -1433,19 +1527,20 @@
           "y": 4
         },
         {
-          "part": "m053_win_foodstall_2x1",
+          "part": "m053_win_foodstall_2x1_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "sea_door_shutter_2x1",
+          "part": "sea_door_shutter_2x2",
           "x": 3,
           "y": 5
         }
       ],
-      "dualCells": 14,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m053_sea_nightmarket/assembled/m053_sea_satay_grill.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m053_sea_nightmarket/assembled/m053_sea_satay_grill.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m053_sea_boba_coffee",
@@ -1458,12 +1553,12 @@
       "style": "sea",
       "interior": "cafe",
       "width": 5,
-      "height": 5,
+      "height": 6,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 4,
+          "y": 5,
           "w": 2,
           "h": 1
         }
@@ -1474,8 +1569,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m053_sea_nightmarket",
         "country:sea",
@@ -1490,7 +1583,9 @@
         "음료점",
         "bubble-tea",
         "iced-coffee",
-        "cafe"
+        "cafe",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -1546,6 +1641,17 @@
           "x": 0,
           "y": 4,
           "w": 5,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
           "left": "sea_wall_pink_gf_l",
           "mids": [
             "sea_wall_pink_gf_m"
@@ -1568,19 +1674,20 @@
           "y": 3
         },
         {
-          "part": "sea_door_glass_2x1",
+          "part": "sea_door_glass_2x2",
           "x": 1,
           "y": 4
         },
         {
-          "part": "sea_win_casement_lit",
+          "part": "sea_win_casement_lit_gf2",
           "x": 3,
           "y": 4
         }
       ],
-      "dualCells": 9,
+      "dualCells": 12,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m053_sea_nightmarket/assembled/m053_sea_boba_coffee.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m053_sea_nightmarket/assembled/m053_sea_boba_coffee.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m053_sea_batik_souvenir",
@@ -1593,12 +1700,12 @@
       "style": "sea",
       "interior": "shop",
       "width": 7,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1609,8 +1716,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m053_sea_nightmarket",
         "country:sea",
@@ -1626,7 +1731,9 @@
         "batik",
         "souvenir",
         "textile",
-        "shop"
+        "shop",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1704,6 +1811,17 @@
           "x": 0,
           "y": 6,
           "w": 7,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
           "left": "sea_wall_teal_gf_l",
           "mids": [
             "sea_wall_teal_gf_m"
@@ -1761,19 +1879,20 @@
           "y": 5
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "m053_door_arcade_2x1",
+          "part": "m053_door_arcade_2x2",
           "x": 4,
           "y": 6
         }
       ],
-      "dualCells": 17,
+      "dualCells": 21,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m053_sea_nightmarket/assembled/m053_sea_batik_souvenir.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m053_sea_nightmarket/assembled/m053_sea_batik_souvenir.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m053_sea_spice_grocer",
@@ -1786,12 +1905,12 @@
       "style": "sea",
       "interior": "shop",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -1802,8 +1921,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m053_sea_nightmarket",
         "country:sea",
@@ -1819,7 +1936,9 @@
         "spice",
         "curry",
         "grocer",
-        "market"
+        "market",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1885,6 +2004,17 @@
           "x": 0,
           "y": 5,
           "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -1927,24 +2057,25 @@
           "y": 4
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 4,
           "y": 5
         },
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 6,
-          "y": 5
+          "y": 6
         }
       ],
-      "dualCells": 16,
+      "dualCells": 20,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m053_sea_nightmarket/assembled/m053_sea_spice_grocer.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m053_sea_nightmarket/assembled/m053_sea_spice_grocer.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m053_sea_tuktuk_garage",
@@ -1957,18 +2088,18 @@
       "style": "sea",
       "interior": "garage",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         },
         {
           "x": 4,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -1979,8 +2110,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m053_sea_nightmarket",
         "country:sea",
@@ -1997,7 +2126,9 @@
         "tuk-tuk",
         "scooter",
         "rental",
-        "garage"
+        "garage",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2065,6 +2196,17 @@
           "x": 0,
           "y": 5,
           "w": 3,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
           "left": "sea_wall_conc_gf_l",
           "mids": [
             "sea_wall_conc_gf_m"
@@ -2082,7 +2224,7 @@
           "y": 3
         },
         {
-          "part": "sea_door_wood_1x1",
+          "part": "sea_door_wood_1x2",
           "x": 1,
           "y": 5
         },
@@ -2137,6 +2279,17 @@
           "x": 3,
           "y": 5,
           "w": 5,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 5,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
             "gl_wall_industrial_gf_m"
@@ -2159,19 +2312,20 @@
           "y": 4
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 4,
           "y": 5
         },
         {
           "part": "sea_prop_ac_unit",
           "x": 6,
-          "y": 5
+          "y": 6
         }
       ],
-      "dualCells": 12,
+      "dualCells": 15,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m053_sea_nightmarket/assembled/m053_sea_tuktuk_garage.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m053_sea_nightmarket/assembled/m053_sea_tuktuk_garage.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m053_sea_rooftop_skybar",
@@ -2184,12 +2338,12 @@
       "style": "sea",
       "interior": "bar",
       "width": 8,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -2200,8 +2354,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m053_sea_nightmarket",
         "country:sea",
@@ -2217,7 +2369,9 @@
         "rooftop",
         "sky-bar",
         "neon",
-        "lounge"
+        "lounge",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2331,6 +2485,17 @@
           "x": 0,
           "y": 8,
           "w": 8,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 8,
           "left": "sea_wall_conc_gf_l",
           "mids": [
             "sea_wall_conc_gf_m"
@@ -2403,24 +2568,25 @@
           "y": 7
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "sea_door_glass_2x1",
+          "part": "sea_door_glass_2x2",
           "x": 4,
           "y": 8
         },
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 6,
-          "y": 8
+          "y": 9
         }
       ],
-      "dualCells": 30,
+      "dualCells": 34,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m053_sea_nightmarket/assembled/m053_sea_rooftop_skybar.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m053_sea_nightmarket/assembled/m053_sea_rooftop_skybar.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m053_sea_chinatown_gold",
@@ -2433,18 +2599,18 @@
       "style": "sea",
       "interior": "restaurant",
       "width": 9,
-      "height": 8,
-      "tier": "small",
+      "height": 9,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -2455,8 +2621,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m053_sea_nightmarket",
         "country:sea",
@@ -2472,7 +2636,9 @@
         "chinatown",
         "yaowarat",
         "gold-shop",
-        "dimsum"
+        "dimsum",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2562,6 +2728,17 @@
           "x": 0,
           "y": 7,
           "w": 6,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
           "left": "sea_wall_pink_gf_l",
           "mids": [
             "sea_wall_pink_gf_m"
@@ -2619,12 +2796,12 @@
           "y": 6
         },
         {
-          "part": "m053_door_arcade_2x1",
+          "part": "m053_door_arcade_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "m053_win_foodstall_2x1",
+          "part": "m053_win_foodstall_2x1_gf2",
           "x": 3,
           "y": 7
         },
@@ -2693,6 +2870,17 @@
           "x": 6,
           "y": 7,
           "w": 3,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 8,
+          "w": 3,
           "left": "sea_wall_yellow_gf_l",
           "mids": [
             "sea_wall_yellow_gf_m"
@@ -2715,14 +2903,15 @@
           "y": 6
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 6,
           "y": 7
         }
       ],
-      "dualCells": 27,
+      "dualCells": 33,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m053_sea_nightmarket/assembled/m053_sea_chinatown_gold.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m053_sea_nightmarket/assembled/m053_sea_chinatown_gold.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m053_sea_seafood_pavilion",
@@ -2735,12 +2924,12 @@
       "style": "sea",
       "interior": "restaurant",
       "width": 10,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -2751,8 +2940,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m053_sea_nightmarket",
         "country:sea",
@@ -2768,7 +2955,9 @@
         "seafood",
         "grill",
         "pavilion",
-        "thatch"
+        "thatch",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2844,6 +3033,17 @@
           "x": 0,
           "y": 5,
           "w": 10,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
           "left": "sea_wall_teak_gf_l",
           "mids": [
             "sea_wall_teak_gf_m"
@@ -2891,24 +3091,25 @@
           "y": 4
         },
         {
-          "part": "m053_win_foodstall_2x1",
+          "part": "m053_win_foodstall_2x1_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 4,
           "y": 5
         },
         {
-          "part": "m053_win_foodstall_2x1",
+          "part": "m053_win_foodstall_2x1_gf2",
           "x": 7,
           "y": 5
         }
       ],
-      "dualCells": 20,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m053_sea_nightmarket/assembled/m053_sea_seafood_pavilion.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m053_sea_nightmarket/assembled/m053_sea_seafood_pavilion.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m053_sea_reggae_pub",
@@ -2921,12 +3122,12 @@
       "style": "sea",
       "interior": "bar",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -2937,8 +3138,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m053_sea_nightmarket",
         "country:sea",
@@ -2954,7 +3153,9 @@
         "reggae",
         "live-music",
         "beach-pub",
-        "bar"
+        "bar",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3020,6 +3221,17 @@
           "x": 0,
           "y": 5,
           "w": 7,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
           "left": "sea_wall_teak_gf_l",
           "mids": [
             "sea_wall_teak_gf_m"
@@ -3069,27 +3281,28 @@
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 0,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "sea_door_teak_2x1",
+          "part": "sea_door_teak_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 4,
           "y": 5
         },
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 6,
-          "y": 5
+          "y": 6
         }
       ],
-      "dualCells": 17,
+      "dualCells": 21,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m053_sea_nightmarket/assembled/m053_sea_reggae_pub.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m053_sea_nightmarket/assembled/m053_sea_reggae_pub.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m053_sea_minimart_24h",
@@ -3102,12 +3315,12 @@
       "style": "sea",
       "interior": "convenience_store",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -3118,8 +3331,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m053_sea_nightmarket",
         "country:sea",
@@ -3134,7 +3345,9 @@
         "코너샵",
         "mini-mart",
         "convenience-store",
-        "24h"
+        "24h",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3207,6 +3420,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -3254,19 +3478,20 @@
           "y": 4
         },
         {
-          "part": "sea_door_glass_2x1",
+          "part": "sea_door_glass_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 3,
           "y": 5
         }
       ],
-      "dualCells": 18,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m053_sea_nightmarket/assembled/m053_sea_minimart_24h.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m053_sea_nightmarket/assembled/m053_sea_minimart_24h.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m053_sea_noodle_shophouse",
@@ -3279,12 +3504,12 @@
       "style": "sea",
       "interior": "restaurant",
       "width": 5,
-      "height": 7,
-      "tier": "small",
+      "height": 8,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 1,
           "h": 1
         }
@@ -3295,8 +3520,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m053_sea_nightmarket",
         "country:sea",
@@ -3312,7 +3535,9 @@
         "noodle",
         "soup",
         "boat-noodle",
-        "shophouse"
+        "shophouse",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3390,6 +3615,17 @@
           "x": 0,
           "y": 6,
           "w": 5,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
           "left": "sea_wall_teal_gf_l",
           "mids": [
             "sea_wall_teal_gf_m"
@@ -3432,19 +3668,20 @@
           "y": 5
         },
         {
-          "part": "m053_win_foodstall_2x1",
+          "part": "m053_win_foodstall_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "sea_door_wood_1x1",
+          "part": "sea_door_wood_1x2",
           "x": 3,
           "y": 6
         }
       ],
-      "dualCells": 13,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m053_sea_nightmarket/assembled/m053_sea_noodle_shophouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m053_sea_nightmarket/assembled/m053_sea_noodle_shophouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m053_sea_roti_bakery",
@@ -3457,12 +3694,12 @@
       "style": "sea",
       "interior": "bakery",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -3473,8 +3710,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m053_sea_nightmarket",
         "country:sea",
@@ -3489,7 +3724,9 @@
         "코코넛",
         "roti",
         "bakery",
-        "pastry"
+        "pastry",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3555,6 +3792,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "sea_wall_yellow_gf_l",
           "mids": [
             "sea_wall_yellow_gf_m"
@@ -3587,19 +3835,20 @@
           "y": 4
         },
         {
-          "part": "m053_door_arcade_2x1",
+          "part": "m053_door_arcade_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 3,
           "y": 5
         }
       ],
-      "dualCells": 12,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m053_sea_nightmarket/assembled/m053_sea_roti_bakery.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m053_sea_nightmarket/assembled/m053_sea_roti_bakery.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m053_sea_wet_market",
@@ -3612,24 +3861,24 @@
       "style": "sea",
       "interior": "market",
       "width": 12,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3640,8 +3889,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m053_sea_nightmarket",
         "country:sea",
@@ -3656,7 +3903,9 @@
         "식재료",
         "wet-market",
         "tin-roof",
-        "market-hall"
+        "market-hall",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -3774,6 +4023,17 @@
           "x": 0,
           "y": 6,
           "w": 12,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
           "left": "sea_wall_conc_gf_l",
           "mids": [
             "sea_wall_conc_gf_m"
@@ -3796,34 +4056,35 @@
           "y": 5
         },
         {
-          "part": "sea_door_shutter_2x1",
+          "part": "sea_door_shutter_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "m053_win_foodstall_2x1",
+          "part": "m053_win_foodstall_2x1_gf2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 5,
           "y": 6
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 7,
           "y": 6
         },
         {
-          "part": "sea_door_shutter_2x1",
+          "part": "sea_door_shutter_2x2",
           "x": 9,
           "y": 6
         }
       ],
-      "dualCells": 26,
+      "dualCells": 36,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m053_sea_nightmarket/assembled/m053_sea_wet_market.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m053_sea_nightmarket/assembled/m053_sea_wet_market.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m053_sea_grand_nightmarket",
@@ -3836,12 +4097,12 @@
       "style": "sea",
       "interior": "market",
       "width": 12,
-      "height": 10,
+      "height": 11,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -3852,8 +4113,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m053_sea_nightmarket",
         "country:sea",
@@ -3869,7 +4128,9 @@
         "치앙마이",
         "night-market",
         "arcade",
-        "landmark"
+        "landmark",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3988,6 +4249,17 @@
           "x": 3,
           "y": 9,
           "w": 6,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 10,
+          "w": 6,
           "left": "sea_wall_yellow_gf_l",
           "mids": [
             "sea_wall_yellow_gf_m"
@@ -4082,27 +4354,27 @@
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 3,
-          "y": 9
+          "y": 10
         },
         {
-          "part": "sea_win_casement_lit",
+          "part": "sea_win_casement_lit_gf2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "m053_door_arcade_2x1",
+          "part": "m053_door_arcade_2x2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "sea_win_casement_lit",
+          "part": "sea_win_casement_lit_gf2",
           "x": 7,
           "y": 9
         },
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 8,
-          "y": 9
+          "y": 10
         },
         {
           "macro": "deck_9slice",
@@ -4181,6 +4453,17 @@
           "x": 0,
           "y": 9,
           "w": 3,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 3,
           "left": "sea_wall_teal_gf_l",
           "mids": [
             "sea_wall_teal_gf_m"
@@ -4208,7 +4491,7 @@
           "y": 8
         },
         {
-          "part": "m053_win_foodstall_2x1",
+          "part": "m053_win_foodstall_2x1_gf2",
           "x": 1,
           "y": 9
         },
@@ -4289,6 +4572,17 @@
           "x": 9,
           "y": 9,
           "w": 3,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 10,
+          "w": 3,
           "left": "sea_wall_pink_gf_l",
           "mids": [
             "sea_wall_pink_gf_m"
@@ -4316,14 +4610,15 @@
           "y": 8
         },
         {
-          "part": "m053_win_foodstall_2x1",
+          "part": "m053_win_foodstall_2x1_gf2",
           "x": 9,
           "y": 9
         }
       ],
-      "dualCells": 50,
+      "dualCells": 58,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m053_sea_nightmarket/assembled/m053_sea_grand_nightmarket.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m053_sea_nightmarket/assembled/m053_sea_grand_nightmarket.png",
+      "tallGroundFloor": true
     }
   ]
 }

@@ -4,7 +4,7 @@
   "region": "kp",
   "title": "북한 지방 하모니카집·기와 민가 20종",
   "count": 20,
-  "uniqueTilesInPack": 124,
+  "uniqueTilesInPack": 141,
   "buildings": [
     {
       "id": "m063_harmonica_4unit_slate",
@@ -17,30 +17,30 @@
       "style": "kp-harmonica",
       "interior": "house",
       "width": 12,
-      "height": 5,
+      "height": 6,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 4,
+          "y": 5,
           "w": 1,
           "h": 1
         },
         {
           "x": 4,
-          "y": 4,
+          "y": 5,
           "w": 1,
           "h": 1
         },
         {
           "x": 7,
-          "y": 4,
+          "y": 5,
           "w": 1,
           "h": 1
         },
         {
           "x": 10,
-          "y": 4,
+          "y": 5,
           "w": 1,
           "h": 1
         }
@@ -51,8 +51,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m063_kp_harmonica_homes",
         "country:kp",
@@ -69,7 +67,9 @@
         "하모니카집",
         "연립주택",
         "슬레이트지붕",
-        "백회벽"
+        "백회벽",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -123,6 +123,17 @@
           "x": 0,
           "y": 4,
           "w": 12,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
           "left": "kp_wall_rural_gf_l",
           "mids": [
             "kp_wall_rural_gf_m"
@@ -170,54 +181,55 @@
           "y": 2
         },
         {
-          "part": "m063_door_harmonica_1x1",
+          "part": "m063_door_harmonica_1x2",
           "x": 1,
           "y": 4
         },
         {
-          "part": "m063_win_rural_timber_1x1",
+          "part": "m063_win_rural_timber_1x1_gf2",
           "x": 2,
           "y": 4
         },
         {
-          "part": "m063_door_harmonica_1x1",
+          "part": "m063_door_harmonica_1x2",
           "x": 4,
           "y": 4
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 5,
           "y": 4
         },
         {
-          "part": "m063_door_harmonica_1x1",
+          "part": "m063_door_harmonica_1x2",
           "x": 7,
           "y": 4
         },
         {
-          "part": "m063_win_rural_timber_1x1",
+          "part": "m063_win_rural_timber_1x1_gf2",
           "x": 8,
           "y": 4
         },
         {
-          "part": "m063_door_harmonica_1x1",
+          "part": "m063_door_harmonica_1x2",
           "x": 10,
           "y": 4
         },
         {
           "part": "m063_prop_woodstack_niche_1x1",
           "x": 3,
-          "y": 4
+          "y": 5
         },
         {
           "part": "m063_prop_woodstack_niche_1x1",
           "x": 6,
-          "y": 4
+          "y": 5
         }
       ],
-      "dualCells": 21,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_harmonica_4unit_slate.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_harmonica_4unit_slate.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m063_giwa_provincial_home",
@@ -230,12 +242,12 @@
       "style": "kp-rural-giwa",
       "interior": "house",
       "width": 6,
-      "height": 5,
+      "height": 6,
       "tier": "small",
       "doorEvents": [
         {
           "x": 2,
-          "y": 4,
+          "y": 5,
           "w": 1,
           "h": 1
         }
@@ -246,8 +258,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m063_kp_harmonica_homes",
         "country:kp",
@@ -262,7 +272,9 @@
         "provincial",
         "기와민가",
         "단층주택",
-        "농촌가옥"
+        "농촌가옥",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -316,6 +328,17 @@
           "x": 0,
           "y": 4,
           "w": 6,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
           "left": "kp_wall_rural_gf_l",
           "mids": [
             "kp_wall_rural_gf_m"
@@ -343,19 +366,20 @@
           "y": 3
         },
         {
-          "part": "kp_door_rural_1x1",
+          "part": "kp_door_rural_1x2",
           "x": 2,
           "y": 4
         },
         {
           "part": "m063_prop_woodstack_niche_1x1",
           "x": 4,
-          "y": 4
+          "y": 5
         }
       ],
-      "dualCells": 6,
+      "dualCells": 7,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_giwa_provincial_home.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_giwa_provincial_home.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m063_county_2f_townhouse",
@@ -368,12 +392,12 @@
       "style": "kp-county-town",
       "interior": "house",
       "width": 7,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -384,8 +408,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m063_kp_harmonica_homes",
         "country:kp",
@@ -400,7 +422,9 @@
         "whitewash",
         "살림집",
         "군소재지",
-        "2층민가"
+        "2층민가",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -477,6 +501,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 7,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 7,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -527,22 +562,23 @@
         {
           "part": "m063_prop_woodstack_niche_1x1",
           "x": 1,
-          "y": 6
+          "y": 7
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 2,
           "y": 6
         },
         {
           "part": "m063_prop_woodstack_niche_1x1",
           "x": 5,
-          "y": 6
+          "y": 7
         }
       ],
-      "dualCells": 16,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_county_2f_townhouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_county_2f_townhouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m063_hillside_stepped_harmonica",
@@ -555,24 +591,24 @@
       "style": "kp-harmonica",
       "interior": "house",
       "width": 11,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 1,
           "h": 1
         },
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 1,
           "h": 1
         },
         {
           "x": 8,
-          "y": 6,
+          "y": 7,
           "w": 1,
           "h": 1
         }
@@ -583,8 +619,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m063_kp_harmonica_homes",
         "country:kp",
@@ -599,7 +633,9 @@
         "slope-village",
         "비탈마을",
         "계단식주택",
-        "하모니카동"
+        "하모니카동",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -652,6 +688,17 @@
           "macro": "wall_span",
           "x": 5,
           "y": 6,
+          "w": 6,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
           "w": 6,
           "left": "kp_wall_rural_gf_l",
           "mids": [
@@ -734,6 +781,17 @@
           "x": 0,
           "y": 6,
           "w": 6,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
           "left": "kp_wall_rural_gf_l",
           "mids": [
             "kp_wall_rural_gf_m"
@@ -781,39 +839,40 @@
           "y": 4
         },
         {
-          "part": "m063_door_harmonica_1x1",
+          "part": "m063_door_harmonica_1x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "m063_win_rural_timber_1x1",
+          "part": "m063_win_rural_timber_1x1_gf2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "m063_door_harmonica_1x1",
+          "part": "m063_door_harmonica_1x2",
           "x": 4,
           "y": 6
         },
         {
           "part": "m063_prop_woodstack_niche_1x1",
           "x": 6,
-          "y": 6
+          "y": 7
         },
         {
-          "part": "m063_door_harmonica_1x1",
+          "part": "m063_door_harmonica_1x2",
           "x": 8,
           "y": 6
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 9,
           "y": 6
         }
       ],
-      "dualCells": 17,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_hillside_stepped_harmonica.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_hillside_stepped_harmonica.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m063_coal_chimney_winter_cottage",
@@ -826,12 +885,12 @@
       "style": "kp-rural-giwa",
       "interior": "house",
       "width": 5,
-      "height": 5,
+      "height": 6,
       "tier": "small",
       "doorEvents": [
         {
           "x": 2,
-          "y": 4,
+          "y": 5,
           "w": 1,
           "h": 1
         }
@@ -842,8 +901,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m063_kp_harmonica_homes",
         "country:kp",
@@ -858,7 +915,9 @@
         "rural",
         "연탄굴뚝",
         "겨울민가",
-        "시골집"
+        "시골집",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -912,6 +971,17 @@
           "x": 0,
           "y": 4,
           "w": 5,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
           "left": "kp_wall_cream_gf_l",
           "mids": [
             "kp_wall_cream_gf_m"
@@ -941,22 +1011,23 @@
         {
           "part": "m063_prop_woodstack_niche_1x1",
           "x": 1,
-          "y": 4
+          "y": 5
         },
         {
-          "part": "m063_door_harmonica_1x1",
+          "part": "m063_door_harmonica_1x2",
           "x": 2,
           "y": 4
         },
         {
           "part": "m063_prop_woodstack_niche_1x1",
           "x": 3,
-          "y": 4
+          "y": 5
         }
       ],
-      "dualCells": 7,
+      "dualCells": 8,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_coal_chimney_winter_cottage.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_coal_chimney_winter_cottage.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m063_fishing_village_slate_house",
@@ -969,18 +1040,18 @@
       "style": "kp-coastal-rural",
       "interior": "house",
       "width": 7,
-      "height": 5,
+      "height": 6,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 4,
+          "y": 5,
           "w": 1,
           "h": 1
         },
         {
           "x": 5,
-          "y": 4,
+          "y": 5,
           "w": 1,
           "h": 1
         }
@@ -991,8 +1062,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m063_kp_harmonica_homes",
         "country:kp",
@@ -1007,7 +1076,9 @@
         "shed",
         "어촌민가",
         "해안가옥",
-        "슬레이트집"
+        "슬레이트집",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -1048,6 +1119,17 @@
           "macro": "wall_span",
           "x": 4,
           "y": 4,
+          "w": 3,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
           "w": 3,
           "left": "kp_wall_panel_gf_l",
           "mids": [
@@ -1106,6 +1188,17 @@
           "x": 0,
           "y": 4,
           "w": 5,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
           "left": "kp_wall_rural_gf_l",
           "mids": [
             "kp_wall_rural_gf_m"
@@ -1128,24 +1221,25 @@
           "y": 2
         },
         {
-          "part": "kp_door_rural_1x1",
+          "part": "kp_door_rural_1x2",
           "x": 1,
           "y": 4
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 3,
           "y": 4
         },
         {
-          "part": "m063_door_harmonica_1x1",
+          "part": "m063_door_harmonica_1x2",
           "x": 5,
           "y": 4
         }
       ],
-      "dualCells": 7,
+      "dualCells": 10,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_fishing_village_slate_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_fishing_village_slate_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m063_green_roof_model_2f",
@@ -1158,12 +1252,12 @@
       "style": "kp-model-village",
       "interior": "house",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1174,8 +1268,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m063_kp_harmonica_homes",
         "country:kp",
@@ -1190,7 +1282,9 @@
         "rural-modern",
         "문화주택",
         "청기와",
-        "모범농촌"
+        "모범농촌",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1268,6 +1362,17 @@
           "x": 0,
           "y": 6,
           "w": 8,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
           "left": "kp_wall_rural_gf_l",
           "mids": [
             "kp_wall_rural_gf_m"
@@ -1317,22 +1422,23 @@
         {
           "part": "m063_prop_woodstack_niche_1x1",
           "x": 1,
-          "y": 6
+          "y": 7
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 3,
           "y": 6
         },
         {
           "part": "m063_prop_woodstack_niche_1x1",
           "x": 6,
-          "y": 6
+          "y": 7
         }
       ],
-      "dualCells": 15,
+      "dualCells": 17,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_green_roof_model_2f.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_green_roof_model_2f.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m063_cream_rural_duplex",
@@ -1345,18 +1451,18 @@
       "style": "kp-rural-duplex",
       "interior": "house",
       "width": 9,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         },
         {
           "x": 6,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         }
@@ -1367,8 +1473,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m063_kp_harmonica_homes",
         "country:kp",
@@ -1383,7 +1487,9 @@
         "rural",
         "2세대주택",
         "농촌연립",
-        "미색민가"
+        "미색민가",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -1449,6 +1555,17 @@
           "x": 0,
           "y": 5,
           "w": 9,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
           "left": "kp_wall_cream_gf_l",
           "mids": [
             "kp_wall_cream_gf_m"
@@ -1498,32 +1615,33 @@
         {
           "part": "m063_prop_woodstack_niche_1x1",
           "x": 1,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "m063_door_harmonica_1x1",
+          "part": "m063_door_harmonica_1x2",
           "x": 2,
           "y": 5
         },
         {
-          "part": "m063_win_rural_timber_1x1",
+          "part": "m063_win_rural_timber_1x1_gf2",
           "x": 4,
           "y": 5
         },
         {
-          "part": "m063_door_harmonica_1x1",
+          "part": "m063_door_harmonica_1x2",
           "x": 6,
           "y": 5
         },
         {
           "part": "m063_prop_woodstack_niche_1x1",
           "x": 7,
-          "y": 5
+          "y": 6
         }
       ],
-      "dualCells": 16,
+      "dualCells": 19,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_cream_rural_duplex.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_cream_rural_duplex.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m063_mountain_stone_plinth_house",
@@ -1536,12 +1654,12 @@
       "style": "kp-mountain-rural",
       "interior": "house",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         }
@@ -1552,8 +1670,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m063_kp_harmonica_homes",
         "country:kp",
@@ -1568,7 +1684,9 @@
         "highland",
         "산간민가",
         "석축기단",
-        "산골집"
+        "산골집",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1634,6 +1752,17 @@
           "x": 0,
           "y": 5,
           "w": 7,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -1668,22 +1797,23 @@
         {
           "part": "m063_prop_woodstack_niche_1x1",
           "x": 1,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "kp_door_rural_1x1",
+          "part": "kp_door_rural_1x2",
           "x": 3,
           "y": 5
         },
         {
           "part": "m063_prop_woodstack_niche_1x1",
           "x": 5,
-          "y": 5
+          "y": 6
         }
       ],
-      "dualCells": 9,
+      "dualCells": 10,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_mountain_stone_plinth_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_mountain_stone_plinth_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m063_solar_rural_farmhouse",
@@ -1696,12 +1826,12 @@
       "style": "kp-rural-modern",
       "interior": "house",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         }
@@ -1712,8 +1842,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m063_kp_harmonica_homes",
         "country:kp",
@@ -1728,7 +1856,9 @@
         "slate-roof",
         "태양광주택",
         "농가",
-        "지방살림집"
+        "지방살림집",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1794,6 +1924,17 @@
           "x": 0,
           "y": 5,
           "w": 8,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
           "left": "kp_wall_rural_gf_l",
           "mids": [
             "kp_wall_rural_gf_m"
@@ -1831,29 +1972,30 @@
           "y": 3
         },
         {
-          "part": "m063_win_harmonica_twin_2x1",
+          "part": "m063_win_harmonica_twin_2x1_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "kp_door_rural_1x1",
+          "part": "kp_door_rural_1x2",
           "x": 3,
           "y": 5
         },
         {
-          "part": "m063_win_rural_timber_1x1",
+          "part": "m063_win_rural_timber_1x1_gf2",
           "x": 5,
           "y": 5
         },
         {
           "part": "m063_prop_woodstack_niche_1x1",
           "x": 6,
-          "y": 5
+          "y": 6
         }
       ],
-      "dualCells": 14,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_solar_rural_farmhouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_solar_rural_farmhouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m063_corner_courtyard_home",
@@ -1866,18 +2008,18 @@
       "style": "kp-rural-giwa",
       "interior": "house",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 1,
           "h": 1
         },
         {
           "x": 5,
-          "y": 6,
+          "y": 7,
           "w": 1,
           "h": 1
         }
@@ -1888,8 +2030,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m063_kp_harmonica_homes",
         "country:kp",
@@ -1904,7 +2044,9 @@
         "village",
         "모퉁이집",
         "마당주택",
-        "지방기와집"
+        "지방기와집",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -1957,6 +2099,17 @@
           "macro": "wall_span",
           "x": 4,
           "y": 6,
+          "w": 4,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
           "w": 4,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -2039,6 +2192,17 @@
           "x": 0,
           "y": 6,
           "w": 5,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
           "left": "kp_wall_rural_gf_l",
           "mids": [
             "kp_wall_rural_gf_m"
@@ -2071,12 +2235,12 @@
           "y": 4
         },
         {
-          "part": "kp_door_rural_1x1",
+          "part": "kp_door_rural_1x2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "m063_win_rural_timber_1x1",
+          "part": "m063_win_rural_timber_1x1_gf2",
           "x": 1,
           "y": 6
         },
@@ -2091,19 +2255,20 @@
           "y": 4
         },
         {
-          "part": "m063_door_harmonica_1x1",
+          "part": "m063_door_harmonica_1x2",
           "x": 5,
           "y": 6
         },
         {
           "part": "m063_prop_woodstack_niche_1x1",
           "x": 6,
-          "y": 6
+          "y": 7
         }
       ],
-      "dualCells": 12,
+      "dualCells": 15,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_corner_courtyard_home.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_corner_courtyard_home.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m063_terraced_3unit_rowhouse",
@@ -2116,24 +2281,24 @@
       "style": "kp-county-terrace",
       "interior": "apartment",
       "width": 10,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         },
         {
           "x": 5,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         },
         {
           "x": 8,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         }
@@ -2144,8 +2309,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m063_kp_harmonica_homes",
         "country:kp",
@@ -2161,7 +2324,9 @@
         "flat-roof",
         "저층연립",
         "3세대주택",
-        "지방아파트"
+        "지방아파트",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2224,6 +2389,17 @@
           "x": 0,
           "y": 5,
           "w": 10,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
           "left": "kp_wall_panel_gf_l",
           "mids": [
             "kp_wall_panel_gf_m"
@@ -2266,39 +2442,40 @@
           "y": 2
         },
         {
-          "part": "m063_win_rural_timber_1x1",
+          "part": "m063_win_rural_timber_1x1_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "m063_door_harmonica_1x1",
+          "part": "m063_door_harmonica_1x2",
           "x": 2,
           "y": 5
         },
         {
-          "part": "m063_win_rural_timber_1x1",
+          "part": "m063_win_rural_timber_1x1_gf2",
           "x": 4,
           "y": 5
         },
         {
-          "part": "m063_door_harmonica_1x1",
+          "part": "m063_door_harmonica_1x2",
           "x": 5,
           "y": 5
         },
         {
-          "part": "m063_win_rural_timber_1x1",
+          "part": "m063_win_rural_timber_1x1_gf2",
           "x": 7,
           "y": 5
         },
         {
-          "part": "m063_door_harmonica_1x1",
+          "part": "m063_door_harmonica_1x2",
           "x": 8,
           "y": 5
         }
       ],
-      "dualCells": 17,
+      "dualCells": 23,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_terraced_3unit_rowhouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_terraced_3unit_rowhouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m063_pastel_mint_cottage",
@@ -2311,12 +2488,12 @@
       "style": "kp-model-village",
       "interior": "house",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -2327,8 +2504,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m063_kp_harmonica_homes",
         "country:kp",
@@ -2343,7 +2518,9 @@
         "green-roof",
         "파스텔민가",
         "연두색주택",
-        "문화주택"
+        "문화주택",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2409,6 +2586,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "kp_wall_mint_gf_l",
           "mids": [
             "kp_wall_mint_gf_m"
@@ -2436,19 +2624,20 @@
           "y": 4
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 2,
           "y": 5
         },
         {
           "part": "m063_prop_woodstack_niche_1x1",
           "x": 4,
-          "y": 5
+          "y": 6
         }
       ],
-      "dualCells": 9,
+      "dualCells": 11,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_pastel_mint_cottage.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_pastel_mint_cottage.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m063_brick_chimney_valley_home",
@@ -2461,12 +2650,12 @@
       "style": "kp-valley-rural",
       "interior": "house",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         }
@@ -2477,8 +2666,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m063_kp_harmonica_homes",
         "country:kp",
@@ -2493,7 +2680,9 @@
         "farmhouse",
         "골짜기민가",
         "벽돌굴뚝",
-        "농촌주택"
+        "농촌주택",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2559,6 +2748,17 @@
           "x": 0,
           "y": 5,
           "w": 7,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
           "left": "kp_wall_cream_gf_l",
           "mids": [
             "kp_wall_cream_gf_m"
@@ -2596,24 +2796,25 @@
           "y": 3
         },
         {
-          "part": "m063_win_harmonica_twin_2x1",
+          "part": "m063_win_harmonica_twin_2x1_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "kp_door_rural_1x1",
+          "part": "kp_door_rural_1x2",
           "x": 3,
           "y": 5
         },
         {
           "part": "m063_prop_woodstack_niche_1x1",
           "x": 5,
-          "y": 5
+          "y": 6
         }
       ],
-      "dualCells": 10,
+      "dualCells": 13,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_brick_chimney_valley_home.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_brick_chimney_valley_home.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m063_township_multifamily_flat",
@@ -2626,12 +2827,12 @@
       "style": "kp-township-flat",
       "interior": "apartment",
       "width": 9,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -2642,8 +2843,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m063_kp_harmonica_homes",
         "country:kp",
@@ -2659,7 +2858,9 @@
         "3f",
         "읍내아파트",
         "다세대주택",
-        "저층살림집"
+        "저층살림집",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2746,6 +2947,17 @@
           "x": 0,
           "y": 7,
           "w": 9,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
           "left": "kp_wall_coral_gf_l",
           "mids": [
             "kp_wall_coral_gf_m"
@@ -2808,29 +3020,30 @@
           "y": 6
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 6,
           "y": 7
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 22,
+      "dualCells": 27,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_township_multifamily_flat.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_township_multifamily_flat.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m063_lplan_rural_family_house",
@@ -2843,18 +3056,18 @@
       "style": "kp-rural-giwa",
       "interior": "house",
       "width": 9,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 1,
           "h": 1
         },
         {
           "x": 6,
-          "y": 6,
+          "y": 7,
           "w": 1,
           "h": 1
         }
@@ -2865,8 +3078,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m063_kp_harmonica_homes",
         "country:kp",
@@ -2881,7 +3092,9 @@
         "rural",
         "ㄱ자집",
         "농촌한옥풍",
-        "기와살림집"
+        "기와살림집",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2959,6 +3172,17 @@
           "x": 3,
           "y": 6,
           "w": 6,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 6,
           "left": "kp_wall_rural_gf_l",
           "mids": [
             "kp_wall_rural_gf_m"
@@ -3016,6 +3240,17 @@
           "x": 0,
           "y": 6,
           "w": 5,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
           "left": "kp_wall_rural_gf_l",
           "mids": [
             "kp_wall_rural_gf_m"
@@ -3043,14 +3278,14 @@
           "y": 4
         },
         {
-          "part": "kp_door_rural_1x1",
+          "part": "kp_door_rural_1x2",
           "x": 6,
           "y": 6
         },
         {
           "part": "m063_prop_woodstack_niche_1x1",
           "x": 7,
-          "y": 6
+          "y": 7
         },
         {
           "part": "m063_win_rural_timber_1x1",
@@ -3063,24 +3298,25 @@
           "y": 4
         },
         {
-          "part": "m063_door_harmonica_1x1",
+          "part": "m063_door_harmonica_1x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "m063_win_rural_timber_1x1",
+          "part": "m063_win_rural_timber_1x1_gf2",
           "x": 2,
           "y": 6
         },
         {
           "part": "m063_prop_woodstack_niche_1x1",
           "x": 3,
-          "y": 6
+          "y": 7
         }
       ],
-      "dualCells": 14,
+      "dualCells": 17,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_lplan_rural_family_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_lplan_rural_family_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m063_riverside_county_cottage",
@@ -3093,12 +3329,12 @@
       "style": "kp-county-town",
       "interior": "house",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         }
@@ -3109,8 +3345,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m063_kp_harmonica_homes",
         "country:kp",
@@ -3125,7 +3359,9 @@
         "slate-roof",
         "강변민가",
         "군내주택",
-        "석기단집"
+        "석기단집",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3191,6 +3427,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "kp_wall_panel_gf_l",
           "mids": [
             "kp_wall_panel_gf_m"
@@ -3225,22 +3472,23 @@
         {
           "part": "m063_prop_woodstack_niche_1x1",
           "x": 1,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "m063_door_harmonica_1x1",
+          "part": "m063_door_harmonica_1x2",
           "x": 2,
           "y": 5
         },
         {
-          "part": "m063_win_rural_timber_1x1",
+          "part": "m063_win_rural_timber_1x1_gf2",
           "x": 4,
           "y": 5
         }
       ],
-      "dualCells": 9,
+      "dualCells": 11,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_riverside_county_cottage.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_riverside_county_cottage.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m063_renovated_model_townhouse",
@@ -3253,24 +3501,24 @@
       "style": "kp-model-village",
       "interior": "house",
       "width": 10,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 1,
           "h": 1
         },
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 6,
+          "y": 7,
           "w": 1,
           "h": 1
         }
@@ -3281,8 +3529,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m063_kp_harmonica_homes",
         "country:kp",
@@ -3297,7 +3543,9 @@
         "mint-wall",
         "문화주택",
         "개건주택",
-        "농촌연립"
+        "농촌연립",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -3362,6 +3610,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 4,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 4,
           "left": "kp_wall_mint_gf_l",
           "mids": [
@@ -3431,6 +3690,17 @@
           "macro": "wall_span",
           "x": 6,
           "y": 6,
+          "w": 4,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
           "w": 4,
           "left": "kp_wall_mint_gf_l",
           "mids": [
@@ -3513,6 +3783,17 @@
           "x": 3,
           "y": 6,
           "w": 4,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 4,
           "left": "kp_wall_rural_gf_l",
           "mids": [
             "kp_wall_rural_gf_m"
@@ -3545,7 +3826,7 @@
           "y": 5
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 4,
           "y": 6
         },
@@ -3560,29 +3841,30 @@
           "y": 3
         },
         {
-          "part": "m063_door_harmonica_1x1",
+          "part": "m063_door_harmonica_1x2",
           "x": 1,
           "y": 6
         },
         {
           "part": "m063_prop_woodstack_niche_1x1",
           "x": 2,
-          "y": 6
+          "y": 7
         },
         {
           "part": "m063_prop_woodstack_niche_1x1",
           "x": 7,
-          "y": 6
+          "y": 7
         },
         {
-          "part": "m063_door_harmonica_1x1",
+          "part": "m063_door_harmonica_1x2",
           "x": 8,
           "y": 6
         }
       ],
-      "dualCells": 19,
+      "dualCells": 23,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_renovated_model_townhouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_renovated_model_townhouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m063_harmonica_5bay_terrace",
@@ -3595,36 +3877,36 @@
       "style": "kp-harmonica",
       "interior": "house",
       "width": 12,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         },
         {
           "x": 3,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         },
         {
           "x": 5,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         },
         {
           "x": 7,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         },
         {
           "x": 9,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         }
@@ -3635,8 +3917,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m063_kp_harmonica_homes",
         "country:kp",
@@ -3652,7 +3932,9 @@
         "long-block",
         "5세대하모니카",
         "장방형연립",
-        "슬레이트연립"
+        "슬레이트연립",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -3718,6 +4000,17 @@
           "x": 0,
           "y": 5,
           "w": 12,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
           "left": "kp_wall_rural_gf_l",
           "mids": [
             "kp_wall_rural_gf_m"
@@ -3775,59 +4068,60 @@
           "y": 2
         },
         {
-          "part": "m063_door_harmonica_1x1",
+          "part": "m063_door_harmonica_1x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "m063_win_rural_timber_1x1",
+          "part": "m063_win_rural_timber_1x1_gf2",
           "x": 2,
           "y": 5
         },
         {
-          "part": "m063_door_harmonica_1x1",
+          "part": "m063_door_harmonica_1x2",
           "x": 3,
           "y": 5
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 4,
           "y": 5
         },
         {
-          "part": "m063_door_harmonica_1x1",
+          "part": "m063_door_harmonica_1x2",
           "x": 5,
           "y": 5
         },
         {
-          "part": "m063_win_rural_timber_1x1",
+          "part": "m063_win_rural_timber_1x1_gf2",
           "x": 6,
           "y": 5
         },
         {
-          "part": "m063_door_harmonica_1x1",
+          "part": "m063_door_harmonica_1x2",
           "x": 7,
           "y": 5
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 8,
           "y": 5
         },
         {
-          "part": "m063_door_harmonica_1x1",
+          "part": "m063_door_harmonica_1x2",
           "x": 9,
           "y": 5
         },
         {
           "part": "m063_prop_woodstack_niche_1x1",
           "x": 10,
-          "y": 5
+          "y": 6
         }
       ],
-      "dualCells": 26,
+      "dualCells": 35,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_harmonica_5bay_terrace.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_harmonica_5bay_terrace.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m063_county_residential_cluster",
@@ -3840,18 +4134,18 @@
       "style": "kp-county-cluster",
       "interior": "apartment",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1
         }
@@ -3862,8 +4156,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m063_kp_harmonica_homes",
         "country:kp",
@@ -3878,7 +4170,9 @@
         "mixed-roof",
         "복합살림집",
         "군내주거",
-        "연립단지"
+        "연립단지",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3943,6 +4237,17 @@
           "macro": "wall_span",
           "x": 5,
           "y": 7,
+          "w": 5,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
           "w": 5,
           "left": "kp_wall_rural_gf_l",
           "mids": [
@@ -4034,6 +4339,17 @@
           "x": 0,
           "y": 7,
           "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
           "left": "kp_wall_cream_gf_l",
           "mids": [
             "kp_wall_cream_gf_m"
@@ -4086,12 +4402,12 @@
           "y": 6
         },
         {
-          "part": "m063_win_rural_timber_1x1",
+          "part": "m063_win_rural_timber_1x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 2,
           "y": 7
         },
@@ -4106,19 +4422,20 @@
           "y": 6
         },
         {
-          "part": "m063_door_harmonica_1x1",
+          "part": "m063_door_harmonica_1x2",
           "x": 6,
           "y": 7
         },
         {
           "part": "m063_prop_woodstack_niche_1x1",
           "x": 8,
-          "y": 7
+          "y": 8
         }
       ],
-      "dualCells": 20,
+      "dualCells": 24,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_county_residential_cluster.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m063_kp_harmonica_homes/assembled/m063_county_residential_cluster.png",
+      "tallGroundFloor": true
     }
   ]
 }

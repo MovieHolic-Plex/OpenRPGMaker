@@ -4,7 +4,7 @@
   "region": "cn",
   "title": "중국 객잔·훠궈·야시장 식당 20종",
   "count": 20,
-  "uniqueTilesInPack": 129,
+  "uniqueTilesInPack": 149,
   "buildings": [
     {
       "id": "m025_cn_sichuan_hotpot",
@@ -17,12 +17,12 @@
       "style": "cn",
       "interior": "restaurant",
       "width": 9,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -33,8 +33,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m025_cn_nightmarket_food",
         "country:cn",
@@ -52,7 +50,9 @@
         "hotpot",
         "sichuan",
         "spicy",
-        "restaurant"
+        "restaurant",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -142,6 +142,17 @@
           "x": 0,
           "y": 7,
           "w": 9,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
             "cn_wall_hutong_gf_m"
@@ -224,24 +235,25 @@
           "y": 6
         },
         {
-          "part": "m025_win_steamer_2x1",
+          "part": "m025_win_steamer_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "cn_door_crimson_2x1",
+          "part": "cn_door_crimson_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 6,
           "y": 7
         }
       ],
-      "dualCells": 30,
+      "dualCells": 36,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m025_cn_nightmarket_food/assembled/m025_cn_sichuan_hotpot.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m025_cn_nightmarket_food/assembled/m025_cn_sichuan_hotpot.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m025_cn_peking_duck",
@@ -254,12 +266,12 @@
       "style": "cn",
       "interior": "restaurant",
       "width": 10,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -270,8 +282,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m025_cn_nightmarket_food",
         "country:cn",
@@ -288,7 +298,9 @@
         "중식",
         "peking-duck",
         "roast-duck",
-        "heritage"
+        "heritage",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -366,6 +378,17 @@
           "x": 0,
           "y": 6,
           "w": 7,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
             "cn_wall_hutong_gf_m"
@@ -403,17 +426,17 @@
           "y": 5
         },
         {
-          "part": "cn_win_lattice",
+          "part": "cn_win_lattice_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "m025_door_moon_arch_2x1",
+          "part": "m025_door_moon_arch_2x2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 4,
           "y": 6
         },
@@ -470,6 +493,17 @@
           "x": 7,
           "y": 6,
           "w": 3,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 3,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
             "cn_wall_hutong_gf_m"
@@ -487,14 +521,15 @@
           "y": 5
         },
         {
-          "part": "m025_win_steamer_2x1",
+          "part": "m025_win_steamer_2x1_gf2",
           "x": 7,
           "y": 6
         }
       ],
-      "dualCells": 21,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m025_cn_nightmarket_food/assembled/m025_cn_peking_duck.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m025_cn_nightmarket_food/assembled/m025_cn_peking_duck.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m025_cn_nightmarket_hall",
@@ -507,18 +542,18 @@
       "style": "cn",
       "interior": "market",
       "width": 11,
-      "height": 7,
-      "tier": "small",
+      "height": 8,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -529,8 +564,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m025_cn_nightmarket_food",
         "country:cn",
@@ -546,7 +579,9 @@
         "먹자골목",
         "night-market",
         "lantern",
-        "food-hall"
+        "food-hall",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -636,6 +671,17 @@
           "x": 0,
           "y": 6,
           "w": 11,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 11,
           "left": "cn_wall_tonglau_gf_l",
           "mids": [
             "cn_wall_tonglau_gf_m"
@@ -713,49 +759,50 @@
           "y": 5
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 0,
           "y": 6
         },
         {
-          "part": "cn_win_casement_lit",
+          "part": "cn_win_casement_lit_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "cn_door_shop_2x1",
+          "part": "cn_door_shop_2x2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "m025_win_steamer_2x1",
+          "part": "m025_win_steamer_2x1_gf2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "cn_win_casement_lit",
+          "part": "cn_win_casement_lit_gf2",
           "x": 6,
           "y": 6
         },
         {
-          "part": "cn_door_shop_2x1",
+          "part": "cn_door_shop_2x2",
           "x": 7,
           "y": 6
         },
         {
-          "part": "cn_win_casement_lit",
+          "part": "cn_win_casement_lit_gf2",
           "x": 9,
           "y": 6
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 10,
           "y": 6
         }
       ],
-      "dualCells": 40,
+      "dualCells": 51,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m025_cn_nightmarket_food/assembled/m025_cn_nightmarket_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m025_cn_nightmarket_food/assembled/m025_cn_nightmarket_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m025_cn_dimsum_palace",
@@ -768,12 +815,12 @@
       "style": "cn",
       "interior": "restaurant",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -784,8 +831,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m025_cn_nightmarket_food",
         "country:cn",
@@ -802,7 +847,9 @@
         "중식당",
         "dim-sum",
         "cantonese",
-        "yum-cha"
+        "yum-cha",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -892,6 +939,17 @@
           "x": 0,
           "y": 7,
           "w": 10,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
           "left": "cn_wall_tonglau_gf_l",
           "mids": [
             "cn_wall_tonglau_gf_m"
@@ -979,24 +1037,25 @@
           "y": 6
         },
         {
-          "part": "m025_win_steamer_2x1",
+          "part": "m025_win_steamer_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "cn_door_crimson_2x1",
+          "part": "cn_door_crimson_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "m025_win_steamer_2x1",
+          "part": "m025_win_steamer_2x1_gf2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 32,
+      "dualCells": 38,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m025_cn_nightmarket_food/assembled/m025_cn_dimsum_palace.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m025_cn_nightmarket_food/assembled/m025_cn_dimsum_palace.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m025_cn_lamian_noodle",
@@ -1009,12 +1068,12 @@
       "style": "cn",
       "interior": "restaurant",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -1025,8 +1084,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m025_cn_nightmarket_food",
         "country:cn",
@@ -1043,7 +1100,9 @@
         "식당",
         "lamian",
         "noodle",
-        "beef-noodle"
+        "beef-noodle",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1108,6 +1167,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 5,
+          "w": 6,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
           "w": 6,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
@@ -1141,19 +1211,20 @@
           "y": 4
         },
         {
-          "part": "cn_door_shop_2x1",
+          "part": "cn_door_shop_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "m025_win_steamer_2x1",
+          "part": "m025_win_steamer_2x1_gf2",
           "x": 3,
           "y": 5
         }
       ],
-      "dualCells": 12,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m025_cn_nightmarket_food/assembled/m025_cn_lamian_noodle.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m025_cn_nightmarket_food/assembled/m025_cn_lamian_noodle.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m025_cn_xiaolongbao_house",
@@ -1166,12 +1237,12 @@
       "style": "cn",
       "interior": "restaurant",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -1182,8 +1253,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m025_cn_nightmarket_food",
         "country:cn",
@@ -1199,7 +1268,9 @@
         "식당",
         "xiaolongbao",
         "dumpling",
-        "steamer"
+        "steamer",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1264,6 +1335,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 5,
+          "w": 7,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
           "w": 7,
           "left": "cn_wall_shikumen_gf_l",
           "mids": [
@@ -1307,19 +1389,20 @@
           "y": 4
         },
         {
-          "part": "cn_door_shikumen_2x1",
+          "part": "cn_door_shikumen_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "m025_win_steamer_2x1",
+          "part": "m025_win_steamer_2x1_gf2",
           "x": 4,
           "y": 5
         }
       ],
-      "dualCells": 15,
+      "dualCells": 19,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m025_cn_nightmarket_food/assembled/m025_cn_xiaolongbao_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m025_cn_nightmarket_food/assembled/m025_cn_xiaolongbao_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m025_cn_bubbletea_dessert",
@@ -1332,12 +1415,12 @@
       "style": "cn",
       "interior": "cafe",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -1348,8 +1431,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m025_cn_nightmarket_food",
         "country:cn",
@@ -1366,7 +1447,9 @@
         "bubble-tea",
         "boba",
         "dessert",
-        "cafe"
+        "cafe",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1434,6 +1517,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "cn_wall_xiaoqu_gf_l",
           "mids": [
             "cn_wall_xiaoqu_gf_m"
@@ -1481,19 +1575,20 @@
           "y": 4
         },
         {
-          "part": "cn_door_shop_2x1",
+          "part": "cn_door_shop_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 3,
           "y": 5
         }
       ],
-      "dualCells": 18,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m025_cn_nightmarket_food/assembled/m025_cn_bubbletea_dessert.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m025_cn_nightmarket_food/assembled/m025_cn_bubbletea_dessert.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m025_cn_gongfu_teahouse",
@@ -1506,12 +1601,12 @@
       "style": "cn",
       "interior": "cafe",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1522,8 +1617,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m025_cn_nightmarket_food",
         "country:cn",
@@ -1540,7 +1633,9 @@
         "전통카페",
         "teahouse",
         "gongfu-tea",
-        "tea"
+        "tea",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1618,6 +1713,17 @@
           "x": 0,
           "y": 6,
           "w": 5,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
             "cn_wall_hutong_gf_m"
@@ -1645,12 +1751,12 @@
           "y": 5
         },
         {
-          "part": "m025_door_moon_arch_2x1",
+          "part": "m025_door_moon_arch_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "cn_win_lattice",
+          "part": "cn_win_lattice_gf2",
           "x": 3,
           "y": 6
         },
@@ -1702,6 +1808,17 @@
           "x": 5,
           "y": 6,
           "w": 3,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 3,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
             "cn_wall_hutong_gf_m"
@@ -1719,14 +1836,15 @@
           "y": 5
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 5,
           "y": 6
         }
       ],
-      "dualCells": 14,
+      "dualCells": 19,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m025_cn_nightmarket_food/assembled/m025_cn_gongfu_teahouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m025_cn_nightmarket_food/assembled/m025_cn_gongfu_teahouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m025_cn_skewer_bbq_tavern",
@@ -1739,12 +1857,12 @@
       "style": "cn",
       "interior": "pub",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -1755,8 +1873,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m025_cn_nightmarket_food",
         "country:cn",
@@ -1774,7 +1890,9 @@
         "skewer",
         "bbq",
         "tavern",
-        "chuanr"
+        "chuanr",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1847,6 +1965,17 @@
           "x": 0,
           "y": 5,
           "w": 7,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
           "left": "cn_wall_shikumen_gf_l",
           "mids": [
             "cn_wall_shikumen_gf_m"
@@ -1894,19 +2023,20 @@
           "y": 4
         },
         {
-          "part": "cn_door_shop_2x1",
+          "part": "cn_door_shop_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 4,
           "y": 5
         }
       ],
-      "dualCells": 19,
+      "dualCells": 23,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m025_cn_nightmarket_food/assembled/m025_cn_skewer_bbq_tavern.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m025_cn_nightmarket_food/assembled/m025_cn_skewer_bbq_tavern.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m025_cn_modern_fusion_bistro",
@@ -1919,12 +2049,12 @@
       "style": "cn",
       "interior": "restaurant",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1935,8 +2065,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m025_cn_nightmarket_food",
         "country:cn",
@@ -1952,7 +2080,9 @@
         "다이닝",
         "fusion",
         "bistro",
-        "modern-chinese"
+        "modern-chinese",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2036,6 +2166,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 8,
+          "left": "cn_wall_glass_l",
+          "mids": [
+            "cn_wall_glass_mA"
+          ],
+          "right": "cn_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 8,
           "left": "cn_wall_glass_gf_l",
           "mids": [
@@ -2124,24 +2265,25 @@
           "y": 5
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "cn_door_shop_2x1",
+          "part": "cn_door_shop_2x2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 5,
           "y": 6
         }
       ],
-      "dualCells": 31,
+      "dualCells": 37,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m025_cn_nightmarket_food/assembled/m025_cn_modern_fusion_bistro.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m025_cn_nightmarket_food/assembled/m025_cn_modern_fusion_bistro.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m025_cn_opera_tea_theater",
@@ -2154,18 +2296,18 @@
       "style": "cn",
       "interior": "theater",
       "width": 10,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -2176,8 +2318,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:culture",
         "pack:m025_cn_nightmarket_food",
         "country:cn",
@@ -2194,7 +2334,9 @@
         "공연장",
         "sichuan-opera",
         "tea-theater",
-        "opera"
+        "opera",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2296,6 +2438,17 @@
           "x": 0,
           "y": 8,
           "w": 10,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 10,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
             "cn_wall_hutong_gf_m"
@@ -2398,24 +2551,25 @@
           "y": 7
         },
         {
-          "part": "cn_door_shikumen_2x1",
+          "part": "cn_door_shikumen_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "cn_door_crimson_2x1",
+          "part": "cn_door_crimson_2x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 7,
           "y": 8
         }
       ],
-      "dualCells": 36,
+      "dualCells": 42,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m025_cn_nightmarket_food/assembled/m025_cn_opera_tea_theater.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m025_cn_nightmarket_food/assembled/m025_cn_opera_tea_theater.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m025_cn_baozi_corner",
@@ -2428,12 +2582,12 @@
       "style": "cn",
       "interior": "shop",
       "width": 5,
-      "height": 5,
+      "height": 6,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 4,
+          "y": 5,
           "w": 1,
           "h": 1
         }
@@ -2444,8 +2598,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m025_cn_nightmarket_food",
         "country:cn",
@@ -2462,7 +2614,9 @@
         "코너점",
         "baozi",
         "steamed-bun",
-        "snack"
+        "snack",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2516,6 +2670,17 @@
           "x": 0,
           "y": 4,
           "w": 5,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
             "cn_wall_hutong_gf_m"
@@ -2538,19 +2703,20 @@
           "y": 3
         },
         {
-          "part": "cn_door_apt_1x1",
+          "part": "cn_door_apt_1x2",
           "x": 1,
           "y": 4
         },
         {
-          "part": "m025_win_steamer_2x1",
+          "part": "m025_win_steamer_2x1_gf2",
           "x": 2,
           "y": 4
         }
       ],
-      "dualCells": 8,
+      "dualCells": 11,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m025_cn_nightmarket_food/assembled/m025_cn_baozi_corner.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m025_cn_nightmarket_food/assembled/m025_cn_baozi_corner.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m025_cn_seafood_banquet",
@@ -2563,18 +2729,18 @@
       "style": "cn",
       "interior": "restaurant",
       "width": 11,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -2585,8 +2751,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m025_cn_nightmarket_food",
         "country:cn",
@@ -2603,7 +2767,9 @@
         "주루",
         "seafood",
         "banquet",
-        "dai-pai-dong"
+        "dai-pai-dong",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2710,6 +2876,17 @@
           "x": 0,
           "y": 7,
           "w": 11,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 11,
           "left": "cn_wall_xiaoqu_gf_l",
           "mids": [
             "cn_wall_xiaoqu_gf_m"
@@ -2802,24 +2979,25 @@
           "y": 6
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "cn_door_crimson_2x1",
+          "part": "cn_door_crimson_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "cn_door_shop_2x1",
+          "part": "cn_door_shop_2x2",
           "x": 8,
           "y": 7
         }
       ],
-      "dualCells": 39,
+      "dualCells": 45,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m025_cn_nightmarket_food/assembled/m025_cn_seafood_banquet.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m025_cn_nightmarket_food/assembled/m025_cn_seafood_banquet.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m025_cn_tofu_breakfast",
@@ -2832,12 +3010,12 @@
       "style": "cn",
       "interior": "restaurant",
       "width": 6,
-      "height": 5,
+      "height": 6,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 4,
+          "y": 5,
           "w": 2,
           "h": 1
         }
@@ -2848,8 +3026,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m025_cn_nightmarket_food",
         "country:cn",
@@ -2866,7 +3042,9 @@
         "tofu",
         "soy-milk",
         "breakfast",
-        "diner"
+        "diner",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2927,6 +3105,17 @@
           "x": 0,
           "y": 4,
           "w": 6,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
           "left": "cn_wall_tonglau_gf_l",
           "mids": [
             "cn_wall_tonglau_gf_m"
@@ -2959,19 +3148,20 @@
           "y": 3
         },
         {
-          "part": "cn_door_shop_2x1",
+          "part": "cn_door_shop_2x2",
           "x": 1,
           "y": 4
         },
         {
-          "part": "m025_win_steamer_2x1",
+          "part": "m025_win_steamer_2x1_gf2",
           "x": 3,
           "y": 4
         }
       ],
-      "dualCells": 15,
+      "dualCells": 19,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m025_cn_nightmarket_food/assembled/m025_cn_tofu_breakfast.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m025_cn_nightmarket_food/assembled/m025_cn_tofu_breakfast.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m025_cn_lantern_alley_bar",
@@ -2984,12 +3174,12 @@
       "style": "cn",
       "interior": "pub",
       "width": 6,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3000,8 +3190,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m025_cn_nightmarket_food",
         "country:cn",
@@ -3018,7 +3206,9 @@
         "alley-bar",
         "lantern",
         "izakaya",
-        "pub"
+        "pub",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3096,6 +3286,17 @@
           "x": 0,
           "y": 6,
           "w": 6,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
           "left": "cn_wall_shikumen_gf_l",
           "mids": [
             "cn_wall_shikumen_gf_m"
@@ -3138,19 +3339,20 @@
           "y": 5
         },
         {
-          "part": "m025_door_moon_arch_2x1",
+          "part": "m025_door_moon_arch_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "cn_win_lattice",
+          "part": "cn_win_lattice_gf2",
           "x": 4,
           "y": 6
         }
       ],
-      "dualCells": 15,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m025_cn_nightmarket_food/assembled/m025_cn_lantern_alley_bar.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m025_cn_nightmarket_food/assembled/m025_cn_lantern_alley_bar.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m025_cn_spice_tea_merchant",
@@ -3163,12 +3365,12 @@
       "style": "cn",
       "interior": "shop",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -3179,8 +3381,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m025_cn_nightmarket_food",
         "country:cn",
@@ -3197,7 +3397,9 @@
         "상회",
         "spice",
         "tea-merchant",
-        "shop"
+        "shop",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3263,6 +3465,17 @@
           "x": 0,
           "y": 5,
           "w": 7,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
           "left": "cn_wall_shikumen_gf_l",
           "mids": [
             "cn_wall_shikumen_gf_m"
@@ -3300,19 +3513,20 @@
           "y": 4
         },
         {
-          "part": "cn_door_shikumen_2x1",
+          "part": "cn_door_shikumen_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 4,
           "y": 5
         }
       ],
-      "dualCells": 13,
+      "dualCells": 17,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m025_cn_nightmarket_food/assembled/m025_cn_spice_tea_merchant.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m025_cn_nightmarket_food/assembled/m025_cn_spice_tea_merchant.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m025_cn_mooncake_bakery",
@@ -3325,12 +3539,12 @@
       "style": "cn",
       "interior": "bakery",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -3341,8 +3555,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m025_cn_nightmarket_food",
         "country:cn",
@@ -3358,7 +3570,9 @@
         "베이커리",
         "mooncake",
         "pastry",
-        "bakery"
+        "bakery",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3424,6 +3638,17 @@
           "x": 0,
           "y": 5,
           "w": 7,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
           "left": "cn_wall_tonglau_gf_l",
           "mids": [
             "cn_wall_tonglau_gf_m"
@@ -3466,19 +3691,20 @@
           "y": 4
         },
         {
-          "part": "cn_door_shop_2x1",
+          "part": "cn_door_shop_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "m025_win_steamer_2x1",
+          "part": "m025_win_steamer_2x1_gf2",
           "x": 4,
           "y": 5
         }
       ],
-      "dualCells": 15,
+      "dualCells": 19,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m025_cn_nightmarket_food/assembled/m025_cn_mooncake_bakery.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m025_cn_nightmarket_food/assembled/m025_cn_mooncake_bakery.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m025_cn_streetfood_arcade",
@@ -3491,18 +3717,18 @@
       "style": "cn",
       "interior": "market",
       "width": 12,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -3513,8 +3739,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m025_cn_nightmarket_food",
         "country:cn",
@@ -3531,7 +3755,9 @@
         "길거리음식",
         "street-food",
         "arcade",
-        "qilou"
+        "qilou",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3614,6 +3840,17 @@
           "x": 0,
           "y": 5,
           "w": 12,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
           "left": "cn_wall_tonglau_gf_l",
           "mids": [
             "cn_wall_tonglau_gf_m"
@@ -3676,54 +3913,55 @@
           "y": 4
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 0,
           "y": 5
         },
         {
-          "part": "cn_door_shutter_2x1",
+          "part": "cn_door_shutter_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "cn_win_casement_lit",
+          "part": "cn_win_casement_lit_gf2",
           "x": 3,
           "y": 5
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 4,
           "y": 5
         },
         {
-          "part": "m025_win_steamer_2x1",
+          "part": "m025_win_steamer_2x1_gf2",
           "x": 5,
           "y": 5
         },
         {
-          "part": "cn_win_casement_lit",
+          "part": "cn_win_casement_lit_gf2",
           "x": 7,
           "y": 5
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 8,
           "y": 5
         },
         {
-          "part": "cn_door_shop_2x1",
+          "part": "cn_door_shop_2x2",
           "x": 9,
           "y": 5
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 11,
           "y": 5
         }
       ],
-      "dualCells": 34,
+      "dualCells": 46,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m025_cn_nightmarket_food/assembled/m025_cn_streetfood_arcade.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m025_cn_nightmarket_food/assembled/m025_cn_streetfood_arcade.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m025_cn_banquet_pavilion_3f",
@@ -3736,12 +3974,12 @@
       "style": "cn",
       "interior": "restaurant",
       "width": 10,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -3752,8 +3990,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m025_cn_nightmarket_food",
         "country:cn",
@@ -3770,7 +4006,9 @@
         "객잔",
         "pavilion",
         "banquet",
-        "3f-restaurant"
+        "3f-restaurant",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3902,6 +4140,17 @@
           "x": 0,
           "y": 8,
           "w": 10,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 10,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
             "cn_wall_hutong_gf_m"
@@ -3949,24 +4198,25 @@
           "y": 7
         },
         {
-          "part": "m025_win_steamer_2x1",
+          "part": "m025_win_steamer_2x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "cn_door_crimson_2x1",
+          "part": "cn_door_crimson_2x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "m025_win_steamer_2x1",
+          "part": "m025_win_steamer_2x1_gf2",
           "x": 7,
           "y": 8
         }
       ],
-      "dualCells": 30,
+      "dualCells": 36,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m025_cn_nightmarket_food/assembled/m025_cn_banquet_pavilion_3f.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m025_cn_nightmarket_food/assembled/m025_cn_banquet_pavilion_3f.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m025_cn_grand_culinary_hall",
@@ -3979,12 +4229,12 @@
       "style": "cn",
       "interior": "restaurant",
       "width": 12,
-      "height": 10,
+      "height": 11,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -3995,8 +4245,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m025_cn_nightmarket_food",
         "country:cn",
@@ -4013,7 +4261,9 @@
         "랜드마크",
         "culinary-hall",
         "crimson-eave",
-        "landmark"
+        "landmark",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4127,6 +4377,17 @@
           "x": 3,
           "y": 9,
           "w": 6,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 10,
+          "w": 6,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
             "cn_wall_hutong_gf_m"
@@ -4204,27 +4465,27 @@
           "y": 8
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 3,
           "y": 9
         },
         {
-          "part": "cn_win_lattice",
+          "part": "cn_win_lattice_gf2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "cn_door_crimson_2x1",
+          "part": "cn_door_crimson_2x2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "cn_win_lattice",
+          "part": "cn_win_lattice_gf2",
           "x": 7,
           "y": 9
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 8,
           "y": 9
         },
@@ -4303,6 +4564,17 @@
           "x": 0,
           "y": 9,
           "w": 3,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 3,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
             "cn_wall_hutong_gf_m"
@@ -4330,7 +4602,7 @@
           "y": 8
         },
         {
-          "part": "m025_win_steamer_2x1",
+          "part": "m025_win_steamer_2x1_gf2",
           "x": 1,
           "y": 9
         },
@@ -4409,6 +4681,17 @@
           "x": 9,
           "y": 9,
           "w": 3,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 10,
+          "w": 3,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
             "cn_wall_hutong_gf_m"
@@ -4436,14 +4719,15 @@
           "y": 8
         },
         {
-          "part": "m025_win_steamer_2x1",
+          "part": "m025_win_steamer_2x1_gf2",
           "x": 9,
           "y": 9
         }
       ],
-      "dualCells": 44,
+      "dualCells": 54,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m025_cn_nightmarket_food/assembled/m025_cn_grand_culinary_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m025_cn_nightmarket_food/assembled/m025_cn_grand_culinary_hall.png",
+      "tallGroundFloor": true
     }
   ]
 }

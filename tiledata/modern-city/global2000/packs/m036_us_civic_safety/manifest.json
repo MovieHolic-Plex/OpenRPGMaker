@@ -4,7 +4,7 @@
   "region": "us",
   "title": "미국 시청·소방서·기차역·관공서 20종",
   "count": 20,
-  "uniqueTilesInPack": 220,
+  "uniqueTilesInPack": 247,
   "buildings": [
     {
       "id": "m036_us_firehouse",
@@ -17,24 +17,24 @@
       "style": "us_brick_firehouse",
       "interior": "firestation",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1
         }
@@ -45,8 +45,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:safety",
         "pack:m036_us_civic_safety",
         "country:us",
@@ -63,7 +61,9 @@
         "firehouse",
         "fire-station",
         "emergency",
-        "engine-bay"
+        "engine-bay",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -125,6 +125,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 7,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
@@ -215,6 +226,17 @@
           "macro": "wall_span",
           "x": 6,
           "y": 7,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 8,
           "w": 4,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
@@ -338,29 +360,30 @@
           "y": 4
         },
         {
-          "part": "m036_door_firebay_2x1",
+          "part": "m036_door_firebay_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "m036_door_firebay_2x1",
+          "part": "m036_door_firebay_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "us_door_porch_1x1",
+          "part": "us_door_porch_1x2",
           "x": 7,
           "y": 7
         },
         {
-          "part": "us_win_sash_lit",
+          "part": "us_win_sash_lit_gf2",
           "x": 8,
           "y": 7
         }
       ],
-      "dualCells": 37,
+      "dualCells": 43,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m036_us_civic_safety/assembled/m036_us_firehouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m036_us_civic_safety/assembled/m036_us_firehouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m036_us_police_precinct",
@@ -373,12 +396,12 @@
       "style": "us_civic_artdeco",
       "interior": "police",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -389,8 +412,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:safety",
         "pack:m036_us_civic_safety",
         "country:us",
@@ -406,7 +427,9 @@
         "police",
         "precinct",
         "nypd",
-        "safety"
+        "safety",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -468,6 +491,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 10,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 10,
           "left": "us_wall_artdeco_gf_l",
           "mids": [
@@ -558,6 +592,17 @@
           "macro": "wall_span",
           "x": 2,
           "y": 7,
+          "w": 6,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 8,
           "w": 6,
           "left": "us_wall_artdeco_gf_l",
           "mids": [
@@ -701,24 +746,25 @@
           "y": 6
         },
         {
-          "part": "us_win_bay_2x1",
+          "part": "us_win_bay_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "us_door_stoop_2x1",
+          "part": "us_door_stoop_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "us_win_bay_2x1",
+          "part": "us_win_bay_2x1_gf2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 38,
+      "dualCells": 44,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m036_us_civic_safety/assembled/m036_us_police_precinct.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m036_us_civic_safety/assembled/m036_us_police_precinct.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m036_us_county_courthouse",
@@ -731,24 +777,24 @@
       "style": "us_neoclassical",
       "interior": "courthouse",
       "width": 14,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -759,8 +805,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m036_us_civic_safety",
         "country:us",
@@ -777,7 +821,9 @@
         "courthouse",
         "neoclassical",
         "justice",
-        "civic"
+        "civic",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -851,6 +897,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 14,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 14,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -953,6 +1010,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 9,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 10,
           "w": 8,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -1191,34 +1259,35 @@
           "y": 8
         },
         {
-          "part": "us_door_stoop_2x1",
+          "part": "us_door_stoop_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "us_win_arched",
+          "part": "us_win_arched_gf2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "us_win_arched",
+          "part": "us_win_arched_gf2",
           "x": 9,
           "y": 9
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 6,
           "y": 9
         },
         {
-          "part": "us_door_stoop_2x1",
+          "part": "us_door_stoop_2x2",
           "x": 11,
           "y": 9
         }
       ],
-      "dualCells": 66,
+      "dualCells": 74,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m036_us_civic_safety/assembled/m036_us_county_courthouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m036_us_civic_safety/assembled/m036_us_county_courthouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m036_us_town_hall",
@@ -1231,12 +1300,12 @@
       "style": "us_colonial_civic",
       "interior": "cityhall",
       "width": 12,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -1247,8 +1316,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:civic",
         "pack:m036_us_civic_safety",
         "country:us",
@@ -1265,7 +1332,9 @@
         "town-hall",
         "city-hall",
         "colonial",
-        "civic"
+        "civic",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1327,6 +1396,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 12,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -1432,6 +1512,17 @@
           "macro": "wall_span",
           "x": 2,
           "y": 8,
+          "w": 8,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 9,
           "w": 8,
           "left": "us_wall_clapboard_gf_l",
           "mids": [
@@ -1590,24 +1681,25 @@
           "y": 7
         },
         {
-          "part": "us_win_bay_2x1",
+          "part": "us_win_bay_2x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "us_win_bay_2x1",
+          "part": "us_win_bay_2x1_gf2",
           "x": 9,
           "y": 8
         }
       ],
-      "dualCells": 42,
+      "dualCells": 48,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m036_us_civic_safety/assembled/m036_us_town_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m036_us_civic_safety/assembled/m036_us_town_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m036_us_carnegie_library",
@@ -1620,12 +1712,12 @@
       "style": "us_carnegie_brick",
       "interior": "library",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -1636,8 +1728,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:civic",
         "pack:m036_us_civic_safety",
         "country:us",
@@ -1654,7 +1744,9 @@
         "library",
         "carnegie",
         "public-library",
-        "civic"
+        "civic",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1743,6 +1835,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 12,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 12,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
@@ -1876,24 +1979,25 @@
           "y": 6
         },
         {
-          "part": "us_win_bay_2x1",
+          "part": "us_win_bay_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "us_door_stoop_2x1",
+          "part": "us_door_stoop_2x2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "us_win_bay_2x1",
+          "part": "us_win_bay_2x1_gf2",
           "x": 9,
           "y": 7
         }
       ],
-      "dualCells": 38,
+      "dualCells": 44,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m036_us_civic_safety/assembled/m036_us_carnegie_library.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m036_us_civic_safety/assembled/m036_us_carnegie_library.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m036_us_post_office",
@@ -1906,12 +2010,12 @@
       "style": "us_historic_brick",
       "interior": "postoffice",
       "width": 10,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1922,8 +2026,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m036_us_civic_safety",
         "country:us",
@@ -1940,7 +2042,9 @@
         "post-office",
         "mail",
         "usps",
-        "civic"
+        "civic",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2017,6 +2121,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 10,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 10,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
@@ -2145,24 +2260,25 @@
           "y": 5
         },
         {
-          "part": "us_win_bay_2x1",
+          "part": "us_win_bay_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "us_door_lobby_2x1",
+          "part": "us_door_lobby_2x2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "us_win_bay_2x1",
+          "part": "us_win_bay_2x1_gf2",
           "x": 7,
           "y": 6
         }
       ],
-      "dualCells": 34,
+      "dualCells": 40,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m036_us_civic_safety/assembled/m036_us_post_office.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m036_us_civic_safety/assembled/m036_us_post_office.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m036_us_union_station",
@@ -2175,24 +2291,24 @@
       "style": "us_beaux_arts_station",
       "interior": "station",
       "width": 14,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -2203,8 +2319,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:transit",
         "pack:m036_us_civic_safety",
         "country:us",
@@ -2221,7 +2335,9 @@
         "train-station",
         "union-station",
         "rail",
-        "transit"
+        "transit",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2307,6 +2423,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 14,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 14,
           "left": "us_wall_artdeco_gf_l",
           "mids": [
@@ -2436,6 +2563,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 10,
+          "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 11,
           "w": 8,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -2694,34 +2832,35 @@
           "y": 9
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 4,
           "y": 10
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 6,
           "y": 10
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 8,
           "y": 10
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 11,
           "y": 10
         }
       ],
-      "dualCells": 72,
+      "dualCells": 82,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m036_us_civic_safety/assembled/m036_us_union_station.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m036_us_civic_safety/assembled/m036_us_union_station.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m036_us_subway_headhouse",
@@ -2734,12 +2873,12 @@
       "style": "us_historic_subway",
       "interior": "station",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -2750,8 +2889,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:transit",
         "pack:m036_us_civic_safety",
         "country:us",
@@ -2768,7 +2905,9 @@
         "subway",
         "metro",
         "headhouse",
-        "transit"
+        "transit",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2834,6 +2973,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
             "us_wall_brownstone_gf_m"
@@ -2871,24 +3021,25 @@
           "y": 4
         },
         {
-          "part": "us_win_sash_lit",
+          "part": "us_win_sash_lit_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 2,
           "y": 5
         },
         {
-          "part": "us_win_sash_lit",
+          "part": "us_win_sash_lit_gf2",
           "x": 4,
           "y": 5
         }
       ],
-      "dualCells": 12,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m036_us_civic_safety/assembled/m036_us_subway_headhouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m036_us_civic_safety/assembled/m036_us_subway_headhouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m036_us_greyhound_bus_terminal",
@@ -2901,30 +3052,30 @@
       "style": "us_midcentury_transit",
       "interior": "station",
       "width": 15,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 12,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2935,8 +3086,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:transit",
         "pack:m036_us_civic_safety",
         "country:us",
@@ -2953,7 +3102,9 @@
         "bus-terminal",
         "greyhound",
         "coach",
-        "transit"
+        "transit",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -3028,6 +3179,17 @@
           "x": 0,
           "y": 6,
           "w": 10,
+          "left": "us_wall_diner_l",
+          "mids": [
+            "us_wall_diner_mA"
+          ],
+          "right": "us_wall_diner_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
           "left": "us_wall_diner_gf_l",
           "mids": [
             "us_wall_diner_gf_m"
@@ -3093,6 +3255,17 @@
           "macro": "wall_span",
           "x": 9,
           "y": 6,
+          "w": 6,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 7,
           "w": 6,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
@@ -3276,34 +3449,35 @@
           "y": 5
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 6,
           "y": 6
         },
         {
-          "part": "us_door_warehouse_2x1",
+          "part": "us_door_warehouse_2x2",
           "x": 10,
           "y": 6
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 12,
           "y": 6
         }
       ],
-      "dualCells": 53,
+      "dualCells": 63,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m036_us_civic_safety/assembled/m036_us_greyhound_bus_terminal.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m036_us_civic_safety/assembled/m036_us_greyhound_bus_terminal.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m036_us_dmv_office",
@@ -3316,12 +3490,12 @@
       "style": "us_modern_civic",
       "interior": "office",
       "width": 10,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3332,8 +3506,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m036_us_civic_safety",
         "country:us",
@@ -3350,7 +3522,9 @@
         "DMV",
         "dmv",
         "records-office",
-        "civic"
+        "civic",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3424,6 +3598,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 10,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 10,
           "left": "us_wall_suburb_blue_gf_l",
           "mids": [
@@ -3582,24 +3767,25 @@
           "y": 5
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "us_door_lobby_2x1",
+          "part": "us_door_lobby_2x2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 7,
           "y": 6
         }
       ],
-      "dualCells": 40,
+      "dualCells": 46,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m036_us_civic_safety/assembled/m036_us_dmv_office.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m036_us_civic_safety/assembled/m036_us_dmv_office.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m036_us_federal_reserve",
@@ -3612,18 +3798,18 @@
       "style": "us_beaux_arts_granite",
       "interior": "bank",
       "width": 14,
-      "height": 10,
-      "tier": "medium",
+      "height": 11,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -3634,8 +3820,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m036_us_civic_safety",
         "country:us",
@@ -3652,7 +3836,9 @@
         "federal-reserve",
         "granite",
         "treasury",
-        "civic"
+        "civic",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3738,6 +3924,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 14,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 14,
           "left": "us_wall_artdeco_gf_l",
           "mids": [
@@ -3852,6 +4049,17 @@
           "macro": "wall_span",
           "x": 2,
           "y": 9,
+          "w": 10,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 10,
           "w": 10,
           "left": "us_wall_artdeco_gf_l",
           "mids": [
@@ -4105,34 +4313,35 @@
           "y": 8
         },
         {
-          "part": "us_win_arched",
+          "part": "us_win_arched_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "us_win_bay_2x1",
+          "part": "us_win_bay_2x1_gf2",
           "x": 6,
           "y": 9
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 8,
           "y": 9
         },
         {
-          "part": "us_win_arched",
+          "part": "us_win_arched_gf2",
           "x": 12,
           "y": 9
         }
       ],
-      "dualCells": 66,
+      "dualCells": 74,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m036_us_civic_safety/assembled/m036_us_federal_reserve.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m036_us_civic_safety/assembled/m036_us_federal_reserve.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m036_us_ferry_terminal",
@@ -4145,24 +4354,24 @@
       "style": "us_waterfront_transit",
       "interior": "station",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -4173,8 +4382,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:transit",
         "pack:m036_us_civic_safety",
         "country:us",
@@ -4191,7 +4398,9 @@
         "ferry-terminal",
         "harbor",
         "coastal",
-        "transit"
+        "transit",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -4256,6 +4465,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 12,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -4346,6 +4566,17 @@
           "macro": "wall_span",
           "x": 4,
           "y": 7,
+          "w": 4,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
           "w": 4,
           "left": "us_wall_glass_gf_l",
           "mids": [
@@ -4459,24 +4690,25 @@
           "y": 6
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 9,
           "y": 7
         }
       ],
-      "dualCells": 32,
+      "dualCells": 38,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m036_us_civic_safety/assembled/m036_us_ferry_terminal.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m036_us_civic_safety/assembled/m036_us_ferry_terminal.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m036_us_waterworks_hall",
@@ -4489,18 +4721,18 @@
       "style": "us_industrial_civic",
       "interior": "factory",
       "width": 11,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -4511,8 +4743,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:utility",
         "pack:m036_us_civic_safety",
         "country:us",
@@ -4529,7 +4759,9 @@
         "waterworks",
         "utility",
         "pumping-station",
-        "civic"
+        "civic",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4606,6 +4838,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 7,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
@@ -4696,6 +4939,17 @@
           "macro": "wall_span",
           "x": 6,
           "y": 7,
+          "w": 5,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 8,
           "w": 5,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
@@ -4799,19 +5053,20 @@
           "y": 6
         },
         {
-          "part": "us_door_warehouse_2x1",
+          "part": "us_door_warehouse_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 8,
           "y": 7
         }
       ],
-      "dualCells": 31,
+      "dualCells": 35,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m036_us_civic_safety/assembled/m036_us_waterworks_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m036_us_civic_safety/assembled/m036_us_waterworks_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m036_us_county_jailhouse",
@@ -4824,18 +5079,18 @@
       "style": "us_brick_detention",
       "interior": "police",
       "width": 10,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -4846,8 +5101,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:safety",
         "pack:m036_us_civic_safety",
         "country:us",
@@ -4864,7 +5117,9 @@
         "jailhouse",
         "county-jail",
         "detention",
-        "safety"
+        "safety",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4962,6 +5217,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 10,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 10,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
@@ -5145,24 +5411,25 @@
           "y": 7
         },
         {
-          "part": "us_door_warehouse_2x1",
+          "part": "us_door_warehouse_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "us_win_sash",
+          "part": "us_win_sash_gf2",
           "x": 8,
           "y": 8
         }
       ],
-      "dualCells": 46,
+      "dualCells": 51,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m036_us_civic_safety/assembled/m036_us_county_jailhouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m036_us_civic_safety/assembled/m036_us_county_jailhouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m036_us_community_rec_center",
@@ -5175,18 +5442,18 @@
       "style": "us_neighborhood_civic",
       "interior": "hall",
       "width": 12,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -5197,8 +5464,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m036_us_civic_safety",
         "country:us",
@@ -5215,7 +5480,9 @@
         "rec-center",
         "community-center",
         "gym",
-        "civic"
+        "civic",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5280,6 +5547,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 6,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 6,
           "left": "us_wall_clapboard_gf_l",
           "mids": [
@@ -5358,6 +5636,17 @@
           "macro": "wall_span",
           "x": 5,
           "y": 6,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
           "w": 7,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
@@ -5471,34 +5760,35 @@
           "y": 5
         },
         {
-          "part": "us_win_sash_lit",
+          "part": "us_win_sash_lit_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "us_door_lobby_2x1",
+          "part": "us_door_lobby_2x2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 6,
           "y": 6
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 8,
           "y": 6
         },
         {
-          "part": "us_win_sash_lit",
+          "part": "us_win_sash_lit_gf2",
           "x": 10,
           "y": 6
         }
       ],
-      "dualCells": 36,
+      "dualCells": 44,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m036_us_civic_safety/assembled/m036_us_community_rec_center.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m036_us_civic_safety/assembled/m036_us_community_rec_center.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m036_us_city_hall_annex",
@@ -5511,12 +5801,12 @@
       "style": "us_artdeco_tower",
       "interior": "office",
       "width": 10,
-      "height": 12,
+      "height": 13,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -5527,8 +5817,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:civic",
         "pack:m036_us_civic_safety",
         "country:us",
@@ -5544,7 +5832,9 @@
         "행정청사",
         "city-hall-annex",
         "civic-tower",
-        "art-deco"
+        "art-deco",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -5630,6 +5920,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 11,
+          "w": 10,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
           "w": 10,
           "left": "us_wall_artdeco_gf_l",
           "mids": [
@@ -5768,6 +6069,17 @@
           "macro": "wall_span",
           "x": 2,
           "y": 11,
+          "w": 6,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 12,
           "w": 6,
           "left": "us_wall_artdeco_gf_l",
           "mids": [
@@ -5996,24 +6308,25 @@
           "y": 10
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 4,
           "y": 11
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 7,
           "y": 11
         }
       ],
-      "dualCells": 56,
+      "dualCells": 62,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m036_us_civic_safety/assembled/m036_us_city_hall_annex.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m036_us_civic_safety/assembled/m036_us_city_hall_annex.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m036_us_clock_tower_station",
@@ -6026,18 +6339,18 @@
       "style": "us_romanesque_station",
       "interior": "station",
       "width": 10,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -6048,8 +6361,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:transit",
         "pack:m036_us_civic_safety",
         "country:us",
@@ -6066,7 +6377,9 @@
         "clock-tower-station",
         "heritage-station",
         "rail",
-        "transit"
+        "transit",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -6143,6 +6456,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 10,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 11,
           "w": 7,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
@@ -6270,6 +6594,17 @@
           "x": 0,
           "y": 10,
           "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 4,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
             "us_wall_brownstone_gf_m"
@@ -6357,24 +6692,25 @@
           "y": 9
         },
         {
-          "part": "us_door_stoop_2x1",
+          "part": "us_door_stoop_2x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 5,
           "y": 10
         },
         {
-          "part": "us_win_sash_lit",
+          "part": "us_win_sash_lit_gf2",
           "x": 8,
           "y": 10
         }
       ],
-      "dualCells": 28,
+      "dualCells": 33,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m036_us_civic_safety/assembled/m036_us_clock_tower_station.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m036_us_civic_safety/assembled/m036_us_clock_tower_station.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m036_us_parking_structure",
@@ -6387,24 +6723,24 @@
       "style": "us_concrete_garage",
       "interior": "garage",
       "width": 9,
-      "height": 10,
+      "height": 11,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 4,
-          "y": 9,
+          "y": 10,
           "w": 1,
           "h": 1
         },
         {
           "x": 6,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -6415,8 +6751,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:transit",
         "pack:m036_us_civic_safety",
         "country:us",
@@ -6432,7 +6766,9 @@
         "다운타운",
         "parking-garage",
         "parking-structure",
-        "transit"
+        "transit",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -6542,6 +6878,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 9,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 9,
           "left": "gl_wall_panelka_gf_l",
           "mids": [
@@ -6805,24 +7152,25 @@
           "y": 8
         },
         {
-          "part": "us_door_warehouse_2x1",
+          "part": "us_door_warehouse_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "us_door_porch_1x1",
+          "part": "us_door_porch_1x2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "us_door_warehouse_2x1",
+          "part": "us_door_warehouse_2x2",
           "x": 6,
           "y": 9
         }
       ],
-      "dualCells": 62,
+      "dualCells": 67,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m036_us_civic_safety/assembled/m036_us_parking_structure.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m036_us_civic_safety/assembled/m036_us_parking_structure.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m036_us_municipal_archives",
@@ -6835,12 +7183,12 @@
       "style": "us_neoclassical_stone",
       "interior": "library",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -6851,8 +7199,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:civic",
         "pack:m036_us_civic_safety",
         "country:us",
@@ -6869,7 +7215,9 @@
         "archives",
         "records",
         "neoclassical",
-        "civic"
+        "civic",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -6955,6 +7303,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 12,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 12,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -7093,24 +7452,25 @@
           "y": 6
         },
         {
-          "part": "us_win_bay_2x1",
+          "part": "us_win_bay_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "us_win_bay_2x1",
+          "part": "us_win_bay_2x1_gf2",
           "x": 9,
           "y": 7
         }
       ],
-      "dualCells": 40,
+      "dualCells": 46,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m036_us_civic_safety/assembled/m036_us_municipal_archives.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m036_us_civic_safety/assembled/m036_us_municipal_archives.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m036_us_state_capitol",
@@ -7123,24 +7483,24 @@
       "style": "us_state_capitol",
       "interior": "cityhall",
       "width": 14,
-      "height": 12,
+      "height": 13,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -7151,8 +7511,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m036_us_civic_safety",
         "country:us",
@@ -7169,7 +7527,9 @@
         "state-capitol",
         "capitol",
         "dome",
-        "civic"
+        "civic",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -7243,6 +7603,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 11,
+          "w": 14,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
           "w": 14,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -7345,6 +7716,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 11,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 12,
           "w": 8,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -7658,34 +8040,35 @@
           "y": 10
         },
         {
-          "part": "us_door_stoop_2x1",
+          "part": "us_door_stoop_2x2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "us_win_arched",
+          "part": "us_win_arched_gf2",
           "x": 4,
           "y": 11
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 6,
           "y": 11
         },
         {
-          "part": "us_win_arched",
+          "part": "us_win_arched_gf2",
           "x": 9,
           "y": 11
         },
         {
-          "part": "us_door_stoop_2x1",
+          "part": "us_door_stoop_2x2",
           "x": 11,
           "y": 11
         }
       ],
-      "dualCells": 68,
+      "dualCells": 76,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m036_us_civic_safety/assembled/m036_us_state_capitol.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m036_us_civic_safety/assembled/m036_us_state_capitol.png",
+      "tallGroundFloor": true
     }
   ]
 }

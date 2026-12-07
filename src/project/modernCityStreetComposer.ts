@@ -445,7 +445,7 @@ export function composeModernCityStreet(spec: MCStreetSpec, pal: MCPalette): MCS
   if (regionDef && !regionPool.length) throw new Error(`modern_city 칩셋에 권역 '${regionDef.id}' (mc-bgen-g2000-*) 건물이 없다`);
   const r = mulberry(seed * 7919 + W * 31 + H);
   const b = new Board(W, H, pal);
-  // 계획: 가로 도로(12줄 단면) + 건물 띠. 띠 높이(8~13, 권역 카탈로그는 대형 랜드마크까지 8~14)와 맨 아래 남는 줄을 씨앗으로 나눠 같은 맵 크기라도 도로망이 매번 달라지게 한다
+  // 계획: 가로 도로(12줄 단면) + 건물 띠. 띠 높이(8~13, 권역 카탈로그는 2타일 1층 대형 랜드마크까지 8~15)와 맨 아래 남는 줄을 씨앗으로 나눠 같은 맵 크기라도 도로망이 매번 달라지게 한다
   // (R5 적대적 QA: 씨앗만 바꾸면 가로 도로 y 가 늘 같았다). 맨 아래 남는 줄은 남향 건물 띠(10~maxStrip) 또는 길가 녹지 띠(4~7, roadsideVerge).
   // 남김 0 은 맵이 마지막 도로의 맨 보도 줄에서 끝나 빈 회색 보도가 바닥 가장자리를 이루므로(R6 VQA) 다른 나눔이 없을 때만 쓴다.
   // 8·9줄 남김은 건물이 서지 못하고 녹지로는 너무 넓어 빈 잔디 판이 되어 뺀다.
@@ -453,7 +453,7 @@ export function composeModernCityStreet(spec: MCStreetSpec, pal: MCPalette): MCS
   const nH = Math.max(1, Math.min(3, Math.floor(H / 22)));
   const free = H - 12 * nH;
   if (Math.floor(free / nH) < 6) throw new Error(`맵 높이 ${H} 로는 건물 띠를 세울 수 없다`);
-  const maxStrip = regionDef ? 14 : 13;
+  const maxStrip = regionDef ? 15 : 13;
   const splits: number[][] = [];
   const grow = (acc: number[], left: number) => {
     if (acc.length === nH) { if (left === 0 || (left >= 4 && left <= 7) || (left >= 10 && left <= maxStrip)) splits.push(acc); return; }

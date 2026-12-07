@@ -4,7 +4,7 @@
   "region": "sea",
   "title": "동남아 페라나칸 파스텔 숍하우스 20종",
   "count": 20,
-  "uniqueTilesInPack": 143,
+  "uniqueTilesInPack": 157,
   "buildings": [
     {
       "id": "m051_sea_pink_peranakan_2f",
@@ -17,12 +17,12 @@
       "style": "sea",
       "interior": "house",
       "width": 5,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -33,8 +33,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m051_sea_peranakan",
         "country:sea",
@@ -53,7 +51,9 @@
         "shophouse",
         "pastel-pink",
         "five-foot-way",
-        "singapore"
+        "singapore",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -124,6 +124,17 @@
           "x": 0,
           "y": 5,
           "w": 5,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
           "left": "sea_wall_pink_gf_l",
           "mids": [
             "sea_wall_pink_gf_m"
@@ -161,19 +172,20 @@
           "y": 4
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 1,
           "y": 5
         },
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 3,
-          "y": 5
+          "y": 6
         }
       ],
-      "dualCells": 11,
+      "dualCells": 13,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m051_sea_peranakan/assembled/m051_sea_pink_peranakan_2f.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m051_sea_peranakan/assembled/m051_sea_pink_peranakan_2f.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m051_sea_teal_louver_shophouse",
@@ -186,12 +198,12 @@
       "style": "sea",
       "interior": "shop",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -202,8 +214,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m051_sea_peranakan",
         "country:sea",
@@ -220,7 +230,9 @@
         "shophouse",
         "teal",
         "louver-shutters",
-        "penang"
+        "penang",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -290,6 +302,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 5,
+          "w": 6,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
           "w": 6,
           "left": "sea_wall_teal_gf_l",
           "mids": [
@@ -338,19 +361,20 @@
           "y": 4
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 3,
           "y": 5
         }
       ],
-      "dualCells": 16,
+      "dualCells": 20,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m051_sea_peranakan/assembled/m051_sea_teal_louver_shophouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m051_sea_peranakan/assembled/m051_sea_teal_louver_shophouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m051_sea_yellow_corner_shophouse",
@@ -363,18 +387,18 @@
       "style": "sea",
       "interior": "shop",
       "width": 7,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 6,
+          "y": 7,
           "w": 1,
           "h": 1
         }
@@ -385,8 +409,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m051_sea_peranakan",
         "country:sea",
@@ -401,7 +423,9 @@
         "corner-shophouse",
         "yellow-stucco",
         "peranakan",
-        "malacca"
+        "malacca",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -483,6 +507,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 4,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 4,
           "left": "sea_wall_yellow_gf_l",
           "mids": [
@@ -555,6 +590,17 @@
           "x": 4,
           "y": 6,
           "w": 3,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 3,
           "left": "sea_wall_yellow_gf_l",
           "mids": [
             "sea_wall_yellow_gf_m"
@@ -607,19 +653,20 @@
           "y": 5
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "sea_door_wood_1x1",
+          "part": "sea_door_wood_1x2",
           "x": 5,
           "y": 6
         }
       ],
-      "dualCells": 17,
+      "dualCells": 20,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m051_sea_peranakan/assembled/m051_sea_yellow_corner_shophouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m051_sea_peranakan/assembled/m051_sea_yellow_corner_shophouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m051_sea_twin_pastel_row",
@@ -632,18 +679,18 @@
       "style": "sea",
       "interior": "house",
       "width": 10,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -654,8 +701,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m051_sea_peranakan",
         "country:sea",
@@ -671,7 +716,9 @@
         "twin-shophouse",
         "pastel-row",
         "joo-chiat",
-        "peranakan"
+        "peranakan",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -741,6 +788,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 5,
+          "w": 5,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
           "w": 5,
           "left": "sea_wall_pink_gf_l",
           "mids": [
@@ -816,6 +874,17 @@
           "x": 5,
           "y": 5,
           "w": 5,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 5,
           "left": "sea_wall_teal_gf_l",
           "mids": [
             "sea_wall_teal_gf_m"
@@ -883,24 +952,25 @@
           "y": 4
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 4,
           "y": 5
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 7,
           "y": 5
         }
       ],
-      "dualCells": 22,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m051_sea_peranakan/assembled/m051_sea_twin_pastel_row.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m051_sea_peranakan/assembled/m051_sea_twin_pastel_row.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m051_sea_kopitiam_coffee",
@@ -913,12 +983,12 @@
       "style": "sea",
       "interior": "cafe",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -929,8 +999,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m051_sea_peranakan",
         "country:sea",
@@ -947,7 +1015,9 @@
         "coffee-shop",
         "cafe",
         "singapore",
-        "peranakan"
+        "peranakan",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1020,6 +1090,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "sea_wall_yellow_gf_l",
           "mids": [
             "sea_wall_yellow_gf_m"
@@ -1072,19 +1153,20 @@
           "y": 4
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "sea_door_shutter_2x1",
+          "part": "sea_door_shutter_2x2",
           "x": 3,
           "y": 5
         }
       ],
-      "dualCells": 18,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m051_sea_peranakan/assembled/m051_sea_kopitiam_coffee.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m051_sea_peranakan/assembled/m051_sea_kopitiam_coffee.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m051_sea_nyonya_restaurant",
@@ -1097,12 +1179,12 @@
       "style": "sea",
       "interior": "restaurant",
       "width": 7,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1113,8 +1195,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m051_sea_peranakan",
         "country:sea",
@@ -1130,7 +1210,9 @@
         "nyonya",
         "restaurant",
         "peranakan-cuisine",
-        "shophouse"
+        "shophouse",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1218,6 +1300,17 @@
           "x": 0,
           "y": 6,
           "w": 7,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
           "left": "sea_wall_pink_gf_l",
           "mids": [
             "sea_wall_pink_gf_m"
@@ -1282,22 +1375,23 @@
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 1,
-          "y": 6
+          "y": 7
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 4,
           "y": 6
         }
       ],
-      "dualCells": 20,
+      "dualCells": 24,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m051_sea_peranakan/assembled/m051_sea_nyonya_restaurant.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m051_sea_peranakan/assembled/m051_sea_nyonya_restaurant.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m051_sea_peranakan_hotel",
@@ -1310,12 +1404,12 @@
       "style": "sea",
       "interior": "hotel",
       "width": 9,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -1326,8 +1420,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:hospitality",
         "pack:m051_sea_peranakan",
         "country:sea",
@@ -1343,7 +1435,9 @@
         "페낭",
         "boutique-hotel",
         "heritage-hotel",
-        "peranakan"
+        "peranakan",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1437,6 +1531,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -1509,6 +1614,17 @@
           "x": 6,
           "y": 7,
           "w": 3,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 8,
+          "w": 3,
           "left": "sea_wall_pink_gf_l",
           "mids": [
             "sea_wall_pink_gf_m"
@@ -1608,27 +1724,28 @@
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 1,
-          "y": 7
+          "y": 8
         },
         {
-          "part": "sea_door_teak_2x1",
+          "part": "sea_door_teak_2x2",
           "x": 2,
           "y": 7
         },
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 4,
-          "y": 7
+          "y": 8
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 6,
           "y": 7
         }
       ],
-      "dualCells": 29,
+      "dualCells": 33,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m051_sea_peranakan/assembled/m051_sea_peranakan_hotel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m051_sea_peranakan/assembled/m051_sea_peranakan_hotel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m051_sea_batik_textile_shop",
@@ -1641,12 +1758,12 @@
       "style": "sea",
       "interior": "shop",
       "width": 6,
-      "height": 5,
+      "height": 6,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 4,
+          "y": 5,
           "w": 2,
           "h": 1
         }
@@ -1657,8 +1774,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m051_sea_peranakan",
         "country:sea",
@@ -1674,7 +1789,9 @@
         "batik",
         "textile-shop",
         "arcade",
-        "shophouse"
+        "shophouse",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -1733,6 +1850,17 @@
           "x": 0,
           "y": 4,
           "w": 6,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
           "left": "sea_wall_teal_gf_l",
           "mids": [
             "sea_wall_teal_gf_m"
@@ -1760,19 +1888,20 @@
           "y": 3
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 1,
           "y": 4
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 3,
           "y": 4
         }
       ],
-      "dualCells": 12,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m051_sea_peranakan/assembled/m051_sea_batik_textile_shop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m051_sea_peranakan/assembled/m051_sea_batik_textile_shop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m051_sea_spice_tea_merchant",
@@ -1785,12 +1914,12 @@
       "style": "sea",
       "interior": "shop",
       "width": 5,
-      "height": 7,
-      "tier": "small",
+      "height": 8,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1801,8 +1930,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m051_sea_peranakan",
         "country:sea",
@@ -1818,7 +1945,9 @@
         "spice-merchant",
         "tea-house",
         "shophouse",
-        "penang"
+        "penang",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1900,6 +2029,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 5,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 5,
           "left": "sea_wall_yellow_gf_l",
           "mids": [
@@ -1950,17 +2090,18 @@
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 1,
-          "y": 6
+          "y": 7
         },
         {
-          "part": "sea_door_shutter_2x1",
+          "part": "sea_door_shutter_2x2",
           "x": 2,
           "y": 6
         }
       ],
-      "dualCells": 14,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m051_sea_peranakan/assembled/m051_sea_spice_tea_merchant.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m051_sea_peranakan/assembled/m051_sea_spice_tea_merchant.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m051_sea_antique_porcelain_gallery",
@@ -1973,12 +2114,12 @@
       "style": "sea",
       "interior": "gallery",
       "width": 6,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1989,8 +2130,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:culture",
         "pack:m051_sea_peranakan",
         "country:sea",
@@ -2007,7 +2146,9 @@
         "porcelain",
         "gallery",
         "nyonya-ware",
-        "malacca"
+        "malacca",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2089,6 +2230,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -2144,22 +2296,23 @@
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 1,
-          "y": 6
+          "y": 7
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 2,
           "y": 6
         },
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 4,
-          "y": 6
+          "y": 7
         }
       ],
-      "dualCells": 16,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m051_sea_peranakan/assembled/m051_sea_antique_porcelain_gallery.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m051_sea_peranakan/assembled/m051_sea_antique_porcelain_gallery.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m051_sea_glass_attic_shophouse",
@@ -2172,12 +2325,12 @@
       "style": "sea",
       "interior": "office",
       "width": 7,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -2188,8 +2341,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:office",
         "pack:m051_sea_peranakan",
         "country:sea",
@@ -2205,7 +2356,9 @@
         "renovated-shophouse",
         "glass-attic",
         "conservation",
-        "singapore"
+        "singapore",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2327,6 +2480,17 @@
           "x": 0,
           "y": 7,
           "w": 7,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
           "left": "sea_wall_pink_gf_l",
           "mids": [
             "sea_wall_pink_gf_m"
@@ -2354,19 +2518,20 @@
           "y": 6
         },
         {
-          "part": "sea_door_glass_2x1",
+          "part": "sea_door_glass_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 4,
           "y": 7
         }
       ],
-      "dualCells": 22,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m051_sea_peranakan/assembled/m051_sea_glass_attic_shophouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m051_sea_peranakan/assembled/m051_sea_glass_attic_shophouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m051_sea_kaya_toast_cafe",
@@ -2379,12 +2544,12 @@
       "style": "sea",
       "interior": "cafe",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -2395,8 +2560,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m051_sea_peranakan",
         "country:sea",
@@ -2412,7 +2575,9 @@
         "kaya-toast",
         "bakery",
         "cafe",
-        "shophouse"
+        "shophouse",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2488,6 +2653,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "sea_wall_yellow_gf_l",
           "mids": [
             "sea_wall_yellow_gf_m"
@@ -2535,19 +2711,20 @@
           "y": 4
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "sea_door_glass_2x1",
+          "part": "sea_door_glass_2x2",
           "x": 3,
           "y": 5
         }
       ],
-      "dualCells": 15,
+      "dualCells": 19,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m051_sea_peranakan/assembled/m051_sea_kaya_toast_cafe.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m051_sea_peranakan/assembled/m051_sea_kaya_toast_cafe.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m051_sea_3f_corner_arcade",
@@ -2560,18 +2737,18 @@
       "style": "sea",
       "interior": "shop",
       "width": 8,
-      "height": 8,
+      "height": 9,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -2582,8 +2759,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m051_sea_peranakan",
         "country:sea",
@@ -2598,7 +2773,9 @@
         "싱가포르",
         "3f-shophouse",
         "corner-arcade",
-        "five-foot-way"
+        "five-foot-way",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2700,6 +2877,17 @@
           "x": 0,
           "y": 7,
           "w": 8,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
           "left": "sea_wall_teal_gf_l",
           "mids": [
             "sea_wall_teal_gf_m"
@@ -2782,24 +2970,25 @@
           "y": 6
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 1,
           "y": 7
         },
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 4,
-          "y": 7
+          "y": 8
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 5,
           "y": 7
         }
       ],
-      "dualCells": 32,
+      "dualCells": 36,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m051_sea_peranakan/assembled/m051_sea_3f_corner_arcade.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m051_sea_peranakan/assembled/m051_sea_3f_corner_arcade.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m051_sea_clan_association_hall",
@@ -2812,12 +3001,12 @@
       "style": "sea",
       "interior": "hall",
       "width": 9,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -2828,8 +3017,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:civic",
         "pack:m051_sea_peranakan",
         "country:sea",
@@ -2846,7 +3033,9 @@
         "clan-hall",
         "kongsi",
         "heritage",
-        "straits-chinese"
+        "straits-chinese",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2951,6 +3140,17 @@
           "x": 0,
           "y": 7,
           "w": 9,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
           "left": "sea_wall_pink_gf_l",
           "mids": [
             "sea_wall_pink_gf_m"
@@ -3050,22 +3250,23 @@
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 1,
-          "y": 7
+          "y": 8
         },
         {
-          "part": "sea_door_teak_2x1",
+          "part": "sea_door_teak_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 6,
           "y": 7
         }
       ],
-      "dualCells": 28,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m051_sea_peranakan/assembled/m051_sea_clan_association_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m051_sea_peranakan/assembled/m051_sea_clan_association_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m051_sea_bookshop_vinyl",
@@ -3078,12 +3279,12 @@
       "style": "sea",
       "interior": "shop",
       "width": 5,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -3094,8 +3295,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m051_sea_peranakan",
         "country:sea",
@@ -3112,7 +3311,9 @@
         "vinyl",
         "records",
         "indie-shop",
-        "shophouse"
+        "shophouse",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -3188,6 +3389,17 @@
           "x": 0,
           "y": 5,
           "w": 5,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
           "left": "sea_wall_teak_gf_l",
           "mids": [
             "sea_wall_teak_gf_m"
@@ -3225,19 +3437,20 @@
           "y": 4
         },
         {
-          "part": "sea_door_glass_2x1",
+          "part": "sea_door_glass_2x2",
           "x": 1,
           "y": 5
         },
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 3,
-          "y": 5
+          "y": 6
         }
       ],
-      "dualCells": 12,
+      "dualCells": 14,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m051_sea_peranakan/assembled/m051_sea_bookshop_vinyl.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m051_sea_peranakan/assembled/m051_sea_bookshop_vinyl.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m051_sea_tailors_goldsmith_row",
@@ -3250,18 +3463,18 @@
       "style": "sea",
       "interior": "shop",
       "width": 10,
-      "height": 7,
-      "tier": "small",
+      "height": 8,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3272,8 +3485,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m051_sea_peranakan",
         "country:sea",
@@ -3289,7 +3500,9 @@
         "tailor",
         "goldsmith",
         "craft-row",
-        "shophouse"
+        "shophouse",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3371,6 +3584,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 5,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 5,
           "left": "sea_wall_yellow_gf_l",
           "mids": [
@@ -3458,6 +3682,17 @@
           "x": 5,
           "y": 6,
           "w": 5,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 5,
           "left": "sea_wall_pink_gf_l",
           "mids": [
             "sea_wall_pink_gf_m"
@@ -3540,29 +3775,30 @@
           "y": 5
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "sea_door_shutter_2x1",
+          "part": "sea_door_shutter_2x2",
           "x": 6,
           "y": 6
         },
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 8,
-          "y": 6
+          "y": 7
         }
       ],
-      "dualCells": 28,
+      "dualCells": 34,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m051_sea_peranakan/assembled/m051_sea_tailors_goldsmith_row.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m051_sea_peranakan/assembled/m051_sea_tailors_goldsmith_row.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m051_sea_tropical_cocktail_bar",
@@ -3575,12 +3811,12 @@
       "style": "sea",
       "interior": "bar",
       "width": 6,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3591,8 +3827,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m051_sea_peranakan",
         "country:sea",
@@ -3608,7 +3842,9 @@
         "cocktail-bar",
         "lounge",
         "tropical-bar",
-        "shophouse"
+        "shophouse",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3693,6 +3929,17 @@
           "x": 0,
           "y": 6,
           "w": 6,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
           "left": "sea_wall_teak_gf_l",
           "mids": [
             "sea_wall_teak_gf_m"
@@ -3752,17 +3999,18 @@
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 1,
-          "y": 6
+          "y": 7
         },
         {
-          "part": "sea_door_teak_2x1",
+          "part": "sea_door_teak_2x2",
           "x": 2,
           "y": 6
         }
       ],
-      "dualCells": 19,
+      "dualCells": 21,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m051_sea_peranakan/assembled/m051_sea_tropical_cocktail_bar.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m051_sea_peranakan/assembled/m051_sea_tropical_cocktail_bar.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m051_sea_rooftop_garden_loft",
@@ -3775,12 +4023,12 @@
       "style": "sea",
       "interior": "house",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3791,8 +4039,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m051_sea_peranakan",
         "country:sea",
@@ -3807,7 +4053,9 @@
         "싱가포르",
         "rooftop-garden",
         "shophouse-loft",
-        "eco-modern"
+        "eco-modern",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3902,6 +4150,17 @@
           "x": 0,
           "y": 6,
           "w": 8,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
           "left": "sea_wall_conc_gf_l",
           "mids": [
             "sea_wall_conc_gf_m"
@@ -3979,24 +4238,25 @@
           "y": 5
         },
         {
-          "part": "sea_door_glass_2x1",
+          "part": "sea_door_glass_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 4,
           "y": 6
         },
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 6,
-          "y": 6
+          "y": 7
         }
       ],
-      "dualCells": 29,
+      "dualCells": 33,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m051_sea_peranakan/assembled/m051_sea_rooftop_garden_loft.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m051_sea_peranakan/assembled/m051_sea_rooftop_garden_loft.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m051_sea_triple_bay_terrace",
@@ -4009,24 +4269,24 @@
       "style": "sea",
       "interior": "house",
       "width": 12,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -4037,8 +4297,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m051_sea_peranakan",
         "country:sea",
@@ -4055,7 +4313,9 @@
         "triple-bay",
         "rainbow-shophouses",
         "joo-chiat",
-        "katong"
+        "katong",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -4137,6 +4397,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 4,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 4,
           "left": "sea_wall_pink_gf_l",
           "mids": [
@@ -4224,6 +4495,17 @@
           "x": 4,
           "y": 6,
           "w": 4,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 4,
           "left": "sea_wall_teal_gf_l",
           "mids": [
             "sea_wall_teal_gf_m"
@@ -4310,6 +4592,17 @@
           "x": 8,
           "y": 6,
           "w": 4,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 7,
+          "w": 4,
           "left": "sea_wall_yellow_gf_l",
           "mids": [
             "sea_wall_yellow_gf_m"
@@ -4392,24 +4685,25 @@
           "y": 5
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 5,
           "y": 6
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 9,
           "y": 6
         }
       ],
-      "dualCells": 30,
+      "dualCells": 36,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m051_sea_peranakan/assembled/m051_sea_triple_bay_terrace.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m051_sea_peranakan/assembled/m051_sea_triple_bay_terrace.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m051_sea_straits_chinese_mansion",
@@ -4422,18 +4716,18 @@
       "style": "sea",
       "interior": "mansion",
       "width": 12,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 5,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -4444,8 +4738,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:landmark",
         "pack:m051_sea_peranakan",
         "country:sea",
@@ -4464,7 +4756,9 @@
         "baba-nyonya",
         "mansion",
         "landmark",
-        "penang"
+        "penang",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4587,6 +4881,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 9,
+          "w": 6,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 10,
           "w": 6,
           "left": "sea_wall_teal_gf_l",
           "mids": [
@@ -4682,6 +4987,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 3,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 3,
           "left": "sea_wall_pink_gf_l",
           "mids": [
@@ -4781,6 +5097,17 @@
           "x": 9,
           "y": 9,
           "w": 3,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 10,
+          "w": 3,
           "left": "sea_wall_yellow_gf_l",
           "mids": [
             "sea_wall_yellow_gf_m"
@@ -4933,34 +5260,35 @@
           "y": 8
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 1,
           "y": 9
         },
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 4,
-          "y": 9
+          "y": 10
         },
         {
-          "part": "sea_door_teak_2x1",
+          "part": "sea_door_teak_2x2",
           "x": 5,
           "y": 9
         },
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 7,
-          "y": 9
+          "y": 10
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 9,
           "y": 9
         }
       ],
-      "dualCells": 45,
+      "dualCells": 51,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m051_sea_peranakan/assembled/m051_sea_straits_chinese_mansion.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m051_sea_peranakan/assembled/m051_sea_straits_chinese_mansion.png",
+      "tallGroundFloor": true
     }
   ]
 }

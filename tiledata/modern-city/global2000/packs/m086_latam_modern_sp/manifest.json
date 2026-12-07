@@ -4,7 +4,7 @@
   "region": "latam",
   "title": "상파울루·브라질리아·CDMX 브리즈솔레이 모더니즘 아파트·주상복합 20종",
   "count": 20,
-  "uniqueTilesInPack": 175,
+  "uniqueTilesInPack": 203,
   "buildings": [
     {
       "id": "m086_sp_copan_brise_slab",
@@ -17,24 +17,24 @@
       "style": "latam-copan-brise",
       "interior": "apartment_lobby",
       "width": 14,
-      "height": 12,
+      "height": 13,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -45,8 +45,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:mixed_use",
         "pack:m086_latam_modern_sp",
         "country:latam",
@@ -70,7 +68,9 @@
         "modernist",
         "slab",
         "mixed-use",
-        "apartment"
+        "apartment",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -339,6 +339,17 @@
           "x": 0,
           "y": 11,
           "w": 14,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 14,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -466,34 +477,35 @@
           "y": 10
         },
         {
-          "part": "la_door_glass_2x1",
+          "part": "la_door_glass_2x2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 3,
           "y": 11
         },
         {
-          "part": "m086_door_pilotis_lobby_2x1",
+          "part": "m086_door_pilotis_lobby_2x2",
           "x": 6,
           "y": 11
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 9,
           "y": 11
         },
         {
-          "part": "la_door_glass_2x1",
+          "part": "la_door_glass_2x2",
           "x": 11,
           "y": 11
         }
       ],
-      "dualCells": 59,
+      "dualCells": 69,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m086_latam_modern_sp/assembled/m086_sp_copan_brise_slab.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m086_latam_modern_sp/assembled/m086_sp_copan_brise_slab.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m086_brasilia_superquadra_pilotis",
@@ -506,18 +518,18 @@
       "style": "latam-brasilia-superquadra",
       "interior": "apartment",
       "width": 13,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -528,8 +540,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m086_latam_modern_sp",
         "country:latam",
@@ -552,7 +562,9 @@
         "cobogo",
         "brise-soleil",
         "modernist",
-        "apartment"
+        "apartment",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -651,6 +663,17 @@
           "x": 0,
           "y": 8,
           "w": 13,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 13,
           "left": "la_wall_modern_gf_l",
           "mids": [
             "la_wall_modern_gf_m"
@@ -718,29 +741,30 @@
           "y": 5
         },
         {
-          "part": "m086_door_pilotis_lobby_2x1",
+          "part": "m086_door_pilotis_lobby_2x2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "m086_win_cobogo_screen_2x1",
+          "part": "m086_win_cobogo_screen_2x1_gf2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "la_win_brise",
+          "part": "la_win_brise_gf2",
           "x": 7,
           "y": 8
         },
         {
-          "part": "m086_door_pilotis_lobby_2x1",
+          "part": "m086_door_pilotis_lobby_2x2",
           "x": 9,
           "y": 8
         }
       ],
-      "dualCells": 32,
+      "dualCells": 39,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m086_latam_modern_sp/assembled/m086_brasilia_superquadra_pilotis.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m086_latam_modern_sp/assembled/m086_brasilia_superquadra_pilotis.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m086_cdmx_condesa_terrace_apt",
@@ -753,18 +777,18 @@
       "style": "latam-cdmx-condesa",
       "interior": "apartment",
       "width": 10,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -775,8 +799,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:mixed_use",
         "pack:m086_latam_modern_sp",
         "country:latam",
@@ -799,7 +821,9 @@
         "terrace",
         "rooftop-pool",
         "planter-balcony",
-        "apartment"
+        "apartment",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -910,6 +934,17 @@
           "x": 0,
           "y": 9,
           "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -1000,6 +1035,17 @@
           "x": 4,
           "y": 9,
           "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 10,
+          "w": 6,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -1067,24 +1113,25 @@
           "y": 8
         },
         {
-          "part": "m086_door_pilotis_lobby_2x1",
+          "part": "m086_door_pilotis_lobby_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "la_door_cantina_2x1",
+          "part": "la_door_cantina_2x2",
           "x": 6,
           "y": 9
         }
       ],
-      "dualCells": 29,
+      "dualCells": 35,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m086_latam_modern_sp/assembled/m086_cdmx_condesa_terrace_apt.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m086_latam_modern_sp/assembled/m086_cdmx_condesa_terrace_apt.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m086_sp_paulista_podium_tower",
@@ -1097,24 +1144,24 @@
       "style": "latam-sp-paulista-tower",
       "interior": "office_lobby",
       "width": 12,
-      "height": 13,
+      "height": 14,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         }
@@ -1125,8 +1172,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:mixed_use",
         "pack:m086_latam_modern_sp",
         "country:latam",
@@ -1148,7 +1193,9 @@
         "podium-tower",
         "helipad",
         "mixed-use",
-        "high-rise"
+        "high-rise",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1320,6 +1367,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 12,
+          "w": 12,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
           "w": 12,
           "left": "la_wall_modern_gf_l",
           "mids": [
@@ -1418,34 +1476,35 @@
           "y": 10
         },
         {
-          "part": "la_door_glass_2x1",
+          "part": "la_door_glass_2x2",
           "x": 1,
           "y": 12
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 3,
           "y": 12
         },
         {
-          "part": "m086_door_pilotis_lobby_2x1",
+          "part": "m086_door_pilotis_lobby_2x2",
           "x": 5,
           "y": 12
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 7,
           "y": 12
         },
         {
-          "part": "la_door_glass_2x1",
+          "part": "la_door_glass_2x2",
           "x": 9,
           "y": 12
         }
       ],
-      "dualCells": 46,
+      "dualCells": 56,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m086_latam_modern_sp/assembled/m086_sp_paulista_podium_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m086_latam_modern_sp/assembled/m086_sp_paulista_podium_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m086_medellin_poblado_brick_condo",
@@ -1458,18 +1517,18 @@
       "style": "latam-medellin-brick-modern",
       "interior": "apartment",
       "width": 11,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -1480,8 +1539,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m086_latam_modern_sp",
         "country:latam",
@@ -1504,7 +1561,9 @@
         "cobogo",
         "planter-balcony",
         "rooftop-pool",
-        "condo"
+        "condo",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1627,6 +1686,17 @@
           "x": 0,
           "y": 10,
           "w": 6,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 6,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -1717,6 +1787,17 @@
           "x": 6,
           "y": 10,
           "w": 5,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 11,
+          "w": 5,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -1789,29 +1870,30 @@
           "y": 8
         },
         {
-          "part": "m086_door_pilotis_lobby_2x1",
+          "part": "m086_door_pilotis_lobby_2x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "m086_win_cobogo_screen_2x1",
+          "part": "m086_win_cobogo_screen_2x1_gf2",
           "x": 3,
           "y": 10
         },
         {
-          "part": "la_door_glass_2x1",
+          "part": "la_door_glass_2x2",
           "x": 7,
           "y": 10
         },
         {
-          "part": "la_win_brise",
+          "part": "la_win_brise_gf2",
           "x": 9,
           "y": 10
         }
       ],
-      "dualCells": 35,
+      "dualCells": 42,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m086_latam_modern_sp/assembled/m086_medellin_poblado_brick_condo.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m086_latam_modern_sp/assembled/m086_medellin_poblado_brick_condo.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m086_sp_higienopolis_brise_residence",
@@ -1824,12 +1906,12 @@
       "style": "latam-sp-higienopolis",
       "interior": "apartment",
       "width": 9,
-      "height": 11,
+      "height": 12,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -1840,8 +1922,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m086_latam_modern_sp",
         "country:latam",
@@ -1863,7 +1943,9 @@
         "brise-soleil",
         "pilotis",
         "curved-roof",
-        "apartment"
+        "apartment",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1985,6 +2067,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 9,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 9,
           "left": "la_wall_modern_gf_l",
           "mids": [
@@ -2053,24 +2146,25 @@
           "y": 7
         },
         {
-          "part": "m086_win_cobogo_screen_2x1",
+          "part": "m086_win_cobogo_screen_2x1_gf2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "m086_door_pilotis_lobby_2x1",
+          "part": "m086_door_pilotis_lobby_2x2",
           "x": 4,
           "y": 10
         },
         {
-          "part": "la_win_brise",
+          "part": "la_win_brise_gf2",
           "x": 7,
           "y": 10
         }
       ],
-      "dualCells": 28,
+      "dualCells": 33,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m086_latam_modern_sp/assembled/m086_sp_higienopolis_brise_residence.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m086_latam_modern_sp/assembled/m086_sp_higienopolis_brise_residence.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m086_cdmx_polanco_brutalist_loft",
@@ -2083,18 +2177,18 @@
       "style": "latam-cdmx-brutalist",
       "interior": "loft",
       "width": 10,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -2105,8 +2199,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m086_latam_modern_sp",
         "country:latam",
@@ -2129,7 +2221,9 @@
         "concrete",
         "loft",
         "studio",
-        "apartment"
+        "apartment",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2228,6 +2322,17 @@
           "x": 0,
           "y": 8,
           "w": 6,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 6,
           "left": "gl_wall_panelka_gf_l",
           "mids": [
             "gl_wall_panelka_gf_m"
@@ -2306,6 +2411,17 @@
           "x": 6,
           "y": 8,
           "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 9,
+          "w": 4,
           "left": "gl_wall_panelka_gf_l",
           "mids": [
             "gl_wall_panelka_gf_m"
@@ -2358,24 +2474,25 @@
           "y": 7
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "gl_win_factory_2x1",
+          "part": "gl_win_factory_2x1_gf2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 7,
           "y": 8
         }
       ],
-      "dualCells": 23,
+      "dualCells": 29,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m086_latam_modern_sp/assembled/m086_cdmx_polanco_brutalist_loft.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m086_latam_modern_sp/assembled/m086_cdmx_polanco_brutalist_loft.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m086_brasilia_cobogo_gallery_apt",
@@ -2388,12 +2505,12 @@
       "style": "latam-brasilia-cobogo",
       "interior": "apartment",
       "width": 8,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -2404,8 +2521,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m086_latam_modern_sp",
         "country:latam",
@@ -2426,7 +2541,9 @@
         "breeze-block",
         "terracotta",
         "mid-rise",
-        "apartment"
+        "apartment",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2525,6 +2642,17 @@
           "x": 0,
           "y": 8,
           "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 8,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -2587,24 +2715,25 @@
           "y": 7
         },
         {
-          "part": "la_win_brise",
+          "part": "la_win_brise_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "m086_door_pilotis_lobby_2x1",
+          "part": "m086_door_pilotis_lobby_2x2",
           "x": 3,
           "y": 8
         },
         {
-          "part": "la_win_brise",
+          "part": "la_win_brise_gf2",
           "x": 6,
           "y": 8
         }
       ],
-      "dualCells": 24,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m086_latam_modern_sp/assembled/m086_brasilia_cobogo_gallery_apt.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m086_latam_modern_sp/assembled/m086_brasilia_cobogo_gallery_apt.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m086_sp_pinheiros_mixed_podium",
@@ -2617,18 +2746,18 @@
       "style": "latam-sp-pinheiros",
       "interior": "cafe",
       "width": 11,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -2639,8 +2768,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:mixed_use",
         "pack:m086_latam_modern_sp",
         "country:latam",
@@ -2663,7 +2790,9 @@
         "podium",
         "cafe",
         "loft",
-        "rooftop-pool"
+        "rooftop-pool",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2812,6 +2941,17 @@
           "x": 0,
           "y": 9,
           "w": 11,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 11,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -2879,24 +3019,25 @@
           "y": 8
         },
         {
-          "part": "la_door_cantina_2x1",
+          "part": "la_door_cantina_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "la_door_glass_2x1",
+          "part": "la_door_glass_2x2",
           "x": 8,
           "y": 9
         }
       ],
-      "dualCells": 31,
+      "dualCells": 37,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m086_latam_modern_sp/assembled/m086_sp_pinheiros_mixed_podium.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m086_latam_modern_sp/assembled/m086_sp_pinheiros_mixed_podium.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m086_cdmx_roma_barragan_condo",
@@ -2909,12 +3050,12 @@
       "style": "latam-cdmx-barragan",
       "interior": "apartment",
       "width": 7,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -2925,8 +3066,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m086_latam_modern_sp",
         "country:latam",
@@ -2949,7 +3088,9 @@
         "color-block",
         "pink",
         "yellow",
-        "boutique-condo"
+        "boutique-condo",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3047,6 +3188,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 4,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 4,
           "left": "la_wall_pink_gf_l",
           "mids": [
@@ -3126,6 +3278,17 @@
           "x": 4,
           "y": 8,
           "w": 3,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
+          "w": 3,
           "left": "la_wall_yellow_gf_l",
           "mids": [
             "la_wall_yellow_gf_m"
@@ -3168,19 +3331,20 @@
           "y": 7
         },
         {
-          "part": "m086_door_pilotis_lobby_2x1",
+          "part": "m086_door_pilotis_lobby_2x2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "la_win_casement_lit",
+          "part": "la_win_casement_lit_gf2",
           "x": 5,
           "y": 8
         }
       ],
-      "dualCells": 13,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m086_latam_modern_sp/assembled/m086_cdmx_roma_barragan_condo.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m086_latam_modern_sp/assembled/m086_cdmx_roma_barragan_condo.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m086_sp_itaim_rooftop_pool_tower",
@@ -3193,12 +3357,12 @@
       "style": "latam-sp-luxury-condo",
       "interior": "luxury_apartment",
       "width": 10,
-      "height": 13,
+      "height": 14,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         }
@@ -3209,8 +3373,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m086_latam_modern_sp",
         "country:latam",
@@ -3231,7 +3393,9 @@
         "rooftop-pool",
         "condo-tower",
         "luxury-condo",
-        "curved-roof"
+        "curved-roof",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3558,6 +3722,17 @@
           "x": 0,
           "y": 12,
           "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
+          "w": 10,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -3640,24 +3815,25 @@
           "y": 10
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 1,
           "y": 12
         },
         {
-          "part": "m086_door_pilotis_lobby_2x1",
+          "part": "m086_door_pilotis_lobby_2x2",
           "x": 4,
           "y": 12
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 7,
           "y": 12
         }
       ],
-      "dualCells": 42,
+      "dualCells": 48,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m086_latam_modern_sp/assembled/m086_sp_itaim_rooftop_pool_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m086_latam_modern_sp/assembled/m086_sp_itaim_rooftop_pool_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m086_cdmx_reforma_mixed_slab",
@@ -3670,24 +3846,24 @@
       "style": "latam-cdmx-reforma",
       "interior": "office_lobby",
       "width": 13,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -3698,8 +3874,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:mixed_use",
         "pack:m086_latam_modern_sp",
         "country:latam",
@@ -3720,7 +3894,9 @@
         "mixed-use",
         "brise-soleil",
         "podium-tower",
-        "office"
+        "office",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3843,6 +4019,17 @@
           "x": 0,
           "y": 10,
           "w": 9,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 9,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -3932,6 +4119,17 @@
           "macro": "wall_span",
           "x": 9,
           "y": 10,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 11,
           "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -4035,34 +4233,35 @@
           "y": 9
         },
         {
-          "part": "la_door_glass_2x1",
+          "part": "la_door_glass_2x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 3,
           "y": 10
         },
         {
-          "part": "m086_door_pilotis_lobby_2x1",
+          "part": "m086_door_pilotis_lobby_2x2",
           "x": 5,
           "y": 10
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 7,
           "y": 10
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 10,
           "y": 10
         }
       ],
-      "dualCells": 45,
+      "dualCells": 55,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m086_latam_modern_sp/assembled/m086_cdmx_reforma_mixed_slab.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m086_latam_modern_sp/assembled/m086_cdmx_reforma_mixed_slab.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m086_sp_jardins_curved_penthouse",
@@ -4075,12 +4274,12 @@
       "style": "latam-sp-jardins",
       "interior": "penthouse_condo",
       "width": 9,
-      "height": 12,
+      "height": 13,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -4091,8 +4290,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m086_latam_modern_sp",
         "country:latam",
@@ -4115,7 +4312,9 @@
         "curved-roof",
         "penthouse",
         "planter-balcony",
-        "condo"
+        "condo",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4250,6 +4449,17 @@
           "x": 0,
           "y": 11,
           "w": 9,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 9,
           "left": "la_wall_modern_gf_l",
           "mids": [
             "la_wall_modern_gf_m"
@@ -4332,24 +4542,25 @@
           "y": 9
         },
         {
-          "part": "m086_win_cobogo_screen_2x1",
+          "part": "m086_win_cobogo_screen_2x1_gf2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "m086_door_pilotis_lobby_2x1",
+          "part": "m086_door_pilotis_lobby_2x2",
           "x": 4,
           "y": 11
         },
         {
-          "part": "la_win_brise",
+          "part": "la_win_brise_gf2",
           "x": 7,
           "y": 11
         }
       ],
-      "dualCells": 33,
+      "dualCells": 38,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m086_latam_modern_sp/assembled/m086_sp_jardins_curved_penthouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m086_latam_modern_sp/assembled/m086_sp_jardins_curved_penthouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m086_brasilia_asa_sul_pilotis_twin",
@@ -4362,24 +4573,24 @@
       "style": "latam-brasilia-twin",
       "interior": "apartment_lobby",
       "width": 14,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -4390,8 +4601,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:mixed_use",
         "pack:m086_latam_modern_sp",
         "country:latam",
@@ -4414,7 +4623,9 @@
         "twin-slab",
         "rooftop-pool",
         "cobogo",
-        "mixed-use"
+        "mixed-use",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4525,6 +4736,17 @@
           "x": 0,
           "y": 9,
           "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 5,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -4639,6 +4861,17 @@
           "x": 9,
           "y": 9,
           "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 10,
+          "w": 5,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -4729,6 +4962,17 @@
           "x": 5,
           "y": 9,
           "w": 4,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 10,
+          "w": 4,
           "left": "la_wall_modern_gf_l",
           "mids": [
             "la_wall_modern_gf_m"
@@ -4806,34 +5050,35 @@
           "y": 7
         },
         {
-          "part": "m086_door_pilotis_lobby_2x1",
+          "part": "m086_door_pilotis_lobby_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "m086_win_cobogo_screen_2x1",
+          "part": "m086_win_cobogo_screen_2x1_gf2",
           "x": 3,
           "y": 9
         },
         {
-          "part": "la_door_glass_2x1",
+          "part": "la_door_glass_2x2",
           "x": 6,
           "y": 9
         },
         {
-          "part": "m086_win_cobogo_screen_2x1",
+          "part": "m086_win_cobogo_screen_2x1_gf2",
           "x": 9,
           "y": 9
         },
         {
-          "part": "m086_door_pilotis_lobby_2x1",
+          "part": "m086_door_pilotis_lobby_2x2",
           "x": 11,
           "y": 9
         }
       ],
-      "dualCells": 40,
+      "dualCells": 50,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m086_latam_modern_sp/assembled/m086_brasilia_asa_sul_pilotis_twin.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m086_latam_modern_sp/assembled/m086_brasilia_asa_sul_pilotis_twin.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m086_medellin_laureles_garden_apt",
@@ -4846,12 +5091,12 @@
       "style": "latam-medellin-biophilic",
       "interior": "apartment",
       "width": 8,
-      "height": 10,
+      "height": 11,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -4862,8 +5107,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m086_latam_modern_sp",
         "country:latam",
@@ -4886,7 +5129,9 @@
         "brick",
         "planter-balcony",
         "cobogo",
-        "apartment"
+        "apartment",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4997,6 +5242,17 @@
           "x": 0,
           "y": 9,
           "w": 8,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 8,
           "left": "gl_wall_panelka_gf_l",
           "mids": [
             "gl_wall_panelka_gf_m"
@@ -5064,24 +5320,25 @@
           "y": 7
         },
         {
-          "part": "la_win_brise",
+          "part": "la_win_brise_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "m086_door_pilotis_lobby_2x1",
+          "part": "m086_door_pilotis_lobby_2x2",
           "x": 3,
           "y": 9
         },
         {
-          "part": "la_win_brise",
+          "part": "la_win_brise_gf2",
           "x": 6,
           "y": 9
         }
       ],
-      "dualCells": 25,
+      "dualCells": 29,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m086_latam_modern_sp/assembled/m086_medellin_laureles_garden_apt.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m086_latam_modern_sp/assembled/m086_medellin_laureles_garden_apt.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m086_cdmx_delvalle_midrise_cobogo",
@@ -5094,18 +5351,18 @@
       "style": "latam-cdmx-delvalle",
       "interior": "apartment",
       "width": 9,
-      "height": 8,
-      "tier": "small",
+      "height": 9,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -5116,8 +5373,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:mixed_use",
         "pack:m086_latam_modern_sp",
         "country:latam",
@@ -5140,7 +5395,9 @@
         "brise-soleil",
         "mid-rise",
         "tinaco",
-        "apartment"
+        "apartment",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5214,6 +5471,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 5,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 5,
           "left": "la_wall_modern_gf_l",
           "mids": [
@@ -5305,6 +5573,17 @@
           "x": 5,
           "y": 7,
           "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 4,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -5367,24 +5646,25 @@
           "y": 6
         },
         {
-          "part": "m086_door_pilotis_lobby_2x1",
+          "part": "m086_door_pilotis_lobby_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "la_win_brise",
+          "part": "la_win_brise_gf2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "la_door_shutter_2x1",
+          "part": "la_door_shutter_2x2",
           "x": 6,
           "y": 7
         }
       ],
-      "dualCells": 22,
+      "dualCells": 27,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m086_latam_modern_sp/assembled/m086_cdmx_delvalle_midrise_cobogo.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m086_latam_modern_sp/assembled/m086_cdmx_delvalle_midrise_cobogo.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m086_sp_vila_madalena_artist_loft",
@@ -5397,12 +5677,12 @@
       "style": "latam-sp-vilamadalena",
       "interior": "studio_cafe",
       "width": 7,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -5413,8 +5693,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:mixed_use",
         "pack:m086_latam_modern_sp",
         "country:latam",
@@ -5437,7 +5715,9 @@
         "artist-loft",
         "gallery",
         "cafe",
-        "mixed-use"
+        "mixed-use",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5524,6 +5804,17 @@
           "x": 0,
           "y": 7,
           "w": 7,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
           "left": "la_wall_teal_gf_l",
           "mids": [
             "la_wall_teal_gf_m"
@@ -5571,19 +5862,20 @@
           "y": 6
         },
         {
-          "part": "la_door_cantina_2x1",
+          "part": "la_door_cantina_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 4,
           "y": 7
         }
       ],
-      "dualCells": 19,
+      "dualCells": 23,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m086_latam_modern_sp/assembled/m086_sp_vila_madalena_artist_loft.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m086_latam_modern_sp/assembled/m086_sp_vila_madalena_artist_loft.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m086_cdmx_coyoacan_modern_casa_apt",
@@ -5596,12 +5888,12 @@
       "style": "latam-cdmx-coyoacan",
       "interior": "apartment",
       "width": 6,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -5612,8 +5904,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m086_latam_modern_sp",
         "country:latam",
@@ -5636,7 +5926,9 @@
         "compact",
         "cobogo",
         "planter-balcony",
-        "apartment"
+        "apartment",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5711,6 +6003,17 @@
           "x": 0,
           "y": 6,
           "w": 6,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
           "left": "la_wall_pink_gf_l",
           "mids": [
             "la_wall_pink_gf_m"
@@ -5753,14 +6056,15 @@
           "y": 5
         },
         {
-          "part": "m086_door_pilotis_lobby_2x1",
+          "part": "m086_door_pilotis_lobby_2x2",
           "x": 2,
           "y": 6
         }
       ],
-      "dualCells": 12,
+      "dualCells": 14,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m086_latam_modern_sp/assembled/m086_cdmx_coyoacan_modern_casa_apt.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m086_latam_modern_sp/assembled/m086_cdmx_coyoacan_modern_casa_apt.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m086_sp_moema_terrace_duplex",
@@ -5773,18 +6077,18 @@
       "style": "latam-sp-moema-duplex",
       "interior": "duplex_condo",
       "width": 11,
-      "height": 12,
+      "height": 13,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -5795,8 +6099,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m086_latam_modern_sp",
         "country:latam",
@@ -5819,7 +6121,9 @@
         "stepped-terrace",
         "rooftop-pool",
         "curved-roof",
-        "condo"
+        "condo",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5954,6 +6258,17 @@
           "x": 0,
           "y": 11,
           "w": 7,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 7,
           "left": "la_wall_modern_gf_l",
           "mids": [
             "la_wall_modern_gf_m"
@@ -6044,6 +6359,17 @@
           "x": 7,
           "y": 11,
           "w": 4,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 12,
+          "w": 4,
           "left": "la_wall_modern_gf_l",
           "mids": [
             "la_wall_modern_gf_m"
@@ -6116,24 +6442,25 @@
           "y": 9
         },
         {
-          "part": "m086_door_pilotis_lobby_2x1",
+          "part": "m086_door_pilotis_lobby_2x2",
           "x": 2,
           "y": 11
         },
         {
-          "part": "m086_win_cobogo_screen_2x1",
+          "part": "m086_win_cobogo_screen_2x1_gf2",
           "x": 5,
           "y": 11
         },
         {
-          "part": "la_door_glass_2x1",
+          "part": "la_door_glass_2x2",
           "x": 8,
           "y": 11
         }
       ],
-      "dualCells": 37,
+      "dualCells": 43,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m086_latam_modern_sp/assembled/m086_sp_moema_terrace_duplex.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m086_latam_modern_sp/assembled/m086_sp_moema_terrace_duplex.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m086_cdmx_santa_fe_brutalist_mixed",
@@ -6146,24 +6473,24 @@
       "style": "latam-cdmx-santafe-complex",
       "interior": "shopping_mall",
       "width": 14,
-      "height": 13,
+      "height": 14,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         }
@@ -6174,8 +6501,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:mixed_use",
         "pack:m086_latam_modern_sp",
         "country:latam",
@@ -6200,7 +6525,9 @@
         "complex",
         "rooftop-pool",
         "curved-roof",
-        "tower"
+        "tower",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -6335,6 +6662,17 @@
           "x": 0,
           "y": 12,
           "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
+          "w": 6,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -6448,6 +6786,17 @@
           "macro": "wall_span",
           "x": 6,
           "y": 12,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 13,
           "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -6586,6 +6935,17 @@
           "macro": "wall_span",
           "x": 10,
           "y": 12,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 13,
           "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -6699,34 +7059,35 @@
           "y": 11
         },
         {
-          "part": "m086_door_pilotis_lobby_2x1",
+          "part": "m086_door_pilotis_lobby_2x2",
           "x": 1,
           "y": 12
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 3,
           "y": 12
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 6,
           "y": 12
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 8,
           "y": 12
         },
         {
-          "part": "m086_door_pilotis_lobby_2x1",
+          "part": "m086_door_pilotis_lobby_2x2",
           "x": 11,
           "y": 12
         }
       ],
-      "dualCells": 57,
+      "dualCells": 67,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m086_latam_modern_sp/assembled/m086_cdmx_santa_fe_brutalist_mixed.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m086_latam_modern_sp/assembled/m086_cdmx_santa_fe_brutalist_mixed.png",
+      "tallGroundFloor": true
     }
   ]
 }

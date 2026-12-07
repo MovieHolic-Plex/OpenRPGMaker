@@ -4,7 +4,7 @@
   "region": "af",
   "title": "아프리카 마그레브 리아드·카스바 20종",
   "count": 20,
-  "uniqueTilesInPack": 151,
+  "uniqueTilesInPack": 172,
   "buildings": [
     {
       "id": "m071_marrakech_ochre_riad",
@@ -17,12 +17,12 @@
       "style": "af-maghreb-riad",
       "interior": "house",
       "width": 10,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -33,8 +33,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m071_af_maghreb_riads",
         "country:af",
@@ -50,7 +48,9 @@
         "마라케시",
         "리아드",
         "중정",
-        "모로코"
+        "모로코",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -129,6 +129,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 3,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 3,
           "left": "af_wall_adobe_gf_l",
           "mids": [
@@ -212,6 +223,17 @@
           "macro": "wall_span",
           "x": 7,
           "y": 6,
+          "w": 3,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
           "w": 3,
           "left": "af_wall_adobe_gf_l",
           "mids": [
@@ -284,6 +306,17 @@
           "x": 3,
           "y": 6,
           "w": 4,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 4,
           "left": "af_wall_adobe_gf_l",
           "mids": [
             "af_wall_adobe_gf_m"
@@ -323,32 +356,33 @@
         {
           "part": "m071_prop_palm_courtyard_1x2",
           "x": 2,
-          "y": 5
+          "y": 6
         },
         {
           "part": "m071_prop_palm_courtyard_1x2",
           "x": 7,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "af_win_casement_lit",
+          "part": "af_win_casement_lit_gf2",
           "x": 0,
           "y": 6
         },
         {
-          "part": "m071_door_cobalt_horseshoe_2x1",
+          "part": "m071_door_cobalt_horseshoe_2x2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "af_win_casement_lit",
+          "part": "af_win_casement_lit_gf2",
           "x": 9,
           "y": 6
         }
       ],
-      "dualCells": 20,
+      "dualCells": 24,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m071_af_maghreb_riads/assembled/m071_marrakech_ochre_riad.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m071_af_maghreb_riads/assembled/m071_marrakech_ochre_riad.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m071_casablanca_white_blue_house",
@@ -361,12 +395,12 @@
       "style": "af-maghreb-casablanca",
       "interior": "house",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -377,8 +411,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m071_af_maghreb_riads",
         "country:af",
@@ -393,7 +425,9 @@
         "house",
         "카사블랑카",
         "백색주택",
-        "모로코"
+        "모로코",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -465,6 +499,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 5,
+          "w": 7,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
           "w": 7,
           "left": "af_wall_white_gf_l",
           "mids": [
@@ -505,22 +550,23 @@
         {
           "part": "m071_prop_palm_courtyard_1x2",
           "x": 0,
-          "y": 4
+          "y": 5
         },
         {
-          "part": "m071_door_cobalt_horseshoe_2x1",
+          "part": "m071_door_cobalt_horseshoe_2x2",
           "x": 2,
           "y": 5
         },
         {
-          "part": "af_win_louver",
+          "part": "af_win_louver_gf2",
           "x": 5,
           "y": 5
         }
       ],
-      "dualCells": 14,
+      "dualCells": 17,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m071_af_maghreb_riads/assembled/m071_casablanca_white_blue_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m071_af_maghreb_riads/assembled/m071_casablanca_white_blue_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m071_chefchaouen_cobalt_townhouse",
@@ -533,12 +579,12 @@
       "style": "af-maghreb-chefchaouen",
       "interior": "house",
       "width": 6,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -549,8 +595,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m071_af_maghreb_riads",
         "country:af",
@@ -565,7 +609,9 @@
         "stepped",
         "셰프샤우엔",
         "푸른도시",
-        "타운하우스"
+        "타운하우스",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -643,6 +689,17 @@
           "x": 0,
           "y": 6,
           "w": 4,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
           "left": "af_wall_bokaap_teal_gf_l",
           "mids": [
             "af_wall_bokaap_teal_gf_m"
@@ -697,6 +754,17 @@
           "x": 4,
           "y": 6,
           "w": 2,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 2,
           "left": "af_wall_bokaap_teal_gf_l",
           "mids": [
             "af_wall_bokaap_teal_gf_m"
@@ -726,22 +794,23 @@
         {
           "part": "m071_prop_palm_courtyard_1x2",
           "x": 0,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "m071_door_cobalt_horseshoe_2x1",
+          "part": "m071_door_cobalt_horseshoe_2x2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "af_win_arch_maghreb",
+          "part": "af_win_arch_maghreb_gf2",
           "x": 4,
           "y": 6
         }
       ],
-      "dualCells": 10,
+      "dualCells": 13,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m071_af_maghreb_riads/assembled/m071_chefchaouen_cobalt_townhouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m071_af_maghreb_riads/assembled/m071_chefchaouen_cobalt_townhouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m071_tunisian_zellige_hotel",
@@ -754,12 +823,12 @@
       "style": "af-maghreb-tunis",
       "interior": "hotel",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -770,8 +839,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m071_af_maghreb_riads",
         "country:af",
@@ -786,7 +853,9 @@
         "riad",
         "튀니지",
         "젤리지",
-        "부티크호텔"
+        "부티크호텔",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -888,6 +957,17 @@
           "x": 0,
           "y": 7,
           "w": 10,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -937,32 +1017,33 @@
         {
           "part": "m071_prop_palm_courtyard_1x2",
           "x": 0,
-          "y": 6
+          "y": 7
         },
         {
           "part": "m071_prop_palm_courtyard_1x2",
           "x": 9,
-          "y": 6
+          "y": 7
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "m071_door_cobalt_horseshoe_2x1",
+          "part": "m071_door_cobalt_horseshoe_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 34,
+      "dualCells": 40,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m071_af_maghreb_riads/assembled/m071_tunisian_zellige_hotel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m071_af_maghreb_riads/assembled/m071_tunisian_zellige_hotel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m071_domed_hammam_bathhouse",
@@ -975,12 +1056,12 @@
       "style": "af-maghreb-hammam",
       "interior": "bathhouse",
       "width": 10,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -991,8 +1072,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cultural",
         "pack:m071_af_maghreb_riads",
         "country:af",
@@ -1007,7 +1086,9 @@
         "spa",
         "하맘",
         "목욕탕",
-        "전통돔"
+        "전통돔",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1074,6 +1155,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 5,
+          "w": 4,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
           "w": 4,
           "left": "af_wall_white_gf_l",
           "mids": [
@@ -1134,6 +1226,17 @@
           "x": 0,
           "y": 5,
           "w": 3,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
           "left": "af_wall_adobe_gf_l",
           "mids": [
             "af_wall_adobe_gf_m"
@@ -1193,6 +1296,17 @@
           "x": 7,
           "y": 5,
           "w": 3,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 3,
           "left": "af_wall_adobe_gf_l",
           "mids": [
             "af_wall_adobe_gf_m"
@@ -1220,24 +1334,25 @@
           "y": 4
         },
         {
-          "part": "af_win_arch_maghreb",
+          "part": "af_win_arch_maghreb_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "m071_door_cobalt_horseshoe_2x1",
+          "part": "m071_door_cobalt_horseshoe_2x2",
           "x": 4,
           "y": 5
         },
         {
-          "part": "af_win_arch_maghreb",
+          "part": "af_win_arch_maghreb_gf2",
           "x": 8,
           "y": 5
         }
       ],
-      "dualCells": 16,
+      "dualCells": 20,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m071_af_maghreb_riads/assembled/m071_domed_hammam_bathhouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m071_af_maghreb_riads/assembled/m071_domed_hammam_bathhouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m071_mint_tea_terrace_cafe",
@@ -1250,12 +1365,12 @@
       "style": "af-maghreb-cafe",
       "interior": "cafe",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -1266,8 +1381,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m071_af_maghreb_riads",
         "country:af",
@@ -1282,7 +1395,9 @@
         "terrace",
         "민트티",
         "루프탑카페",
-        "테라스"
+        "테라스",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1354,6 +1469,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 5,
+          "w": 8,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
           "w": 8,
           "left": "af_wall_adobe_gf_l",
           "mids": [
@@ -1387,24 +1513,25 @@
           "y": 4
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "af_door_carved_2x1",
+          "part": "af_door_carved_2x2",
           "x": 3,
           "y": 5
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 5,
           "y": 5
         }
       ],
-      "dualCells": 18,
+      "dualCells": 24,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m071_af_maghreb_riads/assembled/m071_mint_tea_terrace_cafe.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m071_af_maghreb_riads/assembled/m071_mint_tea_terrace_cafe.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m071_atlas_kasbah_residence",
@@ -1417,12 +1544,12 @@
       "style": "af-maghreb-kasbah",
       "interior": "house",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -1433,8 +1560,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m071_af_maghreb_riads",
         "country:af",
@@ -1449,7 +1574,9 @@
         "adobe",
         "아틀라스",
         "카스바",
-        "성채주택"
+        "성채주택",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1541,6 +1668,17 @@
           "x": 0,
           "y": 7,
           "w": 3,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 3,
           "left": "af_wall_adobe_gf_l",
           "mids": [
             "af_wall_adobe_gf_m"
@@ -1636,6 +1774,17 @@
           "x": 7,
           "y": 7,
           "w": 3,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 8,
+          "w": 3,
           "left": "af_wall_adobe_gf_l",
           "mids": [
             "af_wall_adobe_gf_m"
@@ -1712,6 +1861,17 @@
           "x": 3,
           "y": 7,
           "w": 4,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
+          "w": 4,
           "left": "af_wall_adobe_gf_l",
           "mids": [
             "af_wall_adobe_gf_m"
@@ -1754,14 +1914,15 @@
           "y": 6
         },
         {
-          "part": "af_door_carved_2x1",
+          "part": "af_door_carved_2x2",
           "x": 4,
           "y": 7
         }
       ],
-      "dualCells": 14,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m071_af_maghreb_riads/assembled/m071_atlas_kasbah_residence.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m071_af_maghreb_riads/assembled/m071_atlas_kasbah_residence.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m071_carved_door_merchant_riad",
@@ -1774,12 +1935,12 @@
       "style": "af-maghreb-merchant",
       "interior": "house",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1790,8 +1951,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m071_af_maghreb_riads",
         "country:af",
@@ -1806,7 +1965,9 @@
         "carved-door",
         "페스",
         "상인리아드",
-        "조각문"
+        "조각문",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1884,6 +2045,17 @@
           "x": 0,
           "y": 6,
           "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -1923,32 +2095,33 @@
         {
           "part": "m071_prop_palm_courtyard_1x2",
           "x": 0,
-          "y": 5
+          "y": 6
         },
         {
           "part": "m071_prop_palm_courtyard_1x2",
           "x": 7,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "af_win_arch_maghreb",
+          "part": "af_win_arch_maghreb_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "af_door_carved_2x1",
+          "part": "af_door_carved_2x2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "af_win_arch_maghreb",
+          "part": "af_win_arch_maghreb_gf2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 16,
+      "dualCells": 20,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m071_af_maghreb_riads/assembled/m071_carved_door_merchant_riad.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m071_af_maghreb_riads/assembled/m071_carved_door_merchant_riad.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m071_narrow_medina_adobe_house",
@@ -1961,12 +2134,12 @@
       "style": "af-maghreb-medina",
       "interior": "house",
       "width": 5,
-      "height": 5,
+      "height": 6,
       "tier": "small",
       "doorEvents": [
         {
           "x": 2,
-          "y": 4,
+          "y": 5,
           "w": 1,
           "h": 1
         }
@@ -1977,8 +2150,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m071_af_maghreb_riads",
         "country:af",
@@ -1993,7 +2164,9 @@
         "adobe",
         "메디나",
         "어도비주택",
-        "골목주택"
+        "골목주택",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2054,6 +2227,17 @@
           "x": 0,
           "y": 4,
           "w": 5,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
           "left": "af_wall_adobe_gf_l",
           "mids": [
             "af_wall_adobe_gf_m"
@@ -2071,24 +2255,25 @@
           "y": 2
         },
         {
-          "part": "af_win_louver",
+          "part": "af_win_louver_gf2",
           "x": 1,
           "y": 4
         },
         {
-          "part": "af_door_arch_1x1",
+          "part": "af_door_arch_1x2",
           "x": 2,
           "y": 4
         },
         {
-          "part": "af_win_casement_lit",
+          "part": "af_win_casement_lit_gf2",
           "x": 3,
           "y": 4
         }
       ],
-      "dualCells": 7,
+      "dualCells": 10,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m071_af_maghreb_riads/assembled/m071_narrow_medina_adobe_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m071_af_maghreb_riads/assembled/m071_narrow_medina_adobe_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m071_sidi_bou_said_villa",
@@ -2101,12 +2286,12 @@
       "style": "af-maghreb-sidibousaid",
       "interior": "house",
       "width": 9,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2117,8 +2302,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m071_af_maghreb_riads",
         "country:af",
@@ -2132,7 +2315,9 @@
         "villa",
         "coastal",
         "시디부사이드",
-        "튀니지빌라"
+        "튀니지빌라",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2212,6 +2397,17 @@
           "x": 0,
           "y": 6,
           "w": 6,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
           "left": "af_wall_white_gf_l",
           "mids": [
             "af_wall_white_gf_m"
@@ -2269,6 +2465,17 @@
           "x": 6,
           "y": 6,
           "w": 3,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 3,
           "left": "af_wall_white_gf_l",
           "mids": [
             "af_wall_white_gf_m"
@@ -2308,27 +2515,28 @@
         {
           "part": "m071_prop_palm_courtyard_1x2",
           "x": 0,
-          "y": 5
+          "y": 6
         },
         {
           "part": "m071_prop_palm_courtyard_1x2",
           "x": 8,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "m071_door_cobalt_horseshoe_2x1",
+          "part": "m071_door_cobalt_horseshoe_2x2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "af_win_arch_maghreb",
+          "part": "af_win_arch_maghreb_gf2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 20,
+      "dualCells": 23,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m071_af_maghreb_riads/assembled/m071_sidi_bou_said_villa.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m071_af_maghreb_riads/assembled/m071_sidi_bou_said_villa.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m071_pottery_lantern_workshop",
@@ -2341,12 +2549,12 @@
       "style": "af-maghreb-artisan",
       "interior": "workshop",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -2357,8 +2565,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m071_af_maghreb_riads",
         "country:af",
@@ -2373,7 +2579,9 @@
         "workshop",
         "도자기공방",
         "등불공방",
-        "수공예"
+        "수공예",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2439,6 +2647,17 @@
           "x": 0,
           "y": 5,
           "w": 5,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
           "left": "af_wall_adobe_gf_l",
           "mids": [
             "af_wall_adobe_gf_m"
@@ -2498,6 +2717,17 @@
           "x": 5,
           "y": 5,
           "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 3,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -2530,24 +2760,25 @@
           "y": 4
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "af_win_casement_lit",
+          "part": "af_win_casement_lit_gf2",
           "x": 3,
           "y": 5
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 5,
           "y": 5
         }
       ],
-      "dualCells": 13,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m071_af_maghreb_riads/assembled/m071_pottery_lantern_workshop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m071_af_maghreb_riads/assembled/m071_pottery_lantern_workshop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m071_palm_terrace_guesthouse",
@@ -2560,12 +2791,12 @@
       "style": "af-maghreb-guesthouse",
       "interior": "hotel",
       "width": 9,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2576,8 +2807,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m071_af_maghreb_riads",
         "country:af",
@@ -2592,7 +2821,9 @@
         "stay",
         "게스트하우스",
         "야자테라스",
-        "숙소"
+        "숙소",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2677,6 +2908,17 @@
           "x": 0,
           "y": 6,
           "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -2736,6 +2978,17 @@
           "x": 6,
           "y": 6,
           "w": 3,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 3,
           "left": "af_wall_white_gf_l",
           "mids": [
             "af_wall_white_gf_m"
@@ -2775,22 +3028,23 @@
         {
           "part": "m071_prop_palm_courtyard_1x2",
           "x": 0,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "m071_door_cobalt_horseshoe_2x1",
+          "part": "m071_door_cobalt_horseshoe_2x2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 20,
+      "dualCells": 24,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m071_af_maghreb_riads/assembled/m071_palm_terrace_guesthouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m071_af_maghreb_riads/assembled/m071_palm_terrace_guesthouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m071_ochre_urban_apartment_3f",
@@ -2803,12 +3057,12 @@
       "style": "af-maghreb-apartment",
       "interior": "apartment",
       "width": 8,
-      "height": 8,
-      "tier": "medium",
+      "height": 9,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -2819,8 +3073,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m071_af_maghreb_riads",
         "country:af",
@@ -2836,7 +3088,9 @@
         "ochre",
         "황토아파트",
         "도심주거",
-        "마그레브"
+        "마그레브",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2943,6 +3197,17 @@
           "x": 0,
           "y": 7,
           "w": 8,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
           "left": "af_wall_conc_gf_l",
           "mids": [
             "af_wall_conc_gf_m"
@@ -3000,24 +3265,25 @@
           "y": 6
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 5,
           "y": 7
         }
       ],
-      "dualCells": 23,
+      "dualCells": 29,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m071_af_maghreb_riads/assembled/m071_ochre_urban_apartment_3f.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m071_af_maghreb_riads/assembled/m071_ochre_urban_apartment_3f.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m071_corner_bakery_flatbread",
@@ -3030,12 +3296,12 @@
       "style": "af-maghreb-bakery",
       "interior": "bakery",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -3046,8 +3312,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m071_af_maghreb_riads",
         "country:af",
@@ -3062,7 +3326,9 @@
         "oven",
         "베이커리",
         "납작빵",
-        "화덕빵집"
+        "화덕빵집",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3128,6 +3394,17 @@
           "x": 0,
           "y": 5,
           "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -3187,6 +3464,17 @@
           "x": 5,
           "y": 5,
           "w": 2,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 2,
           "left": "af_wall_adobe_gf_l",
           "mids": [
             "af_wall_adobe_gf_m"
@@ -3224,24 +3512,25 @@
           "y": 4
         },
         {
-          "part": "af_door_shutter_2x1",
+          "part": "af_door_shutter_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 3,
           "y": 5
         },
         {
-          "part": "af_win_casement_lit",
+          "part": "af_win_casement_lit_gf2",
           "x": 5,
           "y": 5
         }
       ],
-      "dualCells": 14,
+      "dualCells": 19,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m071_af_maghreb_riads/assembled/m071_corner_bakery_flatbread.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m071_af_maghreb_riads/assembled/m071_corner_bakery_flatbread.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m071_carpet_textile_riad",
@@ -3254,12 +3543,12 @@
       "style": "af-maghreb-souq",
       "interior": "shop",
       "width": 9,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3270,8 +3559,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m071_af_maghreb_riads",
         "country:af",
@@ -3286,7 +3573,9 @@
         "weaving",
         "카펫공방",
         "직물",
-        "수크상점"
+        "수크상점",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3376,6 +3665,17 @@
           "x": 0,
           "y": 6,
           "w": 9,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
           "left": "af_wall_adobe_gf_l",
           "mids": [
             "af_wall_adobe_gf_m"
@@ -3418,24 +3718,25 @@
           "y": 5
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 23,
+      "dualCells": 29,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m071_af_maghreb_riads/assembled/m071_carpet_textile_riad.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m071_af_maghreb_riads/assembled/m071_carpet_textile_riad.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m071_modern_white_maghreb_villa",
@@ -3448,12 +3749,12 @@
       "style": "af-maghreb-modern",
       "interior": "house",
       "width": 10,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3464,8 +3765,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m071_af_maghreb_riads",
         "country:af",
@@ -3480,7 +3779,9 @@
         "white-concrete",
         "villa",
         "현대빌라",
-        "콘크리트"
+        "콘크리트",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3565,6 +3866,17 @@
           "x": 0,
           "y": 6,
           "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -3624,6 +3936,17 @@
           "x": 6,
           "y": 6,
           "w": 4,
+          "left": "af_wall_glass_l",
+          "mids": [
+            "af_wall_glass_mA"
+          ],
+          "right": "af_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 4,
           "left": "af_wall_glass_gf_l",
           "mids": [
             "af_wall_glass_gf_m"
@@ -3668,22 +3991,23 @@
         {
           "part": "m071_prop_palm_courtyard_1x2",
           "x": 0,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 19,
+      "dualCells": 23,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m071_af_maghreb_riads/assembled/m071_modern_white_maghreb_villa.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m071_af_maghreb_riads/assembled/m071_modern_white_maghreb_villa.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m071_arched_courtyard_library",
@@ -3696,12 +4020,12 @@
       "style": "af-maghreb-library",
       "interior": "library",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -3712,8 +4036,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:cultural",
         "pack:m071_af_maghreb_riads",
         "country:af",
@@ -3729,7 +4051,9 @@
         "arch",
         "도서관",
         "아치중정",
-        "문화시설"
+        "문화시설",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3937,6 +4261,17 @@
           "x": 0,
           "y": 7,
           "w": 10,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -3981,32 +4316,33 @@
         {
           "part": "m071_prop_palm_courtyard_1x2",
           "x": 0,
-          "y": 6
+          "y": 7
         },
         {
           "part": "m071_prop_palm_courtyard_1x2",
           "x": 9,
-          "y": 6
+          "y": 7
         },
         {
-          "part": "af_win_casement_lit",
+          "part": "af_win_casement_lit_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "af_door_carved_2x1",
+          "part": "af_door_carved_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "af_win_casement_lit",
+          "part": "af_win_casement_lit_gf2",
           "x": 8,
           "y": 7
         }
       ],
-      "dualCells": 22,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m071_af_maghreb_riads/assembled/m071_arched_courtyard_library.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m071_af_maghreb_riads/assembled/m071_arched_courtyard_library.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m071_spice_garden_rooftop_lounge",
@@ -4019,12 +4355,12 @@
       "style": "af-maghreb-lounge",
       "interior": "restaurant",
       "width": 9,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -4035,8 +4371,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m071_af_maghreb_riads",
         "country:af",
@@ -4050,7 +4384,9 @@
         "rooftop-lounge",
         "restaurant",
         "향신료정원",
-        "루프탑라운지"
+        "루프탑라운지",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4140,6 +4476,17 @@
           "x": 0,
           "y": 6,
           "w": 9,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
           "left": "af_wall_white_gf_l",
           "mids": [
             "af_wall_white_gf_m"
@@ -4189,32 +4536,33 @@
         {
           "part": "m071_prop_palm_courtyard_1x2",
           "x": 0,
-          "y": 5
+          "y": 6
         },
         {
           "part": "m071_prop_palm_courtyard_1x2",
           "x": 8,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 29,
+      "dualCells": 35,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m071_af_maghreb_riads/assembled/m071_spice_garden_rooftop_lounge.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m071_af_maghreb_riads/assembled/m071_spice_garden_rooftop_lounge.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m071_twin_dome_oasis_lodge",
@@ -4227,12 +4575,12 @@
       "style": "af-maghreb-oasis",
       "interior": "hotel",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -4243,8 +4591,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m071_af_maghreb_riads",
         "country:af",
@@ -4260,7 +4606,9 @@
         "lodge",
         "오아시스로지",
         "쌍둥이돔",
-        "리조트"
+        "리조트",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4352,6 +4700,17 @@
           "x": 0,
           "y": 7,
           "w": 4,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
           "left": "af_wall_adobe_gf_l",
           "mids": [
             "af_wall_adobe_gf_m"
@@ -4447,6 +4806,17 @@
           "x": 8,
           "y": 7,
           "w": 4,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
+          "w": 4,
           "left": "af_wall_adobe_gf_l",
           "mids": [
             "af_wall_adobe_gf_m"
@@ -4518,6 +4888,17 @@
           "x": 4,
           "y": 7,
           "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -4577,32 +4958,33 @@
         {
           "part": "m071_prop_palm_courtyard_1x2",
           "x": 0,
-          "y": 6
+          "y": 7
         },
         {
           "part": "m071_prop_palm_courtyard_1x2",
           "x": 11,
-          "y": 6
+          "y": 7
         },
         {
-          "part": "af_win_arch_maghreb",
+          "part": "af_win_arch_maghreb_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "af_door_carved_2x1",
+          "part": "af_door_carved_2x2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "af_win_arch_maghreb",
+          "part": "af_win_arch_maghreb_gf2",
           "x": 10,
           "y": 7
         }
       ],
-      "dualCells": 32,
+      "dualCells": 36,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m071_af_maghreb_riads/assembled/m071_twin_dome_oasis_lodge.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m071_af_maghreb_riads/assembled/m071_twin_dome_oasis_lodge.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m071_grand_marrakech_palace_riad",
@@ -4615,18 +4997,18 @@
       "style": "af-maghreb-palace",
       "interior": "palace",
       "width": 13,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -4637,8 +5019,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cultural",
         "pack:m071_af_maghreb_riads",
         "country:af",
@@ -4654,7 +5034,9 @@
         "royal",
         "궁전리아드",
         "마라케시",
-        "랜드마크"
+        "랜드마크",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4908,6 +5290,17 @@
           "x": 0,
           "y": 9,
           "w": 13,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 13,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -5012,42 +5405,43 @@
         {
           "part": "m071_prop_palm_courtyard_1x2",
           "x": 0,
-          "y": 8
+          "y": 9
         },
         {
           "part": "m071_prop_palm_courtyard_1x2",
           "x": 6,
-          "y": 8
+          "y": 9
         },
         {
           "part": "m071_prop_palm_courtyard_1x2",
           "x": 12,
-          "y": 8
+          "y": 9
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "m071_door_cobalt_horseshoe_2x1",
+          "part": "m071_door_cobalt_horseshoe_2x2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "m071_door_cobalt_horseshoe_2x1",
+          "part": "m071_door_cobalt_horseshoe_2x2",
           "x": 7,
           "y": 9
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 10,
           "y": 9
         }
       ],
-      "dualCells": 51,
+      "dualCells": 59,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m071_af_maghreb_riads/assembled/m071_grand_marrakech_palace_riad.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m071_af_maghreb_riads/assembled/m071_grand_marrakech_palace_riad.png",
+      "tallGroundFloor": true
     }
   ]
 }

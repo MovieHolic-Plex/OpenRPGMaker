@@ -4,7 +4,7 @@
   "region": "cn",
   "title": "중국 강남 수향·농촌·물류산업 20종",
   "count": 20,
-  "uniqueTilesInPack": 208,
+  "uniqueTilesInPack": 238,
   "buildings": [
     {
       "id": "m030_jiangnan_canal_house",
@@ -17,12 +17,12 @@
       "style": "cn-jiangnan",
       "interior": "house",
       "width": 5,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -33,8 +33,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m030_cn_rural_canal",
         "country:cn",
@@ -52,7 +50,9 @@
         "강남수향",
         "우전",
         "백벽흑와",
-        "운하가옥"
+        "운하가옥",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -118,6 +118,17 @@
           "x": 0,
           "y": 5,
           "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -160,19 +171,20 @@
           "y": 4
         },
         {
-          "part": "m030_door_canal_timber_2x1",
+          "part": "m030_door_canal_timber_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "cn_win_lattice",
+          "part": "cn_win_lattice_gf2",
           "x": 3,
           "y": 5
         }
       ],
-      "dualCells": 9,
+      "dualCells": 12,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_jiangnan_canal_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_jiangnan_canal_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m030_watertown_boutique_inn",
@@ -185,12 +197,12 @@
       "style": "cn-jiangnan",
       "interior": "inn",
       "width": 10,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -201,8 +213,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:hospitality",
         "pack:m030_cn_rural_canal",
         "country:cn",
@@ -219,7 +229,9 @@
         "wuzhen",
         "수향객잔",
         "부티크호텔",
-        "우전민박"
+        "우전민박",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -272,6 +284,17 @@
           "macro": "wall_span",
           "x": 6,
           "y": 6,
+          "w": 4,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
           "w": 4,
           "left": "cn_wall_tonglau_gf_l",
           "mids": [
@@ -354,6 +377,17 @@
           "x": 0,
           "y": 6,
           "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -426,29 +460,30 @@
           "y": 5
         },
         {
-          "part": "m030_door_canal_timber_2x1",
+          "part": "m030_door_canal_timber_2x2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 7,
           "y": 6
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 0,
           "y": 6
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 5,
           "y": 6
         }
       ],
-      "dualCells": 19,
+      "dualCells": 25,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_watertown_boutique_inn.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_watertown_boutique_inn.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m030_matouqiang_merchant_house",
@@ -461,12 +496,12 @@
       "style": "cn-jiangnan",
       "interior": "mansion",
       "width": 11,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -477,8 +512,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m030_cn_rural_canal",
         "country:cn",
@@ -495,7 +528,9 @@
         "마두벽",
         "휘파건축",
         "상인저택",
-        "수향고택"
+        "수향고택",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -560,6 +595,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 4,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 4,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
@@ -629,6 +675,17 @@
           "macro": "wall_span",
           "x": 7,
           "y": 7,
+          "w": 4,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 8,
           "w": 4,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
@@ -722,6 +779,17 @@
           "macro": "wall_span",
           "x": 2,
           "y": 7,
+          "w": 7,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 8,
           "w": 7,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
@@ -795,24 +863,25 @@
           "y": 6
         },
         {
-          "part": "cn_door_shikumen_2x1",
+          "part": "cn_door_shikumen_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "m030_win_jiangnan_moon_1x1",
+          "part": "m030_win_jiangnan_moon_1x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "m030_win_jiangnan_moon_1x1",
+          "part": "m030_win_jiangnan_moon_1x1_gf2",
           "x": 9,
           "y": 7
         }
       ],
-      "dualCells": 15,
+      "dualCells": 19,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_matouqiang_merchant_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_matouqiang_merchant_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m030_rural_3f_farmhouse",
@@ -825,12 +894,12 @@
       "style": "cn-rural-modern",
       "interior": "house",
       "width": 7,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -841,8 +910,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m030_cn_rural_canal",
         "country:cn",
@@ -860,7 +927,9 @@
         "농촌주택",
         "자건방",
         "태양열온수기",
-        "중국시골"
+        "중국시골",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -947,6 +1016,17 @@
           "x": 0,
           "y": 7,
           "w": 7,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
           "left": "cn_wall_xiaoqu_gf_l",
           "mids": [
             "cn_wall_xiaoqu_gf_m"
@@ -1009,19 +1089,20 @@
           "y": 6
         },
         {
-          "part": "cn_door_crimson_2x1",
+          "part": "cn_door_crimson_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "cn_win_casement",
+          "part": "cn_win_casement_gf2",
           "x": 5,
           "y": 7
         }
       ],
-      "dualCells": 16,
+      "dualCells": 19,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_rural_3f_farmhouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_rural_3f_farmhouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m030_village_coop_store",
@@ -1034,18 +1115,18 @@
       "style": "cn-rural-modern",
       "interior": "shop",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -1056,8 +1137,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m030_cn_rural_canal",
         "country:cn",
@@ -1073,7 +1152,9 @@
         "rural-shop",
         "공소사",
         "마을상점",
-        "농촌잡화점"
+        "농촌잡화점",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -1139,6 +1220,17 @@
           "x": 0,
           "y": 5,
           "w": 8,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
           "left": "cn_wall_tonglau_gf_l",
           "mids": [
             "cn_wall_tonglau_gf_m"
@@ -1191,12 +1283,12 @@
           "y": 3
         },
         {
-          "part": "cn_door_shop_2x1",
+          "part": "cn_door_shop_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "cn_door_shutter_2x1",
+          "part": "cn_door_shutter_2x2",
           "x": 5,
           "y": 5
         },
@@ -1206,9 +1298,10 @@
           "y": 3
         }
       ],
-      "dualCells": 17,
+      "dualCells": 21,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_village_coop_store.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_village_coop_store.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m030_tea_processing_house",
@@ -1221,18 +1314,18 @@
       "style": "cn-jiangnan",
       "interior": "workshop",
       "width": 10,
-      "height": 7,
-      "tier": "small",
+      "height": 8,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1243,8 +1336,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:industrial",
         "pack:m030_cn_rural_canal",
         "country:cn",
@@ -1262,7 +1353,9 @@
         "차공장",
         "제다공방",
         "용정차",
-        "녹차공방"
+        "녹차공방",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1313,6 +1406,17 @@
           "x": 6,
           "y": 6,
           "w": 4,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 4,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
             "cn_wall_hutong_gf_m"
@@ -1394,6 +1498,17 @@
           "x": 0,
           "y": 6,
           "w": 7,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
             "cn_wall_hutong_gf_m"
@@ -1436,12 +1551,12 @@
           "y": 4
         },
         {
-          "part": "m030_door_canal_timber_2x1",
+          "part": "m030_door_canal_timber_2x2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 7,
           "y": 6
         },
@@ -1451,9 +1566,10 @@
           "y": 5
         }
       ],
-      "dualCells": 15,
+      "dualCells": 19,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_tea_processing_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_tea_processing_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m030_bamboo_silk_workshop",
@@ -1466,12 +1582,12 @@
       "style": "cn-jiangnan",
       "interior": "workshop",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -1482,8 +1598,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m030_cn_rural_canal",
         "country:cn",
@@ -1500,7 +1614,9 @@
         "jiangnan",
         "비단공방",
         "대나무공예",
-        "수향공방"
+        "수향공방",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1566,6 +1682,17 @@
           "x": 0,
           "y": 5,
           "w": 8,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
           "left": "cn_wall_tonglau_gf_l",
           "mids": [
             "cn_wall_tonglau_gf_m"
@@ -1608,17 +1735,17 @@
           "y": 4
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 5,
           "y": 5
         },
         {
-          "part": "m030_door_canal_timber_2x1",
+          "part": "m030_door_canal_timber_2x2",
           "x": 3,
           "y": 5
         },
@@ -1628,9 +1755,10 @@
           "y": 4
         }
       ],
-      "dualCells": 16,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_bamboo_silk_workshop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_bamboo_silk_workshop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m030_township_clinic",
@@ -1643,12 +1771,12 @@
       "style": "cn-rural-modern",
       "interior": "hospital",
       "width": 9,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1659,8 +1787,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m030_cn_rural_canal",
         "country:cn",
@@ -1677,7 +1803,9 @@
         "rural",
         "향진위생원",
         "농촌보건소",
-        "의원"
+        "의원",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1751,6 +1879,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 9,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 9,
           "left": "cn_wall_xiaoqu_gf_l",
           "mids": [
@@ -1829,24 +1968,25 @@
           "y": 5
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 23,
+      "dualCells": 29,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_township_clinic.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_township_clinic.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m030_suburban_logistics_hub",
@@ -1859,24 +1999,24 @@
       "style": "cn-industrial",
       "interior": "warehouse",
       "width": 14,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1887,8 +2027,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:industrial",
         "pack:m030_cn_rural_canal",
         "country:cn",
@@ -1905,7 +2043,9 @@
         "cargo",
         "물류창고",
         "택배허브",
-        "화물창고"
+        "화물창고",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -1983,6 +2123,17 @@
           "x": 0,
           "y": 6,
           "w": 14,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 14,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
             "gl_wall_industrial_gf_m"
@@ -2040,24 +2191,25 @@
           "y": 4
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 6,
           "y": 6
         },
         {
-          "part": "cn_door_shutter_2x1",
+          "part": "cn_door_shutter_2x2",
           "x": 10,
           "y": 6
         }
       ],
-      "dualCells": 24,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_suburban_logistics_hub.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_suburban_logistics_hub.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m030_electronics_factory",
@@ -2070,18 +2222,18 @@
       "style": "cn-industrial",
       "interior": "factory",
       "width": 13,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -2092,8 +2244,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:industrial",
         "pack:m030_cn_rural_canal",
         "country:cn",
@@ -2109,7 +2259,9 @@
         "manufacturing",
         "전자공장",
         "조립공장",
-        "경공업"
+        "경공업",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2196,6 +2348,17 @@
           "x": 0,
           "y": 7,
           "w": 8,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
           "left": "gl_wall_panelka_gf_l",
           "mids": [
             "gl_wall_panelka_gf_m"
@@ -2266,6 +2429,17 @@
           "macro": "wall_span",
           "x": 8,
           "y": 7,
+          "w": 5,
+          "left": "cn_wall_glass_l",
+          "mids": [
+            "cn_wall_glass_mA"
+          ],
+          "right": "cn_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
           "w": 5,
           "left": "cn_wall_glass_gf_l",
           "mids": [
@@ -2354,19 +2528,20 @@
           "y": 5
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 9,
           "y": 7
         }
       ],
-      "dualCells": 30,
+      "dualCells": 34,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_electronics_factory.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_electronics_factory.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m030_textile_mill",
@@ -2379,18 +2554,18 @@
       "style": "cn-industrial",
       "interior": "factory",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -2401,8 +2576,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:industrial",
         "pack:m030_cn_rural_canal",
         "country:cn",
@@ -2419,7 +2592,9 @@
         "industrial",
         "방직공장",
         "직물공장",
-        "벽돌공장"
+        "벽돌공장",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2509,6 +2684,17 @@
           "x": 0,
           "y": 7,
           "w": 12,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 12,
           "left": "cn_wall_shikumen_gf_l",
           "mids": [
             "cn_wall_shikumen_gf_m"
@@ -2576,19 +2762,20 @@
           "y": 5
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "cn_door_shutter_2x1",
+          "part": "cn_door_shutter_2x2",
           "x": 8,
           "y": 7
         }
       ],
-      "dualCells": 23,
+      "dualCells": 27,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_textile_mill.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_textile_mill.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m030_wholesale_produce_depot",
@@ -2601,24 +2788,24 @@
       "style": "cn-rural-modern",
       "interior": "market",
       "width": 11,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         },
         {
           "x": 4,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -2629,8 +2816,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m030_cn_rural_canal",
         "country:cn",
@@ -2646,7 +2831,9 @@
         "market-depot",
         "농산물도매",
         "집하장",
-        "청과도매"
+        "청과도매",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2712,6 +2899,17 @@
           "x": 0,
           "y": 5,
           "w": 11,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 11,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
             "gl_wall_industrial_gf_m"
@@ -2759,24 +2957,25 @@
           "y": 4
         },
         {
-          "part": "cn_door_shutter_2x1",
+          "part": "cn_door_shutter_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "cn_door_shutter_2x1",
+          "part": "cn_door_shutter_2x2",
           "x": 4,
           "y": 5
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 8,
           "y": 5
         }
       ],
-      "dualCells": 16,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_wholesale_produce_depot.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_wholesale_produce_depot.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m030_brick_kiln_workshop",
@@ -2789,18 +2988,18 @@
       "style": "cn-rural-modern",
       "interior": "workshop",
       "width": 9,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 6,
+          "y": 7,
           "w": 1,
           "h": 1
         }
@@ -2811,8 +3010,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:industrial",
         "pack:m030_cn_rural_canal",
         "country:cn",
@@ -2829,7 +3026,9 @@
         "workshop",
         "벽돌가마",
         "도기가마",
-        "가마공방"
+        "가마공방",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2907,6 +3106,17 @@
           "x": 0,
           "y": 6,
           "w": 9,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
           "left": "cn_wall_shikumen_gf_l",
           "mids": [
             "cn_wall_shikumen_gf_m"
@@ -2939,12 +3149,12 @@
           "y": 4
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "cn_door_apt_1x1",
+          "part": "cn_door_apt_1x2",
           "x": 6,
           "y": 6
         },
@@ -2954,9 +3164,10 @@
           "y": 5
         }
       ],
-      "dualCells": 11,
+      "dualCells": 14,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_brick_kiln_workshop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_brick_kiln_workshop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m030_rural_bus_station",
@@ -2969,18 +3180,18 @@
       "style": "cn-rural-modern",
       "interior": "station",
       "width": 11,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -2991,8 +3202,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:transit",
         "pack:m030_cn_rural_canal",
         "country:cn",
@@ -3009,7 +3218,9 @@
         "rural",
         "시외버스터미널",
         "향진역",
-        "버스정류장"
+        "버스정류장",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -3062,6 +3273,17 @@
           "macro": "wall_span",
           "x": 6,
           "y": 5,
+          "w": 5,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
           "w": 5,
           "left": "cn_wall_xiaoqu_gf_l",
           "mids": [
@@ -3129,6 +3351,17 @@
           "x": 0,
           "y": 5,
           "w": 7,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
           "left": "cn_wall_xiaoqu_gf_l",
           "mids": [
             "cn_wall_xiaoqu_gf_m"
@@ -3181,29 +3414,30 @@
           "y": 3
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 2,
           "y": 5
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 7,
           "y": 5
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 6,
           "y": 5
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 10,
           "y": 5
         }
       ],
-      "dualCells": 17,
+      "dualCells": 23,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_rural_bus_station.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_rural_bus_station.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m030_ferry_pier_house",
@@ -3216,12 +3450,12 @@
       "style": "cn-jiangnan",
       "interior": "station",
       "width": 7,
-      "height": 5,
-      "tier": "small",
+      "height": 6,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 4,
+          "y": 5,
           "w": 2,
           "h": 1
         }
@@ -3232,8 +3466,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:transit",
         "pack:m030_cn_rural_canal",
         "country:cn",
@@ -3250,7 +3482,9 @@
         "waiting-house",
         "나루터",
         "여객대합실",
-        "수상버스"
+        "수상버스",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3304,6 +3538,17 @@
           "x": 0,
           "y": 4,
           "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -3341,24 +3586,25 @@
           "y": 3
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 2,
           "y": 4
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 0,
           "y": 4
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 6,
           "y": 4
         }
       ],
-      "dualCells": 10,
+      "dualCells": 14,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_ferry_pier_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_ferry_pier_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m030_eco_canal_villa",
@@ -3371,18 +3617,18 @@
       "style": "cn-jiangnan-modern",
       "interior": "resort",
       "width": 10,
-      "height": 7,
-      "tier": "small",
+      "height": 8,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3393,8 +3639,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:hospitality",
         "pack:m030_cn_rural_canal",
         "country:cn",
@@ -3411,7 +3655,9 @@
         "garden-roof",
         "에코리조트",
         "수변빌라",
-        "강남풀빌라"
+        "강남풀빌라",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3461,6 +3707,17 @@
           "macro": "wall_span",
           "x": 5,
           "y": 6,
+          "w": 5,
+          "left": "cn_wall_glass_l",
+          "mids": [
+            "cn_wall_glass_mA"
+          ],
+          "right": "cn_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
           "w": 5,
           "left": "cn_wall_glass_gf_l",
           "mids": [
@@ -3543,6 +3800,17 @@
           "x": 0,
           "y": 6,
           "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -3600,19 +3868,20 @@
           "y": 5
         },
         {
-          "part": "m030_door_canal_timber_2x1",
+          "part": "m030_door_canal_timber_2x2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "cn_door_shop_2x1",
+          "part": "cn_door_shop_2x2",
           "x": 7,
           "y": 6
         }
       ],
-      "dualCells": 15,
+      "dualCells": 19,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_eco_canal_villa.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_eco_canal_villa.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m030_winery_soysauce_house",
@@ -3625,18 +3894,18 @@
       "style": "cn-jiangnan",
       "interior": "brewery",
       "width": 9,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3647,8 +3916,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m030_cn_rural_canal",
         "country:cn",
@@ -3666,7 +3933,9 @@
         "양조장",
         "황주",
         "전통간장",
-        "장원"
+        "장원",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -3744,6 +4013,17 @@
           "x": 0,
           "y": 6,
           "w": 9,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
             "cn_wall_hutong_gf_m"
@@ -3796,19 +4076,20 @@
           "y": 5
         },
         {
-          "part": "m030_door_canal_timber_2x1",
+          "part": "m030_door_canal_timber_2x2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "cn_door_shutter_2x1",
+          "part": "cn_door_shutter_2x2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 14,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_winery_soysauce_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_winery_soysauce_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m030_village_cultural_hall",
@@ -3821,12 +4102,12 @@
       "style": "cn-jiangnan-civic",
       "interior": "hall",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -3837,8 +4118,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:civic",
         "pack:m030_cn_rural_canal",
         "country:cn",
@@ -3854,7 +4133,9 @@
         "civic",
         "문화예당",
         "마을회관",
-        "강당"
+        "강당",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3919,6 +4200,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -3988,6 +4280,17 @@
           "macro": "wall_span",
           "x": 8,
           "y": 7,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
           "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -4082,6 +4385,17 @@
           "x": 2,
           "y": 7,
           "w": 8,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 8,
+          "w": 8,
           "left": "cn_wall_tonglau_gf_l",
           "mids": [
             "cn_wall_tonglau_gf_m"
@@ -4139,34 +4453,35 @@
           "y": 5
         },
         {
-          "part": "cn_door_crimson_2x1",
+          "part": "cn_door_crimson_2x2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 9,
           "y": 7
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 18,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_village_cultural_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_village_cultural_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m030_truck_stop_diner",
@@ -4179,12 +4494,12 @@
       "style": "cn-rural-modern",
       "interior": "restaurant",
       "width": 8,
-      "height": 5,
+      "height": 6,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 4,
+          "y": 5,
           "w": 2,
           "h": 1
         }
@@ -4195,8 +4510,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m030_cn_rural_canal",
         "country:cn",
@@ -4213,7 +4526,9 @@
         "canteen",
         "기사식당",
         "국도식당",
-        "농가락"
+        "농가락",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4264,6 +4579,17 @@
           "x": 0,
           "y": 4,
           "w": 8,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
           "left": "cn_wall_tonglau_gf_l",
           "mids": [
             "cn_wall_tonglau_gf_m"
@@ -4311,24 +4637,25 @@
           "y": 2
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 1,
           "y": 4
         },
         {
-          "part": "cn_door_shop_2x1",
+          "part": "cn_door_shop_2x2",
           "x": 3,
           "y": 4
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 5,
           "y": 4
         }
       ],
-      "dualCells": 19,
+      "dualCells": 25,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_truck_stop_diner.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_truck_stop_diner.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m030_industrial_park_office",
@@ -4341,18 +4668,18 @@
       "style": "cn-industrial-modern",
       "interior": "office",
       "width": 13,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -4363,8 +4690,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:office",
         "pack:m030_cn_rural_canal",
         "country:cn",
@@ -4381,7 +4706,9 @@
         "suburban",
         "산업단지",
         "관리본부",
-        "오피스빌딩"
+        "오피스빌딩",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4492,6 +4819,17 @@
           "x": 0,
           "y": 9,
           "w": 4,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 4,
           "left": "cn_wall_xiaoqu_gf_l",
           "mids": [
             "cn_wall_xiaoqu_gf_m"
@@ -4587,6 +4925,17 @@
           "x": 9,
           "y": 9,
           "w": 4,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 10,
+          "w": 4,
           "left": "cn_wall_xiaoqu_gf_l",
           "mids": [
             "cn_wall_xiaoqu_gf_m"
@@ -4681,6 +5030,17 @@
           "macro": "wall_span",
           "x": 4,
           "y": 9,
+          "w": 5,
+          "left": "cn_wall_glass_l",
+          "mids": [
+            "cn_wall_glass_mA"
+          ],
+          "right": "cn_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 10,
           "w": 5,
           "left": "cn_wall_glass_gf_l",
           "mids": [
@@ -4824,29 +5184,30 @@
           "y": 7
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 7,
           "y": 9
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 10,
           "y": 9
         }
       ],
-      "dualCells": 41,
+      "dualCells": 49,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_industrial_park_office.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_industrial_park_office.png",
+      "tallGroundFloor": true
     }
   ]
 }

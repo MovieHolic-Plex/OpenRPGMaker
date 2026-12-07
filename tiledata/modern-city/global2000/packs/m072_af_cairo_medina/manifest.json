@@ -4,7 +4,7 @@
   "region": "af",
   "title": "아프리카 카이로·페스 메디나 상가 20종",
   "count": 20,
-  "uniqueTilesInPack": 156,
+  "uniqueTilesInPack": 175,
   "buildings": [
     {
       "id": "m072_cairo_spice_souq",
@@ -17,12 +17,12 @@
       "style": "af-cairo-souq",
       "interior": "shop",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -33,8 +33,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m072_af_cairo_medina",
         "country:af",
@@ -52,7 +50,9 @@
         "수크",
         "향신료",
         "향수",
-        "상점"
+        "상점",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -130,6 +130,17 @@
           "x": 0,
           "y": 5,
           "w": 7,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -164,22 +175,23 @@
         {
           "part": "m072_prop_spice_baskets_2x1",
           "x": 0,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 2,
           "y": 5
         },
         {
           "part": "m072_prop_spice_baskets_2x1",
           "x": 5,
-          "y": 5
+          "y": 6
         }
       ],
-      "dualCells": 19,
+      "dualCells": 21,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_cairo_spice_souq.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_cairo_spice_souq.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m072_fez_pottery_workshop",
@@ -192,12 +204,12 @@
       "style": "af-fez-medina",
       "interior": "workshop",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -208,8 +220,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m072_af_cairo_medina",
         "country:af",
@@ -227,7 +237,9 @@
         "모로코",
         "도자기",
         "공방",
-        "타일"
+        "타일",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -300,6 +312,17 @@
           "x": 0,
           "y": 5,
           "w": 5,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
           "left": "af_wall_bokaap_teal_gf_l",
           "mids": [
             "af_wall_bokaap_teal_gf_m"
@@ -357,6 +380,17 @@
           "x": 5,
           "y": 5,
           "w": 3,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 3,
           "left": "af_wall_white_gf_l",
           "mids": [
             "af_wall_white_gf_m"
@@ -389,19 +423,20 @@
           "y": 4
         },
         {
-          "part": "af_door_carved_2x1",
+          "part": "af_door_carved_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 5,
           "y": 5
         }
       ],
-      "dualCells": 14,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_fez_pottery_workshop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_fez_pottery_workshop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m072_alexandria_corner_apt",
@@ -414,18 +449,18 @@
       "style": "af-alexandria-med",
       "interior": "apartment",
       "width": 9,
-      "height": 8,
-      "tier": "small",
+      "height": 9,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -436,8 +471,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m072_af_cairo_medina",
         "country:af",
@@ -453,7 +486,9 @@
         "apartment",
         "알렉산드리아",
         "아파트",
-        "지중해"
+        "지중해",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -542,6 +577,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -631,6 +677,17 @@
           "x": 4,
           "y": 7,
           "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 5,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -688,24 +745,25 @@
           "y": 6
         },
         {
-          "part": "af_door_carved_2x1",
+          "part": "af_door_carved_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "af_win_casement_lit",
+          "part": "af_win_casement_lit_gf2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 20,
+      "dualCells": 25,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_alexandria_corner_apt.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_alexandria_corner_apt.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m072_brass_lantern_shop",
@@ -718,12 +776,12 @@
       "style": "af-cairo-artisan",
       "interior": "shop",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -734,8 +792,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m072_af_cairo_medina",
         "country:af",
@@ -752,7 +808,9 @@
         "황동",
         "랜턴",
         "장인",
-        "상점"
+        "상점",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -825,6 +883,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "af_wall_adobe_gf_l",
           "mids": [
             "af_wall_adobe_gf_m"
@@ -857,24 +926,25 @@
           "y": 4
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 2,
           "y": 5
         },
         {
-          "part": "af_win_arch_maghreb",
+          "part": "af_win_arch_maghreb_gf2",
           "x": 0,
           "y": 5
         },
         {
-          "part": "af_win_arch_maghreb",
+          "part": "af_win_arch_maghreb_gf2",
           "x": 4,
           "y": 5
         }
       ],
-      "dualCells": 14,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_brass_lantern_shop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_brass_lantern_shop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m072_ahwa_coffeehouse",
@@ -887,12 +957,12 @@
       "style": "af-cairo-ahwa",
       "interior": "cafe",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -903,8 +973,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m072_af_cairo_medina",
         "country:af",
@@ -921,7 +989,9 @@
         "아화",
         "커피하우스",
         "찻집",
-        "카페"
+        "카페",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -994,6 +1064,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -1035,6 +1116,17 @@
           "macro": "wall_span",
           "x": 6,
           "y": 5,
+          "w": 2,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
           "w": 2,
           "left": "af_wall_bokaap_orange_gf_l",
           "mids": [
@@ -1078,24 +1170,25 @@
           "y": 4
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 2,
           "y": 5
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 4,
           "y": 5
         },
         {
-          "part": "af_win_casement_lit",
+          "part": "af_win_casement_lit_gf2",
           "x": 6,
           "y": 5
         }
       ],
-      "dualCells": 19,
+      "dualCells": 24,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_ahwa_coffeehouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_ahwa_coffeehouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m072_leather_rug_bazaar",
@@ -1108,12 +1201,12 @@
       "style": "af-fez-souq",
       "interior": "shop",
       "width": 9,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1124,8 +1217,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m072_af_cairo_medina",
         "country:af",
@@ -1143,7 +1234,9 @@
         "가죽",
         "카펫",
         "바자르",
-        "시장"
+        "시장",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1228,6 +1321,17 @@
           "x": 0,
           "y": 6,
           "w": 6,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
           "left": "af_wall_adobe_gf_l",
           "mids": [
             "af_wall_adobe_gf_m"
@@ -1299,6 +1403,17 @@
           "x": 6,
           "y": 6,
           "w": 3,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 3,
           "left": "af_wall_adobe_gf_l",
           "mids": [
             "af_wall_adobe_gf_m"
@@ -1348,27 +1463,28 @@
         {
           "part": "m072_prop_spice_baskets_2x1",
           "x": 0,
-          "y": 6
+          "y": 7
         },
         {
-          "part": "af_door_carved_2x1",
+          "part": "af_door_carved_2x2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "af_win_arch_maghreb",
+          "part": "af_win_arch_maghreb_gf2",
           "x": 7,
           "y": 6
         }
       ],
-      "dualCells": 25,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_leather_rug_bazaar.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_leather_rug_bazaar.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m072_cairo_walkup_apt",
@@ -1381,18 +1497,18 @@
       "style": "af-cairo-walkup",
       "interior": "apartment",
       "width": 8,
-      "height": 9,
-      "tier": "small",
+      "height": 10,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 1,
           "h": 1
         },
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -1403,8 +1519,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m072_af_cairo_medina",
         "country:af",
@@ -1420,7 +1534,9 @@
         "residential",
         "카이로",
         "아파트",
-        "연립주택"
+        "연립주택",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1539,6 +1655,17 @@
           "x": 0,
           "y": 8,
           "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 8,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -1606,24 +1733,25 @@
           "y": 7
         },
         {
-          "part": "af_door_arch_1x1",
+          "part": "af_door_arch_1x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "af_door_shutter_2x1",
+          "part": "af_door_shutter_2x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "af_win_casement_lit",
+          "part": "af_win_casement_lit_gf2",
           "x": 6,
           "y": 8
         }
       ],
-      "dualCells": 22,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_cairo_walkup_apt.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_cairo_walkup_apt.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m072_corner_bookshop_calligraphy",
@@ -1636,12 +1764,12 @@
       "style": "af-cairo-historic",
       "interior": "bookstore",
       "width": 7,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1652,8 +1780,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cultural",
         "pack:m072_af_cairo_medina",
         "country:af",
@@ -1670,7 +1796,9 @@
         "고서점",
         "서예",
         "책방",
-        "문화"
+        "문화",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1755,6 +1883,17 @@
           "x": 0,
           "y": 6,
           "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -1797,19 +1936,20 @@
           "y": 5
         },
         {
-          "part": "af_door_carved_2x1",
+          "part": "af_door_carved_2x2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 4,
           "y": 6
         }
       ],
-      "dualCells": 19,
+      "dualCells": 23,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_corner_bookshop_calligraphy.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_corner_bookshop_calligraphy.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m072_cairo_antenna_block",
@@ -1822,18 +1962,18 @@
       "style": "af-cairo-modern",
       "interior": "apartment",
       "width": 10,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -1844,8 +1984,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m072_af_cairo_medina",
         "country:af",
@@ -1862,7 +2000,9 @@
         "카이로",
         "주거블록",
         "아파트",
-        "안테나"
+        "안테나",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1988,6 +2128,17 @@
           "x": 0,
           "y": 9,
           "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 6,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -2105,6 +2256,17 @@
           "x": 6,
           "y": 9,
           "w": 4,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 10,
+          "w": 4,
           "left": "af_wall_adobe_gf_l",
           "mids": [
             "af_wall_adobe_gf_m"
@@ -2202,24 +2364,25 @@
           "y": 8
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "af_door_shutter_2x1",
+          "part": "af_door_shutter_2x2",
           "x": 7,
           "y": 9
         }
       ],
-      "dualCells": 36,
+      "dualCells": 42,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_cairo_antenna_block.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_cairo_antenna_block.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m072_falafel_koshary_eatery",
@@ -2232,12 +2395,12 @@
       "style": "af-cairo-streetfood",
       "interior": "restaurant",
       "width": 6,
-      "height": 5,
+      "height": 6,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 4,
+          "y": 5,
           "w": 2,
           "h": 1
         }
@@ -2248,8 +2411,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m072_af_cairo_medina",
         "country:af",
@@ -2266,7 +2427,9 @@
         "팔라펠",
         "코샤리",
         "식당",
-        "길거리음식"
+        "길거리음식",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2327,6 +2490,17 @@
           "x": 0,
           "y": 4,
           "w": 6,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
           "left": "af_wall_bokaap_teal_gf_l",
           "mids": [
             "af_wall_bokaap_teal_gf_m"
@@ -2359,19 +2533,20 @@
           "y": 3
         },
         {
-          "part": "af_door_shutter_2x1",
+          "part": "af_door_shutter_2x2",
           "x": 1,
           "y": 4
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 3,
           "y": 4
         }
       ],
-      "dualCells": 14,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_falafel_koshary_eatery.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_falafel_koshary_eatery.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m072_domed_prayer_study_hall",
@@ -2384,12 +2559,12 @@
       "style": "af-cairo-mamluk",
       "interior": "library",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -2400,8 +2575,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:cultural",
         "pack:m072_af_cairo_medina",
         "country:af",
@@ -2419,7 +2592,9 @@
         "돔",
         "학당",
         "기도실",
-        "문화"
+        "문화",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2521,6 +2696,17 @@
           "x": 2,
           "y": 7,
           "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 8,
+          "w": 6,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -2587,6 +2773,17 @@
           "x": 0,
           "y": 7,
           "w": 2,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 2,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -2652,6 +2849,17 @@
           "macro": "wall_span",
           "x": 8,
           "y": 7,
+          "w": 2,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
           "w": 2,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -2710,24 +2918,25 @@
           "y": 6
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 22,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_domed_prayer_study_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_domed_prayer_study_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m072_zellige_mosaic_gallery",
@@ -2740,12 +2949,12 @@
       "style": "af-fez-zellige",
       "interior": "gallery",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2756,8 +2965,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cultural",
         "pack:m072_af_cairo_medina",
         "country:af",
@@ -2774,7 +2981,9 @@
         "젤리지",
         "모자이크",
         "갤러리",
-        "전시관"
+        "전시관",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2864,6 +3073,17 @@
           "x": 0,
           "y": 6,
           "w": 8,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
           "left": "af_wall_white_gf_l",
           "mids": [
             "af_wall_white_gf_m"
@@ -2901,24 +3121,25 @@
           "y": 5
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "af_door_carved_2x1",
+          "part": "af_door_carved_2x2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 5,
           "y": 6
         }
       ],
-      "dualCells": 20,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_zellige_mosaic_gallery.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_zellige_mosaic_gallery.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m072_tea_merchant_house",
@@ -2931,12 +3152,12 @@
       "style": "af-maghreb-merchant",
       "interior": "shop",
       "width": 7,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2947,8 +3168,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m072_af_cairo_medina",
         "country:af",
@@ -2965,7 +3184,9 @@
         "mint-tea",
         "차",
         "황동주전자",
-        "상인관"
+        "상인관",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3042,6 +3263,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -3114,6 +3346,17 @@
           "x": 4,
           "y": 6,
           "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 3,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -3151,19 +3394,20 @@
           "y": 5
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 1,
           "y": 6
         },
         {
           "part": "m072_prop_spice_baskets_2x1",
           "x": 4,
-          "y": 6
+          "y": 7
         }
       ],
-      "dualCells": 15,
+      "dualCells": 17,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_tea_merchant_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_tea_merchant_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m072_narrow_fabric_shop",
@@ -3176,12 +3420,12 @@
       "style": "af-fez-narrow",
       "interior": "shop",
       "width": 5,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         }
@@ -3192,8 +3436,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m072_af_cairo_medina",
         "country:af",
@@ -3210,7 +3452,9 @@
         "alley",
         "직물",
         "비단",
-        "골목상점"
+        "골목상점",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -3283,6 +3527,17 @@
           "x": 0,
           "y": 5,
           "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
           "left": "af_wall_white_gf_l",
           "mids": [
             "af_wall_white_gf_m"
@@ -3310,24 +3565,25 @@
           "y": 4
         },
         {
-          "part": "af_door_arch_1x1",
+          "part": "af_door_arch_1x2",
           "x": 2,
           "y": 5
         },
         {
-          "part": "af_win_casement_lit",
+          "part": "af_win_casement_lit_gf2",
           "x": 0,
           "y": 5
         },
         {
-          "part": "af_win_casement_lit",
+          "part": "af_win_casement_lit_gf2",
           "x": 4,
           "y": 5
         }
       ],
-      "dualCells": 11,
+      "dualCells": 14,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_narrow_fabric_shop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_narrow_fabric_shop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m072_alexandria_colonial_cafe",
@@ -3340,12 +3596,12 @@
       "style": "af-alexandria-colonial",
       "interior": "cafe",
       "width": 10,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3356,8 +3612,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m072_af_cairo_medina",
         "country:af",
@@ -3373,7 +3627,9 @@
         "cafe",
         "알렉산드리아",
         "해안카페",
-        "콜로니얼"
+        "콜로니얼",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3536,6 +3792,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 10,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -3604,24 +3871,25 @@
           "y": 5
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 7,
           "y": 6
         }
       ],
-      "dualCells": 22,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_alexandria_colonial_cafe.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_alexandria_colonial_cafe.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m072_medina_bakery_pastry",
@@ -3634,12 +3902,12 @@
       "style": "af-cairo-bakery",
       "interior": "bakery",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -3650,8 +3918,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m072_af_cairo_medina",
         "country:af",
@@ -3667,7 +3933,9 @@
         "corner",
         "베이커리",
         "빵집",
-        "바클라바"
+        "바클라바",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3733,6 +4001,17 @@
           "x": 0,
           "y": 5,
           "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -3792,6 +4071,17 @@
           "x": 5,
           "y": 5,
           "w": 2,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 2,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -3829,24 +4119,25 @@
           "y": 4
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "af_win_arch_maghreb",
+          "part": "af_win_arch_maghreb_gf2",
           "x": 3,
           "y": 5
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 5,
           "y": 5
         }
       ],
-      "dualCells": 14,
+      "dualCells": 19,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_medina_bakery_pastry.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_medina_bakery_pastry.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m072_old_quarter_apothecary",
@@ -3859,12 +4150,12 @@
       "style": "af-medina-apothecary",
       "interior": "pharmacy",
       "width": 6,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3875,8 +4166,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m072_af_cairo_medina",
         "country:af",
@@ -3893,7 +4182,9 @@
         "약방",
         "약초",
         "향유",
-        "구시가지"
+        "구시가지",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3973,6 +4264,17 @@
           "x": 0,
           "y": 6,
           "w": 6,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
           "left": "af_wall_bokaap_teal_gf_l",
           "mids": [
             "af_wall_bokaap_teal_gf_m"
@@ -4007,22 +4309,23 @@
         {
           "part": "m072_prop_spice_baskets_2x1",
           "x": 0,
-          "y": 6
+          "y": 7
         },
         {
-          "part": "af_door_carved_2x1",
+          "part": "af_door_carved_2x2",
           "x": 2,
           "y": 6
         },
         {
           "part": "m072_prop_spice_baskets_2x1",
           "x": 4,
-          "y": 6
+          "y": 7
         }
       ],
-      "dualCells": 18,
+      "dualCells": 20,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_old_quarter_apothecary.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_old_quarter_apothecary.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m072_twin_arch_bazaar_row",
@@ -4035,18 +4338,18 @@
       "style": "af-cairo-arcade",
       "interior": "market",
       "width": 11,
-      "height": 7,
-      "tier": "small",
+      "height": 8,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -4057,8 +4360,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m072_af_cairo_medina",
         "country:af",
@@ -4075,7 +4376,9 @@
         "market",
         "아케이드",
         "바자르",
-        "상가열"
+        "상가열",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4160,6 +4463,17 @@
           "x": 0,
           "y": 6,
           "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -4236,6 +4550,17 @@
           "x": 6,
           "y": 6,
           "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 5,
           "left": "af_wall_white_gf_l",
           "mids": [
             "af_wall_white_gf_m"
@@ -4288,29 +4613,30 @@
           "y": 5
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 1,
           "y": 6
         },
         {
           "part": "m072_prop_spice_baskets_2x1",
           "x": 4,
-          "y": 6
+          "y": 7
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 7,
           "y": 6
         },
         {
-          "part": "af_win_arch_maghreb",
+          "part": "af_win_arch_maghreb_gf2",
           "x": 9,
           "y": 6
         }
       ],
-      "dualCells": 28,
+      "dualCells": 33,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_twin_arch_bazaar_row.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_twin_arch_bazaar_row.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m072_nile_boutique_hotel",
@@ -4323,18 +4649,18 @@
       "style": "af-cairo-hotel",
       "interior": "hotel",
       "width": 12,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -4345,8 +4671,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m072_af_cairo_medina",
         "country:af",
@@ -4363,7 +4687,9 @@
         "heritage",
         "나일강",
         "부티크호텔",
-        "호텔"
+        "호텔",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4629,6 +4955,17 @@
           "x": 0,
           "y": 8,
           "w": 12,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 12,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -4711,39 +5048,40 @@
           "y": 7
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 3,
           "y": 8
         },
         {
-          "part": "af_win_arch_maghreb",
+          "part": "af_win_arch_maghreb_gf2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "af_win_arch_maghreb",
+          "part": "af_win_arch_maghreb_gf2",
           "x": 6,
           "y": 8
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 7,
           "y": 8
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 9,
           "y": 8
         }
       ],
-      "dualCells": 40,
+      "dualCells": 50,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_nile_boutique_hotel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_nile_boutique_hotel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m072_khan_el_khalili_hall",
@@ -4756,24 +5094,24 @@
       "style": "af-cairo-landmark",
       "interior": "market",
       "width": 13,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 10,
+          "y": 11,
           "w": 1,
           "h": 1
         },
         {
           "x": 9,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -4784,8 +5122,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m072_af_cairo_medina",
         "country:af",
@@ -4802,7 +5138,9 @@
         "mamluk",
         "칸엘칼릴리",
         "바자르홀",
-        "랜드마크"
+        "랜드마크",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5077,6 +5415,17 @@
           "x": 0,
           "y": 10,
           "w": 13,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 13,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -5176,42 +5525,43 @@
         {
           "part": "m072_prop_spice_baskets_2x1",
           "x": 0,
-          "y": 10
+          "y": 11
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 2,
           "y": 10
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 4,
           "y": 10
         },
         {
-          "part": "af_door_arch_1x1",
+          "part": "af_door_arch_1x2",
           "x": 6,
           "y": 10
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 7,
           "y": 10
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 9,
           "y": 10
         },
         {
           "part": "m072_prop_spice_baskets_2x1",
           "x": 11,
-          "y": 10
+          "y": 11
         }
       ],
-      "dualCells": 56,
+      "dualCells": 65,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_khan_el_khalili_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m072_af_cairo_medina/assembled/m072_khan_el_khalili_hall.png",
+      "tallGroundFloor": true
     }
   ]
 }

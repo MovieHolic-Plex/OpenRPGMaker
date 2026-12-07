@@ -4,7 +4,7 @@
   "region": "global",
   "title": "이스탄불·베이루트·바쿠 돔/청록지붕 상가·함맘·베이커리·해협 테라스 호텔 20종",
   "count": 20,
-  "uniqueTilesInPack": 100,
+  "uniqueTilesInPack": 113,
   "buildings": [
     {
       "id": "m092_cemberlitas_grand_hammam",
@@ -17,18 +17,18 @@
       "style": "ottoman-hammam",
       "interior": "bathhouse",
       "width": 13,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -39,8 +39,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:service",
         "pack:m092_gl_istanbul_levant",
         "country:global",
@@ -63,7 +61,9 @@
         "hammam",
         "bathhouse",
         "ottoman",
-        "dome"
+        "dome",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -150,6 +150,17 @@
           "x": 3,
           "y": 8,
           "w": 7,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 9,
+          "w": 7,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -228,6 +239,17 @@
           "x": 0,
           "y": 8,
           "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 3,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -305,6 +327,17 @@
           "macro": "wall_span",
           "x": 10,
           "y": 8,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 9,
           "w": 3,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -368,34 +401,35 @@
           "y": 6
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "m092_door_iznik_portal_2x1",
+          "part": "m092_door_iznik_portal_2x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 6,
           "y": 8
         },
         {
-          "part": "m092_door_iznik_portal_2x1",
+          "part": "m092_door_iznik_portal_2x2",
           "x": 7,
           "y": 8
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 11,
           "y": 8
         }
       ],
-      "dualCells": 28,
+      "dualCells": 35,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m092_gl_istanbul_levant/assembled/m092_cemberlitas_grand_hammam.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m092_gl_istanbul_levant/assembled/m092_cemberlitas_grand_hammam.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m092_karakoy_baklava_bakery",
@@ -408,12 +442,12 @@
       "style": "istanbul-bakery",
       "interior": "bakery",
       "width": 7,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -424,8 +458,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cafe",
         "pack:m092_gl_istanbul_levant",
         "country:global",
@@ -450,7 +482,9 @@
         "baklava",
         "simit",
         "bakery",
-        "cafe"
+        "cafe",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -528,6 +562,17 @@
           "x": 0,
           "y": 6,
           "w": 7,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -560,19 +605,20 @@
           "y": 5
         },
         {
-          "part": "m092_door_iznik_portal_2x1",
+          "part": "m092_door_iznik_portal_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 4,
           "y": 6
         }
       ],
-      "dualCells": 12,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m092_gl_istanbul_levant/assembled/m092_karakoy_baklava_bakery.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m092_gl_istanbul_levant/assembled/m092_karakoy_baklava_bakery.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m092_beyoglu_cumba_townhouse",
@@ -585,12 +631,12 @@
       "style": "ottoman-townhouse",
       "interior": "townhouse",
       "width": 6,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -601,8 +647,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m092_gl_istanbul_levant",
         "country:global",
@@ -624,7 +668,9 @@
         "beyoglu",
         "cumba",
         "townhouse",
-        "residential"
+        "residential",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -714,6 +760,17 @@
           "x": 0,
           "y": 7,
           "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -756,24 +813,25 @@
           "y": 6
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 4,
           "y": 7
         }
       ],
-      "dualCells": 14,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m092_gl_istanbul_levant/assembled/m092_beyoglu_cumba_townhouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m092_gl_istanbul_levant/assembled/m092_beyoglu_cumba_townhouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m092_bosphorus_terrace_hotel",
@@ -786,24 +844,24 @@
       "style": "bosphorus-hotel",
       "interior": "hotel",
       "width": 12,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -814,8 +872,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:hotel",
         "pack:m092_gl_istanbul_levant",
         "country:global",
@@ -838,7 +894,9 @@
         "bosphorus",
         "terrace-hotel",
         "boutique-hotel",
-        "pergola"
+        "pergola",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -952,6 +1010,17 @@
           "x": 3,
           "y": 9,
           "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 10,
+          "w": 6,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -1030,6 +1099,17 @@
           "x": 0,
           "y": 9,
           "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 3,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -1107,6 +1187,17 @@
           "macro": "wall_span",
           "x": 9,
           "y": 9,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 10,
           "w": 3,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -1180,34 +1271,35 @@
           "y": 8
         },
         {
-          "part": "m092_door_iznik_portal_2x1",
+          "part": "m092_door_iznik_portal_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 3,
           "y": 9
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 8,
           "y": 9
         },
         {
-          "part": "m092_door_iznik_portal_2x1",
+          "part": "m092_door_iznik_portal_2x2",
           "x": 9,
           "y": 9
         }
       ],
-      "dualCells": 26,
+      "dualCells": 34,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m092_gl_istanbul_levant/assembled/m092_bosphorus_terrace_hotel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m092_gl_istanbul_levant/assembled/m092_bosphorus_terrace_hotel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m092_grand_bazaar_han",
@@ -1220,18 +1312,18 @@
       "style": "ottoman-bazaar-han",
       "interior": "bazaar",
       "width": 13,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -1242,8 +1334,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m092_gl_istanbul_levant",
         "country:global",
@@ -1266,7 +1356,9 @@
         "grand-bazaar",
         "han",
         "caravanserai",
-        "commercial"
+        "commercial",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1365,6 +1457,17 @@
           "x": 3,
           "y": 8,
           "w": 7,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 9,
+          "w": 7,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -1458,6 +1561,17 @@
           "x": 0,
           "y": 8,
           "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 3,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -1550,6 +1664,17 @@
           "macro": "wall_span",
           "x": 10,
           "y": 8,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 9,
           "w": 3,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -1628,34 +1753,35 @@
           "y": 7
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 6,
           "y": 8
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 7,
           "y": 8
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 10,
           "y": 8
         }
       ],
-      "dualCells": 35,
+      "dualCells": 44,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m092_gl_istanbul_levant/assembled/m092_grand_bazaar_han.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m092_gl_istanbul_levant/assembled/m092_grand_bazaar_han.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m092_beirut_gemmayzeh_loggia_apt",
@@ -1668,12 +1794,12 @@
       "style": "levantine-mandaloun",
       "interior": "apartment",
       "width": 8,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -1684,8 +1810,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m092_gl_istanbul_levant",
         "country:global",
@@ -1710,7 +1834,9 @@
         "gemmayzeh",
         "levantine",
         "loggia",
-        "apartment"
+        "apartment",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1812,6 +1938,17 @@
           "x": 0,
           "y": 8,
           "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 8,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -1859,24 +1996,25 @@
           "y": 7
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 6,
           "y": 8
         }
       ],
-      "dualCells": 17,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m092_gl_istanbul_levant/assembled/m092_beirut_gemmayzeh_loggia_apt.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m092_gl_istanbul_levant/assembled/m092_beirut_gemmayzeh_loggia_apt.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m092_baku_icheri_sheher_caravanserai",
@@ -1889,18 +2027,18 @@
       "style": "baku-limestone-dome",
       "interior": "bazaar",
       "width": 11,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -1911,8 +2049,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m092_gl_istanbul_levant",
         "country:global",
@@ -1935,7 +2071,9 @@
         "azerbaijan",
         "icheri-sheher",
         "caravanserai",
-        "turquoise-dome"
+        "turquoise-dome",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2022,6 +2160,17 @@
           "x": 0,
           "y": 7,
           "w": 11,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 11,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -2094,29 +2243,30 @@
           "y": 6
         },
         {
-          "part": "m092_door_iznik_portal_2x1",
+          "part": "m092_door_iznik_portal_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 7,
           "y": 7
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 9,
           "y": 7
         }
       ],
-      "dualCells": 31,
+      "dualCells": 38,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m092_gl_istanbul_levant/assembled/m092_baku_icheri_sheher_caravanserai.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m092_gl_istanbul_levant/assembled/m092_baku_icheri_sheher_caravanserai.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m092_galata_corner_roastery_cafe",
@@ -2129,12 +2279,12 @@
       "style": "galata-corner-cafe",
       "interior": "cafe",
       "width": 7,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -2145,8 +2295,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cafe",
         "pack:m092_gl_istanbul_levant",
         "country:global",
@@ -2169,7 +2317,9 @@
         "galata",
         "turkish-coffee",
         "roastery",
-        "cafe"
+        "cafe",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2259,6 +2409,17 @@
           "x": 0,
           "y": 7,
           "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -2325,6 +2486,17 @@
           "x": 4,
           "y": 7,
           "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 3,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -2367,19 +2539,20 @@
           "y": 6
         },
         {
-          "part": "m092_door_iznik_portal_2x1",
+          "part": "m092_door_iznik_portal_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 4,
           "y": 7
         }
       ],
-      "dualCells": 14,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m092_gl_istanbul_levant/assembled/m092_galata_corner_roastery_cafe.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m092_gl_istanbul_levant/assembled/m092_galata_corner_roastery_cafe.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m092_izmir_alsancak_cumba_shops",
@@ -2392,18 +2565,18 @@
       "style": "aegean-cumba-row",
       "interior": "shop",
       "width": 9,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2414,8 +2587,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m092_gl_istanbul_levant",
         "country:global",
@@ -2438,7 +2609,9 @@
         "cumba",
         "shophouse",
         "aegean",
-        "commercial"
+        "commercial",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2516,6 +2689,17 @@
           "x": 0,
           "y": 6,
           "w": 9,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -2553,24 +2737,25 @@
           "y": 5
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "m092_door_iznik_portal_2x1",
+          "part": "m092_door_iznik_portal_2x2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 17,
+      "dualCells": 23,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m092_gl_istanbul_levant/assembled/m092_izmir_alsancak_cumba_shops.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m092_gl_istanbul_levant/assembled/m092_izmir_alsancak_cumba_shops.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m092_beirut_hamra_terrace_hotel",
@@ -2583,12 +2768,12 @@
       "style": "beirut-terrace-hotel",
       "interior": "hotel",
       "width": 10,
-      "height": 10,
+      "height": 11,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -2599,8 +2784,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:hotel",
         "pack:m092_gl_istanbul_levant",
         "country:global",
@@ -2624,7 +2807,9 @@
         "lebanon",
         "terrace-hotel",
         "loggia",
-        "hotel"
+        "hotel",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2734,6 +2919,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 10,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -2822,24 +3018,25 @@
           "y": 8
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 7,
           "y": 9
         }
       ],
-      "dualCells": 32,
+      "dualCells": 38,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m092_gl_istanbul_levant/assembled/m092_beirut_hamra_terrace_hotel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m092_gl_istanbul_levant/assembled/m092_beirut_hamra_terrace_hotel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m092_spice_bazaar_lokum_house",
@@ -2852,12 +3049,12 @@
       "style": "ottoman-spice-shop",
       "interior": "spice_shop",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2868,8 +3065,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m092_gl_istanbul_levant",
         "country:global",
@@ -2892,7 +3087,9 @@
         "spice-bazaar",
         "lokum",
         "iznik-tile",
-        "shop"
+        "shop",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2970,6 +3167,17 @@
           "x": 0,
           "y": 6,
           "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -3002,24 +3210,25 @@
           "y": 5
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "m092_door_iznik_portal_2x1",
+          "part": "m092_door_iznik_portal_2x2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 5,
           "y": 6
         }
       ],
-      "dualCells": 14,
+      "dualCells": 20,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m092_gl_istanbul_levant/assembled/m092_spice_bazaar_lokum_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m092_gl_istanbul_levant/assembled/m092_spice_bazaar_lokum_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m092_neighborhood_domed_hammam",
@@ -3032,12 +3241,12 @@
       "style": "ottoman-hammam",
       "interior": "bathhouse",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3048,8 +3257,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:service",
         "pack:m092_gl_istanbul_levant",
         "country:global",
@@ -3071,7 +3278,9 @@
         "hammam",
         "bathhouse",
         "neighborhood",
-        "dome"
+        "dome",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3146,6 +3355,17 @@
           "x": 0,
           "y": 6,
           "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -3193,24 +3413,25 @@
           "y": 5
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "m092_door_iznik_portal_2x1",
+          "part": "m092_door_iznik_portal_2x2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 19,
+      "dualCells": 23,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m092_gl_istanbul_levant/assembled/m092_neighborhood_domed_hammam.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m092_gl_istanbul_levant/assembled/m092_neighborhood_domed_hammam.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m092_simit_borek_corner_oven",
@@ -3223,12 +3444,12 @@
       "style": "istanbul-bakery",
       "interior": "bakery",
       "width": 5,
-      "height": 5,
+      "height": 6,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 4,
+          "y": 5,
           "w": 2,
           "h": 1
         }
@@ -3239,8 +3460,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:cafe",
         "pack:m092_gl_istanbul_levant",
         "country:global",
@@ -3263,7 +3482,9 @@
         "borek",
         "bakery",
         "oven",
-        "cafe"
+        "cafe",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -3317,6 +3538,17 @@
           "x": 0,
           "y": 4,
           "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -3339,19 +3571,20 @@
           "y": 3
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 1,
           "y": 4
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 3,
           "y": 4
         }
       ],
-      "dualCells": 8,
+      "dualCells": 11,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m092_gl_istanbul_levant/assembled/m092_simit_borek_corner_oven.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m092_gl_istanbul_levant/assembled/m092_simit_borek_corner_oven.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m092_baku_boulevard_teal_hotel",
@@ -3364,24 +3597,24 @@
       "style": "baku-neoclassical-hotel",
       "interior": "grand_hotel",
       "width": 11,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 4,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -3392,8 +3625,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:hotel",
         "pack:m092_gl_istanbul_levant",
         "country:global",
@@ -3417,7 +3648,9 @@
         "boulevard-hotel",
         "teal-roof",
         "neoclassical",
-        "hotel"
+        "hotel",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3543,6 +3776,17 @@
           "x": 3,
           "y": 10,
           "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 11,
+          "w": 5,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -3633,6 +3877,17 @@
           "x": 0,
           "y": 10,
           "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 3,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -3722,6 +3977,17 @@
           "macro": "wall_span",
           "x": 8,
           "y": 10,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 11,
           "w": 3,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -3795,29 +4061,30 @@
           "y": 9
         },
         {
-          "part": "m092_door_iznik_portal_2x1",
+          "part": "m092_door_iznik_portal_2x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 4,
           "y": 10
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 6,
           "y": 10
         },
         {
-          "part": "m092_door_iznik_portal_2x1",
+          "part": "m092_door_iznik_portal_2x2",
           "x": 8,
           "y": 10
         }
       ],
-      "dualCells": 29,
+      "dualCells": 36,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m092_gl_istanbul_levant/assembled/m092_baku_boulevard_teal_hotel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m092_gl_istanbul_levant/assembled/m092_baku_boulevard_teal_hotel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m092_kadikoy_meze_meyhane",
@@ -3830,12 +4097,12 @@
       "style": "istanbul-meyhane",
       "interior": "tavern",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3846,8 +4113,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:restaurant",
         "pack:m092_gl_istanbul_levant",
         "country:global",
@@ -3872,7 +4137,9 @@
         "meyhane",
         "meze",
         "tavern",
-        "restaurant"
+        "restaurant",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3950,6 +4217,17 @@
           "x": 0,
           "y": 6,
           "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -4016,6 +4294,17 @@
           "x": 4,
           "y": 6,
           "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -4053,24 +4342,25 @@
           "y": 5
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 5,
           "y": 6
         }
       ],
-      "dualCells": 15,
+      "dualCells": 20,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m092_gl_istanbul_levant/assembled/m092_kadikoy_meze_meyhane.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m092_gl_istanbul_levant/assembled/m092_kadikoy_meze_meyhane.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m092_byblos_stone_souq_gallery",
@@ -4083,18 +4373,18 @@
       "style": "levantine-souq",
       "interior": "gallery",
       "width": 10,
-      "height": 7,
-      "tier": "small",
+      "height": 8,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -4105,8 +4395,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m092_gl_istanbul_levant",
         "country:global",
@@ -4129,7 +4417,9 @@
         "levant",
         "souq",
         "craft-gallery",
-        "commercial"
+        "commercial",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4204,6 +4494,17 @@
           "x": 0,
           "y": 6,
           "w": 10,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -4261,24 +4562,25 @@
           "y": 5
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 7,
           "y": 6
         }
       ],
-      "dualCells": 26,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m092_gl_istanbul_levant/assembled/m092_byblos_stone_souq_gallery.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m092_gl_istanbul_levant/assembled/m092_byblos_stone_souq_gallery.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m092_ortakoy_waterfront_pastry_house",
@@ -4291,12 +4593,12 @@
       "style": "bosphorus-patisserie",
       "interior": "bakery",
       "width": 6,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -4307,8 +4609,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cafe",
         "pack:m092_gl_istanbul_levant",
         "country:global",
@@ -4331,7 +4631,9 @@
         "patisserie",
         "bakery",
         "waterfront",
-        "cafe"
+        "cafe",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4409,6 +4711,17 @@
           "x": 0,
           "y": 6,
           "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -4441,19 +4754,20 @@
           "y": 5
         },
         {
-          "part": "m092_door_iznik_portal_2x1",
+          "part": "m092_door_iznik_portal_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 3,
           "y": 6
         }
       ],
-      "dualCells": 12,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m092_gl_istanbul_levant/assembled/m092_ortakoy_waterfront_pastry_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m092_gl_istanbul_levant/assembled/m092_ortakoy_waterfront_pastry_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m092_baku_modern_caspian_boutique",
@@ -4466,12 +4780,12 @@
       "style": "baku-modern-fusion",
       "interior": "boutique",
       "width": 10,
-      "height": 10,
+      "height": 11,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -4482,8 +4796,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m092_gl_istanbul_levant",
         "country:global",
@@ -4506,7 +4818,9 @@
         "azerbaijan",
         "caspian",
         "modern-boutique",
-        "commercial"
+        "commercial",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4617,6 +4931,17 @@
           "x": 0,
           "y": 9,
           "w": 10,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 10,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -4674,24 +4999,25 @@
           "y": 7
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 7,
           "y": 9
         }
       ],
-      "dualCells": 24,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m092_gl_istanbul_levant/assembled/m092_baku_modern_caspian_boutique.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m092_gl_istanbul_levant/assembled/m092_baku_modern_caspian_boutique.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m092_balat_layered_cumba_apartments",
@@ -4704,18 +5030,18 @@
       "style": "istanbul-balat-row",
       "interior": "apartment",
       "width": 9,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 8,
+          "y": 9,
           "w": 1,
           "h": 1
         },
         {
           "x": 6,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -4726,8 +5052,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m092_gl_istanbul_levant",
         "country:global",
@@ -4749,7 +5073,9 @@
         "balat",
         "cumba",
         "row-houses",
-        "residential"
+        "residential",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4851,6 +5177,17 @@
           "x": 0,
           "y": 8,
           "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 5,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -4944,6 +5281,17 @@
           "x": 5,
           "y": 8,
           "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 9,
+          "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -4996,29 +5344,30 @@
           "y": 7
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "gl_door_apt_1x1",
+          "part": "gl_door_apt_1x2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 3,
           "y": 8
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 6,
           "y": 8
         }
       ],
-      "dualCells": 19,
+      "dualCells": 24,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m092_gl_istanbul_levant/assembled/m092_balat_layered_cumba_apartments.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m092_gl_istanbul_levant/assembled/m092_balat_layered_cumba_apartments.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m092_levant_courtyard_tea_pavilion",
@@ -5031,12 +5380,12 @@
       "style": "levantine-teahouse",
       "interior": "teahouse",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -5047,8 +5396,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:cafe",
         "pack:m092_gl_istanbul_levant",
         "country:global",
@@ -5072,7 +5419,9 @@
         "teahouse",
         "cay",
         "lounge",
-        "cafe"
+        "cafe",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5135,6 +5484,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -5167,24 +5527,25 @@
           "y": 4
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "m092_door_iznik_portal_2x1",
+          "part": "m092_door_iznik_portal_2x2",
           "x": 2,
           "y": 5
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 4,
           "y": 5
         }
       ],
-      "dualCells": 12,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m092_gl_istanbul_levant/assembled/m092_levant_courtyard_tea_pavilion.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m092_gl_istanbul_levant/assembled/m092_levant_courtyard_tea_pavilion.png",
+      "tallGroundFloor": true
     }
   ]
 }
