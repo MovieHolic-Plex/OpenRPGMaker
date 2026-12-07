@@ -2128,16 +2128,19 @@ function placeBalloonNode(
   anchor: { readonly x: number; readonly y: number } | undefined,
   host: HTMLElement,
 ): void {
-  const hostWidth = logicalHostWidth(host);
-  const hostHeight = logicalHostHeight(host);
+  const container = node.offsetParent instanceof HTMLElement ? node.offsetParent : host;
+  const hostWidth = container.clientWidth > 0 ? Math.min(logicalHostWidth(host), container.clientWidth) : logicalHostWidth(host);
+  const hostHeight = container.clientHeight > 0 ? Math.min(logicalHostHeight(host), container.clientHeight) : logicalHostHeight(host);
   const width = node.offsetWidth;
   const height = node.offsetHeight;
   const point = anchor ?? { x: hostWidth / 2, y: height + DIALOGUE_BALLOON_TAIL + DIALOGUE_BALLOON_EDGE * 2 };
   const maxLeft = Math.max(DIALOGUE_BALLOON_EDGE, hostWidth - width - DIALOGUE_BALLOON_EDGE);
+  const maxTop = Math.max(DIALOGUE_BALLOON_EDGE, hostHeight - height - DIALOGUE_BALLOON_EDGE);
   const left = Math.min(maxLeft, Math.max(DIALOGUE_BALLOON_EDGE, point.x - width / 2));
   let top = point.y - height - DIALOGUE_BALLOON_TAIL;
   const below = top < DIALOGUE_BALLOON_EDGE;
-  if (below) top = Math.min(hostHeight - height - DIALOGUE_BALLOON_EDGE, point.y + DIALOGUE_BALLOON_BELOW);
+  if (below) top = point.y + DIALOGUE_BALLOON_BELOW;
+  top = Math.min(maxTop, Math.max(DIALOGUE_BALLOON_EDGE, top));
   node.style.left = `${Math.round(left)}px`;
   node.style.top = `${Math.round(top)}px`;
   node.classList.toggle("tail-up", below);

@@ -3075,6 +3075,14 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       return;
     }
     abortThreadTurn(viewed);
+    // 리드 스레드에서 중단할 때는 리드가 위임한 백그라운드 워커들도 함께 중단해 서버 맵 락을 해제한다.
+    if (isLeadThread(viewed)) {
+      for (const worker of leadOrchestrator.snapshot()) {
+        if (worker.status === "waiting" || worker.status === "running") {
+          leadOrchestrator.cancelWorker(worker.workerId);
+        }
+      }
+    }
   };
 
   // 이 턴이 손댈 범위 — 현재 맵의 선택 사각형(사실). 그 안에서 작업할지, 새 맵 시공이라 참고용인지는

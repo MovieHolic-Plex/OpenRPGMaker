@@ -26,6 +26,7 @@ import { buildsWholeGame } from "../request/readers";
 import { classifyRequest } from "../request/intent";
 import { directV2Turn, fastApplyTurn, isFatalFastRegionProblem, noteFastWarnings } from "./fastApply";
 import { emitV2Flow } from "./flowLog";
+import { fillDialogueContainer } from "../story/shipLookDefaults";
 import { changedProjectKeys } from "../../piAgent/protocol";
 
 /** 턴 준비용 메타 도구 — 이것만 호출하고 끝낸 직행 쓰기 턴은 실질 작업(조회·편집)이 0건이다. */
@@ -88,6 +89,7 @@ export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRec
   let afterMainRound = 0;
   const afterMain = async (env: PiAssistantV2Env) => {
     state.liveEnv = env;
+    fillDialogueContainer(env.ctx.project, String(env.request.task ?? ""));
     afterMainRound += 1;
     if (store.initialized && store.openCount() > 0) state.textStops += 1;
     const flowBranch = (decision: string, summary: string, extra: { why?: string; inputs?: unknown; effect?: unknown; ok?: boolean } = {}) => {

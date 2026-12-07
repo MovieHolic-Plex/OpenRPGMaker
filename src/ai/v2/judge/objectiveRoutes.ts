@@ -197,8 +197,11 @@ export function insertAfterMilestones(list: RawCommand[], message: string, targe
   let last = -1;
   list.forEach((command, i) => { if (isMilestoneWrite(command)) last = i; });
   if (last < 0) return placed;
-  const next = list[last + 1];
-  if (next && isObjectiveCommand(next)) { list[last + 1] = objectiveCommand(message, target); return placed + 1; }
-  list.splice(last + 1, 0, objectiveCommand(message, target));
+  // transfer / triggerEnding / eraseEvent 뒤에 넣으면 실행되지 않는다(scene-commands-after-transfer) — 첫 종료/이동 명령 앞에 넣는다.
+  const terminal = list.findIndex((command) => ["transfer", "triggerEnding", "eraseEvent"].includes(String(command.kind ?? "")));
+  const at = terminal >= 0 ? Math.min(last + 1, terminal) : last + 1;
+  const next = list[at];
+  if (next && isObjectiveCommand(next)) { list[at] = objectiveCommand(message, target); return placed + 1; }
+  list.splice(at, 0, objectiveCommand(message, target));
   return placed + 1;
 }

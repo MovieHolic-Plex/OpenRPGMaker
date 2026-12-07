@@ -202,7 +202,9 @@ export function combatProblems(before: Project, after: Project, task: string, as
     problems.push(tagged("ship", "no-healing", `전투가 있는데(${sites.slice(0, 3).join(", ")}${sites.length > 3 ? ` 외 ${sites.length - 3}곳` : ""}) HP 를 되찾을 길이 하나도 없다 — 깎인 HP 가 그대로 남아 보스에서 무한 게임 오버가 나고, 승리 직후 자동 저장(HP 1)을 불러와도 그대로다. build_blueprint_path 를 다시 부르면 시작 맵에 회복의 샘(전원 회복·저장)과 시작 회복약 3개를 결정적으로 넣는다. 직접 고치려면 마을에 여관(recoverAll 이벤트 또는 inn 명령)을 두거나, set_shop_stock 으로 상점에서 포션(item_potion)을 팔거나, place_chest{contents:{itemId:'item_potion'}} 로 보스 앞에 회복약을, 보스 앞에 place_savepoint{heal:true} 를 둔다. 회복 기술을 쓰는 동료(upsert_actor learnedSkills 에 skill_heal)도 된다. 고치지 못하면 «완성»이라고 쓰지 않는다.`));
   }
   // 요청에 없는 무작위 조우: 이 실행이 새로 켠 맵만(전에 켜져 있던 맵은 앞 요청이 켰다). 바랐나는 할 일 선언(asked random_encounters)으로 본다.
-  if (!asked.has("random_encounters")) {
+  // 단, 몬스터 수집(monster-collect/pokemon) 장르는 야생 조우가 필수(qa-game check monster-no-wild-encounters)이므로 끄라고 경고하지 않는다.
+  const isMonsterGenre = after.system?.genre === "monster-collect" || after.system?.battleUiStyle === "pokemon";
+  if (!asked.has("random_encounters") && !isMonsterGenre) {
     const was = new Set(encounterMaps(before));
     const turnedOn = encounterMaps(after).filter((id) => !was.has(id));
     if (turnedOn.length) problems.push(tagged("game", "조우", `요청에 무작위 조우(랜덤 인카운터)가 없는데 ${turnedOn.slice(0, 3).map((id) => `「${after.maps[id]!.name}」`).join(", ")} 에 켰다 — 시키지 않은 조우가 파티를 깎는다. set_encounter_table{mapId, entries, encounterRate:0} 으로 끄고, 싸움이 필요하면 보이는 적(place_field_enemy)이나 이벤트 전투로 둔다. 일부러 켰다면 보고에 «무작위 조우를 켰다(약 N걸음마다)»고 적는다.`, { variant: "unasked", evidence: turnedOn.slice(0, 3).join(" ") }));

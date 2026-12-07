@@ -260,8 +260,18 @@ export function pickChip(
     : [];
   const specificTokens = rawTokens.filter((w) => !GENERIC_CHIP_TOKENS.has(w));
   const genericTokens = rawTokens.filter((w) => GENERIC_CHIP_TOKENS.has(w));
-  const textQueries = trimmed ? [...new Set([trimmed, ...specificTokens, ...genericTokens])] : [];
-  const tryQueries = (queries: readonly string[], allowUploadedFallback: boolean): ChipPick | undefined => {
+  const explicitModern = /(현대|도시|서울|강남|밤거리|상점가|번화가|편의점|24시|지하철|전철역|심야버스|버스|아파트|사무실|병원|스마트폰|사이버|해커|뒷골목|우주|기지|(?<![A-Za-z])SF(?![A-Za-z])|상담|심리|벙커|통제실|수경재배|빙하기|연구실|연구소|실험실|법정|변호사|재판|탐정|동아리|밴드|강당|포차|라멘|폐가|유튜버|생방송|좀비|아포칼립스|헌터|게이트)/iu.test(text);
+  const fantasyPremise = /(마법학교|마법학원|마법사|판타지|용사|기사|마왕|슬라임|던전|엘프|드래곤|길드|모험가)/iu.test(text);
+  const modernPremise = explicitModern || (!fantasyPremise && /(학교|교실|옥상|연애|카페|북카페|서점|미술관|전시실|공포|호러)/iu.test(text));
+  const joseonPremise = /(조선|무림|객잔|저잣거리|주막|협객|한복|선비|무협)/iu.test(text);
+  const nonHumanHero = /(고양이로\s*변한|고양이\s*탐정|고양이\s*주인공|슬라임이\s*된|슬라임이\s*되어|언데드\s*주인공|좀비\s*주인공|해골\s*주인공|몬스터\s*주인공|괴물\s*주인공)/iu.test(text);
+  const eraQueries = modernPremise
+    ? ["현대 학생", "현대 청년", "현대 여성", "회사원", "시민", "modern"]
+    : joseonPremise
+      ? ["조선", "선비", "무사", "협객", "상인"]
+      : [];
+  const textQueries = trimmed ? [...new Set([...eraQueries, trimmed, ...specificTokens, ...genericTokens])] : [...eraQueries];
+  const tryQueries = (queries: readonly string[], allowUploadedFallback: boolean, allowFacelessEra = false): ChipPick | undefined => {
     for (const query of queries) {
       const matches = queryNpcGraphics(query, 20, overrides);
       const uploadedPicks: (ChipPick | undefined)[] = [undefined, undefined];
@@ -270,12 +280,18 @@ export function pickChip(
         const entry = match.entry;
         const tkLow = entry.textureKey.toLowerCase();
         if (tkLow.startsWith("tex_oprn_charset_actor_poses")) continue;
+        // 현대/도시/학교/사이버/호러 게임에서는 modern 칩셋을 허용해 중세 갑옷 기사(heroes1)가 남지 않게 한다.
+        const isModernSheet = tkLow.startsWith("tex_oprn_charset_modern");
+        if (isModernSheet && !modernPremise) continue;
         if (
-          tkLow.startsWith("tex_oprn_charset_modern")
-          || tkLow.startsWith("tex_oprn_charset_scarloxy_people")
+          tkLow.startsWith("tex_oprn_charset_scarloxy_people")
           || tkLow.startsWith("tex_scarloxy_charset_people")
           || tkLow.startsWith("tex_oprn_charset_wizarding")
         ) continue;
+        // 인간 주인공 게임에서 언데드/몬스터/동물/슬라임 시트가 주인공으로 뽑히지 않게 막는다(r5-02 좀비 용사 회귀 방지).
+        if (!nonHumanHero && /(?:undead|monster|animal|slime|demon|goblin|skeleton|zombie|dragon)/u.test(tkLow)) continue;
+        // 현대/SF/조선 게임에서 판타지 중세 갑옷 기사(heroes1) 폴백을 피한다.
+        if ((modernPremise || joseonPremise) && tkLow.includes("heroes1")) continue;
         const asset = findCharsetAsset(entry.textureKey);
         const isUploaded = !asset && (entry.spriteType === "uploaded" || project?.assets?.uploaded?.[entry.textureKey]?.kind === "charset");
         if (!asset && !isUploaded) continue;
@@ -286,7 +302,7 @@ export function pickChip(
         const appearance = findAppearanceForCharset(project, resourceId, entry.characterIndex);
         const face = appearancePrimaryPortrait(appearance, "face")?.resourceId
           ?? sharedFaceForCharset(entry.textureKey, entry.characterIndex)?.resourceId;
-        if (!face && !isUploaded) continue;
+        if (!face && !isUploaded && !(allowFacelessEra && (isModernSheet || joseonPremise))) continue;
         const slot = bustOfChip(resourceId, entry.characterIndex, project) ? 0 : 1;
         const pick: ChipPick = {
           resourceId,
@@ -309,10 +325,14 @@ export function pickChip(
     return undefined;
   };
   if (textQueries.length) {
-    const direct = tryQueries(textQueries, false);
+    const direct = tryQueries(textQueries, false, false);
     if (direct) return direct;
+    if (modernPremise || joseonPremise) {
+      const eraPick = tryQueries(eraQueries, false, true);
+      if (eraPick) return eraPick;
+    }
   }
-  return tryQueries(DEFAULT_QUERIES, true);
+  return tryQueries(DEFAULT_QUERIES, true, modernPremise || joseonPremise);
 }
 
 /**
@@ -451,10 +471,19 @@ export function fillUiLook(project: Project, seed: string): string[] {
  *  - 청사진에 dialogueContainer:"balloon" 이 적혀 있으면 프로젝트 기본에 반영한다.
  *  - 안 적혀 있으면 기본(box)을 유지한다(말풍선 게임은 청사진·요청으로 일관되게 선택).
  */
-export function fillDialogueContainer(project: Project): string[] {
+export function fillDialogueContainer(project: Project, story = ""): string[] {
   if (project.gameBlueprint?.dialogueContainer === "balloon" && project.system.dialogueContainer !== "balloon") {
     project.system.dialogueContainer = "balloon";
     return ["대화 방식 → balloon(청사진 선택 — 게임 전체 말풍선 통일)"];
+  }
+  const asked = `${story}\n${project.gameBlueprint?.request ?? ""}`;
+  if (
+    project.system.dialogueContainer === undefined
+    && /(?:말풍선|speech\s*bubble|balloon\s*dialogue)/iu.test(asked)
+    && !/(?:말풍선\s*(?:말고|없이|제외|안\s*쓰|쓰지)|하단\s*대사창)/iu.test(asked)
+  ) {
+    project.system.dialogueContainer = "balloon";
+    return ["대화 방식 → balloon(요청 반영 — 게임 전체 말풍선 통일)"];
   }
   return [];
 }

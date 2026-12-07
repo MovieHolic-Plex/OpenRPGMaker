@@ -32,7 +32,7 @@ export type DialogueSceneHooks = {
 
 export function dialogueSceneHooks(
   scene: PlaySceneContext,
-  line: { readonly speaker?: string; readonly currentEventId?: string },
+  line: { readonly speaker?: string; readonly speakerActor?: string; readonly currentEventId?: string },
 ): DialogueSceneHooks {
   const target = speakingTarget(scene, line);
   const sprite = (): Phaser.GameObjects.Sprite | undefined =>
@@ -66,14 +66,20 @@ export function dialogueSceneHooks(
 
 function speakingTarget(
   scene: PlaySceneContext,
-  line: { readonly speaker?: string; readonly currentEventId?: string },
+  line: { readonly speaker?: string; readonly speakerActor?: string; readonly currentEventId?: string },
 ): "player" | string {
+  const explicit = line.speakerActor?.trim();
+  if (explicit === "@player" || explicit === "player") return "player";
+  if (explicit && scene.eventSprites.has(explicit)) return explicit;
   const project = store.getCurrent();
   const speaker = line.speaker?.trim();
   if (speaker) {
     for (const event of scene.map.events ?? []) {
       const id = event.characterId?.trim();
       if (id && project.characters?.[id]?.displayName?.trim() === speaker && scene.eventSprites.has(event.id)) return event.id;
+    }
+    for (const event of scene.map.events ?? []) {
+      if (event.name?.trim() === speaker && scene.eventSprites.has(event.id)) return event.id;
     }
     const leaderId = scene.session.partyActorIds[0];
     const leader = leaderId ? project.database.actors.find((actor) => actor.id === leaderId) : undefined;

@@ -20,6 +20,7 @@ import { isOpenAiCompatProviderId } from "@/ai/openAiCompat";
 // 타입 가드는 타입 전용으로 가져와 이름 기반 판별에 쓴다.
 import type { ChatGptAuthStatus, ChatGptCompanionResponseError } from "@/ai/chatgptOAuthClient";
 import { getAiModelDemotion, getAiTransportHealth, isProxyAuth, loadAiConfig, type AiConfig } from "@/ai/llmClient";
+import { LOCAL_CLI_LABELS, isLocalCliProviderId, loadAssistantEngine, localCliOfProvider, localCliProviderId } from "@/ai/localCliEngine";
 import { getOhMyPiProvider, parseOhMyPiProvider } from "@/ai/ohMyPiProviders";
 import { workProviderIds } from "@/ai/providerSelection";
 
@@ -151,6 +152,21 @@ function transportFailureStatus(config: AiConfig): AiConnectionStatus | null {
 
 /** apiKey 모드 동기 평가. config 가 주어지지 않으면 loadAiConfig(). */
 export function getAiConnectionStatus(config: AiConfig = loadAiConfig()): AiConnectionStatus {
+  const localCli = loadAssistantEngine()?.cli ?? localCliOfProvider(config.providerId);
+  if (localCli) {
+    const failure = transportFailureStatus(config);
+    if (failure) return failure;
+    const cliProviderId = localCliProviderId(localCli);
+    const cliLabel = LOCAL_CLI_LABELS[localCli] ?? cliProviderId;
+    return {
+      kind: "ready",
+      authMode: config.authMode,
+      providerId: cliProviderId,
+      providerLabel: cliLabel,
+      label: `${cliLabel} 연결됨`,
+      title: `${cliLabel} 로컬 에이전트 CLI 로 연결됨 · 별도 OAuth 로그인이 필요하지 않습니다.`,
+    };
+  }
   const provider = providerIdentity(config);
   if (config.authMode === "apiKey") {
     // 상대 baseUrl(/api/ai 등) = 동일 오리진 프록시: 서버가 Authorization 을 주입하므로
@@ -315,6 +331,14 @@ export async function refreshAiConnectionStatus(
   observedAuth?: { readonly providerId: string; readonly account: ChatGptAuthStatus },
 ): Promise<void> {
   const config = loadAiConfig();
+  if (loadAssistantEngine() || isLocalCliProviderId(config.providerId)) {
+    if (aiOAuthCachedStatus) {
+      aiOAuthCachedStatus = null;
+      markCacheChanged();
+      onChange?.();
+    }
+    return;
+  }
   if (config.authMode !== "chatgpt") {
     // apiKey 모드는 동기 평가만으로 충분 — 캐시를 비워두지 않아도 되지만,
     // 모드 전환 시 이전 OAuth 캐시가 남아 ready 로 오인되지 않도록 초기화.

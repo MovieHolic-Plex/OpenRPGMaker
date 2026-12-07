@@ -323,10 +323,17 @@ function buildBlueprintPathCore(run: BuildRun, text: readonly PathStepText[] = [
     let map = mapFor(run.ctx.project, step.place);
     if (!map) { map = prevMap; warnings.push(`${step.id} 장소 「${step.place}」 맵이 없어 「${map.name}」에 두었다`); step.place = map.name || map.id; }
     prevMap = map;
-    let existing = (map.events ?? []).find((e) => e.id === step.event || norm(String((e as { name?: string }).name ?? "")) === norm(step.event))
-      ?? (map.events ?? []).find((e) => !e.id.startsWith("ev_objective") && sameName(String((e as { name?: string }).name ?? ""), step.event));
-    // 사람 단계(종류를 적은 청사진만): talk·choice 는 맵 가운데쯤, battle 은 들어온 곳에서 가장 먼 안쪽에 선다 — 이름으로 물건을 찾는 조사 자리와 다르다.
     const who = step.who?.trim() || undefined;
+    const eventLabelOf = (e: GameEvent): string => {
+      const own = String((e as { name?: string }).name ?? "").trim();
+      if (own) return own;
+      const p0 = String((e.pages?.[0] as { name?: string } | undefined)?.name ?? "").replace(/\s*\([^)]*\)\s*$/u, "").trim();
+      return p0;
+    };
+    let existing = (map.events ?? []).find((e) => e.id === step.event || norm(eventLabelOf(e)) === norm(step.event))
+      ?? (map.events ?? []).find((e) => !e.id.startsWith("ev_objective") && sameName(eventLabelOf(e), step.event))
+      ?? (who ? (map.events ?? []).find((e) => !e.id.startsWith("ev_objective") && !e.id.startsWith("ev_chain_") && sameName(eventLabelOf(e), who)) : undefined);
+    // 사람 단계(종류를 적은 청사진만): talk·choice 는 맵 가운데쯤, battle 은 들어온 곳에서 가장 먼 안쪽에 선다 — 이름으로 물건을 찾는 조사 자리와 다르다.
     const t = byId.get(step.id);
     // 고르기 단계의 who 가 물건이면(제어대·제단) 사람이 아니다 — 사람 칩을 세우지 않고, 글은 말하는 사람 없는 서술이다(samePerson.ts choiceAtThing).
     const atThing = step.kind === "choice" && choiceAtThing(step, t);

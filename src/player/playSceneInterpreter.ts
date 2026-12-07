@@ -588,7 +588,7 @@ async function consumeBlockingStep(
           container: step.container,
           emotion: step.emotion,
         }),
-        ...dialogueSceneHooks(scene, { speaker, currentEventId }),
+        ...dialogueSceneHooks(scene, { speaker, speakerActor: step.speakerActor, currentEventId }),
         body: step.body,
         face: staged ? staged.face : step.face,
         ...(staged ? { stageListener: true, ...(staged.listenerFace ? { listenerFace: staged.listenerFace } : {}) } : step.listenerFace ? { listenerFace: step.listenerFace } : {}),

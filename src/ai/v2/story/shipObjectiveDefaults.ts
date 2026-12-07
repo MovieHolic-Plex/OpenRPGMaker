@@ -155,7 +155,10 @@ export function fillStaleObjectives(project: Project): string[] {
   out.push(...dropVanishedTargetObjectives(project));
   out.push(...dropSideQuestObjectives(project));
   const written: string[] = [];
-  const stepEventName = (ref: string) => Object.values(project.maps).flatMap((m) => (m.events ?? []).filter((e) => e.id === ref || e.name === ref).map((e) => String(e.name ?? e.id))).at(0);
+  const isInternalId = (s: string | undefined): boolean => !s || /^(?:(?:ev|map|sw|var|item)_[a-z0-9_-]+|[a-z][a-z0-9]*(?:[_-][a-z0-9]+)+)$/iu.test(s.trim());
+  const stepEventName = (ref: string) => Object.values(project.maps)
+    .flatMap((m) => (m.events ?? []).filter((e) => e.id === ref || e.name === ref).map((e) => String(e.name ?? "").trim()))
+    .find((n) => !isInternalId(n));
   for (const { event, readers } of staleMilestoneTargets(project)) {
     const k = steps.findIndex((step) => step.event === event.eventId || step.event === event.name);
     const nextStep = k >= 0 ? steps[k + 1] : undefined;
@@ -164,9 +167,10 @@ export function fillStaleObjectives(project: Project): string[] {
     const live = readers.filter((r) => !vanishesWhenRead(project, r.mapId, r.eventId));
     // 청사진 밖 장치(레버)면 같은 맵의 청사진 단계 대상으로 — 길이 열린 뒤 할 일은 그 단계다.
     const sameMapStep = k < 0 ? steps.map((step) => (project.maps[event.mapId]?.events ?? []).find((e) => e.id === step.event || e.name === step.event)).find((e) => !!e && e.id !== event.eventId) : undefined;
-    const liveNamed = live.find((r) => r.name && !r.name.startsWith("ev_"));
-    const target = stepTarget ?? liveNamed?.name ?? (sameMapStep ? String(sameMapStep.name ?? sameMapStep.id) : undefined);
-    if (!target) continue;
+    const liveNamed = live.find((r) => !isInternalId(r.name));
+    const sameMapName = sameMapStep && !isInternalId(sameMapStep.name) ? String(sameMapStep.name) : undefined;
+    const target = stepTarget ?? liveNamed?.name ?? sameMapName;
+    if (!target || isInternalId(target)) continue;
     // 목표가 가리킬 이벤트를 함께 싣는다 — 이름이 같은 다른 이벤트가 있어도 표시는 이 이벤트에 선다(다음 단계 이벤트 · 이 이벤트가 켠 것을 읽는 이벤트 · 같은 맵 단계).
     const builtNext = nextStep?.built && (project.maps[nextStep.built.mapId]?.events ?? []).some((e) => e.id === nextStep.built!.eventId) ? { mapId: nextStep.built.mapId, eventId: nextStep.built.eventId } : undefined;
     const stepEvent = builtNext ?? (nextStep ? Object.values(project.maps).flatMap((m) => (m.events ?? []).filter((e) => e.id === nextStep.event || e.name === nextStep.event).map((e) => ({ mapId: m.id, eventId: e.id }))).at(0) : undefined);
@@ -175,7 +179,8 @@ export function fillStaleObjectives(project: Project): string[] {
     // 다음 청사진 단계면 그 단계의 목표 줄(모델이 쓴 goal, 없으면 종류와 이름: «대성당에서 신부 안셀름에게 말을 걸자»), 청사진 밖 대상이면 «<맵>에서 「X」를 찾아가자».
     // 왜(2026-11-16 확인 빌드 r6 P3): «「강지기 할아버지」를 찾아가자» 처럼 사람 이름뿐이라 어디로 가야 하는지 화면에 없었다.
     const aimPlace = aim && aim.mapId !== event.mapId ? String(project.maps[aim.mapId]?.name ?? "").trim() : "";
-    const text = stepTarget && nextStep ? stepGoalAt(nextStep, aimPlace || undefined) : `${aimPlace ? `${aimPlace}에서 ` : ""}${object(`「${target}」`)} 찾아가자`;
+    const resolvedStep = stepTarget && nextStep ? { ...nextStep, event: isInternalId(nextStep.event) ? stepTarget : nextStep.event } : undefined;
+    const text = resolvedStep ? stepGoalAt(resolvedStep, aimPlace || undefined) : `${aimPlace ? `${aimPlace}에서 ` : ""}${object(`「${target}」`)} 찾아가자`;
     const plan = planObjective(project, { text, eventId: event.eventId, mapId: event.mapId, ...(aim ? { target: aim } : {}) });
     if (!plan.ok) continue;
     for (const { mapId, event: next } of plan.events) {
@@ -236,12 +241,15 @@ function advanceStepObjectives(project: Project): string[] {
     const at = open.at(-1);
     if (!at) continue;
     const place = next.map.id !== cur.map.id ? String(next.map.name ?? "").trim() : "";
-    const sentence = stepGoalAt(steps[k + 1]!, place || undefined);
+    const rawNextStep = steps[k + 1]!;
+    const isInternal = (s: string) => /^(?:(?:ev|map|sw|var|item)_[a-z0-9_-]+|[a-z][a-z0-9]*(?:[_-][a-z0-9]+)+)$/iu.test(s.trim());
+    const readableEvent = next.event.name && !isInternal(next.event.name) ? next.event.name.trim() : rawNextStep.event;
+    const sentence = stepGoalAt({ ...rawNextStep, event: isInternal(rawNextStep.event) ? readableEvent : rawNextStep.event }, place || undefined);
     const message = withWhere(project, cur.map.id, sentence, next.event.id, { x: cur.event.x, y: cur.event.y });
     const commands = [...(at.page.commands ?? [])] as unknown as Obj[];
-    // 자기 지우기 뒤의 명령은 돌지 않는다 — 그 앞에 넣는다.
+    // 자기 지우기·이동·엔딩 뒤의 명령은 돌지 않는다 — 그 앞에 넣는다.
     let insertAt = commands.length;
-    while (insertAt > 0 && commands[insertAt - 1]?.kind === "eraseEvent") insertAt -= 1;
+    while (insertAt > 0 && ["eraseEvent", "transfer", "triggerEnding"].includes(String(commands[insertAt - 1]?.kind ?? ""))) insertAt -= 1;
     commands.splice(insertAt, 0, objectiveCommand(message, { mapId: next.map.id, eventId: next.event.id }) as unknown as Obj);
     at.page.commands = commands as unknown as typeof at.page.commands;
     out.push(`다음 목표: ${cur.event.name ?? cur.event.id} 뒤(이정표 없는 단계) → 「${sentence}」`);

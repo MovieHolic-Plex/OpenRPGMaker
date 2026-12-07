@@ -8,6 +8,8 @@ import { strayStepCopies } from "./blueprint";
 import { offArtEntrances } from "../judge/discoverability";
 import { lateStartObjective, repeatingStartObjectives } from "../judge/objectivePlan";
 import { normalizeGameOverSettings } from "@/project/cinematicSettings";
+import { isUntouchedDefaultOpening } from "@/project/defaults/defaultOpeningSequence";
+import { isPassable } from "@/project/collision";
 import { fieldMenu, storyFieldMenu } from "@/project/fieldMenu";
 import { syncMenuFeatures, syncMenuUiStyle } from "@/project/menuSystem";
 import { FACTORY_HERO_ARMS } from "../genreDefaults";
@@ -23,8 +25,9 @@ import { endsAtMvp, MVP_REACHED_SWITCH } from "../judge/blueprintScale";
 
 /** 출하 기본값을 채운다. 바꾼 항목 설명을 돌려준다(없으면 빈 배열). task 는 실행 지시문(앞선 요청 메모 포함). */
 export function applyShipDefaults(project: Project, _task = project.gameBlueprint?.request ?? "", lookSeed = ""): string[] {
-  const applied = applyLookDefaults(project, "", lookSeed);
+  const applied = applyLookDefaults(project, _task, lookSeed);
   if (offArtEntrances(project).length) applied.push(...moveEntrancesOntoArt(project));
+  applied.push(...promoteBlockedTransfers(project));
   if (repeatingStartObjectives(project).length) applied.push(...moveRepeatingStartObjective(project));
   if (lateStartObjective(project)) applied.push(...pullBackStartObjective(project));
   applied.push(...fillStaleObjectives(project));
@@ -71,7 +74,7 @@ export function applyShipDefaults(project: Project, _task = project.gameBlueprin
   if (emptySparkles(project).length) applied.push(...dropEmptySparkles(project));
   if (strayStepCopies(project).length) applied.push(...dropStrayStepCopies(project));
   if (silentLockedExits(project).length) applied.push(...explainLockedExits(project));
-  applied.push(...(endsAtMvp(project) ? endMvpAtLastStep(project) : attachEndingToLastStep(project)));
+  applied.push(...(endsAtMvp(project, _task) ? endMvpAtLastStep(project) : attachEndingToLastStep(project)));
   // 목표 줄이 있는데 필드 HUD 가 「현재 목표」 줄을 숨기면 켠다(출하 검사 objective-missing — 2026-10-29 vm4 argon 탈출, 목표 글은 다 있었다).
   {
     const hud = project.system.fieldHud as { objective?: boolean } | undefined;
@@ -113,7 +116,30 @@ export function applyLookDefaults(project: Project, story = "", lookSeed = ""): 
   applied.push(...reconcileFieldHud(project));
   // UI 모습 한 벌은 HUD 구성 뒤에 — HUD 의 글꼴·판(껍질)을 그 구성 위에 입힌다. 열쇠는 게임 열쇠(조수 실행의 projectKey), 없으면 제목.
   applied.push(...fillUiLook(project, lookSeed || project.gameBlueprint?.title || project.meta.title || ""));
-  applied.push(...fillDialogueContainer(project));
+  applied.push(...fillDialogueContainer(project, story));
+  // 모델이 인맵 오프닝 컷신을 넣었거나 청사진 없이 맵을 지었는데 공장 출하 중세 왕국 오프닝이 그대로 남아 있으면 꺼서 현대/호러/SF 게임에 왕국 스틸이 새지 않게 한다.
+  const opening = project.system.opening;
+  if (opening?.enabled !== false && (isUntouchedDefaultOpening(opening, project.meta.title) || isUntouchedDefaultOpening(opening, "새 프로젝트"))) {
+    const hasAuthoredIntro = Object.values(project.maps).some((m) =>
+      (m.events ?? []).some((e) => (e.pages ?? []).some((p) => (p.trigger as { kind?: string } | undefined)?.kind === "auto" && (p.commands ?? []).length > 0)),
+    );
+    if (hasAuthoredIntro && !project.gameBlueprint) {
+      project.system.opening = { ...opening, enabled: false, skippable: opening?.skippable ?? true, scenes: [] };
+      applied.push("미교체 기본 왕국 오프닝을 끔(인맵 자동 컷신과 충돌·장르 누출 방지)");
+    }
+  }
+  // 소형·세로형 실내 맵(가로 ≤22 또는 세로 ≤13 이고 26×24 이하)에 cameraZoom 이 비어 있거나 null/0 이면 2배 줌을 채워 검은 레터박스/필러박스를 없앤다.
+  // 중·대형 실내(예: 25×17 강당, 29×21 법정)는 1×(30×16.875칸)로 자연스럽게 프레임한다.
+  const globalZoom = typeof project.system.cameraZoom === "number" && project.system.cameraZoom > 0 ? project.system.cameraZoom : 1;
+  for (const map of Object.values(project.maps)) {
+    if (globalZoom >= 2) break;
+    if (typeof map.cameraZoom === "number" && map.cameraZoom > 0) continue;
+    if ((map.events ?? []).length === 0 && map.id === "map_blank_start") continue;
+    if ((map.width <= 22 || map.height <= 13) && map.width <= 26 && map.height <= 24) {
+      map.cameraZoom = 2;
+      applied.push(`소형 맵 「${map.name || map.id}」(${map.width}×${map.height}) 카메라 배율 cameraZoom=2 자동 맞춤`);
+    }
+  }
   // 제목 그림·엔딩 그림은 함수가 번들 스틸로 대신 깔지 않는다 — 출하 검사(title-image·ending-bg·ending-screen)가 막고 모델이 그림 단계에서 고르거나 만든다.
   return applied;
 }
@@ -467,4 +493,31 @@ function explainLockedExits(project: Project): string[] {
     notes.push(`조건부 출구에 막힘 안내: ${map.name ?? map.id} (${ev.x},${ev.y}) 「${line}」`);
   }
   return notes;
+}
+
+/**
+ * 막힌 칸(!isPassable) 위에 놓인 playerTouch/touch 이동 이벤트는 priority:"below" 면 밟을 수 없어 이동이 막힌다.
+ * 부딪힘 문(priority:"same", overlapForbidden:true)으로 승격해 막힌 외벽 문에서도 정상 진입되게 한다.
+ */
+function promoteBlockedTransfers(project: Project): string[] {
+  const out: string[] = [];
+  for (const map of Object.values(project.maps)) {
+    for (const ev of map.events ?? []) {
+      if (ev.x < 0 || ev.y < 0 || ev.x >= map.width || ev.y >= map.height) continue;
+      if (isPassable(project, map, ev.x, ev.y)) continue;
+      let promoted = false;
+      for (const page of ev.pages ?? []) {
+        const tk = (page.trigger as { kind?: string } | undefined)?.kind;
+        if (tk !== "playerTouch" && tk !== "touch") continue;
+        if (!JSON.stringify(page.commands ?? []).includes('"kind":"transfer"')) continue;
+        if (page.priority !== "same" || page.overlapForbidden !== true) {
+          page.priority = "same";
+          page.overlapForbidden = true;
+          promoted = true;
+        }
+      }
+      if (promoted) out.push(`막힌 칸 출구 「${ev.name || ev.id}」(${map.name || map.id} ${ev.x},${ev.y}) → 부딪혀 열림 보정`);
+    }
+  }
+  return out;
 }

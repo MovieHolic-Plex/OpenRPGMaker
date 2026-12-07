@@ -7,12 +7,15 @@ import { eventNoun, josa } from "./blueprintPathNames";
 
 type StepNames = Pick<GameBlueprintStep, "kind" | "who" | "event" | "place"> & { readonly text?: { readonly goal?: string } };
 
+const INTERNAL_ID_RE = /^(?:(?:ev|map|sw|var|item)_[a-z0-9_-]+|[a-z][a-z0-9]*(?:[_-][a-z0-9]+)+)$/iu;
+
 /** 이 단계가 다음 할 일일 때의 「현재 목표」 줄(마침표 없음). 모델이 쓴 goal 이 먼저, 없으면 단계 종류와 이름으로 짓는다. */
 export function stepGoal(step: StepNames): string {
   const own = step.text?.goal?.trim().replace(/[.。!]+$/u, "");
-  if (own) return own;
+  if (own && !INTERNAL_ID_RE.test(own)) return own;
   const who = step.who?.trim();
-  const name = eventNoun(step.event);
+  const rawName = eventNoun(step.event);
+  const name = INTERNAL_ID_RE.test(rawName) ? (who || step.place?.trim() || "다음 목표") : rawName;
   if (step.kind === "battle") { const foe = who || name; return `${foe}${josa(foe, "을", "를")} 쓰러뜨리자`; }
   if (step.kind === "puzzle") return `${name}의 번호를 맞히자`;
   if (step.kind === "choice" && who) return `${who}${josa(who, "과", "와")} 이야기하고 마음을 정하자`;
