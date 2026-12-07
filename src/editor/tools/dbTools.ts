@@ -2324,6 +2324,17 @@ const upsertActor: ToolDefinition = {
       throw new ToolError(`공유 캐릭터 외형을 찾을 수 없습니다: ${actorPatch.appearanceId}`, { code: "appearance-not-found" });
     }
     const record = normalizeActorRecord(merged as Parameters<typeof normalizeActorRecord>[0]);
+    // 공유 외형(appearanceId)에 업로드된 전용 흉상·얼굴이 연결됐는데 예전 누락·미번들 faceResourceId(generated-faceset-missing-*, shared-modern-*)가 남아 있으면 교체·정리해 404 콘솔 오류를 막는다(rom3-08·rom3-22).
+    if (record.appearanceId && !("faceResourceId" in actorPatch)) {
+      const linkedApp = draft.database.characterAppearances?.find((a) => a.id === record.appearanceId);
+      const customPortraitId = linkedApp?.face?.resourceId ?? linkedApp?.bust?.resourceId;
+      const staleFace = typeof record.faceResourceId === "string"
+        && (/^generated-faceset-missing-/u.test(record.faceResourceId) || /^shared-modern-/u.test(record.faceResourceId));
+      if (staleFace) {
+        if (customPortraitId && draft.assets?.uploaded?.[customPortraitId]) record.faceResourceId = customPortraitId;
+        else delete record.faceResourceId;
+      }
+    }
     reconcileActorFace(record, actorPatch, warnings);
     reconcileActorBattler(record, actorPatch, warnings);
     validateActorTechPoints(args.actor);

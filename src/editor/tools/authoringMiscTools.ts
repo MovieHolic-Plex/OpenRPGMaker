@@ -479,10 +479,15 @@ const manageFlagSlot: ToolDefinition = {
     const id = requiredString(args.id, "id");
     const records = kind === "switch" ? draft.switches : draft.variables;
     if (action === "add") {
-      if (records.some((record) => record.id === id)) {
-        throw new ToolError(`이미 존재하는 ${kind} id입니다: ${id} (유효한 기존 id: ${validValues(records.map((record) => record.id))})`, { code: "flag-slot-exists" });
-      }
       const name = requiredString(args.name, "name");
+      const existing = records.find((record) => record.id === id);
+      if (existing) {
+        // 이미 자동 생성·등록된 슬롯에 add 를 다시 부르면 오류로 Todo 를 막지 않고 멱등하게 이름·초기값을 갱신한다(rom3-03).
+        if (name) existing.name = name;
+        if (kind === "switch" && typeof args.switchValue === "boolean") draft.session.switches[id] = args.switchValue;
+        if (kind === "variable" && typeof args.variableValue === "number") draft.session.variables[id] = args.variableValue;
+        return { summary: `${kind} 슬롯 ${id} 이미 존재하여 이름·초기값 갱신`, data: { action, kind, id, name: existing.name, updated: true } };
+      }
       records.push({ id, name });
       if (kind === "switch") draft.session.switches[id] = typeof args.switchValue === "boolean" ? args.switchValue : false;
       else draft.session.variables[id] = typeof args.variableValue === "number" ? args.variableValue : 0;

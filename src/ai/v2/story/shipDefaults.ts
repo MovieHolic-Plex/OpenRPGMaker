@@ -395,7 +395,10 @@ function fillEndingClosure(project: Project): string[] {
     if (needLines) for (const line of endingClosing(blueprint)) add(sentence(line));
     if ((needLines || needPerson) && heroName) add(`${topic(heroName)} ${place ? `${place}에서 시작한 ` : ""}이 여정을 끝까지 걸어냈다.`);
     const feeling = blueprint.ending.feeling.trim();
-    if (feeling && !enough()) add(sentence(feeling));
+    // 청사진 feeling 칸에 «해방 또는 여운» 같은 짧은 설계 키워드/메타 메모가 들어 있으면 플레이어 엔딩 대사로 그대로 찍지 않는다(rom3-11).
+    const looksLikeMetaToken = /(?:또는|분기|엔딩|루트|선택지)/u.test(feeling)
+      || (feeling.length < 14 && !/(?:다|요|네|지|군|구나|을까|었다|았다|였다)[.!?]?$/u.test(feeling));
+    if (feeling && !looksLikeMetaToken && !enough()) add(sentence(feeling));
     if (!enough() && heroName) add(`${heroName}의 이야기는 여기서 한 매듭을 짓는다.`);
     (ending as unknown as Obj).epilogue = beats;
     const added = said().length - before;

@@ -807,6 +807,31 @@
   width: max-content;
 }
 
+.dialogue-overlay.balloon-active .dialogue-box.dialogue-balloon.has-balloon-face {
+  max-width: calc(168px + 44px + 42px);
+}
+
+.dialogue-overlay.balloon-active .dialogue-box.dialogue-balloon .dialogue-content {
+  align-items: center;
+  gap: 6px;
+}
+
+.dialogue-overlay.balloon-active .dialogue-box.dialogue-balloon .dialogue-balloon-face {
+  border-radius: 5px;
+  flex: 0 0 34px;
+  height: 34px;
+  overflow: hidden;
+  width: 34px;
+}
+
+.dialogue-overlay.balloon-active .dialogue-box.dialogue-balloon .dialogue-balloon-face img,
+.dialogue-overlay.balloon-active .dialogue-box.dialogue-balloon .dialogue-balloon-face canvas {
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  width: 100%;
+}
+
 .dialogue-overlay.balloon-active[data-dialogue-style="dual-fullbody-veil"] .dialogue-box.dialogue-balloon {
   background: rgba(14, 12, 22, 0.92);
   border: 1px solid rgba(243, 210, 140, 0.42);

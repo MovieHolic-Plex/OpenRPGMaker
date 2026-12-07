@@ -174,8 +174,8 @@ export function applyDraftCast(project: Project, request = ""): string[] {
     out.push(`주인공 이름 → ${heroActor.name}`);
   }
 
-  // 직업·기술 — 주인공의 직업이 기본 프리셋이면 이 게임의 직업을 지어 입힌다.
-  const skillTemplate = templateSkill(project);
+  // 직업·기술 — 전투가 있는 게임에서만 공격 기술(«…의 일격»)을 생성한다(비전투 연애·이야기 게임에 전투 스킬 오염 방지, rom3-09).
+  const skillTemplate = fights ? templateSkill(project) : undefined;
   const heroClass = heroActor ? project.database.classes.find((c) => c.id === heroActor.classId) : undefined;
   const classTemplate = heroClass ?? project.database.classes[0] ?? factory().database.classes[0];
   const people = [hero, ...companions];
@@ -234,11 +234,12 @@ export function applyDraftCast(project: Project, request = ""): string[] {
   if (boss) profile(BOSS_PROFILE_KEY, boss, `${hero.name} 앞을 막아서는 자.`);
   project.characters = characters;
 
-  // 이 게임 물건 — 프리셋이 아닌 아이템이 셋이 될 때까지 청사진 물건(없으면 세계 이름을 붙인 약초·부적·지도)을 더한다.
+  // 이 게임 물건 — 청사진에 적힌 물건을 채우고, 전투·모험 게임일 때만 기본 약초·부적·지도 조각 폴백을 보탠다(연애·일상 게임에 «막차 약초» 오염 방지, rom3-09).
   const itemTemplate = templateItem(project);
   if (itemTemplate) {
     const short = (blueprint?.world?.name ?? title).trim().split(" ")[0]?.slice(0, 8) || "여행";
-    const names = [...(blueprint?.items ?? []), ...(blueprint?.steps ?? []).map((s) => s.text?.item ?? "").filter(Boolean), `${short} 약초`, `${short} 부적`, `${short} 지도 조각`];
+    const fallbacks = fights ? [`${short} 약초`, `${short} 부적`, `${short} 지도 조각`] : [];
+    const names = [...(blueprint?.items ?? []), ...(blueprint?.steps ?? []).map((s) => s.text?.item ?? "").filter(Boolean), ...fallbacks];
     const have = new Set(project.database.items.map((it) => it.name));
     let game = countGameDatabaseRecords("items", project.database.items);
     let k = 0;
