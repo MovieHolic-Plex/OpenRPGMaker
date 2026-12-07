@@ -36,6 +36,13 @@ type FakeCanvas = {
 function installMockDocument(created: FakeCanvas[]): () => void {
   const prevDoc = (globalThis as { document?: unknown }).document;
   const prevCanvasCtor = (globalThis as { HTMLCanvasElement?: unknown }).HTMLCanvasElement;
+  const prevImageCtor = (globalThis as { HTMLImageElement?: unknown }).HTMLImageElement;
+  class MockImage {
+    width = 0;
+    height = 0;
+    naturalWidth = 0;
+    naturalHeight = 0;
+  }
   class MockCanvas implements FakeCanvas {
     width = 0;
     height = 0;
@@ -62,6 +69,7 @@ function installMockDocument(created: FakeCanvas[]): () => void {
     }
   }
   (globalThis as { HTMLCanvasElement?: unknown }).HTMLCanvasElement = MockCanvas;
+  (globalThis as { HTMLImageElement?: unknown }).HTMLImageElement = MockImage;
   (globalThis as { document?: unknown }).document = {
     createElement(tag: string) {
       if (tag !== "canvas") throw new Error(`unexpected tag ${tag}`);
@@ -76,6 +84,8 @@ function installMockDocument(created: FakeCanvas[]): () => void {
     else (globalThis as { document?: unknown }).document = prevDoc;
     if (prevCanvasCtor === undefined) delete (globalThis as { HTMLCanvasElement?: unknown }).HTMLCanvasElement;
     else (globalThis as { HTMLCanvasElement?: unknown }).HTMLCanvasElement = prevCanvasCtor;
+    if (prevImageCtor === undefined) delete (globalThis as { HTMLImageElement?: unknown }).HTMLImageElement;
+    else (globalThis as { HTMLImageElement?: unknown }).HTMLImageElement = prevImageCtor;
   };
 }
 
@@ -174,7 +184,7 @@ describe("paged chipset texture loader hardening", () => {
     const mask = art!.tileMask(12345);
     expect(getSpy).toHaveBeenCalledWith("tile_12345");
     expect(mask).toBeInstanceOf(Uint8Array);
-    expect(mask!.length).toBe(256);
+    expect(mask!.length).toBe(16); // SUN_ART_RESOLUTION (4) x 4
     expect(mask![0]).toBe(1);
   });
 

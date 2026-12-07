@@ -476,6 +476,13 @@ function fullSheetImage(scene: Phaser.Scene, textureKey: string): BakeSource | n
 
 function sceneSourceImage(scene: Phaser.Scene, textureKey: string): BakeSource | null {
   if (!scene.textures.exists(textureKey)) return null;
-  const source = scene.textures.get(textureKey).getSourceImage();
-  return isTransparentColorKeySourceImage(source) ? source : null;
+  const texture = scene.textures.get(textureKey) as unknown as {
+    source?: readonly unknown[];
+    getSourceImage: () => unknown;
+  };
+  // 다중 띠(source.length > 1) 텍스처의 getSourceImage() 는 0번 띠만 돌려주므로 전체 시트로 쓰지 않는다
+  // (호출부가 rawChipsetTextureKey 의 rememberedChipsetImage 전체 원본으로 내려가도록 null 반환).
+  if (Array.isArray(texture.source) && texture.source.length > 1) return null;
+  const source = texture.getSourceImage();
+  return source && typeof source === "object" && isTransparentColorKeySourceImage(source) ? source : null;
 }
