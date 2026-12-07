@@ -103,7 +103,14 @@ export function fillFieldHud(project: Project): string[] {
 export function reconcileFieldHud(project: Project): string[] {
   if (project.system.fieldHud === undefined || hudIsStoryTemplate(project)) return fillFieldHud(project);
   const hud = asPresetHud(project.system.fieldHud);
-  if (hud.widgets !== undefined) return [];
+  if (hud.widgets !== undefined) {
+    // vitals=false 인데 기본 체력 하트(id="health", source="hp")가 남아 연애·이야기 HUD에 누출된 경우 정리한다(rom3-09).
+    if (hud.vitals === false && hud.widgets.some((w) => w.id === "health" && w.source === "hp")) {
+      project.system.fieldHud = { ...hud, widgets: hud.widgets.filter((w) => !(w.id === "health" && w.source === "hp")) };
+      return ["필드 HUD vitals=false 설정에 맞춰 기본 체력 하트(health) 위젯을 제거했다"];
+    }
+    return [];
+  }
   // adventure 는 실시간 액션 전투의 HUD 다(체력·마력 막대 + 도구 5칸 + 스태미나 — 화면 왼쪽 위 3분의 1). 턴제 게임에 고른 것은 이름으로 고른 것이라
   // 함수가 고르는 값으로 바꾼다. 몸 게이지를 끄기로 한 것은 지킨다.
   if (hud.theme === "adventure" && project.system.actionCombat?.enabled !== true) {

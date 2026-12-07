@@ -335,9 +335,19 @@ export function playCinematicSequence(options: {
       beginLoading();
       for (const item of media) play(item);
     };
-    const addMedia = (item: HTMLMediaElement, resourceId: string): void => {
+    const addMedia = (item: HTMLMediaElement, resourceId: string, optional = false): void => {
       const url = resolveAssetResourceUrl(resourceId, { project });
       media.push(item);
+      if (optional) {
+        if (!url) { item.remove(); return; }
+        item.volume = getPlayerPreferences().se;
+        void assets.prepareAudio(url).then(prepared => {
+          if (!alive || !mediaActive || signal.aborted) return;
+          item.src = prepared;
+          void item.play().catch(() => {});
+        }, () => { item.remove(); });
+        return;
+      }
       item.addEventListener("error", () => fail("error"), { signal: lifetime.signal });
       if (!url) { fail("error"); return; }
       item.volume = getPlayerPreferences().se;
@@ -465,15 +475,15 @@ export function playCinematicSequence(options: {
           });
           const delay = scene.presentation ? 0 : direction?.narrationDelayMs ?? 0;
           if (delay > 0) { narration.hidden = true; narrationTimer = setTimeout(() => { if (alive) narration.hidden = false; }, delay); }
-          if (direction?.soundResourceId) { const audio = el('audio', {}); root.append(audio); addMedia(audio, direction.soundResourceId); }
+          if (direction?.soundResourceId) { const audio = el('audio', {}); root.append(audio); addMedia(audio, direction.soundResourceId, true); }
           for (const cue of direction?.sounds ?? []) soundTimers.push(setTimeout(() => {
             if (!alive || !mediaActive) return;
-            const audio = el('audio', {}); root.append(audio); addMedia(audio, cue.resourceId);
+            const audio = el('audio', {}); root.append(audio); addMedia(audio, cue.resourceId, true);
             if (cue.volume !== undefined) audio.volume = Math.min(1, getPlayerPreferences().se * cue.volume);
           }, cue.atMs));
         }
         if (scene.narrationAudioResourceId && mediaActive) {
-          const audio = el('audio', {}); root.append(audio); addMedia(audio, scene.narrationAudioResourceId);
+          const audio = el('audio', {}); root.append(audio); addMedia(audio, scene.narrationAudioResourceId, true);
         }
         if (scene.kind !== 'animatic' && scene.durationMs > 0) advanceTimer = setTimeout(next, scene.durationMs);
       };

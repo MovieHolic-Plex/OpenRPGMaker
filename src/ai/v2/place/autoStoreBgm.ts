@@ -407,10 +407,10 @@ export async function assignStoreBgmToNewMaps(
     }
   }
 
-  // 시작 맵에 장르 맞춤 스토어 BGM이 배정됐는데 타이틀·오프닝이 공장 기본 중세곡(cc0-bgm-rtp-ttl-001)のまま이면 자동 동기화한다.
+  // 시작 맵에 장르 맞춤 스토어 BGM이 배정됐는데 타이틀·오프닝이 공장 기본 중세곡(cc0-bgm-rtp-ttl-001 / cc0-bgm-rtp-flt-022) 그대로면 자동 동기화한다.
   if (assigned.length > 0) {
     const leadTrack = assigned.find((a) => a.mapId === project.startMapId) ?? assigned[0]!;
-    const isFactoryTitleBgm = (id: string | undefined): boolean => !id || id === "cc0-bgm-rtp-ttl-001";
+    const isFactoryTitleBgm = (id: string | undefined): boolean => !id || id === "cc0-bgm-rtp-ttl-001" || id === "cc0-bgm-rtp-flt-022";
     if (project.system.titleScreen && isFactoryTitleBgm(project.system.titleScreen.musicResourceId)) {
       project.system.titleScreen.musicResourceId = leadTrack.resourceId;
     }

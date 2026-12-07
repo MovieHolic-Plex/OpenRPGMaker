@@ -128,15 +128,15 @@ export function applyLookDefaults(project: Project, story = "", lookSeed = ""): 
       applied.push("미교체 기본 왕국 오프닝을 끔(인맵 자동 컷신과 충돌·장르 누출 방지)");
     }
   }
-  // 타이틀·오프닝 BGM이 공장 기본 중세곡(cc0-bgm-rtp-ttl-001) 그대로면 시작 맵의 맞춤 BGM으로 동기화한다.
+  // 타이틀·오프닝 BGM이 공장 기본 중세곡(cc0-bgm-rtp-ttl-001 / cc0-bgm-rtp-flt-022) 그대로면 시작 맵의 맞춤 BGM으로 동기화한다.
   {
     const startMapBgm = project.maps[project.startMapId]?.bgm;
-    const fallbackMapBgm = Object.values(project.maps).map((m) => m.bgm).find((b) => b?.mode === "custom" && !!b.resourceId && b.resourceId !== "cc0-bgm-rtp-ttl-001");
-    const chosenId = (startMapBgm?.mode === "custom" && startMapBgm.resourceId && startMapBgm.resourceId !== "cc0-bgm-rtp-ttl-001")
+    const fallbackMapBgm = Object.values(project.maps).map((m) => m.bgm).find((b) => b?.mode === "custom" && !!b.resourceId && b.resourceId !== "cc0-bgm-rtp-ttl-001" && b.resourceId !== "cc0-bgm-rtp-flt-022");
+    const chosenId = (startMapBgm?.mode === "custom" && startMapBgm.resourceId && startMapBgm.resourceId !== "cc0-bgm-rtp-ttl-001" && startMapBgm.resourceId !== "cc0-bgm-rtp-flt-022")
       ? startMapBgm.resourceId
       : fallbackMapBgm?.resourceId;
     if (chosenId) {
-      const isFactory = (id: string | undefined): boolean => !id || id === "cc0-bgm-rtp-ttl-001";
+      const isFactory = (id: string | undefined): boolean => !id || id === "cc0-bgm-rtp-ttl-001" || id === "cc0-bgm-rtp-flt-022";
       if (project.system.titleScreen && isFactory(project.system.titleScreen.musicResourceId)) {
         project.system.titleScreen.musicResourceId = chosenId;
         applied.push(`타이틀 BGM → 시작 맵 맞춤 곡(${chosenId})으로 동기화`);
@@ -219,7 +219,8 @@ function placeOnLastStep(project: Project, call: Obj, label: string): string[] {
   if (!steps.length) return [];
   const last = steps.at(-1)!;
   const place = Object.values(project.maps).find((m) => m.id === last.place || m.name === last.place);
-  const maps = place ? [place, ...Object.values(project.maps).filter((m) => m !== place)] : Object.values(project.maps);
+  // 마지막 단계가 가리키는 장소 맵이 실제로 있으면 그 맵 안에서만 찾는다 — 맵 1의 같은 이름 NPC에 엔딩을 덮어씌우는 사고 방지(rom3-11).
+  const maps = place ? [place] : Object.values(project.maps);
   let hit: { map: (typeof maps)[number]; event: NonNullable<(typeof maps)[number]["events"]>[number] } | undefined;
   for (const map of maps) {
     const event = (map.events ?? []).find((e) => e.id === last.event || e.name === last.event);
@@ -442,13 +443,20 @@ function dropEmptySparkles(project: Project): string[] {
   return notes;
 }
 
-/** 다른 맵에 남은 단계 이벤트 사본(싸움·엔딩)을 지운다 — 청사진 장소의 정본만 남긴다(strayStepCopies). */
+/** 다른 맵에 남은 단계 이벤트 사본(싸움·엔딩)을 지운다 — 청사진 장소의 정본만 남긴다(strayStepCopies).
+ * 단, 여러 맵에 같은 이름 인물(예: 맵 1과 맵 2 모두에 등장하는 연애 공략 캐릭터)이 각 청사진 단계로 명시된 경우는 절대 지우지 않는다(rom3-11). */
 function dropStrayStepCopies(project: Project): string[] {
   const notes: string[] = [];
+  const steps = project.gameBlueprint?.steps ?? [];
   for (const hit of strayStepCopies(project)) {
     const map = project.maps[hit.mapId];
     if (!map) continue;
     const ev = map.events.find((e) => e.id === hit.eventId);
+    const targetedHere = steps.some((st) =>
+      (st.place === map.id || (!!map.name?.trim() && st.place.trim() === map.name.trim()))
+      && (st.event === ev?.id || (!!ev?.name?.trim() && st.event.trim() === ev.name.trim())),
+    );
+    if (targetedHere) continue;
     map.events = map.events.filter((e) => e.id !== hit.eventId);
     notes.push(`단계 사본 지움: ${map.name ?? map.id} 「${ev?.name ?? hit.eventId}」(${hit.x},${hit.y}) — 정본은 ${project.maps[hit.canonicalMapId]?.name ?? hit.canonicalMapId}`);
   }
