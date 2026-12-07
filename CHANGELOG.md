@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.538.1 — 2026-12-07
+
+### 주요 변경
+
+- **ai,player** — harden v2 game generation, dialogue balloons, openings, zoom & icons from 10-round adversarial QA/VQA (#5774) (`023d042`)
+
+### 수정
+
+- **ai,player** — harden v2 game generation, dialogue balloons, openings, zoom & icons from 10-round adversarial QA/VQA (#5774) (`023d042`)
+
 ## 0.538.0 — 2026-12-07
 
 ### 주요 변경
