@@ -53,6 +53,24 @@ function cloneCachedCanvas(cached: HTMLCanvasElement): HTMLCanvasElement | null 
   return copy;
 }
 
+/** 이미 그려진 띠 캔버스(≤2048px)에 색상키 투명을 직접 적용한다(대형 시트 중간 전체 캔버스 할당 방지). */
+export function applyTransparentColorKeyToCanvas(
+  sourceKey: string | Pick<TilesetDef, "image" | "transparentColor">,
+  canvas: HTMLCanvasElement,
+): boolean {
+  const context = canvas.getContext("2d", { willReadFrequently: true });
+  if (!context || canvas.width <= 0 || canvas.height <= 0) return false;
+  const keys = typeof sourceKey === "string" ? transparentColorKeysForChipset(sourceKey) : resolveTransparentColorKeys(sourceKey);
+  const imageData = context.getImageData(0, 0, canvas.width, canvas.height);
+  if (keys) {
+    applyTransparentColorKeys(imageData.data, keys);
+  } else {
+    applyTransparentColorKey(imageData.data);
+  }
+  context.putImageData(imageData, 0, 0);
+  return true;
+}
+
 export function createTransparentColorKeyCanvas(
   sourceKey: string | Pick<TilesetDef, "image" | "transparentColor">,
   source: HTMLImageElement | HTMLCanvasElement | ImageBitmap

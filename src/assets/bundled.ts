@@ -61,7 +61,15 @@ import worldmapSelectedSheet from "./worldmapSelectedSheet.json" with { type: "j
 import atlasBiomeInterior from "./atlasBiomeInteriorSheet.json" with { type: "json" };
 import { BEODEUL_OBJECT_IMAGE_ASSETS, beodeulPlaceableObjectForTexture } from "./beodeulPlaceableObjects";
 import { withInlineAsset } from "@/assets/inlineAssetStore";
-import { applyRememberedChipsetBands, frameOriginForTexture, markChipsetTextureKey } from "@/assets/chipsetTextureBands";
+import {
+  applyRememberedChipsetBands,
+  frameOriginForTexture,
+  installLazyTileFrames,
+  LAZY_TILE_FRAME_THRESHOLD,
+  markChipsetTextureKey,
+  rememberedChipsetImage,
+  sliceChipsetBandSources,
+} from "@/assets/chipsetTextureBands";
 import { loadUploadedTilesets, registerUploadedTilesets } from "./uploadedTilesets";
 import type Phaser from "phaser";
 import { BUILTIN_SPRITE_SLICING, RESOURCE_SLICING } from "@/assets/resourceSlicing";
@@ -73,6 +81,7 @@ import {
   decodeCharsetFrameIndex,
 } from "@/assets/easyrpgRtp";
 import {
+  applyTransparentColorKeyToCanvas,
   chipsetLoadTextureKey,
   createTransparentColorKeyCanvas,
   isColorKeyedChipsetTextureKey,
@@ -825,9 +834,24 @@ function registerTransparentChipsetTexture(scene: Phaser.Scene, asset: BundledIm
     console.error(`[assets] ${rawKey} 가 로드되지 않았습니다. EasyRPG ChipSet 파일을 확인하세요.`);
     return;
   }
-  const source = scene.textures.get(rawKey).getSourceImage();
+  const full = rememberedChipsetImage(rawKey);
+  const source = (full && isTransparentColorKeySourceImage(full)) ? full : scene.textures.get(rawKey).getSourceImage();
   if (!isTransparentColorKeySourceImage(source)) {
     console.error(`[assets] ${rawKey} 원본 이미지를 캔버스로 변환할 수 없습니다.`);
+    return;
+  }
+  const tileSize = bundledChipsetTileSize(asset.textureKey);
+  const sliced = sliceChipsetBandSources(source, tileSize);
+  if (sliced && sliced.canvases.length > 1) {
+    for (const band of sliced.canvases) {
+      applyTransparentColorKeyToCanvas(asset.textureKey, band);
+    }
+    const texture = scene.textures.create(asset.textureKey, sliced.canvases);
+    if (!texture) {
+      console.error(`[assets] ${asset.textureKey} 분할 텍스처 등록에 실패했습니다.`);
+      return;
+    }
+    (texture as { __oprnBandCols?: number }).__oprnBandCols = sliced.columns;
     return;
   }
   const canvas = createTransparentColorKeyCanvas(asset.textureKey, source);
@@ -1923,44 +1947,6 @@ function isExtraBundledLoadKey(fileKey: string): boolean {
         rawChipsetTextureKey(asset.textureKey) === fileKey
     ) || FARMING_CROP_SPRITE_ASSETS.some((asset) => asset.id === fileKey)
   );
-}
-
-/**
- * 이보다 칸이 많은 칩셋은 프레임을 처음 쓸 때 만든다. 버들항(23,936칸)은 칸마다 프레임 5개(통짜+사분면)를 미리 만들어
- * 새 게임마다 12만 개를 등록했다(0.7~1.4초, 2026-10-29 pacing-boot). 맵 하나는 그중 수백 칸만 쓴다.
- */
-const LAZY_TILE_FRAME_THRESHOLD = 4096;
-const LAZY_TILE_FRAME_NAME = /^tile_(\d+)(?:_(nw|ne|sw|se))?$/u;
-type LazyTileTexture = Phaser.Textures.Texture & { __oprnLazyTiles?: number };
-
-/** `tile_n`·`tile_n_nw|ne|sw|se` 를 get/has 가 처음 물을 때 그 칸의 프레임 다섯을 만든다(Phaser 의 setFrame·getFrame·애니메이션 모두 이 둘을 지난다). */
-function installLazyTileFrames(tex: Phaser.Textures.Texture, frameCount: number, tileSize: number, tilesPerRow: number): void {
-  const lazy = tex as LazyTileTexture;
-  if (lazy.__oprnLazyTiles !== undefined) { lazy.__oprnLazyTiles = Math.max(lazy.__oprnLazyTiles, frameCount); return; }
-  lazy.__oprnLazyTiles = frameCount;
-  const half = tileSize / 2;
-  const frames = tex.frames as Record<string, Phaser.Textures.Frame | undefined>;
-  // Texture.add 가 안에서 has 를 부른다 — 만드는 동안 다시 들어오지 않게 막는다.
-  let adding = false;
-  const ensure = (name: unknown): void => {
-    if (adding || typeof name !== "string" || frames[name]) return;
-    const match = LAZY_TILE_FRAME_NAME.exec(name);
-    if (!match) return;
-    const index = Number(match[1]);
-    if (index >= (lazy.__oprnLazyTiles ?? 0)) return;
-    const origin = frameOriginForTexture(tex, index, tilesPerRow, tileSize);
-    adding = true;
-    try {
-      if (!frames[`tile_${index}`]) tex.add(`tile_${index}`, origin.sourceIndex, origin.x, origin.y, tileSize, tileSize);
-      for (const [quarter, dx, dy] of [["nw", 0, 0], ["ne", half, 0], ["sw", 0, half], ["se", half, half]] as const) {
-        if (!frames[`tile_${index}_${quarter}`]) tex.add(`tile_${index}_${quarter}`, origin.sourceIndex, origin.x + dx, origin.y + dy, half, half);
-      }
-    } finally { adding = false; }
-  };
-  const get = tex.get.bind(tex);
-  const has = tex.has.bind(tex);
-  tex.get = ((name?: string | number) => { ensure(name); return get(name); }) as typeof tex.get;
-  tex.has = ((name: string) => { ensure(name); return has(name); }) as typeof tex.has;
 }
 
 function registerTileFrames(
