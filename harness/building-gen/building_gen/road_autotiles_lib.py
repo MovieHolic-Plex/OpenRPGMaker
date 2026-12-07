@@ -258,52 +258,84 @@ ROAD_AUTOTILE_SPECS: list[dict[str, Any]] = [
 
 
 # ---------------------------------------------------------------------------
-# Outer Ground Textures (all strictly fable-city.json locked)
+# Calm Low-Contrast Outer Ground Textures (all strictly fable-city.json locked)
+# Figure-ground rule: outer ground stays calm (88-92% solid base, <=1 palette step
+# organic micro-clusters, zero noisy salt-and-pepper waffle static).
 # ---------------------------------------------------------------------------
 
+def _outer_shadow_color(kind: str) -> tuple[int, int, int, int]:
+    """Soft 1-step ground-tinted ambient occlusion shadow used around road perimeters."""
+    return {
+        "grass_lawn": rc("lawn", 2),
+        "weathered_earth": rc("lawn", 1),
+        "overgrown_earth": rc("foliage", 1),
+        "dark_overgrown": rc("foliage", 0),
+        "badlands_dust": rc("earth", 2),
+        "snow_ground": rc("coolwhite", 3),
+        "wet_concrete": rc("tarmac", 0),
+        "forest_moss": rc("foliage", 1),
+        "jade_turf": rc("midori", 2),
+        "desert_sand": rc("straw", 3),
+        "tech_deck": rc("tarmac", 0),
+        "marsh_grass": rc("midori", 1),
+        "volcanic_ash": rc("kuro", 0),
+    }.get(kind, rc("lawn", 2))
+
+
 def _make_outer_tex(kind: str) -> np.ndarray:
+    """Build a calm, low-frequency 16x16 outer ground tile (luma std <= 8, grad <= 7)."""
     arr = np.zeros((T, T, 4), dtype=np.uint8)
-    for y in range(T):
-        for x in range(T):
-            h = _h2(x, y, 31)
-            if kind == "grass_lawn":
-                arr[y, x] = rc("lawn", 2) if h < 34 else (rc("lawn", 4) if h > 220 else rc("lawn", 3))
-            elif kind == "weathered_earth":
-                arr[y, x] = rc("moss", 1) if h < 32 else (rc("moss", 3) if h > 224 else rc("moss", 2))
-            elif kind == "overgrown_earth":
-                arr[y, x] = rc("foliage", 1) if h < 38 else (rc("foliage", 3) if h > 222 else rc("foliage", 2))
-            elif kind == "dark_overgrown":
-                arr[y, x] = rc("foliage", 0) if h < 36 else (rc("foliage", 2) if h > 224 else rc("foliage", 1))
-            elif kind == "badlands_dust":
-                arr[y, x] = rc("aka", 3) if h < 34 else (rc("cedar", 4) if h > 218 else rc("earth", 3))
-            elif kind == "snow_ground":
-                arr[y, x] = rc("coolwhite", 4) if h < 28 else (rc("white", 6) if h > 212 else rc("coolwhite", 5))
-            elif kind == "wet_concrete":
-                arr[y, x] = rc("kuro", 1) if h < 30 else (rc("kuro", 3) if h > 228 else rc("kuro", 2))
-            elif kind == "forest_moss":
-                arr[y, x] = rc("midori", 1) if h < 34 else (rc("midori", 3) if h > 224 else rc("midori", 2))
-            elif kind == "jade_turf":
-                arr[y, x] = rc("midori", 2) if h < 36 else (rc("midori", 4) if h > 220 else rc("midori", 3))
-            elif kind == "desert_sand":
-                wave = int(round(1.1 * math.sin(2.0 * math.pi * x / 16.0)))
+
+    if kind == "desert_sand":
+        # Gentle sun-warmed desert sand with whisper-soft dune ripples (1-step delta)
+        arr[:, :] = rc("straw", 4)
+        for y in range(T):
+            for x in range(T):
+                wave = int(round(1.0 * math.sin(2.0 * math.pi * x / 16.0)))
                 band = (y + wave) % 8
-                if band == 0 and h < 165:
-                    arr[y, x] = rc("straw", 3)
-                elif band == 1 and h > 95:
-                    arr[y, x] = rc("straw", 5)
-                else:
-                    arr[y, x] = rc("straw", 4)
-            elif kind == "tech_deck":
-                if x % 8 == 0 or y % 8 == 0:
-                    arr[y, x] = rc("kuro", 0)
-                else:
-                    arr[y, x] = rc("kuro", 1) if h < 32 else rc("kuro", 2)
-            elif kind == "marsh_grass":
-                arr[y, x] = rc("midori", 1) if h < 36 else (rc("midori", 3) if h > 224 else rc("midori", 2))
-            elif kind == "volcanic_ash":
-                arr[y, x] = rc("kuro", 0) if h < 42 else (rc("kuro", 2) if h > 228 else rc("kuro", 1))
-            else:
-                arr[y, x] = rc("lawn", 3)
+                h = _h2(x, y, 31)
+                if band == 0 and h < 110:
+                    arr[y, x] = rc("cream", 3)
+                elif band == 4 and h < 70:
+                    arr[y, x] = rc("earth", 5)
+        return arr
+
+    if kind == "tech_deck":
+        # Matte dark-slate utility deck with quiet 1-step hairline seams
+        arr[:, :] = rc("tarmac", 1)
+        for y in range(T):
+            for x in range(T):
+                if (x == 0 or y == 0) and (x + y) % 2 == 0:
+                    arr[y, x] = rc("tarmac", 0)
+                elif _h2(x, y, 37) > 238:
+                    arr[y, x] = rc("tarmac", 2)
+        return arr
+
+    # Calm base + sparse 2px horizontal organic micro-tufts (only +/-1 adjacent step!)
+    pal_map: dict[str, tuple[tuple[int, int, int, int], tuple[int, int, int, int], tuple[int, int, int, int]]] = {
+        "grass_lawn":      (rc("lawn", 3),      rc("lawn", 2),      rc("lawn", 4)),
+        "weathered_earth": (rc("moss", 2),      rc("lawn", 1),      rc("earth", 1)),
+        "overgrown_earth": (rc("foliage", 2),   rc("foliage", 1),   rc("moss", 1)),
+        "dark_overgrown":  (rc("foliage", 1),   rc("foliage", 0),   rc("midori", 1)),
+        "badlands_dust":   (rc("earth", 3),     rc("earth", 2),     rc("earth", 4)),
+        "snow_ground":     (rc("coolwhite", 4), rc("coolwhite", 3), rc("coolwhite", 5)),
+        "wet_concrete":    (rc("tarmac", 1),    rc("tarmac", 0),    rc("tarmac", 2)),
+        "forest_moss":     (rc("foliage", 2),   rc("foliage", 1),   rc("midori", 2)),
+        "jade_turf":       (rc("midori", 3),    rc("midori", 2),    rc("lawn", 2)),
+        "marsh_grass":     (rc("midori", 2),    rc("midori", 1),    rc("foliage", 2)),
+        "volcanic_ash":    (rc("kuro", 1),      rc("kuro", 0),      rc("tarmac", 0)),
+    }
+    base, dark1, light1 = pal_map.get(kind, (rc("lawn", 3), rc("lawn", 2), rc("lawn", 4)))
+    arr[:, :] = base
+
+    # Hand-placed sparse organic 2px micro-tufts (~8% coverage total) so tiling never waffles!
+    tufts_dark = ((2, 3), (11, 6), (5, 12), (13, 14))
+    tufts_light = ((7, 2), (14, 9), (3, 14))
+    for tx, ty in tufts_dark:
+        _set(arr, tx, ty, dark1)
+        _set(arr, (tx + 1) % T, ty, dark1)
+    for tx, ty in tufts_light:
+        _set(arr, tx, ty, light1)
     return arr
 
 
@@ -339,204 +371,199 @@ def _make_interior_variants(slug: str) -> list[np.ndarray]:
 
     if slug in ("urban-asphalt", "damaged", "apocalypse", "zombieland"):
         r = ramp("tarmac" if slug == "urban-asphalt" else "asphalt")
+        tm = ramp("tarmac")
+        # Calm matte asphalt base: tarmac[1..3] (58..76) or asphalt[1..3] (42..76), <=1 step grain
+        base_c = r[2]
+        dark_c = r[1]
+        lite_c = tm[3] if slug != "urban-asphalt" else r[3]
         for y in range(T):
             for x in range(T):
                 h = _h2(x, y, 7 + len(slug))
-                v0[y, x] = r[1] if h < 28 else (r[3] if h > 226 else r[2])
+                v0[y, x] = dark_c if h < 18 else (lite_c if h > 238 else base_c)
         v4 = v0.copy()
         for y in range(T):
             for x in range(T):
                 h = _h2(x, y, 91)
-                if h < 20:
-                    v4[y, x] = r[1]
-                elif h > 235:
-                    v4[y, x] = r[3]
+                if h < 14:
+                    v4[y, x] = dark_c
+                elif h > 242:
+                    v4[y, x] = lite_c
 
         if slug == "urban-asphalt":
             v1 = v0.copy()
-            # Subtle manhole / utility cover on v1
-            _fill(v1, 5, 5, 11, 11, rc("steel", 1))
-            _fill(v1, 6, 6, 10, 10, rc("steel", 2))
-            _set(v1, 7, 7, rc("steel", 3))
-            _set(v1, 9, 8, rc("steel", 0))
+            # Subtle low-contrast manhole cover on v1
+            _fill(v1, 5, 5, 11, 11, tm[1])
+            _fill(v1, 6, 6, 10, 10, tm[2])
+            _set(v1, 7, 7, tm[3])
+            _set(v1, 9, 8, tm[0])
             v2 = v0.copy()
             # Subtle tar-patch seam
-            _fill(v2, 3, 7, 13, 8, r[1])
-            _fill(v2, 3, 8, 13, 9, r[3])
+            _fill(v2, 3, 7, 13, 8, tm[1])
+            _fill(v2, 3, 8, 13, 9, tm[3])
             v3 = v4.copy()
             return [v0, v1, v2, v3, v4]
 
         if slug == "damaged":
-            # v1: Deep jagged branching crack
+            # v1: Soft-rimmed branching crack (1-step edge highlight, not loud glare)
             v1 = v0.copy()
-            _draw_crack_polyline(v1, [(2, 3), (6, 6), (9, 10), (13, 13)], r[0], r[4])
-            _draw_crack_polyline(v1, [(6, 6), (11, 4)], r[0], r[3])
-            # v2: Sunken dark pothole with exposed gravel bed & sunlit south rim
+            _draw_crack_polyline(v1, [(2, 3), (6, 6), (9, 10), (13, 13)], r[1], tm[3])
+            _draw_crack_polyline(v1, [(6, 6), (11, 4)], r[1], tm[3])
+            # v2: Sunken pothole with muted gravel bed
             v2 = v0.copy()
             for y in range(4, 12):
                 for x in range(3, 13):
-                    d = ((x - 7.5) / 4.2) ** 2 + ((y - 7.5) / 3.2) ** 2
-                    if d <= 0.55:
-                        v2[y, x] = rc("earth", 1) if (x + y) % 3 else rc("stone", 2)
-                    elif d <= 0.88:
-                        v2[y, x] = r[0]
-                    elif d <= 1.15 and y >= 8:
-                        v2[y, x] = r[4]
-            # v3: Tar patch + minor hairline fissure + edge grit
+                    d = ((x - 7.5) / 4.0) ** 2 + ((y - 7.5) / 3.0) ** 2
+                    if d <= 0.52:
+                        v2[y, x] = rc("soil", 2) if (x + y) % 3 else tm[4]
+                    elif d <= 0.86:
+                        v2[y, x] = r[1]
+                    elif d <= 1.12 and y >= 8:
+                        v2[y, x] = tm[3]
+            # v3: Muted tar patch + hairline fissure
             v3 = v0.copy()
             _fill(v3, 3, 4, 12, 11, r[1])
-            _draw_crack_polyline(v3, [(3, 4), (12, 4), (12, 11)], r[0], r[3])
-            _set(v3, 6, 12, rc("stone", 3))
-            _set(v3, 10, 2, rc("stone", 3))
+            _draw_crack_polyline(v3, [(3, 4), (12, 4), (12, 11)], r[0], tm[3])
+            _set(v3, 6, 12, tm[4])
+            _set(v3, 10, 2, tm[4])
             return [v0, v1, v2, v3, v4]
 
         if slug == "apocalypse":
-            # Shattered asphalt + creeping green moss/weeds + concrete rubble chunks!
+            # Weathered asphalt + muted creeping moss/weeds + low-contrast rubble
             v1 = v0.copy()
-            _draw_crack_polyline(v1, [(1, 4), (6, 7), (10, 12), (14, 13)], r[0], r[4], moss=rc("foliage", 3))
-            _draw_crack_polyline(v1, [(6, 7), (12, 3)], r[0], r[3], moss=rc("foliage", 4))
-            # v2: Buckled asphalt slab with lush weed clump bursting out
+            _draw_crack_polyline(v1, [(1, 4), (6, 7), (10, 12), (14, 13)], r[1], tm[3], moss=rc("foliage", 2))
+            _draw_crack_polyline(v1, [(6, 7), (12, 3)], r[1], tm[3], moss=rc("moss", 2))
+            # v2: Cracked slab with muted weed tuft
             v2 = v0.copy()
-            _draw_crack_polyline(v2, [(3, 2), (7, 8), (5, 14)], r[0], r[4])
+            _draw_crack_polyline(v2, [(3, 2), (7, 8), (5, 14)], r[1], tm[3])
             for wx, wy, col in (
-                (6, 8, rc("foliage", 1)), (7, 7, rc("foliage", 3)), (8, 7, rc("foliage", 4)),
-                (7, 6, rc("foliage", 5)), (9, 8, rc("foliage", 2)), (8, 9, rc("moss", 3)),
-                (5, 9, rc("moss", 2)), (6, 10, rc("foliage", 2)),
+                (6, 8, rc("foliage", 1)), (7, 7, rc("foliage", 2)), (8, 7, rc("foliage", 3)),
+                (7, 6, rc("moss", 2)), (9, 8, rc("foliage", 2)), (8, 9, rc("moss", 1)),
+                (5, 9, rc("moss", 1)), (6, 10, rc("foliage", 1)),
             ):
                 _set(v2, wx, wy, col)
-            # v3: Scattered concrete rubble & broken faded yellow stripe fragment
+            # v3: Muted weathered rubble & faded dust-yellow stripe fragment
             v3 = v0.copy()
-            _fill(v3, 2, 7, 7, 9, rc("yellow", 2))
-            _fill(v3, 2, 7, 5, 8, rc("yellow", 3))
-            _fill(v3, 9, 4, 12, 7, rc("concrete", 3))
-            _set(v3, 9, 4, rc("concrete", 5))
-            _set(v3, 11, 6, rc("concrete", 1))
-            _fill(v3, 11, 11, 14, 13, rc("stone", 3))
-            _set(v3, 13, 12, rc("stone", 1))
+            _fill(v3, 2, 7, 7, 9, rc("straw", 1))
+            _fill(v3, 2, 7, 5, 8, rc("straw", 2))
+            _fill(v3, 9, 4, 12, 7, tm[4])
+            _set(v3, 9, 4, tm[5])
+            _set(v3, 11, 6, tm[1])
+            _fill(v3, 11, 11, 14, 13, tm[4])
+            _set(v3, 13, 12, tm[1])
             # v4: Subtle weathered crack + moss specks
-            _draw_crack_polyline(v4, [(10, 2), (13, 6)], r[0], r[3], moss=rc("moss", 2))
+            _draw_crack_polyline(v4, [(10, 2), (13, 6)], r[1], tm[3], moss=rc("moss", 1))
             return [v0, v1, v2, v3, v4]
 
-        # zombieland: Fractured dark tarmac + tangled moss + dark crimson/rust hazard stains + debris!
+        # zombieland: Fractured dark tarmac + muted moss + dark-rust hazard stains
         v1 = v0.copy()
-        _draw_crack_polyline(v1, [(2, 2), (7, 7), (12, 13)], r[0], r[3], moss=rc("moss", 2))
-        # Dark rust/crimson biohazard splatter stain (tactful 16-bit dark-red/maple tones)
+        _draw_crack_polyline(v1, [(2, 2), (7, 7), (12, 13)], r[1], tm[3], moss=rc("moss", 1))
         for sx, sy, col in (
             (9, 4, rc("maple", 1)), (10, 4, rc("maple", 2)), (10, 5, rc("maple", 1)),
-            (11, 5, rc("red", 1)), (9, 5, rc("maple", 0)), (12, 3, rc("maple", 2)),
+            (11, 5, rc("red", 1)), (9, 5, rc("maple", 0)), (12, 3, rc("maple", 1)),
         ):
             _set(v1, sx, sy, col)
         v2 = v0.copy()
-        # Overgrown dark weeds + shattered pothole
         for y in range(5, 11):
             for x in range(4, 11):
                 if ((x - 7) ** 2 + (y - 8) ** 2) <= 9:
-                    v2[y, x] = r[0]
+                    v2[y, x] = r[1]
         for wx, wy, col in (
-            (5, 7, rc("foliage", 2)), (6, 6, rc("foliage", 3)), (7, 6, rc("moss", 3)),
-            (8, 8, rc("foliage", 1)), (9, 7, rc("moss", 2)),
+            (5, 7, rc("foliage", 1)), (6, 6, rc("foliage", 2)), (7, 6, rc("moss", 2)),
+            (8, 8, rc("foliage", 1)), (9, 7, rc("moss", 1)),
         ):
             _set(v2, wx, wy, col)
         v3 = v0.copy()
-        # Drag streak / rusted scrap & cracked lane paint
         _fill(v3, 2, 10, 9, 12, rc("maple", 1))
         _fill(v3, 4, 11, 8, 12, rc("maple", 2))
-        _fill(v3, 10, 3, 13, 6, rc("brick", 2))
-        _set(v3, 10, 3, rc("orange", 2))
-        _draw_crack_polyline(v4, [(3, 12), (8, 9)], r[0], r[3])
+        _fill(v3, 10, 3, 13, 6, rc("soil", 2))
+        _set(v3, 10, 3, rc("earth", 1))
+        _draw_crack_polyline(v4, [(3, 12), (8, 9)], r[1], tm[3])
         return [v0, v1, v2, v3, v4]
 
     if slug == "badlands":
-        # Sun-bleached cracked badlands asphalt highway dusted with red desert sand (high contrast vs red-ochre wasteland!)
-        st = ramp("stone")
+        # Sun-bleached cracked badlands road dusted with warm ochre dust (calm 1-step variance)
+        tm = ramp("tarmac")
         ar = ramp("asphalt")
         for y in range(T):
             for x in range(T):
                 h = _h2(x, y, 41)
-                if h < 28:
-                    v0[y, x] = ar[2]
-                elif h > 230:
-                    v0[y, x] = rc("earth", 3)
-                elif h > 195:
-                    v0[y, x] = st[3]
+                if h < 20:
+                    v0[y, x] = tm[3]
+                elif h > 236:
+                    v0[y, x] = rc("earth", 1)
+                elif h > 205:
+                    v0[y, x] = tm[5]
                 else:
-                    v0[y, x] = st[2]
+                    v0[y, x] = tm[4]
         v4 = v0.copy()
         for y in range(T):
             for x in range(T):
-                if _h2(x, y, 109) > 215:
-                    v4[y, x] = rc("earth", 3)
-        # v1: Deep sun-cracked highway fissure with red dust settled inside
+                if _h2(x, y, 109) > 224:
+                    v4[y, x] = rc("earth", 1)
         v1 = v0.copy()
-        _draw_crack_polyline(v1, [(1, 4), (7, 7), (14, 5)], ar[0], rc("earth", 3))
-        _draw_crack_polyline(v1, [(7, 7), (10, 14)], ar[0], st[4])
-        # v2: Red sand drift & eroded asphalt patch
+        _draw_crack_polyline(v1, [(1, 4), (7, 7), (14, 5)], tm[2], rc("earth", 2))
+        _draw_crack_polyline(v1, [(7, 7), (10, 14)], tm[2], tm[5])
         v2 = v0.copy()
         for y in range(4, 13):
             for x in range(2, 14):
                 if ((x - 8.0) ** 2 / 22 + (y - 8.5) ** 2 / 11) <= 1.0:
-                    v2[y, x] = rc("earth", 3) if (x + y) % 3 else rc("aka", 3)
-        # v3: Faded sun-bleached yellow highway dash fragment + red pebbles
+                    v2[y, x] = rc("earth", 2) if (x + y) % 3 else rc("earth", 1)
         v3 = v0.copy()
-        _fill(v3, 2, 7, 9, 9, rc("yellow", 2))
-        _fill(v3, 3, 7, 8, 8, rc("straw", 4))
+        _fill(v3, 2, 7, 9, 9, rc("straw", 1))
+        _fill(v3, 3, 7, 8, 8, rc("straw", 2))
         for px_i, py_i in ((11, 4), (5, 12)):
-            _fill(v3, px_i, py_i, px_i + 2, py_i + 2, rc("cedar", 4))
-            _set(v3, px_i + 1, py_i + 1, ar[0])
+            _fill(v3, px_i, py_i, px_i + 2, py_i + 2, rc("earth", 2))
+            _set(v3, px_i + 1, py_i + 1, ar[2])
         return [v0, v1, v2, v3, v4]
 
     if slug == "snow":
-        # Packed winter snow-and-slate road with subtle frosted tire tracks & organic ice glints
+        # Calm packed winter snow road (soft coolwhite[3..4] base, gentle slush/drift details)
         cr = ramp("coolwhite")
-        ar = ramp("asphalt")
         for y in range(T):
             for x in range(T):
                 h = _h2(x, y, 53)
-                v0[y, x] = cr[2] if h < 28 else (cr[4] if h > 222 else cr[3])
+                v0[y, x] = cr[2] if h < 18 else (cr[4] if h > 232 else cr[3])
         v4 = v0.copy()
         for y in range(T):
             for x in range(T):
-                if _h2(x, y, 127) > 224:
-                    v4[y, x] = cr[5]
-        # v1: Organic melted slushy road wheel-track patch (irregular oval, not a dot)
+                if _h2(x, y, 127) > 232:
+                    v4[y, x] = cr[4]
         v1 = v0.copy()
         for y in range(4, 13):
             for x in range(2, 14):
                 d = ((x - 7.5) ** 2 / 24 + (y - 8.0) ** 2 / 9)
                 if d <= 0.72:
-                    v1[y, x] = ar[4] if (x + y) % 3 else ar[3]
+                    v1[y, x] = cr[1] if (x + y) % 3 else cr[2]
                 elif d <= 1.0:
-                    v1[y, x] = cr[1]
-        # v2: Diagonal ice-glaze sheen (soft organic crystal streak)
+                    v1[y, x] = cr[2]
         v2 = v0.copy()
         for i in range(8):
-            _set(v2, 3 + i, 5 + i // 2, rc("glass", 5))
-            _set(v2, 4 + i, 5 + i // 2, rc("white", 6))
-            _set(v2, 3 + i, 6 + i // 2, cr[4])
-        # v3: Soft wind-blown curved snowdrift mound
+            _set(v2, 3 + i, 5 + i // 2, cr[4])
+            _set(v2, 4 + i, 5 + i // 2, cr[5])
+            _set(v2, 3 + i, 6 + i // 2, cr[3])
         v3 = v0.copy()
         for y in range(4, 11):
             for x in range(2, 14):
                 d = ((x - 8.0) ** 2 / 24 + (y - 7.5) ** 2 / 8)
                 if d <= 0.65:
-                    v3[y, x] = rc("white", 6)
+                    v3[y, x] = cr[5]
                 elif d <= 1.0:
-                    v3[y, x] = cr[5] if y < 8 else cr[2]
+                    v3[y, x] = cr[4] if y < 8 else cr[2]
         return [v0, v1, v2, v3, v4]
 
     if slug == "wet-neon":
-        # Glossy dark rain-slicked tarmac with organic wavy cyan/pink/amber neon reflections!
+        # Glossy dark rain-slicked tarmac with muted organic neon puddle reflections
         kr = ramp("kuro")
+        tm = ramp("tarmac")
         for y in range(T):
             for x in range(T):
                 h = _h2(x, y, 61)
-                v0[y, x] = kr[0] if h < 26 else (kr[2] if h > 222 else kr[1])
+                v0[y, x] = kr[1] if h < 20 else (tm[1] if h > 232 else kr[2])
         v4 = v0.copy()
         for y in range(T):
             for x in range(T):
-                if _h2(x, y, 149) > 235:
+                if _h2(x, y, 149) > 238:
                     v4[y, x] = rc("glass", 2)
-        # v1: Wavy cyan rain-puddle shimmer
         v1 = v0.copy()
         for y in range(4, 13):
             for x in range(2, 14):
@@ -544,10 +571,9 @@ def _make_interior_variants(slug: str) -> list[np.ndarray]:
                 if d <= 1.0:
                     v1[y, x] = rc("glass", 1)
                     if y in (6, 9) and 4 <= x <= 11:
-                        v1[y, x] = rc("teal", 3) if x % 2 == 0 else rc("glass", 4)
+                        v1[y, x] = rc("teal", 2) if x % 2 == 0 else rc("glass", 3)
                     elif y == 7 and 5 <= x <= 10:
-                        v1[y, x] = rc("teal", 4)
-        # v2: Wavy magenta/pink neon puddle reflection
+                        v1[y, x] = rc("teal", 3)
         v2 = v0.copy()
         for y in range(4, 12):
             for x in range(3, 13):
@@ -555,26 +581,27 @@ def _make_interior_variants(slug: str) -> list[np.ndarray]:
                 if d <= 1.0:
                     v2[y, x] = rc("navy", 1)
                     if y in (6, 8) and 5 <= x <= 10:
-                        v2[y, x] = rc("pink", 3) if x % 2 else rc("pink", 2)
+                        v2[y, x] = rc("pink", 2) if x % 2 else rc("pink", 1)
                     elif y == 7 and 6 <= x <= 9:
-                        v2[y, x] = rc("pink", 4)
-        # v3: Soft amber/gold wet light shimmer
+                        v2[y, x] = rc("pink", 3)
         v3 = v0.copy()
         for y in range(5, 12):
             for x in range(3, 14):
                 d = ((x - 8.5) ** 2 / 24 + (y - 8.0) ** 2 / 9)
                 if d <= 1.0:
-                    v3[y, x] = rc("kuro", 2)
+                    v3[y, x] = kr[2]
                     if y == 7 and 5 <= x <= 11:
-                        v3[y, x] = rc("orange", 3)
+                        v3[y, x] = rc("orange", 2)
                     elif y == 8 and 6 <= x <= 10:
-                        v3[y, x] = rc("yellow", 3)
+                        v3[y, x] = rc("yellow", 2)
         return [v0, v1, v2, v3, v4]
 
     if slug == "medieval-cobble":
-        # Rounded hand-laid medieval river-stone cobblestones!
+        # Calm worn river-stone cobblestones (soft 1-step mortar, NO harsh dark grid!)
+        # Luma window: flagstone[3](122) seam · stone[3](136)/concrete[3](141) body · flagstone[4](152) soft glint
         fr = ramp("flagstone")
         sr = ramp("stone")
+        co = ramp("concrete")
         for y in range(T):
             band = y // 4
             off = 3 if band % 2 else 0
@@ -582,57 +609,51 @@ def _make_interior_variants(slug: str) -> list[np.ndarray]:
                 lx = (x + off) % 5
                 ly = y % 4
                 stone_id = _h2((x + off) // 5, band, 73)
-                if ly == 0 or lx == 0:
-                    v0[y, x] = fr[1]
-                elif ly == 1 and lx in (1, 2):
-                    v0[y, x] = sr[5] if stone_id > 180 else fr[4]
-                elif ly == 3 or lx == 4:
-                    v0[y, x] = fr[2]
+                if (ly == 0 and lx != 2) or (lx == 0 and ly != 2):
+                    # Broken whisper-soft mortar joints (never solid dark wireframes)
+                    v0[y, x] = fr[3]
+                elif ly == 1 and lx == 2 and stone_id > 145:
+                    v0[y, x] = fr[4]
+                elif stone_id < 80:
+                    v0[y, x] = sr[3]
                 else:
-                    v0[y, x] = sr[4] if stone_id < 70 else fr[3]
+                    v0[y, x] = co[3]
         v4 = v0.copy()
-        # v1: Mossy stone joint
         v1 = v0.copy()
-        for mx, my in ((4, 4), (5, 4), (5, 5), (10, 8), (11, 8)):
+        for mx, my in ((4, 4), (5, 4), (10, 8), (11, 8)):
             _set(v1, mx, my, rc("moss", 2))
-        # v2: Slightly lighter highlight cobble patch
         v2 = v0.copy()
-        _fill(v2, 6, 5, 10, 8, sr[5])
-        _fill(v2, 6, 7, 10, 8, fr[2])
-        # v3: Warm ochre earth settling in cobble gap
+        _fill(v2, 6, 5, 10, 8, sr[4])
+        _fill(v2, 6, 7, 10, 8, sr[3])
         v3 = v0.copy()
-        for ex, ey in ((3, 8), (4, 8), (8, 12), (9, 12), (12, 4)):
+        for ex, ey in ((3, 8), (4, 8), (8, 12), (9, 12)):
             _set(v3, ex, ey, rc("earth", 2))
         return [v0, v1, v2, v3, v4]
 
     if slug == "medieval-dirt":
-        # Warm packed medieval dirt road with pebbles & wagon wheel ruts
+        # Calm warm packed dirt road (earth[2](114) base · earth[1](99) · earth[3](129))
         er = ramp("earth")
-        cr = ramp("cedar")
         for y in range(T):
             for x in range(T):
                 h = _h2(x, y, 83)
-                v0[y, x] = er[1] if h < 30 else (er[4] if h > 224 else (er[3] if h > 165 else er[2]))
+                v0[y, x] = er[1] if h < 20 else (er[3] if h > 224 else er[2])
         v4 = v0.copy()
-        # v1: Scattered river pebbles
         v1 = v0.copy()
         for px_i, py_i in ((4, 5), (11, 4), (7, 11)):
-            _fill(v1, px_i, py_i, px_i + 2, py_i + 2, rc("stone", 4))
-            _set(v1, px_i + 1, py_i + 1, rc("soil", 1))
-        # v2: Soft rut depression lines
+            _fill(v1, px_i, py_i, px_i + 2, py_i + 2, rc("stone", 3))
+            _set(v1, px_i + 1, py_i + 1, er[1])
         v2 = v0.copy()
         _fill(v2, 2, 5, 14, 7, er[1])
         _fill(v2, 2, 10, 14, 12, er[1])
-        _fill(v2, 2, 7, 14, 8, cr[4])
-        # v3: Tiny roadside clover/grass tuft
+        _fill(v2, 2, 7, 14, 8, er[3])
         v3 = v0.copy()
-        _set(v3, 6, 8, rc("foliage", 2))
-        _set(v3, 7, 7, rc("foliage", 4))
-        _set(v3, 8, 8, rc("foliage", 3))
+        _set(v3, 6, 8, rc("moss", 2))
+        _set(v3, 7, 7, rc("lawn", 2))
+        _set(v3, 8, 8, rc("moss", 2))
         return [v0, v1, v2, v3, v4]
 
     if slug == "ancient-ruin":
-        # Oversized weathered ancient temple flagstones with moss & carved fissures
+        # Calm weathered ancient temple flagstones (flagstone[2](94) soft seam · flagstone[3](122) body · stone[3](136) worn top)
         sr = ramp("stone")
         fr = ramp("flagstone")
         for y in range(T):
@@ -642,194 +663,190 @@ def _make_interior_variants(slug: str) -> list[np.ndarray]:
                 ly = y % 8
                 h = _h2(x, y, 97)
                 if ly == 0 or lx == 0:
-                    v0[y, x] = fr[0]
-                elif ly == 1 or lx == 1:
-                    v0[y, x] = sr[5] if h > 90 else fr[4]
-                elif h < 28:
+                    v0[y, x] = fr[2] if (x + y) % 5 != 0 else fr[3]
+                elif ly == 1 and h > 110:
+                    v0[y, x] = sr[3]
+                elif h < 18:
                     v0[y, x] = fr[2]
                 else:
                     v0[y, x] = fr[3]
         v4 = v0.copy()
-        # v1: Cracked flagstone with moss creeping along fissure
         v1 = v0.copy()
-        _draw_crack_polyline(v1, [(2, 2), (7, 5), (11, 7)], fr[0], sr[5], moss=rc("moss", 3))
-        # v2: Lush emerald moss carpet patch in stone corner
+        _draw_crack_polyline(v1, [(2, 2), (7, 5), (11, 7)], fr[2], sr[3], moss=rc("moss", 2))
         v2 = v0.copy()
         for mx, my, col in (
-            (1, 8, rc("moss", 1)), (2, 8, rc("moss", 2)), (3, 8, rc("moss", 3)),
-            (2, 9, rc("moss", 3)), (3, 9, rc("moss", 4)), (4, 9, rc("moss", 2)),
+            (1, 8, rc("moss", 1)), (2, 8, rc("moss", 2)), (3, 8, rc("moss", 2)),
+            (2, 9, rc("moss", 2)), (3, 9, rc("moss", 3)), (4, 9, rc("moss", 2)),
             (1, 10, rc("moss", 1)), (2, 10, rc("moss", 2)),
         ):
             _set(v2, mx, my, col)
-        # v3: Faint ancient carved geometric spiral/rune stone
         v3 = v0.copy()
         for rx, ry in ((5, 3), (6, 3), (7, 3), (7, 4), (7, 5), (6, 5), (5, 5), (5, 4)):
-            _set(v3, rx, ry, fr[1])
-        _set(v3, 6, 4, rc("teal", 3))
+            _set(v3, rx, ry, fr[2])
+        _set(v3, 6, 4, rc("midori", 3))
         return [v0, v1, v2, v3, v4]
 
     if slug == "east-asian":
-        # Traditional Korean/East Asian granite palace flagstones (박석길)
+        # Calm Korean/East Asian granite palace flagstones (박석길)
+        # Luma window: concrete[3](141) soft seam · stone[4](158) body · kinari[2](169)/concrete[4](171) gentle shift
         kr = ramp("kinari")
         sr = ramp("stone")
+        co = ramp("concrete")
         for y in range(T):
             off = 8 if y >= 8 else 0
             for x in range(T):
                 lx = (x + off) % 8
                 ly = y % 8
                 h = _h2(x, y, 107)
-                if ly == 0 or lx == 0:
-                    v0[y, x] = sr[2]
-                elif ly == 1 or lx == 1:
-                    v0[y, x] = kr[4]
-                elif h < 30:
-                    v0[y, x] = sr[4]
-                elif h > 225:
-                    v0[y, x] = kr[5]
+                slab_id = _h2((x + off) // 8, y // 8, 109)
+                if (ly == 0 and lx != 4) or (lx == 0 and ly != 4):
+                    v0[y, x] = co[3]
+                elif ly == 1 and lx in (2, 3, 5) and h > 120:
+                    v0[y, x] = co[4]
+                elif slab_id > 130:
+                    v0[y, x] = kr[2]
                 else:
-                    v0[y, x] = kr[3]
+                    v0[y, x] = sr[4]
         v4 = v0.copy()
         v1 = v0.copy()
-        _draw_crack_polyline(v1, [(2, 2), (6, 6)], sr[1], kr[5])
+        _draw_crack_polyline(v1, [(2, 2), (6, 6)], sr[3], co[4])
         v2 = v0.copy()
         for mx, my in ((0, 4), (1, 4), (8, 8), (8, 9)):
             _set(v2, mx, my, rc("midori", 3))
         v3 = v0.copy()
-        # Subtle warm ochre dust settling in slab seam
-        _fill(v3, 1, 7, 7, 8, rc("earth", 3))
+        _fill(v3, 1, 7, 7, 8, rc("earth", 4))
         return [v0, v1, v2, v3, v4]
 
     if slug == "desert-sand":
-        # Sun-baked desert sandstone path with warm golden sand drifts
-        cr = ramp("cream")
-        cd = ramp("cedar")
+        # Calm sun-warmed sandstone path (earth[4](142) · straw[3](153) · earth[5](159) — ultra-gentle!)
+        er = ramp("earth")
+        sw = ramp("straw")
         for y in range(T):
             off = 4 if (y // 4) % 2 else 0
             for x in range(T):
                 lx = (x + off) % 8
                 ly = y % 4
                 h = _h2(x, y, 113)
-                if ly == 0 or lx == 0:
-                    v0[y, x] = cd[3]
-                elif ly == 1:
-                    v0[y, x] = cr[4]
-                elif h < 30:
-                    v0[y, x] = cd[4]
+                if (ly == 0 and lx != 4) or (lx == 0 and ly != 2):
+                    v0[y, x] = er[3]
+                elif ly == 1 and h > 135:
+                    v0[y, x] = er[5]
+                elif h < 24:
+                    v0[y, x] = er[4]
                 else:
-                    v0[y, x] = cd[5]
+                    v0[y, x] = sw[3]
         v4 = v0.copy()
-        # v1: Wind-blown golden sand drift over sandstone corner
         v1 = v0.copy()
-        for y in range(10, 15):
-            for x in range(2, 12):
-                if (x + y) % 3 != 0:
-                    v1[y, x] = rc("straw", 4)
-        # v2: Cracked dry sandstone slab
+        for y in range(9, 15):
+            for x in range(2, 13):
+                if ((x - 7.0) ** 2 / 24.0 + (y - 12.0) ** 2 / 7.0) <= 1.0:
+                    v1[y, x] = sw[4] if y < 12 else er[5]
         v2 = v0.copy()
-        _draw_crack_polyline(v2, [(3, 5), (8, 7), (12, 10)], cd[1], cr[5])
-        # v3: Subtle desert stone pebble cluster
+        _draw_crack_polyline(v2, [(3, 5), (8, 7), (12, 10)], er[2], er[5])
         v3 = v0.copy()
-        _fill(v3, 6, 6, 8, 8, cr[5])
-        _set(v3, 7, 7, cd[2])
+        _fill(v3, 6, 6, 8, 8, er[5])
+        _set(v3, 7, 7, er[3])
         return [v0, v1, v2, v3, v4]
 
     if slug == "cyber-metal":
-        # Brushed dark-steel modular deck panels with cyan/amber tech seams
+        # Calm brushed gunmetal deck (tarmac[1](58) subtle seam · tarmac[2](67)/steel[2](75) panel · tarmac[3](76) sheen)
+        tm = ramp("tarmac")
         st = ramp("steel")
         for y in range(T):
             for x in range(T):
                 h = _h2(x, y, 131)
                 if x == 0 or y == 0:
-                    v0[y, x] = st[0]
-                elif x == 1 or y == 1:
-                    v0[y, x] = st[3]
-                elif h < 22:
-                    v0[y, x] = st[1]
+                    v0[y, x] = tm[1]
+                elif (x == 1 or y == 1) and (x + y) % 2 == 0:
+                    v0[y, x] = tm[3]
+                elif h < 20:
+                    v0[y, x] = tm[2]
                 else:
                     v0[y, x] = st[2]
         v4 = v0.copy()
-        # v1: Glowing cyan guide LED strip inset
         v1 = v0.copy()
-        _fill(v1, 4, 7, 12, 9, rc("teal", 3))
-        _fill(v1, 5, 7, 11, 8, rc("teal", 5))
-        # v2: Floor ventilation grate
+        _fill(v1, 4, 7, 12, 9, rc("teal", 2))
+        _fill(v1, 5, 7, 11, 8, rc("teal", 3))
         v2 = v0.copy()
         for gy in range(4, 12, 2):
-            _fill(v2, 4, gy, 12, gy + 1, st[0])
-            _fill(v2, 4, gy + 1, 12, gy + 2, st[4])
-        # v3: Hazard yellow corner chevron
+            _fill(v2, 4, gy, 12, gy + 1, tm[1])
+            _fill(v2, 4, gy + 1, 12, gy + 2, tm[3])
         v3 = v0.copy()
-        _fill(v3, 2, 12, 6, 14, rc("yellow", 3))
-        _fill(v3, 7, 12, 11, 14, rc("kuro", 1))
+        _fill(v3, 2, 12, 6, 14, rc("straw", 2))
+        _fill(v3, 7, 12, 11, 14, tm[0])
         return [v0, v1, v2, v3, v4]
 
     if slug == "boardwalk":
-        # Horizontal weathered cedar timber planks with iron nail heads
+        # Calm weathered cedar timber planks (JRPG figure-ground friendly!)
+        # Luma window: earth[1](99) soft plank groove · earth[2](114)/cedar[3](120) warm wood body · earth[3](129) gentle grain
+        # ZERO near-black ink lines inside the floor so 24x32 characters & props pop effortlessly!
+        er = ramp("earth")
         cd = ramp("cedar")
-        wd = ramp("wood")
         for y in range(T):
             band = y // 4
             joint_x = (band * 7 + 5) % 16
+            plank_tone = cd[3] if band % 2 == 0 else er[2]
             for x in range(T):
                 ly = y % 4
                 h = _h2(x, y, 137)
                 if ly == 0 or x == joint_x:
-                    v0[y, x] = wd[1]
-                elif ly == 1:
-                    v0[y, x] = cd[4] if h > 40 else cd[5]
-                elif ly == 3:
-                    v0[y, x] = cd[2]
+                    # Soft 1-step seam (luma 99 vs 114-120 — gentle timber groove, NOT black zebra stripes!)
+                    v0[y, x] = er[1]
+                elif ly == 1 and h > 110:
+                    v0[y, x] = er[3]
+                elif ly == 3 and h < 65:
+                    v0[y, x] = er[2]
                 else:
-                    v0[y, x] = cd[3] if h > 45 else cd[4]
+                    v0[y, x] = plank_tone
         v4 = v0.copy()
-        # v1: Iron nail heads at plank ends
+        # v1: Subtle iron nail pins at plank ends (muted wood[3], not black ink dots)
         v1 = v0.copy()
         for nx, ny in ((2, 2), (13, 2), (2, 10), (13, 10)):
-            _set(v1, nx, ny, rc("kuro", 1))
-        # v2: Slightly darker weathered replacement plank
+            _set(v1, nx, ny, rc("wood", 3))
+        # v2: Slightly weathered cedar plank (1 step warmer/darker)
         v2 = v0.copy()
-        _fill(v2, 0, 5, 16, 8, wd[3])
-        _fill(v2, 0, 5, 16, 6, wd[4])
-        # v3: Tiny moss sprig poking between boards
+        _fill(v2, 0, 5, 16, 8, er[2])
+        _fill(v2, 0, 5, 16, 6, er[3])
+        # v3: Tiny soft moss sprig poking between boards
         v3 = v0.copy()
-        _set(v3, 7, 8, rc("moss", 3))
-        _set(v3, 8, 8, rc("moss", 4))
+        _set(v3, 7, 8, rc("moss", 2))
+        _set(v3, 8, 8, rc("moss", 3))
         return [v0, v1, v2, v3, v4]
 
     if slug == "gravel":
-        # Textured mixed country gravel / crushed stone lane
+        # Calm packed country gravel lane (smooth stone[4](158) base 85% + gentle 1-step pebbles, ZERO TV static!)
         st = ramp("stone")
         co = ramp("concrete")
+        v0[:, :] = st[4]
         for y in range(T):
             for x in range(T):
                 h = _h2(x, y, 151)
-                if h < 42:
+                if h < 18:
                     v0[y, x] = st[3]
-                elif h < 95:
-                    v0[y, x] = co[3]
-                elif h > 215:
-                    v0[y, x] = co[5]
-                elif h > 165:
-                    v0[y, x] = st[5]
-                else:
+                elif h > 232:
                     v0[y, x] = co[4]
+        # Subtle clustered 2px smooth pebbles so it reads as fine gravel without per-pixel static
+        for px_i, py_i in ((3, 3), (11, 5), (6, 10), (13, 13)):
+            _set(v0, px_i, py_i, co[4])
+            _set(v0, (px_i + 1) % T, py_i, st[3])
         v4 = v0.copy()
         v1 = v0.copy()
-        for px_i, py_i in ((3, 5), (10, 4), (6, 11), (12, 10)):
-            _fill(v1, px_i, py_i, px_i + 2, py_i + 2, co[5])
-            _set(v1, px_i + 1, py_i + 1, st[2])
+        for px_i, py_i in ((3, 5), (10, 4), (6, 11)):
+            _fill(v1, px_i, py_i, px_i + 2, py_i + 2, co[4])
+            _set(v1, px_i + 1, py_i + 1, st[3])
         v2 = v0.copy()
-        _fill(v2, 4, 6, 11, 10, rc("earth", 3))
+        _fill(v2, 4, 6, 11, 10, rc("earth", 4))
         for x in range(5, 10, 2):
-            _set(v2, x, 8, co[4])
+            _set(v2, x, 8, st[4])
         v3 = v0.copy()
-        _set(v3, 5, 7, rc("lawn", 2))
-        _set(v3, 6, 6, rc("lawn", 4))
-        _set(v3, 7, 7, rc("lawn", 3))
+        _set(v3, 5, 7, rc("moss", 2))
+        _set(v3, 6, 6, rc("lawn", 2))
+        _set(v3, 7, 7, rc("moss", 2))
         return [v0, v1, v2, v3, v4]
 
-    # lava-ash: Charred obsidian basalt slabs with glowing magma fissures!
+    # lava-ash: Calm matte volcanic basalt slabs (tarmac[0](42) seam · tarmac[1](58)/kuro[2](49) slab · tarmac[2](67) subtle edge)
     kr = ramp("kuro")
+    tm = ramp("tarmac")
     for y in range(T):
         off = 4 if (y // 8) % 2 else 0
         for x in range(T):
@@ -837,26 +854,23 @@ def _make_interior_variants(slug: str) -> list[np.ndarray]:
             ly = y % 8
             h = _h2(x, y, 163)
             if ly == 0 or lx == 0:
-                v0[y, x] = kr[0]
-            elif ly == 1 or lx == 1:
-                v0[y, x] = kr[3]
-            elif h < 35:
-                v0[y, x] = kr[1]
-            else:
+                v0[y, x] = tm[0]
+            elif ly == 1 and h > 130:
+                v0[y, x] = tm[2]
+            elif h < 28:
                 v0[y, x] = kr[2]
+            else:
+                v0[y, x] = tm[1]
     v4 = v0.copy()
-    # v1: Glowing magma-orange crack between basalt slabs
     v1 = v0.copy()
-    _draw_crack_polyline(v1, [(2, 7), (7, 8), (13, 7)], rc("orange", 3), rc("red", 2))
-    _set(v1, 7, 8, rc("yellow", 4))
-    # v2: Smoldering volcanic ember fissure
+    _draw_crack_polyline(v1, [(2, 7), (7, 8), (13, 7)], rc("red", 2), rc("red", 1))
+    _set(v1, 7, 8, rc("orange", 2))
     v2 = v0.copy()
-    _draw_crack_polyline(v2, [(4, 2), (6, 8), (5, 14)], rc("red", 3), rc("orange", 2))
-    _set(v2, 6, 8, rc("orange", 4))
-    # v3: Ash-dusted basalt stone
+    _draw_crack_polyline(v2, [(4, 2), (6, 8), (5, 14)], rc("red", 1), rc("maple", 1))
+    _set(v2, 6, 8, rc("orange", 2))
     v3 = v0.copy()
-    _fill(v3, 5, 3, 11, 7, kr[4])
-    _set(v3, 7, 5, kr[5])
+    _fill(v3, 5, 3, 11, 7, tm[2])
+    _set(v3, 7, 5, tm[3])
     return [v0, v1, v2, v3, v4]
 
 
@@ -911,13 +925,18 @@ def _inside_slab_mask(m: int, *, pad_n: int = 2, pad_s: int = 4, pad_w: int = 2,
     return mask
 
 
-def _build_curb34_blobs(in_tex: np.ndarray, out_tex: np.ndarray, mode: str) -> dict[int, np.ndarray]:
+def _build_curb34_blobs(
+    in_tex: np.ndarray,
+    out_tex: np.ndarray,
+    mode: str,
+    out_shadow: tuple[int, int, int, int],
+) -> dict[int, np.ndarray]:
     if mode == "curb34_snow":
-        c_hi, c_mid, c_sh, c_line, c_shad = rc("white", 6), rc("coolwhite", 5), rc("coolwhite", 3), rc("coolwhite", 1), rc("coolwhite", 2)
+        c_hi, c_mid, c_sh, c_line, c_shad = rc("coolwhite", 5), rc("coolwhite", 4), rc("coolwhite", 3), rc("coolwhite", 2), out_shadow
     elif mode == "curb34_neon":
-        c_hi, c_mid, c_sh, c_line, c_shad = rc("teal", 4), rc("steel", 3), rc("steel", 1), rc("kuro", 0), rc("kuro", 0)
+        c_hi, c_mid, c_sh, c_line, c_shad = rc("steel", 3), rc("steel", 2), rc("tarmac", 1), rc("tarmac", 0), out_shadow
     else:
-        c_hi, c_mid, c_sh, c_line, c_shad = rc("concrete", 5), rc("concrete", 4), rc("concrete", 2), rc("concrete", 1), rc("asphalt", 1)
+        c_hi, c_mid, c_sh, c_line, c_shad = rc("concrete", 4), rc("concrete", 3), rc("concrete", 2), rc("stone", 2), out_shadow
 
     chipped = mode == "curb34_chipped"
     tiles: dict[int, np.ndarray] = {}
@@ -935,11 +954,11 @@ def _build_curb34_blobs(in_tex: np.ndarray, out_tex: np.ndarray, mode: str) -> d
                     rt_out = (x == 15 and not e) or (x < 15 and not mask_in[y, x + 1])
                     chip_hit = chipped and (_h2(x, y, m + 17) < 35)
                     if chip_hit and (up_out or dn_out or lt_out or rt_out):
-                        cell[y, x] = c_line
+                        cell[y, x] = c_sh
                     elif up_out or lt_out:
-                        cell[y, x] = c_hi if (x + y) % 8 != 0 else c_sh
+                        cell[y, x] = c_hi if (x + y) % 8 != 0 else c_mid
                     elif dn_out:
-                        cell[y, x] = c_hi if x % 8 != 0 else c_sh
+                        cell[y, x] = c_hi if x % 8 != 0 else c_mid
                     elif rt_out:
                         cell[y, x] = c_mid
                 else:
@@ -958,23 +977,28 @@ def _build_curb34_blobs(in_tex: np.ndarray, out_tex: np.ndarray, mode: str) -> d
                     elif above3:
                         cell[y, x] = c_shad
                     elif adj:
-                        cell[y, x] = c_line
+                        cell[y, x] = out_shadow
                     else:
                         cell[y, x] = out_tex[y, x]
         tiles[m] = cell
     return tiles
 
 
-def _build_ruined_curb_blobs(in_tex: np.ndarray, out_tex: np.ndarray, *, stained: bool = False) -> dict[int, np.ndarray]:
-    """Broken, jagged crumbled asphalt edges with moss & weeds spilling over fractured curbs."""
-    c_hi, c_mid, c_sh, c_line = rc("stone", 4), rc("stone", 3), rc("stone", 1), rc("asphalt", 0)
-    moss_cols = (rc("foliage", 2), rc("foliage", 3), rc("moss", 2), rc("moss", 3))
+def _build_ruined_curb_blobs(
+    in_tex: np.ndarray,
+    out_tex: np.ndarray,
+    out_shadow: tuple[int, int, int, int],
+    *,
+    stained: bool = False,
+) -> dict[int, np.ndarray]:
+    """Broken, jagged crumbled asphalt edges with muted moss & weeds spilling over fractured curbs."""
+    c_hi, c_mid, c_sh = rc("tarmac", 4), rc("tarmac", 3), rc("tarmac", 1)
+    moss_cols = (rc("foliage", 2), rc("moss", 2), rc("foliage", 1), rc("moss", 1))
     tiles: dict[int, np.ndarray] = {}
 
     for m in CANON_MASKS:
         n, e, s, w = bool(m & 1), bool(m & 2), bool(m & 4), bool(m & 8)
         mask_in = _inside_slab_mask(m, pad_n=2, pad_s=3, pad_w=2, pad_e=2)
-        # Erode jagged notches into open border so road edges look authentically shattered!
         jagged = mask_in.copy()
         for y in range(T):
             for x in range(T):
@@ -1018,24 +1042,29 @@ def _build_ruined_curb_blobs(in_tex: np.ndarray, out_tex: np.ndarray, *, stained
                     if above1:
                         cell[y, x] = moss_cols[h % 2] if h < 70 else c_sh
                     elif above2:
-                        cell[y, x] = c_line if h < 140 else out_tex[y, x]
+                        cell[y, x] = out_shadow if h < 140 else out_tex[y, x]
                     elif adj:
-                        cell[y, x] = moss_cols[h % len(moss_cols)] if h < 90 else c_line
+                        cell[y, x] = moss_cols[h % len(moss_cols)] if h < 85 else out_shadow
                     else:
                         cell[y, x] = out_tex[y, x]
         tiles[m] = cell
     return tiles
 
 
-def _build_organic_blobs(in_tex: np.ndarray, out_tex: np.ndarray, slug: str) -> dict[int, np.ndarray]:
+def _build_organic_blobs(
+    in_tex: np.ndarray,
+    out_tex: np.ndarray,
+    slug: str,
+    out_shadow: tuple[int, int, int, int],
+) -> dict[int, np.ndarray]:
     if slug == "badlands":
-        rim_dark, rim_soft, out_sh = rc("soil", 1), rc("earth", 1), rc("aka", 1)
+        rim_dark, rim_soft, out_sh = rc("tarmac", 3), rc("earth", 2), out_shadow
     elif slug == "desert-sand":
-        rim_dark, rim_soft, out_sh = rc("cedar", 2), rc("cedar", 4), rc("straw", 2)
+        rim_dark, rim_soft, out_sh = rc("earth", 3), rc("earth", 4), out_shadow
     elif slug == "gravel":
-        rim_dark, rim_soft, out_sh = rc("stone", 2), rc("stone", 4), rc("lawn", 1)
+        rim_dark, rim_soft, out_sh = rc("stone", 3), rc("stone", 4), out_shadow
     else:  # medieval-dirt
-        rim_dark, rim_soft, out_sh = rc("soil", 1), rc("earth", 1), rc("lawn", 1)
+        rim_dark, rim_soft, out_sh = rc("earth", 1), rc("earth", 2), out_shadow
 
     tiles: dict[int, np.ndarray] = {}
     for m in CANON_MASKS:
@@ -1079,26 +1108,34 @@ def _build_organic_blobs(in_tex: np.ndarray, out_tex: np.ndarray, slug: str) -> 
                 h = _h2(x, y, 59)
                 if best < 0:
                     cell[y, x] = out_tex[y, x]
-                    if best == -1 and rkind in ("N", "W", "NW_OUT", "NW_IN") and h < 130:
+                    if best == -1 and rkind in ("N", "W", "NW_OUT", "NW_IN") and h < 120:
                         cell[y, x] = out_sh
                 elif best == 0:
                     if rkind in ("N", "W", "NW_OUT", "NW_IN"):
-                        cell[y, x] = rim_dark if h < 145 else rim_soft
+                        cell[y, x] = rim_dark if h < 130 else rim_soft
                     else:
-                        cell[y, x] = rim_soft if h < 155 else in_tex[y, x]
-                elif best == 1 and h < 55:
+                        cell[y, x] = rim_soft if h < 140 else in_tex[y, x]
+                elif best == 1 and h < 45:
                     cell[y, x] = rim_soft
         tiles[m] = cell
     return tiles
 
 
-def _build_cobble_edge_blobs(in_tex: np.ndarray, out_tex: np.ndarray, mode: str) -> dict[int, np.ndarray]:
+def _build_cobble_edge_blobs(
+    in_tex: np.ndarray,
+    out_tex: np.ndarray,
+    mode: str,
+    slug: str,
+    out_shadow: tuple[int, int, int, int],
+) -> dict[int, np.ndarray]:
     if mode == "cobble_edge_lava":
-        c_hi, c_mid, c_line, accent = rc("kuro", 4), rc("kuro", 2), rc("kuro", 0), rc("orange", 3)
+        c_hi, c_mid, c_line, accent = rc("tarmac", 2), rc("tarmac", 1), rc("tarmac", 0), rc("red", 2)
     elif mode == "cobble_edge_moss":
-        c_hi, c_mid, c_line, accent = rc("stone", 5), rc("flagstone", 3), rc("flagstone", 0), rc("moss", 3)
-    else:
-        c_hi, c_mid, c_line, accent = rc("stone", 5), rc("flagstone", 3), rc("flagstone", 1), None
+        c_hi, c_mid, c_line, accent = rc("stone", 3), rc("flagstone", 3), rc("flagstone", 2), rc("moss", 2)
+    elif slug == "east-asian":
+        c_hi, c_mid, c_line, accent = rc("concrete", 4), rc("stone", 4), rc("stone", 3), None
+    else:  # medieval-cobble
+        c_hi, c_mid, c_line, accent = rc("flagstone", 4), rc("stone", 3), rc("flagstone", 3), None
 
     tiles: dict[int, np.ndarray] = {}
     for m in CANON_MASKS:
@@ -1116,7 +1153,7 @@ def _build_cobble_edge_blobs(in_tex: np.ndarray, out_tex: np.ndarray, mode: str)
                     if up_out or lt_out:
                         cell[y, x] = c_line if (x + y) % 5 == 0 else c_hi
                     elif dn_out or rt_out:
-                        cell[y, x] = accent if (accent and h < 65) else (c_line if (x + y) % 5 == 0 else c_mid)
+                        cell[y, x] = accent if (accent and h < 45) else (c_line if (x + y) % 5 == 0 else c_mid)
                 else:
                     above1 = y >= 1 and mask_in[y - 1, x]
                     above2 = y >= 2 and mask_in[y - 2, x]
@@ -1126,22 +1163,27 @@ def _build_cobble_edge_blobs(in_tex: np.ndarray, out_tex: np.ndarray, mode: str)
                         or (x + 1 < T and mask_in[y, x + 1])
                     )
                     if above1:
-                        cell[y, x] = c_mid if x % 5 != 0 else c_line
+                        cell[y, x] = c_line if x % 5 != 0 else out_shadow
                     elif above2:
-                        cell[y, x] = accent if (accent and h < 50) else c_line
+                        cell[y, x] = accent if (accent and h < 35) else out_shadow
                     elif adj:
-                        cell[y, x] = accent if (accent and h < 65) else c_line
+                        cell[y, x] = accent if (accent and h < 45) else out_shadow
                     else:
                         cell[y, x] = out_tex[y, x]
         tiles[m] = cell
     return tiles
 
 
-def _build_deck_frame_blobs(in_tex: np.ndarray, out_tex: np.ndarray, mode: str) -> dict[int, np.ndarray]:
+def _build_deck_frame_blobs(
+    in_tex: np.ndarray,
+    out_tex: np.ndarray,
+    mode: str,
+    out_shadow: tuple[int, int, int, int],
+) -> dict[int, np.ndarray]:
     if mode == "deck_metal":
-        c_hi, c_mid, c_sh, c_line, c_strip = rc("steel", 5), rc("steel", 3), rc("steel", 1), rc("kuro", 0), rc("teal", 4)
-    else:  # deck_wood boardwalk
-        c_hi, c_mid, c_sh, c_line, c_strip = rc("cedar", 5), rc("cedar", 3), rc("wood", 2), rc("wood", 0), rc("cedar", 4)
+        c_hi, c_mid, c_sh, c_line, c_strip = rc("tarmac", 3), rc("steel", 2), rc("tarmac", 1), rc("tarmac", 0), rc("teal", 2)
+    else:  # deck_wood boardwalk — gentle 1-step wood bevel & soft marsh shadow (ZERO dark ink box!)
+        c_hi, c_mid, c_sh, c_line, c_strip = rc("earth", 3), rc("cedar", 3), rc("earth", 1), rc("wood", 3), rc("earth", 3)
 
     tiles: dict[int, np.ndarray] = {}
     for m in CANON_MASKS:
@@ -1156,9 +1198,9 @@ def _build_deck_frame_blobs(in_tex: np.ndarray, out_tex: np.ndarray, mode: str) 
                     lt_out = (x == 0 and not w) or (x > 0 and not mask_in[y, x - 1])
                     rt_out = (x == 15 and not e) or (x < 15 and not mask_in[y, x + 1])
                     if up_out or lt_out:
-                        cell[y, x] = c_strip if (mode == "deck_metal" and (x + y) % 6 < 3) else c_hi
+                        cell[y, x] = c_strip if (mode == "deck_metal" and (x + y) % 6 < 2) else c_hi
                     elif dn_out or rt_out:
-                        cell[y, x] = c_strip if (mode == "deck_metal" and (x + y) % 6 < 3) else c_mid
+                        cell[y, x] = c_strip if (mode == "deck_metal" and (x + y) % 6 < 2) else c_mid
                 else:
                     above1 = y >= 1 and mask_in[y - 1, x]
                     above2 = y >= 2 and mask_in[y - 2, x]
@@ -1168,11 +1210,11 @@ def _build_deck_frame_blobs(in_tex: np.ndarray, out_tex: np.ndarray, mode: str) 
                         or (x + 1 < T and mask_in[y, x + 1])
                     )
                     if above1:
-                        cell[y, x] = c_mid if x % 8 != 0 else c_line
+                        cell[y, x] = c_sh if x % 8 != 0 else c_line
                     elif above2:
-                        cell[y, x] = c_sh
+                        cell[y, x] = out_shadow
                     elif adj:
-                        cell[y, x] = c_line
+                        cell[y, x] = out_shadow
                     else:
                         cell[y, x] = out_tex[y, x]
         tiles[m] = cell
@@ -1185,18 +1227,19 @@ def build_road_autotile_tiles(spec: dict[str, Any]) -> tuple[dict[int, np.ndarra
     variants = _make_interior_variants(slug)
     in_base = variants[0]
     out_tex = _make_outer_tex(spec["outerKind"])
+    out_shadow = _outer_shadow_color(spec["outerKind"])
     estyle = spec["edgeStyle"]
 
     if estyle.startswith("curb34"):
-        blobs = _build_curb34_blobs(in_base, out_tex, estyle)
+        blobs = _build_curb34_blobs(in_base, out_tex, estyle, out_shadow)
     elif estyle.startswith("ruined_curb"):
-        blobs = _build_ruined_curb_blobs(in_base, out_tex, stained=("stained" in estyle))
+        blobs = _build_ruined_curb_blobs(in_base, out_tex, out_shadow, stained=("stained" in estyle))
     elif estyle == "organic_verge":
-        blobs = _build_organic_blobs(in_base, out_tex, slug)
+        blobs = _build_organic_blobs(in_base, out_tex, slug, out_shadow)
     elif estyle.startswith("cobble_edge"):
-        blobs = _build_cobble_edge_blobs(in_base, out_tex, estyle)
+        blobs = _build_cobble_edge_blobs(in_base, out_tex, estyle, slug, out_shadow)
     elif estyle.startswith("deck_"):
-        blobs = _build_deck_frame_blobs(in_base, out_tex, estyle)
+        blobs = _build_deck_frame_blobs(in_base, out_tex, estyle, out_shadow)
     else:
         raise ValueError(f"Unknown edgeStyle: {estyle}")
 
@@ -1211,20 +1254,20 @@ def build_road_autotile_tiles(spec: dict[str, Any]) -> tuple[dict[int, np.ndarra
             if roll > 180:
                 continue
             if slug == "damaged":
-                _draw_crack_polyline(cell, [(4 + (m % 3), 5), (8, 7 + (m % 2)), (11, 10)], rc("asphalt", 0), rc("asphalt", 4))
+                _draw_crack_polyline(cell, [(4 + (m % 3), 5), (8, 7 + (m % 2)), (11, 10)], rc("asphalt", 1), rc("tarmac", 3))
             elif slug == "apocalypse":
-                _draw_crack_polyline(cell, [(4, 5 + (m % 2)), (8, 8), (11, 6 + (m % 3))], rc("asphalt", 0), rc("asphalt", 4), moss=rc("foliage", 3))
+                _draw_crack_polyline(cell, [(4, 5 + (m % 2)), (8, 8), (11, 6 + (m % 3))], rc("asphalt", 1), rc("tarmac", 3), moss=rc("foliage", 2))
             elif slug == "zombieland":
-                _draw_crack_polyline(cell, [(4, 6), (8, 8), (11, 10)], rc("asphalt", 0), rc("asphalt", 3), moss=rc("moss", 3))
+                _draw_crack_polyline(cell, [(4, 6), (8, 8), (11, 10)], rc("asphalt", 1), rc("tarmac", 3), moss=rc("moss", 1))
                 if roll < 95:
                     _set(cell, 9, 6, rc("maple", 1))
                     _set(cell, 10, 6, rc("maple", 2))
                     _set(cell, 9, 7, rc("maple", 1))
             elif slug == "badlands":
-                _draw_crack_polyline(cell, [(4, 6 + (m % 2)), (8, 8), (11, 7)], rc("asphalt", 0), rc("earth", 3))
+                _draw_crack_polyline(cell, [(4, 6 + (m % 2)), (8, 8), (11, 7)], rc("tarmac", 2), rc("earth", 2))
             elif slug == "lava-ash":
                 if roll < 130:
-                    _draw_crack_polyline(cell, [(5, 7), (8, 8), (10, 7)], rc("orange", 3), rc("red", 2))
+                    _draw_crack_polyline(cell, [(5, 7), (8, 8), (10, 7)], rc("red", 2), rc("red", 1))
 
     return blobs, variants, out_tex
 
@@ -1307,6 +1350,18 @@ def render_autotile_vqa_sheet(slug: str, out_png: Path, src_root: Path | None = 
     return out_png
 
 
+def _tile_contrast_metrics(img_path: Path) -> tuple[float, float, float]:
+    """Return (luma_std, luma_range, mean_neighbor_grad) for figure-ground calmness validation."""
+    arr = np.asarray(Image.open(img_path).convert("RGB"), dtype=np.float32)
+    luma = 0.299 * arr[:, :, 0] + 0.587 * arr[:, :, 1] + 0.114 * arr[:, :, 2]
+    std = float(np.std(luma))
+    rng = float(np.max(luma) - np.min(luma))
+    gx = np.abs(luma[:, 1:] - luma[:, :-1])
+    gy = np.abs(luma[1:, :] - luma[:-1, :])
+    grad = float((gx.sum() + gy.sum()) / (gx.size + gy.size))
+    return std, rng, grad
+
+
 def build_all_road_autotiles(vqa_dir: Path | None = None) -> dict[str, Any]:
     pal = load_palette(PAL_PATH)
     summary: dict[str, Any] = {}
@@ -1321,9 +1376,22 @@ def build_all_road_autotiles(vqa_dir: Path | None = None) -> dict[str, Any]:
             if not rep.ok:
                 bad += 1
                 errors.append(f"{slug}/{p.name}: {rep.errors}")
+        in_std, in_rng, in_grad = _tile_contrast_metrics(rdir / "m_255.png")
+        out_std, out_rng, out_grad = _tile_contrast_metrics(rdir / "outer.png")
+        if in_std > 12.5 or in_grad > 10.5:
+            bad += 1
+            errors.append(f"{slug}/m_255.png too high-contrast for walkable floor (std={in_std:.1f}, grad={in_grad:.1f})")
+        if out_std > 9.5 or out_grad > 8.5:
+            bad += 1
+            errors.append(f"{slug}/outer.png too noisy for outer ground (std={out_std:.1f}, grad={out_grad:.1f})")
         if vqa_dir is not None:
             render_autotile_vqa_sheet(slug, vqa_dir / f"{slug}_sheet.png")
-        summary[slug] = {"tiles": 53, "errors": bad}
+        summary[slug] = {
+            "tiles": 53,
+            "errors": bad,
+            "in": (round(in_std, 1), round(in_rng, 1), round(in_grad, 1)),
+            "out": (round(out_std, 1), round(out_rng, 1), round(out_grad, 1)),
+        }
 
     if errors:
         raise RuntimeError("Road autotile verification failed:\n" + "\n".join(errors[:25]))
