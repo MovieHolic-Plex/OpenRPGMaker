@@ -12,8 +12,8 @@
 | **모노레포 서브레포 사본** | `harness/object-gen-v2/` (`scripts/oss/publicSet.mjs` 공개 제외) | 모든 워크트리·에이전트가 별도 클론 없이 즉시 실행하는 바이트 동일 사본 |
 | **양방향 동기화** | `npm run object-gen-v2:sync -- status \| export [--push] \| import` | `harness/object-gen-v2/` ↔ `~/object-gen-v2` 3-way git blob 동기화 |
 | **버전 고정 & 계약 검증** | `tiledata/gen-kits.lock.json` (`kits["object-gen-v2"]`) · `npm run gen-kits:sync` | CLI 동사(`verify`, `sheet`, `pack`, `init-batch`)·`oprn-store-pack/1` 스키마·지시문 지문 추적 |
-| **하네스 CLI** | `npm run harness -- object-gen-v2 <단계>` | `status` · `init-batch` · `verify` · `verify-terrain` · `sheet` · `pack` · `ledger` · `test` · `sync` |
-| **스킬** | `assistant-skills/object-gen-v2/SKILL.md` | 코딩 에이전트 및 조수 스킬 번들(`assistantSkills.json`) |
+| **하네스 CLI** | `npm run harness -- object-gen-v2 <단계>` | `status` · `init-batch` · `verify` · `verify-terrain` · `terrain` · `sheet` · `pack` · `ledger` · `test` · `sync` |
+| **스킬** | `assistant-skills/object-gen-v2/SKILL.md` (`references/terrain.md`) | 코딩 에이전트 및 조수 스킬 번들(`assistantSkills.json` · `assistantSkillParts.json`) |
 
 ## 2. 실행 흐름 (`npm run harness -- object-gen-v2`)
 
