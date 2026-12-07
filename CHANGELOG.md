@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.544.0 — 2026-12-07
+
+### 주요 변경
+
+- **modern-city** — add 16 keyword 47-blob road autotiles & street condition overlays (#5782) (`969e6a5`)
+
+### 기능
+
+- **modern-city** — add 16 keyword 47-blob road autotiles & street condition overlays (#5782) (`969e6a5`)
+
 ## 0.543.0 — 2026-12-07
 
 ### 주요 변경
