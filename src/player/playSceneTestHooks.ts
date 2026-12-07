@@ -11,6 +11,7 @@ import { applyDebugOp, applyStatePreset, type DebugOp, type StatePreset } from "
 import { startPlayerRoute } from "@/player/playerRouteState";
 import { applySetTimeStep } from "@/player/playSceneTime";
 import { placePlayerOnCurrentMap } from "@/player/playSceneMapCommands";
+import { dialogueUi } from "@/player/playSceneDom";
 import type { MoveCommand } from "@/project/types";
 import type { PlaySceneContext } from "@/player/playSceneTypes";
 import type { RuntimeSafetyStop } from "@/player/runtimeSafetyStop";
@@ -377,6 +378,8 @@ export function installPlaySceneTestHooks(
       // 행동이 먹지 않았다(도그푸딩 2026-09-23). 맵 비교는 세션을 쓰기 **전에** 한다.
       const previousMapId = context.getMapId?.();
       if (previousMapId !== mapId && typeof context.transferTo === "function") {
+        // 다른 맵으로 순간이동할 때 이전 맵의 열려 있던 말풍선·선택지 오버레이가 새 맵에 잔류하지 않도록 즉시 닫는다(rom3-03·08·09·11·14·22).
+        dialogueUi(scene as unknown as PlaySceneContext)?.hide();
         // fade:"none" 이면 transferTo 는 await 없이 끝까지 동기로 돈다 — 호출 직후 readState 가 도착 맵을 본다.
         void context.transferTo({ mapId, x, y, fade: "none", direction: "retain" }).then(syncRuntimeState);
         syncRuntimeState();

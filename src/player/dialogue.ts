@@ -999,6 +999,15 @@ export function createDialogueUI(
         }
         const speakerName = nameplateSpeaker(request.speaker, request.textContext);
         const allowPortrait = !look.hideFace && !balloon && vnLookShowsPortraits(vnLook);
+        // 말풍선(balloon) 모드에서도 전용 흉상·업로드 초상이 명시 저작됐으면 본문 왼쪽에 콤팩트 아바타로 보여 준다(rom3-08·14·22·23).
+        const authoredBalloonFace = balloon && !look.hideFace && request.face?.resourceId
+          && (
+            request.face.presentation === "bust"
+            || request.face.resourceId.startsWith("appearance-bust_")
+            || Boolean(activeProject?.assets?.uploaded?.[request.face.resourceId])
+          )
+          ? request.face
+          : undefined;
         const stagedSpeakerFace = !wasOpen
           ? undefined
           : stageSlots.left && speakerKey !== "" && stageSlots.left.key === speakerKey
@@ -1045,6 +1054,17 @@ export function createDialogueUI(
         veilFaceEl = undefined;
         if (face && !isPortrait) {
           faceEl = renderFace(face);
+          content.append(faceEl);
+        } else if (authoredBalloonFace) {
+          const lineFaceId = faceForDialogueEmotion(activeProject, authoredBalloonFace.resourceId, look.emotion, look.expressionFace);
+          const resolvedBalloonFace: FaceGraphic = {
+            ...authoredBalloonFace,
+            presentation: "face",
+            resourceId: lineFaceId && lineFaceId !== authoredBalloonFace.resourceId ? lineFaceId : authoredBalloonFace.resourceId,
+          };
+          faceEl = renderFace(resolvedBalloonFace);
+          faceEl.classList.add("dialogue-balloon-face");
+          box.classList.add("has-balloon-face");
           content.append(faceEl);
         }
         const textColumn = el("div", { class: "dialogue-text-column" });
@@ -2615,7 +2635,12 @@ type PendingLinePortrait = { readonly url: string; readonly kind: "bust" | "face
  */
 function unsettledLinePortraits(request: DialogueTextRequest, look: DialogueLook, project: Project): PendingLinePortrait[] {
   if (runningUnderTest() || typeof window === "undefined" || typeof Image === "undefined") return [];
-  if (look.hideFace || look.container === "balloon") return [];
+  if (look.hideFace) return [];
+  if (look.container === "balloon") {
+    const rid = request.face?.resourceId;
+    const isAuthoredBust = Boolean(rid && (request.face?.presentation === "bust" || rid.startsWith("appearance-bust_") || project.assets?.uploaded?.[rid]));
+    if (!isAuthoredBust) return [];
+  }
   const faces: FaceGraphic[] = [];
   if (request.face?.resourceId) {
     faces.push(request.face);
