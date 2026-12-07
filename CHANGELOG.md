@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.543.0 — 2026-12-07
+
+### 주요 변경
+
+- **modern_city** — add 10 distinct regional streetscape themes (roads, sidewalks, biomes, trees, lamps, fountains & props) (#5781) (`1586da8`)
+
+### 기능
+
+- **modern_city** — add 10 distinct regional streetscape themes (roads, sidewalks, biomes, trees, lamps, fountains & props) (#5781) (`1586da8`)
+
 ## 0.542.0 — 2026-12-07
 
 ### 주요 변경
