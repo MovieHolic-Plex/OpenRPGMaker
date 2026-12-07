@@ -4,7 +4,7 @@
   "region": "us",
   "title": "미국 메인스트리트·보데가·상가 20종",
   "count": 20,
-  "uniqueTilesInPack": 132,
+  "uniqueTilesInPack": 149,
   "buildings": [
     {
       "id": "m034_us_corner_bodega",
@@ -17,12 +17,12 @@
       "style": "us",
       "interior": "shop",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -33,8 +33,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m034_us_mainstreet_bodega",
         "country:us",
@@ -52,7 +50,9 @@
         "bodega",
         "corner-store",
         "grocery",
-        "nyc"
+        "nyc",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -125,6 +125,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
             "us_wall_brownstone_gf_m"
@@ -167,19 +178,20 @@
           "y": 4
         },
         {
-          "part": "us_door_lobby_2x1",
+          "part": "us_door_lobby_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 3,
           "y": 5
         }
       ],
-      "dualCells": 16,
+      "dualCells": 20,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_corner_bodega.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_corner_bodega.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m034_us_brick_pizzeria",
@@ -192,12 +204,12 @@
       "style": "us",
       "interior": "restaurant",
       "width": 5,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         }
@@ -208,8 +220,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m034_us_mainstreet_bodega",
         "country:us",
@@ -226,7 +236,9 @@
         "pizzeria",
         "pizza",
         "slice-shop",
-        "brick"
+        "brick",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -299,6 +311,17 @@
           "x": 0,
           "y": 5,
           "w": 5,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
             "us_wall_brownstone_gf_m"
@@ -331,19 +354,20 @@
           "y": 4
         },
         {
-          "part": "us_door_porch_1x1",
+          "part": "us_door_porch_1x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 2,
           "y": 5
         }
       ],
-      "dualCells": 12,
+      "dualCells": 15,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_brick_pizzeria.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_brick_pizzeria.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m034_us_ny_deli",
@@ -356,12 +380,12 @@
       "style": "us",
       "interior": "restaurant",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -372,8 +396,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m034_us_mainstreet_bodega",
         "country:us",
@@ -390,7 +412,9 @@
         "deli",
         "jewish-deli",
         "sandwich-shop",
-        "nyc"
+        "nyc",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -463,6 +487,17 @@
           "x": 0,
           "y": 5,
           "w": 7,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
           "left": "us_wall_artdeco_gf_l",
           "mids": [
             "us_wall_artdeco_gf_m"
@@ -505,19 +540,20 @@
           "y": 4
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "us_door_diner_2x1",
+          "part": "us_door_diner_2x2",
           "x": 4,
           "y": 5
         }
       ],
-      "dualCells": 20,
+      "dualCells": 24,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_ny_deli.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_ny_deli.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m034_us_hardware_store",
@@ -530,12 +566,12 @@
       "style": "us",
       "interior": "shop",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -546,8 +582,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m034_us_mainstreet_bodega",
         "country:us",
@@ -563,7 +597,9 @@
         "벽돌상가",
         "hardware",
         "hardware-store",
-        "mainstreet"
+        "mainstreet",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -641,6 +677,17 @@
           "x": 0,
           "y": 5,
           "w": 8,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
             "us_wall_brownstone_gf_m"
@@ -693,24 +740,25 @@
           "y": 4
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "us_door_lobby_2x1",
+          "part": "us_door_lobby_2x2",
           "x": 3,
           "y": 5
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 5,
           "y": 5
         }
       ],
-      "dualCells": 22,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_hardware_store.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_hardware_store.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m034_us_barbershop",
@@ -723,12 +771,12 @@
       "style": "us",
       "interior": "shop",
       "width": 5,
-      "height": 5,
+      "height": 6,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 4,
+          "y": 5,
           "w": 1,
           "h": 1
         }
@@ -739,8 +787,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m034_us_mainstreet_bodega",
         "country:us",
@@ -756,7 +802,9 @@
         "근린상가",
         "barbershop",
         "barber",
-        "mainstreet"
+        "mainstreet",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -810,6 +858,17 @@
           "x": 0,
           "y": 4,
           "w": 5,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
             "us_wall_brownstone_gf_m"
@@ -837,19 +896,20 @@
           "y": 3
         },
         {
-          "part": "us_door_porch_1x1",
+          "part": "us_door_porch_1x2",
           "x": 1,
           "y": 4
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 2,
           "y": 4
         }
       ],
-      "dualCells": 8,
+      "dualCells": 11,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_barbershop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_barbershop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m034_us_bookstore_cafe",
@@ -862,12 +922,12 @@
       "style": "us",
       "interior": "cafe",
       "width": 7,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -878,8 +938,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m034_us_mainstreet_bodega",
         "country:us",
@@ -896,7 +954,9 @@
         "bookstore",
         "coffeehouse",
         "cafe",
-        "indie"
+        "indie",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -981,6 +1041,17 @@
           "x": 0,
           "y": 6,
           "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
             "us_wall_brownstone_gf_m"
@@ -1038,19 +1109,20 @@
           "y": 5
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "us_door_stoop_2x1",
+          "part": "us_door_stoop_2x2",
           "x": 4,
           "y": 6
         }
       ],
-      "dualCells": 21,
+      "dualCells": 25,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_bookstore_cafe.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_bookstore_cafe.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m034_us_jazz_bar",
@@ -1063,12 +1135,12 @@
       "style": "us",
       "interior": "pub",
       "width": 6,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1079,8 +1151,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m034_us_mainstreet_bodega",
         "country:us",
@@ -1097,7 +1167,9 @@
         "jazz-bar",
         "blues",
         "club",
-        "nightlife"
+        "nightlife",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1182,6 +1254,17 @@
           "x": 0,
           "y": 6,
           "w": 6,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
             "us_wall_brownstone_gf_m"
@@ -1229,24 +1312,25 @@
           "y": 5
         },
         {
-          "part": "us_door_lobby_2x1",
+          "part": "us_door_lobby_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "us_win_sash_lit",
+          "part": "us_win_sash_lit_gf2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "us_win_sash_lit",
+          "part": "us_win_sash_lit_gf2",
           "x": 4,
           "y": 6
         }
       ],
-      "dualCells": 21,
+      "dualCells": 25,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_jazz_bar.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_jazz_bar.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m034_us_sports_tavern",
@@ -1259,12 +1343,12 @@
       "style": "us",
       "interior": "pub",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1275,8 +1359,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m034_us_mainstreet_bodega",
         "country:us",
@@ -1293,7 +1375,9 @@
         "sports-bar",
         "tavern",
         "grill",
-        "pub"
+        "pub",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1383,6 +1467,17 @@
           "x": 0,
           "y": 6,
           "w": 8,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
             "us_wall_brownstone_gf_m"
@@ -1445,19 +1540,20 @@
           "y": 5
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "us_door_diner_2x1",
+          "part": "us_door_diner_2x2",
           "x": 4,
           "y": 6
         }
       ],
-      "dualCells": 28,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_sports_tavern.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_sports_tavern.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m034_us_corner_pharmacy",
@@ -1470,12 +1566,12 @@
       "style": "us",
       "interior": "shop",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -1486,8 +1582,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m034_us_mainstreet_bodega",
         "country:us",
@@ -1503,7 +1597,9 @@
         "메인스트리트",
         "pharmacy",
         "drugstore",
-        "soda-fountain"
+        "soda-fountain",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1576,6 +1672,17 @@
           "x": 0,
           "y": 5,
           "w": 7,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
           "left": "us_wall_clapboard_gf_l",
           "mids": [
             "us_wall_clapboard_gf_m"
@@ -1618,19 +1725,20 @@
           "y": 4
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "us_door_diner_2x1",
+          "part": "us_door_diner_2x2",
           "x": 4,
           "y": 5
         }
       ],
-      "dualCells": 17,
+      "dualCells": 21,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_corner_pharmacy.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_corner_pharmacy.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m034_us_vinyl_comic_shop",
@@ -1643,12 +1751,12 @@
       "style": "us",
       "interior": "shop",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -1659,8 +1767,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m034_us_mainstreet_bodega",
         "country:us",
@@ -1677,7 +1783,9 @@
         "음반점",
         "vinyl",
         "record-store",
-        "comic-shop"
+        "comic-shop",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1750,6 +1858,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "us_wall_suburb_blue_gf_l",
           "mids": [
             "us_wall_suburb_blue_gf_m"
@@ -1792,19 +1911,20 @@
           "y": 4
         },
         {
-          "part": "us_door_lobby_2x1",
+          "part": "us_door_lobby_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 3,
           "y": 5
         }
       ],
-      "dualCells": 17,
+      "dualCells": 21,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_vinyl_comic_shop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_vinyl_comic_shop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m034_us_bakery_bagel",
@@ -1817,12 +1937,12 @@
       "style": "us",
       "interior": "cafe",
       "width": 6,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1833,8 +1953,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m034_us_mainstreet_bodega",
         "country:us",
@@ -1851,7 +1969,9 @@
         "bakery",
         "bagel",
         "pastry",
-        "nyc"
+        "nyc",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1934,6 +2054,17 @@
           "x": 0,
           "y": 6,
           "w": 6,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
             "us_wall_brownstone_gf_m"
@@ -1971,19 +2102,20 @@
           "y": 5
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "us_door_lobby_2x1",
+          "part": "us_door_lobby_2x2",
           "x": 3,
           "y": 6
         }
       ],
-      "dualCells": 14,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_bakery_bagel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_bakery_bagel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m034_us_laundromat",
@@ -1996,12 +2128,12 @@
       "style": "us",
       "interior": "shop",
       "width": 7,
-      "height": 5,
-      "tier": "small",
+      "height": 6,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 4,
+          "y": 5,
           "w": 2,
           "h": 1
         }
@@ -2012,8 +2144,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m034_us_mainstreet_bodega",
         "country:us",
@@ -2029,7 +2159,9 @@
         "근린상가",
         "laundromat",
         "laundry",
-        "coin-laundry"
+        "coin-laundry",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2095,6 +2227,17 @@
           "x": 0,
           "y": 4,
           "w": 7,
+          "left": "us_wall_diner_l",
+          "mids": [
+            "us_wall_diner_mA"
+          ],
+          "right": "us_wall_diner_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
           "left": "us_wall_diner_gf_l",
           "mids": [
             "us_wall_diner_gf_m"
@@ -2127,24 +2270,25 @@
           "y": 3
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 1,
           "y": 4
         },
         {
-          "part": "us_door_diner_2x1",
+          "part": "us_door_diner_2x2",
           "x": 3,
           "y": 4
         },
         {
-          "part": "us_win_ribbon",
+          "part": "us_win_ribbon_gf2",
           "x": 5,
           "y": 4
         }
       ],
-      "dualCells": 16,
+      "dualCells": 21,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_laundromat.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_laundromat.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m034_us_florist_greenhouse",
@@ -2157,12 +2301,12 @@
       "style": "us",
       "interior": "shop",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -2173,8 +2317,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m034_us_mainstreet_bodega",
         "country:us",
@@ -2190,7 +2332,9 @@
         "화원",
         "florist",
         "flower-shop",
-        "greenhouse"
+        "greenhouse",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2263,6 +2407,17 @@
           "x": 0,
           "y": 5,
           "w": 7,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
           "left": "us_wall_clapboard_gf_l",
           "mids": [
             "us_wall_clapboard_gf_m"
@@ -2295,19 +2450,20 @@
           "y": 4
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "us_door_lobby_2x1",
+          "part": "us_door_lobby_2x2",
           "x": 4,
           "y": 5
         }
       ],
-      "dualCells": 18,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_florist_greenhouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_florist_greenhouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m034_us_irish_pub",
@@ -2320,12 +2476,12 @@
       "style": "us",
       "interior": "pub",
       "width": 7,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2336,8 +2492,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m034_us_mainstreet_bodega",
         "country:us",
@@ -2354,7 +2508,9 @@
         "irish-pub",
         "pub",
         "tavern",
-        "brick"
+        "brick",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2432,6 +2588,17 @@
           "x": 0,
           "y": 6,
           "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
             "us_wall_brownstone_gf_m"
@@ -2489,19 +2656,20 @@
           "y": 5
         },
         {
-          "part": "us_door_stoop_2x1",
+          "part": "us_door_stoop_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 4,
           "y": 6
         }
       ],
-      "dualCells": 18,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_irish_pub.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_irish_pub.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m034_us_tailor_cleaner",
@@ -2514,12 +2682,12 @@
       "style": "us",
       "interior": "shop",
       "width": 5,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         }
@@ -2530,8 +2698,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m034_us_mainstreet_bodega",
         "country:us",
@@ -2547,7 +2713,9 @@
         "세탁소",
         "tailor",
         "dry-cleaner",
-        "mainstreet"
+        "mainstreet",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2620,6 +2788,17 @@
           "x": 0,
           "y": 5,
           "w": 5,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
           "left": "us_wall_artdeco_gf_l",
           "mids": [
             "us_wall_artdeco_gf_m"
@@ -2652,19 +2831,20 @@
           "y": 4
         },
         {
-          "part": "us_door_porch_1x1",
+          "part": "us_door_porch_1x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 2,
           "y": 5
         }
       ],
-      "dualCells": 12,
+      "dualCells": 15,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_tailor_cleaner.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_tailor_cleaner.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m034_us_smalltown_bank",
@@ -2677,12 +2857,12 @@
       "style": "us",
       "interior": "office",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2693,8 +2873,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m034_us_mainstreet_bodega",
         "country:us",
@@ -2711,7 +2889,9 @@
         "금융",
         "bank",
         "small-town",
-        "civic"
+        "civic",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2801,6 +2981,17 @@
           "x": 0,
           "y": 6,
           "w": 8,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
           "left": "us_wall_artdeco_gf_l",
           "mids": [
             "us_wall_artdeco_gf_m"
@@ -2868,24 +3059,25 @@
           "y": 5
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 5,
           "y": 6
         }
       ],
-      "dualCells": 24,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_smalltown_bank.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_smalltown_bank.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m034_us_antique_thrift",
@@ -2898,12 +3090,12 @@
       "style": "us",
       "interior": "shop",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2914,8 +3106,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m034_us_mainstreet_bodega",
         "country:us",
@@ -2932,7 +3122,9 @@
         "antique",
         "thrift",
         "emporium",
-        "vintage"
+        "vintage",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3010,6 +3202,17 @@
           "x": 0,
           "y": 6,
           "w": 5,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
             "us_wall_brownstone_gf_m"
@@ -3042,12 +3245,12 @@
           "y": 5
         },
         {
-          "part": "us_door_stoop_2x1",
+          "part": "us_door_stoop_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "us_win_sash_lit",
+          "part": "us_win_sash_lit_gf2",
           "x": 3,
           "y": 6
         },
@@ -3116,6 +3319,17 @@
           "x": 5,
           "y": 6,
           "w": 3,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 3,
           "left": "us_wall_clapboard_gf_l",
           "mids": [
             "us_wall_clapboard_gf_m"
@@ -3138,14 +3352,15 @@
           "y": 5
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 5,
           "y": 6
         }
       ],
-      "dualCells": 18,
+      "dualCells": 23,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_antique_thrift.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_antique_thrift.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m034_us_taco_craftbeer",
@@ -3158,12 +3373,12 @@
       "style": "us",
       "interior": "restaurant",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -3174,8 +3389,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m034_us_mainstreet_bodega",
         "country:us",
@@ -3192,7 +3405,9 @@
         "taco",
         "craft-beer",
         "taqueria",
-        "taproom"
+        "taproom",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3265,6 +3480,17 @@
           "x": 0,
           "y": 5,
           "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
             "us_wall_brownstone_gf_m"
@@ -3317,19 +3543,20 @@
           "y": 4
         },
         {
-          "part": "us_door_diner_2x1",
+          "part": "us_door_diner_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 4,
           "y": 5
         }
       ],
-      "dualCells": 20,
+      "dualCells": 24,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_taco_craftbeer.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_taco_craftbeer.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m034_us_mainstreet_arcade_row",
@@ -3342,18 +3569,18 @@
       "style": "us",
       "interior": "shop",
       "width": 10,
-      "height": 7,
-      "tier": "small",
+      "height": 8,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3364,8 +3591,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m034_us_mainstreet_bodega",
         "country:us",
@@ -3381,7 +3606,9 @@
         "상점가",
         "arcade-row",
         "mainstreet",
-        "brick-row"
+        "brick-row",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3461,6 +3688,17 @@
           "x": 0,
           "y": 6,
           "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
             "us_wall_brownstone_gf_m"
@@ -3543,6 +3781,17 @@
           "macro": "wall_span",
           "x": 4,
           "y": 6,
+          "w": 3,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
           "w": 3,
           "left": "us_wall_artdeco_gf_l",
           "mids": [
@@ -3626,6 +3875,17 @@
           "macro": "wall_span",
           "x": 7,
           "y": 6,
+          "w": 3,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
           "w": 3,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
@@ -3709,24 +3969,25 @@
           "y": 5
         },
         {
-          "part": "us_door_lobby_2x1",
+          "part": "us_door_lobby_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "us_door_diner_2x1",
+          "part": "us_door_diner_2x2",
           "x": 7,
           "y": 6
         }
       ],
-      "dualCells": 34,
+      "dualCells": 40,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_mainstreet_arcade_row.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_mainstreet_arcade_row.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m034_us_grand_brick_emporium",
@@ -3739,18 +4000,18 @@
       "style": "us",
       "interior": "shop",
       "width": 11,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 9,
+          "y": 10,
           "w": 1,
           "h": 1
         }
@@ -3761,8 +4022,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m034_us_mainstreet_bodega",
         "country:us",
@@ -3779,7 +4038,9 @@
         "메인스트리트",
         "emporium",
         "flagship",
-        "corner-building"
+        "corner-building",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3905,6 +4166,17 @@
           "x": 0,
           "y": 9,
           "w": 8,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 8,
           "left": "us_wall_artdeco_gf_l",
           "mids": [
             "us_wall_artdeco_gf_m"
@@ -4032,17 +4304,17 @@
           "y": 8
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "us_door_lobby_2x1",
+          "part": "us_door_lobby_2x2",
           "x": 3,
           "y": 9
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 5,
           "y": 9
         },
@@ -4135,6 +4407,17 @@
           "x": 8,
           "y": 9,
           "w": 3,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 10,
+          "w": 3,
           "left": "us_wall_artdeco_gf_l",
           "mids": [
             "us_wall_artdeco_gf_m"
@@ -4162,14 +4445,15 @@
           "y": 8
         },
         {
-          "part": "us_door_porch_1x1",
+          "part": "us_door_porch_1x2",
           "x": 9,
           "y": 9
         }
       ],
-      "dualCells": 60,
+      "dualCells": 67,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_grand_brick_emporium.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_grand_brick_emporium.png",
+      "tallGroundFloor": true
     }
   ]
 }

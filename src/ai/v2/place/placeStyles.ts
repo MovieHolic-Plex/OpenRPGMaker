@@ -36,7 +36,7 @@ export const PLACE_STYLES = [
   { id: "murim", about: "wuxia martial world (murim_wuxia): outdoor via spec.villageCanvas, interior via spec.layout" },
   { id: "campus", about: "modern school/campus (modern_campus): for a school rooftop call compose_campus_grounds{style:'rooftop'}; for campus grounds use compose_campus_grounds{style:'school'|'university'} or spec.villageCanvas; classroom/interior via spec.layout" },
   { id: "gothic", about: "gothic manor/graveyard (gothic_manor): outdoor via spec.villageCanvas, interior via spec.layout" },
-  { id: "modern", about: "generic modern interiors (interior with layout, modern_city room kit)" },
+  { id: "modern", about: "global modern city streets (street with preset jp|kr|cn|us|eu|sea|kp|af|latam|global) and modern interiors (interior with layout, modern_city)" },
   { id: "monster", about: "monster-collecting (Pokémon-like) starter town: village, empty project only" },
 ] as const satisfies readonly PlaceStyle[];
 

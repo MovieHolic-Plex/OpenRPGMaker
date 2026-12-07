@@ -4,7 +4,7 @@
   "region": "global",
   "title": "중동 사막 석회 안뜰 주택·마슈라비야 빌라·바자르 수크·찻집 20종",
   "count": 20,
-  "uniqueTilesInPack": 83,
+  "uniqueTilesInPack": 93,
   "buildings": [
     {
       "id": "m091_al_fahidi_badgir_house",
@@ -17,12 +17,12 @@
       "style": "mena-gulf-badgir",
       "interior": "courtyard_house",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -33,8 +33,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m091_gl_mena_souq",
         "country:global",
@@ -58,7 +56,9 @@
         "courtyard-house",
         "limestone",
         "gulf",
-        "residential"
+        "residential",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -133,6 +133,17 @@
           "x": 5,
           "y": 7,
           "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 5,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -211,6 +222,17 @@
           "x": 0,
           "y": 7,
           "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -253,29 +275,30 @@
           "y": 6
         },
         {
-          "part": "m091_door_bazaar_portal_2x1",
+          "part": "m091_door_bazaar_portal_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 6,
           "y": 7
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 8,
           "y": 7
         }
       ],
-      "dualCells": 19,
+      "dualCells": 24,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m091_gl_mena_souq/assembled/m091_al_fahidi_badgir_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m091_gl_mena_souq/assembled/m091_al_fahidi_badgir_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m091_riyadh_najdi_courtyard_villa",
@@ -288,18 +311,18 @@
       "style": "mena-najdi-villa",
       "interior": "courtyard_villa",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -310,8 +333,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m091_gl_mena_souq",
         "country:global",
@@ -335,7 +356,9 @@
         "courtyard-villa",
         "villa",
         "crenellation",
-        "residential"
+        "residential",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -422,6 +445,17 @@
           "x": 0,
           "y": 7,
           "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -512,6 +546,17 @@
           "x": 8,
           "y": 7,
           "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
+          "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -590,6 +635,17 @@
           "x": 4,
           "y": 7,
           "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -652,29 +708,30 @@
           "y": 6
         },
         {
-          "part": "m091_door_bazaar_portal_2x1",
+          "part": "m091_door_bazaar_portal_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 6,
           "y": 7
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 9,
           "y": 7
         }
       ],
-      "dualCells": 24,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m091_gl_mena_souq/assembled/m091_riyadh_najdi_courtyard_villa.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m091_gl_mena_souq/assembled/m091_riyadh_najdi_courtyard_villa.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m091_amman_white_limestone_villa",
@@ -687,12 +744,12 @@
       "style": "mena-levant-villa",
       "interior": "villa",
       "width": 9,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -703,8 +760,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m091_gl_mena_souq",
         "country:global",
@@ -727,7 +782,9 @@
         "levant",
         "limestone-villa",
         "terraced-villa",
-        "residential"
+        "residential",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -817,6 +874,17 @@
           "x": 0,
           "y": 7,
           "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -895,6 +963,17 @@
           "x": 4,
           "y": 7,
           "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 5,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -942,24 +1021,25 @@
           "y": 6
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 5,
           "y": 7
         }
       ],
-      "dualCells": 16,
+      "dualCells": 20,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m091_gl_mena_souq/assembled/m091_amman_white_limestone_villa.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m091_gl_mena_souq/assembled/m091_amman_white_limestone_villa.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m091_doha_waqif_souq_arcade",
@@ -972,24 +1052,24 @@
       "style": "mena-souq-arcade",
       "interior": "bazaar_arcade",
       "width": 13,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1000,8 +1080,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m091_gl_mena_souq",
         "country:global",
@@ -1025,7 +1103,9 @@
         "souq",
         "arcade",
         "market",
-        "commercial"
+        "commercial",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -1088,6 +1168,17 @@
           "x": 4,
           "y": 6,
           "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 5,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -1154,6 +1245,17 @@
           "x": 0,
           "y": 6,
           "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -1219,6 +1321,17 @@
           "macro": "wall_span",
           "x": 9,
           "y": 6,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 7,
           "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -1277,29 +1390,30 @@
           "y": 5
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "m091_door_bazaar_portal_2x1",
+          "part": "m091_door_bazaar_portal_2x2",
           "x": 5,
           "y": 6
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 8,
           "y": 6
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 10,
           "y": 6
         }
       ],
-      "dualCells": 27,
+      "dualCells": 34,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m091_gl_mena_souq/assembled/m091_doha_waqif_souq_arcade.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m091_gl_mena_souq/assembled/m091_doha_waqif_souq_arcade.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m091_muscat_muttrah_spice_emporium",
@@ -1312,12 +1426,12 @@
       "style": "mena-omani-souq",
       "interior": "spice_shop",
       "width": 9,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1328,8 +1442,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m091_gl_mena_souq",
         "country:global",
@@ -1354,7 +1466,9 @@
         "spice-shop",
         "emporium",
         "souq",
-        "commercial"
+        "commercial",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1416,6 +1530,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 9,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 9,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -1469,24 +1594,25 @@
           "y": 5
         },
         {
-          "part": "m091_door_bazaar_portal_2x1",
+          "part": "m091_door_bazaar_portal_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 25,
+      "dualCells": 31,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m091_gl_mena_souq/assembled/m091_muscat_muttrah_spice_emporium.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m091_gl_mena_souq/assembled/m091_muscat_muttrah_spice_emporium.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m091_persian_carpet_bazaar_hall",
@@ -1499,18 +1625,18 @@
       "style": "mena-carpet-bazaar",
       "interior": "carpet_shop",
       "width": 11,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -1521,8 +1647,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m091_gl_mena_souq",
         "country:global",
@@ -1546,7 +1670,9 @@
         "bazaar",
         "souq",
         "dome",
-        "commercial"
+        "commercial",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1621,6 +1747,17 @@
           "x": 3,
           "y": 7,
           "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
+          "w": 5,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -1687,6 +1824,17 @@
           "x": 0,
           "y": 7,
           "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 3,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -1752,6 +1900,17 @@
           "macro": "wall_span",
           "x": 8,
           "y": 7,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
           "w": 3,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -1820,29 +1979,30 @@
           "y": 6
         },
         {
-          "part": "m091_door_bazaar_portal_2x1",
+          "part": "m091_door_bazaar_portal_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 6,
           "y": 7
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 8,
           "y": 7
         }
       ],
-      "dualCells": 27,
+      "dualCells": 34,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m091_gl_mena_souq/assembled/m091_persian_carpet_bazaar_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m091_gl_mena_souq/assembled/m091_persian_carpet_bazaar_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m091_majlis_mint_teahouse",
@@ -1855,12 +2015,12 @@
       "style": "mena-majlis-teahouse",
       "interior": "teahouse",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -1871,8 +2031,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cafe",
         "pack:m091_gl_mena_souq",
         "country:global",
@@ -1895,7 +2053,9 @@
         "mint-tea",
         "cafe",
         "souq",
-        "limestone"
+        "limestone",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1958,6 +2118,17 @@
           "x": 0,
           "y": 5,
           "w": 7,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -2005,19 +2176,20 @@
           "y": 4
         },
         {
-          "part": "m091_door_bazaar_portal_2x1",
+          "part": "m091_door_bazaar_portal_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 4,
           "y": 5
         }
       ],
-      "dualCells": 18,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m091_gl_mena_souq/assembled/m091_majlis_mint_teahouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m091_gl_mena_souq/assembled/m091_majlis_mint_teahouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m091_jeddah_roshan_townhouse",
@@ -2030,12 +2202,12 @@
       "style": "mena-hejaz-roshan",
       "interior": "townhouse",
       "width": 6,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -2046,8 +2218,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m091_gl_mena_souq",
         "country:global",
@@ -2070,7 +2240,9 @@
         "roshan",
         "mashrabiya",
         "townhouse",
-        "residential"
+        "residential",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2169,6 +2341,17 @@
           "x": 0,
           "y": 8,
           "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 6,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -2226,14 +2409,15 @@
           "y": 7
         },
         {
-          "part": "m091_door_bazaar_portal_2x1",
+          "part": "m091_door_bazaar_portal_2x2",
           "x": 2,
           "y": 8
         }
       ],
-      "dualCells": 17,
+      "dualCells": 19,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m091_gl_mena_souq/assembled/m091_jeddah_roshan_townhouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m091_gl_mena_souq/assembled/m091_jeddah_roshan_townhouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m091_doha_windcatcher_townhouse",
@@ -2246,12 +2430,12 @@
       "style": "mena-gulf-townhouse",
       "interior": "townhouse",
       "width": 7,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -2262,8 +2446,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m091_gl_mena_souq",
         "country:global",
@@ -2287,7 +2469,9 @@
         "windcatcher",
         "townhouse",
         "gulf",
-        "residential"
+        "residential",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2374,6 +2558,17 @@
           "x": 0,
           "y": 8,
           "w": 7,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 7,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -2421,24 +2616,25 @@
           "y": 7
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 5,
           "y": 8
         }
       ],
-      "dualCells": 18,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m091_gl_mena_souq/assembled/m091_doha_windcatcher_townhouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m091_gl_mena_souq/assembled/m091_doha_windcatcher_townhouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m091_levant_qahwa_coffee_roastery",
@@ -2451,12 +2647,12 @@
       "style": "mena-levant-cafe",
       "interior": "coffee_shop",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -2467,8 +2663,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cafe",
         "pack:m091_gl_mena_souq",
         "country:global",
@@ -2493,7 +2687,9 @@
         "teahouse",
         "cafe",
         "levant",
-        "amman"
+        "amman",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2559,6 +2755,17 @@
           "x": 0,
           "y": 5,
           "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -2612,6 +2819,17 @@
           "macro": "wall_span",
           "x": 5,
           "y": 5,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
           "w": 3,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -2650,24 +2868,25 @@
           "y": 4
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 3,
           "y": 5
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 5,
           "y": 5
         }
       ],
-      "dualCells": 14,
+      "dualCells": 19,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m091_gl_mena_souq/assembled/m091_levant_qahwa_coffee_roastery.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m091_gl_mena_souq/assembled/m091_levant_qahwa_coffee_roastery.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m091_gold_souq_jewelers_pavilion",
@@ -2680,18 +2899,18 @@
       "style": "mena-gold-souq",
       "interior": "jewelry_shop",
       "width": 10,
-      "height": 7,
-      "tier": "small",
+      "height": 8,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2702,8 +2921,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m091_gl_mena_souq",
         "country:global",
@@ -2727,7 +2944,9 @@
         "bazaar",
         "souq",
         "dubai",
-        "commercial"
+        "commercial",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2790,6 +3009,17 @@
           "x": 3,
           "y": 6,
           "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -2856,6 +3086,17 @@
           "x": 0,
           "y": 6,
           "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -2921,6 +3162,17 @@
           "macro": "wall_span",
           "x": 7,
           "y": 6,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
           "w": 3,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -2979,24 +3231,25 @@
           "y": 5
         },
         {
-          "part": "m091_door_bazaar_portal_2x1",
+          "part": "m091_door_bazaar_portal_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 7,
           "y": 6
         }
       ],
-      "dualCells": 24,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m091_gl_mena_souq/assembled/m091_gold_souq_jewelers_pavilion.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m091_gl_mena_souq/assembled/m091_gold_souq_jewelers_pavilion.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m091_amman_mashrabiya_duplex",
@@ -3009,18 +3262,18 @@
       "style": "mena-amman-duplex",
       "interior": "duplex_villa",
       "width": 8,
-      "height": 8,
+      "height": 9,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -3031,8 +3284,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m091_gl_mena_souq",
         "country:global",
@@ -3055,7 +3306,9 @@
         "duplex",
         "limestone-villa",
         "jordan",
-        "residential"
+        "residential",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -3142,6 +3395,17 @@
           "x": 0,
           "y": 7,
           "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -3199,19 +3463,20 @@
           "y": 5
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "m091_door_bazaar_portal_2x1",
+          "part": "m091_door_bazaar_portal_2x2",
           "x": 5,
           "y": 7
         }
       ],
-      "dualCells": 20,
+      "dualCells": 24,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m091_gl_mena_souq/assembled/m091_amman_mashrabiya_duplex.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m091_gl_mena_souq/assembled/m091_amman_mashrabiya_duplex.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m091_brass_lantern_coppersmith_souq",
@@ -3224,12 +3489,12 @@
       "style": "mena-artisan-souq",
       "interior": "craft_shop",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3240,8 +3505,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m091_gl_mena_souq",
         "country:global",
@@ -3265,7 +3528,9 @@
         "souq",
         "bazaar",
         "artisan",
-        "commercial"
+        "commercial",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3328,6 +3593,17 @@
           "x": 0,
           "y": 6,
           "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -3385,6 +3661,17 @@
           "x": 5,
           "y": 6,
           "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 3,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -3427,19 +3714,20 @@
           "y": 5
         },
         {
-          "part": "m091_door_bazaar_portal_2x1",
+          "part": "m091_door_bazaar_portal_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 5,
           "y": 6
         }
       ],
-      "dualCells": 17,
+      "dualCells": 21,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m091_gl_mena_souq/assembled/m091_brass_lantern_coppersmith_souq.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m091_gl_mena_souq/assembled/m091_brass_lantern_coppersmith_souq.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m091_muscat_fort_style_manor",
@@ -3452,12 +3740,12 @@
       "style": "mena-omani-manor",
       "interior": "manor",
       "width": 12,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -3468,8 +3756,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m091_gl_mena_souq",
         "country:global",
@@ -3493,7 +3779,9 @@
         "courtyard-manor",
         "limestone",
         "dome",
-        "residential"
+        "residential",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3592,6 +3880,17 @@
           "x": 0,
           "y": 8,
           "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -3693,6 +3992,17 @@
           "macro": "wall_span",
           "x": 8,
           "y": 8,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 9,
           "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -3771,6 +4081,17 @@
           "macro": "wall_span",
           "x": 4,
           "y": 8,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
           "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -3839,34 +4160,35 @@
           "y": 7
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "m091_door_bazaar_portal_2x1",
+          "part": "m091_door_bazaar_portal_2x2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 9,
           "y": 8
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 10,
           "y": 8
         }
       ],
-      "dualCells": 28,
+      "dualCells": 34,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m091_gl_mena_souq/assembled/m091_muscat_fort_style_manor.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m091_gl_mena_souq/assembled/m091_muscat_fort_style_manor.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m091_perfume_oud_apothecary",
@@ -3879,12 +4201,12 @@
       "style": "mena-souq-boutique",
       "interior": "perfume_shop",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -3895,8 +4217,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m091_gl_mena_souq",
         "country:global",
@@ -3920,7 +4240,9 @@
         "apothecary",
         "souq",
         "boutique",
-        "commercial"
+        "commercial",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3983,6 +4305,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -4020,14 +4353,15 @@
           "y": 4
         },
         {
-          "part": "m091_door_bazaar_portal_2x1",
+          "part": "m091_door_bazaar_portal_2x2",
           "x": 2,
           "y": 5
         }
       ],
-      "dualCells": 12,
+      "dualCells": 14,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m091_gl_mena_souq/assembled/m091_perfume_oud_apothecary.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m091_gl_mena_souq/assembled/m091_perfume_oud_apothecary.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m091_caravanserai_khan_inn",
@@ -4040,24 +4374,24 @@
       "style": "mena-caravanserai",
       "interior": "inn",
       "width": 13,
-      "height": 9,
-      "tier": "small",
+      "height": 10,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -4068,8 +4402,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:hospitality",
         "pack:m091_gl_mena_souq",
         "country:global",
@@ -4094,7 +4426,9 @@
         "courtyard-inn",
         "badgir",
         "dome",
-        "hospitality"
+        "hospitality",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4181,6 +4515,17 @@
           "x": 4,
           "y": 8,
           "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
+          "w": 5,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -4259,6 +4604,17 @@
           "x": 0,
           "y": 8,
           "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -4336,6 +4692,17 @@
           "macro": "wall_span",
           "x": 9,
           "y": 8,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 9,
           "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -4404,29 +4771,30 @@
           "y": 7
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "m091_door_bazaar_portal_2x1",
+          "part": "m091_door_bazaar_portal_2x2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 8,
           "y": 8
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 10,
           "y": 8
         }
       ],
-      "dualCells": 35,
+      "dualCells": 42,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m091_gl_mena_souq/assembled/m091_caravanserai_khan_inn.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m091_gl_mena_souq/assembled/m091_caravanserai_khan_inn.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m091_dates_sweets_baklava_house",
@@ -4439,12 +4807,12 @@
       "style": "mena-sweets-house",
       "interior": "bakery",
       "width": 7,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -4455,8 +4823,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cafe",
         "pack:m091_gl_mena_souq",
         "country:global",
@@ -4480,7 +4846,9 @@
         "confectionery",
         "bakery",
         "souq",
-        "cafe"
+        "cafe",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4558,6 +4926,17 @@
           "x": 0,
           "y": 6,
           "w": 7,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -4590,19 +4969,20 @@
           "y": 5
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 4,
           "y": 6
         }
       ],
-      "dualCells": 12,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m091_gl_mena_souq/assembled/m091_dates_sweets_baklava_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m091_gl_mena_souq/assembled/m091_dates_sweets_baklava_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m091_desert_corner_kiosk_teabar",
@@ -4615,12 +4995,12 @@
       "style": "mena-alley-teabar",
       "interior": "tea_stall",
       "width": 5,
-      "height": 5,
+      "height": 6,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 4,
+          "y": 5,
           "w": 2,
           "h": 1
         }
@@ -4631,8 +5011,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:cafe",
         "pack:m091_gl_mena_souq",
         "country:global",
@@ -4655,7 +5033,9 @@
         "alley",
         "kiosk",
         "souq",
-        "cafe"
+        "cafe",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -4706,6 +5086,17 @@
           "x": 0,
           "y": 4,
           "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -4728,19 +5119,20 @@
           "y": 3
         },
         {
-          "part": "m091_door_bazaar_portal_2x1",
+          "part": "m091_door_bazaar_portal_2x2",
           "x": 1,
           "y": 4
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 3,
           "y": 4
         }
       ],
-      "dualCells": 8,
+      "dualCells": 11,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m091_gl_mena_souq/assembled/m091_desert_corner_kiosk_teabar.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m091_gl_mena_souq/assembled/m091_desert_corner_kiosk_teabar.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m091_riyadh_modern_salmani_villa",
@@ -4753,12 +5145,12 @@
       "style": "mena-salmani-modern",
       "interior": "modern_villa",
       "width": 11,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -4769,8 +5161,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m091_gl_mena_souq",
         "country:global",
@@ -4793,7 +5183,9 @@
         "contemporary-villa",
         "limestone",
         "mashrabiya",
-        "residential"
+        "residential",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4880,6 +5272,17 @@
           "x": 0,
           "y": 7,
           "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -4958,6 +5361,17 @@
           "x": 6,
           "y": 7,
           "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 8,
+          "w": 5,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -5015,24 +5429,25 @@
           "y": 6
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 22,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m091_gl_mena_souq/assembled/m091_riyadh_modern_salmani_villa.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m091_gl_mena_souq/assembled/m091_riyadh_modern_salmani_villa.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m091_al_fahidi_heritage_majlis_hall",
@@ -5045,24 +5460,24 @@
       "style": "mena-heritage-majlis",
       "interior": "cultural_hall",
       "width": 12,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -5073,8 +5488,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m091_gl_mena_souq",
         "country:global",
@@ -5100,7 +5513,9 @@
         "windcatcher",
         "dome",
         "cultural-hall",
-        "civic"
+        "civic",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5199,6 +5614,17 @@
           "x": 4,
           "y": 9,
           "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 10,
+          "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -5289,6 +5715,17 @@
           "x": 0,
           "y": 9,
           "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -5378,6 +5815,17 @@
           "macro": "wall_span",
           "x": 8,
           "y": 9,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 10,
           "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -5476,24 +5924,25 @@
           "y": 8
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "m091_door_bazaar_portal_2x1",
+          "part": "m091_door_bazaar_portal_2x2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 9,
           "y": 9
         }
       ],
-      "dualCells": 42,
+      "dualCells": 48,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m091_gl_mena_souq/assembled/m091_al_fahidi_heritage_majlis_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m091_gl_mena_souq/assembled/m091_al_fahidi_heritage_majlis_hall.png",
+      "tallGroundFloor": true
     }
   ]
 }

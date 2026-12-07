@@ -10,8 +10,7 @@ import {
 import { graftedTilesetImageUrl, setSkippedGraftSourceResolver, setUploadedGraftSourceUrlResolver } from "@/assets/tileGraftImageCache";
 import { isExportAssetMode, withInlineAsset } from "@/assets/inlineAssetStore";
 import { activeTileGraftSourceChipsets, setUploadedGraftGeometryResolver, tileGraftsTextureSuffix, uploadedGraftGeometryIn } from "@/assets/tileGrafts";
-import { chipsetBandRects, sliceChipsetBandSources } from "@/assets/chipsetTextureBands";
-import { bakeTilesetTextureCanvas, registerPatchableGraftTexture, tilesetTextureNeedsBake } from "@/assets/tileGraftTexture";
+import { bakeTilesetTextureBands, registerPatchableGraftTexture, tilesetTextureNeedsBake } from "@/assets/tileGraftTexture";
 import { normalizeRgbHexColor } from "@/assets/transparentColorKey";
 import { rawChipsetTextureKey } from "@/assets/chipsetTransparency";
 import { INTERIOR_TEXTURE_KEY } from "@/project/tilesetHarness/themePacks";
@@ -131,29 +130,17 @@ export function ensureTilesetTexture(scene: Phaser.Scene, tileset: TilesetDef): 
     }
   }
   sceneMissing?.delete(textureKey);
-  // 맵이 안 쓰는 이식 소스는 일부러 싣지 않는다 — 부팅마다 「1802장을 찾지 못해」 경고가 떠 진짜 빠진 소스를 가렸다(VQA #9).
-  const canvas = bakeTilesetTextureCanvas(scene, tileset, baseKey, unusedBundledSources);
-  if (!canvas) return baseKey;
-
-  // addCanvas 는 캔버스 전체를 getImageData 로 읽는다. 한 장으로 addImage 하면 2048 을 넘는 시트
-  // (버들항 2048×7664, 이식 꼬리까지 더 김)가 GL 한도에 걸려 칸 전체가 빈다. 2048 이하 띠로 나눠 올린다.
-  const canvasWidth = canvas.width;
-  const canvasHeight = canvas.height;
-  const sliced = sliceChipsetBandSources(canvas, tileset.tileSize);
-  const bands = sliced && sliced.canvases.length > 1 ? sliced.canvases : null;
-  if (bands) {
-    // 띠 캔버스들로 복사가 끝난 원본 초대형 캔버스(~63MB)를 즉시 해제한다.
-    canvas.width = 0;
-    canvas.height = 0;
-  }
+  // 2048px 초과 시트는 중간 초대형 캔버스 없이 ≤2048px 띠들에 직접 굽는다(모바일 Safari Canvas2D 안전).
+  const baked = bakeTilesetTextureBands(scene, tileset, baseKey, unusedBundledSources);
+  if (!baked || baked.canvases.length === 0) return baseKey;
+  const bands = baked.canvases.length > 1 ? baked.canvases : null;
   const texture = bands
     ? scene.textures.create(textureKey, bands)
-    : scene.textures.addImage(textureKey, canvas as unknown as HTMLImageElement);
+    : scene.textures.addImage(textureKey, baked.canvases[0]! as unknown as HTMLImageElement);
   if (!texture) return baseKey;
-  if (bands && sliced) (texture as { __oprnBandCols?: number }).__oprnBandCols = sliced.columns;
+  if (bands) (texture as { __oprnBandCols?: number }).__oprnBandCols = baked.columns;
   if (textureKey.includes("__grafts_")) {
-    const bandRects = bands ? chipsetBandRects(canvasWidth, canvasHeight, tileset.tileSize) : null;
-    registerPatchableGraftTexture(scene, textureKey, tileset, bandRects, sliced?.columns ?? 1);
+    registerPatchableGraftTexture(scene, textureKey, tileset, baked.bandRects, baked.columns);
   }
 
   // 확장 타일셋(count > 480)은 확장분 프레임까지 등록한다(기본 480 은 불변).

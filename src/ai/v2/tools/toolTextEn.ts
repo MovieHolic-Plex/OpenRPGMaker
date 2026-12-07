@@ -358,7 +358,7 @@ export const V2_TOOL_EN: Readonly<Record<string, ToolTextEn>> = {
   resize_map: { d: "Resize a map (top-left anchored; growth repeats edge ground; max 1024×1024). Use ONLY when asked or a composer requires a larger map; refused if events fall outside." },
   create_map: { d: "Create a new blank grass map (max 1024×1024); BGM is chosen from the map name." },
   author_world_map: { d: "Build an overworld (ocean, continents, snow, desert, forests, mountains, town and dungeon entrances). Marks it as a world map: half walk speed, world-map BGM, minimap. Use this for a world map. name and seed are optional." },
-  compose_modern_city_street: { d: "Compose a whole Tokyo-style modern_city street map (roads, sidewalks, crossings, building blocks) from a seed." },
+  compose_modern_city_street: { d: "Compose a whole modern_city street map (roads, sidewalks, crossings, building blocks) from a seed, Korean district, or 10 global architectural regions (jp/kr/cn/us/eu/sea/kp/af/latam/global)." },
   link_modern_city_interior: { d: "Link a modern_city street building door with an existing interior map (two-way transfer)." },
   set_map_properties: {
     d: "Set map properties: name, tileset, tilesetLook (biome/surface/stand/grain/water/houses/cliff variations on supported tilesets), characterScale, encounters, BGM, background/parallax, battleBackground, save/escape limits, minimap, weather, zoom, loop.",

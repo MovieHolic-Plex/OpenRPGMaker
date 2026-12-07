@@ -4,7 +4,7 @@
   "region": "latam",
   "title": "안데스 리마·쿠스코·보고타 발코니 타운하우스·광장 회랑·커피숍 20종",
   "count": 20,
-  "uniqueTilesInPack": 131,
+  "uniqueTilesInPack": 147,
   "buildings": [
     {
       "id": "m084_lima_yellow_mirador_townhouse",
@@ -17,12 +17,12 @@
       "style": "andean-lima-balcony",
       "interior": "townhouse",
       "width": 7,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -33,8 +33,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m084_latam_andean_plaza",
         "country:latam",
@@ -53,7 +51,9 @@
         "타운하우스",
         "조각발코니",
         "목조발코니",
-        "황토주택"
+        "황토주택",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -143,6 +143,17 @@
           "x": 0,
           "y": 7,
           "w": 7,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
           "left": "la_wall_yellow_gf_l",
           "mids": [
             "la_wall_yellow_gf_m"
@@ -180,24 +191,25 @@
           "y": 6
         },
         {
-          "part": "la_win_casement_lit",
+          "part": "la_win_casement_lit_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "la_win_casement_lit",
+          "part": "la_win_casement_lit_gf2",
           "x": 5,
           "y": 7
         }
       ],
-      "dualCells": 14,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m084_latam_andean_plaza/assembled/m084_lima_yellow_mirador_townhouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m084_latam_andean_plaza/assembled/m084_lima_yellow_mirador_townhouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m084_cusco_plaza_arcade_house",
@@ -210,12 +222,12 @@
       "style": "andean-cusco-arcade",
       "interior": "plaza_arcade",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -226,8 +238,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m084_latam_andean_plaza",
         "country:latam",
@@ -246,7 +256,9 @@
         "아르마스광장",
         "석조회랑",
         "아케이드",
-        "광장상가"
+        "광장상가",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -336,6 +348,17 @@
           "x": 0,
           "y": 7,
           "w": 12,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 12,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -378,34 +401,35 @@
           "y": 3
         },
         {
-          "part": "m084_prop_plaza_arcade_2x1",
+          "part": "m084_prop_plaza_arcade_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "m084_prop_plaza_arcade_2x1",
+          "part": "m084_prop_plaza_arcade_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "m084_door_cusco_ashlar_2x1",
+          "part": "m084_door_cusco_ashlar_2x2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "m084_prop_plaza_arcade_2x1",
+          "part": "m084_prop_plaza_arcade_2x2",
           "x": 7,
           "y": 7
         },
         {
-          "part": "m084_prop_plaza_arcade_2x1",
+          "part": "m084_prop_plaza_arcade_2x2",
           "x": 9,
           "y": 7
         }
       ],
       "dualCells": 12,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m084_latam_andean_plaza/assembled/m084_cusco_plaza_arcade_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m084_latam_andean_plaza/assembled/m084_cusco_plaza_arcade_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m084_bogota_candelaria_coffee_roastery",
@@ -418,12 +442,12 @@
       "style": "andean-bogota-cafe",
       "interior": "coffee_roastery",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -434,8 +458,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cafe",
         "pack:m084_latam_andean_plaza",
         "country:latam",
@@ -456,7 +478,9 @@
         "커피숍",
         "로스터리",
         "에스프레소",
-        "카페"
+        "카페",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -533,6 +557,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 5,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 5,
           "left": "la_wall_pink_gf_l",
           "mids": [
@@ -600,6 +635,17 @@
           "x": 5,
           "y": 6,
           "w": 3,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 3,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -642,24 +688,25 @@
           "y": 5
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 5,
           "y": 6
         }
       ],
-      "dualCells": 17,
+      "dualCells": 23,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m084_latam_andean_plaza/assembled/m084_bogota_candelaria_coffee_roastery.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m084_latam_andean_plaza/assembled/m084_bogota_candelaria_coffee_roastery.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m084_cusco_inca_stone_textile_gallery",
@@ -672,12 +719,12 @@
       "style": "andean-cusco-stone",
       "interior": "textile_gallery",
       "width": 9,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -688,8 +735,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m084_latam_andean_plaza",
         "country:latam",
@@ -709,7 +754,9 @@
         "잉카석축",
         "알파카",
         "직물갤러리",
-        "수공예상점"
+        "수공예상점",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -799,6 +846,17 @@
           "x": 0,
           "y": 7,
           "w": 9,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -836,24 +894,25 @@
           "y": 6
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "m084_door_cusco_ashlar_2x1",
+          "part": "m084_door_cusco_ashlar_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "m084_prop_plaza_arcade_2x1",
+          "part": "m084_prop_plaza_arcade_2x2",
           "x": 6,
           "y": 7
         }
       ],
-      "dualCells": 12,
+      "dualCells": 14,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m084_latam_andean_plaza/assembled/m084_cusco_inca_stone_textile_gallery.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m084_latam_andean_plaza/assembled/m084_cusco_inca_stone_textile_gallery.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m084_quito_baroque_bellgable_inn",
@@ -866,12 +925,12 @@
       "style": "andean-quito-baroque",
       "interior": "boutique_inn",
       "width": 10,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -882,8 +941,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:hotel",
         "pack:m084_latam_andean_plaza",
         "country:latam",
@@ -903,7 +960,9 @@
         "안데스",
         "종탑박공",
         "부티크여관",
-        "바로크"
+        "바로크",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -990,6 +1049,17 @@
           "x": 2,
           "y": 8,
           "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 9,
+          "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -1071,6 +1141,17 @@
           "x": 0,
           "y": 8,
           "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 2,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -1151,6 +1232,17 @@
           "macro": "wall_span",
           "x": 8,
           "y": 8,
+          "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 9,
           "w": 2,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -1194,34 +1286,35 @@
           "y": 6
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "m084_prop_plaza_arcade_2x1",
+          "part": "m084_prop_plaza_arcade_2x2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "m084_prop_plaza_arcade_2x1",
+          "part": "m084_prop_plaza_arcade_2x2",
           "x": 6,
           "y": 8
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 8,
           "y": 8
         }
       ],
-      "dualCells": 16,
+      "dualCells": 20,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m084_latam_andean_plaza/assembled/m084_quito_baroque_bellgable_inn.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m084_latam_andean_plaza/assembled/m084_quito_baroque_bellgable_inn.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m084_bogota_brick_espresso_corner",
@@ -1234,12 +1327,12 @@
       "style": "andean-bogota-brick",
       "interior": "coffee_shop",
       "width": 7,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -1250,8 +1343,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cafe",
         "pack:m084_latam_andean_plaza",
         "country:latam",
@@ -1271,7 +1362,9 @@
         "적벽돌",
         "에스프레소",
         "코너카페",
-        "커피숍"
+        "커피숍",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1358,6 +1451,17 @@
           "x": 0,
           "y": 7,
           "w": 7,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -1415,19 +1519,20 @@
           "y": 6
         },
         {
-          "part": "la_door_glass_2x1",
+          "part": "la_door_glass_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 4,
           "y": 7
         }
       ],
-      "dualCells": 18,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m084_latam_andean_plaza/assembled/m084_bogota_brick_espresso_corner.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m084_latam_andean_plaza/assembled/m084_bogota_brick_espresso_corner.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m084_lima_barranco_teal_mansion",
@@ -1440,12 +1545,12 @@
       "style": "andean-lima-barranco",
       "interior": "mansion",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -1456,8 +1561,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m084_latam_andean_plaza",
         "country:latam",
@@ -1477,7 +1580,9 @@
         "바랑코",
         "청록저택",
         "발코니주택",
-        "타운하우스"
+        "타운하우스",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1564,6 +1669,17 @@
           "x": 0,
           "y": 7,
           "w": 6,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
           "left": "la_wall_teal_gf_l",
           "mids": [
             "la_wall_teal_gf_m"
@@ -1645,6 +1761,17 @@
           "x": 6,
           "y": 7,
           "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 8,
+          "w": 4,
           "left": "la_wall_yellow_gf_l",
           "mids": [
             "la_wall_yellow_gf_m"
@@ -1682,24 +1809,25 @@
           "y": 5
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "m084_prop_plaza_arcade_2x1",
+          "part": "m084_prop_plaza_arcade_2x2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 13,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m084_latam_andean_plaza/assembled/m084_lima_barranco_teal_mansion.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m084_latam_andean_plaza/assembled/m084_lima_barranco_teal_mansion.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m084_andean_central_market_hall",
@@ -1712,24 +1840,24 @@
       "style": "andean-market-hall",
       "interior": "market_hall",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -1740,8 +1868,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m084_latam_andean_plaza",
         "country:latam",
@@ -1761,7 +1887,9 @@
         "중앙시장",
         "메르카도",
         "시장관",
-        "회랑"
+        "회랑",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -1851,6 +1979,17 @@
           "x": 3,
           "y": 7,
           "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
+          "w": 6,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -1920,6 +2059,17 @@
           "x": 0,
           "y": 7,
           "w": 3,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 3,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -1989,6 +2139,17 @@
           "x": 9,
           "y": 7,
           "w": 3,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 8,
+          "w": 3,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -2046,34 +2207,35 @@
           "y": 6
         },
         {
-          "part": "la_door_shutter_2x1",
+          "part": "la_door_shutter_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "m084_prop_plaza_arcade_2x1",
+          "part": "m084_prop_plaza_arcade_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "m084_door_cusco_ashlar_2x1",
+          "part": "m084_door_cusco_ashlar_2x2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "m084_prop_plaza_arcade_2x1",
+          "part": "m084_prop_plaza_arcade_2x2",
           "x": 7,
           "y": 7
         },
         {
-          "part": "la_door_shutter_2x1",
+          "part": "la_door_shutter_2x2",
           "x": 9,
           "y": 7
         }
       ],
-      "dualCells": 18,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m084_latam_andean_plaza/assembled/m084_andean_central_market_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m084_latam_andean_plaza/assembled/m084_andean_central_market_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m084_cusco_adobe_boutique_posada",
@@ -2086,12 +2248,12 @@
       "style": "andean-adobe-inn",
       "interior": "boutique_inn",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2102,8 +2264,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:hotel",
         "pack:m084_latam_andean_plaza",
         "country:latam",
@@ -2123,7 +2283,9 @@
         "어도비",
         "부티크여관",
         "포사다",
-        "게스트하우스"
+        "게스트하우스",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2201,6 +2363,17 @@
           "x": 0,
           "y": 6,
           "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -2228,24 +2401,25 @@
           "y": 3
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "m084_door_cusco_ashlar_2x1",
+          "part": "m084_door_cusco_ashlar_2x2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 8,
+      "dualCells": 10,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m084_latam_andean_plaza/assembled/m084_cusco_adobe_boutique_posada.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m084_latam_andean_plaza/assembled/m084_cusco_adobe_boutique_posada.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m084_bogota_artisan_chocolateria",
@@ -2258,12 +2432,12 @@
       "style": "andean-bogota-cafe",
       "interior": "cafe",
       "width": 6,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2274,8 +2448,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cafe",
         "pack:m084_latam_andean_plaza",
         "country:latam",
@@ -2295,7 +2467,9 @@
         "초콜릿카페",
         "카카오",
         "찻집",
-        "디저트카페"
+        "디저트카페",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2373,6 +2547,17 @@
           "x": 0,
           "y": 6,
           "w": 6,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
           "left": "la_wall_teal_gf_l",
           "mids": [
             "la_wall_teal_gf_m"
@@ -2410,19 +2595,20 @@
           "y": 5
         },
         {
-          "part": "la_door_cantina_2x1",
+          "part": "la_door_cantina_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 3,
           "y": 6
         }
       ],
-      "dualCells": 14,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m084_latam_andean_plaza/assembled/m084_bogota_artisan_chocolateria.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m084_latam_andean_plaza/assembled/m084_bogota_artisan_chocolateria.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m084_lima_colonial_bookshop_cafe",
@@ -2435,12 +2621,12 @@
       "style": "andean-lima-balcony",
       "interior": "bookshop",
       "width": 8,
-      "height": 8,
-      "tier": "medium",
+      "height": 9,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -2451,8 +2637,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m084_latam_andean_plaza",
         "country:latam",
@@ -2472,7 +2656,9 @@
         "고서점",
         "북카페",
         "서점",
-        "식민지건축"
+        "식민지건축",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2559,6 +2745,17 @@
           "x": 0,
           "y": 7,
           "w": 8,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
           "left": "la_wall_yellow_gf_l",
           "mids": [
             "la_wall_yellow_gf_m"
@@ -2611,24 +2808,25 @@
           "y": 6
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 5,
           "y": 7
         }
       ],
-      "dualCells": 22,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m084_latam_andean_plaza/assembled/m084_lima_colonial_bookshop_cafe.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m084_latam_andean_plaza/assembled/m084_lima_colonial_bookshop_cafe.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m084_cusco_sanblas_pottery_atelier",
@@ -2641,12 +2839,12 @@
       "style": "andean-cusco-stone",
       "interior": "craft_atelier",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -2657,8 +2855,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:service",
         "pack:m084_latam_andean_plaza",
         "country:latam",
@@ -2678,7 +2874,9 @@
         "산블라스",
         "도예공방",
         "수공예",
-        "아틀리에"
+        "아틀리에",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2744,6 +2942,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -2766,19 +2975,20 @@
           "y": 3
         },
         {
-          "part": "m084_door_cusco_ashlar_2x1",
+          "part": "m084_door_cusco_ashlar_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 3,
           "y": 5
         }
       ],
-      "dualCells": 6,
+      "dualCells": 8,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m084_latam_andean_plaza/assembled/m084_cusco_sanblas_pottery_atelier.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m084_latam_andean_plaza/assembled/m084_cusco_sanblas_pottery_atelier.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m084_bogota_candelaria_music_cantina",
@@ -2791,18 +3001,18 @@
       "style": "andean-bogota-cantina",
       "interior": "cantina",
       "width": 9,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2813,8 +3023,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:restaurant",
         "pack:m084_latam_andean_plaza",
         "country:latam",
@@ -2834,7 +3042,9 @@
         "칸티나",
         "라이브주점",
         "선술집",
-        "식당"
+        "식당",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2912,6 +3122,17 @@
           "x": 0,
           "y": 6,
           "w": 5,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
           "left": "la_wall_pink_gf_l",
           "mids": [
             "la_wall_pink_gf_m"
@@ -2966,6 +3187,17 @@
           "x": 5,
           "y": 6,
           "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 4,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -3003,24 +3235,25 @@
           "y": 5
         },
         {
-          "part": "la_door_cantina_2x1",
+          "part": "la_door_cantina_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "la_win_casement_lit",
+          "part": "la_win_casement_lit_gf2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "la_door_cantina_2x1",
+          "part": "la_door_cantina_2x2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 16,
+      "dualCells": 21,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m084_latam_andean_plaza/assembled/m084_bogota_candelaria_music_cantina.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m084_latam_andean_plaza/assembled/m084_bogota_candelaria_music_cantina.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m084_quito_plaza_municipal_arcade",
@@ -3033,12 +3266,12 @@
       "style": "andean-quito-baroque",
       "interior": "civic_hall",
       "width": 12,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -3049,8 +3282,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:civic",
         "pack:m084_latam_andean_plaza",
         "country:latam",
@@ -3071,7 +3302,9 @@
         "안데스",
         "광장회랑",
         "시청사",
-        "콜로네이드"
+        "콜로네이드",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3158,6 +3391,17 @@
           "x": 3,
           "y": 8,
           "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 9,
+          "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -3239,6 +3483,17 @@
           "x": 0,
           "y": 8,
           "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 3,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -3319,6 +3574,17 @@
           "macro": "wall_span",
           "x": 9,
           "y": 8,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 9,
           "w": 3,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -3362,34 +3628,35 @@
           "y": 6
         },
         {
-          "part": "m084_prop_plaza_arcade_2x1",
+          "part": "m084_prop_plaza_arcade_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "m084_prop_plaza_arcade_2x1",
+          "part": "m084_prop_plaza_arcade_2x2",
           "x": 3,
           "y": 8
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "m084_prop_plaza_arcade_2x1",
+          "part": "m084_prop_plaza_arcade_2x2",
           "x": 7,
           "y": 8
         },
         {
-          "part": "m084_prop_plaza_arcade_2x1",
+          "part": "m084_prop_plaza_arcade_2x2",
           "x": 9,
           "y": 8
         }
       ],
-      "dualCells": 14,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m084_latam_andean_plaza/assembled/m084_quito_plaza_municipal_arcade.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m084_latam_andean_plaza/assembled/m084_quito_plaza_municipal_arcade.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m084_lima_narrow_cedar_rowhouse",
@@ -3402,12 +3669,12 @@
       "style": "andean-lima-balcony",
       "interior": "rowhouse",
       "width": 5,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -3418,8 +3685,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m084_latam_andean_plaza",
         "country:latam",
@@ -3439,7 +3704,9 @@
         "협소주택",
         "연립주택",
         "목조발코니",
-        "타운하우스"
+        "타운하우스",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3529,6 +3796,17 @@
           "x": 0,
           "y": 7,
           "w": 5,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
           "left": "la_wall_yellow_gf_l",
           "mids": [
             "la_wall_yellow_gf_m"
@@ -3561,19 +3839,20 @@
           "y": 5
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "la_win_casement_lit",
+          "part": "la_win_casement_lit_gf2",
           "x": 3,
           "y": 7
         }
       ],
-      "dualCells": 10,
+      "dualCells": 13,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m084_latam_andean_plaza/assembled/m084_lima_narrow_cedar_rowhouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m084_latam_andean_plaza/assembled/m084_lima_narrow_cedar_rowhouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m084_bogota_highland_bakery_cafe",
@@ -3586,12 +3865,12 @@
       "style": "andean-bogota-brick",
       "interior": "bakery",
       "width": 7,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3602,8 +3881,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cafe",
         "pack:m084_latam_andean_plaza",
         "country:latam",
@@ -3624,7 +3901,9 @@
         "판데리아",
         "베이커리",
         "화덕빵집",
-        "커피숍"
+        "커피숍",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3702,6 +3981,17 @@
           "x": 0,
           "y": 6,
           "w": 7,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -3734,19 +4024,20 @@
           "y": 5
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 4,
           "y": 6
         }
       ],
-      "dualCells": 12,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m084_latam_andean_plaza/assembled/m084_bogota_highland_bakery_cafe.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m084_latam_andean_plaza/assembled/m084_bogota_highland_bakery_cafe.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m084_cusco_ceviche_picanteria",
@@ -3759,12 +4050,12 @@
       "style": "andean-cusco-stone",
       "interior": "restaurant",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3775,8 +4066,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:restaurant",
         "pack:m084_latam_andean_plaza",
         "country:latam",
@@ -3796,7 +4085,9 @@
         "피칸테리아",
         "세비체",
         "전통식당",
-        "안데스식당"
+        "안데스식당",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3874,6 +4165,17 @@
           "x": 0,
           "y": 6,
           "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -3911,24 +4213,25 @@
           "y": 5
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "m084_door_cusco_ashlar_2x1",
+          "part": "m084_door_cusco_ashlar_2x2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 5,
           "y": 6
         }
       ],
-      "dualCells": 14,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m084_latam_andean_plaza/assembled/m084_cusco_ceviche_picanteria.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m084_latam_andean_plaza/assembled/m084_cusco_ceviche_picanteria.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m084_bogota_emerald_jewelry_arcade",
@@ -3941,12 +4244,12 @@
       "style": "andean-bogota-arcade",
       "interior": "jewelry_shop",
       "width": 9,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -3957,8 +4260,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m084_latam_andean_plaza",
         "country:latam",
@@ -3978,7 +4279,9 @@
         "에메랄드",
         "보석상가",
         "회랑상가",
-        "상업건물"
+        "상업건물",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4065,6 +4368,17 @@
           "x": 0,
           "y": 7,
           "w": 9,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -4117,29 +4431,30 @@
           "y": 5
         },
         {
-          "part": "m084_prop_plaza_arcade_2x1",
+          "part": "m084_prop_plaza_arcade_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "la_door_glass_2x1",
+          "part": "la_door_glass_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 17,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m084_latam_andean_plaza/assembled/m084_bogota_emerald_jewelry_arcade.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m084_latam_andean_plaza/assembled/m084_bogota_emerald_jewelry_arcade.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m084_andean_artisan_weaving_courtyard",
@@ -4152,18 +4467,18 @@
       "style": "andean-courtyard-atelier",
       "interior": "textile_workshop",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -4174,8 +4489,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m084_latam_andean_plaza",
         "country:latam",
@@ -4196,7 +4509,9 @@
         "직조공방",
         "염색공방",
         "중정주택",
-        "직물"
+        "직물",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4286,6 +4601,17 @@
           "x": 0,
           "y": 7,
           "w": 4,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
           "left": "la_wall_pink_gf_l",
           "mids": [
             "la_wall_pink_gf_m"
@@ -4351,6 +4677,17 @@
           "macro": "wall_span",
           "x": 4,
           "y": 7,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
           "w": 3,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -4433,6 +4770,17 @@
           "x": 7,
           "y": 7,
           "w": 3,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 8,
+          "w": 3,
           "left": "la_wall_yellow_gf_l",
           "mids": [
             "la_wall_yellow_gf_m"
@@ -4475,24 +4823,25 @@
           "y": 6
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "m084_door_cusco_ashlar_2x1",
+          "part": "m084_door_cusco_ashlar_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "la_door_shutter_2x1",
+          "part": "la_door_shutter_2x2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 15,
+      "dualCells": 19,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m084_latam_andean_plaza/assembled/m084_andean_artisan_weaving_courtyard.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m084_latam_andean_plaza/assembled/m084_andean_artisan_weaving_courtyard.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m084_lima_palacio_plaza_hotel",
@@ -4505,24 +4854,24 @@
       "style": "andean-grand-plaza",
       "interior": "grand_hotel",
       "width": 12,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -4533,8 +4882,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:hotel",
         "pack:m084_latam_andean_plaza",
         "country:latam",
@@ -4557,7 +4904,9 @@
         "그랜드호텔",
         "광장회랑",
         "조각발코니",
-        "부티크호텔"
+        "부티크호텔",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4656,6 +5005,17 @@
           "x": 3,
           "y": 9,
           "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 10,
+          "w": 6,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -4749,6 +5109,17 @@
           "x": 0,
           "y": 9,
           "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 3,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -4841,6 +5212,17 @@
           "macro": "wall_span",
           "x": 9,
           "y": 9,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 10,
           "w": 3,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -4924,34 +5306,35 @@
           "y": 8
         },
         {
-          "part": "m084_prop_plaza_arcade_2x1",
+          "part": "m084_prop_plaza_arcade_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 3,
           "y": 9
         },
         {
-          "part": "m084_door_cusco_ashlar_2x1",
+          "part": "m084_door_cusco_ashlar_2x2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 7,
           "y": 9
         },
         {
-          "part": "m084_prop_plaza_arcade_2x1",
+          "part": "m084_prop_plaza_arcade_2x2",
           "x": 9,
           "y": 9
         }
       ],
-      "dualCells": 30,
+      "dualCells": 34,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m084_latam_andean_plaza/assembled/m084_lima_palacio_plaza_hotel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m084_latam_andean_plaza/assembled/m084_lima_palacio_plaza_hotel.png",
+      "tallGroundFloor": true
     }
   ]
 }

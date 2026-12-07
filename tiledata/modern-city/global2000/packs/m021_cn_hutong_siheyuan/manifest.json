@@ -4,7 +4,7 @@
   "region": "cn",
   "title": "중국 베이징 후퉁·사합원 20종",
   "count": 20,
-  "uniqueTilesInPack": 124,
+  "uniqueTilesInPack": 135,
   "buildings": [
     {
       "id": "m021_siheyuan_gatehouse",
@@ -17,12 +17,12 @@
       "style": "cn-hutong-siheyuan",
       "interior": "house",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -33,8 +33,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m021_cn_hutong_siheyuan",
         "country:cn",
@@ -52,7 +50,9 @@
         "후퉁",
         "사합원",
         "대문채",
-        "청벽돌"
+        "청벽돌",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -117,6 +117,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 5,
+          "w": 7,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
           "w": 7,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
@@ -145,34 +156,35 @@
           "y": 4
         },
         {
-          "part": "cn_door_crimson_2x1",
+          "part": "cn_door_crimson_2x2",
           "x": 2,
           "y": 5
         },
         {
           "part": "m021_prop_stone_drum_1x1",
           "x": 1,
-          "y": 5
+          "y": 6
         },
         {
           "part": "m021_prop_stone_drum_1x1",
           "x": 4,
-          "y": 5
+          "y": 6
         },
         {
           "part": "m021_prop_pomegranate_pot_1x1",
           "x": 0,
-          "y": 5
+          "y": 6
         },
         {
           "part": "m021_prop_pomegranate_pot_1x1",
           "x": 6,
-          "y": 5
+          "y": 6
         }
       ],
-      "dualCells": 12,
+      "dualCells": 14,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_siheyuan_gatehouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_siheyuan_gatehouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m021_hutong_coffee_bar",
@@ -185,12 +197,12 @@
       "style": "cn-hutong-siheyuan",
       "interior": "cafe",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -201,8 +213,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m021_cn_hutong_siheyuan",
         "country:cn",
@@ -219,7 +229,9 @@
         "beijing",
         "후퉁카페",
         "커피바",
-        "리모델링"
+        "리모델링",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -284,6 +296,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 5,
+          "w": 8,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
           "w": 8,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
@@ -327,24 +350,25 @@
           "y": 4
         },
         {
-          "part": "m021_door_hutong_glass_2x1",
+          "part": "m021_door_hutong_glass_2x2",
           "x": 3,
           "y": 5
         },
         {
           "part": "m021_prop_pomegranate_pot_1x1",
           "x": 0,
-          "y": 5
+          "y": 6
         },
         {
           "part": "m021_prop_pomegranate_pot_1x1",
           "x": 7,
-          "y": 5
+          "y": 6
         }
       ],
-      "dualCells": 16,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_hutong_coffee_bar.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_hutong_coffee_bar.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m021_courtyard_boutique_hotel",
@@ -357,12 +381,12 @@
       "style": "cn-hutong-siheyuan",
       "interior": "inn",
       "width": 11,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -373,8 +397,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:hospitality",
         "pack:m021_cn_hutong_siheyuan",
         "country:cn",
@@ -391,7 +413,9 @@
         "beijing",
         "사합원호텔",
         "부티크호텔",
-        "중정"
+        "중정",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -481,6 +505,17 @@
           "x": 1,
           "y": 7,
           "w": 9,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 8,
+          "w": 9,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
             "cn_wall_hutong_gf_m"
@@ -538,6 +573,17 @@
           "x": 0,
           "y": 7,
           "w": 4,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
             "cn_wall_hutong_gf_m"
@@ -594,6 +640,17 @@
           "macro": "wall_span",
           "x": 7,
           "y": 7,
+          "w": 4,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 8,
           "w": 4,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
@@ -652,34 +709,35 @@
           "y": 6
         },
         {
-          "part": "cn_door_crimson_2x1",
+          "part": "cn_door_crimson_2x2",
           "x": 4,
           "y": 7
         },
         {
           "part": "m021_prop_stone_drum_1x1",
           "x": 3,
-          "y": 7
+          "y": 8
         },
         {
           "part": "m021_prop_stone_drum_1x1",
           "x": 6,
-          "y": 7
+          "y": 8
         },
         {
           "part": "m021_prop_pomegranate_pot_1x1",
           "x": 0,
-          "y": 7
+          "y": 8
         },
         {
           "part": "m021_prop_pomegranate_pot_1x1",
           "x": 10,
-          "y": 7
+          "y": 8
         }
       ],
-      "dualCells": 28,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_courtyard_boutique_hotel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_courtyard_boutique_hotel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m021_hutong_2f_residence",
@@ -692,12 +750,12 @@
       "style": "cn-hutong-siheyuan",
       "interior": "house",
       "width": 7,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -708,8 +766,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m021_cn_hutong_siheyuan",
         "country:cn",
@@ -726,7 +782,9 @@
         "beijing",
         "2층후퉁",
         "후퉁주택",
-        "민가"
+        "민가",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -804,6 +862,17 @@
           "x": 0,
           "y": 6,
           "w": 7,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
             "cn_wall_hutong_gf_m"
@@ -851,24 +920,25 @@
           "y": 5
         },
         {
-          "part": "cn_door_crimson_2x1",
+          "part": "cn_door_crimson_2x2",
           "x": 2,
           "y": 6
         },
         {
           "part": "m021_prop_stone_drum_1x1",
           "x": 1,
-          "y": 6
+          "y": 7
         },
         {
           "part": "m021_prop_pomegranate_pot_1x1",
           "x": 5,
-          "y": 6
+          "y": 7
         }
       ],
-      "dualCells": 13,
+      "dualCells": 15,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_hutong_2f_residence.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_hutong_2f_residence.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m021_crimson_merchant_house",
@@ -881,12 +951,12 @@
       "style": "cn-hutong-siheyuan",
       "interior": "house",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -897,8 +967,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m021_cn_hutong_siheyuan",
         "country:cn",
@@ -914,7 +982,9 @@
         "beijing",
         "주칠대문",
         "상인저택",
-        "사합원"
+        "사합원",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -980,6 +1050,17 @@
           "x": 0,
           "y": 5,
           "w": 8,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
             "cn_wall_hutong_gf_m"
@@ -1017,34 +1098,35 @@
           "y": 4
         },
         {
-          "part": "cn_door_crimson_2x1",
+          "part": "cn_door_crimson_2x2",
           "x": 3,
           "y": 5
         },
         {
           "part": "m021_prop_stone_drum_1x1",
           "x": 2,
-          "y": 5
+          "y": 6
         },
         {
           "part": "m021_prop_stone_drum_1x1",
           "x": 5,
-          "y": 5
+          "y": 6
         },
         {
           "part": "m021_prop_pomegranate_pot_1x1",
           "x": 0,
-          "y": 5
+          "y": 6
         },
         {
           "part": "m021_prop_pomegranate_pot_1x1",
           "x": 7,
-          "y": 5
+          "y": 6
         }
       ],
-      "dualCells": 14,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_crimson_merchant_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_crimson_merchant_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m021_calligraphy_gallery",
@@ -1057,12 +1139,12 @@
       "style": "cn-hutong-siheyuan",
       "interior": "museum",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -1073,8 +1155,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cultural",
         "pack:m021_cn_hutong_siheyuan",
         "country:cn",
@@ -1091,7 +1171,9 @@
         "beijing",
         "서예",
         "화랑",
-        "갤러리"
+        "갤러리",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1157,6 +1239,17 @@
           "x": 0,
           "y": 5,
           "w": 8,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
           "left": "cn_wall_tonglau_gf_l",
           "mids": [
             "cn_wall_tonglau_gf_m"
@@ -1184,24 +1277,25 @@
           "y": 4
         },
         {
-          "part": "m021_door_hutong_glass_2x1",
+          "part": "m021_door_hutong_glass_2x2",
           "x": 3,
           "y": 5
         },
         {
           "part": "m021_prop_pomegranate_pot_1x1",
           "x": 1,
-          "y": 5
+          "y": 6
         },
         {
           "part": "m021_prop_pomegranate_pot_1x1",
           "x": 6,
-          "y": 5
+          "y": 6
         }
       ],
-      "dualCells": 10,
+      "dualCells": 12,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_calligraphy_gallery.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_calligraphy_gallery.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m021_hutong_dumpling_shop",
@@ -1214,12 +1308,12 @@
       "style": "cn-hutong-siheyuan",
       "interior": "restaurant",
       "width": 7,
-      "height": 5,
-      "tier": "small",
+      "height": 6,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 4,
+          "y": 5,
           "w": 2,
           "h": 1
         }
@@ -1230,8 +1324,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m021_cn_hutong_siheyuan",
         "country:cn",
@@ -1248,7 +1340,9 @@
         "beijing",
         "만두집",
         "자오쯔",
-        "골목식당"
+        "골목식당",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1302,6 +1396,17 @@
           "x": 0,
           "y": 4,
           "w": 7,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
             "cn_wall_hutong_gf_m"
@@ -1329,24 +1434,25 @@
           "y": 3
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 1,
           "y": 4
         },
         {
-          "part": "cn_door_shop_2x1",
+          "part": "cn_door_shop_2x2",
           "x": 4,
           "y": 4
         },
         {
           "part": "m021_prop_pomegranate_pot_1x1",
           "x": 0,
-          "y": 4
+          "y": 5
         }
       ],
-      "dualCells": 13,
+      "dualCells": 17,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_hutong_dumpling_shop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_hutong_dumpling_shop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m021_alley_teahouse",
@@ -1359,12 +1465,12 @@
       "style": "cn-hutong-siheyuan",
       "interior": "cafe",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -1375,8 +1481,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m021_cn_hutong_siheyuan",
         "country:cn",
@@ -1393,7 +1497,9 @@
         "beijing",
         "찻집",
         "다관",
-        "후퉁찻집"
+        "후퉁찻집",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1434,6 +1540,17 @@
           "macro": "wall_span",
           "x": 5,
           "y": 5,
+          "w": 3,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
           "w": 3,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
@@ -1504,6 +1621,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
             "cn_wall_hutong_gf_m"
@@ -1536,24 +1664,25 @@
           "y": 4
         },
         {
-          "part": "cn_door_crimson_2x1",
+          "part": "cn_door_crimson_2x2",
           "x": 2,
           "y": 5
         },
         {
           "part": "m021_prop_pomegranate_pot_1x1",
           "x": 0,
-          "y": 5
+          "y": 6
         },
         {
           "part": "m021_prop_pomegranate_pot_1x1",
           "x": 6,
-          "y": 5
+          "y": 6
         }
       ],
-      "dualCells": 11,
+      "dualCells": 13,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_alley_teahouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_alley_teahouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m021_solar_hutong_home",
@@ -1566,12 +1695,12 @@
       "style": "cn-hutong-siheyuan",
       "interior": "house",
       "width": 6,
-      "height": 5,
+      "height": 6,
       "tier": "small",
       "doorEvents": [
         {
           "x": 3,
-          "y": 4,
+          "y": 5,
           "w": 2,
           "h": 1
         }
@@ -1582,8 +1711,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m021_cn_hutong_siheyuan",
         "country:cn",
@@ -1600,7 +1727,9 @@
         "beijing",
         "태양열온수기",
         "후퉁민가",
-        "서민주택"
+        "서민주택",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -1654,6 +1783,17 @@
           "x": 0,
           "y": 4,
           "w": 6,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
             "cn_wall_hutong_gf_m"
@@ -1691,19 +1831,20 @@
           "y": 3
         },
         {
-          "part": "cn_door_crimson_2x1",
+          "part": "cn_door_crimson_2x2",
           "x": 3,
           "y": 4
         },
         {
           "part": "m021_prop_pomegranate_pot_1x1",
           "x": 0,
-          "y": 4
+          "y": 5
         }
       ],
-      "dualCells": 10,
+      "dualCells": 12,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_solar_hutong_home.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_solar_hutong_home.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m021_glass_annex_siheyuan",
@@ -1716,12 +1857,12 @@
       "style": "cn-hutong-siheyuan",
       "interior": "office",
       "width": 10,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1732,8 +1873,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m021_cn_hutong_siheyuan",
         "country:cn",
@@ -1750,7 +1889,9 @@
         "beijing",
         "유리별채",
         "현대사합원",
-        "리노베이션"
+        "리노베이션",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1800,6 +1941,17 @@
           "macro": "wall_span",
           "x": 6,
           "y": 6,
+          "w": 4,
+          "left": "cn_wall_glass_l",
+          "mids": [
+            "cn_wall_glass_mA"
+          ],
+          "right": "cn_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
           "w": 4,
           "left": "cn_wall_glass_gf_l",
           "mids": [
@@ -1882,6 +2034,17 @@
           "x": 0,
           "y": 6,
           "w": 7,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
             "cn_wall_hutong_gf_m"
@@ -1934,29 +2097,30 @@
           "y": 5
         },
         {
-          "part": "m021_door_hutong_glass_2x1",
+          "part": "m021_door_hutong_glass_2x2",
           "x": 2,
           "y": 6
         },
         {
           "part": "m021_prop_stone_drum_1x1",
           "x": 1,
-          "y": 6
+          "y": 7
         },
         {
           "part": "m021_prop_pomegranate_pot_1x1",
           "x": 5,
-          "y": 6
+          "y": 7
         },
         {
           "part": "m021_prop_pomegranate_pot_1x1",
           "x": 9,
-          "y": 6
+          "y": 7
         }
       ],
-      "dualCells": 18,
+      "dualCells": 20,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_glass_annex_siheyuan.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_glass_annex_siheyuan.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m021_corner_noodle_shop",
@@ -1969,12 +2133,12 @@
       "style": "cn-hutong-siheyuan",
       "interior": "restaurant",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -1985,8 +2149,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m021_cn_hutong_siheyuan",
         "country:cn",
@@ -2003,7 +2165,9 @@
         "corner",
         "국수집",
         "자장면",
-        "벽돌상가"
+        "벽돌상가",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2068,6 +2232,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 5,
+          "w": 6,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
           "w": 6,
           "left": "cn_wall_shikumen_gf_l",
           "mids": [
@@ -2111,19 +2286,20 @@
           "y": 4
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "cn_door_shop_2x1",
+          "part": "cn_door_shop_2x2",
           "x": 3,
           "y": 5
         }
       ],
-      "dualCells": 16,
+      "dualCells": 20,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_corner_noodle_shop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_corner_noodle_shop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m021_alley_bookstore",
@@ -2136,12 +2312,12 @@
       "style": "cn-hutong-siheyuan",
       "interior": "shop",
       "width": 7,
-      "height": 5,
-      "tier": "small",
+      "height": 6,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 4,
+          "y": 5,
           "w": 2,
           "h": 1
         }
@@ -2152,8 +2328,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m021_cn_hutong_siheyuan",
         "country:cn",
@@ -2170,7 +2344,9 @@
         "beijing",
         "서점",
         "독립서점",
-        "후퉁서점"
+        "후퉁서점",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2224,6 +2400,17 @@
           "x": 0,
           "y": 4,
           "w": 7,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
             "cn_wall_hutong_gf_m"
@@ -2251,24 +2438,25 @@
           "y": 3
         },
         {
-          "part": "m021_door_hutong_glass_2x1",
+          "part": "m021_door_hutong_glass_2x2",
           "x": 4,
           "y": 4
         },
         {
           "part": "m021_prop_pomegranate_pot_1x1",
           "x": 0,
-          "y": 4
+          "y": 5
         },
         {
           "part": "m021_prop_pomegranate_pot_1x1",
           "x": 2,
-          "y": 4
+          "y": 5
         }
       ],
-      "dualCells": 11,
+      "dualCells": 13,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_alley_bookstore.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_alley_bookstore.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m021_jade_antique_shop",
@@ -2281,12 +2469,12 @@
       "style": "cn-hutong-siheyuan",
       "interior": "shop",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -2297,8 +2485,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m021_cn_hutong_siheyuan",
         "country:cn",
@@ -2315,7 +2501,9 @@
         "liulichang",
         "옥상점",
         "골동품",
-        "류리창"
+        "류리창",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2381,6 +2569,17 @@
           "x": 0,
           "y": 5,
           "w": 7,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
             "cn_wall_hutong_gf_m"
@@ -2418,29 +2617,30 @@
           "y": 4
         },
         {
-          "part": "cn_door_shikumen_2x1",
+          "part": "cn_door_shikumen_2x2",
           "x": 2,
           "y": 5
         },
         {
           "part": "m021_prop_stone_drum_1x1",
           "x": 1,
-          "y": 5
+          "y": 6
         },
         {
           "part": "m021_prop_stone_drum_1x1",
           "x": 4,
-          "y": 5
+          "y": 6
         },
         {
           "part": "m021_prop_pomegranate_pot_1x1",
           "x": 6,
-          "y": 5
+          "y": 6
         }
       ],
-      "dualCells": 13,
+      "dualCells": 15,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_jade_antique_shop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_jade_antique_shop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m021_rooftop_hutong_pub",
@@ -2453,12 +2653,12 @@
       "style": "cn-hutong-siheyuan",
       "interior": "tavern",
       "width": 9,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2469,8 +2669,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m021_cn_hutong_siheyuan",
         "country:cn",
@@ -2487,7 +2685,9 @@
         "terrace",
         "루프탑펍",
         "후퉁바",
-        "테라스"
+        "테라스",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2549,6 +2749,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 9,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 9,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
@@ -2612,24 +2823,25 @@
           "y": 5
         },
         {
-          "part": "m021_door_hutong_glass_2x1",
+          "part": "m021_door_hutong_glass_2x2",
           "x": 3,
           "y": 6
         },
         {
           "part": "m021_prop_pomegranate_pot_1x1",
           "x": 0,
-          "y": 6
+          "y": 7
         },
         {
           "part": "m021_prop_pomegranate_pot_1x1",
           "x": 7,
-          "y": 6
+          "y": 7
         }
       ],
-      "dualCells": 21,
+      "dualCells": 23,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_rooftop_hutong_pub.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_rooftop_hutong_pub.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m021_twin_courtyard_compound",
@@ -2642,18 +2854,18 @@
       "style": "cn-hutong-siheyuan",
       "interior": "house",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -2664,8 +2876,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m021_cn_hutong_siheyuan",
         "country:cn",
@@ -2681,7 +2891,9 @@
         "beijing",
         "쌍중정",
         "대사합원",
-        "복합주택"
+        "복합주택",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2732,6 +2944,17 @@
           "x": 4,
           "y": 7,
           "w": 4,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 4,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
             "cn_wall_hutong_gf_m"
@@ -2825,6 +3048,17 @@
           "x": 0,
           "y": 7,
           "w": 5,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
             "cn_wall_hutong_gf_m"
@@ -2917,6 +3151,17 @@
           "macro": "wall_span",
           "x": 7,
           "y": 7,
+          "w": 5,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 8,
           "w": 5,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
@@ -2990,39 +3235,40 @@
           "y": 6
         },
         {
-          "part": "cn_door_crimson_2x1",
+          "part": "cn_door_crimson_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "cn_door_crimson_2x1",
+          "part": "cn_door_crimson_2x2",
           "x": 8,
           "y": 7
         },
         {
           "part": "m021_prop_stone_drum_1x1",
           "x": 1,
-          "y": 7
+          "y": 8
         },
         {
           "part": "m021_prop_stone_drum_1x1",
           "x": 10,
-          "y": 7
+          "y": 8
         },
         {
           "part": "m021_prop_pomegranate_pot_1x1",
           "x": 5,
-          "y": 7
+          "y": 8
         },
         {
           "part": "m021_prop_pomegranate_pot_1x1",
           "x": 6,
-          "y": 7
+          "y": 8
         }
       ],
-      "dualCells": 28,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_twin_courtyard_compound.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_twin_courtyard_compound.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m021_narrow_lane_barber",
@@ -3035,12 +3281,12 @@
       "style": "cn-hutong-siheyuan",
       "interior": "shop",
       "width": 5,
-      "height": 5,
+      "height": 6,
       "tier": "small",
       "doorEvents": [
         {
           "x": 3,
-          "y": 4,
+          "y": 5,
           "w": 1,
           "h": 1
         }
@@ -3051,8 +3297,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m021_cn_hutong_siheyuan",
         "country:cn",
@@ -3069,7 +3313,9 @@
         "beijing",
         "이발소",
         "좁은골목",
-        "후퉁이발소"
+        "후퉁이발소",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -3123,6 +3369,17 @@
           "x": 0,
           "y": 4,
           "w": 5,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
           "left": "cn_wall_tonglau_gf_l",
           "mids": [
             "cn_wall_tonglau_gf_m"
@@ -3150,24 +3407,25 @@
           "y": 3
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 1,
           "y": 4
         },
         {
-          "part": "cn_door_apt_1x1",
+          "part": "cn_door_apt_1x2",
           "x": 3,
           "y": 4
         },
         {
           "part": "m021_prop_pomegranate_pot_1x1",
           "x": 0,
-          "y": 4
+          "y": 5
         }
       ],
-      "dualCells": 10,
+      "dualCells": 13,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_narrow_lane_barber.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_narrow_lane_barber.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m021_tcm_apothecary",
@@ -3180,12 +3438,12 @@
       "style": "cn-hutong-siheyuan",
       "interior": "shop",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -3196,8 +3454,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m021_cn_hutong_siheyuan",
         "country:cn",
@@ -3214,7 +3470,9 @@
         "pharmacy",
         "한약방",
         "중의원",
-        "약재상"
+        "약재상",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3280,6 +3538,17 @@
           "x": 0,
           "y": 5,
           "w": 8,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
             "cn_wall_hutong_gf_m"
@@ -3317,34 +3586,35 @@
           "y": 4
         },
         {
-          "part": "cn_door_crimson_2x1",
+          "part": "cn_door_crimson_2x2",
           "x": 3,
           "y": 5
         },
         {
           "part": "m021_prop_stone_drum_1x1",
           "x": 2,
-          "y": 5
+          "y": 6
         },
         {
           "part": "m021_prop_stone_drum_1x1",
           "x": 5,
-          "y": 5
+          "y": 6
         },
         {
           "part": "m021_prop_pomegranate_pot_1x1",
           "x": 0,
-          "y": 5
+          "y": 6
         },
         {
           "part": "m021_prop_pomegranate_pot_1x1",
           "x": 7,
-          "y": 5
+          "y": 6
         }
       ],
-      "dualCells": 14,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_tcm_apothecary.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_tcm_apothecary.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m021_music_bar_siheyuan",
@@ -3357,12 +3627,12 @@
       "style": "cn-hutong-siheyuan",
       "interior": "tavern",
       "width": 9,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -3373,8 +3643,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m021_cn_hutong_siheyuan",
         "country:cn",
@@ -3391,7 +3659,9 @@
         "beijing",
         "뮤직바",
         "라이브바",
-        "허우하이"
+        "허우하이",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3429,6 +3699,17 @@
           "macro": "wall_span",
           "x": 5,
           "y": 5,
+          "w": 4,
+          "left": "cn_wall_glass_l",
+          "mids": [
+            "cn_wall_glass_mA"
+          ],
+          "right": "cn_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
           "w": 4,
           "left": "cn_wall_glass_gf_l",
           "mids": [
@@ -3499,6 +3780,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
             "cn_wall_hutong_gf_m"
@@ -3523,7 +3815,7 @@
         {
           "part": "cn_sign_neon_teal_1x2",
           "x": 8,
-          "y": 4
+          "y": 5
         },
         {
           "part": "cn_prop_lanterns_2x1",
@@ -3536,24 +3828,25 @@
           "y": 4
         },
         {
-          "part": "m021_door_hutong_glass_2x1",
+          "part": "m021_door_hutong_glass_2x2",
           "x": 2,
           "y": 5
         },
         {
           "part": "m021_prop_pomegranate_pot_1x1",
           "x": 1,
-          "y": 5
+          "y": 6
         },
         {
           "part": "m021_prop_pomegranate_pot_1x1",
           "x": 5,
-          "y": 5
+          "y": 6
         }
       ],
-      "dualCells": 15,
+      "dualCells": 17,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_music_bar_siheyuan.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_music_bar_siheyuan.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m021_artist_studio_courtyard",
@@ -3566,12 +3859,12 @@
       "style": "cn-hutong-siheyuan",
       "interior": "office",
       "width": 10,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3582,8 +3875,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cultural",
         "pack:m021_cn_hutong_siheyuan",
         "country:cn",
@@ -3600,7 +3891,9 @@
         "beijing",
         "아티스트스튜디오",
         "작업실",
-        "창작공간"
+        "창작공간",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3650,6 +3943,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 4,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 4,
           "left": "cn_wall_xiaoqu_gf_l",
           "mids": [
@@ -3732,6 +4036,17 @@
           "x": 3,
           "y": 6,
           "w": 7,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 7,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
             "cn_wall_hutong_gf_m"
@@ -3779,29 +4094,30 @@
           "y": 5
         },
         {
-          "part": "m021_door_hutong_glass_2x1",
+          "part": "m021_door_hutong_glass_2x2",
           "x": 5,
           "y": 6
         },
         {
           "part": "m021_prop_pomegranate_pot_1x1",
           "x": 0,
-          "y": 6
+          "y": 7
         },
         {
           "part": "m021_prop_pomegranate_pot_1x1",
           "x": 4,
-          "y": 6
+          "y": 7
         },
         {
           "part": "m021_prop_pomegranate_pot_1x1",
           "x": 9,
-          "y": 6
+          "y": 7
         }
       ],
-      "dualCells": 18,
+      "dualCells": 20,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_artist_studio_courtyard.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_artist_studio_courtyard.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m021_grand_beijing_manor",
@@ -3814,18 +4130,18 @@
       "style": "cn-hutong-siheyuan",
       "interior": "museum",
       "width": 12,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -3836,8 +4152,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:landmark",
         "pack:m021_cn_hutong_siheyuan",
         "country:cn",
@@ -3855,7 +4169,9 @@
         "beijing",
         "왕부",
         "대사합원",
-        "랜드마크"
+        "랜드마크",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3967,6 +4283,17 @@
           "x": 0,
           "y": 8,
           "w": 12,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 12,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
             "cn_wall_hutong_gf_m"
@@ -4034,49 +4361,50 @@
           "y": 7
         },
         {
-          "part": "cn_door_crimson_2x1",
+          "part": "cn_door_crimson_2x2",
           "x": 3,
           "y": 8
         },
         {
-          "part": "cn_door_crimson_2x1",
+          "part": "cn_door_crimson_2x2",
           "x": 7,
           "y": 8
         },
         {
           "part": "m021_prop_stone_drum_1x1",
           "x": 2,
-          "y": 8
+          "y": 9
         },
         {
           "part": "m021_prop_stone_drum_1x1",
           "x": 5,
-          "y": 8
+          "y": 9
         },
         {
           "part": "m021_prop_stone_drum_1x1",
           "x": 6,
-          "y": 8
+          "y": 9
         },
         {
           "part": "m021_prop_stone_drum_1x1",
           "x": 9,
-          "y": 8
+          "y": 9
         },
         {
           "part": "m021_prop_pomegranate_pot_1x1",
           "x": 0,
-          "y": 8
+          "y": 9
         },
         {
           "part": "m021_prop_pomegranate_pot_1x1",
           "x": 11,
-          "y": 8
+          "y": 9
         }
       ],
-      "dualCells": 34,
+      "dualCells": 38,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_grand_beijing_manor.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_grand_beijing_manor.png",
+      "tallGroundFloor": true
     }
   ]
 }

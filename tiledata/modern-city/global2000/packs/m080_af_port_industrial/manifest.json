@@ -4,7 +4,7 @@
   "region": "af",
   "title": "아프리카 항만·공장·교통·물류 20종",
   "count": 20,
-  "uniqueTilesInPack": 220,
+  "uniqueTilesInPack": 239,
   "buildings": [
     {
       "id": "m080_port_warehouse",
@@ -17,18 +17,18 @@
       "style": "af-port-warehouse",
       "interior": "port_warehouse",
       "width": 13,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -39,8 +39,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:industrial",
         "pack:m080_af_port_industrial",
         "country:af",
@@ -58,7 +56,9 @@
         "mombasa",
         "lagos",
         "shipping",
-        "cargo"
+        "cargo",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -148,6 +148,17 @@
           "x": 0,
           "y": 7,
           "w": 9,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
             "gl_wall_industrial_gf_m"
@@ -214,6 +225,17 @@
           "x": 9,
           "y": 7,
           "w": 4,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 8,
+          "w": 4,
           "left": "af_wall_conc_gf_l",
           "mids": [
             "af_wall_conc_gf_m"
@@ -276,29 +298,30 @@
           "y": 6
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "m080_prop_cargo_bay_2x1",
+          "part": "m080_prop_cargo_bay_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 6,
           "y": 7
         },
         {
-          "part": "m080_prop_cargo_bay_2x1",
+          "part": "m080_prop_cargo_bay_2x2",
           "x": 10,
           "y": 7
         }
       ],
-      "dualCells": 30,
+      "dualCells": 38,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m080_af_port_industrial/assembled/m080_port_warehouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m080_af_port_industrial/assembled/m080_port_warehouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m080_coffee_roast_mill",
@@ -311,18 +334,18 @@
       "style": "af-coffee-mill",
       "interior": "coffee_mill",
       "width": 11,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -333,8 +356,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:industrial",
         "pack:m080_af_port_industrial",
         "country:af",
@@ -352,7 +373,9 @@
         "roastery",
         "ethiopia",
         "export",
-        "beans"
+        "beans",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -442,6 +465,17 @@
           "x": 0,
           "y": 7,
           "w": 7,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
           "left": "af_wall_adobe_gf_l",
           "mids": [
             "af_wall_adobe_gf_m"
@@ -508,6 +542,17 @@
           "x": 7,
           "y": 7,
           "w": 4,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 8,
+          "w": 4,
           "left": "af_wall_white_gf_l",
           "mids": [
             "af_wall_white_gf_m"
@@ -570,24 +615,25 @@
           "y": 6
         },
         {
-          "part": "af_door_shutter_2x1",
+          "part": "af_door_shutter_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "m080_prop_cargo_bay_2x1",
+          "part": "m080_prop_cargo_bay_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "af_door_carved_2x1",
+          "part": "af_door_carved_2x2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 25,
+      "dualCells": 31,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m080_af_port_industrial/assembled/m080_coffee_roast_mill.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m080_af_port_industrial/assembled/m080_coffee_roast_mill.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m080_cocoa_factory_hall",
@@ -600,18 +646,18 @@
       "style": "af-cocoa-factory",
       "interior": "cocoa_factory",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -622,8 +668,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:industrial",
         "pack:m080_af_port_industrial",
         "country:af",
@@ -641,7 +685,9 @@
         "ghana",
         "accra",
         "processing-hall",
-        "agro-industrial"
+        "agro-industrial",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -731,6 +777,17 @@
           "x": 0,
           "y": 7,
           "w": 8,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
           "left": "af_wall_bokaap_orange_gf_l",
           "mids": [
             "af_wall_bokaap_orange_gf_m"
@@ -797,6 +854,17 @@
           "x": 8,
           "y": 7,
           "w": 4,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
+          "w": 4,
           "left": "af_wall_conc_gf_l",
           "mids": [
             "af_wall_conc_gf_m"
@@ -854,24 +922,25 @@
           "y": 6
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "m080_prop_cargo_bay_2x1",
+          "part": "m080_prop_cargo_bay_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "af_door_shutter_2x1",
+          "part": "af_door_shutter_2x2",
           "x": 8,
           "y": 7
         }
       ],
-      "dualCells": 26,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m080_af_port_industrial/assembled/m080_cocoa_factory_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m080_af_port_industrial/assembled/m080_cocoa_factory_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m080_bus_park_terminal",
@@ -884,18 +953,18 @@
       "style": "af-bus-terminal",
       "interior": "bus_terminal",
       "width": 12,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -906,8 +975,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:transit",
         "pack:m080_af_port_industrial",
         "country:af",
@@ -924,7 +991,9 @@
         "bus-terminal",
         "bus-park",
         "intercity",
-        "transit-hub"
+        "transit-hub",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1002,6 +1071,17 @@
           "x": 0,
           "y": 6,
           "w": 8,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
           "left": "af_wall_bokaap_teal_gf_l",
           "mids": [
             "af_wall_bokaap_teal_gf_m"
@@ -1067,6 +1147,17 @@
           "macro": "wall_span",
           "x": 8,
           "y": 6,
+          "w": 4,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 7,
           "w": 4,
           "left": "af_wall_white_gf_l",
           "mids": [
@@ -1135,24 +1226,25 @@
           "y": 5
         },
         {
-          "part": "m080_door_transit_arch_2x1",
+          "part": "m080_door_transit_arch_2x2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "m080_door_transit_arch_2x1",
+          "part": "m080_door_transit_arch_2x2",
           "x": 6,
           "y": 6
         },
         {
-          "part": "m080_prop_cargo_bay_2x1",
+          "part": "m080_prop_cargo_bay_2x2",
           "x": 9,
           "y": 6
         }
       ],
-      "dualCells": 26,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m080_af_port_industrial/assembled/m080_bus_park_terminal.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m080_af_port_industrial/assembled/m080_bus_park_terminal.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m080_sgr_railway_station",
@@ -1165,24 +1257,24 @@
       "style": "af-sgr-station",
       "interior": "railway_station",
       "width": 14,
-      "height": 8,
-      "tier": "small",
+      "height": 9,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -1193,8 +1285,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:transit",
         "pack:m080_af_port_industrial",
         "country:af",
@@ -1211,7 +1301,9 @@
         "railway-station",
         "sgr",
         "train-station",
-        "modern-transit"
+        "modern-transit",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1301,6 +1393,17 @@
           "x": 4,
           "y": 7,
           "w": 6,
+          "left": "af_wall_glass_l",
+          "mids": [
+            "af_wall_glass_mA"
+          ],
+          "right": "af_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 6,
           "left": "af_wall_glass_gf_l",
           "mids": [
             "af_wall_glass_gf_m"
@@ -1367,6 +1470,17 @@
           "x": 0,
           "y": 7,
           "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -1432,6 +1546,17 @@
           "macro": "wall_span",
           "x": 10,
           "y": 7,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 8,
           "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -1520,24 +1645,25 @@
           "y": 6
         },
         {
-          "part": "m080_door_transit_arch_2x1",
+          "part": "m080_door_transit_arch_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "m080_door_transit_arch_2x1",
+          "part": "m080_door_transit_arch_2x2",
           "x": 6,
           "y": 7
         },
         {
-          "part": "m080_door_transit_arch_2x1",
+          "part": "m080_door_transit_arch_2x2",
           "x": 11,
           "y": 7
         }
       ],
-      "dualCells": 30,
+      "dualCells": 36,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m080_af_port_industrial/assembled/m080_sgr_railway_station.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m080_af_port_industrial/assembled/m080_sgr_railway_station.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m080_colonial_train_depot",
@@ -1550,12 +1676,12 @@
       "style": "af-colonial-depot",
       "interior": "heritage_station",
       "width": 12,
-      "height": 7,
+      "height": 8,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1566,8 +1692,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:transit",
         "pack:m080_af_port_industrial",
         "country:af",
@@ -1584,7 +1708,9 @@
         "colonial-depot",
         "heritage-station",
         "train-depot",
-        "historic-rail"
+        "historic-rail",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1646,6 +1772,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 6,
+          "w": 6,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
           "w": 6,
           "left": "af_wall_white_gf_l",
           "mids": [
@@ -1716,6 +1853,17 @@
           "x": 0,
           "y": 6,
           "w": 3,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
           "left": "af_wall_adobe_gf_l",
           "mids": [
             "af_wall_adobe_gf_m"
@@ -1785,6 +1933,17 @@
           "x": 9,
           "y": 6,
           "w": 3,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 7,
+          "w": 3,
           "left": "af_wall_adobe_gf_l",
           "mids": [
             "af_wall_adobe_gf_m"
@@ -1837,14 +1996,15 @@
           "y": 5
         },
         {
-          "part": "m080_door_transit_arch_2x1",
+          "part": "m080_door_transit_arch_2x2",
           "x": 5,
           "y": 6
         }
       ],
-      "dualCells": 18,
+      "dualCells": 20,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m080_af_port_industrial/assembled/m080_colonial_train_depot.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m080_af_port_industrial/assembled/m080_colonial_train_depot.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m080_port_customs_hall",
@@ -1857,18 +2017,18 @@
       "style": "af-port-authority",
       "interior": "customs_hall",
       "width": 11,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -1879,8 +2039,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m080_af_port_industrial",
         "country:af",
@@ -1897,7 +2055,9 @@
         "port-customs",
         "harbor-authority",
         "civic-hall",
-        "maritime-office"
+        "maritime-office",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1983,6 +2143,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 7,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -2061,6 +2232,17 @@
           "macro": "wall_span",
           "x": 7,
           "y": 8,
+          "w": 4,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 9,
           "w": 4,
           "left": "af_wall_conc_gf_l",
           "mids": [
@@ -2144,19 +2326,20 @@
           "y": 7
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 7,
           "y": 8
         }
       ],
-      "dualCells": 25,
+      "dualCells": 29,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m080_af_port_industrial/assembled/m080_port_customs_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m080_af_port_industrial/assembled/m080_port_customs_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m080_fishing_cold_storage",
@@ -2169,18 +2352,18 @@
       "style": "af-cold-storage",
       "interior": "cold_storage",
       "width": 9,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2191,8 +2374,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:industrial",
         "pack:m080_af_port_industrial",
         "country:af",
@@ -2208,7 +2389,9 @@
         "cold-storage",
         "fishing-port",
         "ice-plant",
-        "seafood-logistics"
+        "seafood-logistics",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2271,6 +2454,17 @@
           "x": 0,
           "y": 6,
           "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
           "left": "af_wall_white_gf_l",
           "mids": [
             "af_wall_white_gf_m"
@@ -2340,6 +2534,17 @@
           "x": 5,
           "y": 6,
           "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 4,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
             "gl_wall_industrial_gf_m"
@@ -2392,24 +2597,25 @@
           "y": 5
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "m080_prop_cargo_bay_2x1",
+          "part": "m080_prop_cargo_bay_2x2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "af_door_shutter_2x1",
+          "part": "af_door_shutter_2x2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 22,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m080_af_port_industrial/assembled/m080_fishing_cold_storage.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m080_af_port_industrial/assembled/m080_fishing_cold_storage.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m080_auto_truck_repair",
@@ -2422,18 +2628,18 @@
       "style": "af-auto-repair",
       "interior": "auto_repair",
       "width": 8,
-      "height": 5,
+      "height": 6,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 4,
+          "y": 5,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 4,
+          "y": 5,
           "w": 2,
           "h": 1
         }
@@ -2444,8 +2650,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m080_af_port_industrial",
         "country:af",
@@ -2461,7 +2665,9 @@
         "auto-repair",
         "truck-garage",
         "mechanic-yard",
-        "corrugated-tin"
+        "corrugated-tin",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2514,6 +2720,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 4,
+          "w": 5,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
           "w": 5,
           "left": "af_wall_conc_gf_l",
           "mids": [
@@ -2569,6 +2786,17 @@
           "x": 5,
           "y": 4,
           "w": 3,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 3,
           "left": "af_wall_bokaap_orange_gf_l",
           "mids": [
             "af_wall_bokaap_orange_gf_m"
@@ -2606,19 +2834,20 @@
           "y": 3
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 1,
           "y": 4
         },
         {
-          "part": "af_door_shutter_2x1",
+          "part": "af_door_shutter_2x2",
           "x": 5,
           "y": 4
         }
       ],
-      "dualCells": 13,
+      "dualCells": 17,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m080_af_port_industrial/assembled/m080_auto_truck_repair.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m080_af_port_industrial/assembled/m080_auto_truck_repair.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m080_highway_fuel_stop",
@@ -2631,18 +2860,18 @@
       "style": "af-fuel-stop",
       "interior": "fuel_station",
       "width": 9,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -2653,8 +2882,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m080_af_port_industrial",
         "country:af",
@@ -2670,7 +2897,9 @@
         "fuel-station",
         "gas-station",
         "travel-stop",
-        "highway-service"
+        "highway-service",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2732,6 +2961,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 5,
+          "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
           "w": 5,
           "left": "af_wall_white_gf_l",
           "mids": [
@@ -2802,6 +3042,17 @@
           "x": 5,
           "y": 5,
           "w": 4,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 4,
           "left": "af_wall_bokaap_teal_gf_l",
           "mids": [
             "af_wall_bokaap_teal_gf_m"
@@ -2854,19 +3105,20 @@
           "y": 4
         },
         {
-          "part": "af_door_shutter_2x1",
+          "part": "af_door_shutter_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 6,
           "y": 5
         }
       ],
-      "dualCells": 18,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m080_af_port_industrial/assembled/m080_highway_fuel_stop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m080_af_port_industrial/assembled/m080_highway_fuel_stop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m080_solar_substation_hall",
@@ -2879,12 +3131,12 @@
       "style": "af-solar-substation",
       "interior": "power_substation",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2895,8 +3147,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:utility",
         "pack:m080_af_port_industrial",
         "country:af",
@@ -2913,7 +3163,9 @@
         "substation",
         "solar-grid",
         "power-plant",
-        "utility"
+        "utility",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2976,6 +3228,17 @@
           "x": 0,
           "y": 6,
           "w": 8,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
           "left": "af_wall_conc_gf_l",
           "mids": [
             "af_wall_conc_gf_m"
@@ -3033,24 +3296,25 @@
           "y": 5
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "af_win_louver",
+          "part": "af_win_louver_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "af_win_louver",
+          "part": "af_win_louver_gf2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 18,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m080_af_port_industrial/assembled/m080_solar_substation_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m080_af_port_industrial/assembled/m080_solar_substation_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m080_textile_weaving_factory",
@@ -3063,18 +3327,18 @@
       "style": "af-textile-mill",
       "interior": "textile_factory",
       "width": 11,
-      "height": 7,
-      "tier": "small",
+      "height": 8,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3085,8 +3349,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:industrial",
         "pack:m080_af_port_industrial",
         "country:af",
@@ -3102,7 +3364,9 @@
         "textile-factory",
         "cotton-mill",
         "weaving",
-        "garment-plant"
+        "garment-plant",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3180,6 +3444,17 @@
           "x": 0,
           "y": 6,
           "w": 7,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
           "left": "af_wall_bokaap_orange_gf_l",
           "mids": [
             "af_wall_bokaap_orange_gf_m"
@@ -3249,6 +3524,17 @@
           "x": 7,
           "y": 6,
           "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 4,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
             "gl_wall_industrial_gf_m"
@@ -3301,24 +3587,25 @@
           "y": 5
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "m080_prop_cargo_bay_2x1",
+          "part": "m080_prop_cargo_bay_2x2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "af_door_shutter_2x1",
+          "part": "af_door_shutter_2x2",
           "x": 8,
           "y": 6
         }
       ],
-      "dualCells": 21,
+      "dualCells": 27,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m080_af_port_industrial/assembled/m080_textile_weaving_factory.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m080_af_port_industrial/assembled/m080_textile_weaving_factory.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m080_solar_assembly_shop",
@@ -3331,18 +3618,18 @@
       "style": "af-solar-workshop",
       "interior": "solar_workshop",
       "width": 10,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -3353,8 +3640,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:industrial",
         "pack:m080_af_port_industrial",
         "country:af",
@@ -3371,7 +3656,9 @@
         "solar-workshop",
         "panel-assembly",
         "cleantech",
-        "factory"
+        "factory",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -3433,6 +3720,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 5,
+          "w": 6,
+          "left": "af_wall_glass_l",
+          "mids": [
+            "af_wall_glass_mA"
+          ],
+          "right": "af_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
           "w": 6,
           "left": "af_wall_glass_gf_l",
           "mids": [
@@ -3500,6 +3798,17 @@
           "x": 6,
           "y": 5,
           "w": 4,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 4,
           "left": "af_wall_conc_gf_l",
           "mids": [
             "af_wall_conc_gf_m"
@@ -3562,19 +3871,20 @@
           "y": 4
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 2,
           "y": 5
         },
         {
-          "part": "af_door_shutter_2x1",
+          "part": "af_door_shutter_2x2",
           "x": 7,
           "y": 5
         }
       ],
-      "dualCells": 22,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m080_af_port_industrial/assembled/m080_solar_assembly_shop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m080_af_port_industrial/assembled/m080_solar_assembly_shop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m080_water_treatment_plant",
@@ -3587,18 +3897,18 @@
       "style": "af-water-plant",
       "interior": "water_plant",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1
         }
@@ -3609,8 +3919,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:utility",
         "pack:m080_af_port_industrial",
         "country:af",
@@ -3627,7 +3935,9 @@
         "water-treatment",
         "pumping-plant",
         "utility",
-        "municipal-water"
+        "municipal-water",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3702,6 +4012,17 @@
           "x": 0,
           "y": 7,
           "w": 6,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
           "left": "af_wall_conc_gf_l",
           "mids": [
             "af_wall_conc_gf_m"
@@ -3768,6 +4089,17 @@
           "x": 6,
           "y": 7,
           "w": 4,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 8,
+          "w": 4,
           "left": "af_wall_bokaap_teal_gf_l",
           "mids": [
             "af_wall_bokaap_teal_gf_m"
@@ -3825,19 +4157,20 @@
           "y": 6
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "gl_door_apt_1x1",
+          "part": "gl_door_apt_1x2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 22,
+      "dualCells": 25,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m080_af_port_industrial/assembled/m080_water_treatment_plant.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m080_af_port_industrial/assembled/m080_water_treatment_plant.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m080_timber_materials_depot",
@@ -3850,18 +4183,18 @@
       "style": "af-timber-depot",
       "interior": "timber_depot",
       "width": 9,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -3872,8 +4205,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m080_af_port_industrial",
         "country:af",
@@ -3889,7 +4220,9 @@
         "timber-depot",
         "lumber-yard",
         "building-materials",
-        "hardware"
+        "hardware",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -3954,6 +4287,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 5,
+          "w": 6,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
           "w": 6,
           "left": "af_wall_conc_gf_l",
           "mids": [
@@ -4024,6 +4368,17 @@
           "x": 6,
           "y": 5,
           "w": 3,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 3,
           "left": "af_wall_adobe_gf_l",
           "mids": [
             "af_wall_adobe_gf_m"
@@ -4061,24 +4416,25 @@
           "y": 4
         },
         {
-          "part": "af_door_shutter_2x1",
+          "part": "af_door_shutter_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "m080_prop_cargo_bay_2x1",
+          "part": "m080_prop_cargo_bay_2x2",
           "x": 3,
           "y": 5
         },
         {
-          "part": "af_door_carved_2x1",
+          "part": "af_door_carved_2x2",
           "x": 6,
           "y": 5
         }
       ],
-      "dualCells": 16,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m080_af_port_industrial/assembled/m080_timber_materials_depot.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m080_af_port_industrial/assembled/m080_timber_materials_depot.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m080_container_freight_office",
@@ -4091,12 +4447,12 @@
       "style": "af-container-logistics",
       "interior": "freight_office",
       "width": 9,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -4107,8 +4463,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:office",
         "pack:m080_af_port_industrial",
         "country:af",
@@ -4124,7 +4478,9 @@
         "logistics-office",
         "container-freight",
         "forwarding",
-        "shipping-office"
+        "shipping-office",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4211,6 +4567,17 @@
           "x": 0,
           "y": 7,
           "w": 5,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
           "left": "af_wall_bokaap_orange_gf_l",
           "mids": [
             "af_wall_bokaap_orange_gf_m"
@@ -4276,6 +4643,17 @@
           "macro": "wall_span",
           "x": 5,
           "y": 7,
+          "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
           "w": 4,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
@@ -4344,19 +4722,20 @@
           "y": 6
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "m080_prop_cargo_bay_2x1",
+          "part": "m080_prop_cargo_bay_2x2",
           "x": 6,
           "y": 7
         }
       ],
-      "dualCells": 21,
+      "dualCells": 25,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m080_af_port_industrial/assembled/m080_container_freight_office.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m080_af_port_industrial/assembled/m080_container_freight_office.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m080_artisan_foundry_shop",
@@ -4369,12 +4748,12 @@
       "style": "af-artisan-foundry",
       "interior": "foundry_shop",
       "width": 5,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -4385,8 +4764,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:industrial",
         "pack:m080_af_port_industrial",
         "country:af",
@@ -4402,7 +4779,9 @@
         "foundry",
         "metalworking",
         "blacksmith",
-        "artisan-workshop"
+        "artisan-workshop",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -4468,6 +4847,17 @@
           "x": 0,
           "y": 5,
           "w": 5,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
           "left": "af_wall_adobe_gf_l",
           "mids": [
             "af_wall_adobe_gf_m"
@@ -4495,14 +4885,15 @@
           "y": 4
         },
         {
-          "part": "af_door_shutter_2x1",
+          "part": "af_door_shutter_2x2",
           "x": 1,
           "y": 5
         }
       ],
-      "dualCells": 8,
+      "dualCells": 10,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m080_af_port_industrial/assembled/m080_artisan_foundry_shop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m080_af_port_industrial/assembled/m080_artisan_foundry_shop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m080_airport_passenger_annex",
@@ -4515,24 +4906,24 @@
       "style": "af-airport-annex",
       "interior": "airport_terminal",
       "width": 14,
-      "height": 8,
-      "tier": "small",
+      "height": 9,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -4543,8 +4934,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:transit",
         "pack:m080_af_port_industrial",
         "country:af",
@@ -4560,7 +4949,9 @@
         "airport-annex",
         "passenger-terminal",
         "aviation",
-        "regional-airport"
+        "regional-airport",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4635,6 +5026,17 @@
           "x": 4,
           "y": 7,
           "w": 6,
+          "left": "af_wall_glass_l",
+          "mids": [
+            "af_wall_glass_mA"
+          ],
+          "right": "af_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 6,
           "left": "af_wall_glass_gf_l",
           "mids": [
             "af_wall_glass_gf_m"
@@ -4701,6 +5103,17 @@
           "x": 0,
           "y": 7,
           "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -4766,6 +5179,17 @@
           "macro": "wall_span",
           "x": 10,
           "y": 7,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 8,
           "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -4859,24 +5283,25 @@
           "y": 6
         },
         {
-          "part": "m080_door_transit_arch_2x1",
+          "part": "m080_door_transit_arch_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "m080_door_transit_arch_2x1",
+          "part": "m080_door_transit_arch_2x2",
           "x": 6,
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 11,
           "y": 7
         }
       ],
-      "dualCells": 32,
+      "dualCells": 38,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m080_af_port_industrial/assembled/m080_airport_passenger_annex.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m080_af_port_industrial/assembled/m080_airport_passenger_annex.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m080_grain_silo_hall",
@@ -4889,18 +5314,18 @@
       "style": "af-grain-silo",
       "interior": "grain_silo",
       "width": 10,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -4911,8 +5336,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:industrial",
         "pack:m080_af_port_industrial",
         "country:af",
@@ -4928,7 +5351,9 @@
         "grain-silo",
         "agricultural-wholesale",
         "granary",
-        "silo-hall"
+        "silo-hall",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5015,6 +5440,17 @@
           "x": 0,
           "y": 8,
           "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 6,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -5084,6 +5520,17 @@
           "x": 6,
           "y": 8,
           "w": 4,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 9,
+          "w": 4,
           "left": "af_wall_conc_gf_l",
           "mids": [
             "af_wall_conc_gf_m"
@@ -5141,24 +5588,25 @@
           "y": 7
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "m080_prop_cargo_bay_2x1",
+          "part": "m080_prop_cargo_bay_2x2",
           "x": 3,
           "y": 8
         },
         {
-          "part": "af_door_shutter_2x1",
+          "part": "af_door_shutter_2x2",
           "x": 6,
           "y": 8
         }
       ],
-      "dualCells": 26,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m080_af_port_industrial/assembled/m080_grain_silo_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m080_af_port_industrial/assembled/m080_grain_silo_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m080_grand_maritime_terminal",
@@ -5171,24 +5619,24 @@
       "style": "af-grand-maritime-terminal",
       "interior": "grand_maritime_terminal",
       "width": 15,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 12,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -5199,8 +5647,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:landmark",
         "pack:m080_af_port_industrial",
         "country:af",
@@ -5217,7 +5663,9 @@
         "grand-maritime",
         "trade-terminal",
         "international-port",
-        "landmark"
+        "landmark",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5328,6 +5776,17 @@
           "x": 5,
           "y": 10,
           "w": 6,
+          "left": "af_wall_glass_l",
+          "mids": [
+            "af_wall_glass_mA"
+          ],
+          "right": "af_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 11,
+          "w": 6,
           "left": "af_wall_glass_gf_l",
           "mids": [
             "af_wall_glass_gf_m"
@@ -5418,6 +5877,17 @@
           "x": 0,
           "y": 10,
           "w": 5,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 5,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
             "gl_wall_industrial_gf_m"
@@ -5507,6 +5977,17 @@
           "macro": "wall_span",
           "x": 11,
           "y": 10,
+          "w": 4,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 11,
           "w": 4,
           "left": "af_wall_conc_gf_l",
           "mids": [
@@ -5635,34 +6116,35 @@
           "y": 9
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "m080_prop_cargo_bay_2x1",
+          "part": "m080_prop_cargo_bay_2x2",
           "x": 5,
           "y": 10
         },
         {
-          "part": "m080_door_transit_arch_2x1",
+          "part": "m080_door_transit_arch_2x2",
           "x": 7,
           "y": 10
         },
         {
-          "part": "m080_prop_cargo_bay_2x1",
+          "part": "m080_prop_cargo_bay_2x2",
           "x": 9,
           "y": 10
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 12,
           "y": 10
         }
       ],
-      "dualCells": 51,
+      "dualCells": 61,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m080_af_port_industrial/assembled/m080_grand_maritime_terminal.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m080_af_port_industrial/assembled/m080_grand_maritime_terminal.png",
+      "tallGroundFloor": true
     }
   ]
 }

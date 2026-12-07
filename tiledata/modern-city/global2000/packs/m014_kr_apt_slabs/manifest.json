@@ -4,7 +4,7 @@
   "region": "kr",
   "title": "한국 아파트 단지·주상복합 20종",
   "count": 20,
-  "uniqueTilesInPack": 168,
+  "uniqueTilesInPack": 186,
   "buildings": [
     {
       "id": "m014_jugong_corridor_101",
@@ -17,18 +17,18 @@
       "style": "kr",
       "interior": "apartment",
       "width": 13,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -39,8 +39,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m014_kr_apt_slabs",
         "country:kr",
@@ -58,7 +56,9 @@
         "apartment",
         "jugong",
         "slab",
-        "corridor"
+        "corridor",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -168,6 +168,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 13,
+          "left": "kr_wall_apt_l",
+          "mids": [
+            "kr_wall_apt_mA"
+          ],
+          "right": "kr_wall_apt_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 13,
           "left": "kr_wall_apt_gf_l",
           "mids": [
@@ -571,29 +582,30 @@
           "y": 8
         },
         {
-          "part": "kr_door_apt_2x1",
+          "part": "kr_door_apt_2x2",
           "x": 2,
           "y": 9
         },
         {
-          "part": "kr_win_casement",
+          "part": "kr_win_casement_gf2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "kr_win_casement_lit",
+          "part": "kr_win_casement_lit_gf2",
           "x": 7,
           "y": 9
         },
         {
-          "part": "kr_door_apt_2x1",
+          "part": "kr_door_apt_2x2",
           "x": 9,
           "y": 9
         }
       ],
-      "dualCells": 85,
+      "dualCells": 91,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m014_kr_apt_slabs/assembled/m014_jugong_corridor_101.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m014_kr_apt_slabs/assembled/m014_jugong_corridor_101.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m014_staircase_slab_102",
@@ -606,18 +618,18 @@
       "style": "kr",
       "interior": "apartment",
       "width": 14,
-      "height": 11,
+      "height": 12,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -628,8 +640,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m014_kr_apt_slabs",
         "country:kr",
@@ -646,7 +656,9 @@
         "경사지붕",
         "apartment",
         "staircase",
-        "slab"
+        "slab",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -756,6 +768,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 14,
+          "left": "kr_wall_apt_l",
+          "mids": [
+            "kr_wall_apt_mA"
+          ],
+          "right": "kr_wall_apt_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 14,
           "left": "kr_wall_apt_gf_l",
           "mids": [
@@ -1064,39 +1087,40 @@
           "y": 9
         },
         {
-          "part": "kr_win_casement",
+          "part": "kr_win_casement_gf2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "kr_door_apt_2x1",
+          "part": "kr_door_apt_2x2",
           "x": 3,
           "y": 10
         },
         {
-          "part": "kr_win_casement_lit",
+          "part": "kr_win_casement_lit_gf2",
           "x": 6,
           "y": 10
         },
         {
-          "part": "kr_win_casement",
+          "part": "kr_win_casement_gf2",
           "x": 7,
           "y": 10
         },
         {
-          "part": "kr_door_apt_2x1",
+          "part": "kr_door_apt_2x2",
           "x": 9,
           "y": 10
         },
         {
-          "part": "kr_win_casement",
+          "part": "kr_win_casement_gf2",
           "x": 12,
           "y": 10
         }
       ],
-      "dualCells": 78,
+      "dualCells": 86,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m014_kr_apt_slabs/assembled/m014_staircase_slab_102.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m014_kr_apt_slabs/assembled/m014_staircase_slab_102.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m014_pastel_slab_103",
@@ -1109,12 +1133,12 @@
       "style": "kr",
       "interior": "apartment",
       "width": 12,
-      "height": 12,
-      "tier": "large",
+      "height": 13,
+      "tier": "xlarge",
       "doorEvents": [
         {
           "x": 5,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -1125,8 +1149,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m014_kr_apt_slabs",
         "country:kr",
@@ -1143,7 +1165,9 @@
         "필로티",
         "apartment",
         "pastel",
-        "modern"
+        "modern",
+        "tier:xlarge",
+        "xlarge"
       ],
       "stamps": [
         {
@@ -1265,6 +1289,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 11,
+          "w": 12,
+          "left": "kr_wall_apt_l",
+          "mids": [
+            "kr_wall_apt_mA"
+          ],
+          "right": "kr_wall_apt_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
           "w": 12,
           "left": "kr_wall_apt_gf_l",
           "mids": [
@@ -1633,24 +1668,25 @@
           "y": 10
         },
         {
-          "part": "m014_porch_piloti_3x1",
+          "part": "m014_porch_piloti_3x2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "kr_door_apt_2x1",
+          "part": "kr_door_apt_2x2",
           "x": 5,
           "y": 11
         },
         {
-          "part": "m014_porch_piloti_3x1",
+          "part": "m014_porch_piloti_3x2",
           "x": 8,
           "y": 11
         }
       ],
-      "dualCells": 90,
+      "dualCells": 92,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m014_kr_apt_slabs/assembled/m014_pastel_slab_103.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m014_kr_apt_slabs/assembled/m014_pastel_slab_103.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m014_tower_type_201",
@@ -1663,12 +1699,12 @@
       "style": "kr",
       "interior": "apartment",
       "width": 8,
-      "height": 14,
+      "height": 15,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 13,
+          "y": 14,
           "w": 2,
           "h": 1
         }
@@ -1679,8 +1715,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m014_kr_apt_slabs",
         "country:kr",
@@ -1696,7 +1730,9 @@
         "고층아파트",
         "apartment",
         "tower",
-        "highrise"
+        "highrise",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1842,6 +1878,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 13,
+          "w": 8,
+          "left": "kr_wall_sangga_l",
+          "mids": [
+            "kr_wall_sangga_mA"
+          ],
+          "right": "kr_wall_sangga_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 14,
           "w": 8,
           "left": "kr_wall_sangga_gf_l",
           "mids": [
@@ -2180,24 +2227,25 @@
           "y": 12
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 1,
           "y": 13
         },
         {
-          "part": "kr_door_apt_2x1",
+          "part": "kr_door_apt_2x2",
           "x": 3,
           "y": 13
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 5,
           "y": 13
         }
       ],
-      "dualCells": 82,
+      "dualCells": 88,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m014_kr_apt_slabs/assembled/m014_tower_type_201.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m014_kr_apt_slabs/assembled/m014_tower_type_201.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m014_l_corner_202",
@@ -2210,18 +2258,18 @@
       "style": "kr",
       "interior": "apartment",
       "width": 12,
-      "height": 12,
+      "height": 13,
       "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -2232,8 +2280,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m014_kr_apt_slabs",
         "country:kr",
@@ -2249,7 +2295,9 @@
         "ㄱ자아파트",
         "apartment",
         "corner",
-        "l-shape"
+        "l-shape",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2402,6 +2450,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 11,
+          "w": 12,
+          "left": "kr_wall_apt_l",
+          "mids": [
+            "kr_wall_apt_mA"
+          ],
+          "right": "kr_wall_apt_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
           "w": 12,
           "left": "kr_wall_apt_gf_l",
           "mids": [
@@ -2735,24 +2794,25 @@
           "y": 10
         },
         {
-          "part": "kr_door_apt_2x1",
+          "part": "kr_door_apt_2x2",
           "x": 2,
           "y": 11
         },
         {
-          "part": "m014_porch_piloti_3x1",
+          "part": "m014_porch_piloti_3x2",
           "x": 5,
           "y": 11
         },
         {
-          "part": "kr_door_apt_2x1",
+          "part": "kr_door_apt_2x2",
           "x": 8,
           "y": 11
         }
       ],
-      "dualCells": 72,
+      "dualCells": 76,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m014_kr_apt_slabs/assembled/m014_l_corner_202.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m014_kr_apt_slabs/assembled/m014_l_corner_202.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m014_skybridge_twin",
@@ -2765,18 +2825,18 @@
       "style": "kr",
       "interior": "apartment",
       "width": 14,
-      "height": 13,
+      "height": 14,
       "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         }
@@ -2787,8 +2847,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m014_kr_apt_slabs",
         "country:kr",
@@ -2804,7 +2862,9 @@
         "고급단지",
         "apartment",
         "skybridge",
-        "twin-tower"
+        "twin-tower",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2950,6 +3010,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 12,
+          "w": 6,
+          "left": "kr_wall_apt_l",
+          "mids": [
+            "kr_wall_apt_mA"
+          ],
+          "right": "kr_wall_apt_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
           "w": 6,
           "left": "kr_wall_apt_gf_l",
           "mids": [
@@ -3100,6 +3171,17 @@
           "macro": "wall_span",
           "x": 8,
           "y": 12,
+          "w": 6,
+          "left": "kr_wall_apt_l",
+          "mids": [
+            "kr_wall_apt_mA"
+          ],
+          "right": "kr_wall_apt_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 13,
           "w": 6,
           "left": "kr_wall_apt_gf_l",
           "mids": [
@@ -3543,19 +3625,20 @@
           "y": 11
         },
         {
-          "part": "kr_door_apt_2x1",
+          "part": "kr_door_apt_2x2",
           "x": 2,
           "y": 12
         },
         {
-          "part": "kr_door_apt_2x1",
+          "part": "kr_door_apt_2x2",
           "x": 10,
           "y": 12
         }
       ],
-      "dualCells": 94,
+      "dualCells": 98,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m014_kr_apt_slabs/assembled/m014_skybridge_twin.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m014_kr_apt_slabs/assembled/m014_skybridge_twin.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m014_piloti_luxury_tower",
@@ -3568,12 +3651,12 @@
       "style": "kr",
       "interior": "apartment",
       "width": 10,
-      "height": 13,
+      "height": 14,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         }
@@ -3584,8 +3667,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m014_kr_apt_slabs",
         "country:kr",
@@ -3601,7 +3682,9 @@
         "브랜드단지",
         "apartment",
         "piloti",
-        "luxury"
+        "luxury",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3735,6 +3818,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 12,
+          "w": 10,
+          "left": "kr_wall_sangga_l",
+          "mids": [
+            "kr_wall_sangga_mA"
+          ],
+          "right": "kr_wall_sangga_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
           "w": 10,
           "left": "kr_wall_sangga_gf_l",
           "mids": [
@@ -4123,24 +4217,25 @@
           "y": 11
         },
         {
-          "part": "m014_porch_piloti_3x1",
+          "part": "m014_porch_piloti_3x2",
           "x": 1,
           "y": 12
         },
         {
-          "part": "kr_door_apt_2x1",
+          "part": "kr_door_apt_2x2",
           "x": 4,
           "y": 12
         },
         {
-          "part": "m014_porch_piloti_3x1",
+          "part": "m014_porch_piloti_3x2",
           "x": 6,
           "y": 12
         }
       ],
-      "dualCells": 89,
+      "dualCells": 91,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m014_kr_apt_slabs/assembled/m014_piloti_luxury_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m014_kr_apt_slabs/assembled/m014_piloti_luxury_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m014_terraced_hill_apt",
@@ -4153,18 +4248,18 @@
       "style": "kr",
       "interior": "apartment",
       "width": 14,
-      "height": 11,
+      "height": 12,
       "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 10,
+          "y": 11,
           "w": 1,
           "h": 1
         }
@@ -4175,8 +4270,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m014_kr_apt_slabs",
         "country:kr",
@@ -4192,7 +4285,9 @@
         "계단형",
         "apartment",
         "terraced",
-        "hillside"
+        "hillside",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4352,6 +4447,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 14,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 14,
           "left": "kr_wall_brick_gf_l",
           "mids": [
@@ -4725,24 +4831,25 @@
           "y": 9
         },
         {
-          "part": "kr_door_apt_2x1",
+          "part": "kr_door_apt_2x2",
           "x": 2,
           "y": 10
         },
         {
-          "part": "m014_porch_piloti_3x1",
+          "part": "m014_porch_piloti_3x2",
           "x": 6,
           "y": 10
         },
         {
-          "part": "kr_door_villa_1x1",
+          "part": "kr_door_villa_1x2",
           "x": 11,
           "y": 10
         }
       ],
-      "dualCells": 77,
+      "dualCells": 80,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m014_kr_apt_slabs/assembled/m014_terraced_hill_apt.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m014_kr_apt_slabs/assembled/m014_terraced_hill_apt.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m014_jusangbokhap_mall",
@@ -4755,24 +4862,24 @@
       "style": "kr",
       "interior": "mall",
       "width": 13,
-      "height": 14,
+      "height": 15,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 13,
+          "y": 14,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 13,
+          "y": 14,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 13,
+          "y": 14,
           "w": 2,
           "h": 1
         }
@@ -4783,8 +4890,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:mixed_use",
         "pack:m014_kr_apt_slabs",
         "country:kr",
@@ -4801,7 +4906,9 @@
         "헬기장",
         "jusangbokhap",
         "mixed-use",
-        "mall"
+        "mall",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4985,6 +5092,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 13,
+          "w": 13,
+          "left": "kr_wall_sangga_l",
+          "mids": [
+            "kr_wall_sangga_mA"
+          ],
+          "right": "kr_wall_sangga_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 14,
           "w": 13,
           "left": "kr_wall_sangga_gf_l",
           "mids": [
@@ -5308,34 +5426,35 @@
           "y": 12
         },
         {
-          "part": "kr_door_sangga_2x1",
+          "part": "kr_door_sangga_2x2",
           "x": 1,
           "y": 13
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 3,
           "y": 13
         },
         {
-          "part": "kr_door_apt_2x1",
+          "part": "kr_door_apt_2x2",
           "x": 5,
           "y": 13
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 8,
           "y": 13
         },
         {
-          "part": "kr_door_sangga_2x1",
+          "part": "kr_door_sangga_2x2",
           "x": 10,
           "y": 13
         }
       ],
-      "dualCells": 89,
+      "dualCells": 99,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m014_kr_apt_slabs/assembled/m014_jusangbokhap_mall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m014_kr_apt_slabs/assembled/m014_jusangbokhap_mall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m014_brick_boutique_apt",
@@ -5348,12 +5467,12 @@
       "style": "kr",
       "interior": "apartment",
       "width": 10,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -5364,8 +5483,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m014_kr_apt_slabs",
         "country:kr",
@@ -5381,7 +5498,9 @@
         "저층아파트",
         "apartment",
         "brick",
-        "boutique"
+        "boutique",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -5482,6 +5601,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 10,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 10,
           "left": "kr_wall_brick_gf_l",
           "mids": [
@@ -5645,34 +5775,35 @@
           "y": 7
         },
         {
-          "part": "kr_win_casement",
+          "part": "kr_win_casement_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "kr_win_casement_lit",
+          "part": "kr_win_casement_lit_gf2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "kr_door_apt_2x1",
+          "part": "kr_door_apt_2x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "kr_win_casement_lit",
+          "part": "kr_win_casement_lit_gf2",
           "x": 7,
           "y": 8
         },
         {
-          "part": "kr_win_casement",
+          "part": "kr_win_casement_gf2",
           "x": 8,
           "y": 8
         }
       ],
-      "dualCells": 37,
+      "dualCells": 43,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m014_kr_apt_slabs/assembled/m014_brick_boutique_apt.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m014_kr_apt_slabs/assembled/m014_brick_boutique_apt.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m014_management_office",
@@ -5685,12 +5816,12 @@
       "style": "kr",
       "interior": "office",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -5701,8 +5832,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m014_kr_apt_slabs",
         "country:kr",
@@ -5717,7 +5846,9 @@
         "주민센터",
         "management-office",
         "apartment-complex",
-        "civic"
+        "civic",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5779,6 +5910,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 5,
+          "w": 8,
+          "left": "kr_wall_sangga_l",
+          "mids": [
+            "kr_wall_sangga_mA"
+          ],
+          "right": "kr_wall_sangga_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
           "w": 8,
           "left": "kr_wall_sangga_gf_l",
           "mids": [
@@ -5862,24 +6004,25 @@
           "y": 4
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 3,
           "y": 5
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 5,
           "y": 5
         }
       ],
-      "dualCells": 24,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m014_kr_apt_slabs/assembled/m014_management_office.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m014_kr_apt_slabs/assembled/m014_management_office.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m014_complex_kindergarten",
@@ -5892,12 +6035,12 @@
       "style": "kr",
       "interior": "school",
       "width": 9,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -5908,8 +6051,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m014_kr_apt_slabs",
         "country:kr",
@@ -5925,7 +6066,9 @@
         "보육시설",
         "kindergarten",
         "daycare",
-        "civic"
+        "civic",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -6003,6 +6146,17 @@
           "x": 0,
           "y": 6,
           "w": 9,
+          "left": "kr_wall_sangga_l",
+          "mids": [
+            "kr_wall_sangga_mA"
+          ],
+          "right": "kr_wall_sangga_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
           "left": "kr_wall_sangga_gf_l",
           "mids": [
             "kr_wall_sangga_gf_m"
@@ -6070,24 +6224,25 @@
           "y": 5
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "kr_door_sangga_2x1",
+          "part": "kr_door_sangga_2x2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 22,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m014_kr_apt_slabs/assembled/m014_complex_kindergarten.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m014_kr_apt_slabs/assembled/m014_complex_kindergarten.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m014_gyeongnodang",
@@ -6100,12 +6255,12 @@
       "style": "kr",
       "interior": "community",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -6116,8 +6271,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:civic",
         "pack:m014_kr_apt_slabs",
         "country:kr",
@@ -6133,7 +6286,9 @@
         "한옥지붕",
         "gyeongnodang",
         "senior-center",
-        "community"
+        "community",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -6199,6 +6354,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "kr_wall_hanok_gf_l",
           "mids": [
             "kr_wall_hanok_gf_m"
@@ -6231,14 +6397,15 @@
           "y": 4
         },
         {
-          "part": "kr_door_hanok_2x1",
+          "part": "kr_door_hanok_2x2",
           "x": 2,
           "y": 5
         }
       ],
-      "dualCells": 8,
+      "dualCells": 10,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m014_kr_apt_slabs/assembled/m014_gyeongnodang.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m014_kr_apt_slabs/assembled/m014_gyeongnodang.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m014_complex_sangga",
@@ -6251,24 +6418,24 @@
       "style": "kr",
       "interior": "shop",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -6279,8 +6446,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m014_kr_apt_slabs",
         "country:kr",
@@ -6297,7 +6462,9 @@
         "아파트단지",
         "sangga",
         "commercial",
-        "strip-mall"
+        "strip-mall",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -6371,6 +6538,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 12,
+          "left": "kr_wall_sangga_l",
+          "mids": [
+            "kr_wall_sangga_mA"
+          ],
+          "right": "kr_wall_sangga_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 12,
           "left": "kr_wall_sangga_gf_l",
           "mids": [
@@ -6479,34 +6657,35 @@
           "y": 6
         },
         {
-          "part": "kr_door_sangga_2x1",
+          "part": "kr_door_sangga_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "kr_door_sangga_2x1",
+          "part": "kr_door_sangga_2x2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 7,
           "y": 7
         },
         {
-          "part": "kr_door_sangga_2x1",
+          "part": "kr_door_sangga_2x2",
           "x": 9,
           "y": 7
         }
       ],
-      "dualCells": 43,
+      "dualCells": 53,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m014_kr_apt_slabs/assembled/m014_complex_sangga.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m014_kr_apt_slabs/assembled/m014_complex_sangga.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m014_riverside_glass_apt",
@@ -6519,12 +6698,12 @@
       "style": "kr",
       "interior": "apartment",
       "width": 11,
-      "height": 12,
+      "height": 13,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -6535,8 +6714,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m014_kr_apt_slabs",
         "country:kr",
@@ -6552,7 +6729,9 @@
         "커튼월",
         "apartment",
         "riverside",
-        "glass-balcony"
+        "glass-balcony",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -6674,6 +6853,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 11,
+          "w": 11,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
           "w": 11,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -7047,24 +7237,25 @@
           "y": 10
         },
         {
-          "part": "m014_porch_piloti_3x1",
+          "part": "m014_porch_piloti_3x2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "kr_door_apt_2x1",
+          "part": "kr_door_apt_2x2",
           "x": 4,
           "y": 11
         },
         {
-          "part": "m014_porch_piloti_3x1",
+          "part": "m014_porch_piloti_3x2",
           "x": 7,
           "y": 11
         }
       ],
-      "dualCells": 79,
+      "dualCells": 81,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m014_kr_apt_slabs/assembled/m014_riverside_glass_apt.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m014_kr_apt_slabs/assembled/m014_riverside_glass_apt.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m014_compact_officetel",
@@ -7077,18 +7268,18 @@
       "style": "kr",
       "interior": "officetel",
       "width": 7,
-      "height": 11,
-      "tier": "small",
+      "height": 12,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 4,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -7099,8 +7290,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m014_kr_apt_slabs",
         "country:kr",
@@ -7116,7 +7305,9 @@
         "주상복합",
         "officetel",
         "studio",
-        "compact"
+        "compact",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -7238,6 +7429,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 7,
+          "left": "kr_wall_sangga_l",
+          "mids": [
+            "kr_wall_sangga_mA"
+          ],
+          "right": "kr_wall_sangga_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 7,
           "left": "kr_wall_sangga_gf_l",
           "mids": [
@@ -7451,19 +7653,20 @@
           "y": 9
         },
         {
-          "part": "kr_door_apt_2x1",
+          "part": "kr_door_apt_2x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "kr_door_sangga_2x1",
+          "part": "kr_door_sangga_2x2",
           "x": 4,
           "y": 10
         }
       ],
-      "dualCells": 48,
+      "dualCells": 52,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m014_kr_apt_slabs/assembled/m014_compact_officetel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m014_kr_apt_slabs/assembled/m014_compact_officetel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m014_retro_5f_jugong",
@@ -7476,18 +7679,18 @@
       "style": "kr",
       "interior": "apartment",
       "width": 11,
-      "height": 7,
-      "tier": "small",
+      "height": 8,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 1,
           "h": 1
         },
         {
           "x": 7,
-          "y": 6,
+          "y": 7,
           "w": 1,
           "h": 1
         }
@@ -7498,8 +7701,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m014_kr_apt_slabs",
         "country:kr",
@@ -7516,7 +7717,9 @@
         "재건축",
         "jugong",
         "retro",
-        "walkup"
+        "walkup",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -7590,6 +7793,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 11,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 11,
           "left": "gl_wall_panelka_gf_l",
           "mids": [
@@ -7793,34 +8007,35 @@
           "y": 5
         },
         {
-          "part": "kr_win_casement",
+          "part": "kr_win_casement_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "kr_door_villa_1x1",
+          "part": "kr_door_villa_1x2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "kr_win_casement",
+          "part": "kr_win_casement_gf2",
           "x": 5,
           "y": 6
         },
         {
-          "part": "kr_door_villa_1x1",
+          "part": "kr_door_villa_1x2",
           "x": 7,
           "y": 6
         },
         {
-          "part": "kr_win_casement",
+          "part": "kr_win_casement_gf2",
           "x": 9,
           "y": 6
         }
       ],
-      "dualCells": 44,
+      "dualCells": 49,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m014_kr_apt_slabs/assembled/m014_retro_5f_jugong.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m014_kr_apt_slabs/assembled/m014_retro_5f_jugong.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m014_solar_eco_slab",
@@ -7833,12 +8048,12 @@
       "style": "kr",
       "interior": "apartment",
       "width": 13,
-      "height": 10,
+      "height": 11,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -7849,8 +8064,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m014_kr_apt_slabs",
         "country:kr",
@@ -7867,7 +8080,9 @@
         "옥상정원",
         "solar",
         "eco",
-        "apartment"
+        "apartment",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -7965,6 +8180,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 13,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 13,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -8358,24 +8584,25 @@
           "y": 8
         },
         {
-          "part": "m014_porch_piloti_3x1",
+          "part": "m014_porch_piloti_3x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "kr_door_apt_2x1",
+          "part": "kr_door_apt_2x2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "m014_porch_piloti_3x1",
+          "part": "m014_porch_piloti_3x2",
           "x": 9,
           "y": 9
         }
       ],
-      "dualCells": 90,
+      "dualCells": 92,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m014_kr_apt_slabs/assembled/m014_solar_eco_slab.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m014_kr_apt_slabs/assembled/m014_solar_eco_slab.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m014_brand_parapet_apt",
@@ -8388,12 +8615,12 @@
       "style": "kr",
       "interior": "apartment",
       "width": 12,
-      "height": 13,
+      "height": 14,
       "tier": "xlarge",
       "doorEvents": [
         {
           "x": 5,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         }
@@ -8404,8 +8631,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:xlarge",
-        "xlarge",
         "cat:residential",
         "pack:m014_kr_apt_slabs",
         "country:kr",
@@ -8421,7 +8646,9 @@
         "파라펫",
         "brand-apartment",
         "parapet",
-        "modern"
+        "modern",
+        "tier:xlarge",
+        "xlarge"
       ],
       "stamps": [
         {
@@ -8593,6 +8820,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 12,
+          "w": 12,
+          "left": "kr_wall_apt_l",
+          "mids": [
+            "kr_wall_apt_mA"
+          ],
+          "right": "kr_wall_apt_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
           "w": 12,
           "left": "kr_wall_apt_gf_l",
           "mids": [
@@ -9001,24 +9239,25 @@
           "y": 11
         },
         {
-          "part": "m014_porch_piloti_3x1",
+          "part": "m014_porch_piloti_3x2",
           "x": 1,
           "y": 12
         },
         {
-          "part": "kr_door_apt_2x1",
+          "part": "kr_door_apt_2x2",
           "x": 5,
           "y": 12
         },
         {
-          "part": "m014_porch_piloti_3x1",
+          "part": "m014_porch_piloti_3x2",
           "x": 8,
           "y": 12
         }
       ],
-      "dualCells": 92,
+      "dualCells": 94,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m014_kr_apt_slabs/assembled/m014_brand_parapet_apt.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m014_kr_apt_slabs/assembled/m014_brand_parapet_apt.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m014_flagship_landmark_tower",
@@ -9031,18 +9270,18 @@
       "style": "kr",
       "interior": "apartment",
       "width": 15,
-      "height": 14,
+      "height": 15,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 13,
+          "y": 14,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 13,
+          "y": 14,
           "w": 2,
           "h": 1
         }
@@ -9053,8 +9292,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m014_kr_apt_slabs",
         "country:kr",
@@ -9072,7 +9309,9 @@
         "헬기장",
         "landmark",
         "flagship",
-        "tower"
+        "tower",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -9424,6 +9663,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 13,
+          "w": 15,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 14,
           "w": 15,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -9867,34 +10117,35 @@
           "y": 12
         },
         {
-          "part": "m014_porch_piloti_3x1",
+          "part": "m014_porch_piloti_3x2",
           "x": 1,
           "y": 13
         },
         {
-          "part": "kr_door_apt_2x1",
+          "part": "kr_door_apt_2x2",
           "x": 4,
           "y": 13
         },
         {
-          "part": "m014_porch_piloti_3x1",
+          "part": "m014_porch_piloti_3x2",
           "x": 6,
           "y": 13
         },
         {
-          "part": "kr_door_apt_2x1",
+          "part": "kr_door_apt_2x2",
           "x": 9,
           "y": 13
         },
         {
-          "part": "m014_porch_piloti_3x1",
+          "part": "m014_porch_piloti_3x2",
           "x": 11,
           "y": 13
         }
       ],
-      "dualCells": 109,
+      "dualCells": 113,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m014_kr_apt_slabs/assembled/m014_flagship_landmark_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m014_kr_apt_slabs/assembled/m014_flagship_landmark_tower.png",
+      "tallGroundFloor": true
     }
   ]
 }

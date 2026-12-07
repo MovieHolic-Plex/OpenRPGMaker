@@ -4,7 +4,7 @@
   "region": "us",
   "title": "미국 다이너·모텔·로드사이드 20종",
   "count": 20,
-  "uniqueTilesInPack": 207,
+  "uniqueTilesInPack": 234,
   "buildings": [
     {
       "id": "m033_classic_1950s_diner",
@@ -17,12 +17,12 @@
       "style": "us-roadside",
       "interior": "restaurant",
       "width": 9,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -33,8 +33,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m033_us_diner_roadside",
         "country:us",
@@ -52,7 +50,9 @@
         "food",
         "다이너",
         "식당",
-        "로드사이드"
+        "로드사이드",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -130,6 +130,17 @@
           "x": 0,
           "y": 5,
           "w": 9,
+          "left": "us_wall_diner_l",
+          "mids": [
+            "us_wall_diner_mA"
+          ],
+          "right": "us_wall_diner_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
           "left": "us_wall_diner_gf_l",
           "mids": [
             "us_wall_diner_gf_m"
@@ -187,24 +198,25 @@
           "y": 4
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "us_door_diner_2x1",
+          "part": "us_door_diner_2x2",
           "x": 3,
           "y": 5
         },
         {
-          "part": "m033_win_drive_thru_2x1",
+          "part": "m033_win_drive_thru_2x1_gf2",
           "x": 6,
           "y": 5
         }
       ],
-      "dualCells": 25,
+      "dualCells": 31,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_classic_1950s_diner.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_classic_1950s_diner.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m033_route66_neon_motel",
@@ -217,18 +229,18 @@
       "style": "us-roadside",
       "interior": "inn",
       "width": 11,
-      "height": 7,
-      "tier": "small",
+      "height": 8,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 6,
+          "y": 7,
           "w": 1,
           "h": 1
         }
@@ -239,8 +251,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m033_us_diner_roadside",
         "country:us",
@@ -257,7 +267,9 @@
         "roadside",
         "숙박",
         "모텔",
-        "루트66"
+        "루트66",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -352,6 +364,17 @@
           "x": 0,
           "y": 6,
           "w": 11,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 11,
           "left": "us_wall_clapboard_gf_l",
           "mids": [
             "us_wall_clapboard_gf_m"
@@ -459,39 +482,40 @@
           "y": 5
         },
         {
-          "part": "us_door_diner_2x1",
+          "part": "us_door_diner_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "us_door_porch_1x1",
+          "part": "us_door_porch_1x2",
           "x": 6,
           "y": 6
         },
         {
-          "part": "us_win_sash_lit",
+          "part": "us_win_sash_lit_gf2",
           "x": 7,
           "y": 6
         },
         {
-          "part": "us_door_porch_1x1",
+          "part": "us_door_porch_1x2",
           "x": 8,
           "y": 6
         },
         {
-          "part": "us_win_sash",
+          "part": "us_win_sash_gf2",
           "x": 9,
           "y": 6
         }
       ],
-      "dualCells": 38,
+      "dualCells": 46,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_route66_neon_motel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_route66_neon_motel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m033_l_shaped_motor_lodge",
@@ -504,18 +528,18 @@
       "style": "us-roadside",
       "interior": "inn",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1
         },
         {
           "x": 8,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -526,8 +550,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m033_us_diner_roadside",
         "country:us",
@@ -544,7 +566,9 @@
         "roadside",
         "모터로지",
         "모텔",
-        "여관"
+        "여관",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -639,6 +663,17 @@
           "x": 0,
           "y": 7,
           "w": 7,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
           "left": "us_wall_clapboard_gf_l",
           "mids": [
             "us_wall_clapboard_gf_m"
@@ -708,6 +743,17 @@
           "x": 7,
           "y": 7,
           "w": 5,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 8,
+          "w": 5,
           "left": "us_wall_artdeco_gf_l",
           "mids": [
             "us_wall_artdeco_gf_m"
@@ -770,22 +816,22 @@
           "y": 6
         },
         {
-          "part": "us_door_porch_1x1",
+          "part": "us_door_porch_1x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "us_win_bay_2x1",
+          "part": "us_win_bay_2x1_gf2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "us_door_porch_1x1",
+          "part": "us_door_porch_1x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "us_win_sash_lit",
+          "part": "us_win_sash_lit_gf2",
           "x": 5,
           "y": 7
         },
@@ -805,19 +851,20 @@
           "y": 6
         },
         {
-          "part": "us_door_lobby_2x1",
+          "part": "us_door_lobby_2x2",
           "x": 8,
           "y": 7
         },
         {
-          "part": "us_win_sash_lit",
+          "part": "us_win_sash_lit_gf2",
           "x": 10,
           "y": 7
         }
       ],
-      "dualCells": 28,
+      "dualCells": 36,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_l_shaped_motor_lodge.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_l_shaped_motor_lodge.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m033_gas_station_mart",
@@ -830,18 +877,18 @@
       "style": "us-roadside",
       "interior": "shop",
       "width": 11,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -852,8 +899,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m033_us_diner_roadside",
         "country:us",
@@ -870,7 +915,9 @@
         "route66",
         "주유소",
         "편의점",
-        "정비소"
+        "정비소",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -943,6 +990,17 @@
           "x": 0,
           "y": 5,
           "w": 7,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
           "left": "us_wall_clapboard_gf_l",
           "mids": [
             "us_wall_clapboard_gf_m"
@@ -996,6 +1054,17 @@
           "macro": "wall_span",
           "x": 7,
           "y": 5,
+          "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
           "w": 4,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
@@ -1056,32 +1125,33 @@
         {
           "part": "m033_prop_gas_pump_1x1",
           "x": 0,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "us_door_diner_2x1",
+          "part": "us_door_diner_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 3,
           "y": 5
         },
         {
           "part": "m033_prop_gas_pump_1x1",
           "x": 5,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "m033_door_service_bay_2x1",
+          "part": "m033_door_service_bay_2x2",
           "x": 8,
           "y": 5
         }
       ],
-      "dualCells": 26,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_gas_station_mart.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_gas_station_mart.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m033_drive_thru_burger",
@@ -1094,12 +1164,12 @@
       "style": "us-roadside",
       "interior": "restaurant",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -1110,8 +1180,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m033_us_diner_roadside",
         "country:us",
@@ -1128,7 +1196,9 @@
         "roadside",
         "버거",
         "드라이브스루",
-        "패스트푸드"
+        "패스트푸드",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1194,6 +1264,17 @@
           "x": 0,
           "y": 5,
           "w": 7,
+          "left": "us_wall_diner_l",
+          "mids": [
+            "us_wall_diner_mA"
+          ],
+          "right": "us_wall_diner_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
           "left": "us_wall_diner_gf_l",
           "mids": [
             "us_wall_diner_gf_m"
@@ -1241,19 +1322,20 @@
           "y": 4
         },
         {
-          "part": "us_door_diner_2x1",
+          "part": "us_door_diner_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "m033_win_drive_thru_2x1",
+          "part": "m033_win_drive_thru_2x1_gf2",
           "x": 4,
           "y": 5
         }
       ],
-      "dualCells": 15,
+      "dualCells": 19,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_drive_thru_burger.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_drive_thru_burger.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m033_pancake_waffle_house",
@@ -1266,12 +1348,12 @@
       "style": "us-roadside",
       "interior": "restaurant",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -1282,8 +1364,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m033_us_diner_roadside",
         "country:us",
@@ -1300,7 +1380,9 @@
         "roadside",
         "팬케이크",
         "와플",
-        "브런치"
+        "브런치",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1371,6 +1453,17 @@
           "x": 0,
           "y": 5,
           "w": 8,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
             "us_wall_brownstone_gf_m"
@@ -1403,24 +1496,25 @@
           "y": 4
         },
         {
-          "part": "us_door_diner_2x1",
+          "part": "us_door_diner_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "us_win_bay_2x1",
+          "part": "us_win_bay_2x1_gf2",
           "x": 3,
           "y": 5
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 5,
           "y": 5
         }
       ],
-      "dualCells": 15,
+      "dualCells": 21,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_pancake_waffle_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_pancake_waffle_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m033_retro_bowling_alley",
@@ -1433,12 +1527,12 @@
       "style": "us-roadside",
       "interior": "arcade",
       "width": 12,
-      "height": 7,
+      "height": 8,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1449,8 +1543,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:entertainment",
         "pack:m033_us_diner_roadside",
         "country:us",
@@ -1467,7 +1559,9 @@
         "googie",
         "볼링장",
         "오락",
-        "네온"
+        "네온",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1557,6 +1651,17 @@
           "x": 3,
           "y": 6,
           "w": 6,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 6,
           "left": "us_wall_artdeco_gf_l",
           "mids": [
             "us_wall_artdeco_gf_m"
@@ -1611,6 +1716,17 @@
           "x": 0,
           "y": 6,
           "w": 3,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
             "gl_wall_industrial_gf_m"
@@ -1664,6 +1780,17 @@
           "macro": "wall_span",
           "x": 9,
           "y": 6,
+          "w": 3,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 7,
           "w": 3,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
@@ -1737,24 +1864,25 @@
           "y": 5
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "us_door_lobby_2x1",
+          "part": "us_door_lobby_2x2",
           "x": 5,
           "y": 6
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 9,
           "y": 6
         }
       ],
-      "dualCells": 27,
+      "dualCells": 33,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_retro_bowling_alley.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_retro_bowling_alley.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m033_auto_repair_garage",
@@ -1767,24 +1895,24 @@
       "style": "us-roadside",
       "interior": "garage",
       "width": 10,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         },
         {
           "x": 4,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -1795,8 +1923,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:industrial",
         "pack:m033_us_diner_roadside",
         "country:us",
@@ -1813,7 +1939,9 @@
         "roadside",
         "정비소",
         "타이어",
-        "카센터"
+        "카센터",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -1891,6 +2019,17 @@
           "x": 0,
           "y": 5,
           "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
             "us_wall_brownstone_gf_m"
@@ -1938,6 +2077,17 @@
           "x": 4,
           "y": 5,
           "w": 6,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 6,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
             "gl_wall_industrial_gf_m"
@@ -1980,29 +2130,30 @@
           "y": 4
         },
         {
-          "part": "us_door_porch_1x1",
+          "part": "us_door_porch_1x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "us_win_sash_lit",
+          "part": "us_win_sash_lit_gf2",
           "x": 2,
           "y": 5
         },
         {
-          "part": "m033_door_service_bay_2x1",
+          "part": "m033_door_service_bay_2x2",
           "x": 4,
           "y": 5
         },
         {
-          "part": "m033_door_service_bay_2x1",
+          "part": "m033_door_service_bay_2x2",
           "x": 7,
           "y": 5
         }
       ],
-      "dualCells": 22,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_auto_repair_garage.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_auto_repair_garage.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m033_car_wash_lube",
@@ -2015,18 +2166,18 @@
       "style": "us-roadside",
       "interior": "garage",
       "width": 9,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         },
         {
           "x": 4,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -2037,8 +2188,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m033_us_diner_roadside",
         "country:us",
@@ -2054,7 +2203,9 @@
         "roadside",
         "세차장",
         "오일교환",
-        "정비"
+        "정비",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2119,6 +2270,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 5,
+          "w": 9,
+          "left": "us_wall_diner_l",
+          "mids": [
+            "us_wall_diner_mA"
+          ],
+          "right": "us_wall_diner_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
           "w": 9,
           "left": "us_wall_diner_gf_l",
           "mids": [
@@ -2189,27 +2351,28 @@
         {
           "part": "m033_prop_gas_pump_1x1",
           "x": 0,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "m033_door_service_bay_2x1",
+          "part": "m033_door_service_bay_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "us_door_warehouse_2x1",
+          "part": "us_door_warehouse_2x2",
           "x": 4,
           "y": 5
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 6,
           "y": 5
         }
       ],
-      "dualCells": 23,
+      "dualCells": 29,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_car_wash_lube.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_car_wash_lube.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m033_roadside_bbq_smokehouse",
@@ -2222,12 +2385,12 @@
       "style": "us-roadside",
       "interior": "restaurant",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2238,8 +2401,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m033_us_diner_roadside",
         "country:us",
@@ -2256,7 +2417,9 @@
         "restaurant",
         "바비큐",
         "훈연",
-        "고기집"
+        "고기집",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2344,6 +2507,17 @@
           "x": 0,
           "y": 6,
           "w": 8,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
             "us_wall_brownstone_gf_m"
@@ -2386,24 +2560,25 @@
           "y": 5
         },
         {
-          "part": "us_door_stoop_2x1",
+          "part": "us_door_stoop_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "m033_win_drive_thru_2x1",
+          "part": "m033_win_drive_thru_2x1_gf2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "us_win_sash_lit",
+          "part": "us_win_sash_lit_gf2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 17,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_roadside_bbq_smokehouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_roadside_bbq_smokehouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m033_ice_cream_parlor",
@@ -2416,12 +2591,12 @@
       "style": "us-roadside",
       "interior": "cafe",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         }
@@ -2432,8 +2607,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m033_us_diner_roadside",
         "country:us",
@@ -2450,7 +2623,9 @@
         "retro",
         "아이스크림",
         "밀크셰이크",
-        "디저트"
+        "디저트",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2516,6 +2691,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "us_wall_suburb_blue_gf_l",
           "mids": [
             "us_wall_suburb_blue_gf_m"
@@ -2548,19 +2734,20 @@
           "y": 4
         },
         {
-          "part": "us_door_porch_1x1",
+          "part": "us_door_porch_1x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "m033_win_drive_thru_2x1",
+          "part": "m033_win_drive_thru_2x1_gf2",
           "x": 3,
           "y": 5
         }
       ],
-      "dualCells": 11,
+      "dualCells": 14,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_ice_cream_parlor.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_ice_cream_parlor.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m033_truck_stop_plaza",
@@ -2573,18 +2760,18 @@
       "style": "us-roadside",
       "interior": "mall",
       "width": 14,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 5,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -2595,8 +2782,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m033_us_diner_roadside",
         "country:us",
@@ -2613,7 +2798,9 @@
         "diner",
         "트럭스톱",
         "휴게소",
-        "주유소"
+        "주유소",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2715,6 +2902,17 @@
           "x": 3,
           "y": 7,
           "w": 8,
+          "left": "us_wall_diner_l",
+          "mids": [
+            "us_wall_diner_mA"
+          ],
+          "right": "us_wall_diner_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
+          "w": 8,
           "left": "us_wall_diner_gf_l",
           "mids": [
             "us_wall_diner_gf_m"
@@ -2769,6 +2967,17 @@
           "x": 0,
           "y": 7,
           "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 3,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -2822,6 +3031,17 @@
           "macro": "wall_span",
           "x": 11,
           "y": 7,
+          "w": 3,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 8,
           "w": 3,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
@@ -2917,37 +3137,38 @@
         {
           "part": "m033_prop_gas_pump_1x1",
           "x": 0,
-          "y": 7
+          "y": 8
         },
         {
           "part": "m033_prop_gas_pump_1x1",
           "x": 2,
-          "y": 7
+          "y": 8
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "us_door_diner_2x1",
+          "part": "us_door_diner_2x2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "m033_win_drive_thru_2x1",
+          "part": "m033_win_drive_thru_2x1_gf2",
           "x": 7,
           "y": 7
         },
         {
-          "part": "m033_door_service_bay_2x1",
+          "part": "m033_door_service_bay_2x2",
           "x": 11,
           "y": 7
         }
       ],
-      "dualCells": 41,
+      "dualCells": 49,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_truck_stop_plaza.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_truck_stop_plaza.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m033_country_general_store",
@@ -2960,12 +3181,12 @@
       "style": "us-roadside",
       "interior": "shop",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         }
@@ -2976,8 +3197,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m033_us_diner_roadside",
         "country:us",
@@ -2993,7 +3212,9 @@
         "roadside",
         "잡화점",
         "시골상점",
-        "로드사이드"
+        "로드사이드",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3064,6 +3285,17 @@
           "x": 0,
           "y": 5,
           "w": 7,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
           "left": "us_wall_clapboard_gf_l",
           "mids": [
             "us_wall_clapboard_gf_m"
@@ -3103,22 +3335,23 @@
         {
           "part": "m033_prop_gas_pump_1x1",
           "x": 0,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "us_door_porch_1x1",
+          "part": "us_door_porch_1x2",
           "x": 2,
           "y": 5
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 4,
           "y": 5
         }
       ],
-      "dualCells": 14,
+      "dualCells": 17,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_country_general_store.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_country_general_store.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m033_pawn_antique_shop",
@@ -3131,12 +3364,12 @@
       "style": "us-roadside",
       "interior": "shop",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -3147,8 +3380,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m033_us_diner_roadside",
         "country:us",
@@ -3165,7 +3396,9 @@
         "shop",
         "전당포",
         "앤티크",
-        "골동품"
+        "골동품",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3238,6 +3471,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
             "us_wall_brownstone_gf_m"
@@ -3280,19 +3524,20 @@
           "y": 4
         },
         {
-          "part": "us_door_stoop_2x1",
+          "part": "us_door_stoop_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 3,
           "y": 5
         }
       ],
-      "dualCells": 16,
+      "dualCells": 20,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_pawn_antique_shop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_pawn_antique_shop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m033_roller_skating_rink",
@@ -3305,12 +3550,12 @@
       "style": "us-roadside",
       "interior": "arcade",
       "width": 12,
-      "height": 7,
+      "height": 8,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3321,8 +3566,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:entertainment",
         "pack:m033_us_diner_roadside",
         "country:us",
@@ -3339,7 +3582,9 @@
         "entertainment",
         "롤러장",
         "스케이트장",
-        "레트로"
+        "레트로",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3429,6 +3674,17 @@
           "x": 0,
           "y": 6,
           "w": 4,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
           "left": "us_wall_artdeco_gf_l",
           "mids": [
             "us_wall_artdeco_gf_m"
@@ -3488,6 +3744,17 @@
           "x": 4,
           "y": 6,
           "w": 4,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 4,
           "left": "us_wall_glass_gf_l",
           "mids": [
             "us_wall_glass_gf_m"
@@ -3546,6 +3813,17 @@
           "macro": "wall_span",
           "x": 8,
           "y": 6,
+          "w": 4,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 7,
           "w": 4,
           "left": "us_wall_artdeco_gf_l",
           "mids": [
@@ -3624,24 +3902,25 @@
           "y": 5
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "us_door_lobby_2x1",
+          "part": "us_door_lobby_2x2",
           "x": 5,
           "y": 6
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 9,
           "y": 6
         }
       ],
-      "dualCells": 29,
+      "dualCells": 35,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_roller_skating_rink.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_roller_skating_rink.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m033_laundromat_plaza",
@@ -3654,12 +3933,12 @@
       "style": "us-roadside",
       "interior": "shop",
       "width": 9,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -3670,8 +3949,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m033_us_diner_roadside",
         "country:us",
@@ -3687,7 +3964,9 @@
         "roadside",
         "코인세탁소",
         "빨래방",
-        "상가"
+        "상가",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3765,6 +4044,17 @@
           "x": 0,
           "y": 5,
           "w": 9,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
           "left": "us_wall_clapboard_gf_l",
           "mids": [
             "us_wall_clapboard_gf_m"
@@ -3822,29 +4112,30 @@
           "y": 4
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "us_door_diner_2x1",
+          "part": "us_door_diner_2x2",
           "x": 3,
           "y": 5
         },
         {
-          "part": "us_win_bay_2x1",
+          "part": "us_win_bay_2x1_gf2",
           "x": 5,
           "y": 5
         },
         {
-          "part": "us_win_sash_lit",
+          "part": "us_win_sash_lit_gf2",
           "x": 7,
           "y": 5
         }
       ],
-      "dualCells": 26,
+      "dualCells": 33,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_laundromat_plaza.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_laundromat_plaza.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m033_donut_coffee_shop",
@@ -3857,12 +4148,12 @@
       "style": "us-roadside",
       "interior": "cafe",
       "width": 5,
-      "height": 5,
+      "height": 6,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 4,
+          "y": 5,
           "w": 1,
           "h": 1
         }
@@ -3873,8 +4164,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m033_us_diner_roadside",
         "country:us",
@@ -3891,7 +4180,9 @@
         "roadside",
         "도넛",
         "커피",
-        "카페"
+        "카페",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -3945,6 +4236,17 @@
           "x": 0,
           "y": 4,
           "w": 5,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
           "left": "us_wall_clapboard_gf_l",
           "mids": [
             "us_wall_clapboard_gf_m"
@@ -3967,19 +4269,20 @@
           "y": 3
         },
         {
-          "part": "us_door_porch_1x1",
+          "part": "us_door_porch_1x2",
           "x": 1,
           "y": 4
         },
         {
-          "part": "m033_win_drive_thru_2x1",
+          "part": "m033_win_drive_thru_2x1_gf2",
           "x": 2,
           "y": 4
         }
       ],
-      "dualCells": 8,
+      "dualCells": 11,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_donut_coffee_shop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_donut_coffee_shop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m033_vintage_steakhouse",
@@ -3992,12 +4295,12 @@
       "style": "us-roadside",
       "interior": "restaurant",
       "width": 9,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -4008,8 +4311,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m033_us_diner_roadside",
         "country:us",
@@ -4026,7 +4327,9 @@
         "route66",
         "스테이크",
         "레스토랑",
-        "식당"
+        "식당",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4109,6 +4412,17 @@
           "x": 0,
           "y": 6,
           "w": 9,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
             "us_wall_brownstone_gf_m"
@@ -4156,24 +4470,25 @@
           "y": 5
         },
         {
-          "part": "us_win_bay_2x1",
+          "part": "us_win_bay_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "us_door_stoop_2x1",
+          "part": "us_door_stoop_2x2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "us_win_bay_2x1",
+          "part": "us_win_bay_2x1_gf2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 19,
+      "dualCells": 25,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_vintage_steakhouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_vintage_steakhouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m033_desert_trading_post",
@@ -4186,12 +4501,12 @@
       "style": "us-southwest",
       "interior": "shop",
       "width": 9,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -4202,8 +4517,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m033_us_diner_roadside",
         "country:us",
@@ -4220,7 +4533,9 @@
         "souvenir",
         "사막",
         "트레이딩포스트",
-        "기념품점"
+        "기념품점",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4293,6 +4608,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -4338,6 +4664,17 @@
           "x": 6,
           "y": 5,
           "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 3,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -4375,24 +4712,25 @@
           "y": 4
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 3,
           "y": 5
         },
         {
           "part": "m033_prop_gas_pump_1x1",
           "x": 7,
-          "y": 5
+          "y": 6
         }
       ],
-      "dualCells": 17,
+      "dualCells": 21,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_desert_trading_post.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_desert_trading_post.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m033_grand_route66_resort_motel",
@@ -4405,24 +4743,24 @@
       "style": "us-southwest",
       "interior": "hotel",
       "width": 14,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 1,
           "h": 1
         },
         {
           "x": 6,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 12,
-          "y": 9,
+          "y": 10,
           "w": 1,
           "h": 1
         }
@@ -4433,8 +4771,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m033_us_diner_roadside",
         "country:us",
@@ -4452,7 +4788,9 @@
         "southwest",
         "리조트",
         "모텔",
-        "호텔"
+        "호텔",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4573,6 +4911,17 @@
           "x": 4,
           "y": 9,
           "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 10,
+          "w": 6,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -4654,6 +5003,17 @@
           "x": 0,
           "y": 9,
           "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -4734,6 +5094,17 @@
           "macro": "wall_span",
           "x": 10,
           "y": 9,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 10,
           "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -4812,17 +5183,17 @@
           "y": 8
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "us_door_lobby_2x1",
+          "part": "us_door_lobby_2x2",
           "x": 6,
           "y": 9
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 8,
           "y": 9
         },
@@ -4857,12 +5228,12 @@
           "y": 8
         },
         {
-          "part": "us_door_porch_1x1",
+          "part": "us_door_porch_1x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "us_win_sash_lit",
+          "part": "us_win_sash_lit_gf2",
           "x": 2,
           "y": 9
         },
@@ -4897,19 +5268,20 @@
           "y": 8
         },
         {
-          "part": "us_win_sash_lit",
+          "part": "us_win_sash_lit_gf2",
           "x": 11,
           "y": 9
         },
         {
-          "part": "us_door_porch_1x1",
+          "part": "us_door_porch_1x2",
           "x": 12,
           "y": 9
         }
       ],
-      "dualCells": 40,
+      "dualCells": 48,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_grand_route66_resort_motel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_grand_route66_resort_motel.png",
+      "tallGroundFloor": true
     }
   ]
 }

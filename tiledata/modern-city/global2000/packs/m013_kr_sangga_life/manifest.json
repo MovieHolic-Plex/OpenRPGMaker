@@ -4,7 +4,7 @@
   "region": "kr",
   "title": "한국 생활상가·PC방·학원가 20종",
   "count": 20,
-  "uniqueTilesInPack": 145,
+  "uniqueTilesInPack": 156,
   "buildings": [
     {
       "id": "m013_cvs_corner_sangga",
@@ -17,12 +17,12 @@
       "style": "kr",
       "interior": "shop",
       "width": 7,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -33,8 +33,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m013_kr_sangga_life",
         "country:kr",
@@ -50,7 +48,9 @@
         "코너상가",
         "convenience-store",
         "cvs",
-        "sangga"
+        "sangga",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -135,6 +135,17 @@
           "x": 0,
           "y": 6,
           "w": 7,
+          "left": "kr_wall_sangga_l",
+          "mids": [
+            "kr_wall_sangga_mA"
+          ],
+          "right": "kr_wall_sangga_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
           "left": "kr_wall_sangga_gf_l",
           "mids": [
             "kr_wall_sangga_gf_m"
@@ -197,24 +208,25 @@
           "y": 5
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "kr_door_sangga_2x1",
+          "part": "kr_door_sangga_2x2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "kr_win_casement_lit",
+          "part": "kr_win_casement_lit_gf2",
           "x": 5,
           "y": 6
         }
       ],
-      "dualCells": 20,
+      "dualCells": 25,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m013_kr_sangga_life/assembled/m013_cvs_corner_sangga.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m013_kr_sangga_life/assembled/m013_cvs_corner_sangga.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m013_pcbang_3f_gaming",
@@ -227,12 +239,12 @@
       "style": "kr",
       "interior": "shop",
       "width": 8,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -243,8 +255,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:entertainment",
         "pack:m013_kr_sangga_life",
         "country:kr",
@@ -261,7 +271,9 @@
         "네온",
         "pc-bang",
         "internet-cafe",
-        "gaming"
+        "gaming",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -362,6 +374,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 8,
+          "left": "kr_wall_sangga_l",
+          "mids": [
+            "kr_wall_sangga_mA"
+          ],
+          "right": "kr_wall_sangga_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 8,
           "left": "kr_wall_sangga_gf_l",
           "mids": [
@@ -475,24 +498,25 @@
           "y": 7
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "kr_door_sangga_2x1",
+          "part": "kr_door_sangga_2x2",
           "x": 3,
           "y": 8
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 5,
           "y": 8
         }
       ],
-      "dualCells": 38,
+      "dualCells": 44,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m013_kr_sangga_life/assembled/m013_pcbang_3f_gaming.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m013_kr_sangga_life/assembled/m013_pcbang_3f_gaming.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m013_coin_noraebang",
@@ -505,12 +529,12 @@
       "style": "kr",
       "interior": "shop",
       "width": 6,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -521,8 +545,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:entertainment",
         "pack:m013_kr_sangga_life",
         "country:kr",
@@ -538,7 +560,9 @@
         "네온",
         "상가",
         "noraebang",
-        "karaoke"
+        "karaoke",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -635,6 +659,17 @@
           "x": 0,
           "y": 7,
           "w": 6,
+          "left": "kr_wall_sangga_l",
+          "mids": [
+            "kr_wall_sangga_mA"
+          ],
+          "right": "kr_wall_sangga_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
           "left": "kr_wall_sangga_gf_l",
           "mids": [
             "kr_wall_sangga_gf_m"
@@ -712,24 +747,25 @@
           "y": 6
         },
         {
-          "part": "kr_win_casement_lit",
+          "part": "kr_win_casement_lit_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "kr_door_sangga_2x1",
+          "part": "kr_door_sangga_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "kr_win_casement_lit",
+          "part": "kr_win_casement_lit_gf2",
           "x": 4,
           "y": 7
         }
       ],
-      "dualCells": 24,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m013_kr_sangga_life/assembled/m013_coin_noraebang.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m013_kr_sangga_life/assembled/m013_coin_noraebang.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m013_billiards_golf_sangga",
@@ -742,12 +778,12 @@
       "style": "kr",
       "interior": "shop",
       "width": 9,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -758,8 +794,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:entertainment",
         "pack:m013_kr_sangga_life",
         "country:kr",
@@ -775,7 +809,9 @@
         "상가",
         "billiards",
         "screen-golf",
-        "sangga"
+        "sangga",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -944,6 +980,17 @@
           "x": 0,
           "y": 8,
           "w": 9,
+          "left": "kr_wall_sangga_l",
+          "mids": [
+            "kr_wall_sangga_mA"
+          ],
+          "right": "kr_wall_sangga_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 9,
           "left": "kr_wall_sangga_gf_l",
           "mids": [
             "kr_wall_sangga_gf_m"
@@ -1036,29 +1083,30 @@
           "y": 7
         },
         {
-          "part": "kr_win_casement_lit",
+          "part": "kr_win_casement_lit_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 6,
           "y": 8
         }
       ],
-      "dualCells": 42,
+      "dualCells": 49,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m013_kr_sangga_life/assembled/m013_billiards_golf_sangga.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m013_kr_sangga_life/assembled/m013_billiards_golf_sangga.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m013_hair_salon",
@@ -1071,12 +1119,12 @@
       "style": "kr",
       "interior": "shop",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -1087,8 +1135,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m013_kr_sangga_life",
         "country:kr",
@@ -1104,7 +1150,9 @@
         "회전등",
         "상가",
         "hair-salon",
-        "barbershop"
+        "barbershop",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1170,6 +1218,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "kr_wall_sangga_l",
+          "mids": [
+            "kr_wall_sangga_mA"
+          ],
+          "right": "kr_wall_sangga_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "kr_wall_sangga_gf_l",
           "mids": [
             "kr_wall_sangga_gf_m"
@@ -1219,22 +1278,23 @@
         {
           "part": "m013_prop_barber_pole",
           "x": 0,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "kr_door_sangga_2x1",
+          "part": "kr_door_sangga_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 3,
           "y": 5
         }
       ],
-      "dualCells": 16,
+      "dualCells": 20,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m013_kr_sangga_life/assembled/m013_hair_salon.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m013_kr_sangga_life/assembled/m013_hair_salon.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m013_dry_cleaner_laundromat",
@@ -1247,12 +1307,12 @@
       "style": "kr",
       "interior": "shop",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -1263,8 +1323,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m013_kr_sangga_life",
         "country:kr",
@@ -1279,7 +1337,9 @@
         "빨래방",
         "생활상가",
         "dry-cleaner",
-        "laundromat"
+        "laundromat",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1357,6 +1417,17 @@
           "x": 0,
           "y": 5,
           "w": 7,
+          "left": "kr_wall_sangga_l",
+          "mids": [
+            "kr_wall_sangga_mA"
+          ],
+          "right": "kr_wall_sangga_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
           "left": "kr_wall_sangga_gf_l",
           "mids": [
             "kr_wall_sangga_gf_m"
@@ -1404,24 +1475,25 @@
           "y": 4
         },
         {
-          "part": "kr_door_sangga_2x1",
+          "part": "kr_door_sangga_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 3,
           "y": 5
         },
         {
-          "part": "kr_win_casement_lit",
+          "part": "kr_win_casement_lit_gf2",
           "x": 5,
           "y": 5
         }
       ],
-      "dualCells": 19,
+      "dualCells": 24,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m013_kr_sangga_life/assembled/m013_dry_cleaner_laundromat.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m013_kr_sangga_life/assembled/m013_dry_cleaner_laundromat.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m013_corner_yakguk",
@@ -1434,12 +1506,12 @@
       "style": "kr",
       "interior": "shop",
       "width": 6,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1450,8 +1522,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m013_kr_sangga_life",
         "country:kr",
@@ -1467,7 +1537,9 @@
         "생활상가",
         "pharmacy",
         "yakguk",
-        "drugstore"
+        "drugstore",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1552,6 +1624,17 @@
           "x": 0,
           "y": 6,
           "w": 6,
+          "left": "kr_wall_sangga_l",
+          "mids": [
+            "kr_wall_sangga_mA"
+          ],
+          "right": "kr_wall_sangga_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
           "left": "kr_wall_sangga_gf_l",
           "mids": [
             "kr_wall_sangga_gf_m"
@@ -1639,19 +1722,20 @@
           "y": 5
         },
         {
-          "part": "kr_door_sangga_2x1",
+          "part": "kr_door_sangga_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 3,
           "y": 6
         }
       ],
-      "dualCells": 25,
+      "dualCells": 29,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m013_kr_sangga_life/assembled/m013_corner_yakguk.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m013_kr_sangga_life/assembled/m013_corner_yakguk.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m013_budongsan_agency",
@@ -1664,12 +1748,12 @@
       "style": "kr",
       "interior": "office",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -1680,8 +1764,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m013_kr_sangga_life",
         "country:kr",
@@ -1696,7 +1778,9 @@
         "상가",
         "동네상가",
         "real-estate",
-        "budongsan"
+        "budongsan",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1762,6 +1846,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "kr_wall_sangga_l",
+          "mids": [
+            "kr_wall_sangga_mA"
+          ],
+          "right": "kr_wall_sangga_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "kr_wall_sangga_gf_l",
           "mids": [
             "kr_wall_sangga_gf_m"
@@ -1809,19 +1904,20 @@
           "y": 4
         },
         {
-          "part": "kr_door_sangga_2x1",
+          "part": "kr_door_sangga_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 3,
           "y": 5
         }
       ],
-      "dualCells": 15,
+      "dualCells": 19,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m013_kr_sangga_life/assembled/m013_budongsan_agency.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m013_kr_sangga_life/assembled/m013_budongsan_agency.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m013_hardware_key_shop",
@@ -1834,18 +1930,18 @@
       "style": "kr",
       "interior": "shop",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         },
         {
           "x": 4,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -1856,8 +1952,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m013_kr_sangga_life",
         "country:kr",
@@ -1873,7 +1967,9 @@
         "공구",
         "상가",
         "hardware-shop",
-        "locksmith"
+        "locksmith",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -1946,6 +2042,17 @@
           "x": 0,
           "y": 5,
           "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
             "gl_wall_industrial_gf_m"
@@ -1988,24 +2095,25 @@
           "y": 4
         },
         {
-          "part": "kr_door_villa_1x1",
+          "part": "kr_door_villa_1x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "kr_win_casement_lit",
+          "part": "kr_win_casement_lit_gf2",
           "x": 2,
           "y": 5
         },
         {
-          "part": "kr_door_shutter_2x1",
+          "part": "kr_door_shutter_2x2",
           "x": 4,
           "y": 5
         }
       ],
-      "dualCells": 17,
+      "dualCells": 21,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m013_kr_sangga_life/assembled/m013_hardware_key_shop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m013_kr_sangga_life/assembled/m013_hardware_key_shop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m013_hagwon_5f_academy",
@@ -2018,12 +2126,12 @@
       "style": "kr",
       "interior": "office",
       "width": 10,
-      "height": 11,
+      "height": 12,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -2034,8 +2142,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:education",
         "pack:m013_kr_sangga_life",
         "country:kr",
@@ -2052,7 +2158,9 @@
         "빌딩",
         "hagwon",
         "academy",
-        "education"
+        "education",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2188,6 +2296,17 @@
           "x": 0,
           "y": 10,
           "w": 10,
+          "left": "kr_wall_sangga_l",
+          "mids": [
+            "kr_wall_sangga_mA"
+          ],
+          "right": "kr_wall_sangga_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 10,
           "left": "kr_wall_sangga_gf_l",
           "mids": [
             "kr_wall_sangga_gf_m"
@@ -2425,24 +2544,25 @@
           "y": 9
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "kr_door_apt_2x1",
+          "part": "kr_door_apt_2x2",
           "x": 4,
           "y": 10
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 7,
           "y": 10
         }
       ],
-      "dualCells": 71,
+      "dualCells": 77,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m013_kr_sangga_life/assembled/m013_hagwon_5f_academy.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m013_kr_sangga_life/assembled/m013_hagwon_5f_academy.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m013_munbanggu_stationery",
@@ -2455,12 +2575,12 @@
       "style": "kr",
       "interior": "shop",
       "width": 5,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         }
@@ -2471,8 +2591,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m013_kr_sangga_life",
         "country:kr",
@@ -2487,7 +2605,9 @@
         "학교앞",
         "상가",
         "stationery",
-        "munbanggu"
+        "munbanggu",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2553,6 +2673,17 @@
           "x": 0,
           "y": 5,
           "w": 5,
+          "left": "kr_wall_sangga_l",
+          "mids": [
+            "kr_wall_sangga_mA"
+          ],
+          "right": "kr_wall_sangga_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
           "left": "kr_wall_sangga_gf_l",
           "mids": [
             "kr_wall_sangga_gf_m"
@@ -2590,19 +2721,20 @@
           "y": 4
         },
         {
-          "part": "kr_door_villa_1x1",
+          "part": "kr_door_villa_1x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 2,
           "y": 5
         }
       ],
-      "dualCells": 11,
+      "dualCells": 14,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m013_kr_sangga_life/assembled/m013_munbanggu_stationery.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m013_kr_sangga_life/assembled/m013_munbanggu_stationery.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m013_comic_book_cafe",
@@ -2615,12 +2747,12 @@
       "style": "kr",
       "interior": "shop",
       "width": 7,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -2631,8 +2763,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:entertainment",
         "pack:m013_kr_sangga_life",
         "country:kr",
@@ -2647,7 +2777,9 @@
         "북카페",
         "상가",
         "comic-cafe",
-        "book-cafe"
+        "book-cafe",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2749,6 +2881,17 @@
           "x": 0,
           "y": 7,
           "w": 7,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
           "left": "kr_wall_brick_gf_l",
           "mids": [
             "kr_wall_brick_gf_m"
@@ -2826,24 +2969,25 @@
           "y": 6
         },
         {
-          "part": "kr_win_casement_lit",
+          "part": "kr_win_casement_lit_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "kr_door_sangga_2x1",
+          "part": "kr_door_sangga_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 4,
           "y": 7
         }
       ],
-      "dualCells": 27,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m013_kr_sangga_life/assembled/m013_comic_book_cafe.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m013_kr_sangga_life/assembled/m013_comic_book_cafe.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m013_pet_grooming_vet",
@@ -2856,12 +3000,12 @@
       "style": "kr",
       "interior": "shop",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2872,8 +3016,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m013_kr_sangga_life",
         "country:kr",
@@ -2888,7 +3030,9 @@
         "펫샵",
         "상가",
         "pet-shop",
-        "vet-clinic"
+        "vet-clinic",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2978,6 +3122,17 @@
           "x": 0,
           "y": 6,
           "w": 8,
+          "left": "kr_wall_sangga_l",
+          "mids": [
+            "kr_wall_sangga_mA"
+          ],
+          "right": "kr_wall_sangga_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
           "left": "kr_wall_sangga_gf_l",
           "mids": [
             "kr_wall_sangga_gf_m"
@@ -3060,24 +3215,25 @@
           "y": 5
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "kr_door_sangga_2x1",
+          "part": "kr_door_sangga_2x2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 5,
           "y": 6
         }
       ],
-      "dualCells": 29,
+      "dualCells": 35,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m013_kr_sangga_life/assembled/m013_pet_grooming_vet.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m013_kr_sangga_life/assembled/m013_pet_grooming_vet.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m013_photo_self_booth",
@@ -3090,12 +3246,12 @@
       "style": "kr",
       "interior": "shop",
       "width": 5,
-      "height": 7,
-      "tier": "small",
+      "height": 8,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3106,8 +3262,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:entertainment",
         "pack:m013_kr_sangga_life",
         "country:kr",
@@ -3123,7 +3277,9 @@
         "네컷사진",
         "상가",
         "photo-booth",
-        "photo-studio"
+        "photo-studio",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3203,6 +3359,17 @@
           "x": 0,
           "y": 6,
           "w": 5,
+          "left": "kr_wall_sangga_l",
+          "mids": [
+            "kr_wall_sangga_mA"
+          ],
+          "right": "kr_wall_sangga_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
           "left": "kr_wall_sangga_gf_l",
           "mids": [
             "kr_wall_sangga_gf_m"
@@ -3245,19 +3412,20 @@
           "y": 5
         },
         {
-          "part": "kr_door_sangga_2x1",
+          "part": "kr_door_sangga_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "kr_win_casement_lit",
+          "part": "kr_win_casement_lit_gf2",
           "x": 3,
           "y": 6
         }
       ],
-      "dualCells": 13,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m013_kr_sangga_life/assembled/m013_photo_self_booth.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m013_kr_sangga_life/assembled/m013_photo_self_booth.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m013_flower_plant_shop",
@@ -3270,12 +3438,12 @@
       "style": "kr",
       "interior": "shop",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -3286,8 +3454,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m013_kr_sangga_life",
         "country:kr",
@@ -3303,7 +3469,9 @@
         "식물가게",
         "상가",
         "flower-shop",
-        "florist"
+        "florist",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3369,6 +3537,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "kr_wall_brick_gf_l",
           "mids": [
             "kr_wall_brick_gf_m"
@@ -3416,19 +3595,20 @@
           "y": 4
         },
         {
-          "part": "kr_door_sangga_2x1",
+          "part": "kr_door_sangga_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 3,
           "y": 5
         }
       ],
-      "dualCells": 15,
+      "dualCells": 19,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m013_kr_sangga_life/assembled/m013_flower_plant_shop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m013_kr_sangga_life/assembled/m013_flower_plant_shop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m013_mobile_phone_shop",
@@ -3441,12 +3621,12 @@
       "style": "kr",
       "interior": "shop",
       "width": 6,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3457,8 +3637,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m013_kr_sangga_life",
         "country:kr",
@@ -3474,7 +3652,9 @@
         "폰수리",
         "상가",
         "mobile-shop",
-        "phone-repair"
+        "phone-repair",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3559,6 +3739,17 @@
           "x": 0,
           "y": 6,
           "w": 6,
+          "left": "kr_wall_sangga_l",
+          "mids": [
+            "kr_wall_sangga_mA"
+          ],
+          "right": "kr_wall_sangga_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
           "left": "kr_wall_sangga_gf_l",
           "mids": [
             "kr_wall_sangga_gf_m"
@@ -3626,19 +3817,20 @@
           "y": 5
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 3,
           "y": 6
         }
       ],
-      "dualCells": 22,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m013_kr_sangga_life/assembled/m013_mobile_phone_shop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m013_kr_sangga_life/assembled/m013_mobile_phone_shop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m013_fitness_pilates",
@@ -3651,12 +3843,12 @@
       "style": "kr",
       "interior": "shop",
       "width": 9,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -3667,8 +3859,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:entertainment",
         "pack:m013_kr_sangga_life",
         "country:kr",
@@ -3685,7 +3875,9 @@
         "상가",
         "fitness",
         "gym",
-        "pilates"
+        "pilates",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3780,6 +3972,17 @@
           "x": 0,
           "y": 7,
           "w": 9,
+          "left": "kr_wall_apt_l",
+          "mids": [
+            "kr_wall_apt_mA"
+          ],
+          "right": "kr_wall_apt_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
           "left": "kr_wall_apt_gf_l",
           "mids": [
             "kr_wall_apt_gf_m"
@@ -3872,29 +4075,30 @@
           "y": 6
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "kr_door_apt_2x1",
+          "part": "kr_door_apt_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "kr_win_casement_lit",
+          "part": "kr_win_casement_lit_gf2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 38,
+      "dualCells": 45,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m013_kr_sangga_life/assembled/m013_fitness_pilates.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m013_kr_sangga_life/assembled/m013_fitness_pilates.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m013_study_cafe_dokseosil",
@@ -3907,12 +4111,12 @@
       "style": "kr",
       "interior": "office",
       "width": 8,
-      "height": 8,
-      "tier": "medium",
+      "height": 9,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -3923,8 +4127,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:education",
         "pack:m013_kr_sangga_life",
         "country:kr",
@@ -3939,7 +4141,9 @@
         "학원가",
         "공부방",
         "study-cafe",
-        "dokseosil"
+        "dokseosil",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4028,6 +4232,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 8,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 8,
           "left": "kr_wall_brick_gf_l",
           "mids": [
@@ -4126,24 +4341,25 @@
           "y": 6
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "kr_door_apt_2x1",
+          "part": "kr_door_apt_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 5,
           "y": 7
         }
       ],
-      "dualCells": 36,
+      "dualCells": 42,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m013_kr_sangga_life/assembled/m013_study_cafe_dokseosil.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m013_kr_sangga_life/assembled/m013_study_cafe_dokseosil.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m013_mini_neighborhood_mart",
@@ -4156,18 +4372,18 @@
       "style": "kr",
       "interior": "shop",
       "width": 9,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -4178,8 +4394,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m013_kr_sangga_life",
         "country:kr",
@@ -4195,7 +4409,9 @@
         "식자재마트",
         "상가",
         "mini-mart",
-        "grocery"
+        "grocery",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -4290,6 +4506,17 @@
           "x": 0,
           "y": 6,
           "w": 9,
+          "left": "kr_wall_sangga_l",
+          "mids": [
+            "kr_wall_sangga_mA"
+          ],
+          "right": "kr_wall_sangga_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
           "left": "kr_wall_sangga_gf_l",
           "mids": [
             "kr_wall_sangga_gf_m"
@@ -4362,24 +4589,25 @@
           "y": 5
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "kr_door_sangga_2x1",
+          "part": "kr_door_sangga_2x2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "kr_door_shutter_2x1",
+          "part": "kr_door_shutter_2x2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 31,
+      "dualCells": 37,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m013_kr_sangga_life/assembled/m013_mini_neighborhood_mart.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m013_kr_sangga_life/assembled/m013_mini_neighborhood_mart.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m013_plaza_sangga_5f",
@@ -4392,18 +4620,18 @@
       "style": "kr",
       "interior": "shop",
       "width": 11,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -4414,8 +4642,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m013_kr_sangga_life",
         "country:kr",
@@ -4431,7 +4657,9 @@
         "신도시상가",
         "상가빌딩",
         "plaza-sangga",
-        "multi-sign"
+        "multi-sign",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4640,6 +4868,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 11,
+          "left": "kr_wall_sangga_l",
+          "mids": [
+            "kr_wall_sangga_mA"
+          ],
+          "right": "kr_wall_sangga_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 11,
           "left": "kr_wall_sangga_gf_l",
           "mids": [
@@ -4863,34 +5102,35 @@
           "y": 9
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "kr_door_apt_2x1",
+          "part": "kr_door_apt_2x2",
           "x": 3,
           "y": 10
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 5,
           "y": 10
         },
         {
-          "part": "kr_door_sangga_2x1",
+          "part": "kr_door_sangga_2x2",
           "x": 7,
           "y": 10
         },
         {
           "part": "m013_prop_barber_pole",
           "x": 9,
-          "y": 10
+          "y": 11
         }
       ],
-      "dualCells": 77,
+      "dualCells": 85,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m013_kr_sangga_life/assembled/m013_plaza_sangga_5f.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m013_kr_sangga_life/assembled/m013_plaza_sangga_5f.png",
+      "tallGroundFloor": true
     }
   ]
 }

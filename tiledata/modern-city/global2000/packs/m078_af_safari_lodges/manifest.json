@@ -4,7 +4,7 @@
   "region": "af",
   "title": "아프리카 사파리 로지·생태 리조트 20종",
   "count": 20,
-  "uniqueTilesInPack": 197,
+  "uniqueTilesInPack": 217,
   "buildings": [
     {
       "id": "m078_serengeti_main_lodge",
@@ -17,12 +17,12 @@
       "style": "af-safari-lodge",
       "interior": "hotel",
       "width": 10,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -33,8 +33,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m078_af_safari_lodges",
         "country:af",
@@ -50,7 +48,9 @@
         "makuti",
         "세렝게티",
         "사파리로지",
-        "초가지붕"
+        "초가지붕",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -133,6 +133,17 @@
           "x": 0,
           "y": 6,
           "w": 10,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -182,32 +193,33 @@
         {
           "part": "m078_prop_acacia_planter_1x2",
           "x": 0,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "af_door_carved_2x1",
+          "part": "af_door_carved_2x2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 7,
           "y": 6
         },
         {
           "part": "m078_prop_acacia_planter_1x2",
           "x": 9,
-          "y": 5
+          "y": 6
         }
       ],
-      "dualCells": 24,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_serengeti_main_lodge.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_serengeti_main_lodge.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m078_adobe_thatch_bungalow",
@@ -220,12 +232,12 @@
       "style": "af-safari-banda",
       "interior": "house",
       "width": 5,
-      "height": 5,
+      "height": 6,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 4,
+          "y": 5,
           "w": 2,
           "h": 1
         }
@@ -236,8 +248,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m078_af_safari_lodges",
         "country:af",
@@ -253,7 +263,9 @@
         "eco",
         "방갈로",
         "초가",
-        "어도비"
+        "어도비",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -307,6 +319,17 @@
           "x": 0,
           "y": 4,
           "w": 5,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
           "left": "af_wall_adobe_gf_l",
           "mids": [
             "af_wall_adobe_gf_m"
@@ -329,19 +352,20 @@
           "y": 3
         },
         {
-          "part": "af_door_carved_2x1",
+          "part": "af_door_carved_2x2",
           "x": 1,
           "y": 4
         },
         {
           "part": "m078_prop_acacia_planter_1x2",
           "x": 4,
-          "y": 3
+          "y": 4
         }
       ],
-      "dualCells": 8,
+      "dualCells": 10,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_adobe_thatch_bungalow.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_adobe_thatch_bungalow.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m078_savanna_obs_lodge_2f",
@@ -354,12 +378,12 @@
       "style": "af-safari-lookout",
       "interior": "hotel",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -370,8 +394,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m078_af_safari_lodges",
         "country:af",
@@ -387,7 +409,9 @@
         "kenya",
         "전망로지",
         "사바나",
-        "데크"
+        "데크",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -516,6 +540,17 @@
           "x": 0,
           "y": 7,
           "w": 10,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -565,32 +600,33 @@
         {
           "part": "m078_prop_acacia_planter_1x2",
           "x": 0,
-          "y": 6
+          "y": 7
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "af_door_carved_2x1",
+          "part": "af_door_carved_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 7,
           "y": 7
         },
         {
           "part": "m078_prop_acacia_planter_1x2",
           "x": 9,
-          "y": 6
+          "y": 7
         }
       ],
-      "dualCells": 28,
+      "dualCells": 34,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_savanna_obs_lodge_2f.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_savanna_obs_lodge_2f.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m078_park_ranger_hq",
@@ -603,18 +639,18 @@
       "style": "af-park-ranger",
       "interior": "office",
       "width": 9,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -625,8 +661,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:civic",
         "pack:m078_af_safari_lodges",
         "country:af",
@@ -642,7 +676,9 @@
         "wildlife",
         "국립공원",
         "레인저",
-        "본부"
+        "본부",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -724,6 +760,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -813,6 +860,17 @@
           "x": 6,
           "y": 6,
           "w": 3,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 3,
           "left": "af_wall_conc_gf_l",
           "mids": [
             "af_wall_conc_gf_m"
@@ -860,24 +918,25 @@
           "y": 5
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "af_door_shutter_2x1",
+          "part": "af_door_shutter_2x2",
           "x": 6,
           "y": 6
         },
         {
           "part": "m078_prop_acacia_planter_1x2",
           "x": 0,
-          "y": 5
+          "y": 6
         }
       ],
-      "dualCells": 16,
+      "dualCells": 20,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_park_ranger_hq.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_park_ranger_hq.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m078_wildlife_research_station",
@@ -890,12 +949,12 @@
       "style": "af-eco-research",
       "interior": "lab",
       "width": 10,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -906,8 +965,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m078_af_safari_lodges",
         "country:af",
@@ -922,7 +979,9 @@
         "solar",
         "야생동물",
         "보전",
-        "연구소"
+        "연구소",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1010,6 +1069,17 @@
           "x": 0,
           "y": 6,
           "w": 10,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
           "left": "af_wall_adobe_gf_l",
           "mids": [
             "af_wall_adobe_gf_m"
@@ -1057,34 +1127,35 @@
           "y": 5
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 7,
           "y": 6
         },
         {
           "part": "m078_prop_acacia_planter_1x2",
           "x": 0,
-          "y": 5
+          "y": 6
         },
         {
           "part": "m078_prop_acacia_planter_1x2",
           "x": 9,
-          "y": 5
+          "y": 6
         }
       ],
-      "dualCells": 28,
+      "dualCells": 34,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_wildlife_research_station.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_wildlife_research_station.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m078_bush_dining_pavilion",
@@ -1097,12 +1168,12 @@
       "style": "af-bush-boma",
       "interior": "restaurant",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -1113,8 +1184,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m078_af_safari_lodges",
         "country:af",
@@ -1130,7 +1199,9 @@
         "restaurant",
         "부시캠프",
         "다이닝",
-        "파빌리온"
+        "파빌리온",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1201,6 +1272,17 @@
           "x": 0,
           "y": 5,
           "w": 8,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
           "left": "af_wall_adobe_gf_l",
           "mids": [
             "af_wall_adobe_gf_m"
@@ -1240,32 +1322,33 @@
         {
           "part": "m078_prop_acacia_planter_1x2",
           "x": 0,
-          "y": 4
+          "y": 5
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "af_door_carved_2x1",
+          "part": "af_door_carved_2x2",
           "x": 3,
           "y": 5
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 5,
           "y": 5
         },
         {
           "part": "m078_prop_acacia_planter_1x2",
           "x": 7,
-          "y": 4
+          "y": 5
         }
       ],
-      "dualCells": 22,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_bush_dining_pavilion.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_bush_dining_pavilion.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m078_luxury_tented_villa",
@@ -1278,12 +1361,12 @@
       "style": "af-glamping-villa",
       "interior": "hotel",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -1294,8 +1377,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m078_af_safari_lodges",
         "country:af",
@@ -1311,7 +1392,9 @@
         "eco",
         "럭셔리텐트",
         "에코빌라",
-        "글램핑"
+        "글램핑",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1372,6 +1455,17 @@
           "x": 0,
           "y": 5,
           "w": 7,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -1401,27 +1495,28 @@
         {
           "part": "m078_prop_acacia_planter_1x2",
           "x": 0,
-          "y": 4
+          "y": 5
         },
         {
-          "part": "af_door_carved_2x1",
+          "part": "af_door_carved_2x2",
           "x": 2,
           "y": 5
         },
         {
-          "part": "af_win_breeze",
+          "part": "af_win_breeze_gf2",
           "x": 4,
           "y": 5
         },
         {
           "part": "m078_prop_acacia_planter_1x2",
           "x": 6,
-          "y": 4
+          "y": 5
         }
       ],
-      "dualCells": 18,
+      "dualCells": 21,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_luxury_tented_villa.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_luxury_tented_villa.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m078_solar_safari_cabin",
@@ -1434,12 +1529,12 @@
       "style": "af-offgrid-cabin",
       "interior": "house",
       "width": 6,
-      "height": 5,
+      "height": 6,
       "tier": "small",
       "doorEvents": [
         {
           "x": 2,
-          "y": 4,
+          "y": 5,
           "w": 1,
           "h": 1
         }
@@ -1450,8 +1545,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m078_af_safari_lodges",
         "country:af",
@@ -1466,7 +1559,9 @@
         "safari",
         "태양광",
         "오프그리드",
-        "사파리캐빈"
+        "사파리캐빈",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -1530,6 +1625,17 @@
           "x": 0,
           "y": 4,
           "w": 6,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
           "left": "af_wall_adobe_gf_l",
           "mids": [
             "af_wall_adobe_gf_m"
@@ -1552,29 +1658,30 @@
           "y": 3
         },
         {
-          "part": "af_win_louver",
+          "part": "af_win_louver_gf2",
           "x": 1,
           "y": 4
         },
         {
-          "part": "af_door_arch_1x1",
+          "part": "af_door_arch_1x2",
           "x": 2,
           "y": 4
         },
         {
-          "part": "af_win_casement_lit",
+          "part": "af_win_casement_lit_gf2",
           "x": 4,
           "y": 4
         },
         {
           "part": "m078_prop_acacia_planter_1x2",
           "x": 5,
-          "y": 3
+          "y": 4
         }
       ],
-      "dualCells": 9,
+      "dualCells": 12,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_solar_safari_cabin.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_solar_safari_cabin.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m078_crater_rim_lodge",
@@ -1587,12 +1694,12 @@
       "style": "af-ngorongoro-lodge",
       "interior": "hotel",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -1603,8 +1710,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m078_af_safari_lodges",
         "country:af",
@@ -1620,7 +1725,9 @@
         "lodge",
         "분화구",
         "응고롱고로",
-        "석조로지"
+        "석조로지",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1811,6 +1918,17 @@
           "x": 0,
           "y": 7,
           "w": 12,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 12,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -1870,32 +1988,33 @@
         {
           "part": "m078_prop_acacia_planter_1x2",
           "x": 0,
-          "y": 6
+          "y": 7
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "af_door_carved_2x1",
+          "part": "af_door_carved_2x2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 9,
           "y": 7
         },
         {
           "part": "m078_prop_acacia_planter_1x2",
           "x": 11,
-          "y": 6
+          "y": 7
         }
       ],
-      "dualCells": 30,
+      "dualCells": 36,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_crater_rim_lodge.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_crater_rim_lodge.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m078_river_camp_boathouse",
@@ -1908,18 +2027,18 @@
       "style": "af-delta-boathouse",
       "interior": "shop",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -1930,8 +2049,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m078_af_safari_lodges",
         "country:af",
@@ -1947,7 +2064,9 @@
         "mokoro",
         "리버캠프",
         "보트하우스",
-        "카약"
+        "카약",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2018,6 +2137,17 @@
           "x": 0,
           "y": 5,
           "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -2052,37 +2182,38 @@
         {
           "part": "m078_prop_acacia_planter_1x2",
           "x": 0,
-          "y": 4
+          "y": 5
         },
         {
-          "part": "af_door_shutter_2x1",
+          "part": "af_door_shutter_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "af_win_casement_lit",
+          "part": "af_win_casement_lit_gf2",
           "x": 3,
           "y": 5
         },
         {
-          "part": "af_win_casement_lit",
+          "part": "af_win_casement_lit_gf2",
           "x": 4,
           "y": 5
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 5,
           "y": 5
         },
         {
           "part": "m078_prop_acacia_planter_1x2",
           "x": 7,
-          "y": 4
+          "y": 5
         }
       ],
-      "dualCells": 18,
+      "dualCells": 24,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_river_camp_boathouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_river_camp_boathouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m078_artisan_craft_gallery",
@@ -2095,12 +2226,12 @@
       "style": "af-artisan-gallery",
       "interior": "shop",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -2111,8 +2242,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m078_af_safari_lodges",
         "country:af",
@@ -2128,7 +2257,9 @@
         "shop",
         "공예",
         "비즈",
-        "갤러리"
+        "갤러리",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2194,6 +2325,17 @@
           "x": 0,
           "y": 5,
           "w": 7,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
           "left": "af_wall_adobe_gf_l",
           "mids": [
             "af_wall_adobe_gf_m"
@@ -2228,32 +2370,33 @@
         {
           "part": "m078_prop_acacia_planter_1x2",
           "x": 0,
-          "y": 4
+          "y": 5
         },
         {
-          "part": "af_win_breeze",
+          "part": "af_win_breeze_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "af_door_carved_2x1",
+          "part": "af_door_carved_2x2",
           "x": 2,
           "y": 5
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 4,
           "y": 5
         },
         {
           "part": "m078_prop_acacia_planter_1x2",
           "x": 6,
-          "y": 4
+          "y": 5
         }
       ],
-      "dualCells": 17,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_artisan_craft_gallery.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_artisan_craft_gallery.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m078_bush_airstrip_terminal",
@@ -2266,18 +2409,18 @@
       "style": "af-bush-airstrip",
       "interior": "station",
       "width": 11,
-      "height": 7,
-      "tier": "small",
+      "height": 8,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 6,
+          "y": 7,
           "w": 1,
           "h": 1
         }
@@ -2288,8 +2431,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:civic",
         "pack:m078_af_safari_lodges",
         "country:af",
@@ -2305,7 +2446,9 @@
         "flight",
         "에어스트립",
         "경비행장",
-        "터미널"
+        "터미널",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2363,6 +2506,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 8,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -2452,6 +2606,17 @@
           "x": 8,
           "y": 6,
           "w": 3,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 7,
+          "w": 3,
           "left": "af_wall_conc_gf_l",
           "mids": [
             "af_wall_conc_gf_m"
@@ -2486,32 +2651,33 @@
         {
           "part": "m078_prop_acacia_planter_1x2",
           "x": 0,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 5,
           "y": 6
         },
         {
-          "part": "gl_door_apt_1x1",
+          "part": "gl_door_apt_1x2",
           "x": 9,
           "y": 6
         }
       ],
-      "dualCells": 16,
+      "dualCells": 23,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_bush_airstrip_terminal.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_bush_airstrip_terminal.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m078_spa_sunset_resort",
@@ -2524,12 +2690,12 @@
       "style": "af-spa-resort",
       "interior": "hotel",
       "width": 10,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2540,8 +2706,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m078_af_safari_lodges",
         "country:af",
@@ -2557,7 +2721,9 @@
         "resort",
         "스파",
         "선셋테라스",
-        "에코리조트"
+        "에코리조트",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2635,6 +2801,17 @@
           "x": 0,
           "y": 6,
           "w": 10,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
           "left": "af_wall_white_gf_l",
           "mids": [
             "af_wall_white_gf_m"
@@ -2679,32 +2856,33 @@
         {
           "part": "m078_prop_acacia_planter_1x2",
           "x": 0,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 7,
           "y": 6
         },
         {
           "part": "m078_prop_acacia_planter_1x2",
           "x": 9,
-          "y": 5
+          "y": 6
         }
       ],
-      "dualCells": 28,
+      "dualCells": 34,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_spa_sunset_resort.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_spa_sunset_resort.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m078_botanical_acacia_greenhouse",
@@ -2717,12 +2895,12 @@
       "style": "af-botanical-glass",
       "interior": "shop",
       "width": 9,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -2733,8 +2911,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m078_af_safari_lodges",
         "country:af",
@@ -2749,7 +2925,9 @@
         "conservatory",
         "식물원",
         "온실",
-        "아카시아"
+        "아카시아",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2820,6 +2998,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -2877,6 +3066,17 @@
           "x": 6,
           "y": 5,
           "w": 3,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 3,
           "left": "af_wall_adobe_gf_l",
           "mids": [
             "af_wall_adobe_gf_m"
@@ -2904,34 +3104,35 @@
           "y": 4
         },
         {
-          "part": "af_win_breeze",
+          "part": "af_win_breeze_gf2",
           "x": 7,
           "y": 5
         },
         {
           "part": "m078_prop_acacia_planter_1x2",
           "x": 0,
-          "y": 4
+          "y": 5
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 2,
           "y": 5
         },
         {
           "part": "m078_prop_acacia_planter_1x2",
           "x": 5,
-          "y": 4
+          "y": 5
         },
         {
           "part": "m078_prop_acacia_planter_1x2",
           "x": 8,
-          "y": 4
+          "y": 5
         }
       ],
-      "dualCells": 14,
+      "dualCells": 17,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_botanical_acacia_greenhouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_botanical_acacia_greenhouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m078_twin_thatch_family_suite",
@@ -2944,18 +3145,18 @@
       "style": "af-twin-banda",
       "interior": "hotel",
       "width": 10,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -2966,8 +3167,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m078_af_safari_lodges",
         "country:af",
@@ -2983,7 +3182,9 @@
         "resort",
         "패밀리스위트",
         "쌍둥이초가",
-        "사파리"
+        "사파리",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -3054,6 +3255,17 @@
           "x": 0,
           "y": 5,
           "w": 4,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
           "left": "af_wall_adobe_gf_l",
           "mids": [
             "af_wall_adobe_gf_m"
@@ -3128,6 +3340,17 @@
           "x": 6,
           "y": 5,
           "w": 4,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 4,
           "left": "af_wall_adobe_gf_l",
           "mids": [
             "af_wall_adobe_gf_m"
@@ -3169,6 +3392,17 @@
           "macro": "wall_span",
           "x": 4,
           "y": 5,
+          "w": 2,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
           "w": 2,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -3214,32 +3448,33 @@
         {
           "part": "m078_prop_acacia_planter_1x2",
           "x": 0,
-          "y": 4
+          "y": 5
         },
         {
-          "part": "af_door_carved_2x1",
+          "part": "af_door_carved_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 4,
           "y": 5
         },
         {
-          "part": "af_door_carved_2x1",
+          "part": "af_door_carved_2x2",
           "x": 7,
           "y": 5
         },
         {
           "part": "m078_prop_acacia_planter_1x2",
           "x": 9,
-          "y": 4
+          "y": 5
         }
       ],
-      "dualCells": 24,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_twin_thatch_family_suite.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_twin_thatch_family_suite.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m078_ecovillage_coop_clinic",
@@ -3252,12 +3487,12 @@
       "style": "af-rural-clinic",
       "interior": "hospital",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -3268,8 +3503,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m078_af_safari_lodges",
         "country:af",
@@ -3284,7 +3517,9 @@
         "solar",
         "클리닉",
         "보건소",
-        "협동조합"
+        "협동조합",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3360,6 +3595,17 @@
           "x": 0,
           "y": 5,
           "w": 8,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
           "left": "af_wall_white_gf_l",
           "mids": [
             "af_wall_white_gf_m"
@@ -3399,32 +3645,33 @@
         {
           "part": "m078_prop_acacia_planter_1x2",
           "x": 0,
-          "y": 4
+          "y": 5
         },
         {
-          "part": "af_win_breeze",
+          "part": "af_win_breeze_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 3,
           "y": 5
         },
         {
-          "part": "af_win_breeze",
+          "part": "af_win_breeze_gf2",
           "x": 6,
           "y": 5
         },
         {
           "part": "m078_prop_acacia_planter_1x2",
           "x": 7,
-          "y": 4
+          "y": 5
         }
       ],
-      "dualCells": 16,
+      "dualCells": 20,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_ecovillage_coop_clinic.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_ecovillage_coop_clinic.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m078_coffee_estate_guesthouse",
@@ -3437,12 +3684,12 @@
       "style": "af-highland-estate",
       "interior": "hotel",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3453,8 +3700,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m078_af_safari_lodges",
         "country:af",
@@ -3470,7 +3715,9 @@
         "kenya",
         "커피농장",
         "게스트하우스",
-        "고원"
+        "고원",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3548,6 +3795,17 @@
           "x": 0,
           "y": 6,
           "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -3592,32 +3850,33 @@
         {
           "part": "m078_prop_acacia_planter_1x2",
           "x": 0,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "af_door_carved_2x1",
+          "part": "af_door_carved_2x2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 5,
           "y": 6
         },
         {
           "part": "m078_prop_acacia_planter_1x2",
           "x": 7,
-          "y": 5
+          "y": 6
         }
       ],
-      "dualCells": 22,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_coffee_estate_guesthouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_coffee_estate_guesthouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m078_highland_timber_lodge",
@@ -3630,12 +3889,12 @@
       "style": "af-mountain-lodge",
       "interior": "hotel",
       "width": 6,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -3646,8 +3905,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m078_af_safari_lodges",
         "country:af",
@@ -3663,7 +3920,9 @@
         "lodge",
         "고산로지",
         "하이랜드",
-        "목조로지"
+        "목조로지",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3758,6 +4017,17 @@
           "x": 0,
           "y": 7,
           "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -3802,32 +4072,33 @@
         {
           "part": "m078_prop_acacia_planter_1x2",
           "x": 0,
-          "y": 6
+          "y": 7
         },
         {
-          "part": "af_win_casement_lit",
+          "part": "af_win_casement_lit_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "af_door_carved_2x1",
+          "part": "af_door_carved_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "af_win_casement_lit",
+          "part": "af_win_casement_lit_gf2",
           "x": 4,
           "y": 7
         },
         {
           "part": "m078_prop_acacia_planter_1x2",
           "x": 5,
-          "y": 6
+          "y": 7
         }
       ],
-      "dualCells": 18,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_highland_timber_lodge.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_highland_timber_lodge.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m078_stargazing_adobe_lodge",
@@ -3840,12 +4111,12 @@
       "style": "af-stargazing-adobe",
       "interior": "hotel",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3856,8 +4127,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m078_af_safari_lodges",
         "country:af",
@@ -3873,7 +4142,9 @@
         "botswana",
         "별빛관측",
         "루프탑로지",
-        "천문대"
+        "천문대",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3961,6 +4232,17 @@
           "x": 0,
           "y": 6,
           "w": 8,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
           "left": "af_wall_adobe_gf_l",
           "mids": [
             "af_wall_adobe_gf_m"
@@ -3990,32 +4272,33 @@
         {
           "part": "m078_prop_acacia_planter_1x2",
           "x": 0,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "af_win_casement_lit",
+          "part": "af_win_casement_lit_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "af_door_carved_2x1",
+          "part": "af_door_carved_2x2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "af_win_casement_lit",
+          "part": "af_win_casement_lit_gf2",
           "x": 6,
           "y": 6
         },
         {
           "part": "m078_prop_acacia_planter_1x2",
           "x": 7,
-          "y": 5
+          "y": 6
         }
       ],
-      "dualCells": 26,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_stargazing_adobe_lodge.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_stargazing_adobe_lodge.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m078_grand_okavango_flagship_lodge",
@@ -4028,18 +4311,18 @@
       "style": "af-grand-safari-flagship",
       "interior": "hotel",
       "width": 14,
-      "height": 10,
-      "tier": "medium",
+      "height": 11,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -4050,8 +4333,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m078_af_safari_lodges",
         "country:af",
@@ -4071,7 +4352,9 @@
         "landmark",
         "오카방고",
         "세렝게티",
-        "플래그십로지"
+        "플래그십로지",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4315,6 +4598,17 @@
           "x": 0,
           "y": 9,
           "w": 14,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 14,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -4419,47 +4713,48 @@
         {
           "part": "m078_prop_acacia_planter_1x2",
           "x": 0,
-          "y": 8
+          "y": 9
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "af_door_carved_2x1",
+          "part": "af_door_carved_2x2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "af_win_arch_maghreb",
+          "part": "af_win_arch_maghreb_gf2",
           "x": 6,
           "y": 9
         },
         {
-          "part": "af_win_arch_maghreb",
+          "part": "af_win_arch_maghreb_gf2",
           "x": 7,
           "y": 9
         },
         {
-          "part": "af_door_carved_2x1",
+          "part": "af_door_carved_2x2",
           "x": 8,
           "y": 9
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 11,
           "y": 9
         },
         {
           "part": "m078_prop_acacia_planter_1x2",
           "x": 13,
-          "y": 8
+          "y": 9
         }
       ],
-      "dualCells": 48,
+      "dualCells": 58,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_grand_okavango_flagship_lodge.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_grand_okavango_flagship_lodge.png",
+      "tallGroundFloor": true
     }
   ]
 }

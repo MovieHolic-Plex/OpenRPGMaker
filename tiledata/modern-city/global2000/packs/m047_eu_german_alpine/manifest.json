@@ -4,7 +4,7 @@
   "region": "eu",
   "title": "유럽 독일·스위스·알프스 건축 20종",
   "count": 20,
-  "uniqueTilesInPack": 205,
+  "uniqueTilesInPack": 218,
   "buildings": [
     {
       "id": "m047_eu_munich_beer_hall",
@@ -17,18 +17,18 @@
       "style": "eu",
       "interior": "pub",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1
         }
@@ -39,8 +39,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m047_eu_german_alpine",
         "country:eu",
@@ -58,7 +56,9 @@
         "munich",
         "brauhaus",
         "bavarian",
-        "german"
+        "german",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -158,6 +158,17 @@
           "x": 0,
           "y": 7,
           "w": 7,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
           "left": "eu_wall_victorian_gf_l",
           "mids": [
             "eu_wall_victorian_gf_m"
@@ -220,12 +231,12 @@
           "y": 6
         },
         {
-          "part": "eu_door_pub_2x1",
+          "part": "eu_door_pub_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 4,
           "y": 7
         },
@@ -292,6 +303,17 @@
           "x": 7,
           "y": 7,
           "w": 3,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 8,
+          "w": 3,
           "left": "eu_wall_victorian_gf_l",
           "mids": [
             "eu_wall_victorian_gf_m"
@@ -314,14 +336,15 @@
           "y": 6
         },
         {
-          "part": "eu_door_med_1x1",
+          "part": "eu_door_med_1x2",
           "x": 8,
           "y": 7
         }
       ],
-      "dualCells": 26,
+      "dualCells": 31,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m047_eu_german_alpine/assembled/m047_eu_munich_beer_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m047_eu_german_alpine/assembled/m047_eu_munich_beer_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m047_eu_german_backerei",
@@ -334,12 +357,12 @@
       "style": "eu",
       "interior": "bakery",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -350,8 +373,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m047_eu_german_alpine",
         "country:eu",
@@ -368,7 +389,9 @@
         "bakery",
         "backerei",
         "german",
-        "pastry"
+        "pastry",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -444,6 +467,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "eu_wall_ochre_gf_l",
           "mids": [
             "eu_wall_ochre_gf_m"
@@ -481,19 +515,20 @@
           "y": 4
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 3,
           "y": 5
         }
       ],
-      "dualCells": 15,
+      "dualCells": 19,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m047_eu_german_alpine/assembled/m047_eu_german_backerei.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m047_eu_german_alpine/assembled/m047_eu_german_backerei.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m047_eu_swiss_chalet_hotel",
@@ -506,12 +541,12 @@
       "style": "eu",
       "interior": "hotel",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -522,8 +557,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:hospitality",
         "pack:m047_eu_german_alpine",
         "country:eu",
@@ -541,7 +574,9 @@
         "swiss",
         "alpine",
         "hotel",
-        "timber"
+        "timber",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -651,6 +686,17 @@
           "x": 0,
           "y": 7,
           "w": 10,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
             "eu_wall_haussmann_gf_m"
@@ -733,24 +779,25 @@
           "y": 6
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 30,
+      "dualCells": 36,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m047_eu_german_alpine/assembled/m047_eu_swiss_chalet_hotel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m047_eu_german_alpine/assembled/m047_eu_swiss_chalet_hotel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m047_eu_bavarian_rathaus",
@@ -763,12 +810,12 @@
       "style": "eu",
       "interior": "office",
       "width": 12,
-      "height": 10,
+      "height": 11,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -779,8 +826,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:civic",
         "pack:m047_eu_german_alpine",
         "country:eu",
@@ -798,7 +843,9 @@
         "town-hall",
         "clock-gable",
         "bavarian",
-        "civic"
+        "civic",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -917,6 +964,17 @@
           "x": 3,
           "y": 9,
           "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 10,
+          "w": 6,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -974,7 +1032,7 @@
           "y": 8
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 5,
           "y": 9
         },
@@ -1070,6 +1128,17 @@
           "x": 0,
           "y": 9,
           "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 3,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -1193,6 +1262,17 @@
           "x": 9,
           "y": 9,
           "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 10,
+          "w": 3,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -1225,9 +1305,10 @@
           "y": 8
         }
       ],
-      "dualCells": 26,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m047_eu_german_alpine/assembled/m047_eu_bavarian_rathaus.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m047_eu_german_alpine/assembled/m047_eu_bavarian_rathaus.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m047_eu_blackforest_guesthouse",
@@ -1240,12 +1321,12 @@
       "style": "eu",
       "interior": "house",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1256,8 +1337,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m047_eu_german_alpine",
         "country:eu",
@@ -1274,7 +1353,9 @@
         "black-forest",
         "schwarzwald",
         "guesthouse",
-        "german"
+        "german",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1367,6 +1448,17 @@
           "x": 0,
           "y": 6,
           "w": 8,
+          "left": "eu_wall_med_l",
+          "mids": [
+            "eu_wall_med_mA"
+          ],
+          "right": "eu_wall_med_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
           "left": "eu_wall_med_gf_l",
           "mids": [
             "eu_wall_med_gf_m"
@@ -1426,22 +1518,23 @@
         {
           "part": "eu_prop_flowerbox_1x1",
           "x": 1,
-          "y": 6
+          "y": 7
         },
         {
-          "part": "eu_door_pub_2x1",
+          "part": "eu_door_pub_2x2",
           "x": 3,
           "y": 6
         },
         {
           "part": "eu_prop_flowerbox_1x1",
           "x": 6,
-          "y": 6
+          "y": 7
         }
       ],
-      "dualCells": 19,
+      "dualCells": 21,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m047_eu_german_alpine/assembled/m047_eu_blackforest_guesthouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m047_eu_german_alpine/assembled/m047_eu_blackforest_guesthouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m047_eu_berlin_altbau",
@@ -1454,18 +1547,18 @@
       "style": "eu",
       "interior": "apartment",
       "width": 9,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -1476,8 +1569,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m047_eu_german_alpine",
         "country:eu",
@@ -1495,7 +1586,9 @@
         "altbau",
         "prenzlauer-berg",
         "apartment",
-        "flat"
+        "flat",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1628,6 +1721,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 9,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 9,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -1766,24 +1870,25 @@
           "y": 8
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 3,
           "y": 9
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 6,
           "y": 9
         }
       ],
-      "dualCells": 37,
+      "dualCells": 43,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m047_eu_german_alpine/assembled/m047_eu_berlin_altbau.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m047_eu_german_alpine/assembled/m047_eu_berlin_altbau.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m047_eu_hamburg_kontorhaus",
@@ -1796,12 +1901,12 @@
       "style": "eu",
       "interior": "office",
       "width": 10,
-      "height": 10,
+      "height": 11,
       "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -1812,8 +1917,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m047_eu_german_alpine",
         "country:eu",
@@ -1831,7 +1934,9 @@
         "kontorhaus",
         "brick",
         "office",
-        "expressionist"
+        "expressionist",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1952,6 +2057,17 @@
           "x": 0,
           "y": 9,
           "w": 6,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 6,
           "left": "eu_wall_victorian_gf_l",
           "mids": [
             "eu_wall_victorian_gf_m"
@@ -2074,7 +2190,7 @@
           "y": 8
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 2,
           "y": 9
         },
@@ -2167,6 +2283,17 @@
           "x": 6,
           "y": 9,
           "w": 4,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 10,
+          "w": 4,
           "left": "eu_wall_victorian_gf_l",
           "mids": [
             "eu_wall_victorian_gf_m"
@@ -2214,14 +2341,15 @@
           "y": 8
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 7,
           "y": 9
         }
       ],
-      "dualCells": 47,
+      "dualCells": 51,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m047_eu_german_alpine/assembled/m047_eu_hamburg_kontorhaus.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m047_eu_german_alpine/assembled/m047_eu_hamburg_kontorhaus.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m047_eu_zurich_stone_bank",
@@ -2234,12 +2362,12 @@
       "style": "eu",
       "interior": "bank",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -2250,8 +2378,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:civic",
         "pack:m047_eu_german_alpine",
         "country:eu",
@@ -2269,7 +2395,9 @@
         "swiss-bank",
         "bank",
         "stone",
-        "civic"
+        "civic",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2371,6 +2499,17 @@
           "x": 0,
           "y": 7,
           "w": 10,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
             "eu_wall_haussmann_gf_m"
@@ -2473,24 +2612,25 @@
           "y": 6
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 33,
+      "dualCells": 39,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m047_eu_german_alpine/assembled/m047_eu_zurich_stone_bank.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m047_eu_german_alpine/assembled/m047_eu_zurich_stone_bank.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m047_eu_alpine_ski_lodge",
@@ -2503,18 +2643,18 @@
       "style": "eu",
       "interior": "hotel",
       "width": 11,
-      "height": 7,
-      "tier": "small",
+      "height": 8,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2525,8 +2665,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:hospitality",
         "pack:m047_eu_german_alpine",
         "country:eu",
@@ -2544,7 +2682,9 @@
         "alpine",
         "resort",
         "chalet",
-        "austria"
+        "austria",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2637,6 +2777,17 @@
           "x": 0,
           "y": 6,
           "w": 7,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -2679,12 +2830,12 @@
           "y": 5
         },
         {
-          "part": "eu_door_pub_2x1",
+          "part": "eu_door_pub_2x2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 4,
           "y": 6
         },
@@ -2741,6 +2892,17 @@
           "x": 7,
           "y": 6,
           "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -2763,14 +2925,15 @@
           "y": 5
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 8,
           "y": 6
         }
       ],
-      "dualCells": 24,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m047_eu_german_alpine/assembled/m047_eu_alpine_ski_lodge.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m047_eu_german_alpine/assembled/m047_eu_alpine_ski_lodge.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m047_eu_german_metzgerei",
@@ -2783,12 +2946,12 @@
       "style": "eu",
       "interior": "shop",
       "width": 5,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         }
@@ -2799,8 +2962,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m047_eu_german_alpine",
         "country:eu",
@@ -2818,7 +2979,9 @@
         "butcher",
         "german",
         "shop",
-        "deli"
+        "deli",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2889,6 +3052,17 @@
           "x": 0,
           "y": 5,
           "w": 5,
+          "left": "eu_wall_med_l",
+          "mids": [
+            "eu_wall_med_mA"
+          ],
+          "right": "eu_wall_med_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
           "left": "eu_wall_med_gf_l",
           "mids": [
             "eu_wall_med_gf_m"
@@ -2926,19 +3100,20 @@
           "y": 4
         },
         {
-          "part": "eu_door_med_1x1",
+          "part": "eu_door_med_1x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 2,
           "y": 5
         }
       ],
-      "dualCells": 12,
+      "dualCells": 15,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m047_eu_german_alpine/assembled/m047_eu_german_metzgerei.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m047_eu_german_alpine/assembled/m047_eu_german_metzgerei.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m047_eu_heidelberg_bookshop",
@@ -2951,12 +3126,12 @@
       "style": "eu",
       "interior": "shop",
       "width": 6,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2967,8 +3142,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m047_eu_german_alpine",
         "country:eu",
@@ -2986,7 +3159,9 @@
         "bookshop",
         "bookstore",
         "old-town",
-        "german"
+        "german",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3074,6 +3249,17 @@
           "x": 0,
           "y": 6,
           "w": 6,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
           "left": "eu_wall_ochre_gf_l",
           "mids": [
             "eu_wall_ochre_gf_m"
@@ -3121,19 +3307,20 @@
           "y": 5
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 3,
           "y": 6
         }
       ],
-      "dualCells": 16,
+      "dualCells": 20,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m047_eu_german_alpine/assembled/m047_eu_heidelberg_bookshop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m047_eu_german_alpine/assembled/m047_eu_heidelberg_bookshop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m047_eu_bauhaus_villa",
@@ -3146,12 +3333,12 @@
       "style": "eu",
       "interior": "house",
       "width": 9,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -3162,8 +3349,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m047_eu_german_alpine",
         "country:eu",
@@ -3181,7 +3366,9 @@
         "white-cube",
         "modernist",
         "villa",
-        "dessau"
+        "dessau",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3249,6 +3436,17 @@
           "x": 0,
           "y": 5,
           "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -3291,7 +3489,7 @@
           "y": 4
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 2,
           "y": 5
         },
@@ -3348,6 +3546,17 @@
           "x": 5,
           "y": 5,
           "w": 4,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 4,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
             "gl_wall_glass_dubai_gf_m"
@@ -3370,9 +3579,10 @@
           "y": 4
         }
       ],
-      "dualCells": 18,
+      "dualCells": 20,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m047_eu_german_alpine/assembled/m047_eu_bauhaus_villa.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m047_eu_german_alpine/assembled/m047_eu_bauhaus_villa.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m047_eu_freiburg_eco_house",
@@ -3385,12 +3595,12 @@
       "style": "eu",
       "interior": "house",
       "width": 7,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3401,8 +3611,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m047_eu_german_alpine",
         "country:eu",
@@ -3419,7 +3627,9 @@
         "freiburg",
         "solar",
         "eco-townhouse",
-        "passive-house"
+        "passive-house",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3504,6 +3714,17 @@
           "x": 0,
           "y": 6,
           "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -3576,19 +3797,20 @@
           "y": 5
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 4,
           "y": 6
         }
       ],
-      "dualCells": 23,
+      "dualCells": 27,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m047_eu_german_alpine/assembled/m047_eu_freiburg_eco_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m047_eu_german_alpine/assembled/m047_eu_freiburg_eco_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m047_eu_alpine_pastry_cafe",
@@ -3601,12 +3823,12 @@
       "style": "eu",
       "interior": "cafe",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -3617,8 +3839,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m047_eu_german_alpine",
         "country:eu",
@@ -3636,7 +3856,9 @@
         "konditorei",
         "pastry",
         "timber",
-        "austria"
+        "austria",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3712,6 +3934,17 @@
           "x": 0,
           "y": 5,
           "w": 7,
+          "left": "eu_wall_med_l",
+          "mids": [
+            "eu_wall_med_mA"
+          ],
+          "right": "eu_wall_med_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
           "left": "eu_wall_med_gf_l",
           "mids": [
             "eu_wall_med_gf_m"
@@ -3759,19 +3992,20 @@
           "y": 4
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 4,
           "y": 5
         }
       ],
-      "dualCells": 17,
+      "dualCells": 21,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m047_eu_german_alpine/assembled/m047_eu_alpine_pastry_cafe.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m047_eu_german_alpine/assembled/m047_eu_alpine_pastry_cafe.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m047_eu_swiss_watchmaker",
@@ -3784,12 +4018,12 @@
       "style": "eu",
       "interior": "shop",
       "width": 6,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3800,8 +4034,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m047_eu_german_alpine",
         "country:eu",
@@ -3819,7 +4051,9 @@
         "swiss",
         "boutique",
         "horology",
-        "geneva"
+        "geneva",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3902,6 +4136,17 @@
           "x": 0,
           "y": 6,
           "w": 6,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
             "eu_wall_haussmann_gf_m"
@@ -3954,19 +4199,20 @@
           "y": 5
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 3,
           "y": 6
         }
       ],
-      "dualCells": 18,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m047_eu_german_alpine/assembled/m047_eu_swiss_watchmaker.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m047_eu_german_alpine/assembled/m047_eu_swiss_watchmaker.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m047_eu_bavarian_gasthof",
@@ -3979,12 +4225,12 @@
       "style": "eu",
       "interior": "pub",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3995,8 +4241,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m047_eu_german_alpine",
         "country:eu",
@@ -4014,7 +4258,9 @@
         "tavern",
         "bavarian",
         "inn",
-        "fachwerk"
+        "fachwerk",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4107,6 +4353,17 @@
           "x": 0,
           "y": 6,
           "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -4169,19 +4426,20 @@
           "y": 5
         },
         {
-          "part": "eu_door_pub_2x1",
+          "part": "eu_door_pub_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 4,
           "y": 6
         }
       ],
-      "dualCells": 23,
+      "dualCells": 27,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m047_eu_german_alpine/assembled/m047_eu_bavarian_gasthof.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m047_eu_german_alpine/assembled/m047_eu_bavarian_gasthof.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m047_eu_timber_community_hall",
@@ -4194,12 +4452,12 @@
       "style": "eu",
       "interior": "community",
       "width": 10,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -4210,8 +4468,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m047_eu_german_alpine",
         "country:eu",
@@ -4229,7 +4485,9 @@
         "timber-frame",
         "holzbau",
         "civic",
-        "austria"
+        "austria",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4310,6 +4568,17 @@
           "x": 0,
           "y": 5,
           "w": 10,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
           "left": "eu_wall_nordic_gf_l",
           "mids": [
             "eu_wall_nordic_gf_m"
@@ -4382,24 +4651,25 @@
           "y": 4
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 4,
           "y": 5
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 7,
           "y": 5
         }
       ],
-      "dualCells": 24,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m047_eu_german_alpine/assembled/m047_eu_timber_community_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m047_eu_german_alpine/assembled/m047_eu_timber_community_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m047_eu_cologne_rowhouse",
@@ -4412,12 +4682,12 @@
       "style": "eu",
       "interior": "house",
       "width": 5,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1
         }
@@ -4428,8 +4698,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m047_eu_german_alpine",
         "country:eu",
@@ -4447,7 +4715,9 @@
         "rowhouse",
         "gabled",
         "narrow",
-        "altstadt"
+        "altstadt",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4547,6 +4817,17 @@
           "x": 0,
           "y": 7,
           "w": 5,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
           "left": "eu_wall_ochre_gf_l",
           "mids": [
             "eu_wall_ochre_gf_m"
@@ -4609,19 +4890,20 @@
           "y": 6
         },
         {
-          "part": "eu_door_med_1x1",
+          "part": "eu_door_med_1x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 2,
           "y": 7
         }
       ],
-      "dualCells": 16,
+      "dualCells": 19,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m047_eu_german_alpine/assembled/m047_eu_cologne_rowhouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m047_eu_german_alpine/assembled/m047_eu_cologne_rowhouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m047_eu_alpine_spa_chalet",
@@ -4634,18 +4916,18 @@
       "style": "eu",
       "interior": "spa",
       "width": 11,
-      "height": 7,
-      "tier": "small",
+      "height": 8,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -4656,8 +4938,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:hospitality",
         "pack:m047_eu_german_alpine",
         "country:eu",
@@ -4675,7 +4955,9 @@
         "spa",
         "chalet",
         "alpine",
-        "thermal"
+        "thermal",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4763,6 +5045,17 @@
           "x": 0,
           "y": 6,
           "w": 7,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -4825,12 +5118,12 @@
           "y": 5
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 4,
           "y": 6
         },
@@ -4887,6 +5180,17 @@
           "x": 7,
           "y": 6,
           "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -4909,14 +5213,15 @@
           "y": 5
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 8,
           "y": 6
         }
       ],
-      "dualCells": 27,
+      "dualCells": 33,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m047_eu_german_alpine/assembled/m047_eu_alpine_spa_chalet.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m047_eu_german_alpine/assembled/m047_eu_alpine_spa_chalet.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m047_eu_german_market_hall",
@@ -4929,30 +5234,30 @@
       "style": "eu",
       "interior": "market",
       "width": 13,
-      "height": 10,
+      "height": 11,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 1,
           "h": 1
         },
         {
           "x": 4,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 9,
+          "y": 10,
           "w": 1,
           "h": 1
         }
@@ -4963,8 +5268,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m047_eu_german_alpine",
         "country:eu",
@@ -4982,7 +5285,9 @@
         "markthalle",
         "guild-hall",
         "german",
-        "landmark"
+        "landmark",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -5116,6 +5421,17 @@
           "x": 3,
           "y": 9,
           "w": 7,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 10,
+          "w": 7,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
             "eu_wall_haussmann_gf_m"
@@ -5188,12 +5504,12 @@
           "y": 8
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 7,
           "y": 9
         },
@@ -5289,6 +5605,17 @@
           "x": 0,
           "y": 9,
           "w": 3,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 3,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
             "eu_wall_haussmann_gf_m"
@@ -5321,7 +5648,7 @@
           "y": 8
         },
         {
-          "part": "eu_door_med_1x1",
+          "part": "eu_door_med_1x2",
           "x": 1,
           "y": 9
         },
@@ -5417,6 +5744,17 @@
           "x": 10,
           "y": 9,
           "w": 3,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 10,
+          "w": 3,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
             "eu_wall_haussmann_gf_m"
@@ -5449,14 +5787,15 @@
           "y": 8
         },
         {
-          "part": "eu_door_med_1x1",
+          "part": "eu_door_med_1x2",
           "x": 11,
           "y": 9
         }
       ],
-      "dualCells": 41,
+      "dualCells": 47,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m047_eu_german_alpine/assembled/m047_eu_german_market_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m047_eu_german_alpine/assembled/m047_eu_german_market_hall.png",
+      "tallGroundFloor": true
     }
   ]
 }

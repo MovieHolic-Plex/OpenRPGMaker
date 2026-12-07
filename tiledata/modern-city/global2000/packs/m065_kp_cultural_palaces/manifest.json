@@ -4,7 +4,7 @@
   "region": "kp",
   "title": "북한 청기와 문화궁전·극장·박물관 20종",
   "count": 20,
-  "uniqueTilesInPack": 197,
+  "uniqueTilesInPack": 216,
   "buildings": [
     {
       "id": "m065_kp_grand_study_house",
@@ -17,30 +17,30 @@
       "style": "kp_cheonggiwa_palace",
       "interior": "library",
       "width": 16,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 13,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -51,8 +51,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m065_kp_cultural_palaces",
         "country:kp",
@@ -67,7 +65,9 @@
         "학습전당",
         "grand-study-house",
         "library-palace",
-        "cheonggiwa"
+        "cheonggiwa",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -144,6 +144,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 16,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 16,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -249,6 +260,17 @@
           "macro": "wall_span",
           "x": 2,
           "y": 10,
+          "w": 12,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 11,
           "w": 12,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -378,6 +400,17 @@
           "macro": "wall_span",
           "x": 5,
           "y": 10,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 11,
           "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -531,39 +564,40 @@
           "y": 9
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 4,
           "y": 10
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 6,
           "y": 10
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 8,
           "y": 10
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 11,
           "y": 10
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 13,
           "y": 10
         }
       ],
-      "dualCells": 50,
+      "dualCells": 60,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m065_kp_cultural_palaces/assembled/m065_kp_grand_study_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m065_kp_cultural_palaces/assembled/m065_kp_grand_study_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m065_kp_national_drama_theater",
@@ -576,30 +610,30 @@
       "style": "kp_neoclassical_theater",
       "interior": "theater",
       "width": 14,
-      "height": 10,
+      "height": 11,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -610,8 +644,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:culture",
         "pack:m065_kp_cultural_palaces",
         "country:kp",
@@ -626,7 +658,9 @@
         "예술극장",
         "drama-theater",
         "national-theater",
-        "performing-arts"
+        "performing-arts",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -700,6 +734,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 14,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 14,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -818,6 +863,17 @@
           "x": 3,
           "y": 9,
           "w": 8,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 10,
+          "w": 8,
           "left": "kp_wall_cream_gf_l",
           "mids": [
             "kp_wall_cream_gf_m"
@@ -955,39 +1011,40 @@
           "y": 8
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 7,
           "y": 9
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 9,
           "y": 9
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 11,
           "y": 9
         }
       ],
-      "dualCells": 50,
+      "dualCells": 60,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m065_kp_cultural_palaces/assembled/m065_kp_national_drama_theater.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m065_kp_cultural_palaces/assembled/m065_kp_national_drama_theater.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m065_kp_circus_domed_arena",
@@ -1000,24 +1057,24 @@
       "style": "kp_modernist_dome",
       "interior": "arena",
       "width": 13,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 9,
+          "y": 10,
           "w": 3,
           "h": 1
         },
         {
           "x": 10,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -1028,8 +1085,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:culture",
         "pack:m065_kp_cultural_palaces",
         "country:kp",
@@ -1044,7 +1099,9 @@
         "공연장",
         "circus-theater",
         "acrobatics-arena",
-        "domed-hall"
+        "domed-hall",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1106,6 +1163,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 13,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 13,
           "left": "kp_wall_mint_gf_l",
           "mids": [
@@ -1196,6 +1264,17 @@
           "macro": "wall_span",
           "x": 2,
           "y": 9,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 10,
           "w": 9,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -1369,24 +1448,25 @@
           "y": 8
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "m065_door_palace_portico_3x1",
+          "part": "m065_door_palace_portico_3x2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 10,
           "y": 9
         }
       ],
-      "dualCells": 51,
+      "dualCells": 57,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m065_kp_cultural_palaces/assembled/m065_kp_circus_domed_arena.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m065_kp_cultural_palaces/assembled/m065_kp_circus_domed_arena.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m065_kp_science_center",
@@ -1399,30 +1479,30 @@
       "style": "kp_modern_science",
       "interior": "museum",
       "width": 14,
-      "height": 11,
-      "tier": "small",
+      "height": 12,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -1433,8 +1513,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:civic",
         "pack:m065_kp_cultural_palaces",
         "country:kp",
@@ -1449,7 +1527,9 @@
         "기술전시관",
         "science-center",
         "tech-complex",
-        "modernist"
+        "modernist",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1523,6 +1603,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 14,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 14,
           "left": "kp_wall_panel_gf_l",
           "mids": [
@@ -1637,6 +1728,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 10,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 11,
           "w": 8,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
@@ -1905,29 +2007,30 @@
           "y": 9
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 5,
           "y": 10
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 7,
           "y": 10
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 11,
           "y": 10
         }
       ],
-      "dualCells": 74,
+      "dualCells": 82,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m065_kp_cultural_palaces/assembled/m065_kp_science_center.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m065_kp_cultural_palaces/assembled/m065_kp_science_center.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m065_kp_fine_arts_museum",
@@ -1940,12 +2043,12 @@
       "style": "kp_neoclassical_museum",
       "interior": "museum",
       "width": 12,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -1956,8 +2059,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:culture",
         "pack:m065_kp_cultural_palaces",
         "country:kp",
@@ -1972,7 +2073,9 @@
         "박물관",
         "fine-arts-museum",
         "ceramics-gallery",
-        "art-museum"
+        "art-museum",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2046,6 +2149,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 12,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 12,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -2148,6 +2262,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 8,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 9,
           "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -2276,44 +2401,45 @@
           "y": 7
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 7,
           "y": 8
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 9,
           "y": 8
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 10,
           "y": 8
         }
       ],
-      "dualCells": 46,
+      "dualCells": 54,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m065_kp_cultural_palaces/assembled/m065_kp_fine_arts_museum.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m065_kp_cultural_palaces/assembled/m065_kp_fine_arts_museum.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m065_kp_symphony_hall",
@@ -2326,24 +2452,24 @@
       "style": "kp_pastel_concert",
       "interior": "theater",
       "width": 13,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 10,
+          "y": 11,
           "w": 3,
           "h": 1
         },
         {
           "x": 10,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -2354,8 +2480,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:culture",
         "pack:m065_kp_cultural_palaces",
         "country:kp",
@@ -2370,7 +2494,9 @@
         "콘서트홀",
         "symphony-hall",
         "orchestral-hall",
-        "concert-venue"
+        "concert-venue",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2444,6 +2570,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 13,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 13,
           "left": "kp_wall_coral_gf_l",
           "mids": [
@@ -2558,6 +2695,17 @@
           "macro": "wall_span",
           "x": 2,
           "y": 10,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 11,
           "w": 9,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -2731,24 +2879,25 @@
           "y": 9
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "m065_door_palace_portico_3x1",
+          "part": "m065_door_palace_portico_3x2",
           "x": 5,
           "y": 10
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 10,
           "y": 10
         }
       ],
-      "dualCells": 53,
+      "dualCells": 59,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m065_kp_cultural_palaces/assembled/m065_kp_symphony_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m065_kp_cultural_palaces/assembled/m065_kp_symphony_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m065_kp_childrens_arts_palace",
@@ -2761,24 +2910,24 @@
       "style": "kp_pastel_palace",
       "interior": "hall",
       "width": 15,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 9,
+          "y": 10,
           "w": 3,
           "h": 1
         },
         {
           "x": 12,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -2789,8 +2938,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:education",
         "pack:m065_kp_cultural_palaces",
         "country:kp",
@@ -2805,7 +2952,9 @@
         "청소년문화관",
         "childrens-palace",
         "arts-palace",
-        "youth-center"
+        "youth-center",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2879,6 +3028,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 15,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 15,
           "left": "kp_wall_mint_gf_l",
           "mids": [
@@ -2981,6 +3141,17 @@
           "macro": "wall_span",
           "x": 4,
           "y": 9,
+          "w": 7,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 10,
           "w": 7,
           "left": "kp_wall_coral_gf_l",
           "mids": [
@@ -3199,24 +3370,25 @@
           "y": 8
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "m065_door_palace_portico_3x1",
+          "part": "m065_door_palace_portico_3x2",
           "x": 6,
           "y": 9
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 12,
           "y": 9
         }
       ],
-      "dualCells": 59,
+      "dualCells": 65,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m065_kp_cultural_palaces/assembled/m065_kp_childrens_arts_palace.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m065_kp_cultural_palaces/assembled/m065_kp_childrens_arts_palace.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m065_kp_cinema_film_house",
@@ -3229,24 +3401,24 @@
       "style": "kp_modernist_cinema",
       "interior": "theater",
       "width": 12,
-      "height": 9,
-      "tier": "small",
+      "height": 10,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -3257,8 +3429,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:culture",
         "pack:m065_kp_cultural_palaces",
         "country:kp",
@@ -3273,7 +3443,9 @@
         "시네마",
         "cinema",
         "film-house",
-        "movie-theater"
+        "movie-theater",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3335,6 +3507,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 12,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 12,
           "left": "kp_wall_panel_gf_l",
           "mids": [
@@ -3425,6 +3608,17 @@
           "macro": "wall_span",
           "x": 2,
           "y": 8,
+          "w": 8,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 9,
           "w": 8,
           "left": "kp_wall_mint_gf_l",
           "mids": [
@@ -3553,24 +3747,25 @@
           "y": 7
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 9,
           "y": 8
         }
       ],
-      "dualCells": 40,
+      "dualCells": 46,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m065_kp_cultural_palaces/assembled/m065_kp_cinema_film_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m065_kp_cultural_palaces/assembled/m065_kp_cinema_film_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m065_kp_historical_archives_hall",
@@ -3583,12 +3778,12 @@
       "style": "kp_stone_archive",
       "interior": "library",
       "width": 10,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -3599,8 +3794,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:civic",
         "pack:m065_kp_cultural_palaces",
         "country:kp",
@@ -3615,7 +3808,9 @@
         "고문서보관소",
         "historical-archives",
         "stone-hall",
-        "archive"
+        "archive",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3716,6 +3911,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 10,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 10,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -3824,34 +4030,35 @@
           "y": 7
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 7,
           "y": 8
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 8,
           "y": 8
         }
       ],
-      "dualCells": 32,
+      "dualCells": 38,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m065_kp_cultural_palaces/assembled/m065_kp_historical_archives_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m065_kp_cultural_palaces/assembled/m065_kp_historical_archives_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m065_kp_folk_craft_gallery",
@@ -3864,12 +4071,12 @@
       "style": "kp_traditional_gallery",
       "interior": "museum",
       "width": 9,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 3,
           "h": 1
         }
@@ -3880,8 +4087,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:culture",
         "pack:m065_kp_cultural_palaces",
         "country:kp",
@@ -3896,7 +4101,9 @@
         "청기와전시관",
         "folk-craft",
         "embroidery-gallery",
-        "craft-museum"
+        "craft-museum",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3961,6 +4168,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 9,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 9,
           "left": "kp_wall_rural_gf_l",
           "mids": [
@@ -4055,6 +4273,17 @@
           "x": 2,
           "y": 7,
           "w": 5,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 8,
+          "w": 5,
           "left": "kp_wall_cream_gf_l",
           "mids": [
             "kp_wall_cream_gf_m"
@@ -4122,24 +4351,25 @@
           "y": 6
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "m065_door_palace_portico_3x1",
+          "part": "m065_door_palace_portico_3x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 18,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m065_kp_cultural_palaces/assembled/m065_kp_folk_craft_gallery.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m065_kp_cultural_palaces/assembled/m065_kp_folk_craft_gallery.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m065_kp_astronomical_planetarium",
@@ -4152,12 +4382,12 @@
       "style": "kp_modern_observatory",
       "interior": "museum",
       "width": 11,
-      "height": 11,
+      "height": 12,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 10,
+          "y": 11,
           "w": 3,
           "h": 1
         }
@@ -4168,8 +4398,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:culture",
         "pack:m065_kp_cultural_palaces",
         "country:kp",
@@ -4184,7 +4412,9 @@
         "과학돔",
         "planetarium",
         "observatory",
-        "astronomy"
+        "astronomy",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4246,6 +4476,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 11,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 11,
           "left": "kp_wall_panel_gf_l",
           "mids": [
@@ -4348,6 +4589,17 @@
           "macro": "wall_span",
           "x": 2,
           "y": 10,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 11,
           "w": 7,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -4486,24 +4738,25 @@
           "y": 9
         },
         {
-          "part": "kp_win_ribbon",
+          "part": "kp_win_ribbon_gf2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "m065_door_palace_portico_3x1",
+          "part": "m065_door_palace_portico_3x2",
           "x": 4,
           "y": 10
         },
         {
-          "part": "kp_win_ribbon",
+          "part": "kp_win_ribbon_gf2",
           "x": 9,
           "y": 10
         }
       ],
-      "dualCells": 39,
+      "dualCells": 43,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m065_kp_cultural_palaces/assembled/m065_kp_astronomical_planetarium.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m065_kp_cultural_palaces/assembled/m065_kp_astronomical_planetarium.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m065_kp_riverfront_art_pavilion",
@@ -4516,12 +4769,12 @@
       "style": "kp_riverfront_pavilion",
       "interior": "museum",
       "width": 10,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -4532,8 +4785,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:culture",
         "pack:m065_kp_cultural_palaces",
         "country:kp",
@@ -4548,7 +4799,9 @@
         "대동강",
         "riverfront-pavilion",
         "art-pavilion",
-        "cheonggiwa"
+        "cheonggiwa",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4626,6 +4879,17 @@
           "x": 0,
           "y": 6,
           "w": 10,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
           "left": "kp_wall_cream_gf_l",
           "mids": [
             "kp_wall_cream_gf_m"
@@ -4693,34 +4957,35 @@
           "y": 5
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 7,
           "y": 6
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 8,
           "y": 6
         }
       ],
-      "dualCells": 24,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m065_kp_cultural_palaces/assembled/m065_kp_riverfront_art_pavilion.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m065_kp_cultural_palaces/assembled/m065_kp_riverfront_art_pavilion.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m065_kp_puppet_youth_theater",
@@ -4733,12 +4998,12 @@
       "style": "kp_pastel_theater",
       "interior": "theater",
       "width": 8,
-      "height": 8,
-      "tier": "medium",
+      "height": 9,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -4749,8 +5014,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:culture",
         "pack:m065_kp_cultural_palaces",
         "country:kp",
@@ -4765,7 +5028,9 @@
         "어린이극장",
         "puppet-theater",
         "youth-theater",
-        "small-theater"
+        "small-theater",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4855,6 +5120,17 @@
           "x": 0,
           "y": 7,
           "w": 8,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
           "left": "kp_wall_coral_gf_l",
           "mids": [
             "kp_wall_coral_gf_m"
@@ -4932,24 +5208,25 @@
           "y": 6
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 6,
           "y": 7
         }
       ],
-      "dualCells": 22,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m065_kp_cultural_palaces/assembled/m065_kp_puppet_youth_theater.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m065_kp_cultural_palaces/assembled/m065_kp_puppet_youth_theater.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m065_kp_national_concert_house",
@@ -4962,24 +5239,24 @@
       "style": "kp_neoclassical_concert",
       "interior": "theater",
       "width": 12,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -4990,8 +5267,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:culture",
         "pack:m065_kp_cultural_palaces",
         "country:kp",
@@ -5006,7 +5281,9 @@
         "공연장",
         "concert-house",
         "music-hall",
-        "philharmonic"
+        "philharmonic",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5080,6 +5357,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 12,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 12,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -5194,6 +5482,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 10,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 11,
           "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -5332,34 +5631,35 @@
           "y": 9
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 4,
           "y": 10
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 5,
           "y": 10
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 7,
           "y": 10
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 9,
           "y": 10
         }
       ],
-      "dualCells": 52,
+      "dualCells": 60,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m065_kp_cultural_palaces/assembled/m065_kp_national_concert_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m065_kp_cultural_palaces/assembled/m065_kp_national_concert_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m065_kp_provincial_culture_hall",
@@ -5372,12 +5672,12 @@
       "style": "kp_provincial_civic",
       "interior": "hall",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -5388,8 +5688,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:civic",
         "pack:m065_kp_cultural_palaces",
         "country:kp",
@@ -5404,7 +5702,9 @@
         "강당",
         "culture-hall",
         "provincial-hall",
-        "civic-center"
+        "civic-center",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -5481,6 +5781,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 10,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 10,
           "left": "kp_wall_mint_gf_l",
           "mids": [
@@ -5571,6 +5882,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 7,
+          "w": 4,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
           "w": 4,
           "left": "kp_wall_rural_gf_l",
           "mids": [
@@ -5679,34 +6001,35 @@
           "y": 6
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 7,
           "y": 7
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 8,
           "y": 7
         }
       ],
-      "dualCells": 29,
+      "dualCells": 35,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m065_kp_cultural_palaces/assembled/m065_kp_provincial_culture_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m065_kp_cultural_palaces/assembled/m065_kp_provincial_culture_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m065_kp_marble_exhibition_pavilion",
@@ -5719,12 +6042,12 @@
       "style": "kp_marble_colonnade",
       "interior": "museum",
       "width": 11,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 3,
           "h": 1
         }
@@ -5735,8 +6058,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:culture",
         "pack:m065_kp_cultural_palaces",
         "country:kp",
@@ -5751,7 +6072,9 @@
         "박물관",
         "exhibition-pavilion",
         "marble-colonnade",
-        "gallery"
+        "gallery",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -5813,6 +6136,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 11,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 11,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -5904,6 +6238,17 @@
           "x": 3,
           "y": 7,
           "w": 5,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
+          "w": 5,
           "left": "kp_wall_cream_gf_l",
           "mids": [
             "kp_wall_cream_gf_m"
@@ -5991,34 +6336,35 @@
           "y": 6
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "m065_door_palace_portico_3x1",
+          "part": "m065_door_palace_portico_3x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 8,
           "y": 7
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 9,
           "y": 7
         }
       ],
-      "dualCells": 35,
+      "dualCells": 41,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m065_kp_cultural_palaces/assembled/m065_kp_marble_exhibition_pavilion.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m065_kp_cultural_palaces/assembled/m065_kp_marble_exhibition_pavilion.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m065_kp_traditional_opera_hall",
@@ -6031,24 +6377,24 @@
       "style": "kp_cheonggiwa_opera",
       "interior": "theater",
       "width": 13,
-      "height": 12,
+      "height": 13,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 11,
+          "y": 12,
           "w": 3,
           "h": 1
         },
         {
           "x": 10,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -6059,8 +6405,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:culture",
         "pack:m065_kp_cultural_palaces",
         "country:kp",
@@ -6075,7 +6419,9 @@
         "대예술극장",
         "opera-hall",
         "traditional-modern",
-        "grand-theater"
+        "grand-theater",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -6152,6 +6498,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 11,
+          "w": 13,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
           "w": 13,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -6293,6 +6650,17 @@
           "macro": "wall_span",
           "x": 2,
           "y": 11,
+          "w": 9,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 12,
           "w": 9,
           "left": "kp_wall_mint_gf_l",
           "mids": [
@@ -6481,24 +6849,25 @@
           "y": 10
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "m065_door_palace_portico_3x1",
+          "part": "m065_door_palace_portico_3x2",
           "x": 5,
           "y": 11
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 10,
           "y": 11
         }
       ],
-      "dualCells": 59,
+      "dualCells": 65,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m065_kp_cultural_palaces/assembled/m065_kp_traditional_opera_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m065_kp_cultural_palaces/assembled/m065_kp_traditional_opera_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m065_kp_sculpture_design_gallery",
@@ -6511,12 +6880,12 @@
       "style": "kp_modern_gallery",
       "interior": "museum",
       "width": 7,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 8,
+          "y": 9,
           "w": 3,
           "h": 1
         }
@@ -6527,8 +6896,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:culture",
         "pack:m065_kp_cultural_palaces",
         "country:kp",
@@ -6543,7 +6910,9 @@
         "갤러리",
         "sculpture-gallery",
         "design-museum",
-        "gallery"
+        "gallery",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -6641,6 +7010,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 7,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 7,
           "left": "kp_wall_mint_gf_l",
           "mids": [
@@ -6744,24 +7124,25 @@
           "y": 7
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "m065_door_palace_portico_3x1",
+          "part": "m065_door_palace_portico_3x2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 5,
           "y": 8
         }
       ],
-      "dualCells": 32,
+      "dualCells": 36,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m065_kp_cultural_palaces/assembled/m065_kp_sculpture_design_gallery.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m065_kp_cultural_palaces/assembled/m065_kp_sculpture_design_gallery.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m065_kp_international_friendship_hall",
@@ -6774,30 +7155,30 @@
       "style": "kp_cheonggiwa_museum",
       "interior": "museum",
       "width": 14,
-      "height": 12,
+      "height": 13,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -6808,8 +7189,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:culture",
         "pack:m065_kp_cultural_palaces",
         "country:kp",
@@ -6824,7 +7203,9 @@
         "전람관",
         "friendship-hall",
         "exhibition-palace",
-        "cheonggiwa"
+        "cheonggiwa",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -6913,6 +7294,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 11,
+          "w": 14,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
           "w": 14,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -7055,6 +7447,17 @@
           "x": 3,
           "y": 11,
           "w": 8,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 12,
+          "w": 8,
           "left": "kp_wall_cream_gf_l",
           "mids": [
             "kp_wall_cream_gf_m"
@@ -7267,39 +7670,40 @@
           "y": 10
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 4,
           "y": 11
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 5,
           "y": 11
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 7,
           "y": 11
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 9,
           "y": 11
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 11,
           "y": 11
         }
       ],
-      "dualCells": 68,
+      "dualCells": 78,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m065_kp_cultural_palaces/assembled/m065_kp_international_friendship_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m065_kp_cultural_palaces/assembled/m065_kp_international_friendship_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m065_kp_flagship_cultural_palace",
@@ -7312,30 +7716,30 @@
       "style": "kp_flagship_palace",
       "interior": "hall",
       "width": 16,
-      "height": 13,
+      "height": 14,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         },
         {
           "x": 13,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         }
@@ -7346,8 +7750,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m065_kp_cultural_palaces",
         "country:kp",
@@ -7362,7 +7764,9 @@
         "청기와대전당",
         "flagship-palace",
         "cultural-palace",
-        "landmark"
+        "landmark",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -7451,6 +7855,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 12,
+          "w": 16,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
           "w": 16,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -7565,6 +7980,17 @@
           "macro": "wall_span",
           "x": 2,
           "y": 12,
+          "w": 12,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 13,
           "w": 12,
           "left": "kp_wall_coral_gf_l",
           "mids": [
@@ -7703,6 +8129,17 @@
           "macro": "wall_span",
           "x": 5,
           "y": 12,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 13,
           "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -7981,39 +8418,40 @@
           "y": 11
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 1,
           "y": 12
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 4,
           "y": 12
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 6,
           "y": 12
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 8,
           "y": 12
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 11,
           "y": 12
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 13,
           "y": 12
         }
       ],
-      "dualCells": 94,
+      "dualCells": 104,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m065_kp_cultural_palaces/assembled/m065_kp_flagship_cultural_palace.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m065_kp_cultural_palaces/assembled/m065_kp_flagship_cultural_palace.png",
+      "tallGroundFloor": true
     }
   ]
 }

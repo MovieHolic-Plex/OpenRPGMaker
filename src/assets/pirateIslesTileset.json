@@ -115196,6 +115196,205 @@
       }
     },
     {
+      "id": "pi-qd-bulk-mA",
+      "kind": "section",
+      "name": "동향 쿼터덱 격벽 중앙(2×2)",
+      "width": 2,
+      "height": 2,
+      "tileSize": 16,
+      "rows": [
+        {
+          "tiles": [
+            -1,
+            -1
+          ],
+          "upperTiles": [
+            2783,
+            2784
+          ]
+        },
+        {
+          "tiles": [
+            -1,
+            -1
+          ],
+          "upperTiles": [
+            2785,
+            2786
+          ]
+        }
+      ],
+      "learnedFrom": "db-authored",
+      "ai": {
+        "description": "동향 쿼터덱 격벽 중앙(2×2) — 동향 갤리온 전용 조립식 모듈 (3/4 관문 미통과 — 오너 면제 owner-bgen-v2-galleon-2layer-2026-12-07).",
+        "placementRules": "오른쪽(동쪽)을 바라보는 곡선 갤리온 갑판의 선미 쿼터덱 격벽·계단·동향 돛을 조립한다.",
+        "tags": [
+          "pi",
+          "building-gen-v2",
+          "layered-2l",
+          "modular-part",
+          "ship",
+          "galleon",
+          "quarterdeck",
+          "bulkhead"
+        ],
+        "role": "building",
+        "repeatability": "fixed",
+        "layerHome": "upper",
+        "themes": [
+          "해적",
+          "열대 섬",
+          "항구",
+          "선상",
+          "갤리온"
+        ],
+        "origin": "ai",
+        "confidence": "high",
+        "snap": "floor",
+        "anchor": {
+          "dx": 0,
+          "dy": 1
+        },
+        "supersededBy": "building-gen-v2"
+      }
+    },
+    {
+      "id": "pi-qd-bulk-window",
+      "kind": "section",
+      "name": "동향 선장실 격벽 발광 창문(2×2)",
+      "width": 2,
+      "height": 2,
+      "tileSize": 16,
+      "rows": [
+        {
+          "tiles": [
+            -1,
+            -1
+          ],
+          "upperTiles": [
+            2787,
+            2788
+          ]
+        },
+        {
+          "tiles": [
+            -1,
+            -1
+          ],
+          "upperTiles": [
+            2789,
+            2790
+          ]
+        }
+      ],
+      "learnedFrom": "db-authored",
+      "ai": {
+        "description": "동향 선장실 격벽 발광 창문(2×2) — 동향 갤리온 전용 조립식 모듈 (3/4 관문 미통과 — 오너 면제 owner-bgen-v2-galleon-2layer-2026-12-07).",
+        "placementRules": "오른쪽(동쪽)을 바라보는 곡선 갤리온 갑판의 선미 쿼터덱 격벽·계단·동향 돛을 조립한다.",
+        "tags": [
+          "pi",
+          "building-gen-v2",
+          "layered-2l",
+          "modular-part",
+          "ship",
+          "galleon",
+          "quarterdeck",
+          "window"
+        ],
+        "role": "building",
+        "repeatability": "fixed",
+        "layerHome": "upper",
+        "themes": [
+          "해적",
+          "열대 섬",
+          "항구",
+          "선상",
+          "갤리온"
+        ],
+        "origin": "ai",
+        "confidence": "high",
+        "snap": "floor",
+        "anchor": {
+          "dx": 0,
+          "dy": 1
+        },
+        "supersededBy": "building-gen-v2"
+      }
+    },
+    {
+      "id": "pi-gal-shroud-n",
+      "kind": "section",
+      "name": "북측 현측 밧줄 슈라우드(2×3)",
+      "width": 2,
+      "height": 3,
+      "tileSize": 16,
+      "rows": [
+        {
+          "tiles": [
+            -1,
+            -1
+          ],
+          "upperTiles": [
+            -1,
+            2860
+          ]
+        },
+        {
+          "tiles": [
+            -1,
+            -1
+          ],
+          "upperTiles": [
+            2861,
+            2862
+          ]
+        },
+        {
+          "tiles": [
+            -1,
+            -1
+          ],
+          "upperTiles": [
+            2863,
+            2864
+          ]
+        }
+      ],
+      "learnedFrom": "db-authored",
+      "ai": {
+        "description": "북측 현측 밧줄 슈라우드(2×3) — 동향 갤리온 전용 조립식 모듈 (3/4 관문 미통과 — 오너 면제 owner-bgen-v2-galleon-2layer-2026-12-07).",
+        "placementRules": "오른쪽(동쪽)을 바라보는 곡선 갤리온 갑판의 선미 쿼터덱 격벽·계단·동향 돛을 조립한다.",
+        "tags": [
+          "pi",
+          "building-gen-v2",
+          "layered-2l",
+          "modular-part",
+          "ship",
+          "galleon",
+          "rigging",
+          "shroud"
+        ],
+        "role": "building",
+        "repeatability": "fixed",
+        "layerHome": "upper",
+        "themes": [
+          "해적",
+          "열대 섬",
+          "항구",
+          "선상",
+          "갤리온"
+        ],
+        "origin": "ai",
+        "confidence": "high",
+        "snap": "floor",
+        "anchor": {
+          "dx": 0,
+          "dy": 2
+        },
+        "supersededBy": "building-gen-v2"
+      }
+    },
+    {
       "id": "pi-cabin-candelabra",
       "kind": "section",
       "name": "해적 선장실 삼지 황동 촛대",
@@ -116707,205 +116906,6 @@
         "anchor": {
           "dx": 0,
           "dy": 5
-        },
-        "supersededBy": "building-gen-v2"
-      }
-    },
-    {
-      "id": "pi-qd-bulk-mA",
-      "kind": "section",
-      "name": "동향 쿼터덱 격벽 중앙(2×2)",
-      "width": 2,
-      "height": 2,
-      "tileSize": 16,
-      "rows": [
-        {
-          "tiles": [
-            -1,
-            -1
-          ],
-          "upperTiles": [
-            2783,
-            2784
-          ]
-        },
-        {
-          "tiles": [
-            -1,
-            -1
-          ],
-          "upperTiles": [
-            2785,
-            2786
-          ]
-        }
-      ],
-      "learnedFrom": "db-authored",
-      "ai": {
-        "description": "동향 쿼터덱 격벽 중앙(2×2) — 동향 갤리온 전용 조립식 모듈 (3/4 관문 미통과 — 오너 면제 owner-bgen-v2-galleon-2layer-2026-12-07).",
-        "placementRules": "오른쪽(동쪽)을 바라보는 곡선 갤리온 갑판의 선미 쿼터덱 격벽·계단·동향 돛을 조립한다.",
-        "tags": [
-          "pi",
-          "building-gen-v2",
-          "layered-2l",
-          "modular-part",
-          "ship",
-          "galleon",
-          "quarterdeck",
-          "bulkhead"
-        ],
-        "role": "building",
-        "repeatability": "fixed",
-        "layerHome": "upper",
-        "themes": [
-          "해적",
-          "열대 섬",
-          "항구",
-          "선상",
-          "갤리온"
-        ],
-        "origin": "ai",
-        "confidence": "high",
-        "snap": "floor",
-        "anchor": {
-          "dx": 0,
-          "dy": 1
-        },
-        "supersededBy": "building-gen-v2"
-      }
-    },
-    {
-      "id": "pi-qd-bulk-window",
-      "kind": "section",
-      "name": "동향 선장실 격벽 발광 창문(2×2)",
-      "width": 2,
-      "height": 2,
-      "tileSize": 16,
-      "rows": [
-        {
-          "tiles": [
-            -1,
-            -1
-          ],
-          "upperTiles": [
-            2787,
-            2788
-          ]
-        },
-        {
-          "tiles": [
-            -1,
-            -1
-          ],
-          "upperTiles": [
-            2789,
-            2790
-          ]
-        }
-      ],
-      "learnedFrom": "db-authored",
-      "ai": {
-        "description": "동향 선장실 격벽 발광 창문(2×2) — 동향 갤리온 전용 조립식 모듈 (3/4 관문 미통과 — 오너 면제 owner-bgen-v2-galleon-2layer-2026-12-07).",
-        "placementRules": "오른쪽(동쪽)을 바라보는 곡선 갤리온 갑판의 선미 쿼터덱 격벽·계단·동향 돛을 조립한다.",
-        "tags": [
-          "pi",
-          "building-gen-v2",
-          "layered-2l",
-          "modular-part",
-          "ship",
-          "galleon",
-          "quarterdeck",
-          "window"
-        ],
-        "role": "building",
-        "repeatability": "fixed",
-        "layerHome": "upper",
-        "themes": [
-          "해적",
-          "열대 섬",
-          "항구",
-          "선상",
-          "갤리온"
-        ],
-        "origin": "ai",
-        "confidence": "high",
-        "snap": "floor",
-        "anchor": {
-          "dx": 0,
-          "dy": 1
-        },
-        "supersededBy": "building-gen-v2"
-      }
-    },
-    {
-      "id": "pi-gal-shroud-n",
-      "kind": "section",
-      "name": "북측 현측 밧줄 슈라우드(2×3)",
-      "width": 2,
-      "height": 3,
-      "tileSize": 16,
-      "rows": [
-        {
-          "tiles": [
-            -1,
-            -1
-          ],
-          "upperTiles": [
-            -1,
-            2860
-          ]
-        },
-        {
-          "tiles": [
-            -1,
-            -1
-          ],
-          "upperTiles": [
-            2861,
-            2862
-          ]
-        },
-        {
-          "tiles": [
-            -1,
-            -1
-          ],
-          "upperTiles": [
-            2863,
-            2864
-          ]
-        }
-      ],
-      "learnedFrom": "db-authored",
-      "ai": {
-        "description": "북측 현측 밧줄 슈라우드(2×3) — 동향 갤리온 전용 조립식 모듈 (3/4 관문 미통과 — 오너 면제 owner-bgen-v2-galleon-2layer-2026-12-07).",
-        "placementRules": "오른쪽(동쪽)을 바라보는 곡선 갤리온 갑판의 선미 쿼터덱 격벽·계단·동향 돛을 조립한다.",
-        "tags": [
-          "pi",
-          "building-gen-v2",
-          "layered-2l",
-          "modular-part",
-          "ship",
-          "galleon",
-          "rigging",
-          "shroud"
-        ],
-        "role": "building",
-        "repeatability": "fixed",
-        "layerHome": "upper",
-        "themes": [
-          "해적",
-          "열대 섬",
-          "항구",
-          "선상",
-          "갤리온"
-        ],
-        "origin": "ai",
-        "confidence": "high",
-        "snap": "floor",
-        "anchor": {
-          "dx": 0,
-          "dy": 2
         },
         "supersededBy": "building-gen-v2"
       }

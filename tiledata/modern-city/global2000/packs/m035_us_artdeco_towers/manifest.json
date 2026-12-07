@@ -4,7 +4,7 @@
   "region": "us",
   "title": "미국 맨해튼 아트데코·마천루 20종",
   "count": 20,
-  "uniqueTilesInPack": 177,
+  "uniqueTilesInPack": 197,
   "buildings": [
     {
       "id": "m035_stepped_artdeco_tower",
@@ -17,12 +17,12 @@
       "style": "us_artdeco",
       "interior": "office",
       "width": 11,
-      "height": 14,
+      "height": 15,
       "tier": "xlarge",
       "doorEvents": [
         {
           "x": 4,
-          "y": 13,
+          "y": 14,
           "w": 3,
           "h": 1
         }
@@ -33,8 +33,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:xlarge",
-        "xlarge",
         "cat:office",
         "pack:m035_us_artdeco_towers",
         "country:us",
@@ -52,7 +50,9 @@
         "art-deco",
         "skyscraper",
         "setback",
-        "manhattan"
+        "manhattan",
+        "tier:xlarge",
+        "xlarge"
       ],
       "stamps": [
         {
@@ -102,6 +102,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 13,
+          "w": 11,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 14,
           "w": 11,
           "left": "us_wall_artdeco_gf_l",
           "mids": [
@@ -444,24 +455,25 @@
           "y": 12
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 1,
           "y": 13
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 8,
           "y": 13
         },
         {
-          "part": "m035_door_artdeco_revolving_3x1",
+          "part": "m035_door_artdeco_revolving_3x2",
           "x": 4,
           "y": 13
         }
       ],
-      "dualCells": 63,
+      "dualCells": 69,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_stepped_artdeco_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_stepped_artdeco_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m035_midtown_glass_hq",
@@ -474,12 +486,12 @@
       "style": "us_midtown",
       "interior": "office",
       "width": 12,
-      "height": 13,
+      "height": 14,
       "tier": "xlarge",
       "doorEvents": [
         {
           "x": 5,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         }
@@ -490,8 +502,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:xlarge",
-        "xlarge",
         "cat:office",
         "pack:m035_us_artdeco_towers",
         "country:us",
@@ -509,7 +519,9 @@
         "midtown",
         "glass-tower",
         "corporate-hq",
-        "park-ave"
+        "park-ave",
+        "tier:xlarge",
+        "xlarge"
       ],
       "stamps": [
         {
@@ -643,6 +655,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 12,
+          "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
           "w": 12,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -991,24 +1014,25 @@
           "y": 11
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 2,
           "y": 12
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 8,
           "y": 12
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 5,
           "y": 12
         }
       ],
-      "dualCells": 89,
+      "dualCells": 95,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_midtown_glass_hq.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_midtown_glass_hq.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m035_wall_street_bank",
@@ -1021,12 +1045,12 @@
       "style": "us_neoclassical",
       "interior": "bank",
       "width": 13,
-      "height": 10,
+      "height": 11,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 9,
+          "y": 10,
           "w": 3,
           "h": 1
         }
@@ -1037,8 +1061,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:civic",
         "pack:m035_us_artdeco_towers",
         "country:us",
@@ -1056,7 +1078,9 @@
         "wall-street",
         "bank",
         "neoclassical",
-        "finance"
+        "finance",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1154,6 +1178,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 13,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 13,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -1342,34 +1377,35 @@
           "y": 8
         },
         {
-          "part": "us_win_arched",
+          "part": "us_win_arched_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "us_win_arched",
+          "part": "us_win_arched_gf2",
           "x": 3,
           "y": 9
         },
         {
-          "part": "us_win_arched",
+          "part": "us_win_arched_gf2",
           "x": 9,
           "y": 9
         },
         {
-          "part": "us_win_arched",
+          "part": "us_win_arched_gf2",
           "x": 11,
           "y": 9
         },
         {
-          "part": "m035_door_neoclassical_portico_3x1",
+          "part": "m035_door_neoclassical_portico_3x2",
           "x": 5,
           "y": 9
         }
       ],
-      "dualCells": 48,
+      "dualCells": 54,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_wall_street_bank.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_wall_street_bank.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m035_chicago_brick_highrise",
@@ -1382,12 +1418,12 @@
       "style": "us_chicago",
       "interior": "office",
       "width": 10,
-      "height": 12,
+      "height": 13,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -1398,8 +1434,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:office",
         "pack:m035_us_artdeco_towers",
         "country:us",
@@ -1417,7 +1451,9 @@
         "chicago",
         "brick-highrise",
         "terracotta",
-        "office"
+        "office",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1539,6 +1575,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 11,
+          "w": 10,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
           "w": 10,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -1732,12 +1779,12 @@
           "y": 10
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 7,
           "y": 11
         },
@@ -1747,14 +1794,15 @@
           "y": 10
         },
         {
-          "part": "us_door_lobby_2x1",
+          "part": "us_door_lobby_2x2",
           "x": 4,
           "y": 11
         }
       ],
-      "dualCells": 60,
+      "dualCells": 66,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_chicago_brick_highrise.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_chicago_brick_highrise.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m035_fifth_ave_flagship",
@@ -1767,24 +1815,24 @@
       "style": "us_artdeco",
       "interior": "shop",
       "width": 15,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 9,
+          "y": 10,
           "w": 3,
           "h": 1
         },
         {
           "x": 12,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -1795,8 +1843,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m035_us_artdeco_towers",
         "country:us",
@@ -1814,7 +1860,9 @@
         "fifth-avenue",
         "department-store",
         "flagship",
-        "retail"
+        "retail",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1913,6 +1961,17 @@
           "x": 0,
           "y": 9,
           "w": 15,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 15,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -1995,6 +2054,17 @@
           "macro": "wall_span",
           "x": 4,
           "y": 9,
+          "w": 7,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 10,
           "w": 7,
           "left": "us_wall_artdeco_gf_l",
           "mids": [
@@ -2183,34 +2253,35 @@
           "y": 8
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 3,
           "y": 9
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 10,
           "y": 9
         },
         {
-          "part": "us_door_lobby_2x1",
+          "part": "us_door_lobby_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "m035_door_artdeco_revolving_3x1",
+          "part": "m035_door_artdeco_revolving_3x2",
           "x": 6,
           "y": 9
         },
         {
-          "part": "us_door_lobby_2x1",
+          "part": "us_door_lobby_2x2",
           "x": 12,
           "y": 9
         }
       ],
-      "dualCells": 61,
+      "dualCells": 71,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_fifth_ave_flagship.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_fifth_ave_flagship.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m035_artdeco_luxury_hotel",
@@ -2223,12 +2294,12 @@
       "style": "us_artdeco",
       "interior": "hotel",
       "width": 13,
-      "height": 13,
+      "height": 14,
       "tier": "xlarge",
       "doorEvents": [
         {
           "x": 5,
-          "y": 12,
+          "y": 13,
           "w": 3,
           "h": 1
         }
@@ -2239,8 +2310,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:xlarge",
-        "xlarge",
         "cat:hotel",
         "pack:m035_us_artdeco_towers",
         "country:us",
@@ -2258,7 +2327,9 @@
         "luxury-hotel",
         "art-deco",
         "manhattan",
-        "hotel"
+        "hotel",
+        "tier:xlarge",
+        "xlarge"
       ],
       "stamps": [
         {
@@ -2320,6 +2391,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 12,
+          "w": 13,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
           "w": 13,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -2664,24 +2746,25 @@
           "y": 11
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 1,
           "y": 12
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 10,
           "y": 12
         },
         {
-          "part": "m035_door_artdeco_revolving_3x1",
+          "part": "m035_door_artdeco_revolving_3x2",
           "x": 5,
           "y": 12
         }
       ],
-      "dualCells": 70,
+      "dualCells": 76,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_artdeco_luxury_hotel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_artdeco_luxury_hotel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m035_media_newspaper_tower",
@@ -2694,12 +2777,12 @@
       "style": "us_artdeco",
       "interior": "office",
       "width": 10,
-      "height": 13,
+      "height": 14,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         }
@@ -2710,8 +2793,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:office",
         "pack:m035_us_artdeco_towers",
         "country:us",
@@ -2729,7 +2810,9 @@
         "media",
         "newspaper",
         "press-tower",
-        "times-square"
+        "times-square",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2791,6 +2874,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 12,
+          "w": 10,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
           "w": 10,
           "left": "us_wall_artdeco_gf_l",
           "mids": [
@@ -3171,24 +3265,25 @@
           "y": 11
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 1,
           "y": 12
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 7,
           "y": 12
         },
         {
-          "part": "us_door_lobby_2x1",
+          "part": "us_door_lobby_2x2",
           "x": 4,
           "y": 12
         }
       ],
-      "dualCells": 50,
+      "dualCells": 56,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_media_newspaper_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_media_newspaper_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m035_twin_setback_corporate",
@@ -3201,24 +3296,24 @@
       "style": "us_artdeco",
       "interior": "office",
       "width": 13,
-      "height": 13,
+      "height": 14,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 12,
+          "y": 13,
           "w": 3,
           "h": 1
         },
         {
           "x": 10,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         }
@@ -3229,8 +3324,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:office",
         "pack:m035_us_artdeco_towers",
         "country:us",
@@ -3248,7 +3341,9 @@
         "twin-tower",
         "corporate",
         "setback",
-        "office"
+        "office",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3310,6 +3405,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 12,
+          "w": 13,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
           "w": 13,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -3705,34 +3811,35 @@
           "y": 10
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 3,
           "y": 12
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 8,
           "y": 12
         },
         {
-          "part": "us_door_lobby_2x1",
+          "part": "us_door_lobby_2x2",
           "x": 1,
           "y": 12
         },
         {
-          "part": "m035_door_artdeco_revolving_3x1",
+          "part": "m035_door_artdeco_revolving_3x2",
           "x": 5,
           "y": 12
         },
         {
-          "part": "us_door_lobby_2x1",
+          "part": "us_door_lobby_2x2",
           "x": 10,
           "y": 12
         }
       ],
-      "dualCells": 64,
+      "dualCells": 74,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_twin_setback_corporate.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_twin_setback_corporate.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m035_helipad_financial_hq",
@@ -3745,24 +3852,24 @@
       "style": "us_midtown",
       "interior": "bank",
       "width": 13,
-      "height": 13,
+      "height": 14,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 12,
+          "y": 13,
           "w": 3,
           "h": 1
         },
         {
           "x": 10,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         }
@@ -3773,8 +3880,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:office",
         "pack:m035_us_artdeco_towers",
         "country:us",
@@ -3792,7 +3897,9 @@
         "helipad",
         "financial-hq",
         "skyscraper",
-        "wall-street"
+        "wall-street",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3914,6 +4021,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 12,
+          "w": 13,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
           "w": 13,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -4237,34 +4355,35 @@
           "y": 11
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 3,
           "y": 12
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 8,
           "y": 12
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 12
         },
         {
-          "part": "m035_door_artdeco_revolving_3x1",
+          "part": "m035_door_artdeco_revolving_3x2",
           "x": 5,
           "y": 12
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 10,
           "y": 12
         }
       ],
-      "dualCells": 92,
+      "dualCells": 102,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_helipad_financial_hq.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_helipad_financial_hq.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m035_broadway_theater_tower",
@@ -4277,12 +4396,12 @@
       "style": "us_broadway",
       "interior": "shop",
       "width": 11,
-      "height": 12,
+      "height": 13,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 11,
+          "y": 12,
           "w": 3,
           "h": 1
         }
@@ -4293,8 +4412,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:entertainment",
         "pack:m035_us_artdeco_towers",
         "country:us",
@@ -4312,7 +4429,9 @@
         "broadway",
         "theater",
         "marquee",
-        "manhattan"
+        "manhattan",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4362,6 +4481,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 11,
+          "w": 11,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
           "w": 11,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
@@ -4618,24 +4748,25 @@
           "y": 10
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 8,
           "y": 11
         },
         {
-          "part": "m035_door_artdeco_revolving_3x1",
+          "part": "m035_door_artdeco_revolving_3x2",
           "x": 4,
           "y": 11
         }
       ],
-      "dualCells": 48,
+      "dualCells": 54,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_broadway_theater_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_broadway_theater_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m035_tech_hub_glass_tower",
@@ -4648,12 +4779,12 @@
       "style": "us_modern",
       "interior": "office",
       "width": 11,
-      "height": 12,
+      "height": 13,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -4664,8 +4795,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:office",
         "pack:m035_us_artdeco_towers",
         "country:us",
@@ -4683,7 +4812,9 @@
         "tech-hub",
         "glass-tower",
         "modern",
-        "silicon-alley"
+        "silicon-alley",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4757,6 +4888,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 11,
+          "w": 11,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
           "w": 11,
           "left": "us_wall_glass_gf_l",
           "mids": [
@@ -5052,29 +5194,25 @@
           "y": 10
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 8,
           "y": 11
         },
         {
-          "part": "gl_awning_teal_2x1",
-          "x": 4,
-          "y": 10
-        },
-        {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 4,
           "y": 11
         }
       ],
-      "dualCells": 59,
+      "dualCells": 65,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_tech_hub_glass_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_tech_hub_glass_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m035_miesian_black_steel_tower",
@@ -5087,12 +5225,12 @@
       "style": "us_miesian",
       "interior": "office",
       "width": 10,
-      "height": 14,
-      "tier": "large",
+      "height": 15,
+      "tier": "xlarge",
       "doorEvents": [
         {
           "x": 4,
-          "y": 13,
+          "y": 14,
           "w": 2,
           "h": 1
         }
@@ -5103,8 +5241,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:office",
         "pack:m035_us_artdeco_towers",
         "country:us",
@@ -5122,7 +5258,9 @@
         "miesian",
         "black-steel",
         "seagram",
-        "skyscraper"
+        "skyscraper",
+        "tier:xlarge",
+        "xlarge"
       ],
       "stamps": [
         {
@@ -5268,6 +5406,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 13,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 14,
           "w": 10,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -5556,24 +5705,25 @@
           "y": 11
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 1,
           "y": 13
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 7,
           "y": 13
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 4,
           "y": 13
         }
       ],
-      "dualCells": 77,
+      "dualCells": 83,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_miesian_black_steel_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_miesian_black_steel_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m035_historic_exchange",
@@ -5586,24 +5736,24 @@
       "style": "us_neoclassical",
       "interior": "bank",
       "width": 15,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 10,
+          "y": 11,
           "w": 3,
           "h": 1
         },
         {
           "x": 12,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -5614,8 +5764,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m035_us_artdeco_towers",
         "country:us",
@@ -5633,7 +5781,9 @@
         "exchange",
         "stock-exchange",
         "wall-street",
-        "historic"
+        "historic",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5695,6 +5845,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 15,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 15,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -5915,34 +6076,35 @@
           "y": 9
         },
         {
-          "part": "us_win_arched",
+          "part": "us_win_arched_gf2",
           "x": 4,
           "y": 10
         },
         {
-          "part": "us_win_arched",
+          "part": "us_win_arched_gf2",
           "x": 10,
           "y": 10
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "m035_door_neoclassical_portico_3x1",
+          "part": "m035_door_neoclassical_portico_3x2",
           "x": 6,
           "y": 10
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 12,
           "y": 10
         }
       ],
-      "dualCells": 45,
+      "dualCells": 53,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_historic_exchange.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_historic_exchange.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m035_penthouse_condo_tower",
@@ -5955,12 +6117,12 @@
       "style": "us_artdeco",
       "interior": "apartment",
       "width": 8,
-      "height": 14,
+      "height": 15,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 13,
+          "y": 14,
           "w": 2,
           "h": 1
         }
@@ -5971,8 +6133,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m035_us_artdeco_towers",
         "country:us",
@@ -5990,7 +6150,9 @@
         "penthouse",
         "condominium",
         "luxury-apt",
-        "manhattan"
+        "manhattan",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -6088,6 +6250,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 13,
+          "w": 8,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 14,
           "w": 8,
           "left": "us_wall_artdeco_gf_l",
           "mids": [
@@ -6343,24 +6516,25 @@
           "y": 12
         },
         {
-          "part": "us_win_sash_lit",
+          "part": "us_win_sash_lit_gf2",
           "x": 1,
           "y": 13
         },
         {
-          "part": "us_win_sash_lit",
+          "part": "us_win_sash_lit_gf2",
           "x": 6,
           "y": 13
         },
         {
-          "part": "us_door_lobby_2x1",
+          "part": "us_door_lobby_2x2",
           "x": 3,
           "y": 13
         }
       ],
-      "dualCells": 56,
+      "dualCells": 60,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_penthouse_condo_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_penthouse_condo_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m035_corner_stone_insurance",
@@ -6373,12 +6547,12 @@
       "style": "us_chicago",
       "interior": "office",
       "width": 9,
-      "height": 11,
+      "height": 12,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 10,
+          "y": 11,
           "w": 3,
           "h": 1
         }
@@ -6389,8 +6563,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:office",
         "pack:m035_us_artdeco_towers",
         "country:us",
@@ -6408,7 +6580,9 @@
         "insurance",
         "stone-building",
         "corner-office",
-        "classic"
+        "classic",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -6518,6 +6692,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 9,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -6711,24 +6896,25 @@
           "y": 9
         },
         {
-          "part": "us_win_arched",
+          "part": "us_win_arched_gf2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "us_win_arched",
+          "part": "us_win_arched_gf2",
           "x": 7,
           "y": 10
         },
         {
-          "part": "m035_door_neoclassical_portico_3x1",
+          "part": "m035_door_neoclassical_portico_3x2",
           "x": 3,
           "y": 10
         }
       ],
-      "dualCells": 44,
+      "dualCells": 48,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_corner_stone_insurance.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_corner_stone_insurance.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m035_boutique_law_tower",
@@ -6741,12 +6927,12 @@
       "style": "us_artdeco",
       "interior": "office",
       "width": 7,
-      "height": 11,
+      "height": 12,
       "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 10,
+          "y": 11,
           "w": 3,
           "h": 1
         }
@@ -6757,8 +6943,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:office",
         "pack:m035_us_artdeco_towers",
         "country:us",
@@ -6776,7 +6960,9 @@
         "law-firm",
         "boutique-tower",
         "limestone",
-        "midtown"
+        "midtown",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -6898,6 +7084,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 7,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 7,
           "left": "us_wall_artdeco_gf_l",
           "mids": [
@@ -7041,24 +7238,25 @@
           "y": 9
         },
         {
-          "part": "us_win_sash_lit",
+          "part": "us_win_sash_lit_gf2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "us_win_sash_lit",
+          "part": "us_win_sash_lit_gf2",
           "x": 5,
           "y": 10
         },
         {
-          "part": "m035_door_artdeco_revolving_3x1",
+          "part": "m035_door_artdeco_revolving_3x2",
           "x": 2,
           "y": 10
         }
       ],
-      "dualCells": 37,
+      "dualCells": 41,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_boutique_law_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_boutique_law_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m035_publishing_house_midrise",
@@ -7071,12 +7269,12 @@
       "style": "us_brownstone",
       "interior": "office",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -7087,8 +7285,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:office",
         "pack:m035_us_artdeco_towers",
         "country:us",
@@ -7106,7 +7302,9 @@
         "publishing-house",
         "midrise",
         "brownstone",
-        "literary"
+        "literary",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -7192,6 +7390,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 10,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 10,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -7310,24 +7519,25 @@
           "y": 6
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 7,
           "y": 7
         },
         {
-          "part": "us_door_stoop_2x1",
+          "part": "us_door_stoop_2x2",
           "x": 4,
           "y": 7
         }
       ],
-      "dualCells": 40,
+      "dualCells": 46,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_publishing_house_midrise.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_publishing_house_midrise.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m035_financial_plaza_atrium",
@@ -7340,24 +7550,24 @@
       "style": "us_midtown",
       "interior": "office",
       "width": 14,
-      "height": 12,
+      "height": 13,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 11,
+          "y": 12,
           "w": 3,
           "h": 1
         },
         {
           "x": 11,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -7368,8 +7578,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m035_us_artdeco_towers",
         "country:us",
@@ -7387,7 +7595,9 @@
         "financial-plaza",
         "atrium",
         "winter-garden",
-        "tower"
+        "tower",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -7450,6 +7660,17 @@
           "x": 0,
           "y": 11,
           "w": 14,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 14,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -7496,6 +7717,17 @@
           "macro": "wall_span",
           "x": 4,
           "y": 11,
+          "w": 6,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 12,
           "w": 6,
           "left": "us_wall_glass_gf_l",
           "mids": [
@@ -7798,34 +8030,35 @@
           "y": 10
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 3,
           "y": 11
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 9,
           "y": 11
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "m035_door_artdeco_revolving_3x1",
+          "part": "m035_door_artdeco_revolving_3x2",
           "x": 5,
           "y": 11
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 11,
           "y": 11
         }
       ],
-      "dualCells": 64,
+      "dualCells": 74,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_financial_plaza_atrium.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_financial_plaza_atrium.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m035_broadcast_spire_highrise",
@@ -7838,12 +8071,12 @@
       "style": "us_artdeco",
       "interior": "office",
       "width": 9,
-      "height": 14,
+      "height": 15,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 13,
+          "y": 14,
           "w": 3,
           "h": 1
         }
@@ -7854,8 +8087,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:office",
         "pack:m035_us_artdeco_towers",
         "country:us",
@@ -7873,7 +8104,9 @@
         "broadcast-spire",
         "highrise",
         "telecom",
-        "skyscraper"
+        "skyscraper",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -7935,6 +8168,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 13,
+          "w": 9,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 14,
           "w": 9,
           "left": "us_wall_artdeco_gf_l",
           "mids": [
@@ -8226,24 +8470,25 @@
           "y": 12
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 1,
           "y": 13
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 6,
           "y": 13
         },
         {
-          "part": "m035_door_artdeco_revolving_3x1",
+          "part": "m035_door_artdeco_revolving_3x2",
           "x": 3,
           "y": 13
         }
       ],
-      "dualCells": 51,
+      "dualCells": 57,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_broadcast_spire_highrise.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_broadcast_spire_highrise.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m035_manhattan_landmark_tower",
@@ -8256,24 +8501,24 @@
       "style": "us_artdeco",
       "interior": "office",
       "width": 15,
-      "height": 14,
-      "tier": "medium",
+      "height": 15,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 1,
-          "y": 13,
+          "y": 14,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 13,
+          "y": 14,
           "w": 3,
           "h": 1
         },
         {
           "x": 12,
-          "y": 13,
+          "y": 14,
           "w": 2,
           "h": 1
         }
@@ -8284,8 +8529,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:landmark",
         "pack:m035_us_artdeco_towers",
         "country:us",
@@ -8304,7 +8547,9 @@
         "landmark",
         "manhattan",
         "art-deco",
-        "supertall"
+        "supertall",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -8354,6 +8599,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 13,
+          "w": 15,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 14,
           "w": 15,
           "left": "us_wall_artdeco_gf_l",
           "mids": [
@@ -8686,34 +8942,35 @@
           "y": 12
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 3,
           "y": 13
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 10,
           "y": 13
         },
         {
-          "part": "us_door_lobby_2x1",
+          "part": "us_door_lobby_2x2",
           "x": 1,
           "y": 13
         },
         {
-          "part": "m035_door_artdeco_revolving_3x1",
+          "part": "m035_door_artdeco_revolving_3x2",
           "x": 6,
           "y": 13
         },
         {
-          "part": "us_door_lobby_2x1",
+          "part": "us_door_lobby_2x2",
           "x": 12,
           "y": 13
         }
       ],
-      "dualCells": 77,
+      "dualCells": 87,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_manhattan_landmark_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_manhattan_landmark_tower.png",
+      "tallGroundFloor": true
     }
   ]
 }

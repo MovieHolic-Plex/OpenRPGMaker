@@ -4,7 +4,7 @@
   "region": "kp",
   "title": "북한 국영백화점·기와식당·상점 20종",
   "count": 20,
-  "uniqueTilesInPack": 135,
+  "uniqueTilesInPack": 158,
   "buildings": [
     {
       "id": "m064_okryugwan_noodle_pavilion",
@@ -17,24 +17,24 @@
       "style": "kp-giwa-pavilion",
       "interior": "noodle_hall",
       "width": 14,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -45,8 +45,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:restaurant",
         "pack:m064_kp_state_shops",
         "country:kp",
@@ -65,7 +63,9 @@
         "noodle-pavilion",
         "green-giwa",
         "riverside",
-        "restaurant"
+        "restaurant",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -179,6 +179,17 @@
           "x": 3,
           "y": 9,
           "w": 8,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 10,
+          "w": 8,
           "left": "kp_wall_cream_gf_l",
           "mids": [
             "kp_wall_cream_gf_m"
@@ -272,6 +283,17 @@
           "x": 0,
           "y": 9,
           "w": 3,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 3,
           "left": "kp_wall_cream_gf_l",
           "mids": [
             "kp_wall_cream_gf_m"
@@ -364,6 +386,17 @@
           "macro": "wall_span",
           "x": 11,
           "y": 9,
+          "w": 3,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 10,
           "w": 3,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -427,34 +460,35 @@
           "y": 8
         },
         {
-          "part": "m064_door_giwa_portal_2x1",
+          "part": "m064_door_giwa_portal_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "m064_door_giwa_portal_2x1",
+          "part": "m064_door_giwa_portal_2x2",
           "x": 6,
           "y": 9
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 9,
           "y": 9
         },
         {
-          "part": "m064_door_giwa_portal_2x1",
+          "part": "m064_door_giwa_portal_2x2",
           "x": 11,
           "y": 9
         }
       ],
-      "dualCells": 22,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_okryugwan_noodle_pavilion.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_okryugwan_noodle_pavilion.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m064_pyongyang_no1_dept_store",
@@ -467,24 +501,24 @@
       "style": "kp-monumental-dept",
       "interior": "department_store",
       "width": 14,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -495,8 +529,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m064_kp_state_shops",
         "country:kp",
@@ -512,7 +544,9 @@
         "시계탑",
         "department-store",
         "state-store",
-        "commercial"
+        "commercial",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -611,6 +645,17 @@
           "x": 4,
           "y": 9,
           "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 10,
+          "w": 6,
           "left": "kp_wall_cream_gf_l",
           "mids": [
             "kp_wall_cream_gf_m"
@@ -701,6 +746,17 @@
           "x": 0,
           "y": 9,
           "w": 4,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 4,
           "left": "kp_wall_mint_gf_l",
           "mids": [
             "kp_wall_mint_gf_m"
@@ -790,6 +846,17 @@
           "macro": "wall_span",
           "x": 10,
           "y": 9,
+          "w": 4,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 10,
           "w": 4,
           "left": "kp_wall_mint_gf_l",
           "mids": [
@@ -883,34 +950,35 @@
           "y": 8
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 6,
           "y": 9
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 9,
           "y": 9
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 11,
           "y": 9
         }
       ],
-      "dualCells": 36,
+      "dualCells": 44,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_pyongyang_no1_dept_store.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_pyongyang_no1_dept_store.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m064_neighborhood_state_grocery",
@@ -923,12 +991,12 @@
       "style": "kp-neighborhood-shop",
       "interior": "grocery",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -939,8 +1007,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m064_kp_state_shops",
         "country:kp",
@@ -956,7 +1022,9 @@
         "grocery",
         "state-shop",
         "neighborhood",
-        "mint"
+        "mint",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1019,6 +1087,17 @@
           "x": 0,
           "y": 5,
           "w": 7,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
           "left": "kp_wall_mint_gf_l",
           "mids": [
             "kp_wall_mint_gf_m"
@@ -1056,19 +1135,20 @@
           "y": 4
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "m064_win_dept_display_2x1",
+          "part": "m064_win_dept_display_2x1_gf2",
           "x": 4,
           "y": 5
         }
       ],
-      "dualCells": 13,
+      "dualCells": 17,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_neighborhood_state_grocery.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_neighborhood_state_grocery.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m064_provincial_general_store",
@@ -1081,12 +1161,12 @@
       "style": "kp-provincial-shop",
       "interior": "general_store",
       "width": 9,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1097,8 +1177,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m064_kp_state_shops",
         "country:kp",
@@ -1113,7 +1191,9 @@
         "슬레이트",
         "general-store",
         "provincial",
-        "shop"
+        "shop",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1191,6 +1271,17 @@
           "x": 0,
           "y": 6,
           "w": 9,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
           "left": "kp_wall_rural_gf_l",
           "mids": [
             "kp_wall_rural_gf_m"
@@ -1233,24 +1324,25 @@
           "y": 5
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 16,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_provincial_general_store.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_provincial_general_store.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m064_soft_drink_icecream_pavilion",
@@ -1263,12 +1355,12 @@
       "style": "kp-pastel-pavilion",
       "interior": "ice_cream_shop",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -1279,8 +1371,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cafe",
         "pack:m064_kp_state_shops",
         "country:kp",
@@ -1298,7 +1388,9 @@
         "soft-drink",
         "ice-cream",
         "pavilion",
-        "cafe"
+        "cafe",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1364,6 +1456,17 @@
           "x": 0,
           "y": 5,
           "w": 7,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
           "left": "kp_wall_coral_gf_l",
           "mids": [
             "kp_wall_coral_gf_m"
@@ -1396,19 +1499,20 @@
           "y": 4
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "m064_win_dept_display_2x1",
+          "part": "m064_win_dept_display_2x1_gf2",
           "x": 4,
           "y": 5
         }
       ],
-      "dualCells": 12,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_soft_drink_icecream_pavilion.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_soft_drink_icecream_pavilion.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m064_retro_barbershop_bathhouse",
@@ -1421,18 +1525,18 @@
       "style": "kp-pastel-service",
       "interior": "bathhouse",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -1443,8 +1547,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:service",
         "pack:m064_kp_state_shops",
         "country:kp",
@@ -1462,7 +1564,9 @@
         "barbershop",
         "bathhouse",
         "retro",
-        "service"
+        "service",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1548,6 +1652,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 4,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 4,
           "left": "kp_wall_panel_gf_l",
           "mids": [
@@ -1627,6 +1742,17 @@
           "x": 4,
           "y": 7,
           "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 6,
           "left": "kp_wall_mint_gf_l",
           "mids": [
             "kp_wall_mint_gf_m"
@@ -1689,29 +1815,30 @@
           "y": 6
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 6,
           "y": 7
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 8,
           "y": 7
         }
       ],
-      "dualCells": 21,
+      "dualCells": 27,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_retro_barbershop_bathhouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_retro_barbershop_bathhouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m064_foreign_language_bookshop",
@@ -1724,12 +1851,12 @@
       "style": "kp-civic-retail",
       "interior": "bookstore",
       "width": 8,
-      "height": 8,
-      "tier": "medium",
+      "height": 9,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -1740,8 +1867,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m064_kp_state_shops",
         "country:kp",
@@ -1757,7 +1882,9 @@
         "국영서점",
         "bookshop",
         "bookstore",
-        "library-shop"
+        "library-shop",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1844,6 +1971,17 @@
           "x": 0,
           "y": 7,
           "w": 8,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
           "left": "kp_wall_cream_gf_l",
           "mids": [
             "kp_wall_cream_gf_m"
@@ -1891,24 +2029,25 @@
           "y": 5
         },
         {
-          "part": "m064_win_dept_display_2x1",
+          "part": "m064_win_dept_display_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "m064_win_dept_display_2x1",
+          "part": "m064_win_dept_display_2x1_gf2",
           "x": 5,
           "y": 7
         }
       ],
-      "dualCells": 16,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_foreign_language_bookshop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_foreign_language_bookshop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m064_bakery_confectionery_hall",
@@ -1921,12 +2060,12 @@
       "style": "kp-pastel-bakery",
       "interior": "bakery",
       "width": 9,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1937,8 +2076,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cafe",
         "pack:m064_kp_state_shops",
         "country:kp",
@@ -1955,7 +2092,9 @@
         "bakery",
         "confectionery",
         "pastry",
-        "cafe"
+        "cafe",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2033,6 +2172,17 @@
           "x": 0,
           "y": 6,
           "w": 9,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
           "left": "kp_wall_cream_gf_l",
           "mids": [
             "kp_wall_cream_gf_m"
@@ -2075,24 +2225,25 @@
           "y": 5
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "m064_win_dept_display_2x1",
+          "part": "m064_win_dept_display_2x1_gf2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 17,
+      "dualCells": 23,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_bakery_confectionery_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_bakery_confectionery_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m064_tailoring_sewing_house",
@@ -2105,12 +2256,12 @@
       "style": "kp-neighborhood-shop",
       "interior": "tailor_shop",
       "width": 6,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2121,8 +2272,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:service",
         "pack:m064_kp_state_shops",
         "country:kp",
@@ -2139,7 +2288,9 @@
         "tailor",
         "sewing",
         "atelier",
-        "service"
+        "service",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2214,6 +2365,17 @@
           "x": 0,
           "y": 6,
           "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
           "left": "kp_wall_mint_gf_l",
           "mids": [
             "kp_wall_mint_gf_m"
@@ -2246,19 +2408,20 @@
           "y": 5
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "m064_win_dept_display_2x1",
+          "part": "m064_win_dept_display_2x1_gf2",
           "x": 3,
           "y": 6
         }
       ],
-      "dualCells": 11,
+      "dualCells": 15,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_tailoring_sewing_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_tailoring_sewing_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m064_watch_radio_repair_shop",
@@ -2271,12 +2434,12 @@
       "style": "kp-retro-workshop",
       "interior": "repair_shop",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -2287,8 +2450,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:service",
         "pack:m064_kp_state_shops",
         "country:kp",
@@ -2304,7 +2465,9 @@
         "수공업",
         "watch-repair",
         "radio-repair",
-        "workshop"
+        "workshop",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2367,6 +2530,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "kp_wall_cream_gf_l",
           "mids": [
             "kp_wall_cream_gf_m"
@@ -2404,19 +2578,20 @@
           "y": 4
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 3,
           "y": 5
         }
       ],
-      "dualCells": 11,
+      "dualCells": 15,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_watch_radio_repair_shop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_watch_radio_repair_shop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m064_photo_portrait_studio",
@@ -2429,12 +2604,12 @@
       "style": "kp-pastel-service",
       "interior": "photo_studio",
       "width": 7,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2445,8 +2620,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:service",
         "pack:m064_kp_state_shops",
         "country:kp",
@@ -2462,7 +2635,9 @@
         "천창",
         "photo-studio",
         "atelier",
-        "service"
+        "service",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2536,6 +2711,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 7,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 7,
           "left": "kp_wall_coral_gf_l",
           "mids": [
@@ -2574,19 +2760,20 @@
           "y": 5
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "m064_win_dept_display_2x1",
+          "part": "m064_win_dept_display_2x1_gf2",
           "x": 4,
           "y": 6
         }
       ],
-      "dualCells": 13,
+      "dualCells": 17,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_photo_portrait_studio.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_photo_portrait_studio.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m064_tea_coffee_lounge",
@@ -2599,12 +2786,12 @@
       "style": "kp-giwa-lounge",
       "interior": "teahouse",
       "width": 10,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2615,8 +2802,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cafe",
         "pack:m064_kp_state_shops",
         "country:kp",
@@ -2634,7 +2819,9 @@
         "teahouse",
         "coffee-lounge",
         "cafe",
-        "giwa"
+        "giwa",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2708,6 +2895,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 6,
+          "w": 4,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
           "w": 4,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -2777,6 +2975,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 3,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 3,
           "left": "kp_wall_mint_gf_l",
           "mids": [
@@ -2846,6 +3055,17 @@
           "macro": "wall_span",
           "x": 7,
           "y": 6,
+          "w": 3,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
           "w": 3,
           "left": "kp_wall_mint_gf_l",
           "mids": [
@@ -2894,24 +3114,25 @@
           "y": 5
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "m064_door_giwa_portal_2x1",
+          "part": "m064_door_giwa_portal_2x2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 7,
           "y": 6
         }
       ],
-      "dualCells": 20,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_tea_coffee_lounge.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_tea_coffee_lounge.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m064_seafood_riverfish_restaurant",
@@ -2924,18 +3145,18 @@
       "style": "kp-giwa-pavilion",
       "interior": "seafood_restaurant",
       "width": 11,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -2946,8 +3167,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:restaurant",
         "pack:m064_kp_state_shops",
         "country:kp",
@@ -2964,7 +3183,9 @@
         "seafood",
         "river-fish",
         "restaurant",
-        "giwa"
+        "giwa",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3054,6 +3275,17 @@
           "x": 0,
           "y": 7,
           "w": 11,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 11,
           "left": "kp_wall_cream_gf_l",
           "mids": [
             "kp_wall_cream_gf_m"
@@ -3101,24 +3333,25 @@
           "y": 6
         },
         {
-          "part": "m064_door_giwa_portal_2x1",
+          "part": "m064_door_giwa_portal_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "m064_win_dept_display_2x1",
+          "part": "m064_win_dept_display_2x1_gf2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "m064_door_giwa_portal_2x1",
+          "part": "m064_door_giwa_portal_2x2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 17,
+      "dualCells": 23,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_seafood_riverfish_restaurant.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_seafood_riverfish_restaurant.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m064_traditional_eave_banquet_hall",
@@ -3131,12 +3364,12 @@
       "style": "kp-giwa-pavilion",
       "interior": "banquet_hall",
       "width": 13,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -3147,8 +3380,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:restaurant",
         "pack:m064_kp_state_shops",
         "country:kp",
@@ -3165,7 +3396,9 @@
         "banquet-hall",
         "traditional-eave",
         "giwa",
-        "restaurant"
+        "restaurant",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3264,6 +3497,17 @@
           "x": 3,
           "y": 8,
           "w": 7,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 9,
+          "w": 7,
           "left": "kp_wall_cream_gf_l",
           "mids": [
             "kp_wall_cream_gf_m"
@@ -3345,6 +3589,17 @@
           "x": 0,
           "y": 8,
           "w": 3,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 3,
           "left": "kp_wall_cream_gf_l",
           "mids": [
             "kp_wall_cream_gf_m"
@@ -3425,6 +3680,17 @@
           "macro": "wall_span",
           "x": 10,
           "y": 8,
+          "w": 3,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 9,
           "w": 3,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -3483,34 +3749,35 @@
           "y": 7
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "m064_door_giwa_portal_2x1",
+          "part": "m064_door_giwa_portal_2x2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 8,
           "y": 8
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 10,
           "y": 8
         }
       ],
-      "dualCells": 23,
+      "dualCells": 31,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_traditional_eave_banquet_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_traditional_eave_banquet_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m064_corner_convenience_center",
@@ -3523,18 +3790,18 @@
       "style": "kp-neighborhood-shop",
       "interior": "convenience_store",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         }
@@ -3545,8 +3812,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m064_kp_state_shops",
         "country:kp",
@@ -3561,7 +3826,9 @@
         "생활편의",
         "corner-shop",
         "convenience",
-        "service-center"
+        "service-center",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -3624,6 +3891,17 @@
           "x": 0,
           "y": 5,
           "w": 5,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
           "left": "kp_wall_mint_gf_l",
           "mids": [
             "kp_wall_mint_gf_m"
@@ -3666,6 +3944,17 @@
           "x": 5,
           "y": 5,
           "w": 3,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 3,
           "left": "kp_wall_coral_gf_l",
           "mids": [
             "kp_wall_coral_gf_m"
@@ -3698,24 +3987,25 @@
           "y": 4
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 3,
           "y": 5
         },
         {
-          "part": "kp_door_rural_1x1",
+          "part": "kp_door_rural_1x2",
           "x": 6,
           "y": 5
         }
       ],
-      "dualCells": 12,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_corner_convenience_center.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_corner_convenience_center.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m064_textile_fabric_emporium",
@@ -3728,12 +4018,12 @@
       "style": "kp-monumental-dept",
       "interior": "department_store",
       "width": 10,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -3744,8 +4034,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m064_kp_state_shops",
         "country:kp",
@@ -3762,7 +4050,9 @@
         "textile",
         "fabric",
         "emporium",
-        "department-store"
+        "department-store",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3849,6 +4139,17 @@
           "x": 0,
           "y": 8,
           "w": 10,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 10,
           "left": "kp_wall_cream_gf_l",
           "mids": [
             "kp_wall_cream_gf_m"
@@ -3916,24 +4217,25 @@
           "y": 7
         },
         {
-          "part": "m064_win_dept_display_2x1",
+          "part": "m064_win_dept_display_2x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "m064_win_dept_display_2x1",
+          "part": "m064_win_dept_display_2x1_gf2",
           "x": 7,
           "y": 8
         }
       ],
-      "dualCells": 26,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_textile_fabric_emporium.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_textile_fabric_emporium.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m064_bicycle_hardware_store",
@@ -3946,18 +4248,18 @@
       "style": "kp-provincial-shop",
       "interior": "hardware_store",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -3968,8 +4270,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m064_kp_state_shops",
         "country:kp",
@@ -3986,7 +4286,9 @@
         "bicycle",
         "hardware",
         "store",
-        "workshop"
+        "workshop",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -4052,6 +4354,17 @@
           "x": 0,
           "y": 5,
           "w": 8,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
           "left": "kp_wall_panel_gf_l",
           "mids": [
             "kp_wall_panel_gf_m"
@@ -4079,24 +4392,25 @@
           "y": 4
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 3,
           "y": 5
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 5,
           "y": 5
         }
       ],
-      "dualCells": 11,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_bicycle_hardware_store.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_bicycle_hardware_store.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m064_pharmacy_herbal_shop",
@@ -4109,12 +4423,12 @@
       "style": "kp-neighborhood-shop",
       "interior": "pharmacy",
       "width": 5,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         }
@@ -4125,8 +4439,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:medical",
         "pack:m064_kp_state_shops",
         "country:kp",
@@ -4143,7 +4455,9 @@
         "pharmacy",
         "herbal",
         "medical",
-        "shop"
+        "shop",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -4209,6 +4523,17 @@
           "x": 0,
           "y": 5,
           "w": 5,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
           "left": "kp_wall_rural_gf_l",
           "mids": [
             "kp_wall_rural_gf_m"
@@ -4231,19 +4556,20 @@
           "y": 4
         },
         {
-          "part": "kp_door_rural_1x1",
+          "part": "kp_door_rural_1x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 2,
           "y": 5
         }
       ],
-      "dualCells": 7,
+      "dualCells": 10,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_pharmacy_herbal_shop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_pharmacy_herbal_shop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m064_covered_municipal_market",
@@ -4256,24 +4582,24 @@
       "style": "kp-market-hall",
       "interior": "market_hall",
       "width": 13,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -4284,8 +4610,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m064_kp_state_shops",
         "country:kp",
@@ -4302,7 +4626,9 @@
         "market-hall",
         "municipal-market",
         "covered-market",
-        "bazaar"
+        "bazaar",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -4377,6 +4703,17 @@
           "x": 3,
           "y": 6,
           "w": 7,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 7,
           "left": "kp_wall_panel_gf_l",
           "mids": [
             "kp_wall_panel_gf_m"
@@ -4446,6 +4783,17 @@
           "x": 0,
           "y": 6,
           "w": 3,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
           "left": "kp_wall_rural_gf_l",
           "mids": [
             "kp_wall_rural_gf_m"
@@ -4514,6 +4862,17 @@
           "macro": "wall_span",
           "x": 10,
           "y": 6,
+          "w": 3,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 7,
           "w": 3,
           "left": "kp_wall_rural_gf_l",
           "mids": [
@@ -4582,34 +4941,35 @@
           "y": 5
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 5,
           "y": 6
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 8,
           "y": 6
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 10,
           "y": 6
         }
       ],
-      "dualCells": 27,
+      "dualCells": 36,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_covered_municipal_market.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_covered_municipal_market.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m064_grand_avenue_commercial_complex",
@@ -4622,24 +4982,24 @@
       "style": "kp-monumental-dept",
       "interior": "shopping_mall",
       "width": 14,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -4650,8 +5010,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m064_kp_state_shops",
         "country:kp",
@@ -4667,7 +5025,9 @@
         "쇼핑센터",
         "commercial-complex",
         "grand-avenue",
-        "pastel"
+        "pastel",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4777,6 +5137,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 4,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 4,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -4891,6 +5262,17 @@
           "macro": "wall_span",
           "x": 10,
           "y": 9,
+          "w": 4,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 10,
           "w": 4,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -4994,6 +5376,17 @@
           "x": 4,
           "y": 9,
           "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 10,
+          "w": 6,
           "left": "kp_wall_cream_gf_l",
           "mids": [
             "kp_wall_cream_gf_m"
@@ -5101,34 +5494,35 @@
           "y": 8
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 6,
           "y": 9
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 9,
           "y": 9
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 11,
           "y": 9
         }
       ],
-      "dualCells": 42,
+      "dualCells": 50,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_grand_avenue_commercial_complex.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m064_kp_state_shops/assembled/m064_grand_avenue_commercial_complex.png",
+      "tallGroundFloor": true
     }
   ]
 }

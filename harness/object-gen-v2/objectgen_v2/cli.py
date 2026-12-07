@@ -18,6 +18,14 @@ from .terrain import (
     verify_shared_seam_64,
     verify_vqa_receipts,
 )
+from .terrain_packs import (
+    TERRAIN_KIND_BUDGETS,
+    TERRAIN_PACK_REGISTRY,
+    build_terrain_pack,
+    list_terrain_packs,
+    render_terrain_qa_sheet,
+    verify_terrain_pack_dir,
+)
 
 
 def _collect_1x_pngs(target: Path) -> list[Path]:
@@ -208,6 +216,82 @@ def cmd_verify_terrain(args: argparse.Namespace) -> int:
     return 1 if failed else 0
 
 
+def cmd_terrain(args: argparse.Namespace) -> int:
+    action = args.terrain_action
+    if action == "list":
+        packs = list_terrain_packs()
+        if args.json:
+            print(json.dumps(packs, ensure_ascii=False, indent=2))
+            return 0
+        for p in packs:
+            budget_s = f"std<={p['maxInStd']} grad<={p['maxInGrad']}" if p["maxInStd"] is not None else "structural"
+            print(
+                f"  {p['packId']:16s} [{p['kind']:5s}/{p['topology']:8s}] "
+                f"{p['slugs']:2d} slugs  {budget_s:22s}  -> {p['defaultOut']}  ({p['title']})"
+            )
+        return 0
+
+    if action == "build":
+        targets = sorted(TERRAIN_PACK_REGISTRY) if args.pack == "all" else [args.pack]
+        out_root = Path(args.out_root) if args.out_root else None
+        vqa_dir = Path(args.vqa_dir) if args.vqa_dir else None
+        charset_png = Path(args.charset) if args.charset else None
+        for pid in targets:
+            res = build_terrain_pack(
+                pid,
+                out_root=(out_root / pid if out_root and len(targets) > 1 else out_root),
+                vqa_dir=(vqa_dir / pid if vqa_dir and len(targets) > 1 else vqa_dir),
+                charset_png=charset_png,
+                palette_path=args.palette,
+            )
+            print(f"[terrain build] pack={pid} slugs={len(res)} PASS")
+            for slug, info in sorted(res.items()):
+                in_m = info.get("in")
+                out_m = info.get("out")
+                in_s = f"IN(std={in_m[0]:4.1f} rng={in_m[1]:4.1f} grad={in_m[2]:4.1f})" if in_m else ""
+                out_s = f"OUT(std={out_m[0]:4.1f} grad={out_m[2]:4.1f})" if out_m else ""
+                print(f"  [PASS] {slug:22s} tiles={info['tiles']:2d} {in_s} {out_s}".rstrip())
+        return 0
+
+    if action == "verify":
+        target = Path(args.path)
+        dirs = [target] if any(target.glob("*.png")) else sorted(d for d in target.iterdir() if d.is_dir())
+        if not dirs:
+            print(f"No terrain tile folders found under {target}", file=sys.stderr)
+            return 1
+        failed = 0
+        for d in dirs:
+            ok, metrics, errs = verify_terrain_pack_dir(d, kind=args.kind, palette_path=args.palette)
+            status = "PASS" if ok else "FAIL"
+            if not ok:
+                failed += 1
+            in_m = metrics.get("in")
+            out_m = metrics.get("out")
+            in_s = f"IN(std={in_m[0]:4.1f} grad={in_m[2]:4.1f})" if in_m else ""
+            out_s = f"OUT(std={out_m[0]:4.1f} grad={out_m[2]:4.1f})" if out_m else ""
+            err_s = f" | {'; '.join(errs[:3])}" if errs else ""
+            print(f"[{status}] {d.name:24s} tiles={metrics.get('tiles', 0):2d} {in_s} {out_s}{err_s}".rstrip())
+        print(f"Terrain Pack Summary: {len(dirs) - failed}/{len(dirs)} PASS")
+        return 1 if failed else 0
+
+    if action == "sheet":
+        target = Path(args.path)
+        out_p = Path(args.out)
+        charset_png = Path(args.charset) if args.charset else None
+        if any(target.glob("*.png")):
+            written = render_terrain_qa_sheet(target, out_p, topology=args.topology, charset_png=charset_png, scale=args.scale)
+            print(f"Wrote terrain QA sheet: {written}")
+        else:
+            dirs = sorted(d for d in target.iterdir() if d.is_dir())
+            for d in dirs:
+                written = render_terrain_qa_sheet(d, out_p / f"{d.name}_sheet.png", topology=args.topology, charset_png=charset_png, scale=args.scale)
+                print(f"Wrote terrain QA sheet: {written}")
+        return 0
+
+    print(f"Unknown terrain action: {action}", file=sys.stderr)
+    return 2
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="object-gen-v2", description="Carbon Medium 1-pass 3/4 pixel-art toolkit")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -261,6 +345,35 @@ def build_parser() -> argparse.ArgumentParser:
     p_init.add_argument("--title")
     p_init.add_argument("--force", action="store_true")
     p_init.set_defaults(func=cmd_init_batch)
+
+    p_ter = sub.add_parser("terrain", help="Manage & verify calm-contrast 47-blob / 16-mask / 3/4 cliff terrain packs")
+    ter_sub = p_ter.add_subparsers(dest="terrain_action", required=True)
+
+    p_tl = ter_sub.add_parser("list", help="List registered terrain packs and calmness budgets")
+    p_tl.add_argument("--json", action="store_true")
+    p_tl.set_defaults(func=cmd_terrain)
+
+    p_tb = ter_sub.add_parser("build", help="Generate & verify a terrain pack (palette lock + figure-ground calmness)")
+    p_tb.add_argument("--pack", default="roads", help="Pack id or 'all'")
+    p_tb.add_argument("--out-root", help="Override output directory")
+    p_tb.add_argument("--vqa-dir", help="Optional output directory for 3x live autotile QA sheets")
+    p_tb.add_argument("--charset", help="Optional 24x32 RPG charset PNG to stamp onto QA sheets for figure-ground VQA")
+    p_tb.add_argument("--palette", help="Override locked palette path")
+    p_tb.set_defaults(func=cmd_terrain)
+
+    p_tv = ter_sub.add_parser("verify", help="Verify terrain tile folder(s) against locked palette & figure-ground calmness")
+    p_tv.add_argument("path", help="Single slug folder or parent folder containing slug subfolders")
+    p_tv.add_argument("--kind", choices=sorted(TERRAIN_KIND_BUDGETS), default="road")
+    p_tv.add_argument("--palette", help="Locked palette .json or .pal file")
+    p_tv.set_defaults(func=cmd_terrain)
+
+    p_ts = ter_sub.add_parser("sheet", help="Render 3x live autotile QA sheet(s) (+ optional 24x32 RPG character sprites)")
+    p_ts.add_argument("path", help="Single slug folder or parent folder")
+    p_ts.add_argument("--out", required=True, help="Output PNG path (single folder) or output directory (parent folder)")
+    p_ts.add_argument("--topology", choices=["47-blob", "16-mask", "cliff-34", "prop-kit"], default="47-blob")
+    p_ts.add_argument("--charset", help="Optional 24x32 RPG charset PNG for character-on-floor figure-ground check")
+    p_ts.add_argument("--scale", type=int, default=3)
+    p_ts.set_defaults(func=cmd_terrain)
 
     return parser
 

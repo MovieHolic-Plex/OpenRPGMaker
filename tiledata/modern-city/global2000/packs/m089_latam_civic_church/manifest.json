@@ -4,7 +4,7 @@
   "region": "latam",
   "title": "남미 광장 식민지 성당·시청·대학·병원·학교·박물관·극장·기차역 20종",
   "count": 20,
-  "uniqueTilesInPack": 183,
+  "uniqueTilesInPack": 197,
   "buildings": [
     {
       "id": "m089_plaza_metropolitan_cathedral",
@@ -17,24 +17,24 @@
       "style": "latam-baroque-cathedral",
       "interior": "cathedral",
       "width": 15,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 12,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -45,8 +45,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m089_latam_civic_church",
         "country:latam",
@@ -65,7 +63,9 @@
         "baroque",
         "plaza-de-armas",
         "belltower",
-        "colonial"
+        "colonial",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -179,6 +179,17 @@
           "x": 4,
           "y": 10,
           "w": 7,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 11,
+          "w": 7,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -305,6 +316,17 @@
           "x": 0,
           "y": 10,
           "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -430,6 +452,17 @@
           "macro": "wall_span",
           "x": 11,
           "y": 10,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 11,
           "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -548,34 +581,35 @@
           "y": 8
         },
         {
-          "part": "m089_door_courtyard_gate_2x1",
+          "part": "m089_door_courtyard_gate_2x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 4,
           "y": 10
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 6,
           "y": 10
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 9,
           "y": 10
         },
         {
-          "part": "m089_door_courtyard_gate_2x1",
+          "part": "m089_door_courtyard_gate_2x2",
           "x": 12,
           "y": 10
         }
       ],
-      "dualCells": 39,
+      "dualCells": 47,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_plaza_metropolitan_cathedral.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_plaza_metropolitan_cathedral.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m089_talavera_dome_basilica",
@@ -588,18 +622,18 @@
       "style": "latam-puebla-basilica",
       "interior": "church",
       "width": 13,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 5,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -610,8 +644,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m089_latam_civic_church",
         "country:latam",
@@ -630,7 +662,9 @@
         "azulejo-dome",
         "talavera",
         "puebla",
-        "colonial"
+        "colonial",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -741,6 +775,17 @@
           "x": 4,
           "y": 9,
           "w": 5,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 10,
+          "w": 5,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -834,6 +879,17 @@
           "x": 0,
           "y": 9,
           "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 4,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -926,6 +982,17 @@
           "macro": "wall_span",
           "x": 9,
           "y": 9,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 10,
           "w": 4,
           "left": "la_wall_brick_gf_l",
           "mids": [
@@ -994,29 +1061,30 @@
           "y": 7
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 2,
           "y": 9
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "m089_door_courtyard_gate_2x1",
+          "part": "m089_door_courtyard_gate_2x2",
           "x": 10,
           "y": 9
         }
       ],
-      "dualCells": 24,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_talavera_dome_basilica.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_talavera_dome_basilica.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m089_mission_espadana_parish",
@@ -1029,12 +1097,12 @@
       "style": "latam-mission-church",
       "interior": "church",
       "width": 9,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -1045,8 +1113,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:civic",
         "pack:m089_latam_civic_church",
         "country:latam",
@@ -1064,7 +1130,9 @@
         "espadana",
         "bell-gable",
         "church",
-        "colonial"
+        "colonial",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1162,6 +1230,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -1232,6 +1311,17 @@
           "x": 6,
           "y": 8,
           "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 9,
+          "w": 3,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -1274,19 +1364,20 @@
           "y": 7
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 7,
           "y": 8
         }
       ],
-      "dualCells": 14,
+      "dualCells": 17,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_mission_espadana_parish.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_mission_espadana_parish.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m089_convent_cloister_chapel",
@@ -1299,18 +1390,18 @@
       "style": "latam-convent-cloister",
       "interior": "chapel",
       "width": 11,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -1321,8 +1412,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m089_latam_civic_church",
         "country:latam",
@@ -1341,7 +1430,9 @@
         "chapel",
         "courtyard",
         "colonial",
-        "church"
+        "church",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1427,6 +1518,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 4,
           "left": "la_wall_yellow_gf_l",
           "mids": [
@@ -1496,6 +1598,17 @@
           "macro": "wall_span",
           "x": 4,
           "y": 7,
+          "w": 7,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
           "w": 7,
           "left": "la_wall_yellow_gf_l",
           "mids": [
@@ -1549,29 +1662,30 @@
           "y": 5
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "m089_door_courtyard_gate_2x1",
+          "part": "m089_door_courtyard_gate_2x2",
           "x": 6,
           "y": 7
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 9,
           "y": 7
         }
       ],
-      "dualCells": 20,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_convent_cloister_chapel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_convent_cloister_chapel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m089_cabildo_city_hall",
@@ -1584,24 +1698,24 @@
       "style": "latam-cabildo-civic",
       "interior": "city_hall",
       "width": 15,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -1612,8 +1726,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m089_latam_civic_church",
         "country:latam",
@@ -1633,7 +1745,9 @@
         "town-hall",
         "civic",
         "clock-tower",
-        "colonial"
+        "colonial",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1732,6 +1846,17 @@
           "x": 5,
           "y": 8,
           "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 9,
+          "w": 5,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -1813,6 +1938,17 @@
           "x": 0,
           "y": 8,
           "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 5,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -1893,6 +2029,17 @@
           "macro": "wall_span",
           "x": 10,
           "y": 8,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 9,
           "w": 5,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -1971,24 +2118,25 @@
           "y": 6
         },
         {
-          "part": "m089_door_courtyard_gate_2x1",
+          "part": "m089_door_courtyard_gate_2x2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 6,
           "y": 8
         },
         {
-          "part": "m089_door_courtyard_gate_2x1",
+          "part": "m089_door_courtyard_gate_2x2",
           "x": 11,
           "y": 8
         }
       ],
-      "dualCells": 23,
+      "dualCells": 29,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_cabildo_city_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_cabildo_city_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m089_casa_rosada_palace",
@@ -2001,24 +2149,24 @@
       "style": "latam-pink-palace",
       "interior": "government_palace",
       "width": 15,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -2029,8 +2177,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m089_latam_civic_church",
         "country:latam",
@@ -2049,7 +2195,9 @@
         "civic",
         "palace",
         "pink",
-        "beaux-arts"
+        "beaux-arts",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2160,6 +2308,17 @@
           "x": 5,
           "y": 9,
           "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 10,
+          "w": 5,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -2262,6 +2421,17 @@
           "x": 0,
           "y": 9,
           "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 5,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -2363,6 +2533,17 @@
           "macro": "wall_span",
           "x": 10,
           "y": 9,
+          "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 10,
           "w": 5,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -2466,24 +2647,25 @@
           "y": 8
         },
         {
-          "part": "m089_door_courtyard_gate_2x1",
+          "part": "m089_door_courtyard_gate_2x2",
           "x": 2,
           "y": 9
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 6,
           "y": 9
         },
         {
-          "part": "m089_door_courtyard_gate_2x1",
+          "part": "m089_door_courtyard_gate_2x2",
           "x": 11,
           "y": 9
         }
       ],
-      "dualCells": 33,
+      "dualCells": 39,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_casa_rosada_palace.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_casa_rosada_palace.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m089_municipal_courthouse_archive",
@@ -2496,12 +2678,12 @@
       "style": "latam-neoclassic-civic",
       "interior": "courthouse",
       "width": 11,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -2512,8 +2694,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:civic",
         "pack:m089_latam_civic_church",
         "country:latam",
@@ -2531,7 +2711,9 @@
         "archive",
         "municipal",
         "civic",
-        "neoclassical"
+        "neoclassical",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2618,6 +2800,17 @@
           "x": 0,
           "y": 7,
           "w": 11,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 11,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -2690,34 +2883,35 @@
           "y": 5
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 8,
           "y": 7
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 9,
           "y": 7
         }
       ],
-      "dualCells": 24,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_municipal_courthouse_archive.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_municipal_courthouse_archive.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m089_colonial_national_university",
@@ -2730,24 +2924,24 @@
       "style": "latam-colonial-university",
       "interior": "university",
       "width": 15,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 12,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -2758,8 +2952,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:education",
         "pack:m089_latam_civic_church",
         "country:latam",
@@ -2777,7 +2969,9 @@
         "college",
         "campus",
         "colonial-university",
-        "education"
+        "education",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2876,6 +3070,17 @@
           "x": 5,
           "y": 8,
           "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 9,
+          "w": 5,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -2969,6 +3174,17 @@
           "x": 0,
           "y": 8,
           "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 5,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -3061,6 +3277,17 @@
           "macro": "wall_span",
           "x": 10,
           "y": 8,
+          "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 9,
           "w": 5,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -3119,34 +3346,35 @@
           "y": 6
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "m089_door_courtyard_gate_2x1",
+          "part": "m089_door_courtyard_gate_2x2",
           "x": 6,
           "y": 8
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 10,
           "y": 8
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 12,
           "y": 8
         }
       ],
-      "dualCells": 23,
+      "dualCells": 31,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_colonial_national_university.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_colonial_national_university.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m089_modernist_university_faculty",
@@ -3159,18 +3387,18 @@
       "style": "latam-brasilia-modernist",
       "interior": "university",
       "width": 12,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -3181,8 +3409,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:education",
         "pack:m089_latam_civic_church",
         "country:latam",
@@ -3201,7 +3427,9 @@
         "brasilia",
         "faculty",
         "brise-soleil",
-        "education"
+        "education",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3300,6 +3528,17 @@
           "x": 0,
           "y": 8,
           "w": 5,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 5,
           "left": "la_wall_modern_gf_l",
           "mids": [
             "la_wall_modern_gf_m"
@@ -3389,6 +3628,17 @@
           "macro": "wall_span",
           "x": 5,
           "y": 8,
+          "w": 7,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 9,
           "w": 7,
           "left": "la_wall_modern_gf_l",
           "mids": [
@@ -3472,24 +3722,25 @@
           "y": 7
         },
         {
-          "part": "la_door_glass_2x1",
+          "part": "la_door_glass_2x2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "la_door_glass_2x1",
+          "part": "la_door_glass_2x2",
           "x": 8,
           "y": 8
         }
       ],
-      "dualCells": 26,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_modernist_university_faculty.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_modernist_university_faculty.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m089_plaza_public_primary_school",
@@ -3502,18 +3753,18 @@
       "style": "latam-public-school",
       "interior": "school",
       "width": 11,
-      "height": 7,
-      "tier": "small",
+      "height": 8,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3524,8 +3775,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:education",
         "pack:m089_latam_civic_church",
         "country:latam",
@@ -3543,7 +3792,9 @@
         "public-school",
         "school",
         "escuela",
-        "education"
+        "education",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3618,6 +3869,17 @@
           "x": 4,
           "y": 6,
           "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 3,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -3687,6 +3949,17 @@
           "x": 0,
           "y": 6,
           "w": 4,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
           "left": "la_wall_teal_gf_l",
           "mids": [
             "la_wall_teal_gf_m"
@@ -3756,6 +4029,17 @@
           "x": 7,
           "y": 6,
           "w": 4,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 4,
           "left": "la_wall_teal_gf_l",
           "mids": [
             "la_wall_teal_gf_m"
@@ -3803,24 +4087,25 @@
           "y": 5
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "m089_door_courtyard_gate_2x1",
+          "part": "m089_door_courtyard_gate_2x2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 8,
           "y": 6
         }
       ],
-      "dualCells": 18,
+      "dualCells": 24,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_plaza_public_primary_school.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_plaza_public_primary_school.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m089_neighborhood_colegio_academy",
@@ -3833,12 +4118,12 @@
       "style": "latam-brick-colegio",
       "interior": "school",
       "width": 9,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3849,8 +4134,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:education",
         "pack:m089_latam_civic_church",
         "country:latam",
@@ -3869,7 +4152,9 @@
         "academy",
         "school",
         "brick",
-        "education"
+        "education",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3944,6 +4229,17 @@
           "x": 0,
           "y": 6,
           "w": 3,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -4013,6 +4309,17 @@
           "x": 3,
           "y": 6,
           "w": 6,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 6,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -4060,24 +4367,25 @@
           "y": 5
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "m089_door_courtyard_gate_2x1",
+          "part": "m089_door_courtyard_gate_2x2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 7,
           "y": 6
         }
       ],
-      "dualCells": 13,
+      "dualCells": 17,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_neighborhood_colegio_academy.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_neighborhood_colegio_academy.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m089_metropolitan_general_hospital",
@@ -4090,24 +4398,24 @@
       "style": "latam-modern-hospital",
       "interior": "hospital",
       "width": 15,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 12,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -4118,8 +4426,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:medical",
         "pack:m089_latam_civic_church",
         "country:latam",
@@ -4138,7 +4444,9 @@
         "medical",
         "clinic",
         "helipad",
-        "emergency"
+        "emergency",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4237,6 +4545,17 @@
           "x": 4,
           "y": 9,
           "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 10,
+          "w": 7,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -4327,6 +4646,17 @@
           "x": 0,
           "y": 9,
           "w": 4,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 4,
           "left": "la_wall_modern_gf_l",
           "mids": [
             "la_wall_modern_gf_m"
@@ -4416,6 +4746,17 @@
           "macro": "wall_span",
           "x": 11,
           "y": 9,
+          "w": 4,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 10,
           "w": 4,
           "left": "la_wall_modern_gf_l",
           "mids": [
@@ -4544,24 +4885,25 @@
           "y": 8
         },
         {
-          "part": "la_door_glass_2x1",
+          "part": "la_door_glass_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 6,
           "y": 9
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 12,
           "y": 9
         }
       ],
-      "dualCells": 40,
+      "dualCells": 46,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_metropolitan_general_hospital.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_metropolitan_general_hospital.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m089_historic_charity_hospital",
@@ -4574,18 +4916,18 @@
       "style": "latam-colonial-hospital",
       "interior": "hospital",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 5,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -4596,8 +4938,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:medical",
         "pack:m089_latam_civic_church",
         "country:latam",
@@ -4615,7 +4955,9 @@
         "historic-hospital",
         "hospital",
         "colonial",
-        "medical"
+        "medical",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4702,6 +5044,17 @@
           "x": 4,
           "y": 7,
           "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -4783,6 +5136,17 @@
           "x": 0,
           "y": 7,
           "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -4863,6 +5227,17 @@
           "macro": "wall_span",
           "x": 8,
           "y": 7,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
           "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -4936,24 +5311,25 @@
           "y": 6
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "m089_door_courtyard_gate_2x1",
+          "part": "m089_door_courtyard_gate_2x2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 9,
           "y": 7
         }
       ],
-      "dualCells": 24,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_historic_charity_hospital.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_historic_charity_hospital.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m089_barrio_health_clinic",
@@ -4966,12 +5342,12 @@
       "style": "latam-barrio-clinic",
       "interior": "clinic",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -4982,8 +5358,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:medical",
         "pack:m089_latam_civic_church",
         "country:latam",
@@ -5001,7 +5375,9 @@
         "health-center",
         "clinica",
         "medical",
-        "barrio"
+        "barrio",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5064,6 +5440,17 @@
           "x": 0,
           "y": 5,
           "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -5106,19 +5493,20 @@
           "y": 4
         },
         {
-          "part": "la_door_glass_2x1",
+          "part": "la_door_glass_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 4,
           "y": 5
         }
       ],
-      "dualCells": 13,
+      "dualCells": 17,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_barrio_health_clinic.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_barrio_health_clinic.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m089_fine_arts_palace_museum",
@@ -5131,24 +5519,24 @@
       "style": "latam-bellas-artes",
       "interior": "museum",
       "width": 15,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 12,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -5159,8 +5547,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:culture",
         "pack:m089_latam_civic_church",
         "country:latam",
@@ -5179,7 +5565,9 @@
         "bellas-artes",
         "art-gallery",
         "palace",
-        "culture"
+        "culture",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5290,6 +5678,17 @@
           "x": 4,
           "y": 9,
           "w": 7,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 10,
+          "w": 7,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -5380,6 +5779,17 @@
           "x": 0,
           "y": 9,
           "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -5469,6 +5879,17 @@
           "macro": "wall_span",
           "x": 11,
           "y": 9,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 10,
           "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -5557,34 +5978,35 @@
           "y": 7
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 6,
           "y": 9
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 10,
           "y": 9
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 12,
           "y": 9
         }
       ],
-      "dualCells": 33,
+      "dualCells": 41,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_fine_arts_palace_museum.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_fine_arts_palace_museum.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m089_teatro_colon_opera_house",
@@ -5597,24 +6019,24 @@
       "style": "latam-opera-theater",
       "interior": "theater",
       "width": 15,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 12,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -5625,8 +6047,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:culture",
         "pack:m089_latam_civic_church",
         "country:latam",
@@ -5645,7 +6065,9 @@
         "teatro-colon",
         "concert-hall",
         "beaux-arts",
-        "culture"
+        "culture",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5771,6 +6193,17 @@
           "x": 3,
           "y": 10,
           "w": 9,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 11,
+          "w": 9,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -5861,6 +6294,17 @@
           "x": 0,
           "y": 10,
           "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 3,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -5950,6 +6394,17 @@
           "macro": "wall_span",
           "x": 12,
           "y": 10,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 12,
+          "y": 11,
           "w": 3,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -6023,34 +6478,35 @@
           "y": 9
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 4,
           "y": 10
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 6,
           "y": 10
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 10,
           "y": 10
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 12,
           "y": 10
         }
       ],
-      "dualCells": 27,
+      "dualCells": 35,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_teatro_colon_opera_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_teatro_colon_opera_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m089_regional_history_museum",
@@ -6063,12 +6519,12 @@
       "style": "latam-colonial-museum",
       "interior": "museum",
       "width": 11,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -6079,8 +6535,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:culture",
         "pack:m089_latam_civic_church",
         "country:latam",
@@ -6097,7 +6551,9 @@
         "history-museum",
         "archaeology",
         "colonial",
-        "culture"
+        "culture",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -6187,6 +6643,17 @@
           "x": 0,
           "y": 7,
           "w": 11,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 11,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -6234,24 +6701,25 @@
           "y": 5
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "m089_door_courtyard_gate_2x1",
+          "part": "m089_door_courtyard_gate_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 8,
           "y": 7
         }
       ],
-      "dualCells": 19,
+      "dualCells": 25,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_regional_history_museum.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_regional_history_museum.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m089_belle_epoque_central_station",
@@ -6264,24 +6732,24 @@
       "style": "latam-belle-epoque-station",
       "interior": "train_station",
       "width": 15,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 12,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -6292,8 +6760,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:transit",
         "pack:m089_latam_civic_church",
         "country:latam",
@@ -6312,7 +6778,9 @@
         "railway",
         "trainshed",
         "belle-epoque",
-        "transit"
+        "transit",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -6423,6 +6891,17 @@
           "x": 4,
           "y": 9,
           "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 10,
+          "w": 7,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -6528,6 +7007,17 @@
           "x": 0,
           "y": 9,
           "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -6632,6 +7122,17 @@
           "macro": "wall_span",
           "x": 11,
           "y": 9,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 10,
           "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -6720,34 +7221,35 @@
           "y": 8
         },
         {
-          "part": "m089_door_courtyard_gate_2x1",
+          "part": "m089_door_courtyard_gate_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 6,
           "y": 9
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 10,
           "y": 9
         },
         {
-          "part": "m089_door_courtyard_gate_2x1",
+          "part": "m089_door_courtyard_gate_2x2",
           "x": 12,
           "y": 9
         }
       ],
-      "dualCells": 33,
+      "dualCells": 41,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_belle_epoque_central_station.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_belle_epoque_central_station.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m089_andean_heritage_rail_depot",
@@ -6760,18 +7262,18 @@
       "style": "latam-andean-depot",
       "interior": "train_station",
       "width": 13,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -6782,8 +7284,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:transit",
         "pack:m089_latam_civic_church",
         "country:latam",
@@ -6801,7 +7301,9 @@
         "train-station",
         "andean",
         "heritage-railway",
-        "transit"
+        "transit",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -6888,6 +7390,17 @@
           "x": 3,
           "y": 7,
           "w": 7,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
+          "w": 7,
           "left": "la_wall_yellow_gf_l",
           "mids": [
             "la_wall_yellow_gf_m"
@@ -6957,6 +7470,17 @@
           "x": 0,
           "y": 7,
           "w": 3,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 3,
           "left": "la_wall_yellow_gf_l",
           "mids": [
             "la_wall_yellow_gf_m"
@@ -7025,6 +7549,17 @@
           "macro": "wall_span",
           "x": 10,
           "y": 7,
+          "w": 3,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 8,
           "w": 3,
           "left": "la_wall_yellow_gf_l",
           "mids": [
@@ -7078,24 +7613,25 @@
           "y": 6
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 10,
           "y": 7
         }
       ],
-      "dualCells": 22,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_andean_heritage_rail_depot.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_andean_heritage_rail_depot.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m089_metro_plaza_transit_station",
@@ -7108,18 +7644,18 @@
       "style": "latam-metro-pavilion",
       "interior": "subway_station",
       "width": 9,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -7130,8 +7666,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:transit",
         "pack:m089_latam_civic_church",
         "country:latam",
@@ -7149,7 +7683,9 @@
         "tram-station",
         "transit",
         "train-station",
-        "pavilion"
+        "pavilion",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -7212,6 +7748,17 @@
           "x": 0,
           "y": 5,
           "w": 9,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
           "left": "la_wall_modern_gf_l",
           "mids": [
             "la_wall_modern_gf_m"
@@ -7239,24 +7786,25 @@
           "y": 3
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 4,
           "y": 5
         },
         {
-          "part": "la_door_glass_2x1",
+          "part": "la_door_glass_2x2",
           "x": 6,
           "y": 5
         }
       ],
-      "dualCells": 14,
+      "dualCells": 19,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_metro_plaza_transit_station.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m089_latam_civic_church/assembled/m089_metro_plaza_transit_station.png",
+      "tallGroundFloor": true
     }
   ]
 }

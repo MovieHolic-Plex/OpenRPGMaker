@@ -4,7 +4,7 @@
   "region": "latam",
   "title": "멕시코 식민지 파티오 주택·타케리아·칸티나·탈라베라 공방 20종",
   "count": 20,
-  "uniqueTilesInPack": 144,
+  "uniqueTilesInPack": 165,
   "buildings": [
     {
       "id": "m082_coyoacan_patio_casa",
@@ -17,12 +17,12 @@
       "style": "mx-colonial-patio",
       "interior": "patio_house",
       "width": 9,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -33,8 +33,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m082_latam_mexico_colonial",
         "country:latam",
@@ -56,7 +54,9 @@
         "coyoacan",
         "patio-house",
         "rosa-mexicano",
-        "bougainvillea"
+        "bougainvillea",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -146,6 +146,17 @@
           "x": 0,
           "y": 7,
           "w": 5,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
           "left": "la_wall_pink_gf_l",
           "mids": [
             "la_wall_pink_gf_m"
@@ -212,6 +223,17 @@
           "x": 5,
           "y": 7,
           "w": 4,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 4,
           "left": "la_wall_pink_gf_l",
           "mids": [
             "la_wall_pink_gf_m"
@@ -259,19 +281,20 @@
           "y": 5
         },
         {
-          "part": "m082_door_talavera_arch_2x1",
+          "part": "m082_door_talavera_arch_2x2",
           "x": 1,
           "y": 7
         },
         {
           "part": "m082_prop_patio_fountain_2x1",
           "x": 6,
-          "y": 7
+          "y": 8
         }
       ],
-      "dualCells": 13,
+      "dualCells": 15,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m082_latam_mexico_colonial/assembled/m082_coyoacan_patio_casa.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m082_latam_mexico_colonial/assembled/m082_coyoacan_patio_casa.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m082_oaxaca_courtyard_hacienda",
@@ -284,18 +307,18 @@
       "style": "mx-oaxaca-hacienda",
       "interior": "hacienda",
       "width": 12,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -306,8 +329,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m082_latam_mexico_colonial",
         "country:latam",
@@ -329,7 +350,9 @@
         "oaxaca",
         "hacienda",
         "courtyard",
-        "mansion"
+        "mansion",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -427,6 +450,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 8,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 9,
           "w": 6,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -509,6 +543,17 @@
           "x": 0,
           "y": 8,
           "w": 3,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 3,
           "left": "la_wall_yellow_gf_l",
           "mids": [
             "la_wall_yellow_gf_m"
@@ -590,6 +635,17 @@
           "x": 9,
           "y": 8,
           "w": 3,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 9,
+          "w": 3,
           "left": "la_wall_yellow_gf_l",
           "mids": [
             "la_wall_yellow_gf_m"
@@ -642,24 +698,25 @@
           "y": 5
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "m082_door_talavera_arch_2x1",
+          "part": "m082_door_talavera_arch_2x2",
           "x": 5,
           "y": 8
         },
         {
           "part": "m082_prop_patio_fountain_2x1",
           "x": 9,
-          "y": 8
+          "y": 9
         }
       ],
-      "dualCells": 18,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m082_latam_mexico_colonial/assembled/m082_oaxaca_courtyard_hacienda.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m082_latam_mexico_colonial/assembled/m082_oaxaca_courtyard_hacienda.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m082_puebla_talavera_workshop",
@@ -672,18 +729,18 @@
       "style": "mx-puebla-talavera",
       "interior": "pottery_workshop",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -694,8 +751,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m082_latam_mexico_colonial",
         "country:latam",
@@ -718,7 +773,9 @@
         "talavera",
         "pottery",
         "workshop",
-        "ceramics"
+        "ceramics",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -792,6 +849,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 6,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 6,
           "left": "la_wall_teal_gf_l",
           "mids": [
@@ -862,6 +930,17 @@
           "x": 6,
           "y": 7,
           "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 8,
+          "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -914,24 +993,25 @@
           "y": 6
         },
         {
-          "part": "m082_door_talavera_arch_2x1",
+          "part": "m082_door_talavera_arch_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "la_door_shutter_2x1",
+          "part": "la_door_shutter_2x2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 22,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m082_latam_mexico_colonial/assembled/m082_puebla_talavera_workshop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m082_latam_mexico_colonial/assembled/m082_puebla_talavera_workshop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m082_cdmx_corner_taqueria",
@@ -944,12 +1024,12 @@
       "style": "mx-cdmx-taqueria",
       "interior": "taqueria",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -960,8 +1040,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:restaurant",
         "pack:m082_latam_mexico_colonial",
         "country:latam",
@@ -983,7 +1061,9 @@
         "cdmx",
         "taqueria",
         "taco-shop",
-        "restaurant"
+        "restaurant",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1046,6 +1126,17 @@
           "x": 0,
           "y": 5,
           "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
           "left": "la_wall_yellow_gf_l",
           "mids": [
             "la_wall_yellow_gf_m"
@@ -1103,6 +1194,17 @@
           "x": 4,
           "y": 5,
           "w": 3,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 3,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -1135,19 +1237,20 @@
           "y": 4
         },
         {
-          "part": "la_door_shutter_2x1",
+          "part": "la_door_shutter_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 4,
           "y": 5
         }
       ],
-      "dualCells": 12,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m082_latam_mexico_colonial/assembled/m082_cdmx_corner_taqueria.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m082_latam_mexico_colonial/assembled/m082_cdmx_corner_taqueria.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m082_oaxaca_mezcal_cantina",
@@ -1160,18 +1263,18 @@
       "style": "mx-oaxaca-cantina",
       "interior": "cantina",
       "width": 9,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1182,8 +1285,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:restaurant",
         "pack:m082_latam_mexico_colonial",
         "country:latam",
@@ -1206,7 +1307,9 @@
         "mezcaleria",
         "cantina",
         "bar",
-        "tavern"
+        "tavern",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -1283,6 +1386,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 6,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 6,
           "left": "la_wall_pink_gf_l",
           "mids": [
@@ -1350,6 +1464,17 @@
           "x": 6,
           "y": 6,
           "w": 3,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 3,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -1397,24 +1522,25 @@
           "y": 5
         },
         {
-          "part": "m082_door_mezcal_cantina_2x1",
+          "part": "m082_door_mezcal_cantina_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "la_door_cantina_2x1",
+          "part": "la_door_cantina_2x2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 18,
+      "dualCells": 23,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m082_latam_mexico_colonial/assembled/m082_oaxaca_mezcal_cantina.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m082_latam_mexico_colonial/assembled/m082_oaxaca_mezcal_cantina.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m082_puebla_baroque_townhouse",
@@ -1427,18 +1553,18 @@
       "style": "mx-puebla-baroque",
       "interior": "townhouse",
       "width": 10,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 9,
+          "y": 10,
           "w": 1,
           "h": 1
         }
@@ -1449,8 +1575,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m082_latam_mexico_colonial",
         "country:latam",
@@ -1472,7 +1596,9 @@
         "puebla",
         "baroque",
         "townhouse",
-        "corner"
+        "corner",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1583,6 +1709,17 @@
           "x": 0,
           "y": 9,
           "w": 6,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 6,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -1675,6 +1812,17 @@
           "macro": "wall_span",
           "x": 6,
           "y": 9,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 10,
           "w": 4,
           "left": "la_wall_yellow_gf_l",
           "mids": [
@@ -1738,34 +1886,35 @@
           "y": 7
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 2,
           "y": 9
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "la_door_house_1x1",
+          "part": "la_door_house_1x2",
           "x": 7,
           "y": 9
         },
         {
-          "part": "la_win_casement_lit",
+          "part": "la_win_casement_lit_gf2",
           "x": 8,
           "y": 9
         }
       ],
-      "dualCells": 19,
+      "dualCells": 25,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m082_latam_mexico_colonial/assembled/m082_puebla_baroque_townhouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m082_latam_mexico_colonial/assembled/m082_puebla_baroque_townhouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m082_panaderia_dulce_colonial",
@@ -1778,12 +1927,12 @@
       "style": "mx-colonial-panaderia",
       "interior": "bakery",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1794,8 +1943,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cafe",
         "pack:m082_latam_mexico_colonial",
         "country:latam",
@@ -1817,7 +1964,9 @@
         "panaderia",
         "bakery",
         "pan-dulce",
-        "cafe"
+        "cafe",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1895,6 +2044,17 @@
           "x": 0,
           "y": 6,
           "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -1961,6 +2121,17 @@
           "x": 5,
           "y": 6,
           "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 3,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -1998,24 +2169,25 @@
           "y": 5
         },
         {
-          "part": "la_door_cantina_2x1",
+          "part": "la_door_cantina_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "la_win_casement_lit",
+          "part": "la_win_casement_lit_gf2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 5,
           "y": 6
         }
       ],
-      "dualCells": 14,
+      "dualCells": 19,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m082_latam_mexico_colonial/assembled/m082_panaderia_dulce_colonial.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m082_latam_mexico_colonial/assembled/m082_panaderia_dulce_colonial.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m082_san_miguel_bellgable_casa",
@@ -2028,18 +2200,18 @@
       "style": "mx-san-miguel-colonial",
       "interior": "patio_mansion",
       "width": 12,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 5,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -2050,8 +2222,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m082_latam_mexico_colonial",
         "country:latam",
@@ -2073,7 +2243,9 @@
         "san-miguel",
         "bell-gable",
         "espadana",
-        "patio-casa"
+        "patio-casa",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2172,6 +2344,17 @@
           "x": 4,
           "y": 9,
           "w": 4,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 10,
+          "w": 4,
           "left": "la_wall_pink_gf_l",
           "mids": [
             "la_wall_pink_gf_m"
@@ -2265,6 +2448,17 @@
           "x": 0,
           "y": 9,
           "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 4,
           "left": "la_wall_yellow_gf_l",
           "mids": [
             "la_wall_yellow_gf_m"
@@ -2357,6 +2551,17 @@
           "macro": "wall_span",
           "x": 8,
           "y": 9,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 10,
           "w": 4,
           "left": "la_wall_brick_gf_l",
           "mids": [
@@ -2427,22 +2632,23 @@
         {
           "part": "m082_prop_patio_fountain_2x1",
           "x": 1,
-          "y": 9
+          "y": 10
         },
         {
-          "part": "m082_door_talavera_arch_2x1",
+          "part": "m082_door_talavera_arch_2x2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 9,
           "y": 9
         }
       ],
-      "dualCells": 22,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m082_latam_mexico_colonial/assembled/m082_san_miguel_bellgable_casa.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m082_latam_mexico_colonial/assembled/m082_san_miguel_bellgable_casa.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m082_frida_blue_studio_house",
@@ -2455,12 +2661,12 @@
       "style": "mx-coyoacan-cobalt",
       "interior": "artist_studio",
       "width": 9,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2471,8 +2677,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m082_latam_mexico_colonial",
         "country:latam",
@@ -2494,7 +2698,9 @@
         "coyoacan",
         "cobalt-blue",
         "artist-house",
-        "studio"
+        "studio",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2569,6 +2775,17 @@
           "x": 0,
           "y": 6,
           "w": 5,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
           "left": "la_wall_teal_gf_l",
           "mids": [
             "la_wall_teal_gf_m"
@@ -2635,6 +2852,17 @@
           "x": 5,
           "y": 6,
           "w": 4,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 4,
           "left": "la_wall_teal_gf_l",
           "mids": [
             "la_wall_teal_gf_m"
@@ -2677,24 +2905,25 @@
           "y": 4
         },
         {
-          "part": "m082_door_talavera_arch_2x1",
+          "part": "m082_door_talavera_arch_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 3,
           "y": 6
         },
         {
           "part": "m082_prop_patio_fountain_2x1",
           "x": 6,
-          "y": 6
+          "y": 7
         }
       ],
-      "dualCells": 15,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m082_latam_mexico_colonial/assembled/m082_frida_blue_studio_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m082_latam_mexico_colonial/assembled/m082_frida_blue_studio_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m082_roma_norte_boutique_patio",
@@ -2707,18 +2936,18 @@
       "style": "mx-roma-eclectic",
       "interior": "boutique",
       "width": 10,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -2729,8 +2958,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m082_latam_mexico_colonial",
         "country:latam",
@@ -2752,7 +2979,9 @@
         "roma-norte",
         "cdmx",
         "boutique",
-        "courtyard-shop"
+        "courtyard-shop",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2851,6 +3080,17 @@
           "x": 0,
           "y": 8,
           "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -2929,6 +3169,17 @@
           "x": 6,
           "y": 8,
           "w": 4,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 9,
+          "w": 4,
           "left": "la_wall_pink_gf_l",
           "mids": [
             "la_wall_pink_gf_m"
@@ -3001,24 +3252,25 @@
           "y": 7
         },
         {
-          "part": "m082_door_talavera_arch_2x1",
+          "part": "m082_door_talavera_arch_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "la_door_glass_2x1",
+          "part": "la_door_glass_2x2",
           "x": 7,
           "y": 8
         }
       ],
-      "dualCells": 24,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m082_latam_mexico_colonial/assembled/m082_roma_norte_boutique_patio.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m082_latam_mexico_colonial/assembled/m082_roma_norte_boutique_patio.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m082_guadalajara_tequila_cantina",
@@ -3031,18 +3283,18 @@
       "style": "mx-guadalajara-cantina",
       "interior": "cantina",
       "width": 11,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 5,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -3053,8 +3305,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:restaurant",
         "pack:m082_latam_mexico_colonial",
         "country:latam",
@@ -3076,7 +3326,9 @@
         "guadalajara",
         "tequila",
         "cantina",
-        "restaurant"
+        "restaurant",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3163,6 +3415,17 @@
           "x": 4,
           "y": 7,
           "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 4,
           "left": "la_wall_yellow_gf_l",
           "mids": [
             "la_wall_yellow_gf_m"
@@ -3232,6 +3495,17 @@
           "x": 0,
           "y": 7,
           "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -3300,6 +3574,17 @@
           "macro": "wall_span",
           "x": 8,
           "y": 7,
+          "w": 3,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
           "w": 3,
           "left": "la_wall_brick_gf_l",
           "mids": [
@@ -3360,22 +3645,23 @@
         {
           "part": "m082_prop_patio_fountain_2x1",
           "x": 1,
-          "y": 7
+          "y": 8
         },
         {
-          "part": "m082_door_mezcal_cantina_2x1",
+          "part": "m082_door_mezcal_cantina_2x2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "la_door_cantina_2x1",
+          "part": "la_door_cantina_2x2",
           "x": 8,
           "y": 7
         }
       ],
-      "dualCells": 21,
+      "dualCells": 25,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m082_latam_mexico_colonial/assembled/m082_guadalajara_tequila_cantina.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m082_latam_mexico_colonial/assembled/m082_guadalajara_tequila_cantina.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m082_al_pastor_street_taqueria",
@@ -3388,12 +3674,12 @@
       "style": "mx-street-taqueria",
       "interior": "taqueria",
       "width": 6,
-      "height": 5,
+      "height": 6,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 4,
+          "y": 5,
           "w": 2,
           "h": 1
         }
@@ -3404,8 +3690,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:restaurant",
         "pack:m082_latam_mexico_colonial",
         "country:latam",
@@ -3427,7 +3711,9 @@
         "al-pastor",
         "taqueria",
         "street-food",
-        "small-shop"
+        "small-shop",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -3478,6 +3764,17 @@
           "x": 0,
           "y": 4,
           "w": 4,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
           "left": "la_wall_pink_gf_l",
           "mids": [
             "la_wall_pink_gf_m"
@@ -3523,6 +3820,17 @@
           "x": 4,
           "y": 4,
           "w": 2,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 2,
           "left": "la_wall_yellow_gf_l",
           "mids": [
             "la_wall_yellow_gf_m"
@@ -3545,24 +3853,25 @@
           "y": 3
         },
         {
-          "part": "la_door_shutter_2x1",
+          "part": "la_door_shutter_2x2",
           "x": 1,
           "y": 4
         },
         {
-          "part": "la_win_casement_lit",
+          "part": "la_win_casement_lit_gf2",
           "x": 3,
           "y": 4
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 4,
           "y": 4
         }
       ],
-      "dualCells": 9,
+      "dualCells": 13,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m082_latam_mexico_colonial/assembled/m082_al_pastor_street_taqueria.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m082_latam_mexico_colonial/assembled/m082_al_pastor_street_taqueria.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m082_puebla_tile_gallery_house",
@@ -3575,18 +3884,18 @@
       "style": "mx-puebla-talavera",
       "interior": "tile_gallery",
       "width": 12,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -3597,8 +3906,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m082_latam_mexico_colonial",
         "country:latam",
@@ -3620,7 +3927,9 @@
         "puebla",
         "talavera",
         "tile-gallery",
-        "atelier"
+        "atelier",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3707,6 +4016,17 @@
           "x": 0,
           "y": 8,
           "w": 4,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
           "left": "la_wall_teal_gf_l",
           "mids": [
             "la_wall_teal_gf_m"
@@ -3797,6 +4117,17 @@
           "x": 4,
           "y": 8,
           "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
+          "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -3878,6 +4209,17 @@
           "x": 8,
           "y": 8,
           "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 9,
+          "w": 4,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -3937,22 +4279,23 @@
         {
           "part": "m082_prop_patio_fountain_2x1",
           "x": 1,
-          "y": 8
+          "y": 9
         },
         {
-          "part": "m082_door_talavera_arch_2x1",
+          "part": "m082_door_talavera_arch_2x2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 9,
           "y": 8
         }
       ],
-      "dualCells": 22,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m082_latam_mexico_colonial/assembled/m082_puebla_tile_gallery_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m082_latam_mexico_colonial/assembled/m082_puebla_tile_gallery_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m082_merida_colonial_casona",
@@ -3965,12 +4308,12 @@
       "style": "mx-merida-casona",
       "interior": "casona",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -3981,8 +4324,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m082_latam_mexico_colonial",
         "country:latam",
@@ -4004,7 +4345,9 @@
         "merida",
         "yucatan",
         "casona",
-        "colonial-house"
+        "colonial-house",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4091,6 +4434,17 @@
           "x": 0,
           "y": 7,
           "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -4160,6 +4514,17 @@
           "x": 6,
           "y": 7,
           "w": 4,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 8,
+          "w": 4,
           "left": "la_wall_teal_gf_l",
           "mids": [
             "la_wall_teal_gf_m"
@@ -4207,29 +4572,30 @@
           "y": 5
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 4,
           "y": 7
         },
         {
           "part": "m082_prop_patio_fountain_2x1",
           "x": 7,
-          "y": 7
+          "y": 8
         }
       ],
-      "dualCells": 17,
+      "dualCells": 21,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m082_latam_mexico_colonial/assembled/m082_merida_colonial_casona.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m082_latam_mexico_colonial/assembled/m082_merida_colonial_casona.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m082_guanajuato_alley_casa",
@@ -4242,12 +4608,12 @@
       "style": "mx-guanajuato-alley",
       "interior": "townhouse",
       "width": 5,
-      "height": 7,
-      "tier": "small",
+      "height": 8,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 1,
           "h": 1
         }
@@ -4258,8 +4624,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m082_latam_mexico_colonial",
         "country:latam",
@@ -4279,7 +4643,9 @@
         "발코니",
         "guanajuato",
         "alley-house",
-        "narrow-townhouse"
+        "narrow-townhouse",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4354,6 +4720,17 @@
           "x": 0,
           "y": 6,
           "w": 5,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -4381,19 +4758,20 @@
           "y": 3
         },
         {
-          "part": "la_door_house_1x1",
+          "part": "la_door_house_1x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "la_win_casement_lit",
+          "part": "la_win_casement_lit_gf2",
           "x": 3,
           "y": 6
         }
       ],
-      "dualCells": 7,
+      "dualCells": 9,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m082_latam_mexico_colonial/assembled/m082_guanajuato_alley_casa.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m082_latam_mexico_colonial/assembled/m082_guanajuato_alley_casa.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m082_mercado_tortilleria_shop",
@@ -4406,12 +4784,12 @@
       "style": "mx-neighborhood-tienda",
       "interior": "grocery",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -4422,8 +4800,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m082_latam_mexico_colonial",
         "country:latam",
@@ -4444,7 +4820,9 @@
         "tortilleria",
         "abarrotes",
         "tienda",
-        "grocery"
+        "grocery",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4506,6 +4884,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 5,
+          "w": 4,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
           "w": 4,
           "left": "la_wall_pink_gf_l",
           "mids": [
@@ -4564,6 +4953,17 @@
           "x": 4,
           "y": 5,
           "w": 3,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 3,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -4601,19 +5001,20 @@
           "y": 4
         },
         {
-          "part": "la_door_shutter_2x1",
+          "part": "la_door_shutter_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 4,
           "y": 5
         }
       ],
-      "dualCells": 12,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m082_latam_mexico_colonial/assembled/m082_mercado_tortilleria_shop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m082_latam_mexico_colonial/assembled/m082_mercado_tortilleria_shop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m082_chocolate_cafe_oaxaca",
@@ -4626,12 +5027,12 @@
       "style": "mx-oaxaca-cafe",
       "interior": "cafe",
       "width": 8,
-      "height": 8,
-      "tier": "medium",
+      "height": 9,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -4642,8 +5043,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cafe",
         "pack:m082_latam_mexico_colonial",
         "country:latam",
@@ -4666,7 +5065,9 @@
         "chocolate",
         "cacao",
         "cafe",
-        "roastery"
+        "roastery",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4753,6 +5154,17 @@
           "x": 0,
           "y": 7,
           "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -4833,6 +5245,17 @@
           "macro": "wall_span",
           "x": 4,
           "y": 7,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
           "w": 4,
           "left": "la_wall_yellow_gf_l",
           "mids": [
@@ -4881,19 +5304,20 @@
           "y": 6
         },
         {
-          "part": "m082_door_mezcal_cantina_2x1",
+          "part": "m082_door_mezcal_cantina_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 4,
           "y": 7
         }
       ],
-      "dualCells": 17,
+      "dualCells": 21,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m082_latam_mexico_colonial/assembled/m082_chocolate_cafe_oaxaca.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m082_latam_mexico_colonial/assembled/m082_chocolate_cafe_oaxaca.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m082_posada_patio_inn",
@@ -4906,18 +5330,18 @@
       "style": "mx-colonial-posada",
       "interior": "hotel",
       "width": 12,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 5,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -4928,8 +5352,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:hotel",
         "pack:m082_latam_mexico_colonial",
         "country:latam",
@@ -4951,7 +5373,9 @@
         "posada",
         "boutique-hotel",
         "inn",
-        "courtyard-hotel"
+        "courtyard-hotel",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5065,6 +5489,17 @@
           "x": 0,
           "y": 9,
           "w": 4,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 4,
           "left": "la_wall_pink_gf_l",
           "mids": [
             "la_wall_pink_gf_m"
@@ -5182,6 +5617,17 @@
           "x": 8,
           "y": 9,
           "w": 4,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 10,
+          "w": 4,
           "left": "la_wall_pink_gf_l",
           "mids": [
             "la_wall_pink_gf_m"
@@ -5283,6 +5729,17 @@
           "macro": "wall_span",
           "x": 4,
           "y": 9,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 10,
           "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -5353,22 +5810,23 @@
         {
           "part": "m082_prop_patio_fountain_2x1",
           "x": 1,
-          "y": 9
+          "y": 10
         },
         {
-          "part": "m082_door_talavera_arch_2x1",
+          "part": "m082_door_talavera_arch_2x2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 9,
           "y": 9
         }
       ],
-      "dualCells": 20,
+      "dualCells": 24,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m082_latam_mexico_colonial/assembled/m082_posada_patio_inn.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m082_latam_mexico_colonial/assembled/m082_posada_patio_inn.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m082_mariachi_plaza_cantina",
@@ -5381,18 +5839,18 @@
       "style": "mx-plaza-cantina",
       "interior": "cantina",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -5403,8 +5861,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:restaurant",
         "pack:m082_latam_mexico_colonial",
         "country:latam",
@@ -5426,7 +5882,9 @@
         "mariachi",
         "plaza",
         "cantina",
-        "music-bar"
+        "music-bar",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5516,6 +5974,17 @@
           "x": 0,
           "y": 7,
           "w": 6,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
           "left": "la_wall_yellow_gf_l",
           "mids": [
             "la_wall_yellow_gf_m"
@@ -5594,6 +6063,17 @@
           "x": 6,
           "y": 7,
           "w": 4,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 8,
+          "w": 4,
           "left": "la_wall_teal_gf_l",
           "mids": [
             "la_wall_teal_gf_m"
@@ -5651,24 +6131,25 @@
           "y": 6
         },
         {
-          "part": "m082_door_mezcal_cantina_2x1",
+          "part": "m082_door_mezcal_cantina_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "la_door_cantina_2x1",
+          "part": "la_door_cantina_2x2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 23,
+      "dualCells": 29,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m082_latam_mexico_colonial/assembled/m082_mariachi_plaza_cantina.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m082_latam_mexico_colonial/assembled/m082_mariachi_plaza_cantina.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m082_zocalo_baroque_arcade",
@@ -5681,24 +6162,24 @@
       "style": "mx-zocalo-baroque",
       "interior": "arcade_hall",
       "width": 12,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -5709,8 +6190,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m082_latam_mexico_colonial",
         "country:latam",
@@ -5734,7 +6213,9 @@
         "cdmx",
         "baroque",
         "arcade",
-        "historic-center"
+        "historic-center",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5833,6 +6314,17 @@
           "x": 4,
           "y": 9,
           "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 10,
+          "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -5923,6 +6415,17 @@
           "x": 0,
           "y": 9,
           "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 4,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -6012,6 +6515,17 @@
           "macro": "wall_span",
           "x": 8,
           "y": 9,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 10,
           "w": 4,
           "left": "la_wall_yellow_gf_l",
           "mids": [
@@ -6105,24 +6619,25 @@
           "y": 8
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "m082_door_talavera_arch_2x1",
+          "part": "m082_door_talavera_arch_2x2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "m082_door_mezcal_cantina_2x1",
+          "part": "m082_door_mezcal_cantina_2x2",
           "x": 9,
           "y": 9
         }
       ],
-      "dualCells": 30,
+      "dualCells": 36,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m082_latam_mexico_colonial/assembled/m082_zocalo_baroque_arcade.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m082_latam_mexico_colonial/assembled/m082_zocalo_baroque_arcade.png",
+      "tallGroundFloor": true
     }
   ]
 }

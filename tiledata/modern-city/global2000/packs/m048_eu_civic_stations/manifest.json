@@ -4,7 +4,7 @@
   "region": "eu",
   "title": "유럽 시청·중앙역·박물관·관공서 20종",
   "count": 20,
-  "uniqueTilesInPack": 215,
+  "uniqueTilesInPack": 234,
   "buildings": [
     {
       "id": "m048_eu_central_train_station",
@@ -17,24 +17,24 @@
       "style": "eu_beaux_arts_station",
       "interior": "station",
       "width": 14,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -45,8 +45,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:transit",
         "pack:m048_eu_civic_stations",
         "country:eu",
@@ -63,7 +61,9 @@
         "train-station",
         "gare",
         "hauptbahnhof",
-        "transit"
+        "transit",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -164,6 +164,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 14,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 14,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -290,6 +301,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 10,
+          "w": 8,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 11,
           "w": 8,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -573,34 +595,35 @@
           "y": 9
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 4,
           "y": 10
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 6,
           "y": 10
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 8,
           "y": 10
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 11,
           "y": 10
         }
       ],
-      "dualCells": 72,
+      "dualCells": 82,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m048_eu_civic_stations/assembled/m048_eu_central_train_station.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m048_eu_civic_stations/assembled/m048_eu_central_train_station.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m048_eu_suburban_rail_station",
@@ -613,18 +636,18 @@
       "style": "eu_suburban_station",
       "interior": "station",
       "width": 11,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1
         },
         {
           "x": 6,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -635,8 +658,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:transit",
         "pack:m048_eu_civic_stations",
         "country:eu",
@@ -652,7 +673,9 @@
         "suburban-station",
         "rail-station",
         "commuter",
-        "transit"
+        "transit",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -717,6 +740,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 7,
+          "w": 8,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
           "w": 8,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -807,6 +841,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 4,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 4,
           "left": "eu_wall_nordic_gf_l",
           "mids": [
@@ -925,29 +970,30 @@
           "y": 6
         },
         {
-          "part": "eu_door_med_1x1",
+          "part": "eu_door_med_1x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 6,
           "y": 7
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 9,
           "y": 7
         }
       ],
-      "dualCells": 30,
+      "dualCells": 35,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m048_eu_civic_stations/assembled/m048_eu_suburban_rail_station.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m048_eu_civic_stations/assembled/m048_eu_suburban_rail_station.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m048_eu_paris_metro_pavilion",
@@ -960,12 +1006,12 @@
       "style": "eu_art_nouveau_metro",
       "interior": "station",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -976,8 +1022,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:transit",
         "pack:m048_eu_civic_stations",
         "country:eu",
@@ -994,7 +1038,9 @@
         "metropolitain",
         "tram",
         "pavilion",
-        "transit"
+        "transit",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1060,6 +1106,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
             "eu_wall_haussmann_gf_m"
@@ -1107,24 +1164,25 @@
           "y": 4
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 2,
           "y": 5
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 4,
           "y": 5
         }
       ],
-      "dualCells": 14,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m048_eu_civic_stations/assembled/m048_eu_paris_metro_pavilion.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m048_eu_civic_stations/assembled/m048_eu_paris_metro_pavilion.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m048_eu_clock_tower_city_hall",
@@ -1137,24 +1195,24 @@
       "style": "eu_rathaus_baroque",
       "interior": "cityhall",
       "width": 14,
-      "height": 12,
+      "height": 13,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 11,
+          "y": 12,
           "w": 1,
           "h": 1
         },
         {
           "x": 6,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 11,
+          "y": 12,
           "w": 1,
           "h": 1
         }
@@ -1165,8 +1223,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m048_eu_civic_stations",
         "country:eu",
@@ -1183,7 +1239,9 @@
         "rathaus",
         "hotel-de-ville",
         "clock-tower",
-        "civic"
+        "civic",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1272,6 +1330,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 11,
+          "w": 14,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
           "w": 14,
           "left": "eu_wall_ochre_gf_l",
           "mids": [
@@ -1410,6 +1479,17 @@
           "macro": "wall_span",
           "x": 5,
           "y": 11,
+          "w": 4,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 12,
           "w": 4,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -1633,34 +1713,35 @@
           "y": 10
         },
         {
-          "part": "eu_door_med_1x1",
+          "part": "eu_door_med_1x2",
           "x": 2,
           "y": 11
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 4,
           "y": 11
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 6,
           "y": 11
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 9,
           "y": 11
         },
         {
-          "part": "eu_door_med_1x1",
+          "part": "eu_door_med_1x2",
           "x": 11,
           "y": 11
         }
       ],
-      "dualCells": 52,
+      "dualCells": 58,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m048_eu_civic_stations/assembled/m048_eu_clock_tower_city_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m048_eu_civic_stations/assembled/m048_eu_clock_tower_city_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m048_eu_neoclassical_courthouse",
@@ -1673,24 +1754,24 @@
       "style": "eu_neoclassical_justice",
       "interior": "courthouse",
       "width": 14,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -1701,8 +1782,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m048_eu_civic_stations",
         "country:eu",
@@ -1718,7 +1797,9 @@
         "courthouse",
         "palais-de-justice",
         "neoclassical",
-        "civic"
+        "civic",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1792,6 +1873,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 14,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 14,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -1906,6 +1998,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 9,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 10,
           "w": 8,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -2144,34 +2247,35 @@
           "y": 8
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 9,
           "y": 9
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 6,
           "y": 9
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 11,
           "y": 9
         }
       ],
-      "dualCells": 66,
+      "dualCells": 74,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m048_eu_civic_stations/assembled/m048_eu_neoclassical_courthouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m048_eu_civic_stations/assembled/m048_eu_neoclassical_courthouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m048_eu_heritage_post_office",
@@ -2184,12 +2288,12 @@
       "style": "eu_imperial_post",
       "interior": "postoffice",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -2200,8 +2304,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:civic",
         "pack:m048_eu_civic_stations",
         "country:eu",
@@ -2217,7 +2319,9 @@
         "post-office",
         "la-poste",
         "postamt",
-        "civic"
+        "civic",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2306,6 +2410,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 10,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 10,
           "left": "eu_wall_ochre_gf_l",
           "mids": [
@@ -2439,24 +2554,25 @@
           "y": 6
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 32,
+      "dualCells": 38,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m048_eu_civic_stations/assembled/m048_eu_heritage_post_office.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m048_eu_civic_stations/assembled/m048_eu_heritage_post_office.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m048_eu_brick_fire_station",
@@ -2469,24 +2585,24 @@
       "style": "eu_victorian_firehouse",
       "interior": "firestation",
       "width": 11,
-      "height": 9,
+      "height": 10,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 8,
+          "y": 9,
           "w": 1,
           "h": 1
         }
@@ -2497,8 +2613,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:safety",
         "pack:m048_eu_civic_stations",
         "country:eu",
@@ -2514,7 +2628,9 @@
         "fire-station",
         "firehouse",
         "feuerwehr",
-        "safety"
+        "safety",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2591,6 +2707,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 7,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 7,
           "left": "eu_wall_victorian_gf_l",
           "mids": [
@@ -2693,6 +2820,17 @@
           "macro": "wall_span",
           "x": 7,
           "y": 8,
+          "w": 4,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 9,
           "w": 4,
           "left": "eu_wall_victorian_gf_l",
           "mids": [
@@ -2831,29 +2969,30 @@
           "y": 7
         },
         {
-          "part": "m048_door_firebay_2x1",
+          "part": "m048_door_firebay_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "m048_door_firebay_2x1",
+          "part": "m048_door_firebay_2x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "eu_door_med_1x1",
+          "part": "eu_door_med_1x2",
           "x": 8,
           "y": 8
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 9,
           "y": 8
         }
       ],
-      "dualCells": 36,
+      "dualCells": 42,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m048_eu_civic_stations/assembled/m048_eu_brick_fire_station.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m048_eu_civic_stations/assembled/m048_eu_brick_fire_station.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m048_eu_metro_police_hq",
@@ -2866,18 +3005,18 @@
       "style": "eu_civic_fortress",
       "interior": "police",
       "width": 12,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -2888,8 +3027,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:safety",
         "pack:m048_eu_civic_stations",
         "country:eu",
@@ -2905,7 +3042,9 @@
         "police-hq",
         "metropolitan-police",
         "polizei",
-        "safety"
+        "safety",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2994,6 +3133,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 12,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 12,
           "left": "gl_wall_panelka_gf_l",
           "mids": [
@@ -3108,6 +3258,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 9,
+          "w": 6,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 10,
           "w": 6,
           "left": "gl_wall_panelka_gf_l",
           "mids": [
@@ -3341,24 +3502,25 @@
           "y": 8
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 9,
           "y": 9
         }
       ],
-      "dualCells": 52,
+      "dualCells": 58,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m048_eu_civic_stations/assembled/m048_eu_metro_police_hq.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m048_eu_civic_stations/assembled/m048_eu_metro_police_hq.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m048_eu_national_art_museum",
@@ -3371,24 +3533,24 @@
       "style": "eu_beaux_arts_museum",
       "interior": "museum",
       "width": 14,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -3399,8 +3561,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:culture",
         "pack:m048_eu_civic_stations",
         "country:eu",
@@ -3417,7 +3577,9 @@
         "fine-arts",
         "louvre",
         "gallery",
-        "culture"
+        "culture",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3506,6 +3668,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 14,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 14,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -3620,6 +3793,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 9,
+          "w": 8,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 10,
           "w": 8,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -3843,34 +4027,35 @@
           "y": 8
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 6,
           "y": 9
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 9,
           "y": 9
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 11,
           "y": 9
         }
       ],
-      "dualCells": 58,
+      "dualCells": 66,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m048_eu_civic_stations/assembled/m048_eu_national_art_museum.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m048_eu_civic_stations/assembled/m048_eu_national_art_museum.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m048_eu_classical_public_library",
@@ -3883,12 +4068,12 @@
       "style": "eu_classical_sandstone",
       "interior": "library",
       "width": 12,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -3899,8 +4084,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:civic",
         "pack:m048_eu_civic_stations",
         "country:eu",
@@ -3916,7 +4099,9 @@
         "public-library",
         "bibliotheque",
         "classical",
-        "civic"
+        "civic",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4017,6 +4202,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 12,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 12,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -4180,34 +4376,35 @@
           "y": 7
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 7,
           "y": 8
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 9,
           "y": 8
         }
       ],
-      "dualCells": 46,
+      "dualCells": 54,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m048_eu_civic_stations/assembled/m048_eu_classical_public_library.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m048_eu_civic_stations/assembled/m048_eu_classical_public_library.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m048_eu_covered_market_hall",
@@ -4220,24 +4417,24 @@
       "style": "eu_iron_market_hall",
       "interior": "market",
       "width": 14,
-      "height": 8,
-      "tier": "small",
+      "height": 9,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -4248,8 +4445,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m048_eu_civic_stations",
         "country:eu",
@@ -4266,7 +4461,9 @@
         "markthalle",
         "les-halles",
         "mercado",
-        "commercial"
+        "commercial",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4331,6 +4528,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 14,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 14,
           "left": "eu_wall_victorian_gf_l",
           "mids": [
@@ -4421,6 +4629,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 7,
+          "w": 8,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
           "w": 8,
           "left": "eu_wall_victorian_gf_l",
           "mids": [
@@ -4594,34 +4813,35 @@
           "y": 6
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 6,
           "y": 7
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 8,
           "y": 7
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 11,
           "y": 7
         }
       ],
-      "dualCells": 50,
+      "dualCells": 60,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m048_eu_civic_stations/assembled/m048_eu_covered_market_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m048_eu_civic_stations/assembled/m048_eu_covered_market_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m048_eu_river_ferry_terminal",
@@ -4634,24 +4854,24 @@
       "style": "eu_waterfront_terminal",
       "interior": "station",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -4662,8 +4882,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:transit",
         "pack:m048_eu_civic_stations",
         "country:eu",
@@ -4679,7 +4897,9 @@
         "river-cruise",
         "ferry-terminal",
         "waterfront",
-        "transit"
+        "transit",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -4744,6 +4964,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 12,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 12,
           "left": "eu_wall_nordic_gf_l",
           "mids": [
@@ -4834,6 +5065,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 7,
+          "w": 6,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
           "w": 6,
           "left": "eu_wall_nordic_gf_l",
           "mids": [
@@ -4957,24 +5199,25 @@
           "y": 6
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 9,
           "y": 7
         }
       ],
-      "dualCells": 36,
+      "dualCells": 42,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m048_eu_civic_stations/assembled/m048_eu_river_ferry_terminal.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m048_eu_civic_stations/assembled/m048_eu_river_ferry_terminal.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m048_eu_municipal_archives",
@@ -4987,12 +5230,12 @@
       "style": "eu_stone_archives",
       "interior": "library",
       "width": 10,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -5003,8 +5246,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:civic",
         "pack:m048_eu_civic_stations",
         "country:eu",
@@ -5020,7 +5261,9 @@
         "archives",
         "municipal-archives",
         "records",
-        "civic"
+        "civic",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -5118,6 +5361,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 10,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 10,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -5311,34 +5565,35 @@
           "y": 7
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 7,
           "y": 8
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 8,
           "y": 8
         }
       ],
-      "dualCells": 46,
+      "dualCells": 52,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m048_eu_civic_stations/assembled/m048_eu_municipal_archives.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m048_eu_civic_stations/assembled/m048_eu_municipal_archives.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m048_eu_diplomatic_embassy",
@@ -5351,18 +5606,18 @@
       "style": "eu_haussmann_embassy",
       "interior": "embassy",
       "width": 12,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 8,
+          "y": 9,
           "w": 1,
           "h": 1
         },
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -5373,8 +5628,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m048_eu_civic_stations",
         "country:eu",
@@ -5391,7 +5644,9 @@
         "diplomatic",
         "consulate",
         "palace",
-        "civic"
+        "civic",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5492,6 +5747,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 12,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 12,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -5665,24 +5931,25 @@
           "y": 7
         },
         {
-          "part": "eu_door_med_1x1",
+          "part": "eu_door_med_1x2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 9,
           "y": 8
         }
       ],
-      "dualCells": 39,
+      "dualCells": 44,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m048_eu_civic_stations/assembled/m048_eu_diplomatic_embassy.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m048_eu_civic_stations/assembled/m048_eu_diplomatic_embassy.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m048_eu_opera_symphony_house",
@@ -5695,24 +5962,24 @@
       "style": "eu_baroque_opera",
       "interior": "theater",
       "width": 14,
-      "height": 12,
+      "height": 13,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -5723,8 +5990,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:culture",
         "pack:m048_eu_civic_stations",
         "country:eu",
@@ -5741,7 +6006,9 @@
         "symphony",
         "palais-garnier",
         "theater",
-        "culture"
+        "culture",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5827,6 +6094,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 11,
+          "w": 14,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
           "w": 14,
           "left": "eu_wall_ochre_gf_l",
           "mids": [
@@ -5965,6 +6243,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 11,
+          "w": 8,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 12,
           "w": 8,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -6253,34 +6542,35 @@
           "y": 10
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 4,
           "y": 11
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 6,
           "y": 11
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 9,
           "y": 11
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 11,
           "y": 11
         }
       ],
-      "dualCells": 74,
+      "dualCells": 82,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m048_eu_civic_stations/assembled/m048_eu_opera_symphony_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m048_eu_civic_stations/assembled/m048_eu_opera_symphony_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m048_eu_concert_conservatory",
@@ -6293,18 +6583,18 @@
       "style": "eu_med_conservatory",
       "interior": "theater",
       "width": 10,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 1,
           "h": 1
         },
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -6315,8 +6605,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:culture",
         "pack:m048_eu_civic_stations",
         "country:eu",
@@ -6332,7 +6620,9 @@
         "conservatory",
         "concert-hall",
         "music-hall",
-        "culture"
+        "culture",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -6433,6 +6723,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 10,
+          "left": "eu_wall_med_l",
+          "mids": [
+            "eu_wall_med_mA"
+          ],
+          "right": "eu_wall_med_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 10,
           "left": "eu_wall_med_gf_l",
           "mids": [
@@ -6571,29 +6872,30 @@
           "y": 7
         },
         {
-          "part": "eu_door_med_1x1",
+          "part": "eu_door_med_1x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 7,
           "y": 8
         }
       ],
-      "dualCells": 38,
+      "dualCells": 44,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m048_eu_civic_stations/assembled/m048_eu_concert_conservatory.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m048_eu_civic_stations/assembled/m048_eu_concert_conservatory.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m048_eu_historic_stock_exchange",
@@ -6606,18 +6908,18 @@
       "style": "eu_bourse_classical",
       "interior": "bank",
       "width": 12,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -6628,8 +6930,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m048_eu_civic_stations",
         "country:eu",
@@ -6646,7 +6946,9 @@
         "bourse",
         "beurs",
         "finance",
-        "civic"
+        "civic",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -6735,6 +7037,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 12,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 12,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -6849,6 +7162,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 9,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 10,
           "w": 6,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -7062,34 +7386,35 @@
           "y": 8
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 3,
           "y": 9
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 7,
           "y": 9
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 10,
           "y": 9
         }
       ],
-      "dualCells": 54,
+      "dualCells": 62,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m048_eu_civic_stations/assembled/m048_eu_historic_stock_exchange.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m048_eu_civic_stations/assembled/m048_eu_historic_stock_exchange.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m048_eu_tourist_heritage_center",
@@ -7102,12 +7427,12 @@
       "style": "eu_heritage_pavilion",
       "interior": "office",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -7118,8 +7443,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m048_eu_civic_stations",
         "country:eu",
@@ -7135,7 +7458,9 @@
         "tourist-center",
         "heritage-center",
         "visitor-info",
-        "civic"
+        "civic",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -7212,6 +7537,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 8,
+          "left": "eu_wall_med_l",
+          "mids": [
+            "eu_wall_med_mA"
+          ],
+          "right": "eu_wall_med_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 8,
           "left": "eu_wall_med_gf_l",
           "mids": [
@@ -7305,24 +7641,25 @@
           "y": 5
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 21,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m048_eu_civic_stations/assembled/m048_eu_tourist_heritage_center.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m048_eu_civic_stations/assembled/m048_eu_tourist_heritage_center.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m048_eu_district_registry_office",
@@ -7335,12 +7672,12 @@
       "style": "eu_mairie_ochre",
       "interior": "office",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -7351,8 +7688,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:civic",
         "pack:m048_eu_civic_stations",
         "country:eu",
@@ -7368,7 +7703,9 @@
         "registry-office",
         "mairie",
         "standesamt",
-        "civic"
+        "civic",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -7457,6 +7794,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 10,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 10,
           "left": "eu_wall_ochre_gf_l",
           "mids": [
@@ -7580,24 +7928,25 @@
           "y": 6
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 30,
+      "dualCells": 36,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m048_eu_civic_stations/assembled/m048_eu_district_registry_office.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m048_eu_civic_stations/assembled/m048_eu_district_registry_office.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m048_eu_flagship_grand_central",
@@ -7610,30 +7959,30 @@
       "style": "eu_flagship_terminus",
       "interior": "station",
       "width": 16,
-      "height": 13,
+      "height": 14,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         }
@@ -7644,8 +7993,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:transit",
         "pack:m048_eu_civic_stations",
         "country:eu",
@@ -7662,7 +8009,9 @@
         "flagship-station",
         "antwerp-central",
         "landmark",
-        "transit"
+        "transit",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -7751,6 +8100,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 12,
+          "w": 16,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
           "w": 16,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -7877,6 +8237,17 @@
           "macro": "wall_span",
           "x": 4,
           "y": 12,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 13,
           "w": 8,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -8028,6 +8399,17 @@
           "x": 2,
           "y": 12,
           "w": 4,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 13,
+          "w": 4,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
             "eu_wall_haussmann_gf_m"
@@ -8177,6 +8559,17 @@
           "macro": "wall_span",
           "x": 10,
           "y": 12,
+          "w": 4,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 13,
           "w": 4,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -8540,39 +8933,40 @@
           "y": 11
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 1,
           "y": 12
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 3,
           "y": 12
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 6,
           "y": 12
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 8,
           "y": 12
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 11,
           "y": 12
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 14,
           "y": 12
         }
       ],
-      "dualCells": 98,
+      "dualCells": 108,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m048_eu_civic_stations/assembled/m048_eu_flagship_grand_central.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m048_eu_civic_stations/assembled/m048_eu_flagship_grand_central.png",
+      "tallGroundFloor": true
     }
   ]
 }

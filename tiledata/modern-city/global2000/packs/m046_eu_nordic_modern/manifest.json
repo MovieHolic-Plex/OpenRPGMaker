@@ -4,7 +4,7 @@
   "region": "eu",
   "title": "유럽 북유럽 목조·친환경 모던 20종",
   "count": 20,
-  "uniqueTilesInPack": 181,
+  "uniqueTilesInPack": 199,
   "buildings": [
     {
       "id": "m046_nyhavn_harbor_townhouse",
@@ -17,12 +17,12 @@
       "style": "eu-nordic-nyhavn",
       "interior": "house",
       "width": 5,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1
         }
@@ -33,8 +33,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m046_eu_nordic_modern",
         "country:eu",
@@ -52,7 +50,9 @@
         "코펜하겐",
         "뉘하운",
         "타운하우스",
-        "북유럽"
+        "북유럽",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -152,6 +152,17 @@
           "x": 0,
           "y": 7,
           "w": 5,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
           "left": "eu_wall_victorian_gf_l",
           "mids": [
             "eu_wall_victorian_gf_m"
@@ -199,19 +210,20 @@
           "y": 6
         },
         {
-          "part": "eu_door_med_1x1",
+          "part": "eu_door_med_1x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 2,
           "y": 7
         }
       ],
-      "dualCells": 13,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_nyhavn_harbor_townhouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_nyhavn_harbor_townhouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m046_gamla_stan_townhouse",
@@ -224,12 +236,12 @@
       "style": "eu-nordic-stockholm",
       "interior": "apartment",
       "width": 6,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -240,8 +252,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m046_eu_nordic_modern",
         "country:eu",
@@ -258,7 +268,9 @@
         "nordic",
         "스톡홀름",
         "감라스탄",
-        "타운하우스"
+        "타운하우스",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -358,6 +370,17 @@
           "x": 0,
           "y": 7,
           "w": 6,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
             "eu_wall_haussmann_gf_m"
@@ -410,24 +433,25 @@
           "y": 6
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 4,
           "y": 7
         }
       ],
-      "dualCells": 15,
+      "dualCells": 19,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_gamla_stan_townhouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_gamla_stan_townhouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m046_nordic_cedar_eco_house",
@@ -440,12 +464,12 @@
       "style": "eu-nordic-eco",
       "interior": "house",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -456,8 +480,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m046_eu_nordic_modern",
         "country:eu",
@@ -474,7 +496,9 @@
         "scandinavian",
         "친환경주택",
         "목조주택",
-        "시더"
+        "시더",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -542,6 +566,17 @@
           "x": 0,
           "y": 5,
           "w": 4,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
           "left": "eu_wall_nordic_gf_l",
           "mids": [
             "eu_wall_nordic_gf_m"
@@ -601,6 +636,17 @@
           "x": 4,
           "y": 5,
           "w": 3,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 3,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
             "gl_wall_glass_dubai_gf_m"
@@ -633,19 +679,20 @@
           "y": 4
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 4,
           "y": 5
         }
       ],
-      "dualCells": 15,
+      "dualCells": 19,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_nordic_cedar_eco_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_nordic_cedar_eco_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m046_oslo_fjord_timber_apt",
@@ -658,12 +705,12 @@
       "style": "eu-nordic-timber",
       "interior": "apartment",
       "width": 9,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -674,8 +721,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m046_eu_nordic_modern",
         "country:eu",
@@ -692,7 +737,9 @@
         "mass-timber",
         "오슬로",
         "목조아파트",
-        "피오르"
+        "피오르",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -935,6 +982,17 @@
           "x": 0,
           "y": 8,
           "w": 9,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 9,
           "left": "gl_wall_panelka_gf_l",
           "mids": [
             "gl_wall_panelka_gf_m"
@@ -1007,24 +1065,25 @@
           "y": 7
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 3,
           "y": 8
         },
         {
           "part": "m046_prop_bike_shelter_2x1",
           "x": 6,
-          "y": 8
+          "y": 9
         }
       ],
-      "dualCells": 31,
+      "dualCells": 35,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_oslo_fjord_timber_apt.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_oslo_fjord_timber_apt.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m046_scandi_fika_bakery",
@@ -1037,12 +1096,12 @@
       "style": "eu-nordic-cafe",
       "interior": "cafe",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -1053,8 +1112,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m046_eu_nordic_modern",
         "country:eu",
@@ -1072,7 +1129,9 @@
         "sweden",
         "피카",
         "베이커리",
-        "카페"
+        "카페",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1148,6 +1207,17 @@
           "x": 0,
           "y": 5,
           "w": 7,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
           "left": "eu_wall_nordic_gf_l",
           "mids": [
             "eu_wall_nordic_gf_m"
@@ -1190,19 +1260,20 @@
           "y": 4
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 4,
           "y": 5
         }
       ],
-      "dualCells": 14,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_scandi_fika_bakery.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_scandi_fika_bakery.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m046_nordic_furniture_showroom",
@@ -1215,12 +1286,12 @@
       "style": "eu-nordic-design",
       "interior": "shop",
       "width": 9,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1231,8 +1302,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m046_eu_nordic_modern",
         "country:eu",
@@ -1249,7 +1318,9 @@
         "scandinavian",
         "가구쇼룸",
         "미니멀",
-        "디자인"
+        "디자인",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1339,6 +1410,17 @@
           "x": 0,
           "y": 6,
           "w": 9,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
           "left": "eu_wall_nordic_gf_l",
           "mids": [
             "eu_wall_nordic_gf_m"
@@ -1401,24 +1483,25 @@
           "y": 5
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 30,
+      "dualCells": 36,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_nordic_furniture_showroom.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_nordic_furniture_showroom.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m046_green_roof_ecoblock",
@@ -1431,18 +1514,18 @@
       "style": "eu-nordic-eco",
       "interior": "apartment",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1
         }
@@ -1453,8 +1536,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m046_eu_nordic_modern",
         "country:eu",
@@ -1471,7 +1552,9 @@
         "apartment",
         "그린루프",
         "친환경",
-        "주거블록"
+        "주거블록",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1568,6 +1651,17 @@
           "x": 0,
           "y": 7,
           "w": 6,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
           "left": "eu_wall_nordic_gf_l",
           "mids": [
             "eu_wall_nordic_gf_m"
@@ -1638,6 +1732,17 @@
           "macro": "wall_span",
           "x": 6,
           "y": 7,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 8,
           "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -1711,24 +1816,25 @@
           "y": 6
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "gl_door_apt_1x1",
+          "part": "gl_door_apt_1x2",
           "x": 6,
           "y": 7
         },
         {
           "part": "m046_prop_bike_shelter_2x1",
           "x": 7,
-          "y": 7
+          "y": 8
         }
       ],
-      "dualCells": 32,
+      "dualCells": 35,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_green_roof_ecoblock.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_green_roof_ecoblock.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m046_solar_passive_townhouse",
@@ -1741,18 +1847,18 @@
       "style": "eu-nordic-passive",
       "interior": "house",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 6,
+          "y": 7,
           "w": 1,
           "h": 1
         }
@@ -1763,8 +1869,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m046_eu_nordic_modern",
         "country:eu",
@@ -1780,7 +1884,9 @@
         "nordic",
         "태양광",
         "패시브하우스",
-        "연립주택"
+        "연립주택",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -1873,6 +1979,17 @@
           "x": 0,
           "y": 6,
           "w": 8,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
           "left": "eu_wall_nordic_gf_l",
           "mids": [
             "eu_wall_nordic_gf_m"
@@ -1915,24 +2032,25 @@
           "y": 5
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "eu_door_med_1x1",
+          "part": "eu_door_med_1x2",
           "x": 5,
           "y": 6
         },
         {
           "part": "eu_prop_flowerbox_1x1",
           "x": 6,
-          "y": 6
+          "y": 7
         }
       ],
-      "dualCells": 19,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_solar_passive_townhouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_solar_passive_townhouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m046_falu_red_nordic_cottage",
@@ -1945,12 +2063,12 @@
       "style": "eu-nordic-cottage",
       "interior": "house",
       "width": 6,
-      "height": 5,
+      "height": 6,
       "tier": "small",
       "doorEvents": [
         {
           "x": 2,
-          "y": 4,
+          "y": 5,
           "w": 1,
           "h": 1
         }
@@ -1961,8 +2079,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m046_eu_nordic_modern",
         "country:eu",
@@ -1979,7 +2095,9 @@
         "nordic",
         "코티지",
         "빨간목조주택",
-        "북유럽주택"
+        "북유럽주택",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2043,6 +2161,17 @@
           "x": 0,
           "y": 4,
           "w": 6,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
           "left": "eu_wall_victorian_gf_l",
           "mids": [
             "eu_wall_victorian_gf_m"
@@ -2070,19 +2199,20 @@
           "y": 3
         },
         {
-          "part": "eu_door_med_1x1",
+          "part": "eu_door_med_1x2",
           "x": 2,
           "y": 4
         },
         {
           "part": "eu_prop_flowerbox_1x1",
           "x": 4,
-          "y": 4
+          "y": 5
         }
       ],
-      "dualCells": 7,
+      "dualCells": 8,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_falu_red_nordic_cottage.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_falu_red_nordic_cottage.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m046_helsinki_func_white_apt",
@@ -2095,12 +2225,12 @@
       "style": "eu-nordic-functionalist",
       "interior": "apartment",
       "width": 9,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -2111,8 +2241,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m046_eu_nordic_modern",
         "country:eu",
@@ -2129,7 +2257,9 @@
         "apartment",
         "헬싱키",
         "기능주의",
-        "아파트"
+        "아파트",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2238,6 +2368,17 @@
           "x": 0,
           "y": 8,
           "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 9,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -2380,24 +2521,25 @@
           "y": 7
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 3,
           "y": 8
         },
         {
           "part": "m046_prop_bike_shelter_2x1",
           "x": 6,
-          "y": 8
+          "y": 9
         }
       ],
-      "dualCells": 44,
+      "dualCells": 48,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_helsinki_func_white_apt.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_helsinki_func_white_apt.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m046_nordic_design_studio",
@@ -2410,12 +2552,12 @@
       "style": "eu-nordic-studio",
       "interior": "office",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2426,8 +2568,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m046_eu_nordic_modern",
         "country:eu",
@@ -2443,7 +2583,9 @@
         "atelier",
         "디자인스튜디오",
         "건축사무소",
-        "오피스"
+        "오피스",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2533,6 +2675,17 @@
           "x": 0,
           "y": 6,
           "w": 8,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
           "left": "eu_wall_nordic_gf_l",
           "mids": [
             "eu_wall_nordic_gf_m"
@@ -2595,24 +2748,25 @@
           "y": 5
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 5,
           "y": 6
         }
       ],
-      "dualCells": 30,
+      "dualCells": 36,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_nordic_design_studio.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_nordic_design_studio.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m046_lakeside_sauna_pavilion",
@@ -2625,12 +2779,12 @@
       "style": "eu-nordic-sauna",
       "interior": "bathhouse",
       "width": 7,
-      "height": 5,
-      "tier": "small",
+      "height": 6,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 4,
+          "y": 5,
           "w": 2,
           "h": 1
         }
@@ -2641,8 +2795,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:civic",
         "pack:m046_eu_nordic_modern",
         "country:eu",
@@ -2659,7 +2811,9 @@
         "pavilion",
         "사우나",
         "호숫가",
-        "파빌리온"
+        "파빌리온",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2723,6 +2877,17 @@
           "x": 0,
           "y": 4,
           "w": 7,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
           "left": "eu_wall_nordic_gf_l",
           "mids": [
             "eu_wall_nordic_gf_m"
@@ -2745,19 +2910,20 @@
           "y": 3
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 1,
           "y": 4
         },
         {
-          "part": "m046_win_nordic_glass_2x1",
+          "part": "m046_win_nordic_glass_2x1_gf2",
           "x": 4,
           "y": 4
         }
       ],
-      "dualCells": 9,
+      "dualCells": 13,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_lakeside_sauna_pavilion.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_lakeside_sauna_pavilion.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m046_bike_commuter_courtyard",
@@ -2770,12 +2936,12 @@
       "style": "eu-nordic-courtyard",
       "interior": "apartment",
       "width": 11,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -2786,8 +2952,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m046_eu_nordic_modern",
         "country:eu",
@@ -2804,7 +2968,9 @@
         "apartment",
         "자전거",
         "중정주택",
-        "친환경아파트"
+        "친환경아파트",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2898,6 +3064,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 4,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 4,
           "left": "eu_wall_ochre_gf_l",
           "mids": [
@@ -2970,6 +3147,17 @@
           "x": 4,
           "y": 7,
           "w": 3,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 3,
           "left": "eu_wall_nordic_gf_l",
           "mids": [
             "eu_wall_nordic_gf_m"
@@ -3068,6 +3256,17 @@
           "x": 7,
           "y": 7,
           "w": 4,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 8,
+          "w": 4,
           "left": "eu_wall_ochre_gf_l",
           "mids": [
             "eu_wall_ochre_gf_m"
@@ -3137,22 +3336,23 @@
         {
           "part": "m046_prop_bike_shelter_2x1",
           "x": 1,
-          "y": 7
+          "y": 8
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 4,
           "y": 7
         },
         {
           "part": "m046_prop_bike_shelter_2x1",
           "x": 8,
-          "y": 7
+          "y": 8
         }
       ],
-      "dualCells": 23,
+      "dualCells": 25,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_bike_commuter_courtyard.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_bike_commuter_courtyard.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m046_nordic_public_library",
@@ -3165,12 +3365,12 @@
       "style": "eu-nordic-civic",
       "interior": "library",
       "width": 11,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -3181,8 +3381,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:civic",
         "pack:m046_eu_nordic_modern",
         "country:eu",
@@ -3199,7 +3397,9 @@
         "cultural",
         "도서관",
         "공공도서관",
-        "북유럽"
+        "북유럽",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3304,6 +3504,17 @@
           "x": 0,
           "y": 7,
           "w": 11,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 11,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -3366,24 +3577,25 @@
           "y": 5
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 8,
           "y": 7
         }
       ],
-      "dualCells": 26,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_nordic_public_library.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_nordic_public_library.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m046_waterfront_seafood_hall",
@@ -3396,12 +3608,12 @@
       "style": "eu-nordic-harbor",
       "interior": "market",
       "width": 10,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -3412,8 +3624,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m046_eu_nordic_modern",
         "country:eu",
@@ -3430,7 +3640,9 @@
         "nordic",
         "수산시장",
         "마켓홀",
-        "항구"
+        "항구",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3511,6 +3723,17 @@
           "x": 0,
           "y": 5,
           "w": 10,
+          "left": "eu_wall_med_l",
+          "mids": [
+            "eu_wall_med_mA"
+          ],
+          "right": "eu_wall_med_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
           "left": "eu_wall_med_gf_l",
           "mids": [
             "eu_wall_med_gf_m"
@@ -3553,24 +3776,25 @@
           "y": 4
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 4,
           "y": 5
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 7,
           "y": 5
         }
       ],
-      "dualCells": 22,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_waterfront_seafood_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_waterfront_seafood_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m046_eco_kindergarten_hall",
@@ -3583,12 +3807,12 @@
       "style": "eu-nordic-eco",
       "interior": "school",
       "width": 9,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -3599,8 +3823,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m046_eu_nordic_modern",
         "country:eu",
@@ -3617,7 +3839,9 @@
         "nordic",
         "유치원",
         "친환경",
-        "목조"
+        "목조",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3695,6 +3919,17 @@
           "x": 0,
           "y": 5,
           "w": 9,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
           "left": "eu_wall_nordic_gf_l",
           "mids": [
             "eu_wall_nordic_gf_m"
@@ -3739,22 +3974,23 @@
         {
           "part": "m046_prop_bike_shelter_2x1",
           "x": 1,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 4,
           "y": 5
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 6,
           "y": 5
         }
       ],
-      "dualCells": 23,
+      "dualCells": 27,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_eco_kindergarten_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_eco_kindergarten_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m046_organic_grocery_deli",
@@ -3767,12 +4003,12 @@
       "style": "eu-nordic-retail",
       "interior": "shop",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -3783,8 +4019,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m046_eu_nordic_modern",
         "country:eu",
@@ -3801,7 +4035,9 @@
         "eco",
         "오가닉",
         "식료품점",
-        "델리"
+        "델리",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3874,6 +4110,17 @@
           "x": 0,
           "y": 5,
           "w": 8,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
           "left": "eu_wall_nordic_gf_l",
           "mids": [
             "eu_wall_nordic_gf_m"
@@ -3916,24 +4163,25 @@
           "y": 4
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 3,
           "y": 5
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 5,
           "y": 5
         }
       ],
-      "dualCells": 20,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_organic_grocery_deli.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_organic_grocery_deli.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m046_boutique_nordic_hotel",
@@ -3946,12 +4194,12 @@
       "style": "eu-nordic-hotel",
       "interior": "hotel",
       "width": 10,
-      "height": 10,
+      "height": 11,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -3962,8 +4210,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m046_eu_nordic_modern",
         "country:eu",
@@ -3978,7 +4224,9 @@
         "scandinavian",
         "hotel",
         "부티크호텔",
-        "디자인호텔"
+        "디자인호텔",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4238,6 +4486,17 @@
           "x": 0,
           "y": 9,
           "w": 10,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 10,
           "left": "eu_wall_nordic_gf_l",
           "mids": [
             "eu_wall_nordic_gf_m"
@@ -4315,24 +4574,25 @@
           "y": 8
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 7,
           "y": 9
         }
       ],
-      "dualCells": 36,
+      "dualCells": 42,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_boutique_nordic_hotel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_boutique_nordic_hotel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m046_twin_timber_concrete_loft",
@@ -4345,18 +4605,18 @@
       "style": "eu-nordic-loft",
       "interior": "apartment",
       "width": 12,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -4367,8 +4627,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m046_eu_nordic_modern",
         "country:eu",
@@ -4385,7 +4643,9 @@
         "waterfront",
         "로프트",
         "목조콘크리트",
-        "트윈블록"
+        "트윈블록",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4494,6 +4754,17 @@
           "x": 0,
           "y": 8,
           "w": 5,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 5,
           "left": "eu_wall_nordic_gf_l",
           "mids": [
             "eu_wall_nordic_gf_m"
@@ -4559,6 +4830,17 @@
           "macro": "wall_span",
           "x": 5,
           "y": 8,
+          "w": 2,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 9,
           "w": 2,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
@@ -4672,6 +4954,17 @@
           "x": 7,
           "y": 8,
           "w": 5,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 9,
+          "w": 5,
           "left": "gl_wall_panelka_gf_l",
           "mids": [
             "gl_wall_panelka_gf_m"
@@ -4704,7 +4997,7 @@
           "y": 6
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 1,
           "y": 8
         },
@@ -4726,7 +5019,7 @@
         {
           "part": "m046_prop_bike_shelter_2x1",
           "x": 5,
-          "y": 8
+          "y": 9
         },
         {
           "part": "gl_win_ribbon",
@@ -4764,14 +5057,15 @@
           "y": 6
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 9,
           "y": 8
         }
       ],
-      "dualCells": 37,
+      "dualCells": 41,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_twin_timber_concrete_loft.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_twin_timber_concrete_loft.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m046_flagship_nordic_cultural_center",
@@ -4784,18 +5078,18 @@
       "style": "eu-nordic-landmark",
       "interior": "museum",
       "width": 13,
-      "height": 11,
-      "tier": "medium",
+      "height": 12,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -4806,8 +5100,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m046_eu_nordic_modern",
         "country:eu",
@@ -4824,7 +5116,9 @@
         "scandinavian",
         "문화센터",
         "랜드마크",
-        "미술관"
+        "미술관",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -5102,6 +5396,17 @@
           "x": 0,
           "y": 10,
           "w": 13,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 13,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -5231,37 +5536,38 @@
         {
           "part": "m046_prop_bike_shelter_2x1",
           "x": 0,
-          "y": 10
+          "y": 11
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 2,
           "y": 10
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 4,
           "y": 10
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 7,
           "y": 10
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 9,
           "y": 10
         },
         {
           "part": "m046_prop_bike_shelter_2x1",
           "x": 11,
-          "y": 10
+          "y": 11
         }
       ],
-      "dualCells": 55,
+      "dualCells": 63,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_flagship_nordic_cultural_center.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_flagship_nordic_cultural_center.png",
+      "tallGroundFloor": true
     }
   ]
 }

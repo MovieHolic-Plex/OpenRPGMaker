@@ -4,7 +4,7 @@
   "region": "sea",
   "title": "동남아 발리·열대 리조트·빌라 20종",
   "count": 20,
-  "uniqueTilesInPack": 141,
+  "uniqueTilesInPack": 158,
   "buildings": [
     {
       "id": "m054_bali_garden_bungalow",
@@ -17,12 +17,12 @@
       "style": "sea-bali-thatch",
       "interior": "house",
       "width": 5,
-      "height": 5,
+      "height": 6,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 4,
+          "y": 5,
           "w": 2,
           "h": 1
         }
@@ -33,8 +33,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m054_sea_tropical_resort",
         "country:sea",
@@ -50,7 +48,9 @@
         "발리",
         "방갈로",
         "초가지붕",
-        "리조트"
+        "리조트",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -104,6 +104,17 @@
           "x": 0,
           "y": 4,
           "w": 5,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
           "left": "sea_wall_teak_gf_l",
           "mids": [
             "sea_wall_teak_gf_m"
@@ -133,22 +144,23 @@
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 0,
-          "y": 4
+          "y": 5
         },
         {
-          "part": "sea_door_teak_2x1",
+          "part": "sea_door_teak_2x2",
           "x": 1,
           "y": 4
         },
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 4,
-          "y": 4
+          "y": 5
         }
       ],
-      "dualCells": 9,
+      "dualCells": 11,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m054_sea_tropical_resort/assembled/m054_bali_garden_bungalow.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m054_sea_tropical_resort/assembled/m054_bali_garden_bungalow.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m054_teak_resort_villa_2f",
@@ -161,12 +173,12 @@
       "style": "sea-tropical-teak",
       "interior": "hotel",
       "width": 7,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -177,8 +189,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m054_sea_tropical_resort",
         "country:sea",
@@ -194,7 +204,9 @@
         "2f",
         "티크목",
         "빌라",
-        "리조트"
+        "리조트",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -277,6 +289,17 @@
           "x": 0,
           "y": 6,
           "w": 7,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
           "left": "sea_wall_teak_gf_l",
           "mids": [
             "sea_wall_teak_gf_m"
@@ -316,27 +339,28 @@
         {
           "part": "m054_prop_palm_frangipani_1x2",
           "x": 0,
-          "y": 5
+          "y": 6
         },
         {
           "part": "m054_prop_palm_frangipani_1x2",
           "x": 6,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "sea_door_teak_2x1",
+          "part": "sea_door_teak_2x2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "sea_win_breeze",
+          "part": "sea_win_breeze_gf2",
           "x": 4,
           "y": 6
         }
       ],
-      "dualCells": 17,
+      "dualCells": 20,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m054_sea_tropical_resort/assembled/m054_teak_resort_villa_2f.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m054_sea_tropical_resort/assembled/m054_teak_resort_villa_2f.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m054_beachside_cafe_pavilion",
@@ -349,12 +373,12 @@
       "style": "sea-beach-pavilion",
       "interior": "cafe",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -365,8 +389,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m054_sea_tropical_resort",
         "country:sea",
@@ -381,7 +403,9 @@
         "danang",
         "해변",
         "카페",
-        "파빌리온"
+        "파빌리온",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -447,6 +471,17 @@
           "x": 0,
           "y": 5,
           "w": 8,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
           "left": "sea_wall_teak_gf_l",
           "mids": [
             "sea_wall_teak_gf_m"
@@ -486,32 +521,33 @@
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 0,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "sea_door_glass_2x1",
+          "part": "sea_door_glass_2x2",
           "x": 3,
           "y": 5
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 5,
           "y": 5
         },
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 7,
-          "y": 5
+          "y": 6
         }
       ],
-      "dualCells": 18,
+      "dualCells": 24,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m054_sea_tropical_resort/assembled/m054_beachside_cafe_pavilion.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m054_sea_tropical_resort/assembled/m054_beachside_cafe_pavilion.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m054_infinity_terrace_lodge",
@@ -524,18 +560,18 @@
       "style": "sea-modern-resort",
       "interior": "hotel",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -546,8 +582,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m054_sea_tropical_resort",
         "country:sea",
@@ -563,7 +597,9 @@
         "villa",
         "인피니티",
         "테라스",
-        "리조트"
+        "리조트",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -696,6 +732,17 @@
           "x": 0,
           "y": 7,
           "w": 10,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
           "left": "sea_wall_teak_gf_l",
           "mids": [
             "sea_wall_teak_gf_m"
@@ -740,32 +787,33 @@
         {
           "part": "m054_prop_palm_frangipani_1x2",
           "x": 0,
-          "y": 6
+          "y": 7
         },
         {
           "part": "m054_prop_palm_frangipani_1x2",
           "x": 9,
-          "y": 6
+          "y": 7
         },
         {
-          "part": "sea_door_glass_2x1",
+          "part": "sea_door_glass_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "sea_door_teak_2x1",
+          "part": "sea_door_teak_2x2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 26,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m054_sea_tropical_resort/assembled/m054_infinity_terrace_lodge.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m054_sea_tropical_resort/assembled/m054_infinity_terrace_lodge.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m054_yoga_retreat_hall",
@@ -778,12 +826,12 @@
       "style": "sea-ubud-shala",
       "interior": "hall",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -794,8 +842,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m054_sea_tropical_resort",
         "country:sea",
@@ -811,7 +857,9 @@
         "bali",
         "우붓",
         "요가",
-        "웰니스"
+        "웰니스",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -894,6 +942,17 @@
           "x": 0,
           "y": 6,
           "w": 8,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
           "left": "sea_wall_teak_gf_l",
           "mids": [
             "sea_wall_teak_gf_m"
@@ -933,32 +992,33 @@
         {
           "part": "m054_prop_palm_frangipani_1x2",
           "x": 0,
-          "y": 5
+          "y": 6
         },
         {
           "part": "m054_prop_palm_frangipani_1x2",
           "x": 7,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "sea_win_breeze",
+          "part": "sea_win_breeze_gf2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "sea_door_teak_2x1",
+          "part": "sea_door_teak_2x2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "sea_win_breeze",
+          "part": "sea_win_breeze_gf2",
           "x": 5,
           "y": 6
         }
       ],
-      "dualCells": 18,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m054_sea_tropical_resort/assembled/m054_yoga_retreat_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m054_sea_tropical_resort/assembled/m054_yoga_retreat_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m054_bamboo_surf_shack",
@@ -971,12 +1031,12 @@
       "style": "sea-surf-shack",
       "interior": "shop",
       "width": 6,
-      "height": 5,
+      "height": 6,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 4,
+          "y": 5,
           "w": 2,
           "h": 1
         }
@@ -987,8 +1047,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m054_sea_tropical_resort",
         "country:sea",
@@ -1004,7 +1062,9 @@
         "bamboo",
         "서핑",
         "비치샵",
-        "대나무"
+        "대나무",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -1063,6 +1123,17 @@
           "x": 0,
           "y": 4,
           "w": 6,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
           "left": "sea_wall_teak_gf_l",
           "mids": [
             "sea_wall_teak_gf_m"
@@ -1097,22 +1168,23 @@
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 0,
-          "y": 4
+          "y": 5
         },
         {
-          "part": "sea_door_shutter_2x1",
+          "part": "sea_door_shutter_2x2",
           "x": 1,
           "y": 4
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 3,
           "y": 4
         }
       ],
-      "dualCells": 13,
+      "dualCells": 17,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m054_sea_tropical_resort/assembled/m054_bamboo_surf_shack.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m054_sea_tropical_resort/assembled/m054_bamboo_surf_shack.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m054_palm_spa_sanctuary",
@@ -1125,12 +1197,12 @@
       "style": "sea-bali-spa",
       "interior": "spa",
       "width": 11,
-      "height": 7,
+      "height": 8,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1141,8 +1213,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m054_sea_tropical_resort",
         "country:sea",
@@ -1158,7 +1228,9 @@
         "wellness",
         "스파",
         "야자",
-        "리조트"
+        "리조트",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1328,6 +1400,17 @@
           "x": 0,
           "y": 6,
           "w": 11,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 11,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -1377,37 +1460,38 @@
         {
           "part": "m054_prop_palm_frangipani_1x2",
           "x": 0,
-          "y": 5
+          "y": 6
         },
         {
           "part": "m054_prop_palm_frangipani_1x2",
           "x": 10,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "sea_win_casement_lit",
+          "part": "sea_win_casement_lit_gf2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "sea_door_teak_2x1",
+          "part": "sea_door_teak_2x2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "sea_win_casement_lit",
+          "part": "sea_win_casement_lit_gf2",
           "x": 7,
           "y": 6
         },
         {
-          "part": "sea_win_casement_lit",
+          "part": "sea_win_casement_lit_gf2",
           "x": 8,
           "y": 6
         }
       ],
-      "dualCells": 21,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m054_sea_tropical_resort/assembled/m054_palm_spa_sanctuary.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m054_sea_tropical_resort/assembled/m054_palm_spa_sanctuary.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m054_coastal_eco_resort",
@@ -1420,12 +1504,12 @@
       "style": "sea-eco-resort",
       "interior": "hotel",
       "width": 9,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -1436,8 +1520,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m054_sea_tropical_resort",
         "country:sea",
@@ -1452,7 +1534,9 @@
         "solar",
         "coastal",
         "에코리조트",
-        "부티크"
+        "부티크",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1542,6 +1626,17 @@
           "x": 0,
           "y": 7,
           "w": 9,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
           "left": "sea_wall_teak_gf_l",
           "mids": [
             "sea_wall_teak_gf_m"
@@ -1591,32 +1686,33 @@
         {
           "part": "m054_prop_palm_frangipani_1x2",
           "x": 0,
-          "y": 6
+          "y": 7
         },
         {
           "part": "m054_prop_palm_frangipani_1x2",
           "x": 8,
-          "y": 6
+          "y": 7
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "sea_door_glass_2x1",
+          "part": "sea_door_glass_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 6,
           "y": 7
         }
       ],
-      "dualCells": 26,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m054_sea_tropical_resort/assembled/m054_coastal_eco_resort.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m054_sea_tropical_resort/assembled/m054_coastal_eco_resort.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m054_hillside_terra_resort",
@@ -1629,18 +1725,18 @@
       "style": "sea-colonial-resort",
       "interior": "house",
       "width": 7,
-      "height": 8,
+      "height": 9,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1
         }
@@ -1651,8 +1747,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m054_sea_tropical_resort",
         "country:sea",
@@ -1667,7 +1761,9 @@
         "resort",
         "villa",
         "테라코타",
-        "언덕빌라"
+        "언덕빌라",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -1757,6 +1853,17 @@
           "x": 0,
           "y": 7,
           "w": 4,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
           "left": "sea_wall_yellow_gf_l",
           "mids": [
             "sea_wall_yellow_gf_m"
@@ -1825,6 +1932,17 @@
           "macro": "wall_span",
           "x": 4,
           "y": 7,
+          "w": 3,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
           "w": 3,
           "left": "sea_wall_yellow_gf_l",
           "mids": [
@@ -1873,24 +1991,25 @@
           "y": 6
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 1,
           "y": 7
         },
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 4,
-          "y": 7
+          "y": 8
         },
         {
-          "part": "sea_door_wood_1x1",
+          "part": "sea_door_wood_1x2",
           "x": 5,
           "y": 7
         }
       ],
-      "dualCells": 13,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m054_sea_tropical_resort/assembled/m054_hillside_terra_resort.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m054_sea_tropical_resort/assembled/m054_hillside_terra_resort.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m054_ubud_artisan_gallery",
@@ -1903,12 +2022,12 @@
       "style": "sea-ubud-gallery",
       "interior": "gallery",
       "width": 9,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -1919,8 +2038,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m054_sea_tropical_resort",
         "country:sea",
@@ -1936,7 +2053,9 @@
         "terracotta",
         "우붓",
         "공방",
-        "갤러리"
+        "갤러리",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2001,6 +2120,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 5,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
           "w": 6,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -2061,6 +2191,17 @@
           "x": 6,
           "y": 5,
           "w": 3,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 3,
           "left": "sea_wall_teak_gf_l",
           "mids": [
             "sea_wall_teak_gf_m"
@@ -2095,27 +2236,28 @@
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 0,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "sea_door_teak_2x1",
+          "part": "sea_door_teak_2x2",
           "x": 2,
           "y": 5
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 4,
           "y": 5
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 6,
           "y": 5
         }
       ],
-      "dualCells": 15,
+      "dualCells": 21,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m054_sea_tropical_resort/assembled/m054_ubud_artisan_gallery.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m054_sea_tropical_resort/assembled/m054_ubud_artisan_gallery.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m054_pool_bar_pavilion",
@@ -2128,12 +2270,12 @@
       "style": "sea-pool-lounge",
       "interior": "bar",
       "width": 10,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -2144,8 +2286,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m054_sea_tropical_resort",
         "country:sea",
@@ -2160,7 +2300,9 @@
         "umbrella",
         "phuket",
         "풀바",
-        "라운지"
+        "라운지",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2238,6 +2380,17 @@
           "x": 0,
           "y": 5,
           "w": 10,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
           "left": "sea_wall_teak_gf_l",
           "mids": [
             "sea_wall_teak_gf_m"
@@ -2287,32 +2440,33 @@
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 0,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "sea_door_glass_2x1",
+          "part": "sea_door_glass_2x2",
           "x": 4,
           "y": 5
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 7,
           "y": 5
         },
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 9,
-          "y": 5
+          "y": 6
         }
       ],
-      "dualCells": 28,
+      "dualCells": 34,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m054_sea_tropical_resort/assembled/m054_pool_bar_pavilion.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m054_sea_tropical_resort/assembled/m054_pool_bar_pavilion.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m054_seafood_sunset_restaurant",
@@ -2325,12 +2479,12 @@
       "style": "sea-seafood-dining",
       "interior": "restaurant",
       "width": 11,
-      "height": 7,
+      "height": 8,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2341,8 +2495,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m054_sea_tropical_resort",
         "country:sea",
@@ -2357,7 +2509,9 @@
         "sunset",
         "teak",
         "해산물",
-        "레스토랑"
+        "레스토랑",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2479,6 +2633,17 @@
           "x": 0,
           "y": 6,
           "w": 11,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 11,
           "left": "sea_wall_teak_gf_l",
           "mids": [
             "sea_wall_teak_gf_m"
@@ -2528,37 +2693,38 @@
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 0,
-          "y": 6
+          "y": 7
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "sea_door_teak_2x1",
+          "part": "sea_door_teak_2x2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "sea_win_breeze",
+          "part": "sea_win_breeze_gf2",
           "x": 6,
           "y": 6
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 8,
           "y": 6
         },
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 10,
-          "y": 6
+          "y": 7
         }
       ],
-      "dualCells": 23,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m054_sea_tropical_resort/assembled/m054_seafood_sunset_restaurant.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m054_sea_tropical_resort/assembled/m054_seafood_sunset_restaurant.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m054_twin_roof_family_villa",
@@ -2571,18 +2737,18 @@
       "style": "sea-twin-pavilion",
       "interior": "hotel",
       "width": 10,
-      "height": 7,
-      "tier": "small",
+      "height": 8,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2593,8 +2759,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m054_sea_tropical_resort",
         "country:sea",
@@ -2609,7 +2773,9 @@
         "thatch",
         "resort",
         "패밀리빌라",
-        "리조트"
+        "리조트",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2745,6 +2911,17 @@
           "x": 0,
           "y": 6,
           "w": 10,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -2794,32 +2971,33 @@
         {
           "part": "m054_prop_palm_frangipani_1x2",
           "x": 0,
-          "y": 5
+          "y": 6
         },
         {
           "part": "m054_prop_palm_frangipani_1x2",
           "x": 9,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "sea_door_teak_2x1",
+          "part": "sea_door_teak_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "sea_door_teak_2x1",
+          "part": "sea_door_teak_2x2",
           "x": 7,
           "y": 6
         }
       ],
-      "dualCells": 22,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m054_sea_tropical_resort/assembled/m054_twin_roof_family_villa.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m054_sea_tropical_resort/assembled/m054_twin_roof_family_villa.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m054_dive_charter_house",
@@ -2832,12 +3010,12 @@
       "style": "sea-marine-charter",
       "interior": "shop",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -2848,8 +3026,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m054_sea_tropical_resort",
         "country:sea",
@@ -2865,7 +3041,9 @@
         "marine",
         "다이빙",
         "보트차터",
-        "마린"
+        "마린",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2941,6 +3119,17 @@
           "x": 0,
           "y": 5,
           "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -2978,24 +3167,25 @@
           "y": 4
         },
         {
-          "part": "sea_door_shutter_2x1",
+          "part": "sea_door_shutter_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 4,
           "y": 5
         },
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 6,
-          "y": 5
+          "y": 6
         }
       ],
-      "dualCells": 14,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m054_sea_tropical_resort/assembled/m054_dive_charter_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m054_sea_tropical_resort/assembled/m054_dive_charter_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m054_botanical_conservatory_cafe",
@@ -3008,12 +3198,12 @@
       "style": "sea-botanical-glass",
       "interior": "cafe",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3024,8 +3214,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m054_sea_tropical_resort",
         "country:sea",
@@ -3039,7 +3227,9 @@
         "cafe",
         "glasshouse",
         "식물원",
-        "온실카페"
+        "온실카페",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3129,6 +3319,17 @@
           "x": 0,
           "y": 6,
           "w": 8,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
           "left": "sea_wall_teak_gf_l",
           "mids": [
             "sea_wall_teak_gf_m"
@@ -3183,32 +3384,33 @@
         {
           "part": "m054_prop_palm_frangipani_1x2",
           "x": 0,
-          "y": 5
+          "y": 6
         },
         {
           "part": "m054_prop_palm_frangipani_1x2",
           "x": 7,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "sea_door_glass_2x1",
+          "part": "sea_door_glass_2x2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 5,
           "y": 6
         }
       ],
-      "dualCells": 26,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m054_sea_tropical_resort/assembled/m054_botanical_conservatory_cafe.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m054_sea_tropical_resort/assembled/m054_botanical_conservatory_cafe.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m054_coconut_grove_inn",
@@ -3221,12 +3423,12 @@
       "style": "sea-pastel-boutique",
       "interior": "hotel",
       "width": 9,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -3237,8 +3439,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m054_sea_tropical_resort",
         "country:sea",
@@ -3253,7 +3453,9 @@
         "pastel",
         "phuket",
         "게스트하우스",
-        "부티크인"
+        "부티크인",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3343,6 +3545,17 @@
           "x": 0,
           "y": 7,
           "w": 9,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -3402,32 +3615,33 @@
         {
           "part": "m054_prop_palm_frangipani_1x2",
           "x": 0,
-          "y": 6
+          "y": 7
         },
         {
           "part": "m054_prop_palm_frangipani_1x2",
           "x": 8,
-          "y": 6
+          "y": 7
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 6,
           "y": 7
         }
       ],
-      "dualCells": 24,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m054_sea_tropical_resort/assembled/m054_coconut_grove_inn.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m054_sea_tropical_resort/assembled/m054_coconut_grove_inn.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m054_modern_concrete_teak_villa",
@@ -3440,18 +3654,18 @@
       "style": "sea-modern-minimal",
       "interior": "house",
       "width": 11,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -3462,8 +3676,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m054_sea_tropical_resort",
         "country:sea",
@@ -3478,7 +3690,9 @@
         "architectural",
         "danang",
         "모던빌라",
-        "콘크리트"
+        "콘크리트",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3611,6 +3825,17 @@
           "x": 0,
           "y": 7,
           "w": 11,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 11,
           "left": "sea_wall_teak_gf_l",
           "mids": [
             "sea_wall_teak_gf_m"
@@ -3665,32 +3890,33 @@
         {
           "part": "m054_prop_palm_frangipani_1x2",
           "x": 0,
-          "y": 6
+          "y": 7
         },
         {
-          "part": "sea_door_glass_2x1",
+          "part": "sea_door_glass_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "sea_door_teak_2x1",
+          "part": "sea_door_teak_2x2",
           "x": 8,
           "y": 7
         },
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 10,
-          "y": 7
+          "y": 8
         }
       ],
-      "dualCells": 26,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m054_sea_tropical_resort/assembled/m054_modern_concrete_teak_villa.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m054_sea_tropical_resort/assembled/m054_modern_concrete_teak_villa.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m054_cliffside_sunset_bar",
@@ -3703,12 +3929,12 @@
       "style": "sea-cliff-bar",
       "interior": "bar",
       "width": 9,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -3719,8 +3945,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m054_sea_tropical_resort",
         "country:sea",
@@ -3735,7 +3959,9 @@
         "terrace",
         "rooftop",
         "절벽바",
-        "선셋테라스"
+        "선셋테라스",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3888,6 +4114,17 @@
           "x": 0,
           "y": 8,
           "w": 9,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 9,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -3942,32 +4179,33 @@
         {
           "part": "m054_prop_palm_frangipani_1x2",
           "x": 0,
-          "y": 7
+          "y": 8
         },
         {
           "part": "m054_prop_palm_frangipani_1x2",
           "x": 8,
-          "y": 7
+          "y": 8
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "sea_door_glass_2x1",
+          "part": "sea_door_glass_2x2",
           "x": 3,
           "y": 8
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 6,
           "y": 8
         }
       ],
-      "dualCells": 30,
+      "dualCells": 36,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m054_sea_tropical_resort/assembled/m054_cliffside_sunset_bar.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m054_sea_tropical_resort/assembled/m054_cliffside_sunset_bar.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m054_honeymoon_suite_lodge",
@@ -3980,12 +4218,12 @@
       "style": "sea-honeymoon-suite",
       "interior": "hotel",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -3996,8 +4234,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m054_sea_tropical_resort",
         "country:sea",
@@ -4013,7 +4249,9 @@
         "romantic",
         "허니문",
         "풀빌라",
-        "스위트"
+        "스위트",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4084,6 +4322,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "sea_wall_teak_gf_l",
           "mids": [
             "sea_wall_teak_gf_m"
@@ -4113,22 +4362,23 @@
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 0,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "sea_door_teak_2x1",
+          "part": "sea_door_teak_2x2",
           "x": 2,
           "y": 5
         },
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 5,
-          "y": 5
+          "y": 6
         }
       ],
-      "dualCells": 12,
+      "dualCells": 14,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m054_sea_tropical_resort/assembled/m054_honeymoon_suite_lodge.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m054_sea_tropical_resort/assembled/m054_honeymoon_suite_lodge.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m054_grand_beach_resort_lobby",
@@ -4141,18 +4391,18 @@
       "style": "sea-grand-resort",
       "interior": "hotel",
       "width": 13,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -4163,8 +4413,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:landmark",
         "pack:m054_sea_tropical_resort",
         "country:sea",
@@ -4181,7 +4429,9 @@
         "danang",
         "landmark",
         "그랜드리조트",
-        "메인로비"
+        "메인로비",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4421,6 +4671,17 @@
           "x": 0,
           "y": 9,
           "w": 13,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 13,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -4515,42 +4776,43 @@
         {
           "part": "m054_prop_palm_frangipani_1x2",
           "x": 0,
-          "y": 8
+          "y": 9
         },
         {
           "part": "m054_prop_palm_frangipani_1x2",
           "x": 12,
-          "y": 8
+          "y": 9
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "sea_door_teak_2x1",
+          "part": "sea_door_teak_2x2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "sea_win_arched",
+          "part": "sea_win_arched_gf2",
           "x": 6,
           "y": 9
         },
         {
-          "part": "sea_door_teak_2x1",
+          "part": "sea_door_teak_2x2",
           "x": 7,
           "y": 9
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 10,
           "y": 9
         }
       ],
-      "dualCells": 42,
+      "dualCells": 51,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m054_sea_tropical_resort/assembled/m054_grand_beach_resort_lobby.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m054_sea_tropical_resort/assembled/m054_grand_beach_resort_lobby.png",
+      "tallGroundFloor": true
     }
   ]
 }

@@ -4,7 +4,7 @@
   "region": "jp",
   "title": "일본 도심 맨션·레지던스 20종",
   "count": 20,
-  "uniqueTilesInPack": 148,
+  "uniqueTilesInPack": 163,
   "buildings": [
     {
       "id": "m005_tiled_manshon_5f",
@@ -17,12 +17,12 @@
       "style": "jp",
       "interior": "apartment",
       "width": 8,
-      "height": 8,
-      "tier": "medium",
+      "height": 9,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1
         }
@@ -33,8 +33,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m005_jp_mansion_towers",
         "country:jp",
@@ -52,7 +50,9 @@
         "5층",
         "타일맨션",
         "tiled-manshon",
-        "midrise"
+        "midrise",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -138,6 +138,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 8,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 8,
           "left": "jp_wall_tile_gf_l",
           "mids": [
@@ -261,24 +272,25 @@
           "y": 6
         },
         {
-          "part": "jp_win_casement",
+          "part": "jp_win_casement_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "jp_door_apt_1x1",
+          "part": "jp_door_apt_1x2",
           "x": 3,
           "y": 7
         },
         {
           "part": "jp_prop_vending_1x1",
           "x": 6,
-          "y": 7
+          "y": 8
         }
       ],
-      "dualCells": 38,
+      "dualCells": 40,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m005_jp_mansion_towers/assembled/m005_tiled_manshon_5f.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m005_jp_mansion_towers/assembled/m005_tiled_manshon_5f.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m005_corner_balc_manshon",
@@ -291,12 +303,12 @@
       "style": "jp",
       "interior": "apartment",
       "width": 8,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -307,8 +319,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m005_jp_mansion_towers",
         "country:jp",
@@ -325,7 +335,9 @@
         "레지던스",
         "코너발코니",
         "발코니맨션",
-        "corner-balcony"
+        "corner-balcony",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -399,6 +411,17 @@
           "macro": "wall_span",
           "x": 4,
           "y": 8,
+          "w": 4,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
           "w": 4,
           "left": "jp_wall_tile_gf_l",
           "mids": [
@@ -501,6 +524,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 5,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 5,
           "left": "jp_wall_tile_gf_l",
           "mids": [
@@ -619,19 +653,20 @@
           "y": 7
         },
         {
-          "part": "m005_door_concierge_2x1",
+          "part": "m005_door_concierge_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "jp_win_casement_lit",
+          "part": "jp_win_casement_lit_gf2",
           "x": 5,
           "y": 8
         }
       ],
-      "dualCells": 31,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m005_jp_mansion_towers/assembled/m005_corner_balc_manshon.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m005_jp_mansion_towers/assembled/m005_corner_balc_manshon.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m005_setback_luxury_condo",
@@ -644,12 +679,12 @@
       "style": "jp",
       "interior": "condo",
       "width": 10,
-      "height": 11,
+      "height": 12,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -660,8 +695,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m005_jp_mansion_towers",
         "country:jp",
@@ -679,7 +712,9 @@
         "고급콘도",
         "셋백",
         "setback",
-        "luxury-condo"
+        "luxury-condo",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -741,6 +776,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 10,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 10,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -948,24 +994,25 @@
           "y": 9
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "m005_door_concierge_2x1",
+          "part": "m005_door_concierge_2x2",
           "x": 4,
           "y": 10
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 7,
           "y": 10
         }
       ],
-      "dualCells": 48,
+      "dualCells": 50,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m005_jp_mansion_towers/assembled/m005_setback_luxury_condo.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m005_jp_mansion_towers/assembled/m005_setback_luxury_condo.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m005_mixed_use_shop_manshon",
@@ -978,18 +1025,18 @@
       "style": "jp",
       "interior": "shop",
       "width": 9,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 8,
+          "y": 9,
           "w": 1,
           "h": 1
         }
@@ -1000,8 +1047,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:mixed",
         "pack:m005_jp_mansion_towers",
         "country:jp",
@@ -1019,7 +1064,9 @@
         "주상복합",
         "1층상가",
         "mixed-use",
-        "konbini"
+        "konbini",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1117,6 +1164,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 9,
+          "left": "jp_wall_glass_l",
+          "mids": [
+            "jp_wall_glass_mA"
+          ],
+          "right": "jp_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 9,
           "left": "jp_wall_glass_gf_l",
           "mids": [
@@ -1260,24 +1318,25 @@
           "y": 7
         },
         {
-          "part": "jp_door_konbini_2x1",
+          "part": "jp_door_konbini_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "jp_door_apt_1x1",
+          "part": "jp_door_apt_1x2",
           "x": 7,
           "y": 8
         }
       ],
-      "dualCells": 43,
+      "dualCells": 48,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m005_jp_mansion_towers/assembled/m005_mixed_use_shop_manshon.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m005_jp_mansion_towers/assembled/m005_mixed_use_shop_manshon.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m005_danchi_midrise_block",
@@ -1290,18 +1349,18 @@
       "style": "jp",
       "interior": "apartment",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1
         },
         {
           "x": 8,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1
         }
@@ -1312,8 +1371,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m005_jp_mansion_towers",
         "country:jp",
@@ -1331,7 +1388,9 @@
         "단지",
         "공공아파트",
         "danchi",
-        "slab-block"
+        "slab-block",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1417,6 +1476,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 12,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 12,
           "left": "jp_wall_stucco_gf_l",
           "mids": [
@@ -1595,39 +1665,40 @@
           "y": 6
         },
         {
-          "part": "jp_win_casement",
+          "part": "jp_win_casement_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "jp_door_apt_1x1",
+          "part": "jp_door_apt_1x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "jp_win_casement",
+          "part": "jp_win_casement_gf2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "jp_win_casement",
+          "part": "jp_win_casement_gf2",
           "x": 6,
           "y": 7
         },
         {
-          "part": "jp_door_apt_1x1",
+          "part": "jp_door_apt_1x2",
           "x": 8,
           "y": 7
         },
         {
           "part": "jp_prop_vending_1x1",
           "x": 10,
-          "y": 7
+          "y": 8
         }
       ],
-      "dualCells": 66,
+      "dualCells": 71,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m005_jp_mansion_towers/assembled/m005_danchi_midrise_block.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m005_jp_mansion_towers/assembled/m005_danchi_midrise_block.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m005_twin_core_tower",
@@ -1640,12 +1711,12 @@
       "style": "jp",
       "interior": "condo",
       "width": 12,
-      "height": 12,
-      "tier": "large",
+      "height": 13,
+      "tier": "xlarge",
       "doorEvents": [
         {
           "x": 5,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -1656,8 +1727,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m005_jp_mansion_towers",
         "country:jp",
@@ -1675,7 +1744,9 @@
         "트윈타워",
         "초고층",
         "twin-core",
-        "tower-manshon"
+        "tower-manshon",
+        "tier:xlarge",
+        "xlarge"
       ],
       "stamps": [
         {
@@ -1726,6 +1797,17 @@
           "x": 0,
           "y": 11,
           "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 12,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -1864,6 +1946,17 @@
           "x": 0,
           "y": 11,
           "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 5,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -2001,6 +2094,17 @@
           "macro": "wall_span",
           "x": 7,
           "y": 11,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 12,
           "w": 5,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -2229,24 +2333,25 @@
           "y": 10
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "m005_door_concierge_2x1",
+          "part": "m005_door_concierge_2x2",
           "x": 5,
           "y": 11
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 9,
           "y": 11
         }
       ],
-      "dualCells": 76,
+      "dualCells": 78,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m005_jp_mansion_towers/assembled/m005_twin_core_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m005_jp_mansion_towers/assembled/m005_twin_core_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m005_rooftop_garden_manshon",
@@ -2259,12 +2364,12 @@
       "style": "jp",
       "interior": "apartment",
       "width": 9,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -2275,8 +2380,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m005_jp_mansion_towers",
         "country:jp",
@@ -2294,7 +2397,9 @@
         "옥상정원",
         "오쿠조",
         "rooftop-garden",
-        "okujou"
+        "okujou",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2368,6 +2473,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 9,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 9,
           "left": "jp_wall_tile_gf_l",
           "mids": [
@@ -2466,24 +2582,25 @@
           "y": 6
         },
         {
-          "part": "jp_win_casement_lit",
+          "part": "jp_win_casement_lit_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "m005_door_concierge_2x1",
+          "part": "m005_door_concierge_2x2",
           "x": 3,
           "y": 7
         },
         {
           "part": "jp_prop_vending_1x1",
           "x": 7,
-          "y": 7
+          "y": 8
         }
       ],
-      "dualCells": 34,
+      "dualCells": 33,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m005_jp_mansion_towers/assembled/m005_rooftop_garden_manshon.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m005_jp_mansion_towers/assembled/m005_rooftop_garden_manshon.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m005_riverside_terrace_condo",
@@ -2496,12 +2613,12 @@
       "style": "jp",
       "interior": "condo",
       "width": 10,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -2512,8 +2629,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m005_jp_mansion_towers",
         "country:jp",
@@ -2531,7 +2646,9 @@
         "리버사이드",
         "강변콘도",
         "테라스",
-        "riverside"
+        "riverside",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2593,6 +2710,17 @@
           "macro": "wall_span",
           "x": 5,
           "y": 8,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 9,
           "w": 5,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
@@ -2695,6 +2823,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 6,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 6,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
@@ -2803,19 +2942,20 @@
           "y": 7
         },
         {
-          "part": "m005_door_concierge_2x1",
+          "part": "m005_door_concierge_2x2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 6,
           "y": 8
         }
       ],
       "dualCells": 40,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m005_jp_mansion_towers/assembled/m005_riverside_terrace_condo.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m005_jp_mansion_towers/assembled/m005_riverside_terrace_condo.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m005_narrow_studio_manshon",
@@ -2828,12 +2968,12 @@
       "style": "jp",
       "interior": "apartment",
       "width": 6,
-      "height": 11,
-      "tier": "medium",
+      "height": 12,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 10,
+          "y": 11,
           "w": 1,
           "h": 1
         }
@@ -2844,8 +2984,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m005_jp_mansion_towers",
         "country:jp",
@@ -2863,7 +3001,9 @@
         "원룸맨션",
         "협소주택",
         "펜슬빌딩",
-        "studio-manshon"
+        "studio-manshon",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2986,6 +3126,17 @@
           "x": 0,
           "y": 10,
           "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -3083,19 +3234,20 @@
           "y": 9
         },
         {
-          "part": "jp_door_apt_1x1",
+          "part": "jp_door_apt_1x2",
           "x": 2,
           "y": 10
         },
         {
           "part": "jp_prop_vending_1x1",
           "x": 4,
-          "y": 10
+          "y": 11
         }
       ],
-      "dualCells": 28,
+      "dualCells": 29,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m005_jp_mansion_towers/assembled/m005_narrow_studio_manshon.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m005_jp_mansion_towers/assembled/m005_narrow_studio_manshon.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m005_brick_designer_condo",
@@ -3108,12 +3260,12 @@
       "style": "jp",
       "interior": "condo",
       "width": 8,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -3124,8 +3276,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m005_jp_mansion_towers",
         "country:jp",
@@ -3143,7 +3293,9 @@
         "적벽돌",
         "디자이너스",
         "brick-condo",
-        "boutique"
+        "boutique",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3241,6 +3393,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 8,
+          "left": "jp_wall_brick_l",
+          "mids": [
+            "jp_wall_brick_mA"
+          ],
+          "right": "jp_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 8,
           "left": "jp_wall_brick_gf_l",
           "mids": [
@@ -3354,24 +3517,25 @@
           "y": 7
         },
         {
-          "part": "jp_win_casement",
+          "part": "jp_win_casement_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "m005_door_concierge_2x1",
+          "part": "m005_door_concierge_2x2",
           "x": 3,
           "y": 8
         },
         {
-          "part": "jp_win_casement",
+          "part": "jp_win_casement_gf2",
           "x": 6,
           "y": 8
         }
       ],
       "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m005_jp_mansion_towers/assembled/m005_brick_designer_condo.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m005_jp_mansion_towers/assembled/m005_brick_designer_condo.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m005_glass_balc_tower",
@@ -3384,12 +3548,12 @@
       "style": "jp",
       "interior": "condo",
       "width": 8,
-      "height": 13,
+      "height": 14,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         }
@@ -3400,8 +3564,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m005_jp_mansion_towers",
         "country:jp",
@@ -3420,7 +3582,9 @@
         "타와만",
         "유리발코니",
         "helipad",
-        "tawaman"
+        "tawaman",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3554,6 +3718,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 12,
+          "w": 8,
+          "left": "jp_wall_glass_l",
+          "mids": [
+            "jp_wall_glass_mA"
+          ],
+          "right": "jp_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
           "w": 8,
           "left": "jp_wall_glass_gf_l",
           "mids": [
@@ -3712,24 +3887,25 @@
           "y": 11
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 1,
           "y": 12
         },
         {
-          "part": "m005_door_concierge_2x1",
+          "part": "m005_door_concierge_2x2",
           "x": 3,
           "y": 12
         },
         {
-          "part": "jp_win_casement_lit",
+          "part": "jp_win_casement_lit_gf2",
           "x": 6,
           "y": 12
         }
       ],
-      "dualCells": 67,
+      "dualCells": 68,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m005_jp_mansion_towers/assembled/m005_glass_balc_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m005_jp_mansion_towers/assembled/m005_glass_balc_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m005_lwing_urban_residence",
@@ -3742,18 +3918,18 @@
       "style": "jp",
       "interior": "apartment",
       "width": 10,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 6,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 1,
           "h": 1
         }
@@ -3764,8 +3940,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m005_jp_mansion_towers",
         "country:jp",
@@ -3782,7 +3956,9 @@
         "레지던스",
         "L자형",
         "도심레지던스",
-        "l-wing"
+        "l-wing",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3844,6 +4020,17 @@
           "macro": "wall_span",
           "x": 4,
           "y": 8,
+          "w": 6,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
           "w": 6,
           "left": "jp_wall_tile_gf_l",
           "mids": [
@@ -3946,6 +4133,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 5,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 5,
           "left": "jp_wall_tile_gf_l",
           "mids": [
@@ -4054,24 +4252,25 @@
           "y": 7
         },
         {
-          "part": "jp_door_apt_1x1",
+          "part": "jp_door_apt_1x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "jp_win_casement",
+          "part": "jp_win_casement_gf2",
           "x": 3,
           "y": 8
         },
         {
-          "part": "m005_door_concierge_2x1",
+          "part": "m005_door_concierge_2x2",
           "x": 6,
           "y": 8
         }
       ],
       "dualCells": 39,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m005_jp_mansion_towers/assembled/m005_lwing_urban_residence.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m005_jp_mansion_towers/assembled/m005_lwing_urban_residence.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m005_stepped_terrace_apts",
@@ -4084,18 +4283,18 @@
       "style": "jp",
       "interior": "apartment",
       "width": 11,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 9,
+          "y": 10,
           "w": 1,
           "h": 1
         }
@@ -4106,8 +4305,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m005_jp_mansion_towers",
         "country:jp",
@@ -4124,7 +4321,9 @@
         "레지던스",
         "계단식",
         "테라스아파트",
-        "stepped-terrace"
+        "stepped-terrace",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4174,6 +4373,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 11,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 11,
           "left": "jp_wall_stucco_gf_l",
           "mids": [
@@ -4252,6 +4462,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 8,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 8,
           "left": "jp_wall_stucco_gf_l",
           "mids": [
@@ -4366,6 +4587,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 5,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 5,
           "left": "jp_wall_stucco_gf_l",
           "mids": [
@@ -4499,24 +4731,25 @@
           "y": 8
         },
         {
-          "part": "m005_door_concierge_2x1",
+          "part": "m005_door_concierge_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "jp_win_casement_lit",
+          "part": "jp_win_casement_lit_gf2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "jp_door_apt_1x1",
+          "part": "jp_door_apt_1x2",
           "x": 8,
           "y": 9
         }
       ],
       "dualCells": 42,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m005_jp_mansion_towers/assembled/m005_stepped_terrace_apts.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m005_jp_mansion_towers/assembled/m005_stepped_terrace_apts.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m005_brutalist_concrete_flats",
@@ -4529,12 +4762,12 @@
       "style": "jp",
       "interior": "apartment",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -4545,8 +4778,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m005_jp_mansion_towers",
         "country:jp",
@@ -4564,7 +4795,9 @@
         "노출콘크리트",
         "브루탈리즘",
         "디자이너스",
-        "brutalist"
+        "brutalist",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4638,6 +4871,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 8,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 8,
           "left": "gl_wall_panelka_gf_l",
           "mids": [
@@ -4736,24 +4980,25 @@
           "y": 5
         },
         {
-          "part": "jp_win_casement",
+          "part": "jp_win_casement_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "jp_win_casement",
+          "part": "jp_win_casement_gf2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 27,
+      "dualCells": 31,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m005_jp_mansion_towers/assembled/m005_brutalist_concrete_flats.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m005_jp_mansion_towers/assembled/m005_brutalist_concrete_flats.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m005_concierge_lobby_residence",
@@ -4766,12 +5011,12 @@
       "style": "jp",
       "interior": "condo",
       "width": 10,
-      "height": 11,
+      "height": 12,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -4782,8 +5027,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m005_jp_mansion_towers",
         "country:jp",
@@ -4801,7 +5044,9 @@
         "컨시어지",
         "호텔식로비",
         "고급레지던스",
-        "concierge"
+        "concierge",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4923,6 +5168,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 10,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 10,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -5081,24 +5337,25 @@
           "y": 9
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "m005_door_concierge_2x1",
+          "part": "m005_door_concierge_2x2",
           "x": 4,
           "y": 10
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 7,
           "y": 10
         }
       ],
-      "dualCells": 62,
+      "dualCells": 64,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m005_jp_mansion_towers/assembled/m005_concierge_lobby_residence.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m005_jp_mansion_towers/assembled/m005_concierge_lobby_residence.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m005_station_front_manshon",
@@ -5111,18 +5368,18 @@
       "style": "jp",
       "interior": "shop",
       "width": 7,
-      "height": 9,
+      "height": 10,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 1,
           "h": 1
         }
@@ -5133,8 +5390,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:mixed",
         "pack:m005_jp_mansion_towers",
         "country:jp",
@@ -5152,7 +5407,9 @@
         "역세권",
         "에키마에",
         "컴팩트맨션",
-        "station-front"
+        "station-front",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -5250,6 +5507,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 7,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 7,
           "left": "jp_wall_tile_gf_l",
           "mids": [
@@ -5363,24 +5631,25 @@
           "y": 7
         },
         {
-          "part": "jp_door_noren_2x1",
+          "part": "jp_door_noren_2x2",
           "x": 1,
           "y": 8
         },
         {
           "part": "jp_prop_vending_1x1",
           "x": 3,
-          "y": 8
+          "y": 9
         },
         {
-          "part": "jp_door_apt_1x1",
+          "part": "jp_door_apt_1x2",
           "x": 5,
           "y": 8
         }
       ],
-      "dualCells": 33,
+      "dualCells": 36,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m005_jp_mansion_towers/assembled/m005_station_front_manshon.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m005_jp_mansion_towers/assembled/m005_station_front_manshon.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m005_courtyard_recessed_condo",
@@ -5393,12 +5662,12 @@
       "style": "jp",
       "interior": "condo",
       "width": 12,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -5409,8 +5678,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m005_jp_mansion_towers",
         "country:jp",
@@ -5428,7 +5695,9 @@
         "중정",
         "U자형",
         "리세스콘도",
-        "courtyard"
+        "courtyard",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -5502,6 +5771,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 8,
+          "w": 6,
+          "left": "jp_wall_brick_l",
+          "mids": [
+            "jp_wall_brick_mA"
+          ],
+          "right": "jp_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 9,
           "w": 6,
           "left": "jp_wall_brick_gf_l",
           "mids": [
@@ -5605,6 +5885,17 @@
           "x": 0,
           "y": 8,
           "w": 4,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
           "left": "jp_wall_tile_gf_l",
           "mids": [
             "jp_wall_tile_gf_m"
@@ -5706,6 +5997,17 @@
           "macro": "wall_span",
           "x": 8,
           "y": 8,
+          "w": 4,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 9,
           "w": 4,
           "left": "jp_wall_tile_gf_l",
           "mids": [
@@ -5819,24 +6121,25 @@
           "y": 7
         },
         {
-          "part": "jp_win_casement_lit",
+          "part": "jp_win_casement_lit_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "m005_door_concierge_2x1",
+          "part": "m005_door_concierge_2x2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "jp_win_casement_lit",
+          "part": "jp_win_casement_lit_gf2",
           "x": 10,
           "y": 8
         }
       ],
       "dualCells": 42,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m005_jp_mansion_towers/assembled/m005_courtyard_recessed_condo.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m005_jp_mansion_towers/assembled/m005_courtyard_recessed_condo.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m005_penthouse_crowned_manshon",
@@ -5849,12 +6152,12 @@
       "style": "jp",
       "interior": "condo",
       "width": 9,
-      "height": 11,
+      "height": 12,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -5865,8 +6168,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m005_jp_mansion_towers",
         "country:jp",
@@ -5883,7 +6184,9 @@
         "레지던스",
         "펜트하우스",
         "최상층",
-        "penthouse"
+        "penthouse",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -5969,6 +6272,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 9,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 9,
           "left": "jp_wall_tile_gf_l",
           "mids": [
@@ -6150,24 +6464,25 @@
           "y": 9
         },
         {
-          "part": "jp_win_casement",
+          "part": "jp_win_casement_gf2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "m005_door_concierge_2x1",
+          "part": "m005_door_concierge_2x2",
           "x": 3,
           "y": 10
         },
         {
-          "part": "jp_win_casement_lit",
+          "part": "jp_win_casement_lit_gf2",
           "x": 7,
           "y": 10
         }
       ],
       "dualCells": 41,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m005_jp_mansion_towers/assembled/m005_penthouse_crowned_manshon.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m005_jp_mansion_towers/assembled/m005_penthouse_crowned_manshon.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m005_solar_eco_manshon",
@@ -6180,12 +6495,12 @@
       "style": "jp",
       "interior": "apartment",
       "width": 9,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -6196,8 +6511,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m005_jp_mansion_towers",
         "country:jp",
@@ -6216,7 +6529,9 @@
         "친환경",
         "에코맨션",
         "solar",
-        "eco"
+        "eco",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -6290,6 +6605,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 9,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -6408,24 +6734,25 @@
           "y": 6
         },
         {
-          "part": "jp_win_casement_lit",
+          "part": "jp_win_casement_lit_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "m005_door_concierge_2x1",
+          "part": "m005_door_concierge_2x2",
           "x": 3,
           "y": 7
         },
         {
           "part": "jp_prop_vending_1x1",
           "x": 7,
-          "y": 7
+          "y": 8
         }
       ],
-      "dualCells": 38,
+      "dualCells": 37,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m005_jp_mansion_towers/assembled/m005_solar_eco_manshon.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m005_jp_mansion_towers/assembled/m005_solar_eco_manshon.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m005_grand_tokyo_residence",
@@ -6438,24 +6765,24 @@
       "style": "jp",
       "interior": "condo",
       "width": 13,
-      "height": 12,
+      "height": 13,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 5,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 1,
-          "y": 11,
+          "y": 12,
           "w": 1,
           "h": 1
         },
         {
           "x": 11,
-          "y": 11,
+          "y": 12,
           "w": 1,
           "h": 1
         }
@@ -6466,8 +6793,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m005_jp_mansion_towers",
         "country:jp",
@@ -6485,7 +6810,9 @@
         "그랜드레지던스",
         "도쿄타워",
         "랜드마크",
-        "grand-residence"
+        "grand-residence",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -6571,6 +6898,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 11,
+          "w": 13,
+          "left": "jp_wall_brick_l",
+          "mids": [
+            "jp_wall_brick_mA"
+          ],
+          "right": "jp_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
           "w": 13,
           "left": "jp_wall_brick_gf_l",
           "mids": [
@@ -6896,34 +7234,35 @@
           "y": 10
         },
         {
-          "part": "jp_door_apt_1x1",
+          "part": "jp_door_apt_1x2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 2,
           "y": 11
         },
         {
-          "part": "m005_door_concierge_2x1",
+          "part": "m005_door_concierge_2x2",
           "x": 5,
           "y": 11
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 9,
           "y": 11
         },
         {
-          "part": "jp_door_apt_1x1",
+          "part": "jp_door_apt_1x2",
           "x": 11,
           "y": 11
         }
       ],
-      "dualCells": 88,
+      "dualCells": 92,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m005_jp_mansion_towers/assembled/m005_grand_tokyo_residence.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m005_jp_mansion_towers/assembled/m005_grand_tokyo_residence.png",
+      "tallGroundFloor": true
     }
   ]
 }

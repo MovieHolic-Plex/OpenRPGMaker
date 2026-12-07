@@ -4,7 +4,7 @@
   "region": "eu",
   "title": "유럽 비엔나·프라하·중부유럽 20종",
   "count": 20,
-  "uniqueTilesInPack": 169,
+  "uniqueTilesInPack": 186,
   "buildings": [
     {
       "id": "m045_ringstrasse_apt",
@@ -17,12 +17,12 @@
       "style": "eu-vienna",
       "interior": "apartment",
       "width": 12,
-      "height": 10,
+      "height": 11,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -33,8 +33,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m045_eu_central_vienna",
         "country:eu",
@@ -53,7 +51,9 @@
         "ringstrasse",
         "ochre",
         "apartment",
-        "habsburg"
+        "habsburg",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -166,6 +166,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 12,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 12,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -259,24 +270,25 @@
           "y": 7
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "m045_door_imperial_2x1",
+          "part": "m045_door_imperial_2x2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 9,
           "y": 9
         }
       ],
-      "dualCells": 26,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m045_eu_central_vienna/assembled/m045_ringstrasse_apt.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m045_eu_central_vienna/assembled/m045_ringstrasse_apt.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m045_viennese_kaffeehaus",
@@ -289,12 +301,12 @@
       "style": "eu-vienna",
       "interior": "cafe",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -305,8 +317,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:cafe",
         "pack:m045_eu_central_vienna",
         "country:eu",
@@ -324,7 +334,9 @@
         "kaffeehaus",
         "pastry",
         "konditorei",
-        "cafe"
+        "cafe",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -414,6 +426,17 @@
           "x": 0,
           "y": 7,
           "w": 10,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
             "eu_wall_haussmann_gf_m"
@@ -471,24 +494,25 @@
           "y": 6
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 18,
+      "dualCells": 24,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m045_eu_central_vienna/assembled/m045_viennese_kaffeehaus.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m045_eu_central_vienna/assembled/m045_viennese_kaffeehaus.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m045_prague_oldtown_corner",
@@ -501,12 +525,12 @@
       "style": "eu-prague",
       "interior": "townhouse",
       "width": 8,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -517,8 +541,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m045_eu_central_vienna",
         "country:eu",
@@ -537,7 +559,9 @@
         "old-town",
         "red-roof",
         "baroque",
-        "corner"
+        "corner",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -638,6 +662,17 @@
           "macro": "wall_span",
           "x": 5,
           "y": 8,
+          "w": 3,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 9,
           "w": 3,
           "left": "eu_wall_ochre_gf_l",
           "mids": [
@@ -732,6 +767,17 @@
           "x": 0,
           "y": 8,
           "w": 5,
+          "left": "eu_wall_med_l",
+          "mids": [
+            "eu_wall_med_mA"
+          ],
+          "right": "eu_wall_med_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 5,
           "left": "eu_wall_med_gf_l",
           "mids": [
             "eu_wall_med_gf_m"
@@ -784,24 +830,25 @@
           "y": 7
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 5,
           "y": 8
         }
       ],
-      "dualCells": 15,
+      "dualCells": 20,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m045_eu_central_vienna/assembled/m045_prague_oldtown_corner.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m045_eu_central_vienna/assembled/m045_prague_oldtown_corner.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m045_budapest_domed_palace",
@@ -814,18 +861,18 @@
       "style": "eu-budapest",
       "interior": "palace_flat",
       "width": 12,
-      "height": 11,
-      "tier": "medium",
+      "height": 12,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -836,8 +883,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m045_eu_central_vienna",
         "country:eu",
@@ -856,7 +901,9 @@
         "domed",
         "palace",
         "andrassy",
-        "apartment"
+        "apartment",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1061,6 +1108,17 @@
           "x": 0,
           "y": 10,
           "w": 12,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 12,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -1143,29 +1201,30 @@
           "y": 9
         },
         {
-          "part": "m045_door_imperial_2x1",
+          "part": "m045_door_imperial_2x2",
           "x": 2,
           "y": 10
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 5,
           "y": 10
         },
         {
-          "part": "m045_door_imperial_2x1",
+          "part": "m045_door_imperial_2x2",
           "x": 8,
           "y": 10
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 10,
           "y": 10
         }
       ],
-      "dualCells": 29,
+      "dualCells": 36,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m045_eu_central_vienna/assembled/m045_budapest_domed_palace.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m045_eu_central_vienna/assembled/m045_budapest_domed_palace.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m045_music_conservatory",
@@ -1178,12 +1237,12 @@
       "style": "eu-vienna",
       "interior": "conservatory",
       "width": 12,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -1194,8 +1253,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:education",
         "pack:m045_eu_central_vienna",
         "country:eu",
@@ -1214,7 +1271,9 @@
         "music",
         "classical",
         "vienna",
-        "academy"
+        "academy",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1450,6 +1509,17 @@
           "x": 0,
           "y": 8,
           "w": 12,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 12,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -1527,34 +1597,35 @@
           "y": 7
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 3,
           "y": 8
         },
         {
-          "part": "m045_door_imperial_2x1",
+          "part": "m045_door_imperial_2x2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 8,
           "y": 8
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 10,
           "y": 8
         }
       ],
-      "dualCells": 24,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m045_eu_central_vienna/assembled/m045_music_conservatory.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m045_eu_central_vienna/assembled/m045_music_conservatory.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m045_opera_theater_hall",
@@ -1567,18 +1638,18 @@
       "style": "eu-vienna",
       "interior": "opera_house",
       "width": 14,
-      "height": 11,
+      "height": 12,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -1589,8 +1660,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:cultural",
         "pack:m045_eu_central_vienna",
         "country:eu",
@@ -1608,7 +1677,9 @@
         "opera",
         "theater",
         "concert-hall",
-        "neorenaissance"
+        "neorenaissance",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1868,6 +1939,17 @@
           "x": 0,
           "y": 10,
           "w": 14,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 14,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -1965,39 +2047,40 @@
           "y": 9
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "m045_door_imperial_2x1",
+          "part": "m045_door_imperial_2x2",
           "x": 4,
           "y": 10
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 6,
           "y": 10
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 7,
           "y": 10
         },
         {
-          "part": "m045_door_imperial_2x1",
+          "part": "m045_door_imperial_2x2",
           "x": 8,
           "y": 10
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 12,
           "y": 10
         }
       ],
-      "dualCells": 32,
+      "dualCells": 40,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m045_eu_central_vienna/assembled/m045_opera_theater_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m045_eu_central_vienna/assembled/m045_opera_theater_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m045_crystal_porcelain_shop",
@@ -2010,12 +2093,12 @@
       "style": "eu-vienna",
       "interior": "boutique",
       "width": 7,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2026,8 +2109,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m045_eu_central_vienna",
         "country:eu",
@@ -2045,7 +2126,9 @@
         "porcelain",
         "boutique",
         "bohemia",
-        "luxury"
+        "luxury",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2123,6 +2206,17 @@
           "x": 0,
           "y": 6,
           "w": 7,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
             "eu_wall_haussmann_gf_m"
@@ -2165,19 +2259,20 @@
           "y": 5
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 4,
           "y": 6
         }
       ],
-      "dualCells": 12,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m045_eu_central_vienna/assembled/m045_crystal_porcelain_shop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m045_eu_central_vienna/assembled/m045_crystal_porcelain_shop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m045_historic_apotheke",
@@ -2190,12 +2285,12 @@
       "style": "eu-vienna",
       "interior": "pharmacy",
       "width": 8,
-      "height": 8,
-      "tier": "medium",
+      "height": 9,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -2206,8 +2301,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:medical",
         "pack:m045_eu_central_vienna",
         "country:eu",
@@ -2225,7 +2318,9 @@
         "apotheke",
         "pharmacy",
         "historic",
-        "apothecary"
+        "apothecary",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2314,6 +2409,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 8,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 8,
           "left": "eu_wall_ochre_gf_l",
           "mids": [
@@ -2372,24 +2478,25 @@
           "y": 6
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "m045_door_imperial_2x1",
+          "part": "m045_door_imperial_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 5,
           "y": 7
         }
       ],
-      "dualCells": 15,
+      "dualCells": 20,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m045_eu_central_vienna/assembled/m045_historic_apotheke.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m045_eu_central_vienna/assembled/m045_historic_apotheke.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m045_antique_bookshop",
@@ -2402,12 +2509,12 @@
       "style": "eu-prague",
       "interior": "bookshop",
       "width": 6,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1
         }
@@ -2418,8 +2525,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m045_eu_central_vienna",
         "country:eu",
@@ -2437,7 +2542,9 @@
         "bookshop",
         "antique",
         "print-house",
-        "bookstore"
+        "bookstore",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2527,6 +2634,17 @@
           "x": 0,
           "y": 7,
           "w": 6,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
           "left": "eu_wall_ochre_gf_l",
           "mids": [
             "eu_wall_ochre_gf_m"
@@ -2574,19 +2692,20 @@
           "y": 6
         },
         {
-          "part": "eu_door_med_1x1",
+          "part": "eu_door_med_1x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 3,
           "y": 7
         }
       ],
-      "dualCells": 11,
+      "dualCells": 14,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m045_eu_central_vienna/assembled/m045_antique_bookshop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m045_eu_central_vienna/assembled/m045_antique_bookshop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m045_budapest_thermal_bath",
@@ -2599,12 +2718,12 @@
       "style": "eu-budapest",
       "interior": "thermal_bath",
       "width": 14,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 6,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -2615,8 +2734,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:cultural",
         "pack:m045_eu_central_vienna",
         "country:eu",
@@ -2635,7 +2752,9 @@
         "thermal-bath",
         "szechenyi",
         "spa",
-        "pavilion"
+        "pavilion",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2722,6 +2841,17 @@
           "x": 4,
           "y": 8,
           "w": 6,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
+          "w": 6,
           "left": "eu_wall_ochre_gf_l",
           "mids": [
             "eu_wall_ochre_gf_m"
@@ -2815,6 +2945,17 @@
           "x": 0,
           "y": 8,
           "w": 4,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
           "left": "eu_wall_ochre_gf_l",
           "mids": [
             "eu_wall_ochre_gf_m"
@@ -2907,6 +3048,17 @@
           "macro": "wall_span",
           "x": 10,
           "y": 8,
+          "w": 4,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 9,
           "w": 4,
           "left": "eu_wall_ochre_gf_l",
           "mids": [
@@ -2970,44 +3122,45 @@
           "y": 6
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 3,
           "y": 8
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "m045_door_imperial_2x1",
+          "part": "m045_door_imperial_2x2",
           "x": 6,
           "y": 8
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 9,
           "y": 8
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 10,
           "y": 8
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 12,
           "y": 8
         }
       ],
-      "dualCells": 24,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m045_eu_central_vienna/assembled/m045_budapest_thermal_bath.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m045_eu_central_vienna/assembled/m045_budapest_thermal_bath.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m045_prague_beer_tavern",
@@ -3020,12 +3173,12 @@
       "style": "eu-prague",
       "interior": "tavern",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3036,8 +3189,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:restaurant",
         "pack:m045_eu_central_vienna",
         "country:eu",
@@ -3056,7 +3207,9 @@
         "beer-cellar",
         "tavern",
         "hospoda",
-        "pub"
+        "pub",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3134,6 +3287,17 @@
           "x": 0,
           "y": 6,
           "w": 8,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
           "left": "eu_wall_victorian_gf_l",
           "mids": [
             "eu_wall_victorian_gf_m"
@@ -3191,24 +3355,25 @@
           "y": 5
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "eu_door_pub_2x1",
+          "part": "eu_door_pub_2x2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 14,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m045_eu_central_vienna/assembled/m045_prague_beer_tavern.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m045_eu_central_vienna/assembled/m045_prague_beer_tavern.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m045_art_nouveau_townhouse",
@@ -3221,12 +3386,12 @@
       "style": "eu-secession",
       "interior": "townhouse",
       "width": 8,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -3237,8 +3402,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m045_eu_central_vienna",
         "country:eu",
@@ -3256,7 +3419,9 @@
         "art-nouveau",
         "jugendstil",
         "secession",
-        "pastel"
+        "pastel",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3358,6 +3523,17 @@
           "x": 0,
           "y": 8,
           "w": 8,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 8,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
             "eu_wall_haussmann_gf_m"
@@ -3415,24 +3591,25 @@
           "y": 7
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "m045_door_imperial_2x1",
+          "part": "m045_door_imperial_2x2",
           "x": 3,
           "y": 8
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 6,
           "y": 8
         }
       ],
-      "dualCells": 18,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m045_eu_central_vienna/assembled/m045_art_nouveau_townhouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m045_eu_central_vienna/assembled/m045_art_nouveau_townhouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m045_cupola_corner_bank",
@@ -3445,12 +3622,12 @@
       "style": "eu-vienna",
       "interior": "bank",
       "width": 10,
-      "height": 10,
+      "height": 11,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -3461,8 +3638,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:civic",
         "pack:m045_eu_central_vienna",
         "country:eu",
@@ -3480,7 +3655,9 @@
         "bank",
         "corner",
         "copper-cupola",
-        "neoclassical"
+        "neoclassical",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3579,6 +3756,17 @@
           "x": 6,
           "y": 9,
           "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 10,
+          "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -3684,6 +3872,17 @@
           "x": 0,
           "y": 9,
           "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 6,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -3751,24 +3950,25 @@
           "y": 8
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "m045_door_imperial_2x1",
+          "part": "m045_door_imperial_2x2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 7,
           "y": 9
         }
       ],
-      "dualCells": 24,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m045_eu_central_vienna/assembled/m045_cupola_corner_bank.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m045_eu_central_vienna/assembled/m045_cupola_corner_bank.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m045_diplomat_embassy",
@@ -3781,12 +3981,12 @@
       "style": "eu-vienna",
       "interior": "embassy",
       "width": 10,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -3797,8 +3997,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:civic",
         "pack:m045_eu_central_vienna",
         "country:eu",
@@ -3816,7 +4014,9 @@
         "diplomat",
         "consulate",
         "palais",
-        "townhouse"
+        "townhouse",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3918,6 +4118,17 @@
           "x": 0,
           "y": 8,
           "w": 10,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 10,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -3990,34 +4201,35 @@
           "y": 7
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "m045_door_imperial_2x1",
+          "part": "m045_door_imperial_2x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 7,
           "y": 8
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 8,
           "y": 8
         }
       ],
-      "dualCells": 22,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m045_eu_central_vienna/assembled/m045_diplomat_embassy.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m045_eu_central_vienna/assembled/m045_diplomat_embassy.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m045_courtyard_apartment",
@@ -4030,18 +4242,18 @@
       "style": "eu-vienna",
       "interior": "courtyard_apt",
       "width": 12,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -4052,8 +4264,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m045_eu_central_vienna",
         "country:eu",
@@ -4071,7 +4281,9 @@
         "courtyard",
         "twin-wing",
         "apartment",
-        "gemeindebau"
+        "gemeindebau",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4172,6 +4384,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 4,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 4,
           "left": "eu_wall_ochre_gf_l",
           "mids": [
@@ -4277,6 +4500,17 @@
           "macro": "wall_span",
           "x": 8,
           "y": 8,
+          "w": 4,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 9,
           "w": 4,
           "left": "eu_wall_ochre_gf_l",
           "mids": [
@@ -4356,6 +4590,17 @@
           "x": 4,
           "y": 8,
           "w": 4,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
+          "w": 4,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
             "eu_wall_haussmann_gf_m"
@@ -4433,24 +4678,25 @@
           "y": 6
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 9,
           "y": 8
         }
       ],
-      "dualCells": 20,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m045_eu_central_vienna/assembled/m045_courtyard_apartment.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m045_eu_central_vienna/assembled/m045_courtyard_apartment.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m045_clock_gable_burgher",
@@ -4463,12 +4709,12 @@
       "style": "eu-prague",
       "interior": "burgher_house",
       "width": 8,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -4479,8 +4725,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m045_eu_central_vienna",
         "country:eu",
@@ -4497,7 +4741,9 @@
         "clock-gable",
         "burgher",
         "townhouse",
-        "prague"
+        "prague",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4599,6 +4845,17 @@
           "x": 0,
           "y": 8,
           "w": 8,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 8,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
             "eu_wall_haussmann_gf_m"
@@ -4656,24 +4913,25 @@
           "y": 6
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 3,
           "y": 8
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 6,
           "y": 8
         }
       ],
-      "dualCells": 14,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m045_eu_central_vienna/assembled/m045_clock_gable_burgher.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m045_eu_central_vienna/assembled/m045_clock_gable_burgher.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m045_violin_luthier_shop",
@@ -4686,12 +4944,12 @@
       "style": "eu-vienna",
       "interior": "workshop",
       "width": 6,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 1,
           "h": 1
         }
@@ -4702,8 +4960,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m045_eu_central_vienna",
         "country:eu",
@@ -4721,7 +4977,9 @@
         "violin",
         "luthier",
         "workshop",
-        "music-shop"
+        "music-shop",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4799,6 +5057,17 @@
           "x": 0,
           "y": 6,
           "w": 6,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
           "left": "eu_wall_ochre_gf_l",
           "mids": [
             "eu_wall_ochre_gf_m"
@@ -4841,19 +5110,20 @@
           "y": 5
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "eu_door_med_1x1",
+          "part": "eu_door_med_1x2",
           "x": 4,
           "y": 6
         }
       ],
-      "dualCells": 10,
+      "dualCells": 13,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m045_eu_central_vienna/assembled/m045_violin_luthier_shop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m045_eu_central_vienna/assembled/m045_violin_luthier_shop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m045_ring_luxury_hotel",
@@ -4866,12 +5136,12 @@
       "style": "eu-vienna",
       "interior": "luxury_hotel",
       "width": 12,
-      "height": 11,
+      "height": 12,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -4882,8 +5152,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:hotel",
         "pack:m045_eu_central_vienna",
         "country:eu",
@@ -4901,7 +5169,9 @@
         "hotel",
         "luxury",
         "ringstrasse",
-        "belle-epoque"
+        "belle-epoque",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -5027,6 +5297,17 @@
           "x": 0,
           "y": 10,
           "w": 12,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 12,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -5139,24 +5420,25 @@
           "y": 9
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "m045_door_imperial_2x1",
+          "part": "m045_door_imperial_2x2",
           "x": 5,
           "y": 10
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 9,
           "y": 10
         }
       ],
-      "dualCells": 36,
+      "dualCells": 42,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m045_eu_central_vienna/assembled/m045_ring_luxury_hotel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m045_eu_central_vienna/assembled/m045_ring_luxury_hotel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m045_cultural_salon",
@@ -5169,12 +5451,12 @@
       "style": "eu-secession",
       "interior": "salon",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -5185,8 +5467,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:cultural",
         "pack:m045_eu_central_vienna",
         "country:eu",
@@ -5204,7 +5484,9 @@
         "salon",
         "cultural-society",
         "gallery",
-        "secession"
+        "secession",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -5294,6 +5576,17 @@
           "x": 0,
           "y": 7,
           "w": 10,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
           "left": "eu_wall_ochre_gf_l",
           "mids": [
             "eu_wall_ochre_gf_m"
@@ -5346,24 +5639,25 @@
           "y": 6
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "m045_door_imperial_2x1",
+          "part": "m045_door_imperial_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 20,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m045_eu_central_vienna/assembled/m045_cultural_salon.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m045_eu_central_vienna/assembled/m045_cultural_salon.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m045_imperial_civic_hall",
@@ -5376,18 +5670,18 @@
       "style": "eu-vienna",
       "interior": "civic_hall",
       "width": 14,
-      "height": 12,
+      "height": 13,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -5398,8 +5692,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:civic",
         "pack:m045_eu_central_vienna",
         "country:eu",
@@ -5418,7 +5710,9 @@
         "civic-hall",
         "imperial",
         "rathaus",
-        "palais"
+        "palais",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -5729,6 +6023,17 @@
           "x": 0,
           "y": 11,
           "w": 14,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 14,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -5826,49 +6131,50 @@
           "y": 9
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 2,
           "y": 11
         },
         {
-          "part": "m045_door_imperial_2x1",
+          "part": "m045_door_imperial_2x2",
           "x": 4,
           "y": 11
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 6,
           "y": 11
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 7,
           "y": 11
         },
         {
-          "part": "m045_door_imperial_2x1",
+          "part": "m045_door_imperial_2x2",
           "x": 8,
           "y": 11
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 11,
           "y": 11
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 12,
           "y": 11
         }
       ],
-      "dualCells": 38,
+      "dualCells": 48,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m045_eu_central_vienna/assembled/m045_imperial_civic_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m045_eu_central_vienna/assembled/m045_imperial_civic_hall.png",
+      "tallGroundFloor": true
     }
   ]
 }

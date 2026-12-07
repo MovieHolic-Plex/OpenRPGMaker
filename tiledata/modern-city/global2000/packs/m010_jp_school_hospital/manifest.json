@@ -4,7 +4,7 @@
   "region": "jp",
   "title": "일본 학교·병원·관공서 20종",
   "count": 20,
-  "uniqueTilesInPack": 236,
+  "uniqueTilesInPack": 258,
   "buildings": [
     {
       "id": "m010_jp_high_school_block",
@@ -17,18 +17,18 @@
       "style": "jp_school",
       "interior": "school",
       "width": 16,
-      "height": 8,
-      "tier": "medium",
+      "height": 9,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -39,8 +39,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:education",
         "pack:m010_jp_school_hospital",
         "country:jp",
@@ -60,7 +58,9 @@
         "high-school",
         "classroom",
         "anime-school",
-        "civic"
+        "civic",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -134,6 +134,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 16,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 16,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -432,59 +443,60 @@
           "y": 6
         },
         {
-          "part": "jp_win_casement",
+          "part": "jp_win_casement_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "jp_win_casement",
+          "part": "jp_win_casement_gf2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "jp_win_casement",
+          "part": "jp_win_casement_gf2",
           "x": 6,
           "y": 7
         },
         {
-          "part": "jp_win_casement",
+          "part": "jp_win_casement_gf2",
           "x": 9,
           "y": 7
         },
         {
-          "part": "jp_win_casement",
+          "part": "jp_win_casement_gf2",
           "x": 13,
           "y": 7
         },
         {
-          "part": "jp_win_casement",
+          "part": "jp_win_casement_gf2",
           "x": 14,
           "y": 7
         },
         {
-          "part": "m010_door_school_genkan_2x1",
+          "part": "m010_door_school_genkan_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "m010_door_school_genkan_2x1",
+          "part": "m010_door_school_genkan_2x2",
           "x": 11,
           "y": 7
         },
         {
           "part": "jp_prop_vending_1x1",
           "x": 7,
-          "y": 7
+          "y": 8
         },
         {
           "part": "jp_prop_vending_1x1",
           "x": 8,
-          "y": 7
+          "y": 8
         }
       ],
-      "dualCells": 83,
+      "dualCells": 85,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_high_school_block.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_high_school_block.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m010_jp_school_gym",
@@ -497,18 +509,18 @@
       "style": "jp_school",
       "interior": "gym",
       "width": 14,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 6,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -519,8 +531,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:education",
         "pack:m010_jp_school_hospital",
         "country:jp",
@@ -536,7 +546,9 @@
         "school",
         "gymnasium",
         "sports-hall",
-        "taiikukan"
+        "taiikukan",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -613,6 +625,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 14,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 14,
           "left": "jp_wall_stucco_gf_l",
           "mids": [
@@ -731,29 +754,30 @@
           "y": 5
         },
         {
-          "part": "m010_door_school_genkan_2x1",
+          "part": "m010_door_school_genkan_2x2",
           "x": 6,
           "y": 6
         },
         {
-          "part": "jp_door_shutter_2x1",
+          "part": "jp_door_shutter_2x2",
           "x": 11,
           "y": 6
         },
         {
           "part": "jp_prop_vending_1x1",
           "x": 2,
-          "y": 6
+          "y": 7
         },
         {
           "part": "jp_prop_hvac",
           "x": 1,
-          "y": 6
+          "y": 7
         }
       ],
       "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_school_gym.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_school_gym.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m010_jp_school_clubhouse",
@@ -766,18 +790,18 @@
       "style": "jp_school",
       "interior": "school",
       "width": 10,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 4,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         }
@@ -788,8 +812,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:education",
         "pack:m010_jp_school_hospital",
         "country:jp",
@@ -806,7 +828,9 @@
         "school",
         "clubhouse",
         "clubroom",
-        "bukatsu"
+        "bukatsu",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -868,6 +892,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 5,
+          "w": 10,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
           "w": 10,
           "left": "jp_wall_tile_gf_l",
           "mids": [
@@ -1006,29 +1041,30 @@
           "y": 4
         },
         {
-          "part": "m010_door_school_genkan_2x1",
+          "part": "m010_door_school_genkan_2x2",
           "x": 4,
           "y": 5
         },
         {
-          "part": "jp_door_apt_1x1",
+          "part": "jp_door_apt_1x2",
           "x": 8,
           "y": 5
         },
         {
           "part": "jp_prop_vending_1x1",
           "x": 1,
-          "y": 5
+          "y": 6
         },
         {
           "part": "jp_prop_vending_1x1",
           "x": 2,
-          "y": 5
+          "y": 6
         }
       ],
-      "dualCells": 34,
+      "dualCells": 33,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_school_clubhouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_school_clubhouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m010_jp_kindergarten",
@@ -1041,12 +1077,12 @@
       "style": "jp_school",
       "interior": "school",
       "width": 12,
-      "height": 6,
+      "height": 7,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -1057,8 +1093,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:education",
         "pack:m010_jp_school_hospital",
         "country:jp",
@@ -1075,7 +1109,9 @@
         "kindergarten",
         "preschool",
         "youchien",
-        "education"
+        "education",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1140,6 +1176,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 5,
+          "w": 12,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
           "w": 12,
           "left": "jp_wall_stucco_gf_l",
           "mids": [
@@ -1208,24 +1255,25 @@
           "y": 4
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "m010_door_school_genkan_2x1",
+          "part": "m010_door_school_genkan_2x2",
           "x": 5,
           "y": 5
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 9,
           "y": 5
         }
       ],
-      "dualCells": 22,
+      "dualCells": 24,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_kindergarten.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_kindergarten.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m010_jp_cram_school",
@@ -1238,12 +1286,12 @@
       "style": "jp_commercial",
       "interior": "school",
       "width": 8,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -1254,8 +1302,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:education",
         "pack:m010_jp_school_hospital",
         "country:jp",
@@ -1272,7 +1318,9 @@
         "cram-school",
         "juku",
         "academy",
-        "education"
+        "education",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1370,6 +1418,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 8,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 8,
           "left": "jp_wall_tile_gf_l",
           "mids": [
@@ -1540,22 +1599,23 @@
         {
           "part": "jp_prop_vending_1x1",
           "x": 1,
-          "y": 8
+          "y": 9
         },
         {
-          "part": "jp_door_konbini_2x1",
+          "part": "jp_door_konbini_2x2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 5,
           "y": 8
         }
       ],
-      "dualCells": 42,
+      "dualCells": 46,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_cram_school.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_cram_school.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m010_jp_univ_science_lab",
@@ -1568,18 +1628,18 @@
       "style": "jp_modern",
       "interior": "lab",
       "width": 14,
-      "height": 10,
-      "tier": "medium",
+      "height": 11,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 6,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -1590,8 +1650,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:education",
         "pack:m010_jp_school_hospital",
         "country:jp",
@@ -1608,7 +1666,9 @@
         "university",
         "science-lab",
         "laboratory",
-        "campus"
+        "campus",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1658,6 +1718,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 14,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 14,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -2060,29 +2131,30 @@
           "y": 8
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 6,
           "y": 9
         },
         {
-          "part": "jp_door_shutter_2x1",
+          "part": "jp_door_shutter_2x2",
           "x": 11,
           "y": 9
         },
         {
           "part": "jp_prop_vending_1x1",
           "x": 4,
-          "y": 9
+          "y": 10
         }
       ],
-      "dualCells": 75,
+      "dualCells": 81,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_univ_science_lab.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_univ_science_lab.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m010_jp_univ_lecture_hall",
@@ -2095,18 +2167,18 @@
       "style": "jp_classic",
       "interior": "auditorium",
       "width": 14,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -2117,8 +2189,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:education",
         "pack:m010_jp_school_hospital",
         "country:jp",
@@ -2135,7 +2205,9 @@
         "university",
         "lecture-hall",
         "auditorium",
-        "koudou"
+        "koudou",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2224,6 +2296,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 14,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 14,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -2362,39 +2445,40 @@
           "y": 6
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 11,
           "y": 7
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 12,
           "y": 7
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 8,
           "y": 7
         }
       ],
-      "dualCells": 36,
+      "dualCells": 44,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_univ_lecture_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_univ_lecture_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m010_jp_univ_brick_library",
@@ -2407,12 +2491,12 @@
       "style": "jp_brick",
       "interior": "library",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -2423,8 +2507,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:education",
         "pack:m010_jp_school_hospital",
         "country:jp",
@@ -2441,7 +2523,9 @@
         "university",
         "library",
         "brick",
-        "akarenga"
+        "akarenga",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2530,6 +2614,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 12,
+          "left": "jp_wall_brick_l",
+          "mids": [
+            "jp_wall_brick_mA"
+          ],
+          "right": "jp_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 12,
           "left": "jp_wall_brick_gf_l",
           "mids": [
@@ -2668,34 +2763,35 @@
           "y": 6
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 9,
           "y": 7
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 10,
           "y": 7
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 5,
           "y": 7
         }
       ],
-      "dualCells": 34,
+      "dualCells": 40,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_univ_brick_library.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_univ_brick_library.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m010_jp_ward_office",
@@ -2708,18 +2804,18 @@
       "style": "jp_civic",
       "interior": "office",
       "width": 14,
-      "height": 10,
-      "tier": "medium",
+      "height": 11,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -2730,8 +2826,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m010_jp_school_hospital",
         "country:jp",
@@ -2748,7 +2842,9 @@
         "ward-office",
         "kuyakusho",
         "civic",
-        "municipal"
+        "municipal",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2846,6 +2942,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 14,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 14,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -3204,29 +3311,30 @@
           "y": 8
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 8,
           "y": 9
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 11,
           "y": 9
         }
       ],
-      "dualCells": 85,
+      "dualCells": 93,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_ward_office.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_ward_office.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m010_jp_city_hall",
@@ -3239,18 +3347,18 @@
       "style": "jp_civic",
       "interior": "office",
       "width": 16,
-      "height": 12,
+      "height": 13,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -3261,8 +3369,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:civic",
         "pack:m010_jp_school_hospital",
         "country:jp",
@@ -3280,7 +3386,9 @@
         "shiyakusho",
         "civic",
         "municipal",
-        "landmark"
+        "landmark",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3342,6 +3450,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 11,
+          "w": 16,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
           "w": 16,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -3769,29 +3888,30 @@
           "y": 10
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 5,
           "y": 11
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 9,
           "y": 11
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 13,
           "y": 11
         }
       ],
-      "dualCells": 81,
+      "dualCells": 89,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_city_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_city_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m010_jp_courthouse",
@@ -3804,12 +3924,12 @@
       "style": "jp_civic",
       "interior": "court",
       "width": 14,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 6,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -3820,8 +3940,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:civic",
         "pack:m010_jp_school_hospital",
         "country:jp",
@@ -3838,7 +3956,9 @@
         "courthouse",
         "saibansho",
         "court",
-        "civic"
+        "civic",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3924,6 +4044,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 14,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 14,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -4117,44 +4248,45 @@
           "y": 7
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 9,
           "y": 8
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 11,
           "y": 8
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 12,
           "y": 8
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 6,
           "y": 8
         }
       ],
-      "dualCells": 48,
+      "dualCells": 56,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_courthouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_courthouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m010_jp_general_hospital",
@@ -4167,18 +4299,18 @@
       "style": "jp_medical",
       "interior": "hospital",
       "width": 16,
-      "height": 13,
+      "height": 14,
       "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         }
@@ -4189,8 +4321,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:medical",
         "pack:m010_jp_school_hospital",
         "country:jp",
@@ -4209,7 +4339,9 @@
         "general-hospital",
         "helipad",
         "emergency",
-        "medical"
+        "medical",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4259,6 +4391,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 12,
+          "w": 16,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
           "w": 16,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -4805,29 +4948,30 @@
           "y": 11
         },
         {
-          "part": "m010_door_emergency_2x1",
+          "part": "m010_door_emergency_2x2",
           "x": 2,
           "y": 12
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 7,
           "y": 12
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 11,
           "y": 12
         },
         {
           "part": "jp_prop_vending_1x1",
           "x": 14,
-          "y": 12
+          "y": 13
         }
       ],
-      "dualCells": 105,
+      "dualCells": 107,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_general_hospital.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_general_hospital.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m010_jp_dental_clinic",
@@ -4840,12 +4984,12 @@
       "style": "jp_medical",
       "interior": "clinic",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -4856,8 +5000,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:medical",
         "pack:m010_jp_school_hospital",
         "country:jp",
@@ -4874,7 +5016,9 @@
         "dental",
         "clinic",
         "shika",
-        "medical"
+        "medical",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4936,6 +5080,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 5,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
           "w": 7,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -5009,19 +5164,20 @@
           "y": 4
         },
         {
-          "part": "jp_door_konbini_2x1",
+          "part": "jp_door_konbini_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 4,
           "y": 5
         }
       ],
-      "dualCells": 19,
+      "dualCells": 23,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_dental_clinic.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_dental_clinic.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m010_jp_internal_clinic",
@@ -5034,12 +5190,12 @@
       "style": "jp_medical",
       "interior": "clinic",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -5050,8 +5206,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:medical",
         "pack:m010_jp_school_hospital",
         "country:jp",
@@ -5068,7 +5222,9 @@
         "clinic",
         "internal-medicine",
         "naika",
-        "medical"
+        "medical",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5146,6 +5302,17 @@
           "x": 0,
           "y": 6,
           "w": 8,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
           "left": "jp_wall_stucco_gf_l",
           "mids": [
             "jp_wall_stucco_gf_m"
@@ -5220,22 +5387,23 @@
         {
           "part": "jp_prop_vending_1x1",
           "x": 1,
-          "y": 6
+          "y": 7
         },
         {
-          "part": "jp_door_konbini_2x1",
+          "part": "jp_door_konbini_2x2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 5,
           "y": 6
         }
       ],
-      "dualCells": 20,
+      "dualCells": 24,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_internal_clinic.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_internal_clinic.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m010_jp_maternity_clinic",
@@ -5248,18 +5416,18 @@
       "style": "jp_medical",
       "interior": "clinic",
       "width": 10,
-      "height": 7,
-      "tier": "small",
+      "height": 8,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -5270,8 +5438,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:medical",
         "pack:m010_jp_school_hospital",
         "country:jp",
@@ -5288,7 +5454,9 @@
         "maternity",
         "clinic",
         "sanfujinka",
-        "medical"
+        "medical",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5362,6 +5530,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 10,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 10,
           "left": "jp_wall_stucco_gf_l",
           "mids": [
@@ -5485,24 +5664,25 @@
           "y": 5
         },
         {
-          "part": "m010_door_emergency_2x1",
+          "part": "m010_door_emergency_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "jp_door_konbini_2x1",
+          "part": "jp_door_konbini_2x2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 7,
           "y": 6
         }
       ],
-      "dualCells": 32,
+      "dualCells": 34,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_maternity_clinic.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_maternity_clinic.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m010_jp_vet_clinic",
@@ -5515,12 +5695,12 @@
       "style": "jp_medical",
       "interior": "clinic",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         }
@@ -5531,8 +5711,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:medical",
         "pack:m010_jp_school_hospital",
         "country:jp",
@@ -5549,7 +5727,9 @@
         "veterinary",
         "vet-clinic",
         "animal-hospital",
-        "medical"
+        "medical",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5615,6 +5795,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "jp_wall_machiya_gf_l",
           "mids": [
             "jp_wall_machiya_gf_m"
@@ -5647,19 +5838,20 @@
           "y": 4
         },
         {
-          "part": "jp_door_sliding_1x1",
+          "part": "jp_door_sliding_1x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 3,
           "y": 5
         }
       ],
-      "dualCells": 10,
+      "dualCells": 13,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_vet_clinic.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_vet_clinic.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m010_jp_public_library",
@@ -5672,12 +5864,12 @@
       "style": "jp_modern",
       "interior": "library",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -5688,8 +5880,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:civic",
         "pack:m010_jp_school_hospital",
         "country:jp",
@@ -5706,7 +5896,9 @@
         "library",
         "public-library",
         "toshokan",
-        "civic"
+        "civic",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -5780,6 +5972,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 12,
+          "left": "jp_wall_brick_l",
+          "mids": [
+            "jp_wall_brick_mA"
+          ],
+          "right": "jp_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 12,
           "left": "jp_wall_brick_gf_l",
           "mids": [
@@ -5983,24 +6186,25 @@
           "y": 6
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 9,
           "y": 7
         }
       ],
-      "dualCells": 49,
+      "dualCells": 55,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_public_library.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_public_library.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m010_jp_civic_arena",
@@ -6013,18 +6217,18 @@
       "style": "jp_modern",
       "interior": "arena",
       "width": 16,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -6035,8 +6239,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:civic",
         "pack:m010_jp_school_hospital",
         "country:jp",
@@ -6053,7 +6255,9 @@
         "sports-arena",
         "gym",
         "stadium",
-        "civic"
+        "civic",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -6139,6 +6343,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 16,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 16,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -6339,37 +6554,38 @@
         {
           "part": "jp_prop_vending_1x1",
           "x": 1,
-          "y": 8
+          "y": 9
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 9,
           "y": 8
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 12,
           "y": 8
         },
         {
           "part": "jp_prop_vending_1x1",
           "x": 14,
-          "y": 8
+          "y": 9
         }
       ],
-      "dualCells": 61,
+      "dualCells": 69,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_civic_arena.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_civic_arena.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m010_jp_senior_welfare",
@@ -6382,12 +6598,12 @@
       "style": "jp_traditional_modern",
       "interior": "community",
       "width": 10,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -6398,8 +6614,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m010_jp_school_hospital",
         "country:jp",
@@ -6416,7 +6630,9 @@
         "welfare-center",
         "senior-center",
         "community",
-        "civic"
+        "civic",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -6493,6 +6709,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 10,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 10,
           "left": "jp_wall_stucco_gf_l",
           "mids": [
@@ -6591,29 +6818,30 @@
           "y": 5
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "jp_door_konbini_2x1",
+          "part": "jp_door_konbini_2x2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "jp_win_casement_lit",
+          "part": "jp_win_casement_lit_gf2",
           "x": 7,
           "y": 6
         },
         {
           "part": "jp_prop_vending_1x1",
           "x": 8,
-          "y": 6
+          "y": 7
         }
       ],
-      "dualCells": 26,
+      "dualCells": 31,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_senior_welfare.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_senior_welfare.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m010_jp_planetarium",
@@ -6626,12 +6854,12 @@
       "style": "jp_modern",
       "interior": "museum",
       "width": 12,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -6642,8 +6870,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:civic",
         "pack:m010_jp_school_hospital",
         "country:jp",
@@ -6660,7 +6886,9 @@
         "planetarium",
         "science-museum",
         "dome",
-        "civic"
+        "civic",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -6746,6 +6974,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 12,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -6994,24 +7233,25 @@
           "y": 7
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 9,
           "y": 8
         }
       ],
-      "dualCells": 62,
+      "dualCells": 68,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_planetarium.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m010_jp_school_hospital/assembled/m010_jp_planetarium.png",
+      "tallGroundFloor": true
     }
   ]
 }

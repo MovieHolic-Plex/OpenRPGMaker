@@ -18,6 +18,11 @@ export interface MCKit {
   /** 지붕 면(키트 원점 기준 칸 사각형) — empty 면 구성기가 옥상 기물(mc-roof-kr-*)을 얹는다. 한국 건물 키트의 ai.roofFace. */
   readonly roof?: { readonly dx: number; readonly dy: number; readonly w: number; readonly h: number; readonly empty: boolean };
 }
+export interface MCAutotile {
+  readonly id: string;
+  readonly variantMap: Readonly<Record<string, number>>;
+  readonly interiorVariants?: readonly (readonly number[])[];
+}
 export interface MCPalette {
   /** 바닥 묶음(mc:sidewalk·mc:green·mc:plaza …)의 칸 번호들. 없으면 빈 배열. */
   group(id: string): readonly number[];
@@ -26,6 +31,8 @@ export interface MCPalette {
   buildingKits(): readonly string[];
   /** 키트 id 전체 — 한국 지구 구성기가 태그로 고른다(없는 사전이면 건물 키트만 본다). */
   kitIds?(): readonly string[];
+  /** 8방 오토타일 그룹 조회(길·노면 상태 오버레이용). */
+  autotile?(id: string): MCAutotile | undefined;
 }
 
 export interface MCCell { readonly x: number; readonly y: number }
@@ -79,12 +86,16 @@ export type Use = "ground" | "road" | "walk" | "front" | "bld" | "prop" | "park"
 
 /** 칸 해시 0..1(씨앗 무관 — 같은 칸은 같은 잔디). */
 export function cellHash(x: number, y: number, k = 0): number { let h = Math.imul(x * 374761393 + y * 668265263 + k * 2147483647, 1274126177); h ^= h >>> 13; h = Math.imul(h, 1103515245); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }
-/** 잔디 칸: mc:lawn(2026-10-14, 바탕 4 · 풀 덩이 2 · 꽃 2)이 있으면 섞어 칠하고, 옛 정의면 mc:green 두 칸. */
-export function lawnTile(pal: MCPalette, x: number, y: number): number {
-  const lawn = pal.group("mc:lawn");
-  if (lawn.length >= 8) {
+/** 잔디/지표 칸: 권역/조건 vergeGroup이 있으면 우선 쓰고, 없으면 mc:lawn(8칸) 또는 mc:green 두 칸. */
+export function lawnTile(pal: MCPalette, x: number, y: number, vergeGroup?: string): number {
+  const custom = vergeGroup ? pal.group(vergeGroup) : [];
+  const lawn = custom.length >= 8 ? custom : (custom.length > 0 ? undefined : pal.group("mc:lawn"));
+  if (lawn && lawn.length >= 8) {
     const j = cellHash(x, y);
     return lawn[j < 0.9 ? Math.floor(cellHash(x, y, 1) * 4) : j < 0.97 ? 4 + Math.floor(cellHash(x, y, 2) * 2) : 6 + Math.floor(cellHash(x, y, 3) * 2)]!;
+  }
+  if (custom.length > 0) {
+    return custom[(x * 7 + y * 3) % custom.length]!;
   }
   const green = pal.group("mc:green");
   return green[(x * 7 + y * 3) % Math.min(2, green.length)]!;
@@ -92,20 +103,35 @@ export function lawnTile(pal: MCPalette, x: number, y: number): number {
 /** 큰 가로수(잎 덩이 수관 3×4) — 없으면 옛 2×3 가로수. */
 export const BIG_STREET_TREES = ["mc-prop-keyaki-a", "mc-prop-keyaki-b", "mc-prop-ginkgo-big-a"] as const;
 
+export interface BoardSurfaceOpts {
+  readonly sidewalkGroup?: string;
+  readonly plazaGroup?: string;
+  readonly vergeGroup?: string;
+}
+
 export class Board {
   readonly lower: number[]; readonly upper: number[]; readonly upper2: number[]; readonly use: Use[]; readonly keep: boolean[];
   readonly buildings: MCBuilding[] = []; readonly props: { kit: string; x: number; y: number }[] = []; readonly notes: string[] = [];
   readonly placements: StructurePlacement[] = [];
+  readonly sidewalkGroup: string;
+  readonly plazaGroup: string;
+  readonly vergeGroup?: string;
   /** 한국 지구 구성기: 이 지구가 쓰는 기물 묶음(set:<이름> 태그)과 자리별 기물 목록 캐시. */
   krSets?: readonly string[]; readonly krCache = new Map<string, string[]>(); readonly krCount = new Map<string, number>();
   private readonly asMap: GameMap;
-  constructor(readonly W: number, readonly H: number, readonly pal: MCPalette) {
-    const walk = pal.group("mc:sidewalk")[0];
+  constructor(readonly W: number, readonly H: number, readonly pal: MCPalette, opts?: BoardSurfaceOpts) {
+    this.sidewalkGroup = opts?.sidewalkGroup && pal.group(opts.sidewalkGroup).length ? opts.sidewalkGroup : "mc:sidewalk";
+    this.plazaGroup = opts?.plazaGroup && pal.group(opts.plazaGroup).length ? opts.plazaGroup : "mc:plaza";
+    this.vergeGroup = opts?.vergeGroup && pal.group(opts.vergeGroup).length ? opts.vergeGroup : undefined;
+    const walk = pal.group(this.sidewalkGroup)[0] ?? pal.group("mc:sidewalk")[0];
     if (walk === undefined) throw new Error("modern_city 칩셋에 보도(mc:sidewalk) 칸이 없다");
     this.lower = new Array(W * H).fill(walk); this.upper = new Array(W * H).fill(-1); this.upper2 = new Array(W * H).fill(-1);
     this.use = new Array(W * H).fill("ground"); this.keep = new Array(W * H).fill(false);
     this.asMap = { width: W, height: H, lowerTiles: this.lower, upperTiles: this.upper, upperOverlayTiles: this.upper2 } as GameMap;
   }
+  vergeTile(x: number, y: number): number { return lawnTile(this.pal, x, y, this.vergeGroup); }
+  plazaTiles(): readonly number[] { const g = this.pal.group(this.plazaGroup); return g.length ? g : this.pal.group("mc:plaza"); }
+  isSidewalkTile(t: number): boolean { return this.pal.group(this.sidewalkGroup).includes(t) || this.pal.group("mc:sidewalk").includes(t); }
   in(x: number, y: number) { return x >= 0 && y >= 0 && x < this.W && y < this.H; }
   k(x: number, y: number) { return y * this.W + x; }
   kit(id: string): MCKit { const k = this.pal.kit(id); if (!k) throw new Error(`modern_city 칩셋에 키트 ${id} 가 없다`); return k; }
@@ -117,7 +143,7 @@ export class Board {
       const i = this.k(X, Y); this.lower[i] = t; if (this.use[i] === "ground" || this.use[i] === "walk" || this.use[i] === "road") this.use[i] = this.useOfGround(t, use);
     }));
   }
-  useOfGround(t: number, fallback: Use): Use { return this.pal.group("mc:sidewalk").includes(t) ? "walk" : fallback; }
+  useOfGround(t: number, fallback: Use): Use { return this.isSidewalkTile(t) ? "walk" : fallback; }
   /** 위층 키트가 놓일 수 있나 — 그림 칸(아래·위층 어느 쪽이든)이 전부 맵 안 · 건물/소품/차/예약 칸 아님 · 발밑 칸은 allow 용도. */
   fits(id: string, x: number, y: number, allow: readonly Use[], margin = 0): boolean {
     const kit = this.pal.kit(id); if (!kit) return false;

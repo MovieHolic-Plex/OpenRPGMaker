@@ -4,7 +4,7 @@
   "region": "kp",
   "title": "북한 평양 여명·미래거리 파스텔 타워 20종",
   "count": 20,
-  "uniqueTilesInPack": 121,
+  "uniqueTilesInPack": 135,
   "buildings": [
     {
       "id": "m061_mint_stepped_tower",
@@ -17,12 +17,12 @@
       "style": "kp",
       "interior": "apartment",
       "width": 10,
-      "height": 13,
+      "height": 14,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         }
@@ -33,8 +33,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m061_kp_ryomyong_towers",
         "country:kp",
@@ -51,7 +49,9 @@
         "mint",
         "stepped",
         "highrise",
-        "tower"
+        "tower",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -235,6 +235,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 12,
+          "w": 10,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
           "w": 10,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -443,24 +454,25 @@
           "y": 11
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 1,
           "y": 12
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 4,
           "y": 12
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 7,
           "y": 12
         }
       ],
-      "dualCells": 64,
+      "dualCells": 70,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_mint_stepped_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_mint_stepped_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m061_salmon_coral_twin_wing",
@@ -473,24 +485,24 @@
       "style": "kp",
       "interior": "apartment",
       "width": 14,
-      "height": 12,
+      "height": 13,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -501,8 +513,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m061_kp_ryomyong_towers",
         "country:kp",
@@ -518,7 +528,9 @@
         "coral",
         "twin-wing",
         "residential",
-        "tower"
+        "tower",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -846,6 +858,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 11,
+          "w": 14,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
           "w": 14,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -1124,24 +1147,25 @@
           "y": 10
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 2,
           "y": 11
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 6,
           "y": 11
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 10,
           "y": 11
         }
       ],
-      "dualCells": 82,
+      "dualCells": 88,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_salmon_coral_twin_wing.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_salmon_coral_twin_wing.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m061_cream_teal_cylinder_slab",
@@ -1154,18 +1178,18 @@
       "style": "kp",
       "interior": "apartment",
       "width": 11,
-      "height": 14,
+      "height": 15,
       "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 13,
+          "y": 14,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 13,
+          "y": 14,
           "w": 2,
           "h": 1
         }
@@ -1176,8 +1200,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m061_kp_ryomyong_towers",
         "country:kp",
@@ -1193,7 +1215,9 @@
         "mirae",
         "tiered",
         "cream-teal",
-        "futurist"
+        "futurist",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1377,6 +1401,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 13,
+          "w": 11,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 14,
           "w": 11,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -1650,24 +1685,25 @@
           "y": 12
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 2,
           "y": 13
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 5,
           "y": 13
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 7,
           "y": 13
         }
       ],
-      "dualCells": 72,
+      "dualCells": 77,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_cream_teal_cylinder_slab.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_cream_teal_cylinder_slab.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m061_mint_white_striped_tower",
@@ -1680,12 +1716,12 @@
       "style": "kp",
       "interior": "apartment",
       "width": 9,
-      "height": 13,
+      "height": 14,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         }
@@ -1696,8 +1732,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m061_kp_ryomyong_towers",
         "country:kp",
@@ -1713,7 +1747,9 @@
         "striped",
         "mint-white",
         "pastel",
-        "apartment"
+        "apartment",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1859,6 +1895,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 12,
+          "w": 9,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
           "w": 9,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -2082,24 +2129,25 @@
           "y": 11
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 1,
           "y": 12
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 3,
           "y": 12
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 6,
           "y": 12
         }
       ],
-      "dualCells": 65,
+      "dualCells": 71,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_mint_white_striped_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_mint_white_striped_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m061_green_glass_futurist_block",
@@ -2112,24 +2160,24 @@
       "style": "kp",
       "interior": "apartment",
       "width": 12,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -2140,8 +2188,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m061_kp_ryomyong_towers",
         "country:kp",
@@ -2157,7 +2203,9 @@
         "green-glass",
         "futurist",
         "curtain-wall",
-        "modern"
+        "modern",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2267,6 +2315,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 12,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 12,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -2510,24 +2569,25 @@
           "y": 6
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 5,
           "y": 10
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 9,
           "y": 10
         }
       ],
-      "dualCells": 69,
+      "dualCells": 75,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_green_glass_futurist_block.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_green_glass_futurist_block.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m061_coral_podium_shop_res",
@@ -2540,24 +2600,24 @@
       "style": "kp",
       "interior": "apartment",
       "width": 11,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 4,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -2568,8 +2628,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:mixed",
         "pack:m061_kp_ryomyong_towers",
         "country:kp",
@@ -2584,7 +2642,9 @@
         "coral-pink",
         "podium",
         "shop-residence",
-        "mixed-use"
+        "mixed-use",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2744,6 +2804,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 11,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 11,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -2912,24 +2983,25 @@
           "y": 9
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 4,
           "y": 10
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 8,
           "y": 10
         }
       ],
-      "dualCells": 55,
+      "dualCells": 61,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_coral_podium_shop_res.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_coral_podium_shop_res.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m061_solar_balcony_pastel_tower",
@@ -2942,12 +3014,12 @@
       "style": "kp",
       "interior": "apartment",
       "width": 10,
-      "height": 12,
+      "height": 13,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -2958,8 +3030,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m061_kp_ryomyong_towers",
         "country:kp",
@@ -2975,7 +3045,9 @@
         "solar-balcony",
         "eco",
         "pastel",
-        "tower"
+        "tower",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3097,6 +3169,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 11,
+          "w": 10,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
           "w": 10,
           "left": "kp_wall_panel_gf_l",
           "mids": [
@@ -3265,24 +3348,25 @@
           "y": 10
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 4,
           "y": 11
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 7,
           "y": 11
         }
       ],
-      "dualCells": 65,
+      "dualCells": 71,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_solar_balcony_pastel_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_solar_balcony_pastel_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m061_spire_crowned_highrise",
@@ -3295,24 +3379,24 @@
       "style": "kp",
       "interior": "apartment",
       "width": 12,
-      "height": 14,
+      "height": 15,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 13,
+          "y": 14,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 13,
+          "y": 14,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 13,
+          "y": 14,
           "w": 2,
           "h": 1
         }
@@ -3323,8 +3407,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m061_kp_ryomyong_towers",
         "country:kp",
@@ -3339,7 +3421,9 @@
         "symmetrical",
         "spire",
         "crowned",
-        "highrise"
+        "highrise",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3574,6 +3658,17 @@
           "x": 0,
           "y": 13,
           "w": 12,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 14,
+          "w": 12,
           "left": "kp_wall_cream_gf_l",
           "mids": [
             "kp_wall_cream_gf_m"
@@ -3781,24 +3876,25 @@
           "y": 12
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 1,
           "y": 13
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 5,
           "y": 13
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 9,
           "y": 13
         }
       ],
-      "dualCells": 56,
+      "dualCells": 62,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_spire_crowned_highrise.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_spire_crowned_highrise.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m061_mint_coral_duplex_tower",
@@ -3811,18 +3907,18 @@
       "style": "kp",
       "interior": "apartment",
       "width": 10,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -3833,8 +3929,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m061_kp_ryomyong_towers",
         "country:kp",
@@ -3850,7 +3944,9 @@
         "mint-coral",
         "duplex",
         "two-tone",
-        "tower"
+        "tower",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4076,6 +4172,17 @@
           "x": 0,
           "y": 10,
           "w": 10,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 10,
           "left": "kp_wall_cream_gf_l",
           "mids": [
             "kp_wall_cream_gf_m"
@@ -4243,24 +4350,25 @@
           "y": 9
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 4,
           "y": 10
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 7,
           "y": 10
         }
       ],
-      "dualCells": 56,
+      "dualCells": 62,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_mint_coral_duplex_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_mint_coral_duplex_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m061_twin_bridge_residence",
@@ -4273,24 +4381,24 @@
       "style": "kp",
       "interior": "apartment",
       "width": 14,
-      "height": 13,
+      "height": 14,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         }
@@ -4301,8 +4409,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m061_kp_ryomyong_towers",
         "country:kp",
@@ -4317,7 +4423,9 @@
         "여명거리",
         "twin-bridge",
         "skybridge",
-        "residence"
+        "residence",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4706,6 +4814,17 @@
           "x": 0,
           "y": 12,
           "w": 14,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
+          "w": 14,
           "left": "kp_wall_cream_gf_l",
           "mids": [
             "kp_wall_cream_gf_m"
@@ -4978,24 +5097,25 @@
           "y": 10
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 2,
           "y": 12
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 6,
           "y": 12
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 10,
           "y": 12
         }
       ],
-      "dualCells": 88,
+      "dualCells": 94,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_twin_bridge_residence.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_twin_bridge_residence.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m061_setback_pastel_penthouse",
@@ -5008,12 +5128,12 @@
       "style": "kp",
       "interior": "apartment",
       "width": 9,
-      "height": 14,
+      "height": 15,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 13,
+          "y": 14,
           "w": 2,
           "h": 1
         }
@@ -5024,8 +5144,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m061_kp_ryomyong_towers",
         "country:kp",
@@ -5041,7 +5159,9 @@
         "setback",
         "penthouse",
         "pastel",
-        "tower"
+        "tower",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -5238,6 +5358,17 @@
           "x": 0,
           "y": 13,
           "w": 9,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 14,
+          "w": 9,
           "left": "kp_wall_cream_gf_l",
           "mids": [
             "kp_wall_cream_gf_m"
@@ -5415,24 +5546,25 @@
           "y": 12
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 1,
           "y": 13
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 3,
           "y": 13
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 6,
           "y": 13
         }
       ],
-      "dualCells": 52,
+      "dualCells": 58,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_setback_pastel_penthouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_setback_pastel_penthouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m061_riverside_teal_terrace",
@@ -5445,18 +5577,18 @@
       "style": "kp",
       "interior": "apartment",
       "width": 12,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -5467,8 +5599,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m061_kp_ryomyong_towers",
         "country:kp",
@@ -5484,7 +5614,9 @@
         "riverside",
         "teal",
         "terrace",
-        "cascading"
+        "cascading",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5633,6 +5765,17 @@
           "x": 0,
           "y": 9,
           "w": 12,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 12,
           "left": "kp_wall_cream_gf_l",
           "mids": [
             "kp_wall_cream_gf_m"
@@ -5780,24 +5923,25 @@
           "y": 8
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 2,
           "y": 9
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 8,
           "y": 9
         }
       ],
-      "dualCells": 47,
+      "dualCells": 53,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_riverside_teal_terrace.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_riverside_teal_terrace.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m061_compact_pastel_studio",
@@ -5810,12 +5954,12 @@
       "style": "kp",
       "interior": "apartment",
       "width": 6,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -5826,8 +5970,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m061_kp_ryomyong_towers",
         "country:kp",
@@ -5844,7 +5986,9 @@
         "slim",
         "studio",
         "pastel",
-        "tower"
+        "tower",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5955,6 +6099,17 @@
           "x": 0,
           "y": 9,
           "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 6,
           "left": "kp_wall_cream_gf_l",
           "mids": [
             "kp_wall_cream_gf_m"
@@ -6062,14 +6217,15 @@
           "y": 8
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 2,
           "y": 9
         }
       ],
-      "dualCells": 29,
+      "dualCells": 31,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_compact_pastel_studio.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_compact_pastel_studio.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m061_cream_stone_mint_upper",
@@ -6082,12 +6238,12 @@
       "style": "kp",
       "interior": "apartment",
       "width": 10,
-      "height": 12,
+      "height": 13,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -6098,8 +6254,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m061_kp_ryomyong_towers",
         "country:kp",
@@ -6114,7 +6268,9 @@
         "cream-stone",
         "mint-upper",
         "colonnade",
-        "tower"
+        "tower",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -6248,6 +6404,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 11,
+          "w": 10,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
           "w": 10,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -6486,24 +6653,25 @@
           "y": 10
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 4,
           "y": 11
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 7,
           "y": 11
         }
       ],
-      "dualCells": 68,
+      "dualCells": 74,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_cream_stone_mint_upper.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_cream_stone_mint_upper.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m061_concrete_teal_block",
@@ -6516,18 +6684,18 @@
       "style": "kp",
       "interior": "apartment",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -6538,8 +6706,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m061_kp_ryomyong_towers",
         "country:kp",
@@ -6555,7 +6721,9 @@
         "concrete",
         "teal",
         "slab",
-        "modernist"
+        "modernist",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -6641,6 +6809,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 12,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 12,
           "left": "kp_wall_mint_gf_l",
           "mids": [
@@ -6804,24 +6983,25 @@
           "y": 6
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 8,
           "y": 7
         }
       ],
-      "dualCells": 54,
+      "dualCells": 60,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_concrete_teal_block.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_concrete_teal_block.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m061_stepped_crown_landmark",
@@ -6834,18 +7014,18 @@
       "style": "kp",
       "interior": "apartment",
       "width": 11,
-      "height": 14,
+      "height": 15,
       "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 13,
+          "y": 14,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 13,
+          "y": 14,
           "w": 2,
           "h": 1
         }
@@ -6856,8 +7036,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m061_kp_ryomyong_towers",
         "country:kp",
@@ -6872,7 +7050,9 @@
         "오비탈크라운",
         "stepped-crown",
         "landmark",
-        "highrise"
+        "highrise",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -7056,6 +7236,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 13,
+          "w": 11,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 14,
           "w": 11,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -7249,24 +7440,25 @@
           "y": 12
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 2,
           "y": 13
         },
         {
-          "part": "kp_win_monument_arch",
+          "part": "kp_win_monument_arch_gf2",
           "x": 5,
           "y": 13
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 7,
           "y": 13
         }
       ],
-      "dualCells": 62,
+      "dualCells": 67,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_stepped_crown_landmark.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_stepped_crown_landmark.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m061_geom_frieze_pastel_res",
@@ -7279,12 +7471,12 @@
       "style": "kp",
       "interior": "apartment",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -7295,8 +7487,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m061_kp_ryomyong_towers",
         "country:kp",
@@ -7312,7 +7502,9 @@
         "geometric-frieze",
         "mosaic",
         "pastel",
-        "residence"
+        "residence",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -7390,6 +7582,17 @@
           "x": 0,
           "y": 6,
           "w": 8,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
           "left": "kp_wall_cream_gf_l",
           "mids": [
             "kp_wall_cream_gf_m"
@@ -7457,24 +7660,25 @@
           "y": 4
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 20,
+      "dualCells": 24,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_geom_frieze_pastel_res.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_geom_frieze_pastel_res.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m061_l_wing_pastel_complex",
@@ -7487,24 +7691,24 @@
       "style": "kp",
       "interior": "apartment",
       "width": 13,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -7515,8 +7719,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:mixed",
         "pack:m061_kp_ryomyong_towers",
         "country:kp",
@@ -7532,7 +7734,9 @@
         "l-wing",
         "complex",
         "pastel",
-        "mixed-use"
+        "mixed-use",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -7722,6 +7926,17 @@
           "x": 0,
           "y": 10,
           "w": 13,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 13,
           "left": "kp_wall_cream_gf_l",
           "mids": [
             "kp_wall_cream_gf_m"
@@ -7884,24 +8099,25 @@
           "y": 8
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 2,
           "y": 10
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 7,
           "y": 10
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 10,
           "y": 10
         }
       ],
-      "dualCells": 61,
+      "dualCells": 67,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_l_wing_pastel_complex.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_l_wing_pastel_complex.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m061_rooftop_garden_eco_tower",
@@ -7914,12 +8130,12 @@
       "style": "kp",
       "interior": "apartment",
       "width": 9,
-      "height": 11,
+      "height": 12,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -7930,8 +8146,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m061_kp_ryomyong_towers",
         "country:kp",
@@ -7948,7 +8162,9 @@
         "rooftop-garden",
         "eco",
         "greenhouse",
-        "pastel"
+        "pastel",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -8058,6 +8274,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 9,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 9,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -8186,24 +8413,25 @@
           "y": 9
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 3,
           "y": 10
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 6,
           "y": 10
         }
       ],
-      "dualCells": 46,
+      "dualCells": 52,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_rooftop_garden_eco_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_rooftop_garden_eco_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m061_ryomyong_flagship_supertower",
@@ -8216,24 +8444,24 @@
       "style": "kp",
       "interior": "apartment",
       "width": 14,
-      "height": 14,
+      "height": 15,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 13,
+          "y": 14,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 13,
+          "y": 14,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 13,
+          "y": 14,
           "w": 2,
           "h": 1
         }
@@ -8244,8 +8472,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m061_kp_ryomyong_towers",
         "country:kp",
@@ -8263,7 +8489,9 @@
         "flagship",
         "ryomyong",
         "supertower",
-        "landmark"
+        "landmark",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -8447,6 +8675,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 13,
+          "w": 14,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 14,
           "w": 14,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -8690,34 +8929,35 @@
           "y": 12
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 1,
           "y": 13
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 3,
           "y": 13
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 6,
           "y": 13
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 9,
           "y": 13
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 11,
           "y": 13
         }
       ],
-      "dualCells": 78,
+      "dualCells": 88,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_ryomyong_flagship_supertower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m061_kp_ryomyong_towers/assembled/m061_ryomyong_flagship_supertower.png",
+      "tallGroundFloor": true
     }
   ]
 }

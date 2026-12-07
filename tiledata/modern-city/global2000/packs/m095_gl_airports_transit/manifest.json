@@ -4,7 +4,7 @@
   "region": "global",
   "title": "글로벌 공항 터미널·관제탑·고속철 허브·지하철/버스 터미널·항만 여객터미널 20종",
   "count": 20,
-  "uniqueTilesInPack": 166,
+  "uniqueTilesInPack": 185,
   "buildings": [
     {
       "id": "m095_intl_airport_terminal_t1",
@@ -17,24 +17,24 @@
       "style": "gl-airport-mega",
       "interior": "airport_terminal",
       "width": 16,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 13,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -45,8 +45,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:transit",
         "pack:m095_gl_airports_transit",
         "country:global",
@@ -67,7 +65,9 @@
         "여객터미널",
         "터미널",
         "출국장",
-        "교통허브"
+        "교통허브",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -178,6 +178,17 @@
           "x": 3,
           "y": 10,
           "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 11,
+          "w": 10,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -268,6 +279,17 @@
           "x": 0,
           "y": 10,
           "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 3,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -357,6 +379,17 @@
           "macro": "wall_span",
           "x": 13,
           "y": 10,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 13,
+          "y": 11,
           "w": 3,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -430,34 +463,35 @@
           "y": 9
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 4,
           "y": 10
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 7,
           "y": 10
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 10,
           "y": 10
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 13,
           "y": 10
         }
       ],
-      "dualCells": 35,
+      "dualCells": 45,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m095_gl_airports_transit/assembled/m095_intl_airport_terminal_t1.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m095_gl_airports_transit/assembled/m095_intl_airport_terminal_t1.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m095_atc_control_tower",
@@ -470,12 +504,12 @@
       "style": "gl-atc-tower",
       "interior": "control_tower",
       "width": 8,
-      "height": 12,
+      "height": 13,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -486,8 +520,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:transit",
         "pack:m095_gl_airports_transit",
         "country:global",
@@ -508,7 +540,9 @@
         "항공관제탑",
         "공항",
         "레이더",
-        "타워"
+        "타워",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -558,6 +592,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 11,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
           "w": 8,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -722,24 +767,25 @@
           "y": 10
         },
         {
-          "part": "gl_win_casement_lit",
+          "part": "gl_win_casement_lit_gf2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 3,
           "y": 11
         },
         {
-          "part": "gl_win_casement_lit",
+          "part": "gl_win_casement_lit_gf2",
           "x": 6,
           "y": 11
         }
       ],
-      "dualCells": 20,
+      "dualCells": 24,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m095_gl_airports_transit/assembled/m095_atc_control_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m095_gl_airports_transit/assembled/m095_atc_control_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m095_regional_airport_concourse",
@@ -752,18 +798,18 @@
       "style": "gl-regional-airport",
       "interior": "airport_terminal",
       "width": 14,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -774,8 +820,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:transit",
         "pack:m095_gl_airports_transit",
         "country:global",
@@ -795,7 +839,9 @@
         "공항청사",
         "여객청사",
         "관제탑",
-        "터미널"
+        "터미널",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -872,6 +918,17 @@
           "macro": "wall_span",
           "x": 4,
           "y": 8,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
           "w": 10,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -975,6 +1032,17 @@
           "x": 0,
           "y": 8,
           "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -1022,29 +1090,30 @@
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 8,
           "y": 8
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 11,
           "y": 8
         }
       ],
-      "dualCells": 23,
+      "dualCells": 31,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m095_gl_airports_transit/assembled/m095_regional_airport_concourse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m095_gl_airports_transit/assembled/m095_regional_airport_concourse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m095_desert_hub_airport_terminal",
@@ -1057,24 +1126,24 @@
       "style": "gl-mena-airport",
       "interior": "airport_terminal",
       "width": 16,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 13,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -1085,8 +1154,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:transit",
         "pack:m095_gl_airports_transit",
         "country:global",
@@ -1106,7 +1173,9 @@
         "허브공항",
         "중동공항",
         "국제터미널",
-        "돔"
+        "돔",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1205,6 +1274,17 @@
           "x": 4,
           "y": 9,
           "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 10,
+          "w": 8,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -1295,6 +1375,17 @@
           "x": 0,
           "y": 9,
           "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -1384,6 +1475,17 @@
           "macro": "wall_span",
           "x": 12,
           "y": 9,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 12,
+          "y": 10,
           "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -1457,34 +1559,35 @@
           "y": 8
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 7,
           "y": 9
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 10,
           "y": 9
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 13,
           "y": 9
         }
       ],
-      "dualCells": 28,
+      "dualCells": 36,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m095_gl_airports_transit/assembled/m095_desert_hub_airport_terminal.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m095_gl_airports_transit/assembled/m095_desert_hub_airport_terminal.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m095_aviation_maintenance_hangar",
@@ -1497,24 +1600,24 @@
       "style": "gl-aviation-hangar",
       "interior": "hangar",
       "width": 14,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 12,
-          "y": 8,
+          "y": 9,
           "w": 1,
           "h": 1
         }
@@ -1525,8 +1628,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:industrial",
         "pack:m095_gl_airports_transit",
         "country:global",
@@ -1546,7 +1647,9 @@
         "격납고",
         "항공기정비",
         "비행기격납고",
-        "공항시설"
+        "공항시설",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1648,6 +1751,17 @@
           "x": 0,
           "y": 8,
           "w": 10,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 10,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
             "gl_wall_industrial_gf_m"
@@ -1726,6 +1840,17 @@
           "x": 10,
           "y": 8,
           "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 9,
+          "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -1783,24 +1908,25 @@
           "y": 7
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 6,
           "y": 8
         },
         {
-          "part": "gl_door_apt_1x1",
+          "part": "gl_door_apt_1x2",
           "x": 12,
           "y": 8
         }
       ],
-      "dualCells": 19,
+      "dualCells": 24,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m095_gl_airports_transit/assembled/m095_aviation_maintenance_hangar.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m095_gl_airports_transit/assembled/m095_aviation_maintenance_hangar.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m095_vip_private_jet_fbo",
@@ -1813,12 +1939,12 @@
       "style": "gl-executive-fbo",
       "interior": "airport_lounge",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -1829,8 +1955,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:transit",
         "pack:m095_gl_airports_transit",
         "country:global",
@@ -1851,7 +1975,9 @@
         "비즈니스제트",
         "VIP터미널",
         "헬리패드",
-        "공항"
+        "공항",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1926,6 +2052,17 @@
           "x": 0,
           "y": 7,
           "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -1948,24 +2085,25 @@
           "y": 6
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 19,
+      "dualCells": 25,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m095_gl_airports_transit/assembled/m095_vip_private_jet_fbo.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m095_gl_airports_transit/assembled/m095_vip_private_jet_fbo.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m095_airport_air_cargo_hub",
@@ -1978,24 +2116,24 @@
       "style": "gl-air-cargo",
       "interior": "cargo_warehouse",
       "width": 13,
-      "height": 8,
+      "height": 9,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -2006,8 +2144,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:industrial",
         "pack:m095_gl_airports_transit",
         "country:global",
@@ -2028,7 +2164,9 @@
         "화물터미널",
         "물류허브",
         "공항화물",
-        "세관"
+        "세관",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2103,6 +2241,17 @@
           "x": 0,
           "y": 7,
           "w": 9,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
             "gl_wall_industrial_gf_m"
@@ -2193,6 +2342,17 @@
           "x": 9,
           "y": 7,
           "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 8,
+          "w": 4,
           "left": "gl_wall_panelka_gf_l",
           "mids": [
             "gl_wall_panelka_gf_m"
@@ -2250,24 +2410,25 @@
           "y": 5
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 10,
           "y": 7
         }
       ],
-      "dualCells": 24,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m095_gl_airports_transit/assembled/m095_airport_air_cargo_hub.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m095_gl_airports_transit/assembled/m095_airport_air_cargo_hub.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m095_hsr_central_mega_station",
@@ -2280,24 +2441,24 @@
       "style": "gl-hsr-megahub",
       "interior": "train_station",
       "width": 16,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 13,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -2308,8 +2469,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:transit",
         "pack:m095_gl_airports_transit",
         "country:global",
@@ -2333,7 +2492,9 @@
         "철도허브",
         "KTX",
         "신칸센",
-        "TGV"
+        "TGV",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2444,6 +2605,17 @@
           "x": 3,
           "y": 10,
           "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 11,
+          "w": 10,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -2546,6 +2718,17 @@
           "x": 0,
           "y": 10,
           "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 3,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -2647,6 +2830,17 @@
           "macro": "wall_span",
           "x": 13,
           "y": 10,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 13,
+          "y": 11,
           "w": 3,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -2730,34 +2924,35 @@
           "y": 9
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 4,
           "y": 10
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 7,
           "y": 10
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 10,
           "y": 10
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 13,
           "y": 10
         }
       ],
-      "dualCells": 39,
+      "dualCells": 49,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m095_gl_airports_transit/assembled/m095_hsr_central_mega_station.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m095_gl_airports_transit/assembled/m095_hsr_central_mega_station.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m095_hsr_glass_concourse_station",
@@ -2770,18 +2965,18 @@
       "style": "gl-hsr-glass",
       "interior": "train_station",
       "width": 13,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -2792,8 +2987,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:transit",
         "pack:m095_gl_airports_transit",
         "country:global",
@@ -2813,7 +3006,9 @@
         "유리역사",
         "철도역",
         "기차역",
-        "아치역사"
+        "아치역사",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2899,6 +3094,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 13,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 13,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -2937,29 +3143,30 @@
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "gl_win_ribbon",
+          "part": "gl_win_ribbon_gf2",
           "x": 7,
           "y": 8
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 9,
           "y": 8
         }
       ],
-      "dualCells": 28,
+      "dualCells": 35,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m095_gl_airports_transit/assembled/m095_hsr_glass_concourse_station.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m095_gl_airports_transit/assembled/m095_hsr_glass_concourse_station.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m095_historic_grand_rail_terminus",
@@ -2972,24 +3179,24 @@
       "style": "gl-heritage-rail",
       "interior": "train_station",
       "width": 14,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -3000,8 +3207,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:transit",
         "pack:m095_gl_airports_transit",
         "country:global",
@@ -3021,7 +3226,9 @@
         "근대역사",
         "기차역",
         "철도터미널",
-        "아치역"
+        "아치역",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3135,6 +3342,17 @@
           "x": 4,
           "y": 9,
           "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 10,
+          "w": 6,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -3228,6 +3446,17 @@
           "x": 0,
           "y": 9,
           "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -3320,6 +3549,17 @@
           "macro": "wall_span",
           "x": 10,
           "y": 9,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 10,
           "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -3418,34 +3658,35 @@
           "y": 8
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 6,
           "y": 9
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 9,
           "y": 9
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 11,
           "y": 9
         }
       ],
-      "dualCells": 31,
+      "dualCells": 39,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m095_gl_airports_transit/assembled/m095_historic_grand_rail_terminus.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m095_gl_airports_transit/assembled/m095_historic_grand_rail_terminus.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m095_suburban_commuter_rail_station",
@@ -3458,12 +3699,12 @@
       "style": "gl-commuter-rail",
       "interior": "train_station",
       "width": 10,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3474,8 +3715,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:transit",
         "pack:m095_gl_airports_transit",
         "country:global",
@@ -3495,7 +3734,9 @@
         "광역전철",
         "통근역",
         "교외역",
-        "기차역"
+        "기차역",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3573,6 +3814,17 @@
           "x": 0,
           "y": 6,
           "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -3620,24 +3872,25 @@
           "y": 5
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 7,
           "y": 6
         }
       ],
-      "dualCells": 18,
+      "dualCells": 24,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m095_gl_airports_transit/assembled/m095_suburban_commuter_rail_station.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m095_gl_airports_transit/assembled/m095_suburban_commuter_rail_station.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m095_metro_grand_subway_entrance",
@@ -3650,12 +3903,12 @@
       "style": "gl-metro-glass",
       "interior": "subway_entrance",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -3666,8 +3919,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:transit",
         "pack:m095_gl_airports_transit",
         "country:global",
@@ -3688,7 +3939,9 @@
         "지하철출입구",
         "지하철역",
         "메트로",
-        "도시철도"
+        "도시철도",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3751,6 +4004,17 @@
           "x": 0,
           "y": 5,
           "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
             "gl_wall_glass_dubai_gf_m"
@@ -3778,14 +4042,15 @@
           "y": 4
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 3,
           "y": 5
         }
       ],
-      "dualCells": 10,
+      "dualCells": 12,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m095_gl_airports_transit/assembled/m095_metro_grand_subway_entrance.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m095_gl_airports_transit/assembled/m095_metro_grand_subway_entrance.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m095_metro_compact_kiosk_portal",
@@ -3798,12 +4063,12 @@
       "style": "gl-metro-kiosk",
       "interior": "subway_entrance",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -3814,8 +4079,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:transit",
         "pack:m095_gl_airports_transit",
         "country:global",
@@ -3836,7 +4099,9 @@
         "트램역",
         "소형역사",
         "출입구",
-        "메트로"
+        "메트로",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3902,6 +4167,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -3919,24 +4195,25 @@
           "y": 4
         },
         {
-          "part": "gl_win_ribbon",
+          "part": "gl_win_ribbon_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 2,
           "y": 5
         },
         {
-          "part": "gl_win_ribbon",
+          "part": "gl_win_ribbon_gf2",
           "x": 4,
           "y": 5
         }
       ],
-      "dualCells": 8,
+      "dualCells": 12,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m095_gl_airports_transit/assembled/m095_metro_compact_kiosk_portal.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m095_gl_airports_transit/assembled/m095_metro_compact_kiosk_portal.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m095_metro_underground_transfer_hub",
@@ -3949,18 +4226,18 @@
       "style": "gl-metro-interchange",
       "interior": "subway_station",
       "width": 11,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -3971,8 +4248,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:transit",
         "pack:m095_gl_airports_transit",
         "country:global",
@@ -3992,7 +4267,9 @@
         "지하철환승",
         "환승센터",
         "메트로허브",
-        "도시철도"
+        "도시철도",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4078,6 +4355,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 7,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -4145,6 +4433,17 @@
           "x": 7,
           "y": 7,
           "w": 4,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 8,
+          "w": 4,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
             "gl_wall_glass_dubai_gf_m"
@@ -4207,24 +4506,25 @@
           "y": 6
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 8,
           "y": 7
         }
       ],
-      "dualCells": 27,
+      "dualCells": 33,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m095_gl_airports_transit/assembled/m095_metro_underground_transfer_hub.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m095_gl_airports_transit/assembled/m095_metro_underground_transfer_hub.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m095_intercity_bus_terminal_hub",
@@ -4237,24 +4537,24 @@
       "style": "gl-bus-terminal",
       "interior": "bus_terminal",
       "width": 14,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -4265,8 +4565,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:transit",
         "pack:m095_gl_airports_transit",
         "country:global",
@@ -4286,7 +4584,9 @@
         "고속버스터미널",
         "시외버스터미널",
         "종합터미널",
-        "승차장"
+        "승차장",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4384,6 +4684,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 14,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 14,
           "left": "gl_wall_panelka_gf_l",
           "mids": [
@@ -4487,34 +4798,35 @@
           "y": 7
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 6,
           "y": 8
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 9,
           "y": 8
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 11,
           "y": 8
         }
       ],
-      "dualCells": 38,
+      "dualCells": 48,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m095_gl_airports_transit/assembled/m095_intercity_bus_terminal_hub.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m095_gl_airports_transit/assembled/m095_intercity_bus_terminal_hub.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m095_brt_urban_bus_depot",
@@ -4527,18 +4839,18 @@
       "style": "gl-brt-station",
       "interior": "bus_station",
       "width": 9,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -4549,8 +4861,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:transit",
         "pack:m095_gl_airports_transit",
         "country:global",
@@ -4570,7 +4880,9 @@
         "간선급행버스",
         "버스환승장",
         "도심버스",
-        "정류장"
+        "정류장",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -4645,6 +4957,17 @@
           "x": 0,
           "y": 6,
           "w": 9,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
             "gl_wall_glass_dubai_gf_m"
@@ -4682,24 +5005,25 @@
           "y": 5
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 17,
+      "dualCells": 23,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m095_gl_airports_transit/assembled/m095_brt_urban_bus_depot.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m095_gl_airports_transit/assembled/m095_brt_urban_bus_depot.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m095_intl_ferry_passenger_terminal",
@@ -4712,24 +5036,24 @@
       "style": "gl-cruise-terminal",
       "interior": "ferry_terminal",
       "width": 15,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 12,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -4740,8 +5064,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:transit",
         "pack:m095_gl_airports_transit",
         "country:global",
@@ -4764,7 +5086,9 @@
         "크루즈터미널",
         "국제여객선",
         "항구",
-        "선착장"
+        "선착장",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4851,6 +5175,17 @@
           "x": 4,
           "y": 9,
           "w": 11,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 10,
+          "w": 11,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -4965,6 +5300,17 @@
           "x": 0,
           "y": 9,
           "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -5027,34 +5373,35 @@
           "y": 8
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 7,
           "y": 9
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 10,
           "y": 9
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 12,
           "y": 9
         }
       ],
-      "dualCells": 33,
+      "dualCells": 43,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m095_gl_airports_transit/assembled/m095_intl_ferry_passenger_terminal.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m095_gl_airports_transit/assembled/m095_intl_ferry_passenger_terminal.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m095_coastal_ferry_pier_house",
@@ -5067,18 +5414,18 @@
       "style": "gl-coastal-ferry",
       "interior": "ferry_terminal",
       "width": 9,
-      "height": 8,
-      "tier": "small",
+      "height": 9,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -5089,8 +5436,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:transit",
         "pack:m095_gl_airports_transit",
         "country:global",
@@ -5111,7 +5456,9 @@
         "선착장",
         "도선장",
         "여객선",
-        "부두"
+        "부두",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5189,6 +5536,17 @@
           "x": 3,
           "y": 7,
           "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
+          "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -5279,6 +5637,17 @@
           "x": 0,
           "y": 7,
           "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -5331,24 +5700,25 @@
           "y": 6
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 6,
           "y": 7
         }
       ],
-      "dualCells": 19,
+      "dualCells": 25,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m095_gl_airports_transit/assembled/m095_coastal_ferry_pier_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m095_gl_airports_transit/assembled/m095_coastal_ferry_pier_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m095_monorail_sky_transfer_station",
@@ -5361,24 +5731,24 @@
       "style": "gl-monorail-station",
       "interior": "monorail_station",
       "width": 12,
-      "height": 9,
-      "tier": "small",
+      "height": 10,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -5389,8 +5759,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:transit",
         "pack:m095_gl_airports_transit",
         "country:global",
@@ -5411,7 +5779,9 @@
         "경전철",
         "고가역",
         "스카이트레인",
-        "환승역"
+        "환승역",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5510,6 +5880,17 @@
           "x": 0,
           "y": 8,
           "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 12,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -5552,24 +5933,25 @@
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 9,
           "y": 8
         }
       ],
-      "dualCells": 25,
+      "dualCells": 31,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m095_gl_airports_transit/assembled/m095_monorail_sky_transfer_station.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m095_gl_airports_transit/assembled/m095_monorail_sky_transfer_station.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m095_multimodal_heliport_transit_hub",
@@ -5582,24 +5964,24 @@
       "style": "gl-multimodal-hub",
       "interior": "transit_hub",
       "width": 12,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -5610,8 +5992,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:transit",
         "pack:m095_gl_airports_transit",
         "country:global",
@@ -5633,7 +6013,9 @@
         "복합환승센터",
         "환승터미널",
         "버티포트",
-        "관제"
+        "관제",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5732,6 +6114,17 @@
           "x": 0,
           "y": 9,
           "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 12,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -5789,24 +6182,25 @@
           "y": 8
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 9,
           "y": 9
         }
       ],
-      "dualCells": 33,
+      "dualCells": 39,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m095_gl_airports_transit/assembled/m095_multimodal_heliport_transit_hub.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m095_gl_airports_transit/assembled/m095_multimodal_heliport_transit_hub.png",
+      "tallGroundFloor": true
     }
   ]
 }

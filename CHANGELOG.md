@@ -6,6 +6,109 @@
 
 <!-- releases -->
 
+## 0.546.0 — 2026-12-07
+
+### 주요 변경
+
+- **object-gen-v2** — add terrain pack engine, calmness gate, harness stage, and skill reference (#5785) (`73d5b1a`)
+
+### 기능
+
+- **object-gen-v2** — add terrain pack engine, calmness gate, harness stage, and skill reference (#5785) (`73d5b1a`)
+
+## 0.545.0 — 2026-12-07
+
+### 주요 변경
+
+- **assets** — harden paged chipset texture loader for tall atlases (>16k px) (#5784) (`c79cd91`)
+
+### 기능
+
+- **assets** — harden paged chipset texture loader for tall atlases (>16k px) (#5784) (`c79cd91`)
+
+## 0.544.1 — 2026-12-07
+
+<details>
+<summary>개발</summary>
+
+### 기타
+
+- **modern-city** — soften figure-ground contrast across all 16 road autotiles (#5783) (`c8904ff`)
+
+</details>
+
+## 0.544.0 — 2026-12-07
+
+### 주요 변경
+
+- **modern-city** — add 16 keyword 47-blob road autotiles & street condition overlays (#5782) (`969e6a5`)
+
+### 기능
+
+- **modern-city** — add 16 keyword 47-blob road autotiles & street condition overlays (#5782) (`969e6a5`)
+
+## 0.543.0 — 2026-12-07
+
+### 주요 변경
+
+- **modern_city** — add 10 distinct regional streetscape themes (roads, sidewalks, biomes, trees, lamps, fountains & props) (#5781) (`1586da8`)
+
+### 기능
+
+- **modern_city** — add 10 distinct regional streetscape themes (roads, sidewalks, biomes, trees, lamps, fountains & props) (#5781) (`1586da8`)
+
+## 0.542.0 — 2026-12-07
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r006 31종 (적대적 VQA 통과) (#5780) (`e1a2568`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r006 31종 (적대적 VQA 통과) (#5780) (`e1a2568`)
+
+## 0.541.0 — 2026-12-07
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r005 48종 (적대적 VQA 통과) (#5779) (`0a77a1e`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r005 48종 (적대적 VQA 통과) (#5779) (`0a77a1e`)
+
+## 0.540.0 — 2026-12-07
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r004 47종 (적대적 VQA 통과) (#5777) (`cdfdff8`)
+- **modern_city** — upgrade all 2,000 g2000 buildings to 2-tile tall RPG doors & ground floors (#5776) (`2678ee0`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r004 47종 (적대적 VQA 통과) (#5777) (`cdfdff8`)
+- **modern_city** — upgrade all 2,000 g2000 buildings to 2-tile tall RPG doors & ground floors (#5776) (`2678ee0`)
+
+## 0.539.0 — 2026-12-07
+
+### 주요 변경
+
+- **modern-city** — wire 10 global regions into compose_modern_city_street (#5775) (`0a555e4`)
+
+### 기능
+
+- **modern-city** — wire 10 global regions into compose_modern_city_street (#5775) (`0a555e4`)
+
+## 0.538.1 — 2026-12-07
+
+### 주요 변경
+
+- **ai,player** — harden v2 game generation, dialogue balloons, openings, zoom & icons from 10-round adversarial QA/VQA (#5774) (`023d042`)
+
+### 수정
+
+- **ai,player** — harden v2 game generation, dialogue balloons, openings, zoom & icons from 10-round adversarial QA/VQA (#5774) (`023d042`)
+
 ## 0.538.0 — 2026-12-07
 
 ### 주요 변경

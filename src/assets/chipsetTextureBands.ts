@@ -134,7 +134,7 @@ export function rememberedChipsetImage(key: string): SizedImage | null {
   return image;
 }
 
-/** 프레임을 만들기 전에, 기억된 시트가 있으면 텍스처 소스를 띠로 바꾼다. 첫 띠는 이미 잘라 둔 캔버스를 재사용한다. */
+/** 프레임을 만들기 전에, 기억된 시트가 있으면 텍스처 소스를 띠로 바꾼다. 이미 올라간 첫 띠(source[0]·__BASE)는 유지하고 1번 띠부터 붙인다. */
 export function applyRememberedChipsetBands(texture: BandTexture): void {
   const key = texture.key;
   const image = key ? fullSheets.get(key) : undefined;
@@ -143,17 +143,33 @@ export function applyRememberedChipsetBands(texture: BandTexture): void {
   const { width, height } = imageSize(image);
   const rects = chipsetBandRects(width, height, tileSize);
   if (!rects || rects.length < 2) return;
-  const canvases: HTMLCanvasElement[] = [];
-  const cachedFirst = key ? firstBandCanvases.get(key) : undefined;
-  for (let index = 0; index < rects.length; index += 1) {
-    const rect = rects[index]!;
-    const canvas = index === 0 && cachedFirst && cachedFirst.width === rect.width && cachedFirst.height === rect.height
-      ? cachedFirst
-      : cropChipsetBand(image, rect);
-    if (!canvas) return;
-    canvases.push(canvas);
+  const existingFirst = texture.source?.[0];
+  const reuseFirst = Boolean(
+    existingFirst
+    && existingFirst.width === rects[0]!.width
+    && existingFirst.height === rects[0]!.height,
+  );
+  if (reuseFirst) {
+    const tail: HTMLCanvasElement[] = [];
+    for (let index = 1; index < rects.length; index += 1) {
+      const canvas = cropChipsetBand(image, rects[index]!);
+      if (!canvas) return;
+      tail.push(canvas);
+    }
+    texture.setSource(tail, 1, true);
+  } else {
+    const canvases: HTMLCanvasElement[] = [];
+    const cachedFirst = key ? firstBandCanvases.get(key) : undefined;
+    for (let index = 0; index < rects.length; index += 1) {
+      const rect = rects[index]!;
+      const canvas = index === 0 && cachedFirst && cachedFirst.width === rect.width && cachedFirst.height === rect.height
+        ? cachedFirst
+        : cropChipsetBand(image, rect);
+      if (!canvas) return;
+      canvases.push(canvas);
+    }
+    texture.setSource(canvases, 0, true);
   }
-  texture.setSource(canvases, 0, true);
   texture[BAND_COLUMNS] = rects[0]!.columns;
   if (key) firstBandCanvases.delete(key);
   evictRememberedOverflow();
@@ -196,6 +212,61 @@ export function frameOriginForTexture(
   const sources = texture.source ?? [];
   const first = sources[0];
   return tileFrameOrigin(index, tilesPerRow, tileSize, sources.length, first?.width ?? 0, first?.height ?? 0, texture[BAND_COLUMNS] ?? 1);
+}
+
+/**
+ * 이보다 칸이 많은 칩셋(번들·업로드 공통)은 프레임을 처음 쓸 때 지연 등록한다.
+ * 대형 아틀라스(20,000~60,000칸)에서 부팅 시 프레임 10만+ 개를 일괄 등록하는 지연을 없앤다.
+ */
+export const LAZY_TILE_FRAME_THRESHOLD = 4096;
+const LAZY_TILE_FRAME_NAME = /^tile_(\d+)(?:_(nw|ne|sw|se))?$/u;
+
+type LazyTileTextureLike = {
+  source?: readonly { width?: number; height?: number }[];
+  frames: object;
+  add: (name: string | number, sourceIndex: number, x: number, y: number, width: number, height: number) => unknown;
+  get: (name?: string | number) => unknown;
+  has: (name: string) => boolean;
+  [BAND_COLUMNS]?: number;
+  __oprnLazyTiles?: number;
+};
+
+/** `tile_n`·`tile_n_nw|ne|sw|se` 를 get/has 가 처음 물을 때 해당 띠(sourceIndex) 좌표로 지연 등록한다. */
+export function installLazyTileFrames(
+  tex: LazyTileTextureLike,
+  frameCount: number,
+  tileSize: number,
+  tilesPerRow: number,
+): void {
+  if (tex.__oprnLazyTiles !== undefined) {
+    tex.__oprnLazyTiles = Math.max(tex.__oprnLazyTiles, frameCount);
+    return;
+  }
+  tex.__oprnLazyTiles = frameCount;
+  const half = tileSize / 2;
+  const frames = tex.frames as Record<string, unknown>;
+  let adding = false;
+  const ensure = (name: unknown): void => {
+    if (adding || typeof name !== "string" || frames[name]) return;
+    const match = LAZY_TILE_FRAME_NAME.exec(name);
+    if (!match) return;
+    const index = Number(match[1]);
+    if (index >= (tex.__oprnLazyTiles ?? 0)) return;
+    const origin = frameOriginForTexture(tex, index, tilesPerRow, tileSize);
+    adding = true;
+    try {
+      if (!frames[`tile_${index}`]) tex.add(`tile_${index}`, origin.sourceIndex, origin.x, origin.y, tileSize, tileSize);
+      for (const [quarter, dx, dy] of [["nw", 0, 0], ["ne", half, 0], ["sw", 0, half], ["se", half, half]] as const) {
+        if (!frames[`tile_${index}_${quarter}`]) tex.add(`tile_${index}_${quarter}`, origin.sourceIndex, origin.x + dx, origin.y + dy, half, half);
+      }
+    } finally {
+      adding = false;
+    }
+  };
+  const get = tex.get.bind(tex);
+  const has = tex.has.bind(tex);
+  tex.get = ((name?: string | number) => { ensure(name); return get(name); }) as typeof tex.get;
+  tex.has = ((name: string) => { ensure(name); return has(name); }) as typeof tex.has;
 }
 
 type ImageFileProto = {

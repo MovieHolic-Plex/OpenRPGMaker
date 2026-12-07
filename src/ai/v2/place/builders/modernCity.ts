@@ -5,6 +5,7 @@
 //         (G9: 카페 「온기」가 일본 집 거실 ldk 10×7 로 지어졌다).
 // 모델은 칸·좌표를 쓰지 않는다. 못 하는 것은 missingArt 로 정직하게 보고한다.
 import { KR_DISTRICT_KINDS } from "@/project/modernCityDistrictKinds";
+import { MODERN_CITY_REGIONS, resolveModernCityRegion } from "@/project/modernCityRegions";
 import { placeStyleOf } from "../placeStyles";
 import { hasLayout } from "./interiorLayoutBuild";
 import { cityInteriorSeed } from "./cityInteriorSeed";
@@ -93,15 +94,32 @@ export function krStreetShops(spec: PlaceSpec): { shops: string[]; unknown: stri
   return { shops: said.filter((f) => KR_SHOP_SET.has(f)), unknown: said.filter((f) => !KR_SHOP_SET.has(f)) };
 }
 
-interface KrState { readonly seed: number; readonly baseSeed?: number; readonly program?: string; readonly district?: string }
+interface KrState { readonly seed: number; readonly baseSeed?: number; readonly program?: string; readonly district?: string; readonly region?: string }
+
+function askedRegion(spec: PlaceSpec, prev?: KrState) {
+  const hintRegion = typeof spec.hints?.region === "string" ? spec.hints.region.trim() : "";
+  if (hintRegion) return resolveModernCityRegion(hintRegion);
+  const preset = typeof spec.preset === "string" ? spec.preset.trim() : "";
+  if (preset) {
+    const resolved = resolveModernCityRegion(preset);
+    if (resolved) return resolved;
+  }
+  const hasExplicitDistrict = Boolean(preset || (typeof spec.hints?.district === "string" && spec.hints.district.trim()));
+  if (!hasExplicitDistrict && prev?.region) return resolveModernCityRegion(prev.region);
+  if (!hasExplicitDistrict && placeStyleOf(spec) === "modern") return resolveModernCityRegion("global");
+  return undefined;
+}
 
 function buildStreet(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBuildResult {
   const first = run.calls.length;
   const warnings: string[] = [];
   const missing: string[] = [];
   const prev = previous?.result.state as KrState | undefined;
-  const { shops, unknown } = krStreetShops(spec);
-  if (unknown.length) warnings.push(`features 「${unknown.join("」「")}」는 거리 가게 이름이 아니라 쓰지 않았다 — 가게는 ${KR_STREET_SHOPS.join("·")} 가운데 그대로 쓴다`);
+  const region = askedRegion(spec, prev);
+  const regionalFeatures = [...new Set((spec.features ?? []).map((f) => String(f).trim()).filter(Boolean))];
+  const { shops: krShops, unknown } = krStreetShops(spec);
+  const shops = region ? regionalFeatures : krShops;
+  if (!region && unknown.length) warnings.push(`features 「${unknown.join("」「")}」는 거리 가게 이름이 아니라 쓰지 않았다 — 가게는 ${KR_STREET_SHOPS.join("·")} 가운데 그대로 쓴다`);
   // 크기를 안 주면 가게 수로 정한다 — 가게 다섯의 동네 거리를 60×48 로 지었더니 새 플레이어가 한 시간 동안 집 현관을 못 찾았다(J95).
   const wanted = shops.length;
   const size = spec.size ?? (wanted <= 3 ? "small" : wanted <= 6 ? "medium" : "large");
@@ -114,18 +132,23 @@ function buildStreet(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): Pl
   // 지구 종류는 모델이 고른 spec.preset(예전 이름 hints.district) — 맵 이름 낱말로 고르지 않는다. 없으면 구성기가 게임 열쇠·씨앗으로.
   const hint = typeof spec.preset === "string" && spec.preset.trim() ? spec.preset.trim() : typeof spec.hints?.district === "string" ? spec.hints.district.trim() : "";
   // A saved pre-district street has a seed but no district. Keep its original street plan on rebuild.
-  const district = hint || (prev ? prev.district : "auto");
-  const args = { mapId, korean: true, ...(district ? { district } : {}), replace: true, ...(shops.length ? { shops } : {}) };
+  const district = region ? undefined : (hint || (prev ? prev.district : "auto"));
+  const args = region
+    ? { mapId, region: region.id, ...(region.id === "kr" ? { korean: true } : {}), replace: true, ...(shops.length ? { shops } : {}) }
+    : { mapId, korean: true, ...(district ? { district } : {}), replace: true, ...(shops.length ? { shops } : {}) };
   let res = run.call("compose_modern_city_street", { ...args, seed: baseSeed });
   let seed = baseSeed;
   for (let k = 1; !res.ok && k <= 6; k++) { seed = baseSeed + k; res = run.call("compose_modern_city_street", { ...args, seed }); }
-  if (!res.ok) return { ok: false, mapIds: [mapId], summary: `한국 거리 짓기 실패: ${res.summary}`, warnings: [...warnings, ...(res.issues ?? []).map((i) => i.message)], missingArt: missing, calls: run.calls.slice(first), state: prev };
+  if (!res.ok) return { ok: false, mapIds: [mapId], summary: `${region ? `${region.ko} 현대 거리` : "한국 거리"} 짓기 실패: ${res.summary}`, warnings: [...warnings, ...(res.issues ?? []).map((i) => i.message)], missingArt: missing, calls: run.calls.slice(first), state: prev };
   warnings.push(...(res.warnings ?? []));
-  const data = (res.data ?? {}) as { start?: { x: number; y: number }; buildings?: { name: string; program: string | null }[]; district?: { id: string } | null };
+  const data = (res.data ?? {}) as { start?: { x: number; y: number }; buildings?: { name: string; program: string | null }[]; district?: { id: string } | null; region?: { id: string; ko: string; en: string } | null };
   const kind = data.district ?? undefined;
+  const builtRegion = data.region ?? undefined;
   const start = data.start;
   const built = (data.buildings ?? []).map((b) => b.name);
-  for (const s of shops) if (!built.some((b) => b.includes(s.slice(0, 2)))) missing.push(`${s}(거리 구성기가 이 크기 거리에 못 세움)`);
+  if (!region) {
+    for (const s of shops) if (!built.some((b) => b.includes(s.slice(0, 2)))) missing.push(`${s}(거리 구성기가 이 크기 거리에 못 세움)`);
+  }
   // 같은 가게가 둘(「카페」·「카페 2」)이면 이야기의 가게가 어느 쪽인지 헷갈린다 — 이어 줄 한 곳 말고는 문을 잠근 간판으로 남는다(J95 미끼 카페).
   const builtSet = new Set(built);
   const twins = built.filter((b) => {
@@ -137,8 +160,11 @@ function buildStreet(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): Pl
   if (twins.length) warnings.push(`같은 종류 가게가 여럿이다(${twins.join(" · ")}) — 이야기에 나오는 가게 하나만 실내와 잇고, 나머지는 들어갈 수 없다는 안내가 뜨는지 확인한다. 새 플레이어가 간판만 보고 엉뚱한 가게로 간다.`);
   return {
     ok: true, mapIds: [mapId], ...(start ? { entrance: { mapId, ...start } } : {}),
-    summary: `${spec.name}: 한국 도시 거리 ${w}×${h}(seed ${seed}${kind ? `, district ${kind.id}` : ""}) — 건물 ${built.length}채${built.length ? `: ${built.slice(0, 8).join(" · ")}` : ""}. 건물 문은 그 실내(house kr-modern)와 link_modern_city_interior 로 잇는다`,
-    warnings, missingArt: missing, calls: run.calls.slice(first), state: { seed, ...(kind ? { district: kind.id } : {}) } satisfies KrState,
+    summary: builtRegion
+      ? `${spec.name}: ${builtRegion.ko}(${builtRegion.en}) 현대 도시 거리 ${w}×${h}(seed ${seed}, region ${builtRegion.id}) — 건물 ${built.length}채${built.length ? `: ${built.slice(0, 8).join(" · ")}` : ""}. 건물 문은 실내(modern_city)와 link_modern_city_interior 로 잇는다`
+      : `${spec.name}: 한국 도시 거리 ${w}×${h}(seed ${seed}${kind ? `, district ${kind.id}` : ""}) — 건물 ${built.length}채${built.length ? `: ${built.slice(0, 8).join(" · ")}` : ""}. 건물 문은 그 실내(house kr-modern)와 link_modern_city_interior 로 잇는다`,
+    warnings, missingArt: missing, calls: run.calls.slice(first),
+    state: { seed, ...(kind ? { district: kind.id } : {}), ...(builtRegion ? { region: builtRegion.id } : {}) } satisfies KrState,
   };
 }
 
@@ -189,23 +215,23 @@ export const MODERN_KR_BUILDER: PlaceBuilder = {
   id: "kr-modern",
   // 자동 견본 복사 배제(2026-12-02): type:"interior" 는 interiorBuilder 로 보내 LLM 이 spec.layout 으로 직접 설계한다.
   accepts: (spec) =>
-    placeStyleOf(spec) === "kr-modern"
-    && (
-      spec.type === "street"
-      || (spec.type === "house" && !hasLayout(spec))
-    ),
+    (placeStyleOf(spec) === "kr-modern" && (spec.type === "street" || (spec.type === "house" && !hasLayout(spec))))
+    || (placeStyleOf(spec) === "modern" && spec.type === "street"),
   build: (run, spec, previous) => (spec.type === "street" ? buildStreet(run, spec, previous) : buildHouse(run, spec, previous)),
 };
 
 /** 늘 싣는 짧은 카드 — 판(preset) 목록은 화풍을 처음 쓸 때 MODERN_KR_PRESETS_CARD 로 준다(지시문 예산). */
 export const MODERN_KR_CARD =
-  "[Modern Korea type:street|house|interior, style kr-modern] street = Korean district sized to the requested shops; " +
-  `street features = shop names, each exactly one of: ${KR_STREET_SHOPS.join(", ")} (other words are ignored). ` +
+  "[Modern Korea / Global Modern City type:street|house|interior, style kr-modern|modern] " +
+  "kr-modern street = Korean district sized to the requested shops; " +
+  `modern street (or kr-modern with regional preset) = global 10-region modular building street (${MODERN_CITY_REGIONS.map((d) => d.id).join("/")}); ` +
+  `kr-modern street features = shop names, each exactly one of: ${KR_STREET_SHOPS.join(", ")} (other words are ignored unless using a global region preset). ` +
   "★ For modern Korean INTERIORS (type:\"interior\"): design the room yourself with spec.layout (do NOT rely on hardcoded house presets, which are often sparse or mismatched to specific venues). " +
   "Call find_pieces({style:\"kr-modern\", tags:[…]}) or find_pieces({style:\"kr-modern\", category:\"...\"}) to inspect modern_city's 577 described objects, floors and walls, then call make_place({type:\"interior\", style:\"kr-modern\", layout:{…}}) and refine with review_layout. " +
   "Only use type:\"house\" + spec.preset (list on first street/house use) if the user explicitly asks for a built-in preset or quick street-door interior.";
 
 export const MODERN_KR_PRESETS_CARD =
-  `[kr-modern presets] street spec.preset = district id: ${KR_DISTRICT_KINDS.map((k) => k.id).join(", ")} (no preset = chosen by game key). ` +
+  `[kr-modern / modern presets] street spec.preset = Korean district id: ${KR_DISTRICT_KINDS.map((k) => k.id).join(", ")} (no preset = chosen by game key); ` +
+  `OR global architectural region id: ${MODERN_CITY_REGIONS.map((d) => `${d.id}(${d.en})`).join(", ")}. ` +
   `For type:"interior", prefer find_pieces({style:"kr-modern"}) + spec.layout over presets for denser, tailored rooms. ` +
   `Optional house spec.preset (when explicitly requested, no spec.layout): ${KR_HOUSE_PROGRAM_LINE}.`;

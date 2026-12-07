@@ -4,7 +4,7 @@
   "region": "kr",
   "title": "한국 현대 한옥 카페·북촌·익선동 20종",
   "count": 20,
-  "uniqueTilesInPack": 84,
+  "uniqueTilesInPack": 99,
   "buildings": [
     {
       "id": "m015_hanok_coffee_cafe",
@@ -17,12 +17,12 @@
       "style": "kr-hanok-modern",
       "interior": "cafe",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -33,8 +33,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m015_kr_hanok_modern",
         "country:kr",
@@ -51,7 +49,9 @@
         "한옥",
         "한옥카페",
         "익선동",
-        "통유리"
+        "통유리",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -116,6 +116,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 5,
+          "w": 8,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
           "w": 8,
           "left": "kr_wall_hanok_gf_l",
           "mids": [
@@ -164,24 +175,25 @@
           "y": 4
         },
         {
-          "part": "m015_door_hanok_glass_2x1",
+          "part": "m015_door_hanok_glass_2x2",
           "x": 3,
           "y": 5
         },
         {
           "part": "m015_prop_bamboo_planter_1x1",
           "x": 0,
-          "y": 5
+          "y": 6
         },
         {
           "part": "m015_prop_bamboo_planter_1x1",
           "x": 7,
-          "y": 5
+          "y": 6
         }
       ],
-      "dualCells": 16,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_hanok_coffee_cafe.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_hanok_coffee_cafe.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m015_hanok_bakery",
@@ -194,12 +206,12 @@
       "style": "kr-hanok-modern",
       "interior": "bakery",
       "width": 9,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -210,8 +222,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m015_kr_hanok_modern",
         "country:kr",
@@ -228,7 +238,9 @@
         "한옥",
         "베이커리",
         "빵집",
-        "천창"
+        "천창",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -293,6 +305,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 5,
+          "w": 9,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
           "w": 9,
           "left": "kr_wall_hanok_gf_l",
           "mids": [
@@ -336,17 +359,17 @@
           "y": 4
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "m015_win_glass_hanok_2x1",
+          "part": "m015_win_glass_hanok_2x1_gf2",
           "x": 6,
           "y": 5
         },
         {
-          "part": "m015_door_hanok_glass_2x1",
+          "part": "m015_door_hanok_glass_2x2",
           "x": 3,
           "y": 5
         },
@@ -358,17 +381,18 @@
         {
           "part": "m015_prop_bamboo_planter_1x1",
           "x": 0,
-          "y": 5
+          "y": 6
         },
         {
           "part": "m015_prop_bamboo_planter_1x1",
           "x": 8,
-          "y": 5
+          "y": 6
         }
       ],
-      "dualCells": 21,
+      "dualCells": 27,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_hanok_bakery.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_hanok_bakery.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m015_bukchon_hanok_l_house",
@@ -381,12 +405,12 @@
       "style": "kr-hanok-modern",
       "interior": "house",
       "width": 9,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -397,8 +421,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m015_kr_hanok_modern",
         "country:kr",
@@ -414,7 +436,9 @@
         "l-shaped",
         "북촌",
         "한옥주택",
-        "ㄱ자한옥"
+        "ㄱ자한옥",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -467,6 +491,17 @@
           "macro": "wall_span",
           "x": 5,
           "y": 6,
+          "w": 4,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
           "w": 4,
           "left": "kr_wall_hanok_gf_l",
           "mids": [
@@ -548,6 +583,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 6,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 6,
           "left": "kr_wall_hanok_gf_l",
           "mids": [
@@ -596,29 +642,30 @@
           "y": 5
         },
         {
-          "part": "kr_door_hanok_2x1",
+          "part": "kr_door_hanok_2x2",
           "x": 2,
           "y": 6
         },
         {
           "part": "m015_prop_bamboo_planter_1x1",
           "x": 0,
-          "y": 6
+          "y": 7
         },
         {
           "part": "m015_prop_bamboo_planter_1x1",
           "x": 5,
-          "y": 6
+          "y": 7
         },
         {
           "part": "m015_prop_bamboo_planter_1x1",
           "x": 8,
-          "y": 6
+          "y": 7
         }
       ],
-      "dualCells": 14,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_bukchon_hanok_l_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_bukchon_hanok_l_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m015_hanok_stay_courtyard",
@@ -631,12 +678,12 @@
       "style": "kr-hanok-modern",
       "interior": "inn",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -647,8 +694,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:hospitality",
         "pack:m015_kr_hanok_modern",
         "country:kr",
@@ -665,7 +710,9 @@
         "bukchon",
         "한옥스테이",
         "게스트하우스",
-        "ㄷ자한옥"
+        "ㄷ자한옥",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -755,6 +802,17 @@
           "x": 1,
           "y": 7,
           "w": 10,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 8,
+          "w": 10,
           "left": "kr_wall_hanok_gf_l",
           "mids": [
             "kr_wall_hanok_gf_m"
@@ -812,6 +870,17 @@
           "x": 0,
           "y": 7,
           "w": 4,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
           "left": "kr_wall_hanok_gf_l",
           "mids": [
             "kr_wall_hanok_gf_m"
@@ -868,6 +937,17 @@
           "macro": "wall_span",
           "x": 8,
           "y": 7,
+          "w": 4,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
           "w": 4,
           "left": "kr_wall_hanok_gf_l",
           "mids": [
@@ -921,34 +1001,35 @@
           "y": 6
         },
         {
-          "part": "kr_door_hanok_2x1",
+          "part": "kr_door_hanok_2x2",
           "x": 5,
           "y": 7
         },
         {
           "part": "m015_prop_bamboo_planter_1x1",
           "x": 1,
-          "y": 7
+          "y": 8
         },
         {
           "part": "m015_prop_bamboo_planter_1x1",
           "x": 4,
-          "y": 7
+          "y": 8
         },
         {
           "part": "m015_prop_bamboo_planter_1x1",
           "x": 7,
-          "y": 7
+          "y": 8
         },
         {
           "part": "m015_prop_bamboo_planter_1x1",
           "x": 10,
-          "y": 7
+          "y": 8
         }
       ],
-      "dualCells": 26,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_hanok_stay_courtyard.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_hanok_stay_courtyard.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m015_hanok_craft_brewery",
@@ -961,12 +1042,12 @@
       "style": "kr-hanok-modern",
       "interior": "tavern",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -977,8 +1058,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m015_kr_hanok_modern",
         "country:kr",
@@ -995,7 +1074,9 @@
         "ikseon-dong",
         "수제맥주",
         "한옥펍",
-        "브루어리"
+        "브루어리",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1061,6 +1142,17 @@
           "x": 0,
           "y": 5,
           "w": 8,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
           "left": "kr_wall_brick_gf_l",
           "mids": [
             "kr_wall_brick_gf_m"
@@ -1100,32 +1192,33 @@
         {
           "part": "m015_prop_hanok_lantern_1x1",
           "x": 2,
-          "y": 5
+          "y": 6
         },
         {
           "part": "m015_prop_hanok_lantern_1x1",
           "x": 5,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "m015_door_hanok_glass_2x1",
+          "part": "m015_door_hanok_glass_2x2",
           "x": 3,
           "y": 5
         },
         {
           "part": "m015_prop_bamboo_planter_1x1",
           "x": 0,
-          "y": 5
+          "y": 6
         },
         {
           "part": "m015_prop_bamboo_planter_1x1",
           "x": 7,
-          "y": 5
+          "y": 6
         }
       ],
-      "dualCells": 15,
+      "dualCells": 17,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_hanok_craft_brewery.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_hanok_craft_brewery.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m015_hanok_bookshop",
@@ -1138,12 +1231,12 @@
       "style": "kr-hanok-modern",
       "interior": "shop",
       "width": 7,
-      "height": 5,
-      "tier": "small",
+      "height": 6,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 4,
+          "y": 5,
           "w": 2,
           "h": 1
         }
@@ -1154,8 +1247,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m015_kr_hanok_modern",
         "country:kr",
@@ -1171,7 +1262,9 @@
         "seochon",
         "독립서점",
         "한옥서점",
-        "서촌"
+        "서촌",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1225,6 +1318,17 @@
           "x": 0,
           "y": 4,
           "w": 7,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
           "left": "kr_wall_hanok_gf_l",
           "mids": [
             "kr_wall_hanok_gf_m"
@@ -1257,24 +1361,25 @@
           "y": 3
         },
         {
-          "part": "kr_door_hanok_2x1",
+          "part": "kr_door_hanok_2x2",
           "x": 4,
           "y": 4
         },
         {
           "part": "m015_prop_bamboo_planter_1x1",
           "x": 0,
-          "y": 4
+          "y": 5
         },
         {
           "part": "m015_prop_bamboo_planter_1x1",
           "x": 2,
-          "y": 4
+          "y": 5
         }
       ],
-      "dualCells": 11,
+      "dualCells": 13,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_hanok_bookshop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_hanok_bookshop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m015_hanok_teahouse",
@@ -1287,12 +1392,12 @@
       "style": "kr-hanok-modern",
       "interior": "cafe",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -1303,8 +1408,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m015_kr_hanok_modern",
         "country:kr",
@@ -1320,7 +1423,9 @@
         "insadong",
         "전통찻집",
         "한옥찻집",
-        "인사동"
+        "인사동",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1386,6 +1491,17 @@
           "x": 0,
           "y": 5,
           "w": 8,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
           "left": "kr_wall_hanok_gf_l",
           "mids": [
             "kr_wall_hanok_gf_m"
@@ -1430,32 +1546,33 @@
         {
           "part": "m015_prop_hanok_lantern_1x1",
           "x": 2,
-          "y": 5
+          "y": 6
         },
         {
           "part": "m015_prop_hanok_lantern_1x1",
           "x": 5,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "kr_door_hanok_2x1",
+          "part": "kr_door_hanok_2x2",
           "x": 3,
           "y": 5
         },
         {
           "part": "m015_prop_bamboo_planter_1x1",
           "x": 0,
-          "y": 5
+          "y": 6
         },
         {
           "part": "m015_prop_bamboo_planter_1x1",
           "x": 7,
-          "y": 5
+          "y": 6
         }
       ],
-      "dualCells": 14,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_hanok_teahouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_hanok_teahouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m015_neo_hanok_culture_ctr",
@@ -1468,18 +1585,18 @@
       "style": "kr-hanok-modern",
       "interior": "museum",
       "width": 11,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -1490,8 +1607,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m015_kr_hanok_modern",
         "country:kr",
@@ -1507,7 +1622,9 @@
         "2f",
         "신한옥",
         "문화센터",
-        "2층한옥"
+        "2층한옥",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1619,6 +1736,17 @@
           "x": 0,
           "y": 8,
           "w": 11,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 11,
           "left": "kr_wall_hanok_gf_l",
           "mids": [
             "kr_wall_hanok_gf_m"
@@ -1671,34 +1799,35 @@
           "y": 7
         },
         {
-          "part": "kr_door_hanok_2x1",
+          "part": "kr_door_hanok_2x2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "m015_door_hanok_glass_2x1",
+          "part": "m015_door_hanok_glass_2x2",
           "x": 7,
           "y": 8
         },
         {
           "part": "m015_prop_hanok_lantern_1x1",
           "x": 5,
-          "y": 8
+          "y": 9
         },
         {
           "part": "m015_prop_bamboo_planter_1x1",
           "x": 0,
-          "y": 8
+          "y": 9
         },
         {
           "part": "m015_prop_bamboo_planter_1x1",
           "x": 10,
-          "y": 8
+          "y": 9
         }
       ],
-      "dualCells": 30,
+      "dualCells": 34,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_neo_hanok_culture_ctr.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_neo_hanok_culture_ctr.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m015_hanok_dining_house",
@@ -1711,12 +1840,12 @@
       "style": "kr-hanok-modern",
       "interior": "restaurant",
       "width": 10,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1727,8 +1856,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m015_kr_hanok_modern",
         "country:kr",
@@ -1744,7 +1871,9 @@
         "jeonju",
         "한정식",
         "한옥식당",
-        "전주한옥마을"
+        "전주한옥마을",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1797,6 +1926,17 @@
           "macro": "wall_span",
           "x": 6,
           "y": 6,
+          "w": 4,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
           "w": 4,
           "left": "kr_wall_hanok_gf_l",
           "mids": [
@@ -1878,6 +2018,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 7,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 7,
           "left": "kr_wall_hanok_gf_l",
           "mids": [
@@ -1926,7 +2077,7 @@
           "y": 5
         },
         {
-          "part": "kr_door_hanok_2x1",
+          "part": "kr_door_hanok_2x2",
           "x": 2,
           "y": 6
         },
@@ -1938,22 +2089,23 @@
         {
           "part": "m015_prop_bamboo_planter_1x1",
           "x": 0,
-          "y": 6
+          "y": 7
         },
         {
           "part": "m015_prop_bamboo_planter_1x1",
           "x": 7,
-          "y": 6
+          "y": 7
         },
         {
           "part": "m015_prop_bamboo_planter_1x1",
           "x": 8,
-          "y": 6
+          "y": 7
         }
       ],
-      "dualCells": 17,
+      "dualCells": 19,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_hanok_dining_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_hanok_dining_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m015_hanok_ceramic_studio",
@@ -1966,12 +2118,12 @@
       "style": "kr-hanok-modern",
       "interior": "workshop",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -1982,8 +2134,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:craft",
         "pack:m015_kr_hanok_modern",
         "country:kr",
@@ -2000,7 +2150,9 @@
         "bukchon",
         "도자기공방",
         "한옥공방",
-        "북촌"
+        "북촌",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2065,6 +2217,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 5,
+          "w": 7,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
           "w": 7,
           "left": "kr_wall_brick_gf_l",
           "mids": [
@@ -2093,24 +2256,25 @@
           "y": 4
         },
         {
-          "part": "m015_door_hanok_glass_2x1",
+          "part": "m015_door_hanok_glass_2x2",
           "x": 1,
           "y": 5
         },
         {
           "part": "m015_prop_hanok_lantern_1x1",
           "x": 3,
-          "y": 5
+          "y": 6
         },
         {
           "part": "m015_prop_bamboo_planter_1x1",
           "x": 6,
-          "y": 5
+          "y": 6
         }
       ],
-      "dualCells": 10,
+      "dualCells": 12,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_hanok_ceramic_studio.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_hanok_ceramic_studio.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m015_hanok_hanbok_boutique",
@@ -2123,12 +2287,12 @@
       "style": "kr-hanok-modern",
       "interior": "shop",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -2139,8 +2303,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m015_kr_hanok_modern",
         "country:kr",
@@ -2157,7 +2319,9 @@
         "gyeongbokgung",
         "한복대여",
         "한옥상점",
-        "경복궁"
+        "경복궁",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2223,6 +2387,17 @@
           "x": 0,
           "y": 5,
           "w": 8,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
           "left": "kr_wall_hanok_gf_l",
           "mids": [
             "kr_wall_hanok_gf_m"
@@ -2245,17 +2420,17 @@
           "y": 4
         },
         {
-          "part": "kr_win_shop_2x1",
+          "part": "kr_win_shop_2x1_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "m015_win_glass_hanok_2x1",
+          "part": "m015_win_glass_hanok_2x1_gf2",
           "x": 5,
           "y": 5
         },
         {
-          "part": "kr_door_hanok_2x1",
+          "part": "kr_door_hanok_2x2",
           "x": 3,
           "y": 5
         },
@@ -2270,9 +2445,10 @@
           "y": 4
         }
       ],
-      "dualCells": 14,
+      "dualCells": 20,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_hanok_hanbok_boutique.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_hanok_hanbok_boutique.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m015_hanok_art_gallery",
@@ -2285,12 +2461,12 @@
       "style": "kr-hanok-modern",
       "interior": "museum",
       "width": 10,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2301,8 +2477,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cultural",
         "pack:m015_kr_hanok_modern",
         "country:kr",
@@ -2318,7 +2492,9 @@
         "samcheong-dong",
         "한옥미술관",
         "갤러리",
-        "삼청동"
+        "삼청동",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2396,6 +2572,17 @@
           "x": 0,
           "y": 6,
           "w": 10,
+          "left": "kr_wall_glass_l",
+          "mids": [
+            "kr_wall_glass_mA"
+          ],
+          "right": "kr_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
           "left": "kr_wall_glass_gf_l",
           "mids": [
             "kr_wall_glass_gf_m"
@@ -2448,34 +2635,35 @@
           "y": 5
         },
         {
-          "part": "kr_door_sangga_2x1",
+          "part": "kr_door_sangga_2x2",
           "x": 4,
           "y": 6
         },
         {
           "part": "m015_prop_bamboo_planter_1x1",
           "x": 0,
-          "y": 6
+          "y": 7
         },
         {
           "part": "m015_prop_bamboo_planter_1x1",
           "x": 3,
-          "y": 6
+          "y": 7
         },
         {
           "part": "m015_prop_bamboo_planter_1x1",
           "x": 6,
-          "y": 6
+          "y": 7
         },
         {
           "part": "m015_prop_bamboo_planter_1x1",
           "x": 9,
-          "y": 6
+          "y": 7
         }
       ],
-      "dualCells": 20,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_hanok_art_gallery.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_hanok_art_gallery.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m015_ikseon_dessert_hanok",
@@ -2488,12 +2676,12 @@
       "style": "kr-hanok-modern",
       "interior": "bakery",
       "width": 6,
-      "height": 5,
+      "height": 6,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 4,
+          "y": 5,
           "w": 2,
           "h": 1
         }
@@ -2504,8 +2692,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m015_kr_hanok_modern",
         "country:kr",
@@ -2522,7 +2708,9 @@
         "ikseon-dong",
         "디저트",
         "익선동",
-        "코너한옥"
+        "코너한옥",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2576,6 +2764,17 @@
           "x": 0,
           "y": 4,
           "w": 6,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
           "left": "kr_wall_hanok_gf_l",
           "mids": [
             "kr_wall_hanok_gf_m"
@@ -2593,12 +2792,12 @@
           "y": 3
         },
         {
-          "part": "m015_win_glass_hanok_2x1",
+          "part": "m015_win_glass_hanok_2x1_gf2",
           "x": 3,
           "y": 4
         },
         {
-          "part": "m015_door_hanok_glass_2x1",
+          "part": "m015_door_hanok_glass_2x2",
           "x": 1,
           "y": 4
         },
@@ -2613,9 +2812,10 @@
           "y": 3
         }
       ],
-      "dualCells": 10,
+      "dualCells": 14,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_ikseon_dessert_hanok.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_ikseon_dessert_hanok.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m015_hanok_perfume_boutique",
@@ -2628,12 +2828,12 @@
       "style": "kr-hanok-modern",
       "interior": "shop",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -2644,8 +2844,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m015_kr_hanok_modern",
         "country:kr",
@@ -2662,7 +2860,9 @@
         "seochon",
         "향수샵",
         "편집샵",
-        "서촌"
+        "서촌",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2728,6 +2928,17 @@
           "x": 0,
           "y": 5,
           "w": 7,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
           "left": "kr_wall_hanok_gf_l",
           "mids": [
             "kr_wall_hanok_gf_m"
@@ -2765,24 +2976,25 @@
           "y": 4
         },
         {
-          "part": "m015_door_hanok_glass_2x1",
+          "part": "m015_door_hanok_glass_2x2",
           "x": 2,
           "y": 5
         },
         {
           "part": "m015_prop_bamboo_planter_1x1",
           "x": 0,
-          "y": 5
+          "y": 6
         },
         {
           "part": "m015_prop_bamboo_planter_1x1",
           "x": 6,
-          "y": 5
+          "y": 6
         }
       ],
-      "dualCells": 13,
+      "dualCells": 15,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_hanok_perfume_boutique.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_hanok_perfume_boutique.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m015_hanok_wine_bar",
@@ -2795,12 +3007,12 @@
       "style": "kr-hanok-modern",
       "interior": "tavern",
       "width": 8,
-      "height": 5,
+      "height": 6,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 4,
+          "y": 5,
           "w": 2,
           "h": 1
         }
@@ -2811,8 +3023,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m015_kr_hanok_modern",
         "country:kr",
@@ -2829,7 +3039,9 @@
         "ikseon-dong",
         "와인바",
         "한옥바",
-        "익선동"
+        "익선동",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2883,6 +3095,17 @@
           "x": 0,
           "y": 4,
           "w": 8,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
           "left": "kr_wall_brick_gf_l",
           "mids": [
             "kr_wall_brick_gf_m"
@@ -2925,24 +3148,25 @@
           "y": 3
         },
         {
-          "part": "m015_door_hanok_glass_2x1",
+          "part": "m015_door_hanok_glass_2x2",
           "x": 3,
           "y": 4
         },
         {
           "part": "m015_prop_bamboo_planter_1x1",
           "x": 0,
-          "y": 4
+          "y": 5
         },
         {
           "part": "m015_prop_bamboo_planter_1x1",
           "x": 7,
-          "y": 4
+          "y": 5
         }
       ],
-      "dualCells": 14,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_hanok_wine_bar.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_hanok_wine_bar.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m015_brick_giwa_hybrid",
@@ -2955,12 +3179,12 @@
       "style": "kr-hanok-modern",
       "interior": "house",
       "width": 8,
-      "height": 8,
-      "tier": "medium",
+      "height": 9,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1
         }
@@ -2971,8 +3195,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m015_kr_hanok_modern",
         "country:kr",
@@ -2988,7 +3210,9 @@
         "jongno",
         "도시한옥",
         "벽돌기와",
-        "종로주택"
+        "종로주택",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3097,6 +3321,17 @@
           "x": 0,
           "y": 7,
           "w": 8,
+          "left": "kr_wall_brick_l",
+          "mids": [
+            "kr_wall_brick_mA"
+          ],
+          "right": "kr_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
           "left": "kr_wall_brick_gf_l",
           "mids": [
             "kr_wall_brick_gf_m"
@@ -3144,29 +3379,30 @@
           "y": 6
         },
         {
-          "part": "kr_door_villa_1x1",
+          "part": "kr_door_villa_1x2",
           "x": 1,
           "y": 7
         },
         {
           "part": "m015_prop_hanok_lantern_1x1",
           "x": 2,
-          "y": 7
+          "y": 8
         },
         {
           "part": "m015_prop_bamboo_planter_1x1",
           "x": 0,
-          "y": 7
+          "y": 8
         },
         {
           "part": "m015_prop_bamboo_planter_1x1",
           "x": 7,
-          "y": 7
+          "y": 8
         }
       ],
-      "dualCells": 13,
+      "dualCells": 14,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_brick_giwa_hybrid.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_brick_giwa_hybrid.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m015_hanok_public_library",
@@ -3179,18 +3415,18 @@
       "style": "kr-hanok-modern",
       "interior": "library",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -3201,8 +3437,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m015_kr_hanok_modern",
         "country:kr",
@@ -3219,7 +3453,9 @@
         "jongno",
         "한옥도서관",
         "공공도서관",
-        "청운문학도서관"
+        "청운문학도서관",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3352,6 +3588,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 12,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 12,
           "left": "kr_wall_hanok_gf_l",
           "mids": [
@@ -3430,39 +3677,40 @@
           "y": 6
         },
         {
-          "part": "m015_door_hanok_glass_2x1",
+          "part": "m015_door_hanok_glass_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "m015_door_hanok_glass_2x1",
+          "part": "m015_door_hanok_glass_2x2",
           "x": 7,
           "y": 7
         },
         {
           "part": "m015_prop_hanok_lantern_1x1",
           "x": 5,
-          "y": 7
+          "y": 8
         },
         {
           "part": "m015_prop_hanok_lantern_1x1",
           "x": 6,
-          "y": 7
+          "y": 8
         },
         {
           "part": "m015_prop_bamboo_planter_1x1",
           "x": 0,
-          "y": 7
+          "y": 8
         },
         {
           "part": "m015_prop_bamboo_planter_1x1",
           "x": 11,
-          "y": 7
+          "y": 8
         }
       ],
-      "dualCells": 28,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_hanok_public_library.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_hanok_public_library.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m015_hanok_music_lounge",
@@ -3475,12 +3723,12 @@
       "style": "kr-hanok-modern",
       "interior": "tavern",
       "width": 9,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -3491,8 +3739,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m015_kr_hanok_modern",
         "country:kr",
@@ -3509,7 +3755,9 @@
         "bukchon",
         "음악라운지",
         "LP바",
-        "한옥라운지"
+        "한옥라운지",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3548,6 +3796,17 @@
           "x": 5,
           "y": 5,
           "w": 4,
+          "left": "kr_wall_glass_l",
+          "mids": [
+            "kr_wall_glass_mA"
+          ],
+          "right": "kr_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 4,
           "left": "kr_wall_glass_gf_l",
           "mids": [
             "kr_wall_glass_gf_m"
@@ -3617,6 +3876,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "kr_wall_hanok_gf_l",
           "mids": [
             "kr_wall_hanok_gf_m"
@@ -3649,29 +3919,30 @@
           "y": 4
         },
         {
-          "part": "m015_door_hanok_glass_2x1",
+          "part": "m015_door_hanok_glass_2x2",
           "x": 2,
           "y": 5
         },
         {
           "part": "m015_prop_hanok_lantern_1x1",
           "x": 1,
-          "y": 5
+          "y": 6
         },
         {
           "part": "m015_prop_hanok_lantern_1x1",
           "x": 4,
-          "y": 5
+          "y": 6
         },
         {
           "part": "m015_prop_bamboo_planter_1x1",
           "x": 8,
-          "y": 5
+          "y": 6
         }
       ],
-      "dualCells": 13,
+      "dualCells": 15,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_hanok_music_lounge.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_hanok_music_lounge.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m015_twin_roof_hanok_complex",
@@ -3684,18 +3955,18 @@
       "style": "kr-hanok-modern",
       "interior": "restaurant",
       "width": 12,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3706,8 +3977,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m015_kr_hanok_modern",
         "country:kr",
@@ -3724,7 +3993,9 @@
         "ikseon-dong",
         "쌍지붕한옥",
         "다이닝",
-        "복합공간"
+        "복합공간",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3763,6 +4034,17 @@
           "x": 4,
           "y": 6,
           "w": 4,
+          "left": "kr_wall_glass_l",
+          "mids": [
+            "kr_wall_glass_mA"
+          ],
+          "right": "kr_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 4,
           "left": "kr_wall_glass_gf_l",
           "mids": [
             "kr_wall_glass_gf_m"
@@ -3844,6 +4126,17 @@
           "x": 0,
           "y": 6,
           "w": 5,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
           "left": "kr_wall_hanok_gf_l",
           "mids": [
             "kr_wall_hanok_gf_m"
@@ -3925,6 +4218,17 @@
           "x": 7,
           "y": 6,
           "w": 5,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 5,
           "left": "kr_wall_hanok_gf_l",
           "mids": [
             "kr_wall_hanok_gf_m"
@@ -3972,39 +4276,40 @@
           "y": 4
         },
         {
-          "part": "kr_door_hanok_2x1",
+          "part": "kr_door_hanok_2x2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "m015_door_hanok_glass_2x1",
+          "part": "m015_door_hanok_glass_2x2",
           "x": 8,
           "y": 6
         },
         {
           "part": "m015_prop_hanok_lantern_1x1",
           "x": 1,
-          "y": 6
+          "y": 7
         },
         {
           "part": "m015_prop_hanok_lantern_1x1",
           "x": 10,
-          "y": 6
+          "y": 7
         },
         {
           "part": "m015_prop_bamboo_planter_1x1",
           "x": 5,
-          "y": 6
+          "y": 7
         },
         {
           "part": "m015_prop_bamboo_planter_1x1",
           "x": 6,
-          "y": 6
+          "y": 7
         }
       ],
-      "dualCells": 20,
+      "dualCells": 24,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_twin_roof_hanok_complex.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_twin_roof_hanok_complex.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m015_grand_hanok_pavilion",
@@ -4017,18 +4322,18 @@
       "style": "kr-hanok-modern",
       "interior": "museum",
       "width": 13,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -4039,8 +4344,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:landmark",
         "pack:m015_kr_hanok_modern",
         "country:kr",
@@ -4057,7 +4360,9 @@
         "convention",
         "대형한옥",
         "한옥전시관",
-        "랜드마크"
+        "랜드마크",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4181,6 +4486,17 @@
           "x": 0,
           "y": 9,
           "w": 13,
+          "left": "kr_wall_hanok_l",
+          "mids": [
+            "kr_wall_hanok_mA"
+          ],
+          "right": "kr_wall_hanok_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 13,
           "left": "kr_wall_hanok_gf_l",
           "mids": [
             "kr_wall_hanok_gf_m"
@@ -4253,12 +4569,12 @@
           "y": 8
         },
         {
-          "part": "kr_door_hanok_2x1",
+          "part": "kr_door_hanok_2x2",
           "x": 3,
           "y": 9
         },
         {
-          "part": "m015_door_hanok_glass_2x1",
+          "part": "m015_door_hanok_glass_2x2",
           "x": 8,
           "y": 9
         },
@@ -4280,22 +4596,23 @@
         {
           "part": "m015_prop_bamboo_planter_1x1",
           "x": 0,
-          "y": 9
+          "y": 10
         },
         {
           "part": "m015_prop_bamboo_planter_1x1",
           "x": 6,
-          "y": 9
+          "y": 10
         },
         {
           "part": "m015_prop_bamboo_planter_1x1",
           "x": 12,
-          "y": 9
+          "y": 10
         }
       ],
-      "dualCells": 40,
+      "dualCells": 44,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_grand_hanok_pavilion.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m015_kr_hanok_modern/assembled/m015_grand_hanok_pavilion.png",
+      "tallGroundFloor": true
     }
   ]
 }

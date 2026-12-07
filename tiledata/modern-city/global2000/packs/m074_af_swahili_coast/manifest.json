@@ -4,7 +4,7 @@
   "region": "af",
   "title": "아프리카 잔지바르 스와힐리 해안 20종",
   "count": 20,
-  "uniqueTilesInPack": 181,
+  "uniqueTilesInPack": 198,
   "buildings": [
     {
       "id": "m074_stone_town_merchant_house",
@@ -17,12 +17,12 @@
       "style": "swahili-stone-town",
       "interior": "merchant_house",
       "width": 8,
-      "height": 8,
-      "tier": "medium",
+      "height": 9,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -33,8 +33,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m074_af_swahili_coast",
         "country:af",
@@ -53,7 +51,9 @@
         "swahili",
         "coral-stone",
         "carved-door",
-        "merchant-house"
+        "merchant-house",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -128,6 +128,17 @@
           "x": 0,
           "y": 7,
           "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -194,6 +205,17 @@
           "x": 6,
           "y": 7,
           "w": 2,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 8,
+          "w": 2,
           "left": "af_wall_white_gf_l",
           "mids": [
             "af_wall_white_gf_m"
@@ -236,14 +258,15 @@
           "y": 5
         },
         {
-          "part": "m074_door_swahili_baraza_2x1",
+          "part": "m074_door_swahili_baraza_2x2",
           "x": 2,
           "y": 7
         }
       ],
-      "dualCells": 12,
+      "dualCells": 14,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_stone_town_merchant_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_stone_town_merchant_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m074_coral_verandah_townhouse",
@@ -256,12 +279,12 @@
       "style": "swahili-stone-town",
       "interior": "courtyard_townhouse",
       "width": 7,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -272,8 +295,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m074_af_swahili_coast",
         "country:af",
@@ -292,7 +313,9 @@
         "courtyard",
         "townhouse",
         "swahili",
-        "zanzibar"
+        "zanzibar",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -367,6 +390,17 @@
           "x": 0,
           "y": 6,
           "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
           "left": "af_wall_white_gf_l",
           "mids": [
             "af_wall_white_gf_m"
@@ -421,6 +455,17 @@
           "x": 5,
           "y": 6,
           "w": 2,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 2,
           "left": "af_wall_adobe_gf_l",
           "mids": [
             "af_wall_adobe_gf_m"
@@ -458,14 +503,15 @@
           "y": 5
         },
         {
-          "part": "af_door_carved_2x1",
+          "part": "af_door_carved_2x2",
           "x": 1,
           "y": 6
         }
       ],
-      "dualCells": 10,
+      "dualCells": 12,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_coral_verandah_townhouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_coral_verandah_townhouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m074_clove_spice_warehouse",
@@ -478,18 +524,18 @@
       "style": "swahili-harbor",
       "interior": "spice_warehouse",
       "width": 10,
-      "height": 7,
-      "tier": "small",
+      "height": 8,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 6,
+          "y": 7,
           "w": 1,
           "h": 1
         }
@@ -500,8 +546,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:industrial",
         "pack:m074_af_swahili_coast",
         "country:af",
@@ -520,7 +564,9 @@
         "zanzibar",
         "swahili",
         "harbor",
-        "warehouse"
+        "warehouse",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -598,6 +644,17 @@
           "x": 0,
           "y": 6,
           "w": 7,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -652,6 +709,17 @@
           "x": 7,
           "y": 6,
           "w": 3,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 3,
           "left": "af_wall_adobe_gf_l",
           "mids": [
             "af_wall_adobe_gf_m"
@@ -699,24 +767,25 @@
           "y": 5
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 1,
           "y": 6
         },
         {
           "part": "m074_prop_spice_kanga_stall_2x1",
           "x": 4,
-          "y": 6
+          "y": 7
         },
         {
-          "part": "af_door_arch_1x1",
+          "part": "af_door_arch_1x2",
           "x": 8,
           "y": 6
         }
       ],
-      "dualCells": 15,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_clove_spice_warehouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_clove_spice_warehouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m074_lamu_rooftop_guesthouse",
@@ -729,12 +798,12 @@
       "style": "swahili-lamu",
       "interior": "lamu_guesthouse",
       "width": 7,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -745,8 +814,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:lodging",
         "pack:m074_af_swahili_coast",
         "country:af",
@@ -765,7 +832,9 @@
         "rooftop-terrace",
         "makuti",
         "swahili",
-        "kenya-coast"
+        "kenya-coast",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -840,6 +909,17 @@
           "x": 0,
           "y": 7,
           "w": 7,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
           "left": "af_wall_white_gf_l",
           "mids": [
             "af_wall_white_gf_m"
@@ -892,14 +972,15 @@
           "y": 5
         },
         {
-          "part": "m074_door_swahili_baraza_2x1",
+          "part": "m074_door_swahili_baraza_2x2",
           "x": 2,
           "y": 7
         }
       ],
-      "dualCells": 14,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_lamu_rooftop_guesthouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_lamu_rooftop_guesthouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m074_coastal_seafood_chai_cafe",
@@ -912,18 +993,18 @@
       "style": "swahili-coastal",
       "interior": "seafood_chai_cafe",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         }
@@ -934,8 +1015,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:dining",
         "pack:m074_af_swahili_coast",
         "country:af",
@@ -954,7 +1033,9 @@
         "coastal-dining",
         "makuti",
         "zanzibar",
-        "swahili"
+        "swahili",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -1020,6 +1101,17 @@
           "x": 0,
           "y": 5,
           "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
           "left": "af_wall_white_gf_l",
           "mids": [
             "af_wall_white_gf_m"
@@ -1074,6 +1166,17 @@
           "x": 5,
           "y": 5,
           "w": 3,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 3,
           "left": "af_wall_bokaap_teal_gf_l",
           "mids": [
             "af_wall_bokaap_teal_gf_m"
@@ -1116,19 +1219,20 @@
           "y": 4
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "af_door_arch_1x1",
+          "part": "af_door_arch_1x2",
           "x": 6,
           "y": 5
         }
       ],
-      "dualCells": 13,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_coastal_seafood_chai_cafe.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_coastal_seafood_chai_cafe.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m074_carved_balcony_hotel",
@@ -1141,12 +1245,12 @@
       "style": "swahili-stone-town",
       "interior": "boutique_hotel",
       "width": 9,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -1157,8 +1261,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:lodging",
         "pack:m074_af_swahili_coast",
         "country:af",
@@ -1175,7 +1277,9 @@
         "carved-balcony",
         "stone-town",
         "zanzibar",
-        "lodging"
+        "lodging",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1262,6 +1366,17 @@
           "x": 2,
           "y": 8,
           "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 9,
+          "w": 5,
           "left": "af_wall_white_gf_l",
           "mids": [
             "af_wall_white_gf_m"
@@ -1340,6 +1455,17 @@
           "x": 0,
           "y": 8,
           "w": 2,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 2,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -1418,6 +1544,17 @@
           "x": 7,
           "y": 8,
           "w": 2,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 9,
+          "w": 2,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -1475,14 +1612,15 @@
           "y": 7
         },
         {
-          "part": "m074_door_swahili_baraza_2x1",
+          "part": "m074_door_swahili_baraza_2x2",
           "x": 3,
           "y": 8
         }
       ],
-      "dualCells": 16,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_carved_balcony_hotel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_carved_balcony_hotel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m074_mombasa_customs_house",
@@ -1495,24 +1633,24 @@
       "style": "swahili-mombasa-civic",
       "interior": "customs_house",
       "width": 11,
-      "height": 8,
+      "height": 9,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1
         },
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1
         }
@@ -1523,8 +1661,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:civic",
         "pack:m074_af_swahili_coast",
         "country:af",
@@ -1543,7 +1679,9 @@
         "seafront",
         "arched-colonnade",
         "civic",
-        "swahili"
+        "swahili",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -1633,6 +1771,17 @@
           "x": 3,
           "y": 7,
           "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
+          "w": 5,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -1699,6 +1848,17 @@
           "x": 0,
           "y": 7,
           "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 3,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -1765,6 +1925,17 @@
           "x": 8,
           "y": 7,
           "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
+          "w": 3,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -1822,24 +1993,25 @@
           "y": 6
         },
         {
-          "part": "af_door_arch_1x1",
+          "part": "af_door_arch_1x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "af_door_arch_1x1",
+          "part": "af_door_arch_1x2",
           "x": 9,
           "y": 7
         }
       ],
-      "dualCells": 16,
+      "dualCells": 20,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_mombasa_customs_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_mombasa_customs_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m074_dhow_builder_workshop",
@@ -1852,18 +2024,18 @@
       "style": "swahili-harbor",
       "interior": "dhow_workshop",
       "width": 9,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         }
@@ -1874,8 +2046,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:industrial",
         "pack:m074_af_swahili_coast",
         "country:af",
@@ -1894,7 +2064,9 @@
         "workshop",
         "whitewashed",
         "harbor",
-        "swahili"
+        "swahili",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -1960,6 +2132,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "af_wall_white_gf_l",
           "mids": [
             "af_wall_white_gf_m"
@@ -2017,6 +2200,17 @@
           "x": 6,
           "y": 5,
           "w": 3,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 3,
           "left": "af_wall_adobe_gf_l",
           "mids": [
             "af_wall_adobe_gf_m"
@@ -2049,24 +2243,25 @@
           "y": 4
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 4,
           "y": 5
         },
         {
-          "part": "af_door_arch_1x1",
+          "part": "af_door_arch_1x2",
           "x": 7,
           "y": 5
         }
       ],
-      "dualCells": 11,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_dhow_builder_workshop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_dhow_builder_workshop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m074_turquoise_alley_residence",
@@ -2079,12 +2274,12 @@
       "style": "swahili-stone-town",
       "interior": "alley_residence",
       "width": 5,
-      "height": 7,
-      "tier": "small",
+      "height": 8,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 1,
           "h": 1
         }
@@ -2095,8 +2290,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m074_af_swahili_coast",
         "country:af",
@@ -2113,7 +2306,9 @@
         "turquoise-shutter",
         "stone-town",
         "zanzibar",
-        "residential"
+        "residential",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2188,6 +2383,17 @@
           "x": 0,
           "y": 6,
           "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
           "left": "af_wall_white_gf_l",
           "mids": [
             "af_wall_white_gf_m"
@@ -2225,14 +2431,15 @@
           "y": 4
         },
         {
-          "part": "af_door_arch_1x1",
+          "part": "af_door_arch_1x2",
           "x": 2,
           "y": 6
         }
       ],
-      "dualCells": 7,
+      "dualCells": 8,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_turquoise_alley_residence.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_turquoise_alley_residence.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m074_kanga_textile_shop",
@@ -2245,12 +2452,12 @@
       "style": "swahili-bazaar",
       "interior": "textile_shop",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -2261,8 +2468,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m074_af_swahili_coast",
         "country:af",
@@ -2280,7 +2485,9 @@
         "indian-ocean",
         "bazaar",
         "zanzibar",
-        "swahili"
+        "swahili",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2346,6 +2553,17 @@
           "x": 0,
           "y": 5,
           "w": 5,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
           "left": "af_wall_bokaap_orange_gf_l",
           "mids": [
             "af_wall_bokaap_orange_gf_m"
@@ -2400,6 +2618,17 @@
           "x": 5,
           "y": 5,
           "w": 2,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 2,
           "left": "af_wall_white_gf_l",
           "mids": [
             "af_wall_white_gf_m"
@@ -2429,22 +2658,23 @@
         {
           "part": "m074_prop_spice_kanga_stall_2x1",
           "x": 0,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "af_door_carved_2x1",
+          "part": "af_door_carved_2x2",
           "x": 2,
           "y": 5
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 5,
           "y": 5
         }
       ],
-      "dualCells": 13,
+      "dualCells": 17,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_kanga_textile_shop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_kanga_textile_shop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m074_swahili_woodcarving_gallery",
@@ -2457,12 +2687,12 @@
       "style": "swahili-stone-town",
       "interior": "art_gallery",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2473,8 +2703,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cultural",
         "pack:m074_af_swahili_coast",
         "country:af",
@@ -2493,7 +2721,9 @@
         "swahili-art",
         "cultural",
         "zanzibar",
-        "stone-town"
+        "stone-town",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2568,6 +2798,17 @@
           "x": 0,
           "y": 6,
           "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -2637,6 +2878,17 @@
           "x": 5,
           "y": 6,
           "w": 3,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 3,
           "left": "af_wall_white_gf_l",
           "mids": [
             "af_wall_white_gf_m"
@@ -2669,19 +2921,20 @@
           "y": 5
         },
         {
-          "part": "m074_door_swahili_baraza_2x1",
+          "part": "m074_door_swahili_baraza_2x2",
           "x": 2,
           "y": 6
         },
         {
           "part": "m074_prop_spice_kanga_stall_2x1",
           "x": 5,
-          "y": 6
+          "y": 7
         }
       ],
-      "dualCells": 12,
+      "dualCells": 14,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_swahili_woodcarving_gallery.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_swahili_woodcarving_gallery.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m074_stone_clock_tower_house",
@@ -2694,12 +2947,12 @@
       "style": "swahili-stone-town",
       "interior": "clock_tower_house",
       "width": 6,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -2710,8 +2963,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:landmark",
         "pack:m074_af_swahili_coast",
         "country:af",
@@ -2730,7 +2981,9 @@
         "stone-town",
         "zanzibar",
         "landmark",
-        "swahili"
+        "swahili",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2829,6 +3082,17 @@
           "x": 0,
           "y": 9,
           "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 6,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -2866,14 +3130,15 @@
           "y": 7
         },
         {
-          "part": "m074_door_swahili_baraza_2x1",
+          "part": "m074_door_swahili_baraza_2x2",
           "x": 2,
           "y": 9
         }
       ],
-      "dualCells": 12,
+      "dualCells": 14,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_stone_clock_tower_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_stone_clock_tower_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m074_palm_courtyard_teahouse",
@@ -2886,12 +3151,12 @@
       "style": "swahili-lamu",
       "interior": "courtyard_teahouse",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -2902,8 +3167,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:dining",
         "pack:m074_af_swahili_coast",
         "country:af",
@@ -2922,7 +3185,9 @@
         "palm-shaded",
         "makuti",
         "lamu",
-        "swahili"
+        "swahili",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2984,6 +3249,17 @@
           "macro": "wall_span",
           "x": 2,
           "y": 5,
+          "w": 4,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
           "w": 4,
           "left": "af_wall_adobe_gf_l",
           "mids": [
@@ -3042,6 +3318,17 @@
           "x": 0,
           "y": 5,
           "w": 2,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 2,
           "left": "af_wall_white_gf_l",
           "mids": [
             "af_wall_white_gf_m"
@@ -3099,6 +3386,17 @@
           "x": 6,
           "y": 5,
           "w": 2,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 2,
           "left": "af_wall_white_gf_l",
           "mids": [
             "af_wall_white_gf_m"
@@ -3136,14 +3434,15 @@
           "y": 4
         },
         {
-          "part": "af_door_carved_2x1",
+          "part": "af_door_carved_2x2",
           "x": 3,
           "y": 5
         }
       ],
-      "dualCells": 10,
+      "dualCells": 12,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_palm_courtyard_teahouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_palm_courtyard_teahouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m074_modern_coral_ecovilla",
@@ -3156,18 +3455,18 @@
       "style": "swahili-modern-eco",
       "interior": "eco_villa",
       "width": 9,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3178,8 +3477,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m074_af_swahili_coast",
         "country:af",
@@ -3197,7 +3494,9 @@
         "solar",
         "coastal-villa",
         "zanzibar",
-        "swahili"
+        "swahili",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -3272,6 +3571,17 @@
           "x": 0,
           "y": 6,
           "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
           "left": "af_wall_white_gf_l",
           "mids": [
             "af_wall_white_gf_m"
@@ -3326,6 +3636,17 @@
           "x": 5,
           "y": 6,
           "w": 4,
+          "left": "af_wall_glass_l",
+          "mids": [
+            "af_wall_glass_mA"
+          ],
+          "right": "af_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 4,
           "left": "af_wall_glass_gf_l",
           "mids": [
             "af_wall_glass_gf_m"
@@ -3368,19 +3689,20 @@
           "y": 4
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 13,
+      "dualCells": 17,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_modern_coral_ecovilla.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_modern_coral_ecovilla.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m074_diving_boat_charter",
@@ -3393,18 +3715,18 @@
       "style": "swahili-coastal",
       "interior": "diving_center",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         }
@@ -3415,8 +3737,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m074_af_swahili_coast",
         "country:af",
@@ -3435,7 +3755,9 @@
         "marine",
         "coastal",
         "zanzibar",
-        "mombasa"
+        "mombasa",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -3501,6 +3823,17 @@
           "x": 0,
           "y": 5,
           "w": 7,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
           "left": "af_wall_bokaap_teal_gf_l",
           "mids": [
             "af_wall_bokaap_teal_gf_m"
@@ -3533,19 +3866,20 @@
           "y": 4
         },
         {
-          "part": "af_door_shutter_2x1",
+          "part": "af_door_shutter_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "af_door_arch_1x1",
+          "part": "af_door_arch_1x2",
           "x": 5,
           "y": 5
         }
       ],
-      "dualCells": 11,
+      "dualCells": 14,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_diving_boat_charter.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_diving_boat_charter.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m074_stone_town_bazaar_row",
@@ -3558,24 +3892,24 @@
       "style": "swahili-bazaar",
       "interior": "bazaar_row",
       "width": 13,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 6,
+          "y": 7,
           "w": 1,
           "h": 1
         }
@@ -3586,8 +3920,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:market",
         "pack:m074_af_swahili_coast",
         "country:af",
@@ -3606,7 +3938,9 @@
         "stone-town",
         "zanzibar",
         "swahili",
-        "shophouse"
+        "shophouse",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -3684,6 +4018,17 @@
           "x": 0,
           "y": 6,
           "w": 4,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
           "left": "af_wall_adobe_gf_l",
           "mids": [
             "af_wall_adobe_gf_m"
@@ -3761,6 +4106,17 @@
           "macro": "wall_span",
           "x": 4,
           "y": 6,
+          "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
           "w": 5,
           "left": "af_wall_white_gf_l",
           "mids": [
@@ -3843,6 +4199,17 @@
           "x": 9,
           "y": 6,
           "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 7,
+          "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -3905,34 +4272,35 @@
           "y": 5
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "af_door_carved_2x1",
+          "part": "af_door_carved_2x2",
           "x": 5,
           "y": 6
         },
         {
           "part": "m074_prop_spice_kanga_stall_2x1",
           "x": 7,
-          "y": 6
+          "y": 7
         },
         {
           "part": "m074_prop_spice_kanga_stall_2x1",
           "x": 9,
-          "y": 6
+          "y": 7
         },
         {
-          "part": "af_door_arch_1x1",
+          "part": "af_door_arch_1x2",
           "x": 11,
           "y": 6
         }
       ],
-      "dualCells": 27,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_stone_town_bazaar_row.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_stone_town_bazaar_row.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m074_alley_spice_apothecary",
@@ -3945,12 +4313,12 @@
       "style": "swahili-bazaar",
       "interior": "spice_apothecary",
       "width": 5,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 3,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         }
@@ -3961,8 +4329,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m074_af_swahili_coast",
         "country:af",
@@ -3981,7 +4347,9 @@
         "narrow-alley",
         "stone-town",
         "zanzibar",
-        "swahili"
+        "swahili",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -4047,6 +4415,17 @@
           "x": 0,
           "y": 5,
           "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -4071,17 +4450,18 @@
         {
           "part": "m074_prop_spice_kanga_stall_2x1",
           "x": 0,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "af_door_arch_1x1",
+          "part": "af_door_arch_1x2",
           "x": 3,
           "y": 5
         }
       ],
-      "dualCells": 7,
+      "dualCells": 8,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_alley_spice_apothecary.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_alley_spice_apothecary.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m074_seafront_palace_annex",
@@ -4094,24 +4474,24 @@
       "style": "swahili-sultanate",
       "interior": "palace_annex",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1
         },
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1
         }
@@ -4122,8 +4502,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:cultural",
         "pack:m074_af_swahili_coast",
         "country:af",
@@ -4142,7 +4520,9 @@
         "seafront",
         "dome",
         "zanzibar",
-        "swahili"
+        "swahili",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -4216,6 +4596,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 10,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -4279,24 +4670,25 @@
           "y": 5
         },
         {
-          "part": "af_door_arch_1x1",
+          "part": "af_door_arch_1x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "m074_door_swahili_baraza_2x1",
+          "part": "m074_door_swahili_baraza_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "af_door_arch_1x1",
+          "part": "af_door_arch_1x2",
           "x": 8,
           "y": 7
         }
       ],
-      "dualCells": 22,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_seafront_palace_annex.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_seafront_palace_annex.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m074_oceanfront_rooftop_hotel",
@@ -4309,12 +4701,12 @@
       "style": "swahili-resort",
       "interior": "oceanfront_hotel",
       "width": 10,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -4325,8 +4717,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:lodging",
         "pack:m074_af_swahili_coast",
         "country:af",
@@ -4344,7 +4734,9 @@
         "resort",
         "zanzibar",
         "swahili",
-        "lodging"
+        "lodging",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4430,6 +4822,17 @@
           "macro": "wall_span",
           "x": 2,
           "y": 8,
+          "w": 6,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 9,
           "w": 6,
           "left": "af_wall_white_gf_l",
           "mids": [
@@ -4497,6 +4900,17 @@
           "x": 0,
           "y": 8,
           "w": 2,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 2,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -4562,6 +4976,17 @@
           "macro": "wall_span",
           "x": 8,
           "y": 8,
+          "w": 2,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 9,
           "w": 2,
           "left": "af_wall_bokaap_teal_gf_l",
           "mids": [
@@ -4640,14 +5065,15 @@
           "y": 7
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 4,
           "y": 8
         }
       ],
-      "dualCells": 19,
+      "dualCells": 21,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_oceanfront_rooftop_hotel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_oceanfront_rooftop_hotel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m074_house_of_wonders_landmark",
@@ -4660,24 +5086,24 @@
       "style": "swahili-sultanate-landmark",
       "interior": "house_of_wonders",
       "width": 12,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -4688,8 +5114,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:landmark",
         "pack:m074_af_swahili_coast",
         "country:af",
@@ -4709,7 +5133,9 @@
         "stone-town",
         "landmark",
         "palace",
-        "museum"
+        "museum",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4808,6 +5234,17 @@
           "x": 3,
           "y": 9,
           "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 10,
+          "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -4898,6 +5335,17 @@
           "x": 0,
           "y": 9,
           "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 3,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -4987,6 +5435,17 @@
           "macro": "wall_span",
           "x": 9,
           "y": 9,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 10,
           "w": 3,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -5085,24 +5544,25 @@
           "y": 7
         },
         {
-          "part": "af_door_carved_2x1",
+          "part": "af_door_carved_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "m074_door_swahili_baraza_2x1",
+          "part": "m074_door_swahili_baraza_2x2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "af_door_carved_2x1",
+          "part": "af_door_carved_2x2",
           "x": 9,
           "y": 9
         }
       ],
-      "dualCells": 32,
+      "dualCells": 38,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_house_of_wonders_landmark.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m074_af_swahili_coast/assembled/m074_house_of_wonders_landmark.png",
+      "tallGroundFloor": true
     }
   ]
 }

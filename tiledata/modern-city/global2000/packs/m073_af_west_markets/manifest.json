@@ -4,7 +4,7 @@
   "region": "af",
   "title": "아프리카 라고스·아크라 시장·상가 20종",
   "count": 20,
-  "uniqueTilesInPack": 157,
+  "uniqueTilesInPack": 179,
   "buildings": [
     {
       "id": "m073_af_lagos_commercial",
@@ -17,12 +17,12 @@
       "style": "af",
       "interior": "shop",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -33,8 +33,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m073_af_west_markets",
         "country:af",
@@ -49,7 +47,9 @@
         "상업블록",
         "lagos",
         "nigeria",
-        "commercial-block"
+        "commercial-block",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -139,6 +139,17 @@
           "x": 0,
           "y": 6,
           "w": 8,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
           "left": "af_wall_conc_gf_l",
           "mids": [
             "af_wall_conc_gf_m"
@@ -206,24 +217,25 @@
           "y": 5
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "m073_door_market_2x1",
+          "part": "m073_door_market_2x2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "m073_win_ankara_2x1",
+          "part": "m073_win_ankara_2x1_gf2",
           "x": 5,
           "y": 6
         }
       ],
-      "dualCells": 27,
+      "dualCells": 33,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_lagos_commercial.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_lagos_commercial.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m073_af_accra_tailor",
@@ -236,12 +248,12 @@
       "style": "af",
       "interior": "shop",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -252,8 +264,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m073_af_west_markets",
         "country:af",
@@ -271,7 +281,9 @@
         "ghana",
         "ankara",
         "tailor",
-        "fabric"
+        "fabric",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -337,6 +349,17 @@
           "x": 0,
           "y": 5,
           "w": 7,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
           "left": "af_wall_bokaap_teal_gf_l",
           "mids": [
             "af_wall_bokaap_teal_gf_m"
@@ -384,19 +407,20 @@
           "y": 4
         },
         {
-          "part": "m073_door_market_2x1",
+          "part": "m073_door_market_2x2",
           "x": 2,
           "y": 5
         },
         {
-          "part": "m073_win_ankara_2x1",
+          "part": "m073_win_ankara_2x1_gf2",
           "x": 4,
           "y": 5
         }
       ],
-      "dualCells": 16,
+      "dualCells": 20,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_accra_tailor.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_accra_tailor.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m073_af_dakar_bakery",
@@ -409,12 +433,12 @@
       "style": "af",
       "interior": "cafe",
       "width": 7,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -425,8 +449,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m073_af_west_markets",
         "country:af",
@@ -442,7 +464,9 @@
         "dakar",
         "senegal",
         "bakery",
-        "cafe"
+        "cafe",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -522,6 +546,17 @@
           "x": 0,
           "y": 6,
           "w": 4,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
           "left": "af_wall_bokaap_orange_gf_l",
           "mids": [
             "af_wall_bokaap_orange_gf_m"
@@ -554,7 +589,7 @@
           "y": 5
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 1,
           "y": 6
         },
@@ -611,6 +646,17 @@
           "x": 4,
           "y": 6,
           "w": 3,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 3,
           "left": "af_wall_white_gf_l",
           "mids": [
             "af_wall_white_gf_m"
@@ -628,14 +674,15 @@
           "y": 5
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 4,
           "y": 6
         }
       ],
-      "dualCells": 17,
+      "dualCells": 21,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_dakar_bakery.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_dakar_bakery.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m073_af_tin_market_hall",
@@ -648,24 +695,24 @@
       "style": "af",
       "interior": "market",
       "width": 11,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -676,8 +723,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m073_af_west_markets",
         "country:af",
@@ -692,7 +737,9 @@
         "발로군",
         "tin-roof",
         "market-hall",
-        "bazaar"
+        "bazaar",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -795,6 +842,17 @@
           "x": 0,
           "y": 6,
           "w": 11,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 11,
           "left": "af_wall_adobe_gf_l",
           "mids": [
             "af_wall_adobe_gf_m"
@@ -817,29 +875,30 @@
           "y": 5
         },
         {
-          "part": "af_door_shutter_2x1",
+          "part": "af_door_shutter_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "m073_win_ankara_2x1",
+          "part": "m073_win_ankara_2x1_gf2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "m073_door_market_2x1",
+          "part": "m073_door_market_2x2",
           "x": 5,
           "y": 6
         },
         {
-          "part": "af_door_shutter_2x1",
+          "part": "af_door_shutter_2x2",
           "x": 8,
           "y": 6
         }
       ],
-      "dualCells": 22,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_tin_market_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_tin_market_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m073_af_suya_diner",
@@ -852,12 +911,12 @@
       "style": "af",
       "interior": "restaurant",
       "width": 6,
-      "height": 5,
+      "height": 6,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 4,
+          "y": 5,
           "w": 2,
           "h": 1
         }
@@ -868,8 +927,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m073_af_west_markets",
         "country:af",
@@ -885,7 +942,9 @@
         "suya",
         "jollof",
         "diner",
-        "chop-bar"
+        "chop-bar",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -939,6 +998,17 @@
           "x": 0,
           "y": 4,
           "w": 6,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
           "left": "af_wall_bokaap_orange_gf_l",
           "mids": [
             "af_wall_bokaap_orange_gf_m"
@@ -971,19 +1041,20 @@
           "y": 3
         },
         {
-          "part": "af_door_shutter_2x1",
+          "part": "af_door_shutter_2x2",
           "x": 1,
           "y": 4
         },
         {
-          "part": "m073_win_ankara_2x1",
+          "part": "m073_win_ankara_2x1_gf2",
           "x": 3,
           "y": 4
         }
       ],
-      "dualCells": 12,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_suya_diner.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_suya_diner.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m073_af_barber_salon",
@@ -996,12 +1067,12 @@
       "style": "af",
       "interior": "shop",
       "width": 5,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -1012,8 +1083,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m073_af_west_markets",
         "country:af",
@@ -1028,7 +1097,9 @@
         "아크라",
         "barbershop",
         "salon",
-        "hand-painted"
+        "hand-painted",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -1094,6 +1165,17 @@
           "x": 0,
           "y": 5,
           "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
           "left": "af_wall_white_gf_l",
           "mids": [
             "af_wall_white_gf_m"
@@ -1126,19 +1208,20 @@
           "y": 4
         },
         {
-          "part": "m073_door_market_2x1",
+          "part": "m073_door_market_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "af_win_louver",
+          "part": "af_win_louver_gf2",
           "x": 3,
           "y": 5
         }
       ],
-      "dualCells": 12,
+      "dualCells": 15,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_barber_salon.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_barber_salon.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m073_af_mobile_money",
@@ -1151,12 +1234,12 @@
       "style": "af",
       "interior": "shop",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -1167,8 +1250,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m073_af_west_markets",
         "country:af",
@@ -1183,7 +1264,9 @@
         "라고스",
         "mobile-money",
         "telecom",
-        "electronics"
+        "electronics",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1256,6 +1339,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "af_wall_conc_gf_l",
           "mids": [
             "af_wall_conc_gf_m"
@@ -1298,19 +1392,20 @@
           "y": 4
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 3,
           "y": 5
         }
       ],
-      "dualCells": 16,
+      "dualCells": 20,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_mobile_money.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_mobile_money.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m073_af_moto_garage",
@@ -1323,18 +1418,18 @@
       "style": "af",
       "interior": "garage",
       "width": 9,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         },
         {
           "x": 3,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -1345,8 +1440,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:industrial",
         "pack:m073_af_west_markets",
         "country:af",
@@ -1361,7 +1454,9 @@
         "공업사",
         "motorbike",
         "garage",
-        "auto-parts"
+        "auto-parts",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -1427,6 +1522,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
             "gl_wall_industrial_gf_m"
@@ -1459,12 +1565,12 @@
           "y": 4
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "af_door_shutter_2x1",
+          "part": "af_door_shutter_2x2",
           "x": 3,
           "y": 5
         },
@@ -1509,6 +1615,17 @@
           "x": 6,
           "y": 5,
           "w": 3,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 3,
           "left": "af_wall_conc_gf_l",
           "mids": [
             "af_wall_conc_gf_m"
@@ -1521,14 +1638,15 @@
           "y": 4
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 6,
           "y": 5
         }
       ],
-      "dualCells": 18,
+      "dualCells": 24,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_moto_garage.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_moto_garage.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m073_af_afrobeat_lounge",
@@ -1541,12 +1659,12 @@
       "style": "af",
       "interior": "club",
       "width": 8,
-      "height": 8,
-      "tier": "medium",
+      "height": 9,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -1557,8 +1675,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m073_af_west_markets",
         "country:af",
@@ -1573,7 +1689,9 @@
         "라고스",
         "afrobeat",
         "music-studio",
-        "lounge"
+        "lounge",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1670,6 +1788,17 @@
           "x": 0,
           "y": 7,
           "w": 5,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
           "left": "af_wall_bokaap_teal_gf_l",
           "mids": [
             "af_wall_bokaap_teal_gf_m"
@@ -1722,12 +1851,12 @@
           "y": 6
         },
         {
-          "part": "af_win_casement_lit",
+          "part": "af_win_casement_lit_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 2,
           "y": 7
         },
@@ -1796,6 +1925,17 @@
           "x": 5,
           "y": 7,
           "w": 3,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 3,
           "left": "af_wall_bokaap_orange_gf_l",
           "mids": [
             "af_wall_bokaap_orange_gf_m"
@@ -1818,14 +1958,15 @@
           "y": 6
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 5,
           "y": 7
         }
       ],
-      "dualCells": 26,
+      "dualCells": 31,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_afrobeat_lounge.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_afrobeat_lounge.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m073_af_corner_pharmacy",
@@ -1838,12 +1979,12 @@
       "style": "af",
       "interior": "pharmacy",
       "width": 6,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1854,8 +1995,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m073_af_west_markets",
         "country:af",
@@ -1869,7 +2008,9 @@
         "코너상가",
         "pharmacy",
         "chemist",
-        "clinic"
+        "clinic",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1954,6 +2095,17 @@
           "x": 0,
           "y": 6,
           "w": 6,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
           "left": "af_wall_white_gf_l",
           "mids": [
             "af_wall_white_gf_m"
@@ -2001,19 +2153,20 @@
           "y": 5
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 3,
           "y": 6
         }
       ],
-      "dualCells": 17,
+      "dualCells": 21,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_corner_pharmacy.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_corner_pharmacy.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m073_af_yam_warehouse",
@@ -2026,18 +2179,18 @@
       "style": "af",
       "interior": "warehouse",
       "width": 10,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -2048,8 +2201,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:industrial",
         "pack:m073_af_west_markets",
         "country:af",
@@ -2065,7 +2216,9 @@
         "yam",
         "produce",
         "warehouse",
-        "depot"
+        "depot",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2131,6 +2284,17 @@
           "x": 0,
           "y": 5,
           "w": 10,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
           "left": "af_wall_adobe_gf_l",
           "mids": [
             "af_wall_adobe_gf_m"
@@ -2173,24 +2337,25 @@
           "y": 4
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 2,
           "y": 5
         },
         {
-          "part": "m073_win_ankara_2x1",
+          "part": "m073_win_ankara_2x1_gf2",
           "x": 4,
           "y": 5
         },
         {
-          "part": "af_door_shutter_2x1",
+          "part": "af_door_shutter_2x2",
           "x": 6,
           "y": 5
         }
       ],
-      "dualCells": 16,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_yam_warehouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_yam_warehouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m073_af_coastal_verandah",
@@ -2203,12 +2368,12 @@
       "style": "af",
       "interior": "house",
       "width": 7,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -2219,8 +2384,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m073_af_west_markets",
         "country:af",
@@ -2236,7 +2399,9 @@
         "케이프코스트",
         "verandah",
         "townhouse",
-        "coastal"
+        "coastal",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2326,6 +2491,17 @@
           "x": 0,
           "y": 7,
           "w": 7,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
           "left": "af_wall_bokaap_teal_gf_l",
           "mids": [
             "af_wall_bokaap_teal_gf_m"
@@ -2388,24 +2564,25 @@
           "y": 6
         },
         {
-          "part": "af_win_louver",
+          "part": "af_win_louver_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "af_door_carved_2x1",
+          "part": "af_door_carved_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "af_win_louver",
+          "part": "af_win_louver_gf2",
           "x": 5,
           "y": 7
         }
       ],
-      "dualCells": 20,
+      "dualCells": 24,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_coastal_verandah.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_coastal_verandah.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m073_af_market_plaza_3f",
@@ -2418,18 +2595,18 @@
       "style": "af",
       "interior": "mall",
       "width": 10,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -2440,8 +2617,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m073_af_west_markets",
         "country:af",
@@ -2456,7 +2631,9 @@
         "아비장",
         "market-plaza",
         "mixed-use",
-        "concrete"
+        "concrete",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2570,6 +2747,17 @@
           "x": 0,
           "y": 8,
           "w": 7,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 7,
           "left": "af_wall_conc_gf_l",
           "mids": [
             "af_wall_conc_gf_m"
@@ -2657,12 +2845,12 @@
           "y": 7
         },
         {
-          "part": "m073_door_market_2x1",
+          "part": "m073_door_market_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 4,
           "y": 8
         },
@@ -2731,6 +2919,17 @@
           "x": 7,
           "y": 8,
           "w": 3,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 9,
+          "w": 3,
           "left": "af_wall_bokaap_orange_gf_l",
           "mids": [
             "af_wall_bokaap_orange_gf_m"
@@ -2753,14 +2952,15 @@
           "y": 7
         },
         {
-          "part": "m073_win_ankara_2x1",
+          "part": "m073_win_ankara_2x1_gf2",
           "x": 7,
           "y": 8
         }
       ],
-      "dualCells": 39,
+      "dualCells": 45,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_market_plaza_3f.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_market_plaza_3f.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m073_af_fuel_mart",
@@ -2773,18 +2973,18 @@
       "style": "af",
       "interior": "shop",
       "width": 9,
-      "height": 5,
+      "height": 6,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 4,
+          "y": 5,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 4,
+          "y": 5,
           "w": 2,
           "h": 1
         }
@@ -2795,8 +2995,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m073_af_west_markets",
         "country:af",
@@ -2812,7 +3010,9 @@
         "fuel-station",
         "mart",
         "kiosk",
-        "roadside"
+        "roadside",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2878,6 +3078,17 @@
           "x": 0,
           "y": 4,
           "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
           "left": "af_wall_white_gf_l",
           "mids": [
             "af_wall_white_gf_m"
@@ -2913,6 +3124,17 @@
           "x": 5,
           "y": 4,
           "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 4,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
             "gl_wall_industrial_gf_m"
@@ -2945,24 +3167,25 @@
           "y": 3
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 1,
           "y": 4
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 3,
           "y": 4
         },
         {
-          "part": "af_door_shutter_2x1",
+          "part": "af_door_shutter_2x2",
           "x": 6,
           "y": 4
         }
       ],
-      "dualCells": 20,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_fuel_mart.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_fuel_mart.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m073_af_timber_hardware",
@@ -2975,18 +3198,18 @@
       "style": "af",
       "interior": "warehouse",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -2997,8 +3220,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:industrial",
         "pack:m073_af_west_markets",
         "country:af",
@@ -3013,7 +3234,9 @@
         "창고",
         "timber",
         "hardware",
-        "lumber-yard"
+        "lumber-yard",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -3079,6 +3302,17 @@
           "x": 0,
           "y": 5,
           "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -3106,12 +3340,12 @@
           "y": 4
         },
         {
-          "part": "m073_door_market_2x1",
+          "part": "m073_door_market_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "af_win_louver",
+          "part": "af_win_louver_gf2",
           "x": 3,
           "y": 5
         },
@@ -3166,6 +3400,17 @@
           "x": 5,
           "y": 5,
           "w": 3,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 3,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
             "gl_wall_industrial_gf_m"
@@ -3183,14 +3428,15 @@
           "y": 4
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 5,
           "y": 5
         }
       ],
-      "dualCells": 14,
+      "dualCells": 19,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_timber_hardware.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_timber_hardware.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m073_af_internet_print",
@@ -3203,12 +3449,12 @@
       "style": "af",
       "interior": "office",
       "width": 6,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3219,8 +3465,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m073_af_west_markets",
         "country:af",
@@ -3235,7 +3479,9 @@
         "비즈니스센터",
         "internet-cafe",
         "print-shop",
-        "cybercafe"
+        "cybercafe",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3325,6 +3571,17 @@
           "x": 0,
           "y": 6,
           "w": 6,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
           "left": "af_wall_bokaap_teal_gf_l",
           "mids": [
             "af_wall_bokaap_teal_gf_m"
@@ -3377,24 +3634,25 @@
           "y": 5
         },
         {
-          "part": "af_win_louver",
+          "part": "af_win_louver_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "af_win_casement_lit",
+          "part": "af_win_casement_lit_gf2",
           "x": 4,
           "y": 6
         }
       ],
-      "dualCells": 20,
+      "dualCells": 24,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_internet_print.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_internet_print.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m073_af_cold_drink_bar",
@@ -3407,12 +3665,12 @@
       "style": "af",
       "interior": "bar",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -3423,8 +3681,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m073_af_west_markets",
         "country:af",
@@ -3440,7 +3696,9 @@
         "cold-drink",
         "bar",
         "spot",
-        "palm-wine"
+        "palm-wine",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3506,6 +3764,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "af_wall_bokaap_orange_gf_l",
           "mids": [
             "af_wall_bokaap_orange_gf_m"
@@ -3553,19 +3822,20 @@
           "y": 4
         },
         {
-          "part": "m073_door_market_2x1",
+          "part": "m073_door_market_2x2",
           "x": 2,
           "y": 5
         },
         {
-          "part": "af_win_casement_lit",
+          "part": "af_win_casement_lit_gf2",
           "x": 4,
           "y": 5
         }
       ],
-      "dualCells": 15,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_cold_drink_bar.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_cold_drink_bar.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m073_af_textile_coop",
@@ -3578,12 +3848,12 @@
       "style": "af",
       "interior": "market",
       "width": 9,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3594,8 +3864,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cultural",
         "pack:m073_af_west_markets",
         "country:af",
@@ -3612,7 +3880,9 @@
         "textile",
         "beads",
         "craft",
-        "cooperative"
+        "cooperative",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3701,6 +3971,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 9,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 9,
           "left": "af_wall_adobe_gf_l",
           "mids": [
@@ -3774,24 +4055,25 @@
           "y": 5
         },
         {
-          "part": "m073_win_ankara_2x1",
+          "part": "m073_win_ankara_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "af_door_carved_2x1",
+          "part": "af_door_carved_2x2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "m073_win_ankara_2x1",
+          "part": "m073_win_ankara_2x1_gf2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 32,
+      "dualCells": 38,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_textile_coop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_textile_coop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m073_af_buspark_arcade",
@@ -3804,24 +4086,24 @@
       "style": "af",
       "interior": "station",
       "width": 12,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3832,8 +4114,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:transit",
         "pack:m073_af_west_markets",
         "country:af",
@@ -3848,7 +4128,9 @@
         "시장아케이드",
         "bus-park",
         "arcade",
-        "transit-market"
+        "transit-market",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -3958,6 +4240,17 @@
           "x": 0,
           "y": 6,
           "w": 12,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
           "left": "af_wall_conc_gf_l",
           "mids": [
             "af_wall_conc_gf_m"
@@ -3980,34 +4273,35 @@
           "y": 5
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "m073_win_ankara_2x1",
+          "part": "m073_win_ankara_2x1_gf2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "m073_door_market_2x1",
+          "part": "m073_door_market_2x2",
           "x": 5,
           "y": 6
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 7,
           "y": 6
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 9,
           "y": 6
         }
       ],
-      "dualCells": 28,
+      "dualCells": 38,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_buspark_arcade.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_buspark_arcade.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m073_af_grand_trade_hall",
@@ -4020,18 +4314,18 @@
       "style": "af",
       "interior": "market",
       "width": 13,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -4042,8 +4336,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m073_af_west_markets",
         "country:af",
@@ -4059,7 +4351,9 @@
         "다카르",
         "grand-market",
         "trade-hall",
-        "landmark"
+        "landmark",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4183,6 +4477,17 @@
           "x": 3,
           "y": 9,
           "w": 7,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 10,
+          "w": 7,
           "left": "af_wall_bokaap_orange_gf_l",
           "mids": [
             "af_wall_bokaap_orange_gf_m"
@@ -4265,17 +4570,17 @@
           "y": 8
         },
         {
-          "part": "m073_door_market_2x1",
+          "part": "m073_door_market_2x2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "af_win_breeze",
+          "part": "af_win_breeze_gf2",
           "x": 6,
           "y": 9
         },
         {
-          "part": "m073_door_market_2x1",
+          "part": "m073_door_market_2x2",
           "x": 7,
           "y": 9
         },
@@ -4354,6 +4659,17 @@
           "x": 0,
           "y": 9,
           "w": 3,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 3,
           "left": "af_wall_bokaap_teal_gf_l",
           "mids": [
             "af_wall_bokaap_teal_gf_m"
@@ -4381,7 +4697,7 @@
           "y": 8
         },
         {
-          "part": "m073_win_ankara_2x1",
+          "part": "m073_win_ankara_2x1_gf2",
           "x": 1,
           "y": 9
         },
@@ -4460,6 +4776,17 @@
           "x": 10,
           "y": 9,
           "w": 3,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 10,
+          "w": 3,
           "left": "af_wall_white_gf_l",
           "mids": [
             "af_wall_white_gf_m"
@@ -4487,14 +4814,15 @@
           "y": 8
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 10,
           "y": 9
         }
       ],
-      "dualCells": 49,
+      "dualCells": 58,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_grand_trade_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_grand_trade_hall.png",
+      "tallGroundFloor": true
     }
   ]
 }

@@ -4,7 +4,7 @@
   "region": "global",
   "title": "글로벌 대형 쇼핑몰·하이퍼마켓·멀티플렉스 극장·5성급 리조트/비즈니스 호텔·스파 20종",
   "count": 20,
-  "uniqueTilesInPack": 158,
+  "uniqueTilesInPack": 178,
   "buildings": [
     {
       "id": "m098_grand_atrium_megamall",
@@ -17,24 +17,24 @@
       "style": "global-megamall",
       "interior": "shopping_mall",
       "width": 16,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 13,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -45,8 +45,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m098_gl_malls_hotels",
         "country:global",
@@ -66,7 +64,9 @@
         "아트리움",
         "쇼핑센터",
         "mall",
-        "retail"
+        "retail",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -165,6 +165,17 @@
           "x": 4,
           "y": 9,
           "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 10,
+          "w": 8,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -255,6 +266,17 @@
           "x": 0,
           "y": 9,
           "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -344,6 +366,17 @@
           "macro": "wall_span",
           "x": 12,
           "y": 9,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 12,
+          "y": 10,
           "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -447,34 +480,35 @@
           "y": 8
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 7,
           "y": 9
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 10,
           "y": 9
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 13,
           "y": 9
         }
       ],
-      "dualCells": 46,
+      "dualCells": 56,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m098_gl_malls_hotels/assembled/m098_grand_atrium_megamall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m098_gl_malls_hotels/assembled/m098_grand_atrium_megamall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m098_glass_galleria_mall",
@@ -487,24 +521,24 @@
       "style": "global-galleria",
       "interior": "shopping_mall",
       "width": 15,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 9,
+          "y": 10,
           "w": 3,
           "h": 1
         },
         {
           "x": 12,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -515,8 +549,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m098_gl_malls_hotels",
         "country:global",
@@ -536,7 +568,9 @@
         "백화점몰",
         "명품관",
         "mall",
-        "glass-atrium"
+        "glass-atrium",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -647,6 +681,17 @@
           "x": 5,
           "y": 9,
           "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 10,
+          "w": 5,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -749,6 +794,17 @@
           "x": 0,
           "y": 9,
           "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 5,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -850,6 +906,17 @@
           "macro": "wall_span",
           "x": 10,
           "y": 9,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 10,
           "w": 5,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -963,34 +1030,35 @@
           "y": 8
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "gl_win_casement_lit",
+          "part": "gl_win_casement_lit_gf2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "m098_door_hotel_revolving_3x1",
+          "part": "m098_door_hotel_revolving_3x2",
           "x": 6,
           "y": 9
         },
         {
-          "part": "gl_win_casement_lit",
+          "part": "gl_win_casement_lit_gf2",
           "x": 10,
           "y": 9
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 12,
           "y": 9
         }
       ],
-      "dualCells": 43,
+      "dualCells": 51,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m098_gl_malls_hotels/assembled/m098_glass_galleria_mall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m098_gl_malls_hotels/assembled/m098_glass_galleria_mall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m098_metro_hypermarket_supercenter",
@@ -1003,24 +1071,24 @@
       "style": "global-hypermarket",
       "interior": "hypermarket",
       "width": 15,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 7,
+          "y": 8,
           "w": 3,
           "h": 1
         },
         {
           "x": 12,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -1031,8 +1099,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m098_gl_malls_hotels",
         "country:global",
@@ -1052,7 +1118,9 @@
         "슈퍼센터",
         "할인마트",
         "supercenter",
-        "grocery"
+        "grocery",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1126,6 +1194,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 15,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 15,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -1217,6 +1296,17 @@
           "x": 5,
           "y": 7,
           "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 5,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -1294,34 +1384,35 @@
           "y": 6
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "gl_win_casement_lit",
+          "part": "gl_win_casement_lit_gf2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "m098_door_hotel_revolving_3x1",
+          "part": "m098_door_hotel_revolving_3x2",
           "x": 6,
           "y": 7
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 10,
           "y": 7
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 12,
           "y": 7
         }
       ],
-      "dualCells": 34,
+      "dualCells": 43,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m098_gl_malls_hotels/assembled/m098_metro_hypermarket_supercenter.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m098_gl_malls_hotels/assembled/m098_metro_hypermarket_supercenter.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m098_wholesale_warehouse_club",
@@ -1334,18 +1425,18 @@
       "style": "global-warehouse-retail",
       "interior": "hypermarket",
       "width": 13,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 5,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1356,8 +1447,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m098_gl_malls_hotels",
         "country:global",
@@ -1377,7 +1466,9 @@
         "대형할인점",
         "도매마트",
         "big-box",
-        "retail"
+        "retail",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1455,6 +1546,17 @@
           "x": 0,
           "y": 6,
           "w": 13,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 13,
           "left": "gl_wall_panelka_gf_l",
           "mids": [
             "gl_wall_panelka_gf_m"
@@ -1492,29 +1594,30 @@
           "y": 5
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 5,
           "y": 6
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 8,
           "y": 6
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 10,
           "y": 6
         }
       ],
-      "dualCells": 21,
+      "dualCells": 29,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m098_gl_malls_hotels/assembled/m098_wholesale_warehouse_club.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m098_gl_malls_hotels/assembled/m098_wholesale_warehouse_club.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m098_imax_multiplex_cinema",
@@ -1527,12 +1630,12 @@
       "style": "global-multiplex",
       "interior": "cinema",
       "width": 13,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 3,
           "h": 1
         }
@@ -1543,8 +1646,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m098_gl_malls_hotels",
         "country:global",
@@ -1566,7 +1667,9 @@
         "아이맥스",
         "극장",
         "시네마",
-        "복합극장"
+        "복합극장",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1653,6 +1756,17 @@
           "x": 3,
           "y": 8,
           "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 9,
+          "w": 7,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
             "gl_wall_glass_dubai_gf_m"
@@ -1731,6 +1845,17 @@
           "x": 0,
           "y": 8,
           "w": 3,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 3,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
             "gl_wall_industrial_gf_m"
@@ -1808,6 +1933,17 @@
           "macro": "wall_span",
           "x": 10,
           "y": 8,
+          "w": 3,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 9,
           "w": 3,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
@@ -1881,24 +2017,25 @@
           "y": 7
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "m098_door_hotel_revolving_3x1",
+          "part": "m098_door_hotel_revolving_3x2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 10,
           "y": 8
         }
       ],
-      "dualCells": 30,
+      "dualCells": 36,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m098_gl_malls_hotels/assembled/m098_imax_multiplex_cinema.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m098_gl_malls_hotels/assembled/m098_imax_multiplex_cinema.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m098_boulevard_cineplex_theater",
@@ -1911,18 +2048,18 @@
       "style": "global-cineplex",
       "interior": "cinema",
       "width": 11,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 7,
+          "y": 8,
           "w": 3,
           "h": 1
         }
@@ -1933,8 +2070,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m098_gl_malls_hotels",
         "country:global",
@@ -1955,7 +2090,9 @@
         "도심극장",
         "멀티플렉스극장",
         "영화관",
-        "마퀴간판"
+        "마퀴간판",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2042,6 +2179,17 @@
           "x": 0,
           "y": 7,
           "w": 4,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
             "gl_wall_glass_dubai_gf_m"
@@ -2120,6 +2268,17 @@
           "x": 4,
           "y": 7,
           "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 7,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -2192,29 +2351,30 @@
           "y": 6
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "gl_win_casement_lit",
+          "part": "gl_win_casement_lit_gf2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "m098_door_hotel_revolving_3x1",
+          "part": "m098_door_hotel_revolving_3x2",
           "x": 6,
           "y": 7
         },
         {
-          "part": "gl_win_casement_lit",
+          "part": "gl_win_casement_lit_gf2",
           "x": 9,
           "y": 7
         }
       ],
-      "dualCells": 23,
+      "dualCells": 29,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m098_gl_malls_hotels/assembled/m098_boulevard_cineplex_theater.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m098_gl_malls_hotels/assembled/m098_boulevard_cineplex_theater.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m098_five_star_skyline_business_hotel",
@@ -2227,12 +2387,12 @@
       "style": "global-business-hotel",
       "interior": "luxury_hotel",
       "width": 11,
-      "height": 13,
-      "tier": "large",
+      "height": 14,
+      "tier": "xlarge",
       "doorEvents": [
         {
           "x": 4,
-          "y": 12,
+          "y": 13,
           "w": 3,
           "h": 1
         }
@@ -2243,8 +2403,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:hotel",
         "pack:m098_gl_malls_hotels",
         "country:global",
@@ -2266,7 +2424,9 @@
         "특급호텔",
         "고층호텔",
         "헬리패드",
-        "hospitality"
+        "hospitality",
+        "tier:xlarge",
+        "xlarge"
       ],
       "stamps": [
         {
@@ -2401,6 +2561,17 @@
           "x": 2,
           "y": 12,
           "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 13,
+          "w": 7,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -2467,6 +2638,17 @@
           "x": 0,
           "y": 12,
           "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
+          "w": 2,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -2532,6 +2714,17 @@
           "macro": "wall_span",
           "x": 9,
           "y": 12,
+          "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 13,
           "w": 2,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -2630,34 +2823,35 @@
           "y": 10
         },
         {
-          "part": "gl_win_casement_lit",
+          "part": "gl_win_casement_lit_gf2",
           "x": 1,
           "y": 12
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 3,
           "y": 12
         },
         {
-          "part": "m098_door_hotel_revolving_3x1",
+          "part": "m098_door_hotel_revolving_3x2",
           "x": 4,
           "y": 12
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 7,
           "y": 12
         },
         {
-          "part": "gl_win_casement_lit",
+          "part": "gl_win_casement_lit_gf2",
           "x": 9,
           "y": 12
         }
       ],
-      "dualCells": 33,
+      "dualCells": 39,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m098_gl_malls_hotels/assembled/m098_five_star_skyline_business_hotel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m098_gl_malls_hotels/assembled/m098_five_star_skyline_business_hotel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m098_rooftop_infinity_resort_hotel",
@@ -2670,12 +2864,12 @@
       "style": "global-luxury-resort",
       "interior": "resort_hotel",
       "width": 13,
-      "height": 11,
-      "tier": "large",
+      "height": 12,
+      "tier": "xlarge",
       "doorEvents": [
         {
           "x": 5,
-          "y": 10,
+          "y": 11,
           "w": 3,
           "h": 1
         }
@@ -2686,8 +2880,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:hotel",
         "pack:m098_gl_malls_hotels",
         "country:global",
@@ -2709,7 +2901,9 @@
         "루프탑수영장",
         "인피니티풀",
         "호캉스",
-        "hospitality"
+        "hospitality",
+        "tier:xlarge",
+        "xlarge"
       ],
       "stamps": [
         {
@@ -2832,6 +3026,17 @@
           "x": 2,
           "y": 10,
           "w": 9,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 11,
+          "w": 9,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -2901,6 +3106,17 @@
           "x": 0,
           "y": 10,
           "w": 2,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 2,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -2969,6 +3185,17 @@
           "macro": "wall_span",
           "x": 11,
           "y": 10,
+          "w": 2,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 11,
           "w": 2,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -3047,24 +3274,25 @@
           "y": 8
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 3,
           "y": 10
         },
         {
-          "part": "m098_door_hotel_revolving_3x1",
+          "part": "m098_door_hotel_revolving_3x2",
           "x": 5,
           "y": 10
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 8,
           "y": 10
         }
       ],
-      "dualCells": 31,
+      "dualCells": 37,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m098_gl_malls_hotels/assembled/m098_rooftop_infinity_resort_hotel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m098_gl_malls_hotels/assembled/m098_rooftop_infinity_resort_hotel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m098_grand_palace_luxury_hotel",
@@ -3077,24 +3305,24 @@
       "style": "global-palace-hotel",
       "interior": "luxury_hotel",
       "width": 14,
-      "height": 12,
+      "height": 13,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -3105,8 +3333,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:hotel",
         "pack:m098_gl_malls_hotels",
         "country:global",
@@ -3128,7 +3354,9 @@
         "5성급호텔",
         "럭셔리호텔",
         "특급호텔",
-        "hospitality"
+        "hospitality",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3262,6 +3490,17 @@
           "macro": "wall_span",
           "x": 4,
           "y": 11,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 12,
           "w": 6,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -3379,6 +3618,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 11,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
           "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -3496,6 +3746,17 @@
           "macro": "wall_span",
           "x": 10,
           "y": 11,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 12,
           "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -3589,34 +3850,35 @@
           "y": 10
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 4,
           "y": 11
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 6,
           "y": 11
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 9,
           "y": 11
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 11,
           "y": 11
         }
       ],
-      "dualCells": 34,
+      "dualCells": 42,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m098_gl_malls_hotels/assembled/m098_grand_palace_luxury_hotel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m098_gl_malls_hotels/assembled/m098_grand_palace_luxury_hotel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m098_executive_conference_hotel",
@@ -3629,18 +3891,18 @@
       "style": "global-conference-hotel",
       "interior": "business_hotel",
       "width": 12,
-      "height": 12,
+      "height": 13,
       "tier": "large",
       "doorEvents": [
         {
           "x": 1,
-          "y": 11,
+          "y": 12,
           "w": 3,
           "h": 1
         },
         {
           "x": 8,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -3651,8 +3913,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:hotel",
         "pack:m098_gl_malls_hotels",
         "country:global",
@@ -3673,7 +3933,9 @@
         "컨벤션호텔",
         "도심호텔",
         "5성급호텔",
-        "hospitality"
+        "hospitality",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3808,6 +4070,17 @@
           "x": 0,
           "y": 11,
           "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -3897,6 +4170,17 @@
           "macro": "wall_span",
           "x": 6,
           "y": 11,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 12,
           "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -4000,34 +4284,35 @@
           "y": 10
         },
         {
-          "part": "m098_door_hotel_revolving_3x1",
+          "part": "m098_door_hotel_revolving_3x2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "gl_win_casement_lit",
+          "part": "gl_win_casement_lit_gf2",
           "x": 4,
           "y": 11
         },
         {
-          "part": "gl_win_casement_lit",
+          "part": "gl_win_casement_lit_gf2",
           "x": 7,
           "y": 11
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 8,
           "y": 11
         },
         {
-          "part": "gl_win_casement_lit",
+          "part": "gl_win_casement_lit_gf2",
           "x": 10,
           "y": 11
         }
       ],
-      "dualCells": 40,
+      "dualCells": 47,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m098_gl_malls_hotels/assembled/m098_executive_conference_hotel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m098_gl_malls_hotels/assembled/m098_executive_conference_hotel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m098_boutique_design_hotel",
@@ -4040,12 +4325,12 @@
       "style": "global-boutique-hotel",
       "interior": "boutique_hotel",
       "width": 9,
-      "height": 11,
+      "height": 12,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 10,
+          "y": 11,
           "w": 3,
           "h": 1
         }
@@ -4056,8 +4341,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:hotel",
         "pack:m098_gl_malls_hotels",
         "country:global",
@@ -4078,7 +4361,9 @@
         "시티호텔",
         "루프탑풀",
         "도심호텔",
-        "hospitality"
+        "hospitality",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4201,6 +4486,17 @@
           "x": 0,
           "y": 10,
           "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 9,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -4273,24 +4569,25 @@
           "y": 9
         },
         {
-          "part": "gl_win_casement_lit",
+          "part": "gl_win_casement_lit_gf2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "m098_door_hotel_revolving_3x1",
+          "part": "m098_door_hotel_revolving_3x2",
           "x": 3,
           "y": 10
         },
         {
-          "part": "gl_win_casement_lit",
+          "part": "gl_win_casement_lit_gf2",
           "x": 7,
           "y": 10
         }
       ],
-      "dualCells": 28,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m098_gl_malls_hotels/assembled/m098_boutique_design_hotel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m098_gl_malls_hotels/assembled/m098_boutique_design_hotel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m098_coastal_spa_wellness_resort",
@@ -4303,24 +4600,24 @@
       "style": "global-coastal-resort",
       "interior": "spa_resort",
       "width": 13,
-      "height": 9,
-      "tier": "small",
+      "height": 10,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 3,
           "h": 1
         },
         {
           "x": 10,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -4331,8 +4628,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:hotel",
         "pack:m098_gl_malls_hotels",
         "country:global",
@@ -4355,7 +4650,9 @@
         "해변리조트",
         "5성급리조트",
         "루프탑수영장",
-        "휴양호텔"
+        "휴양호텔",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4454,6 +4751,17 @@
           "x": 4,
           "y": 8,
           "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
+          "w": 5,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -4535,6 +4843,17 @@
           "x": 0,
           "y": 8,
           "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -4615,6 +4934,17 @@
           "macro": "wall_span",
           "x": 9,
           "y": 8,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 9,
           "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -4673,24 +5003,25 @@
           "y": 7
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "m098_door_hotel_revolving_3x1",
+          "part": "m098_door_hotel_revolving_3x2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 10,
           "y": 8
         }
       ],
-      "dualCells": 25,
+      "dualCells": 31,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m098_gl_malls_hotels/assembled/m098_coastal_spa_wellness_resort.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m098_gl_malls_hotels/assembled/m098_coastal_spa_wellness_resort.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m098_thermal_bathhouse_spa_center",
@@ -4703,12 +5034,12 @@
       "style": "global-thermal-spa",
       "interior": "spa",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -4719,8 +5050,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m098_gl_malls_hotels",
         "country:global",
@@ -4742,7 +5071,9 @@
         "웰니스스파",
         "럭셔리스파",
         "스파센터",
-        "휴양시설"
+        "휴양시설",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4829,6 +5160,17 @@
           "x": 4,
           "y": 7,
           "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -4898,6 +5240,17 @@
           "x": 0,
           "y": 7,
           "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -4967,6 +5320,17 @@
           "x": 8,
           "y": 7,
           "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
+          "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -5024,24 +5388,25 @@
           "y": 6
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 9,
           "y": 7
         }
       ],
-      "dualCells": 22,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m098_gl_malls_hotels/assembled/m098_thermal_bathhouse_spa_center.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m098_gl_malls_hotels/assembled/m098_thermal_bathhouse_spa_center.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m098_flagship_luxury_dept_store",
@@ -5054,24 +5419,24 @@
       "style": "global-flagship-dept",
       "interior": "department_store",
       "width": 14,
-      "height": 12,
+      "height": 13,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -5082,8 +5447,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m098_gl_malls_hotels",
         "country:global",
@@ -5103,7 +5466,9 @@
         "플래그십스토어",
         "대형백화점",
         "쇼핑몰",
-        "mall"
+        "mall",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5237,6 +5602,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 11,
+          "w": 14,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
           "w": 14,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -5390,34 +5766,35 @@
           "y": 10
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 4,
           "y": 11
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 6,
           "y": 11
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 8,
           "y": 11
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 11,
           "y": 11
         }
       ],
-      "dualCells": 60,
+      "dualCells": 70,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m098_gl_malls_hotels/assembled/m098_flagship_luxury_dept_store.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m098_gl_malls_hotels/assembled/m098_flagship_luxury_dept_store.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m098_designer_outlet_pavilion",
@@ -5430,24 +5807,24 @@
       "style": "global-outlet-village",
       "interior": "outlet_mall",
       "width": 14,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -5458,8 +5835,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m098_gl_malls_hotels",
         "country:global",
@@ -5480,7 +5855,9 @@
         "디자이너아울렛",
         "쇼핑파빌리온",
         "mall",
-        "retail"
+        "retail",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -5558,6 +5935,17 @@
           "x": 4,
           "y": 6,
           "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 6,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -5627,6 +6015,17 @@
           "x": 0,
           "y": 6,
           "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -5696,6 +6095,17 @@
           "x": 10,
           "y": 6,
           "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 7,
+          "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -5743,34 +6153,35 @@
           "y": 5
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 6,
           "y": 6
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 8,
           "y": 6
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 11,
           "y": 6
         }
       ],
-      "dualCells": 22,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m098_gl_malls_hotels/assembled/m098_designer_outlet_pavilion.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m098_gl_malls_hotels/assembled/m098_designer_outlet_pavilion.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m098_urban_vertical_fashion_mall",
@@ -5783,12 +6194,12 @@
       "style": "global-vertical-mall",
       "interior": "shopping_mall",
       "width": 10,
-      "height": 12,
+      "height": 13,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -5799,8 +6210,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m098_gl_malls_hotels",
         "country:global",
@@ -5820,7 +6229,9 @@
         "도심쇼핑타워",
         "수직쇼핑몰",
         "mall",
-        "retail"
+        "retail",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -5954,6 +6365,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 11,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
           "w": 10,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -6057,24 +6479,25 @@
           "y": 10
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 4,
           "y": 11
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 7,
           "y": 11
         }
       ],
-      "dualCells": 41,
+      "dualCells": 47,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m098_gl_malls_hotels/assembled/m098_urban_vertical_fashion_mall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m098_gl_malls_hotels/assembled/m098_urban_vertical_fashion_mall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m098_waterfront_lifestyle_mall",
@@ -6087,18 +6510,18 @@
       "style": "global-lifestyle-mall",
       "interior": "shopping_mall",
       "width": 15,
-      "height": 9,
-      "tier": "medium",
+      "height": 10,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 8,
+          "y": 9,
           "w": 3,
           "h": 1
         }
@@ -6109,8 +6532,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m098_gl_malls_hotels",
         "country:global",
@@ -6132,7 +6553,9 @@
         "복합문화공간",
         "테라스쇼핑몰",
         "극장몰",
-        "루프탑풀"
+        "루프탑풀",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -6231,6 +6654,17 @@
           "x": 0,
           "y": 8,
           "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 7,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -6321,6 +6755,17 @@
           "x": 7,
           "y": 8,
           "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 9,
+          "w": 8,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -6388,34 +6833,35 @@
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "gl_win_casement_lit",
+          "part": "gl_win_casement_lit_gf2",
           "x": 8,
           "y": 8
         },
         {
-          "part": "m098_door_hotel_revolving_3x1",
+          "part": "m098_door_hotel_revolving_3x2",
           "x": 10,
           "y": 8
         },
         {
-          "part": "gl_win_casement_lit",
+          "part": "gl_win_casement_lit_gf2",
           "x": 13,
           "y": 8
         }
       ],
-      "dualCells": 41,
+      "dualCells": 49,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m098_gl_malls_hotels/assembled/m098_waterfront_lifestyle_mall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m098_gl_malls_hotels/assembled/m098_waterfront_lifestyle_mall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m098_airport_transit_business_hotel",
@@ -6428,24 +6874,24 @@
       "style": "global-transit-hotel",
       "interior": "business_hotel",
       "width": 12,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 1,
           "h": 1
         },
         {
           "x": 5,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 9,
+          "y": 10,
           "w": 1,
           "h": 1
         }
@@ -6456,8 +6902,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:hotel",
         "pack:m098_gl_malls_hotels",
         "country:global",
@@ -6478,7 +6922,9 @@
         "트랜짓호텔",
         "헬리패드",
         "5성급호텔",
-        "hospitality"
+        "hospitality",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -6576,6 +7022,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 12,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 12,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
@@ -6684,34 +7141,35 @@
           "y": 8
         },
         {
-          "part": "gl_door_apt_1x1",
+          "part": "gl_door_apt_1x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 2,
           "y": 9
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 8,
           "y": 9
         },
         {
-          "part": "gl_door_apt_1x1",
+          "part": "gl_door_apt_1x2",
           "x": 10,
           "y": 9
         }
       ],
-      "dualCells": 41,
+      "dualCells": 49,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m098_gl_malls_hotels/assembled/m098_airport_transit_business_hotel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m098_gl_malls_hotels/assembled/m098_airport_transit_business_hotel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m098_home_furnishing_megastore",
@@ -6724,18 +7182,18 @@
       "style": "global-megastore",
       "interior": "hypermarket",
       "width": 12,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -6746,8 +7204,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m098_gl_malls_hotels",
         "country:global",
@@ -6769,7 +7225,9 @@
         "하이퍼스토어",
         "대형매장",
         "big-box",
-        "retail"
+        "retail",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -6844,6 +7302,17 @@
           "x": 0,
           "y": 6,
           "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -6891,24 +7360,25 @@
           "y": 5
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 5,
           "y": 6
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 9,
           "y": 6
         }
       ],
-      "dualCells": 30,
+      "dualCells": 36,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m098_gl_malls_hotels/assembled/m098_home_furnishing_megastore.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m098_gl_malls_hotels/assembled/m098_home_furnishing_megastore.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m098_luxury_wellness_garden_spa_villa",
@@ -6921,12 +7391,12 @@
       "style": "global-spa-villa",
       "interior": "spa",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 3,
           "h": 1
         }
@@ -6937,8 +7407,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:hotel",
         "pack:m098_gl_malls_hotels",
         "country:global",
@@ -6960,7 +7428,9 @@
         "풀빌라",
         "부티크스파",
         "리조트빌라",
-        "휴양스파"
+        "휴양스파",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -7023,6 +7493,17 @@
           "x": 0,
           "y": 5,
           "w": 7,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -7045,14 +7526,15 @@
           "y": 3
         },
         {
-          "part": "m098_door_hotel_revolving_3x1",
+          "part": "m098_door_hotel_revolving_3x2",
           "x": 2,
           "y": 5
         }
       ],
-      "dualCells": 12,
+      "dualCells": 14,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m098_gl_malls_hotels/assembled/m098_luxury_wellness_garden_spa_villa.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m098_gl_malls_hotels/assembled/m098_luxury_wellness_garden_spa_villa.png",
+      "tallGroundFloor": true
     }
   ]
 }
