@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.536.0 — 2026-12-07
+
+### 주요 변경
+
+- **modern_city** — 2,000-type global modern 2-layer modular building catalog (10 regions, 100 packs) + blind VQA fixes (#5770) (`137788a`)
+
+### 기능
+
+- **modern_city** — 2,000-type global modern 2-layer modular building catalog (10 regions, 100 packs) + blind VQA fixes (#5770) (`137788a`)
+
 ## 0.535.0 — 2026-12-06
 
 ### 주요 변경
