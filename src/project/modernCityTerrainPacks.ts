@@ -241,22 +241,43 @@ function resolveByAlias<T extends { readonly slug: string; readonly aliases: rea
   query: string | undefined,
 ): T | null {
   if (!query) return null;
-  const norm = query.trim().toLowerCase().replace(/[\s_]+/g, "-");
-  if (!norm) return null;
-  for (const item of items) {
-    if (item.slug === norm) return item;
-    for (const a of item.aliases) {
-      if (a.toLowerCase().replace(/[\s_]+/g, "-") === norm) return item;
-    }
-  }
   const rawLower = query.trim().toLowerCase();
+  const norm = rawLower.replace(/[\s_]+/g, "-");
+  if (!norm) return null;
+
+  // Pass 1: exact match against slug, normalized/raw ko/en labels, or aliases
   for (const item of items) {
-    if (item.ko.toLowerCase().includes(rawLower) || item.en.toLowerCase().includes(rawLower)) return item;
+    if (
+      item.slug === norm ||
+      item.ko.toLowerCase() === rawLower ||
+      item.en.toLowerCase() === rawLower ||
+      item.ko.toLowerCase().replace(/[\s_]+/g, "-") === norm ||
+      item.en.toLowerCase().replace(/[\s_]+/g, "-") === norm
+    ) {
+      return item;
+    }
     for (const a of item.aliases) {
-      if (rawLower.includes(a.toLowerCase())) return item;
+      if (a.toLowerCase() === rawLower || a.toLowerCase().replace(/[\s_]+/g, "-") === norm) {
+        return item;
+      }
     }
   }
-  return null;
+
+  // Pass 2: most specific (longest) substring match across aliases and labels
+  let best: { item: T; score: number } | null = null;
+  for (const item of items) {
+    const candidates = [item.slug, item.ko.toLowerCase(), item.en.toLowerCase(), ...item.aliases.map((a) => a.toLowerCase())];
+    for (const cand of candidates) {
+      if (!cand) continue;
+      if (rawLower.includes(cand) || cand.includes(rawLower)) {
+        const score = rawLower.includes(cand) ? cand.length : rawLower.length;
+        if (!best || score > best.score) {
+          best = { item, score };
+        }
+      }
+    }
+  }
+  return best?.item ?? null;
 }
 
 export const resolveModernWaterAutotile = (query: string | undefined): ModernWaterAutotileDef | null =>

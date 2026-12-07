@@ -1571,7 +1571,25 @@ def register_terrain_pack(pack: TerrainPackDef) -> None:
     TERRAIN_PACK_REGISTRY[pack.pack_id] = pack
 
 
+_BUILTIN_PACKS_REGISTERED = False
+
+
+def _ensure_builtin_packs_registered() -> None:
+    global _BUILTIN_PACKS_REGISTERED
+    if _BUILTIN_PACKS_REGISTERED:
+        return
+    _BUILTIN_PACKS_REGISTERED = True
+    from .terrain_pack_cliffs import PACK_C_CLIFFS
+    from .terrain_pack_fences import PACK_B_FENCES
+    from .terrain_pack_tracks import PACK_D_TRACKS
+    from .terrain_pack_water import PACK_A_WATER
+
+    for pack in (PACK_A_WATER, PACK_B_FENCES, PACK_C_CLIFFS, PACK_D_TRACKS):
+        register_terrain_pack(pack)
+
+
 def list_terrain_packs() -> list[dict[str, Any]]:
+    _ensure_builtin_packs_registered()
     out = []
     for pid, pdef in TERRAIN_PACK_REGISTRY.items():
         budget = TERRAIN_KIND_BUDGETS[pdef.kind]
@@ -1597,6 +1615,7 @@ def build_terrain_pack(
     charset_png: Path | None = None,
     palette_path: Path | None = None,
 ) -> dict[str, Any]:
+    _ensure_builtin_packs_registered()
     if pack_id not in TERRAIN_PACK_REGISTRY:
         raise ValueError(f"Unknown terrain pack {pack_id!r} (available: {sorted(TERRAIN_PACK_REGISTRY)})")
     pdef = TERRAIN_PACK_REGISTRY[pack_id]
@@ -1623,16 +1642,3 @@ def build_terrain_pack(
     if all_errors:
         raise RuntimeError(f"Terrain pack {pack_id!r} verification failed:\n" + "\n".join(all_errors[:25]))
     return summary
-
-
-def _register_builtin_packs() -> None:
-    from .terrain_pack_cliffs import PACK_C_CLIFFS
-    from .terrain_pack_fences import PACK_B_FENCES
-    from .terrain_pack_tracks import PACK_D_TRACKS
-    from .terrain_pack_water import PACK_A_WATER
-
-    for pack in (PACK_A_WATER, PACK_B_FENCES, PACK_C_CLIFFS, PACK_D_TRACKS):
-        register_terrain_pack(pack)
-
-
-_register_builtin_packs()

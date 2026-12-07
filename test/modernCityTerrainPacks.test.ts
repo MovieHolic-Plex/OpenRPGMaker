@@ -102,6 +102,13 @@ describe("modern_city object-gen-v2 terrain expansion packs A-D", () => {
           expect(surface.stairs.has(tid)).toBe(false);
         }
       }
+      // Top-rim tiles must allow stepping south onto adjacent walkable stairs
+      const faceSet = new Set(fk!.rows.flatMap((r) => r.tiles));
+      for (const tid of cg!.tileIds) {
+        if (!faceSet.has(tid)) {
+          expect(ts.passability[tid].down).toBe(true);
+        }
+      }
     }
   });
 
@@ -130,11 +137,14 @@ describe("modern_city object-gen-v2 terrain expansion packs A-D", () => {
     expect(resolveModernWaterAutotile("용암")?.slug).toBe("molten-lava");
     expect(resolveModernWaterAutotile("독늪")?.slug).toBe("toxic-sludge");
     expect(resolveModernWaterAutotile("빙판")?.passable).toBe(true);
+    expect(resolveModernWaterAutotile("Frozen Ice Lake")?.slug).toBe("frozen-lake");
+    expect(resolveModernWaterAutotile("Frozen Ice Lake")?.passable).toBe(true);
     expect(resolveModernFenceAutotile("모래주머니")?.slug).toBe("sandbag-barricade");
     expect(resolveModernFenceAutotile("한옥담")?.slug).toBe("hanok-wall");
     expect(resolveModernCliffSet("바위절벽")?.slug).toBe("grass-cliff");
     expect(resolveModernCliffSet("방파제")?.slug).toBe("seawall-quay");
     expect(resolveModernTrackAutotile("폐선로")?.slug).toBe("rail-rusted");
+    expect(resolveModernTrackAutotile("녹슨 폐선로")?.slug).toBe("rail-rusted");
     expect(resolveModernTrackAutotile("그레이팅")?.slug).toBe("drain-grate");
   });
 });

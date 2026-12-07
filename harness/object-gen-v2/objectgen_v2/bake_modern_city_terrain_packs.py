@@ -42,10 +42,13 @@ BAND_HEIGHT_PX = 2048
 
 
 def _rim_passability(name: str) -> dict[str, bool]:
+    """Plateau top-rim passability: block stepping off N/W/E edges, keep `down: True`
+    so south-facing walkable stairs (`stair_top`) connect cleanly to the plateau while
+    solid `face_top_*` cliff faces block stepping off everywhere else."""
     suffix = name.split("_", 1)[1]
     return {
         "up": "n" not in suffix,
-        "down": "s" not in suffix,
+        "down": True,
         "left": "w" not in suffix,
         "right": "e" not in suffix,
     }
