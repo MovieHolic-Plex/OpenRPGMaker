@@ -11,12 +11,12 @@
       ]
     },
     "modern_city": {
-      "tiles_before": 32330,
-      "tiles_after": 32406,
+      "tiles_before": 33266,
+      "tiles_after": 33342,
       "kits_added": 12,
       "sheet_size": [
         768,
-        10816
+        11120
       ]
     },
     "sky_island": {
