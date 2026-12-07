@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.539.0 — 2026-12-07
+
+### 주요 변경
+
+- **modern-city** — wire 10 global regions into compose_modern_city_street (#5775) (`0a555e4`)
+
+### 기능
+
+- **modern-city** — wire 10 global regions into compose_modern_city_street (#5775) (`0a555e4`)
+
 ## 0.538.1 — 2026-12-07
 
 ### 주요 변경
