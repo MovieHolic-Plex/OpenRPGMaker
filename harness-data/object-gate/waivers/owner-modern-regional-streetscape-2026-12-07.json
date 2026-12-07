@@ -1,0 +1,854 @@
+{
+  "schema": "oprn-object-gate-owner-waiver/1",
+  "id": "owner-modern-regional-streetscape-2026-12-07",
+  "owner": "근데 도로나 뭐 이런 풍경들이 다 똑같아서 좀 아쉬운데 이런것도 좀 갈아치워야할듯",
+  "decidedAt": "2026-12-07",
+  "recordedBy": "Antigravity — 사용자 대화 직접 지시 (2026-12-07)",
+  "contexts": [
+    "bundle",
+    "shared"
+  ],
+  "note": "modern_city 전 세계 10권역 전용 도로·보도·광장·지표·가로수·가로등·분수·거리 소품 (fable-city.json 잠금 팔레트, 10권역 VQA 완료) (3/4 관문 미통과 — 오너 면제).",
+  "items": [
+    {
+      "pixelSha256": "b3a12f0f3e11b2e3d9f8f182e07b6e9a340a32f6b9a0db8f09c34d1178638016",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-jp-tree-a",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "a835d50f1bd2c6bc53423811ab8b412f687d27d41856fee57512b3c2f3205033",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-jp-tree-b",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "6c22869589aece56b59a530ff010f2ba477654488b022a69fa9e96d732abf2e7",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-jp-shrub",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "3b10a4e688ea9519f3c2cc13496bbd1b42ba8ba31560a7f00dd6bc90dbb3a139",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-jp-hedge",
+      "width": 32,
+      "height": 16
+    },
+    {
+      "pixelSha256": "02d2984e1306853a2f4e5e4e31cfdea9c4c3d04e68bb61f3ffd06f3a32b2c41f",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-jp-lamp",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "b2cf64f84cf46ef56d49a1df73c42e5e855f393fa528e4a9e27da9c179d42cb6",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-jp-parklamp",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "32ab51d7ea2a225d8087189fed720ab02e051a1eb31721f5c1400a27321b8d43",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-jp-fountain",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "ab0688113838452416c73744650e3c653e182f453ce89117a44e01ae926181ae",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-jp-bench",
+      "width": 32,
+      "height": 16
+    },
+    {
+      "pixelSha256": "53a749122a55654d03f54ebc5f2d90b4aee013f1e0a96021feab90baf4c84f59",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-jp-small-a",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "115638283255ba10e5b200dbf99a56c9dc8ba0e64610fab530bc1c3612bab341",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-jp-small-b",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "8449b250c4aa6cbbbddbb97c08fccfc5fcc8dbc7de665cfb5e7a682aa9ef506d",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-jp-kiosk",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "9cb6b24c17c737d57ae13f94f8e137b3c94a6a1dc90909199439d6b89fd6c632",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-jp-terrace",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "469129c0ebccb7843ae3c2b71473e0f1e615cfb101ca8c506ec97828590920d2",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-kr-tree-a",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "4b5e18010a91599b5e1ac80f6b5273312d8823ebe871ff376e9283439480f2d7",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-kr-tree-b",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "0c6931d166ad92fe2a585fca5b14e03903bb042c9bacafd6c8605b238c42672e",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-kr-shrub",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "afbe6ce3ff49ccfa4d828d29d6a7b8b8228993dc2f23e70df5409d34a77423d1",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-kr-hedge",
+      "width": 32,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a5fa90c9c8668a9a2af86eedbb752f7ade36f0bfd6ccdf3c3938032dbcec53c2",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-kr-lamp",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "bf36f37fa5044627742ab2bb5d6687353b9da76954382a5ec87f336a8adc61f0",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-kr-parklamp",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "9a8483ed33e4fc933bec1a5cefaac0565f3c9b6dec1adff56582483e476d70cb",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-kr-fountain",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "f31a84f7488420d8f3aff2f71cf49ffbbe30ea152c37e8faf9ab92c377c55357",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-kr-bench",
+      "width": 32,
+      "height": 16
+    },
+    {
+      "pixelSha256": "2ac5b368c181353ebebc6676f25ffe729780795cac1589433fd78516f936a605",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-kr-small-a",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "1fcd00cd8f4a3168e77631b35d689d7815d4724d63bfcab36604acebe6328a79",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-kr-small-b",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "2663ad61d0b6424abd43bb751663bb01eb1f645fa4f4db7318d4c0a159f38e43",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-kr-kiosk",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "76126ee6cdd4a082f3eb969613365d79fc7ecb93d8e072150ca679494a08c941",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-kr-terrace",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "dc233e48f6730927c8f95e71d602f4a06fa15155c188cd281a4ab68c78f5f6d7",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-cn-tree-a",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "cd83b054f8033933402d061f0db8d21e8bcd97e34f5660b361d8fd2b77dea937",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-cn-tree-b",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "aa6006e825a4523fd667b7f2417ef7263da4b5d2456ebb85b82542b6dfccc10f",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-cn-shrub",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "2eed5f27f5b2b80412bde4c0a627afe96bd5170bea5f07dc771d078febc8b988",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-cn-hedge",
+      "width": 32,
+      "height": 16
+    },
+    {
+      "pixelSha256": "8cb7a96133856f5b264b9eb0ab2a7fc0e2ddd9ef9c6e1a4a808bfad652787707",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-cn-lamp",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "bcf848b78675d828a2e5441db07ded75162f6651b4c33d0fecbf366bad2b32cc",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-cn-parklamp",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "6f1969514973107f81e720acf1d4bff4fa3e2e76773df4539ae401318fa06327",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-cn-fountain",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "6509fbd6ca3f6d8a78345b94123266bb082a7cd0dc98e5edf43f40d0575ea056",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-cn-bench",
+      "width": 32,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e4b0d9d0cd7f09988f8d9ded2c2fa8497e409ff5086188bde876dd531fa0ead9",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-cn-small-a",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "ece3eaed1b292726ccca52acf52356414ccd216530263afa7da21c030334c406",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-cn-small-b",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c605b0cfe9e0fb0cd8bd67f6db9ddbd17a86772ce4bedbd44b24bb238315d084",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-cn-kiosk",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "d916d7cbbac900e4752c2f4ebed9c9d96cb1028da2436b3cb5958b654e50e0c2",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-cn-terrace",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "2fd33636188a421aadc3c39293f148ec62a1b9c114984b172d9040b72e2aedb5",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-us-tree-a",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "5ee18e9a874102fbe641fabf41e6213792a1f2df71cc86d617ca4ace78f02b92",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-us-tree-b",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "f43365c3fdd33e52787ac6f6aae9b1e3a4e7b463c0ba7333eab0056bfb14196a",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-us-shrub",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "b254a96fdb7226f32aee0666380d5f02e4727806d110a821b879313cd4226871",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-us-hedge",
+      "width": 32,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a10ac83915f5c9768b33b2d0f856703e54e17c70089b8462e156900b5439eef3",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-us-lamp",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "825eabda6eb3f3d2d122a27ed5f8b08c4543cfb3700ab26910955e7176170a97",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-us-parklamp",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "3db4efee9dbced69ebf8aeab414eb201eefe561b357af1cfd7e9e08da1f914a8",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-us-fountain",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "91f6304f58bdc75da2d029dbb67e1c37ca143181e06c60202d5a50c58123ad35",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-us-bench",
+      "width": 32,
+      "height": 16
+    },
+    {
+      "pixelSha256": "d55d38d26410c8252b4a670c8e7db4028696f8b9b3db5c31b3d2cb3fe7c8586d",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-us-small-a",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "b989ebc93d60d77e7a46d28279890cf5fe549e6fdc0393927ea5940a9a4cb282",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-us-small-b",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e7eec9e15e5865f55b345a6b19ae1ab6609e1ca891f4ed7decae36b0cc7278c3",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-us-kiosk",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "36ea9db1c8ee8d303a6dbf65df4a0f1aecb0f1ae9c80d4d5fe1769c3c7025c49",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-us-terrace",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "e928abc3cc7b7abf7ab23d302daa57e5ae96a2329b1c1d3b8b987f04beb3f5f6",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-eu-tree-a",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "8bc9e67e4981ce1dd7f72677bb94d1a329276d4b8df4b665374bf69559d93e10",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-eu-tree-b",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "bbf241ba5afea343bb83b60d6437b0ebce5b6313c988153021e5ef28a39daf19",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-eu-shrub",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "a5cf00d6a41d6c9e11e218c22d1a2c722f5c29c70322c2ffbc9ed356f542c654",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-eu-hedge",
+      "width": 32,
+      "height": 16
+    },
+    {
+      "pixelSha256": "f265e2a13706965217baf1cdcaf5ad77f7dc497a15a4072bce31eb4d9f01ff5c",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-eu-lamp",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "46826dafcb75abac11f41ea14dea5839cbce6f5d3df031330d7c1f548fac49d8",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-eu-parklamp",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "73d80d1b3fae7222ae56ecf45a7b6cda7977838db7e55f9a5662aec9af90fa27",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-eu-fountain",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "beaa4cdbd17bc423f36d90a0eb26bd6c192bb81c42e0616422579c8d679f660d",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-eu-bench",
+      "width": 32,
+      "height": 16
+    },
+    {
+      "pixelSha256": "556ea326defdde9587d143d3b70f12d63df3d041012831116b123d657f75fba3",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-eu-small-a",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "7feac99a2f7117a7a46d1a04f3c2940c887e7317eddabfcee245d2c100e7d3e7",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-eu-small-b",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "7c919313f860fc5576c32e9004c6000a158cd18f287e0c9dba39f4bedeb7f5ef",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-eu-kiosk",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "c5e8092b27662004da412e90417f3270cbe036b9b0bd1d9c94a95b26901362a2",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-eu-terrace",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "867aa25b3424f6b3ab7efbba3e75d365b7b7dda1cf050b7effa831707862e01f",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-sea-tree-a",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "6db7246bfcec4030aa0b5378fc14df9cbc55a1bcab4ad78d3959766aadc5825a",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-sea-tree-b",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "76e9513f9ef8f98238e25cd691d62a4679972d7f5f54cdd47a6988466c115d37",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-sea-shrub",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "0cb33ff4009cdd094b6bfdf23790f005732411c82b7323836664118cee296874",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-sea-hedge",
+      "width": 32,
+      "height": 16
+    },
+    {
+      "pixelSha256": "d13ab2a96b18eac1ba6ab789e9191828f0a1654b325d930372b95c9974c90e4c",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-sea-lamp",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "cf6013af071f3f5865116899a3fa6d148d62068a9a61a43ef278a3b733099266",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-sea-parklamp",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "c7961e61b7ca0d0c32541416d8c54e89470113d77434d56e59fa330053b7e384",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-sea-fountain",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "2968d2e493a14fb4bccf802977a2a330ff556c3a2a86b54b16b508f4efbb0c7d",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-sea-bench",
+      "width": 32,
+      "height": 16
+    },
+    {
+      "pixelSha256": "8a4a5639cfdc13ddae25cbb18cade490720020eb3710b89bd0eec3de9b1b6113",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-sea-small-a",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "b6927c0ce0333daebee244e2b2485c6615a849da4a61219d0b7f4f9d9fdab63d",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-sea-small-b",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "f91fee256fe1195a59da4ec23b08714afaf8ac84b085f85358e09f57e811cd6c",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-sea-kiosk",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "97b76cd54f08ddb9ef977d2db19bb64397ed5f85915cdbbafb0d1a240abe29b0",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-sea-terrace",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "30da9ac7e8b65f60c0d7d63438d1b85a02c4286e022ed677652e534b7ec8d1a1",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-kp-tree-a",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "6784a5334ab4cb89e741c1f62ddea9d83ad38453c79a1f0be0c42579af562cfb",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-kp-tree-b",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "bebe5beeaf9270d3d7c5f99125634273d144a8769b2d27107196e225261b9a6c",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-kp-shrub",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "7ad88cfd0840adfda8b5871f93832b2da3b93778afb9a7377279a18bff84cb2c",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-kp-hedge",
+      "width": 32,
+      "height": 16
+    },
+    {
+      "pixelSha256": "07eaf2ec7becf5357c6ff4f71a39204e86f96b0aa340b132742fb15984db40b6",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-kp-lamp",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "f1ad3ea121a39f1c9e056faf3ef7786e91ffa199c3b1e525ecad3ab796b79655",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-kp-parklamp",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "7722fcd7ffbeda6676da41144ccce31cdcfd76eed61d5cd01daae5335a7db3fb",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-kp-fountain",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "923c8a071150b6c7761a54d1bbc8abfac00c0901201cfab468660edf67b7d2b0",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-kp-bench",
+      "width": 32,
+      "height": 16
+    },
+    {
+      "pixelSha256": "5c8d315dd09a4a92a4aba7f4083e18facc3f6c4e73bbd5b848829737e4e95a92",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-kp-small-a",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "786dcf399f400974e33734feb6b3527432373940bc887fdbc40929a068a84a7c",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-kp-small-b",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "0c8f3d1d11fd1f074ab5d4f5f400cc826fe2f3a543ef556dff6b0c40ac6c9819",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-kp-kiosk",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "edb232f515b4e5c35fa1ac843a956e6326388f136cdf7385e214cf6e818a555d",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-kp-terrace",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "97396d7d6b4e61e705a833796b872f6d5ce78babb3ef9dd87542924c52b53cef",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-af-tree-a",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "2e8062ac37315fdba0b2b558e9263827b9afdfd45972572e9483bead24c14e59",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-af-tree-b",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "e8e1f8af2a3d5db538807ae400f8cca952e45f53372cad6dc027fbe4aeabb0fc",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-af-shrub",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "e28b985c5611efb0ccd04851236a41ea259c9a989c030ff292e3ecf17e95092c",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-af-hedge",
+      "width": 32,
+      "height": 16
+    },
+    {
+      "pixelSha256": "9b55f800e53d0d5da114e741b8ad08526e3f1b799a82778a17447cb7535c88dd",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-af-lamp",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "f8f18293e1c10915a02b680e94dfbef9d4422e0646560a843fc8b70c819405ed",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-af-parklamp",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "405c3f303a0c6db40c2b25bb8045b6f418ba6b73eb1873fe90fa0124f324fecb",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-af-fountain",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "068767d2bb690f9976a8a782bef38f88cd2a45d385639bb0bef2c94ab3497815",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-af-bench",
+      "width": 32,
+      "height": 16
+    },
+    {
+      "pixelSha256": "f357650c1da4c43d4613bb8fc280b584ed9ef6a9a1d56e5f16d013f5eb18d423",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-af-small-a",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c6dafe84650d2ebaeda72273b4d7987e34afb03ea69355b44f9cb1f6feb7a1e3",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-af-small-b",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "326679541a64378424ef3ce6dca9308f6887d68d7fea19ceb43c97ffdaec3950",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-af-kiosk",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "c9c6750f4a09877bc4d29dbe38acbc41b0e2994c0b88550d459e6b0e1167715f",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-af-terrace",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "3946684e4f5875051c65a0e4af47abe0e7c19cd2e0142f801cb6cf75cb1b1b97",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-latam-tree-a",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "e699421063e98979b01dabd2a83ea2b3491e7dca1ff7495bfa041cdd9be345eb",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-latam-tree-b",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "6197109a87bce158c551907e3ae32a894f65c11b5e9e0c0cf5933cbd702ba744",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-latam-shrub",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "7e687408a07cc04ecc47b8720639d06e3b517a520349a9eb0b770067bd617fbd",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-latam-hedge",
+      "width": 32,
+      "height": 16
+    },
+    {
+      "pixelSha256": "307fa2e18d9593b98f8c476029c541560206196494d943bb2847c89c1cb8ae37",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-latam-lamp",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "e4a341d072d8b5f2775e2788399ef54ebd90cb32a1d2a62d8ca7f217edb25c75",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-latam-parklamp",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "9e91fae51ee60d236e76f771690031cb252c2e29b048f1ce8cd503f689db3214",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-latam-fountain",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "83cdb6d7ea39a0e5e47b2c8abe8591d6929e2c61be6f1fc50fd1db22b02ed96a",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-latam-bench",
+      "width": 32,
+      "height": 16
+    },
+    {
+      "pixelSha256": "8b89e79fc6e494b0e22b813089e2902a6afaf272a34bb956314d237723fae42c",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-latam-small-a",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "6baac24e4cf79ade351a7803fbb0b5ada42d56868897190925d1dba2ba2e102f",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-latam-small-b",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "1f1f6915b36cbfda18ac14f8de47082be6d382e42cf16ca29409833089e4ef63",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-latam-kiosk",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "eda85ccc4b811c447be6c84d2ffed2a15c229aa8156423af697eee8bd36ee888",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-latam-terrace",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "067b46a0354cf84f841ad0357ccc8b735b851eea4effbd50c937596a56d452a0",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-global-tree-a",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "7c62eebb12a211219631be4776882aab73b08447d3662d6f23b9e65c73f31804",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-global-tree-b",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "818dd7462c086adb28ab36194c086bafa657364c457d9f0d780a009961f89868",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-global-shrub",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "b1cfa433ec03eea65ecbc1e647634c55185cb7d244c2ba5125a174fd4c874eea",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-global-hedge",
+      "width": 32,
+      "height": 16
+    },
+    {
+      "pixelSha256": "2f25b1a2a4f74842f095f2dcbabaa6c56e60a39b01b371b805d84aa472196575",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-global-lamp",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "085236d749f490f6ed7fe68c6c8d6355afdb3b2e8156f0a16d7b4acef58ae756",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-global-parklamp",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "e0ded67944292cca6d8199d3c0d0ff95279b5bdf95fa3ab5fe792cb8b7812825",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-global-fountain",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "b2fdd87258c1158d3e4281a597eb2038968e7f8118d73dc702a3bc5fef0a0fda",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-global-bench",
+      "width": 32,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a6c8385d7bd9ff3695c4a937d38b9ebd799db8405298d2191d9e054235546cea",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-global-small-a",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "61a1a6fafac4a8b4e619d08969d8c4761caa9fc72f0e5c0c34016d22fdd959d6",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-global-small-b",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "95b20d1a03e4069a85e123182b82b5b99d6cabc9ac56f4154a461c676af3bf17",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-global-kiosk",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "9060673e5247458ebf220eb4f84385b74de20b2b2f565c07a29739781c5602e9",
+      "kind": "front_prop",
+      "label": "modern_city/mc-reg-global-terrace",
+      "width": 32,
+      "height": 32
+    }
+  ]
+}
