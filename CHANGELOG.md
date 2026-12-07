@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.547.0 — 2026-12-07
+
+### 주요 변경
+
+- **terrain** — build & bake Expansion Packs A-D via object-gen-v2 terrain (#5786) (`4a49b8a`)
+
+### 기능
+
+- **terrain** — build & bake Expansion Packs A-D via object-gen-v2 terrain (#5786) (`4a49b8a`)
+
 ## 0.546.0 — 2026-12-07
 
 ### 주요 변경
