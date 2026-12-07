@@ -29,8 +29,10 @@ from .terrain_packs import (
     canon_mask,
     verify_terrain_pack_dir,
 )
+from .terrain_pack_biomes import BIOME_PACK_SPECS, PACK_E_BIOMES
 from .terrain_pack_cliffs import CLIFF_PACK_SPECS, CLIFF_TILE_NAMES, PACK_C_CLIFFS
 from .terrain_pack_fences import FENCE_PACK_SPECS, PACK_B_FENCES
+from .terrain_pack_props import PACK_F_PROPS, PROP_PACK_SPECS
 from .terrain_pack_tracks import PACK_D_TRACKS, TRACK_PACK_SPECS
 from .terrain_pack_water import PACK_A_WATER, WATER_PACK_SPECS
 
@@ -615,13 +617,396 @@ def bake_terrain_packs_a_d(*, dry: bool = False) -> dict[str, Any]:
     }
 
 
+def bake_terrain_packs_e_f(*, dry: bool = False) -> dict[str, Any]:
+    biome_files = [f"m_{m:03d}.png" for m in CANON_MASKS] + [f"v_{i}.png" for i in range(5)] + ["outer.png"]
+    biome_loaded = _load_and_verify_pack(PACK_E_BIOMES, BIOME_PACK_SPECS, biome_files)
+
+    # Load & verify all 40 Pack F multi-tile prop PNGs
+    props_root = REPO_ROOT / PACK_F_PROPS.default_out_rel
+    prop_loaded: dict[str, Image.Image] = {}
+    prop_errors: list[str] = []
+    for spec in PROP_PACK_SPECS:
+        slug = spec["slug"]
+        rdir = props_root / slug
+        if not rdir.is_dir():
+            raise RuntimeError(f"Missing prop folder: {rdir} (run `terrain build --pack pack-f-props` first)")
+        ok, _metrics, errs = verify_terrain_pack_dir(rdir, kind="prop")
+        if not ok:
+            prop_errors.append(f"pack-f-props/{slug}: {errs[:5]}")
+        p = rdir / f"{slug}.png"
+        im = Image.open(p).convert("RGBA")
+        exp_sz = (spec["w"] * T, spec["h"] * T)
+        if im.size != exp_sz:
+            prop_errors.append(f"{p}: expected {exp_sz}, got {im.size}")
+        prop_loaded[slug] = im
+    if prop_errors:
+        raise RuntimeError("Pack F verification failed:\n" + "\n".join(prop_errors[:25]))
+
+    png_path = REPO_ROOT / "public/assets/modern-city/modern-city-chipset.png"
+    ts_path = REPO_ROOT / "src/assets/modernCityTileset.json"
+    sh_path = REPO_ROOT / "src/assets/modernCitySheet.json"
+    pins_dir = REPO_ROOT / "tiledata/modern-city/bgen-pins"
+    pins_dir.mkdir(parents=True, exist_ok=True)
+    pins_path = pins_dir / "pins-terrain-packs-e-f.json"
+
+    sheet0 = Image.open(png_path).convert("RGBA")
+    ts = json.loads(ts_path.read_text(encoding="utf-8"))
+    cols = int(ts["tilesPerRow"])
+    count0 = int(ts["count"])
+    before_arr = np.asarray(sheet0)
+
+    owned_at_prefixes = ("mc-at-biome-",)
+    owned_tg_prefixes = ("mc:at-biome-", "mc:prop-cond-")
+    owned_kit_prefixes = ("mc-prop-cond-",)
+
+    prev_own = json.loads(pins_path.read_text(encoding="utf-8")) if pins_path.is_file() else {}
+    existing_at_ids = {str(a.get("id", "")) for a in ts.get("autotileGroups", [])}
+    has_existing = any(aid.startswith(owned_at_prefixes) for aid in existing_at_ids)
+
+    if prev_own.get("baseCount") is not None and int(prev_own["baseCount"]) <= count0 and (has_existing or prev_own.get("cells")):
+        base_count = int(prev_own["baseCount"])
+        own_cells = {str(k): int(v) for k, v in prev_own.get("cells", {}).items()}
+    else:
+        base_count = count0
+        own_cells = {}
+
+    pinned_tids = set(own_cells.values())
+    assert all(t >= base_count for t in pinned_tids), "terrain-packs-e-f: pinned tid < base_count"
+    own = {"version": 1, "cells": dict(own_cells), "baseCount": base_count}
+    count = max([count0, base_count] + [t + 1 for t in pinned_tids])
+
+    mine: dict[int, tuple[Image.Image, dict[str, Any], dict[str, bool], str]] = {}
+
+    def alloc_slot(
+        pkey: str,
+        cell_im: Image.Image,
+        mobj: dict[str, Any],
+        passability: dict[str, bool],
+        priority: str = "lower",
+    ) -> int:
+        nonlocal count
+        if pkey in own["cells"]:
+            slot_tid = own["cells"][pkey]
+        else:
+            slot_tid = count
+            own["cells"][pkey] = slot_tid
+            count += 1
+        mine[slot_tid] = (cell_im, mobj, passability, priority)
+        return slot_tid
+
+    new_autotiles: list[dict[str, Any]] = []
+    new_groups: list[dict[str, Any]] = []
+    new_kits: list[dict[str, Any]] = []
+
+    # ── Pack E: 12 Outdoor Biome & Indoor Floor 8-Way 47-Blob Autotiles ──
+    for spec in BIOME_PACK_SPECS:
+        slug = spec["slug"]
+        at_id = spec["id"]
+        tg_id = spec["groupId"]
+        at_name = spec["name"]
+        at_tags = list(spec["tags"])
+        kw_str = " · ".join(spec["keywords"])
+        desc = (
+            f"{at_name} ({spec['en']}) — 키워드: {kw_str}. "
+            "8방 47-블롭 + 4×4 내부 변형(interiorVariants) 차분한 명도 대비 바닥/바이옴 오토타일."
+        )
+
+        imgs = biome_loaded[slug]
+        canon_to_tid: dict[int, int] = {}
+        for m in CANON_MASKS:
+            pkey = f"mc:at-biome:{slug}:m:{m}"
+            mobj = {
+                "label": f"{at_name} (mask {m})",
+                "description": desc,
+                "role": "floor",
+                "passage": "passable",
+                "defaultLayer": "lower",
+                "tags": at_tags,
+                "source": "bundled-default",
+                "confidence": "high",
+                "repeatability": "auto",
+            }
+            canon_to_tid[m] = alloc_slot(pkey, imgs[f"m_{m:03d}.png"], mobj, PASS, "lower")
+
+        var_tids: list[int] = []
+        for idx in range(5):
+            if idx == 0:
+                var_tids.append(canon_to_tid[255])
+            else:
+                pkey = f"mc:at-biome:{slug}:v:{idx}"
+                mobj = {
+                    "label": f"{at_name} 바닥 변형 {idx}",
+                    "description": desc,
+                    "role": "floor",
+                    "passage": "passable",
+                    "defaultLayer": "lower",
+                    "tags": at_tags,
+                    "source": "bundled-default",
+                    "confidence": "high",
+                    "repeatability": "auto",
+                }
+                var_tids.append(alloc_slot(pkey, imgs[f"v_{idx}.png"], mobj, PASS, "lower"))
+
+        outer_tid = alloc_slot(
+            f"mc:at-biome:{slug}:outer",
+            imgs["outer.png"],
+            {
+                "label": f"{at_name} 주변 바탕 지표",
+                "description": f"{at_name} 바깥 바탕 지표 타일 ({spec['outerKind']})",
+                "role": "floor",
+                "passage": "passable",
+                "defaultLayer": "lower",
+                "tags": ["modern-city", "ground", "지표", f"biome-outer:{slug}"],
+                "source": "bundled-default",
+                "confidence": "high",
+                "repeatability": "tile",
+            },
+            PASS,
+            "lower",
+        )
+
+        interior_16 = [var_tids[i] for i in INTERIOR_4X4_PATTERN]
+        members = sorted(set(canon_to_tid.values()) | set(var_tids))
+        vm = {str(m): canon_to_tid[canon_mask(m)] for m in range(256)}
+
+        new_autotiles.append({
+            "id": at_id,
+            "name": at_name,
+            "neighborhood": 8,
+            "memberTileIds": members,
+            "connectTileIds": members,
+            "variantMap": vm,
+            "interiorVariants": [interior_16],
+            "layer": "lower",
+            "edgeConnects": True,
+        })
+        new_groups.append({
+            "id": tg_id,
+            "name": at_name,
+            "role": "floor",
+            "defaultLayer": "lower",
+            "layerHome": "lower",
+            "tileIds": members,
+            "description": desc,
+            "placementRules": "영역(fill_region)·오토타일 브러시로 야외 바이옴 구역이나 실내 방 바닥을 자동 테두리와 함께 칠한다.",
+            "source": "bundled-default",
+            "confidence": "high",
+        })
+        new_groups.append({
+            "id": f"mc:at-biome-outer-{slug}",
+            "name": f"{at_name} 바탕 지표",
+            "role": "floor",
+            "defaultLayer": "lower",
+            "layerHome": "lower",
+            "tileIds": [outer_tid],
+            "description": f"{at_name}({spec['en']}) 바깥쪽 지표 타일.",
+            "placementRules": "바이옴/실내 바닥 바깥쪽에 칠한다.",
+            "source": "bundled-default",
+            "confidence": "high",
+        })
+
+    # ── Pack F: 40 Multi-Tile 3/4 Condition Streetscape Prop Kits ──
+    theme_tids: dict[str, list[int]] = {}
+    theme_labels = {
+        "apocalypse": "아포칼립스·좀비랜드 거리 소품 세트",
+        "badlands": "배드랜드 황무지 거리 소품 세트",
+        "snow": "겨울 설원·제설 거리 소품 세트",
+        "wet-neon": "비 젖은 네온 야간 거리 소품 세트",
+        "medieval": "중세·고대 유적 거리 소품 세트",
+    }
+
+    for spec in PROP_PACK_SPECS:
+        slug = spec["slug"]
+        pw, ph = int(spec["w"]), int(spec["h"])
+        solid_rows = int(spec["solidRows"])
+        theme = str(spec["theme"])
+        im = prop_loaded[slug]
+        arr = np.asarray(im)
+        tags = list(dict.fromkeys(["modern-city", "prop", f"condition:{theme}"] + list(spec["tags"])))
+        rows_out: list[dict[str, Any]] = []
+
+        for r in range(ph):
+            upper_row: list[int] = []
+            is_solid_row = solid_rows > 0 and r >= (ph - solid_rows)
+            for c in range(pw):
+                cell = arr[r * T : (r + 1) * T, c * T : (c + 1) * T]
+                if not np.any(cell[:, :, 3] >= 128):
+                    upper_row.append(-1)
+                    continue
+                cell_im = Image.fromarray(cell, "RGBA")
+                pkey = f"mc:prop-cond:{slug}:{r}_{c}"
+                if is_solid_row:
+                    pflag = BLOCK
+                    prio = "lower"
+                    passage = "solid"
+                elif solid_rows == 0:
+                    pflag = PASS
+                    prio = "lower"
+                    passage = "passable"
+                else:
+                    pflag = PASS
+                    prio = "upper"
+                    passage = "star"
+                mobj = {
+                    "label": f"{spec['ko']} ({c+1},{r+1})",
+                    "description": f"{spec['ko']} ({spec['en']}) — {theme} 상태 거리 소품 킷의 ({c+1},{r+1}) 칸.",
+                    "role": "prop",
+                    "passage": passage,
+                    "defaultLayer": "upper",
+                    "tags": tags,
+                    "source": "bundled-default",
+                    "confidence": "high",
+                    "repeatability": "fixed",
+                }
+                tid = alloc_slot(pkey, cell_im, mobj, pflag, prio)
+                upper_row.append(tid)
+                theme_tids.setdefault(theme, []).append(tid)
+            rows_out.append({"tiles": [-1] * pw, "upperTiles": upper_row})
+
+        new_kits.append({
+            "id": f"mc-prop-cond-{slug}",
+            "kind": "section",
+            "name": spec["ko"],
+            "width": pw,
+            "height": ph,
+            "tileSize": T,
+            "rows": rows_out,
+            "learnedFrom": "db-authored",
+            "ai": {
+                "description": f"{spec['ko']} ({spec['en']}) — {theme} 테마 거리·광장 연출용 3/4 다중 타일 소품({pw}×{ph}).",
+                "placementRules": "2층(upper) 소품 스탬프. 하단 발밑 줄은 통행 차단(solid), 상단 돌출부는 캐릭터 머리 위로 투과(star).",
+                "tags": tags,
+                "role": "prop",
+                "repeatability": "fixed",
+                "layerHome": "upper",
+                "themes": ["현대 도시", theme],
+                "origin": "ai",
+                "confidence": "high",
+            },
+        })
+
+    for theme, tids in theme_tids.items():
+        new_groups.append({
+            "id": f"mc:prop-cond-{theme}",
+            "name": theme_labels.get(theme, f"{theme} 거리 소품"),
+            "role": "prop",
+            "defaultLayer": "upper",
+            "layerHome": "upper",
+            "tileIds": sorted(set(tids)),
+            "description": f"{theme} 노면 상태(condition)에 어울리는 3/4 거리 소품 모음.",
+            "placementRules": "보도·광장·갓길에 2층(upper) 스탬프(structureKit)로 배치한다.",
+            "source": "bundled-default",
+            "confidence": "high",
+        })
+
+    rows_n = math.ceil(count / cols)
+    final_h = max(sheet0.height, rows_n * T)
+    band_count = math.ceil(final_h / BAND_HEIGHT_PX)
+    added_unique = count - base_count
+    print(
+        f"[bake_terrain_packs_e_f] baseCount={base_count} -> newCount={count} (+{added_unique} unique tiles), "
+        f"{len(new_autotiles)} autotileGroups, {len(new_groups)} tileGroups, {len(new_kits)} structureKits, "
+        f"sheet={cols*T}x{final_h}px ({band_count}x ≤2048px GPU bands)"
+    )
+
+    if dry:
+        return {
+            "dry": True,
+            "baseCount": base_count,
+            "newCount": count,
+            "addedUniqueTiles": added_unique,
+            "autotiles": len(new_autotiles),
+            "groups": len(new_groups),
+            "kits": len(new_kits),
+            "sheetWidthPx": cols * T,
+            "sheetHeightPx": final_h,
+            "gpuBands": band_count,
+        }
+
+    out_sheet = Image.new("RGBA", (cols * T, final_h), (0, 0, 0, 0))
+    if sheet0.height > 0:
+        out_sheet.paste(sheet0, (0, 0))
+    for slot_tid, (cell_im, _mobj, _pf, _prio) in mine.items():
+        px_x, px_y = (slot_tid % cols) * T, (slot_tid // cols) * T
+        out_sheet.paste(Image.new("RGBA", (T, T), (0, 0, 0, 0)), (px_x, px_y))
+        out_sheet.paste(cell_im, (px_x, px_y))
+
+    after_arr = np.asarray(out_sheet)
+    pin_diffs = 0
+    all_own_tids = set(own["cells"].values())
+    for tid_chk in range(count0):
+        if tid_chk in all_own_tids:
+            continue
+        cx, cy = (tid_chk % cols) * T, (tid_chk // cols) * T
+        if cy + T <= before_arr.shape[0]:
+            if not np.array_equal(
+                before_arr[cy : cy + T, cx : cx + T],
+                after_arr[cy : cy + T, cx : cx + T],
+            ):
+                pin_diffs += 1
+    assert pin_diffs == 0, f"modern_city: pin_diffs={pin_diffs} != 0"
+
+    ts["passability"] = list(ts["passability"])
+    ts["priority"] = list(ts["priority"])
+    ts["terrain"] = list(ts["terrain"])
+    ts["tileMeta"] = list(ts["tileMeta"])
+    while len(ts["passability"]) < count:
+        ts["passability"].append(PASS)
+    while len(ts["priority"]) < count:
+        ts["priority"].append("lower")
+    while len(ts["terrain"]) < count:
+        ts["terrain"].append(0)
+    while len(ts["tileMeta"]) < count:
+        ts["tileMeta"].append(None)
+
+    for slot_tid, (_im, mobj, pflag, prio) in mine.items():
+        ts["passability"][slot_tid] = pflag
+        ts["priority"][slot_tid] = prio
+        ts["tileMeta"][slot_tid] = mobj
+
+    kept_at = [a for a in ts.get("autotileGroups", []) if not str(a.get("id", "")).startswith(owned_at_prefixes)]
+    ts["autotileGroups"] = kept_at + new_autotiles
+
+    kept_tg = [g for g in ts.get("tileGroups", []) if not str(g.get("id", "")).startswith(owned_tg_prefixes)]
+    ts["tileGroups"] = kept_tg + new_groups
+
+    kept_kits = [k for k in ts.get("structureKits", []) if not str(k.get("id", "")).startswith(owned_kit_prefixes)]
+    ts["structureKits"] = kept_kits + new_kits
+
+    ts["count"] = count
+
+    out_sheet.save(png_path, optimize=True)
+    ts_path.write_text(json.dumps(ts, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    sh_path.write_text(json.dumps({"count": count, "tilesPerRow": cols}, indent=2) + "\n", encoding="utf-8")
+    pins_path.write_text(json.dumps(own, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    print(
+        f"[bake_terrain_packs_e_f] SUCCESS! {png_path.name} ({cols*T}x{final_h}px, {band_count} GPU bands), "
+        f"{len(new_autotiles)} autotiles, {len(new_groups)} groups, {len(new_kits)} kits, pinDiffs=0"
+    )
+    return {
+        "baseCount": base_count,
+        "newCount": count,
+        "addedUniqueTiles": added_unique,
+        "autotiles": len(new_autotiles),
+        "groups": len(new_groups),
+        "kits": len(new_kits),
+        "sheetWidthPx": cols * T,
+        "sheetHeightPx": final_h,
+        "gpuBands": band_count,
+        "pinDiffs": pin_diffs,
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Additively bake object-gen-v2 terrain packs into modern_city")
-    ap.add_argument("--packs", choices=["a-d"], default="a-d")
+    ap.add_argument("--packs", choices=["a-d", "e-f", "all"], default="a-d")
     ap.add_argument("--dry", action="store_true")
     args = ap.parse_args(argv)
-    if args.packs == "a-d":
+    if args.packs in ("a-d", "all"):
         bake_terrain_packs_a_d(dry=args.dry)
+    if args.packs in ("e-f", "all"):
+        bake_terrain_packs_e_f(dry=args.dry)
     return 0
 
 

@@ -33,6 +33,7 @@ import {
   type ModernRoadAutotileDef,
   type ModernRoadAutotileSlug,
 } from "./modernCityRoadAutotiles";
+import { conditionPropsForRoadSlug } from "./modernCityTerrainPacks";
 import { autoTrafficRoutes, DEFAULT_MODERN_CAR_MIX, type RoadBand, type StopAnchor } from "./transitAuto";
 import { BIG_STREET_TREES, Board, cellHash, MC_BUILDING_TYPES, mcBuildingType, mulberry, pick, shuffle, type MCAutotile, type MCBuilding, type MCCell, type MCKit, type MCPalette, type Use } from "./modernCityBoard";
 
@@ -717,6 +718,10 @@ export function composeModernCityStreet(spec: MCStreetSpec, pal: MCPalette): MCS
   }
   // 한국 거리 단서: 보도 점자 블록 줄(가로 도로 남·북 보도 안쪽 줄)·가로수 보호판·버스 쉘터·자전거 거치대·세로 입간판.
   if (district.korean || regionDef?.id === "kr") koreanStreetCues(b, r, hz, vt, busStops);
+  // 상태(condition)에 어울리는 Pack F 거리 소품(폐차·검문소·눈더미·네온간판·수레·우물 등)을 보도·공원·차도 갓길에 자동 배치한다.
+  if (conditionDef) {
+    applyConditionStreetProps(b, conditionDef, hz, vt, parkBlock, r);
+  }
   // 시작 칸: 마지막 가로 도로 남쪽 보도(또는 그 아래 띠) 가운데에서 가장 가까운 걸을 칸
   const sy = Math.min(H - 1, (hz.length ? hz[hz.length - 1]! + 10 : H - 2));
   let start = { x: Math.floor(W / 2), y: sy };
@@ -831,6 +836,101 @@ function applyRoadCondition(
       const i = b.k(x, y);
       b.lower[i] = tileAt(x, y);
     }
+  }
+}
+
+/**
+ * 거리 상태(condition)에 맞는 Pack F 3/4 소품(폐차·바리케이드·격리텐트·눈더미·네온간판·수레·우물 등)을
+ * 출입구·교차로·통행로를 막지 않도록(b.keep·b.prop 충돌 검사 준수) 공원·보도·갓길에 자동 배치한다.
+ */
+function applyConditionStreetProps(
+  b: Board,
+  cond: ModernRoadAutotileDef,
+  hz: readonly number[],
+  vt: readonly number[],
+  parkBlock: { readonly x0: number; readonly y0: number; readonly x1: number; readonly y1: number } | null,
+  r: () => number,
+) {
+  const pool = conditionPropsForRoadSlug(cond.slug).filter((p) => Boolean(b.pal.kit(p.kitId)));
+  if (!pool.length) return;
+
+  const isIntersection = (x: number, y: number, w: number, h: number): boolean => {
+    for (const yy of hz) {
+      for (const xx of vt) {
+        if (x + w > xx - 1 && x < xx + 13 && y + h > yy - 1 && y < yy + 13) return true;
+      }
+    }
+    return false;
+  };
+
+  let placed = 0;
+
+  // 1) 차도 갓길 대형 소품(폐차·검문소·방호벽·수레) — 차량 통행이 꺼진 상태이거나 damaged 방호벽일 때만
+  const roadProps = pool.filter((p) => p.placement === "road");
+  if (roadProps.length && (cond.defaultNoTraffic || cond.slug === "damaged")) {
+    const targetRoad = cond.slug === "damaged" ? 2 : Math.max(3, hz.length * 2 + vt.length);
+    for (let tries = 0, got = 0; tries < 60 && got < targetRoad; tries++) {
+      const def = pick(r, roadProps);
+      const useHz = hz.length > 0 && (vt.length === 0 || r() < 0.65);
+      let x = 0;
+      let y = 0;
+      if (useHz) {
+        const yy = pick(r, hz);
+        x = 2 + Math.floor(r() * Math.max(1, b.W - def.w - 4));
+        y = r() < 0.5 ? yy + 3 : yy + 9 - def.h;
+      } else {
+        const xx = pick(r, vt);
+        x = r() < 0.5 ? xx + 3 : xx + 9 - def.w;
+        y = 2 + Math.floor(r() * Math.max(1, b.H - def.h - 4));
+      }
+      if (isIntersection(x, y, def.w, def.h)) continue;
+      if (b.prop(def.kitId, x, y, ["road"], 1)) {
+        got++;
+        placed++;
+      }
+    }
+  }
+
+  // 2) 공원·여백 중대형 소품(격리텐트·컨테이너·물탱크·눈소나무·우물·노점 등)
+  const parkProps = pool.filter((p) => p.placement === "park");
+  if (parkProps.length) {
+    const targetPark = parkBlock ? 5 : 3;
+    for (let tries = 0, got = 0; tries < 80 && got < targetPark; tries++) {
+      const def = pick(r, parkProps);
+      let x: number;
+      let y: number;
+      if (parkBlock && r() < 0.75) {
+        x = parkBlock.x0 + Math.floor(r() * Math.max(1, parkBlock.x1 - parkBlock.x0 + 1 - def.w));
+        y = parkBlock.y0 + Math.floor(r() * Math.max(1, parkBlock.y1 - parkBlock.y0 + 1 - def.h));
+      } else {
+        x = 2 + Math.floor(r() * Math.max(1, b.W - def.w - 4));
+        y = 2 + Math.floor(r() * Math.max(1, b.H - def.h - 4));
+      }
+      if (b.prop(def.kitId, x, y, ["park", "ground"], 1)) {
+        got++;
+        placed++;
+      }
+    }
+  }
+
+  // 3) 보도·연석 소품(드럼통화로·잔해·감염표지·눈더미·눈사람·네온간판·자판기·횃불화로 등)
+  const sidewalkProps = pool.filter((p) => p.placement === "sidewalk");
+  if (sidewalkProps.length) {
+    const targetSw = Math.max(6, Math.min(14, Math.floor((b.W * b.H) / 260)));
+    for (let tries = 0, got = 0; tries < 140 && got < targetSw; tries++) {
+      const def = pick(r, sidewalkProps);
+      const x = 1 + Math.floor(r() * Math.max(1, b.W - def.w - 2));
+      const y = 1 + Math.floor(r() * Math.max(1, b.H - def.h - 2));
+      if (isIntersection(x, y, def.w, def.h)) continue;
+      if (b.prop(def.kitId, x, y, ["walk", "park"], 1)) {
+        got++;
+        placed++;
+      }
+    }
+  }
+
+  if (placed > 0) {
+    b.notes.push(`상태(${cond.slug}) 거리 소품 ${placed}개 배치`);
   }
 }
 

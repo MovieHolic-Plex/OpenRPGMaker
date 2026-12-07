@@ -1,15 +1,21 @@
 import { describe, expect, it } from "vitest";
 import modernCityTileset from "../src/assets/modernCityTileset.json";
 import {
+  MODERN_BIOME_AUTOTILES,
   MODERN_CLIFF_SETS,
+  MODERN_CONDITION_PROPS,
   MODERN_FENCE_AUTOTILES,
   MODERN_TRACK_AUTOTILES,
   MODERN_WATER_AUTOTILES,
+  conditionPropsForRoadSlug,
+  resolveModernBiomeAutotile,
   resolveModernCliffSet,
+  resolveModernConditionProp,
   resolveModernFenceAutotile,
   resolveModernTrackAutotile,
   resolveModernWaterAutotile,
 } from "../src/project/modernCityTerrainPacks";
+import { composeModernCityStreet, modernCityPaletteFromTileset } from "../src/project/modernCityStreetComposer";
 import { tilesetSurface } from "../src/project/tilesetSurface";
 import type { TilesetDef } from "../src/project/types";
 
@@ -146,5 +152,64 @@ describe("modern_city object-gen-v2 terrain expansion packs A-D", () => {
     expect(resolveModernTrackAutotile("폐선로")?.slug).toBe("rail-rusted");
     expect(resolveModernTrackAutotile("녹슨 폐선로")?.slug).toBe("rail-rusted");
     expect(resolveModernTrackAutotile("그레이팅")?.slug).toBe("drain-grate");
+    expect(resolveModernBiomeAutotile("다다미")?.slug).toBe("tatami-mat");
+    expect(resolveModernBiomeAutotile("레드카펫")?.slug).toBe("red-carpet");
+    expect(resolveModernConditionProp("폐차")?.slug).toBe("wreck-sedan-ew");
+    expect(resolveModernConditionProp("눈사람")?.slug).toBe("snowman");
+  });
+
+  it("bakes all 12 Pack E biome & indoor 8-way 47-blob autotiles", () => {
+    expect(MODERN_BIOME_AUTOTILES).toHaveLength(12);
+    for (const def of MODERN_BIOME_AUTOTILES) {
+      const at = autotilesById.get(def.autotileId);
+      expect(at, `missing biome autotile ${def.autotileId}`).toBeDefined();
+      expect(at!.neighborhood).toBe(8);
+      expect(at!.layer).toBe("lower");
+      expect(Object.keys(at!.variantMap)).toHaveLength(256);
+      expect(at!.interiorVariants?.[0]).toHaveLength(16);
+
+      const tg = groupsById.get(def.tileGroupId);
+      const outerTg = groupsById.get(def.outerGroupId);
+      expect(tg, `missing biome group ${def.tileGroupId}`).toBeDefined();
+      expect(outerTg, `missing biome outer ${def.outerGroupId}`).toBeDefined();
+      expect(ts.passability[at!.variantMap["255"]]).toEqual({ up: true, down: true, left: true, right: true });
+    }
+  });
+
+  it("bakes all 40 Pack F multi-tile 3/4 condition prop kits with solid footprint & overhang priority", () => {
+    expect(MODERN_CONDITION_PROPS).toHaveLength(40);
+    for (const def of MODERN_CONDITION_PROPS) {
+      const kit = kitsById.get(def.kitId);
+      expect(kit, `missing condition prop kit ${def.kitId}`).toBeDefined();
+      expect(kit!.width).toBe(def.w);
+      expect(kit!.height).toBe(def.h);
+      expect(kit!.rows).toHaveLength(def.h);
+      for (let r = 0; r < def.h; r++) {
+        const isSolid = def.solidRows > 0 && r >= def.h - def.solidRows;
+        for (const tid of kit!.rows[r]!.upperTiles ?? []) {
+          if (tid < 0) continue;
+          if (isSolid) {
+            expect(ts.passability[tid]).toEqual({ up: false, down: false, left: false, right: false });
+            expect(ts.priority[tid]).toBe("lower");
+          } else {
+            expect(ts.passability[tid]).toEqual({ up: true, down: true, left: true, right: true });
+            expect(ts.priority[tid]).toBe(def.solidRows === 0 ? "lower" : "upper");
+          }
+        }
+      }
+    }
+    for (const theme of ["apocalypse", "badlands", "snow", "wet-neon", "medieval"]) {
+      expect(groupsById.get(`mc:prop-cond-${theme}`), `missing theme group ${theme}`).toBeDefined();
+    }
+  });
+
+  it("places Pack F condition streetscape props automatically in composeModernCityStreet({ condition })", () => {
+    const pal = modernCityPaletteFromTileset(ts);
+    for (const cond of ["zombieland", "badlands", "snow", "wet-neon"] as const) {
+      const out = composeModernCityStreet({ width: 60, height: 48, seed: 7, condition: cond }, pal);
+      const validIds = new Set(conditionPropsForRoadSlug(cond).map((p) => p.kitId));
+      const condPlacements = out.placements.filter((p) => validIds.has(p.kitId as `mc-prop-cond-${string}`));
+      expect(condPlacements.length, `expected Pack F props placed for condition=${cond}`).toBeGreaterThanOrEqual(4);
+    }
   });
 });

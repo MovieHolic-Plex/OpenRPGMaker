@@ -280,6 +280,147 @@ function resolveByAlias<T extends { readonly slug: string; readonly aliases: rea
   return best?.item ?? null;
 }
 
+export const MODERN_BIOME_AUTOTILE_SLUGS = [
+  "autumn-leaves",
+  "forest-moss",
+  "farmland-soil",
+  "beach-sand",
+  "volcanic-crater",
+  "snow-turf",
+  "wood-parquet",
+  "tatami-mat",
+  "marble-floor",
+  "checker-tile",
+  "red-carpet",
+  "factory-concrete",
+] as const;
+
+export type ModernBiomeAutotileSlug = (typeof MODERN_BIOME_AUTOTILE_SLUGS)[number];
+
+export interface ModernBiomeAutotileDef {
+  readonly slug: ModernBiomeAutotileSlug;
+  readonly autotileId: `mc-at-biome-${ModernBiomeAutotileSlug}`;
+  readonly tileGroupId: `mc:at-biome-${ModernBiomeAutotileSlug}`;
+  readonly outerGroupId: `mc:at-biome-outer-${ModernBiomeAutotileSlug}`;
+  readonly category: "outdoor" | "indoor";
+  readonly ko: string;
+  readonly en: string;
+  readonly aliases: readonly string[];
+}
+
+export const MODERN_BIOME_AUTOTILES: readonly ModernBiomeAutotileDef[] = [
+  { slug: "autumn-leaves", autotileId: "mc-at-biome-autumn-leaves", tileGroupId: "mc:at-biome-autumn-leaves", outerGroupId: "mc:at-biome-outer-autumn-leaves", category: "outdoor", ko: "단풍 낙엽 숲 바닥", en: "Autumn Fallen Leaves Floor", aliases: ["autumn-leaves", "autumn", "fall-leaves", "단풍", "낙엽", "가을숲", "가을바닥"] },
+  { slug: "forest-moss", autotileId: "mc-at-biome-forest-moss", tileGroupId: "mc:at-biome-forest-moss", outerGroupId: "mc:at-biome-outer-forest-moss", category: "outdoor", ko: "깊은 숲 이끼 바닥", en: "Deep Forest Moss Carpet", aliases: ["forest-moss", "moss", "woodland", "이끼", "숲이끼", "깊은숲", "이끼바닥"] },
+  { slug: "farmland-soil", autotileId: "mc-at-biome-farmland-soil", tileGroupId: "mc:at-biome-farmland-soil", outerGroupId: "mc:at-biome-outer-farmland-soil", category: "outdoor", ko: "경작지 밭고랑 흙", en: "Plowed Farmland Soil Furrows", aliases: ["farmland-soil", "farmland", "plowed-soil", "crop-field", "밭", "밭고랑", "경작지", "농장흙"] },
+  { slug: "beach-sand", autotileId: "mc-at-biome-beach-sand", tileGroupId: "mc:at-biome-beach-sand", outerGroupId: "mc:at-biome-outer-beach-sand", category: "outdoor", ko: "해변 백사장 모래", en: "Warm Coastal Beach Sand", aliases: ["beach-sand", "coastal-sand", "백사장", "해변모래", "모래사장", "해안모래"] },
+  { slug: "volcanic-crater", autotileId: "mc-at-biome-volcanic-crater", tileGroupId: "mc:at-biome-volcanic-crater", outerGroupId: "mc:at-biome-outer-volcanic-crater", category: "outdoor", ko: "화산 분화구 현무암 바닥", en: "Volcanic Basalt Crater Floor", aliases: ["volcanic-crater", "basalt-floor", "분화구", "화산바닥", "현무암바닥", "화산지대"] },
+  { slug: "snow-turf", autotileId: "mc-at-biome-snow-turf", tileGroupId: "mc:at-biome-snow-turf", outerGroupId: "mc:at-biome-outer-snow-turf", category: "outdoor", ko: "겨울 설원 눈밭", en: "Winter Snowdrift Turf", aliases: ["snow-turf", "snowfield", "winter-ground", "설원", "눈밭", "눈바닥", "겨울들판"] },
+  { slug: "wood-parquet", autotileId: "mc-at-biome-wood-parquet", tileGroupId: "mc:at-biome-wood-parquet", outerGroupId: "mc:at-biome-outer-wood-parquet", category: "indoor", ko: "실내 원목 마루 바닥", en: "Indoor Oak Wood Parquet", aliases: ["wood-parquet", "hardwood", "wood-floor", "원목마루", "나무마루", "나무바닥", "마루바닥"] },
+  { slug: "tatami-mat", autotileId: "mc-at-biome-tatami-mat", tileGroupId: "mc:at-biome-tatami-mat", outerGroupId: "mc:at-biome-outer-tatami-mat", category: "indoor", ko: "실내 다다미 방 바닥", en: "Japanese Tatami Mat Floor", aliases: ["tatami-mat", "tatami", "다다미", "다다미방", "화실바닥", "도장바닥"] },
+  { slug: "marble-floor", autotileId: "mc-at-biome-marble-floor", tileGroupId: "mc:at-biome-marble-floor", outerGroupId: "mc:at-biome-outer-marble-floor", category: "indoor", ko: "실내 대리석 로비 바닥", en: "Polished Marble Lobby Floor", aliases: ["marble-floor", "marble", "lobby-floor", "대리석", "대리석바닥", "로비바닥", "호텔로비"] },
+  { slug: "checker-tile", autotileId: "mc-at-biome-checker-tile", tileGroupId: "mc:at-biome-checker-tile", outerGroupId: "mc:at-biome-outer-checker-tile", category: "indoor", ko: "실내 클래식 체크 타일 바닥", en: "Classic Muted Checker Tile Floor", aliases: ["checker-tile", "checkerboard", "diner-floor", "체크타일", "체크바닥", "카페바닥", "식당바닥"] },
+  { slug: "red-carpet", autotileId: "mc-at-biome-red-carpet", tileGroupId: "mc:at-biome-red-carpet", outerGroupId: "mc:at-biome-outer-red-carpet", category: "indoor", ko: "실내 호텔·궁전 레드카펫", en: "Plush Crimson Carpet Floor", aliases: ["red-carpet", "crimson-carpet", "carpet", "레드카펫", "카펫", "융단", "붉은카펫"] },
+  { slug: "factory-concrete", autotileId: "mc-at-biome-factory-concrete", tileGroupId: "mc:at-biome-factory-concrete", outerGroupId: "mc:at-biome-outer-factory-concrete", category: "indoor", ko: "실내 공장·창고 콘크리트 바닥", en: "Industrial Factory Concrete Floor", aliases: ["factory-concrete", "warehouse-floor", "industrial-floor", "공장바닥", "창고바닥", "지하주차장", "에폭시바닥"] },
+];
+
+export type ModernConditionPropTheme = "apocalypse" | "badlands" | "snow" | "wet-neon" | "medieval";
+
+export interface ModernConditionPropDef {
+  readonly slug: string;
+  readonly kitId: `mc-prop-cond-${string}`;
+  readonly theme: ModernConditionPropTheme;
+  readonly w: number;
+  readonly h: number;
+  readonly solidRows: number;
+  readonly placement: "road" | "sidewalk" | "park";
+  readonly ko: string;
+  readonly en: string;
+  readonly aliases: readonly string[];
+}
+
+export const MODERN_CONDITION_PROPS: readonly ModernConditionPropDef[] = [
+  // Apocalypse / Zombieland (12)
+  { slug: "wreck-sedan-ew", kitId: "mc-prop-cond-wreck-sedan-ew", theme: "apocalypse", w: 4, h: 2, solidRows: 2, placement: "road", ko: "불탄 폐차 세단 (가로 4×2)", en: "Burned Wrecked Sedan (EW)", aliases: ["wreck-sedan-ew", "폐차", "불탄차", "wreck"] },
+  { slug: "wreck-sedan-ns", kitId: "mc-prop-cond-wreck-sedan-ns", theme: "apocalypse", w: 2, h: 3, solidRows: 2, placement: "road", ko: "방치된 폐차 세단 (세로 2×3)", en: "Abandoned Wrecked Sedan (NS)", aliases: ["wreck-sedan-ns", "세로폐차", "방치차량"] },
+  { slug: "sandbag-checkpoint", kitId: "mc-prop-cond-sandbag-checkpoint", theme: "apocalypse", w: 3, h: 2, solidRows: 1, placement: "road", ko: "군용 모래주머니 검문소 (3×2)", en: "Military Sandbag Checkpoint", aliases: ["sandbag-checkpoint", "검문소", "군용검문소", "checkpoint"] },
+  { slug: "quarantine-tent", kitId: "mc-prop-cond-quarantine-tent", theme: "apocalypse", w: 3, h: 3, solidRows: 2, placement: "park", ko: "격리·구호 야전 텐트 (3×3)", en: "Quarantine Relief Tent", aliases: ["quarantine-tent", "격리텐트", "구호텐트", "tent"] },
+  { slug: "burn-barrel", kitId: "mc-prop-cond-burn-barrel", theme: "apocalypse", w: 1, h: 2, solidRows: 1, placement: "sidewalk", ko: "타오르는 드럼통 화로 (1×2)", en: "Burning Oil Drum Barrel", aliases: ["burn-barrel", "드럼통화로", "불타는드럼통"] },
+  { slug: "rubble-pile-sm", kitId: "mc-prop-cond-rubble-pile-sm", theme: "apocalypse", w: 2, h: 1, solidRows: 1, placement: "sidewalk", ko: "무너진 콘크리트 잔해 소형 (2×1)", en: "Small Concrete Rubble Pile", aliases: ["rubble-pile-sm", "콘크리트잔해", "잔해소형"] },
+  { slug: "rubble-pile-lg", kitId: "mc-prop-cond-rubble-pile-lg", theme: "apocalypse", w: 2, h: 2, solidRows: 1, placement: "park", ko: "붕괴된 벽돌·콘크리트 더미 (2×2)", en: "Large Collapsed Rubble Mound", aliases: ["rubble-pile-lg", "잔해더미", "폐허더미"] },
+  { slug: "toppled-barrier", kitId: "mc-prop-cond-toppled-barrier", theme: "apocalypse", w: 2, h: 1, solidRows: 1, placement: "road", ko: "쓰러진 콘크리트 방호벽 (2×1)", en: "Toppled Jersey Roadblock", aliases: ["toppled-barrier", "쓰러진방호벽", "도로방호벽"] },
+  { slug: "biohazard-sign", kitId: "mc-prop-cond-biohazard-sign", theme: "apocalypse", w: 1, h: 2, solidRows: 1, placement: "sidewalk", ko: "감염 통제 경고 표지판 (1×2)", en: "Quarantine Biohazard Sign", aliases: ["biohazard-sign", "감염경고판", "통제표지판", "biohazard"] },
+  { slug: "supply-crates", kitId: "mc-prop-cond-supply-crates", theme: "apocalypse", w: 2, h: 2, solidRows: 1, placement: "park", ko: "군용 보급 상자 더미 (2×2)", en: "Military Supply Crates", aliases: ["supply-crates", "군용보급상자", "보급품"] },
+  { slug: "bent-streetlamp", kitId: "mc-prop-cond-bent-streetlamp", theme: "apocalypse", w: 1, h: 3, solidRows: 1, placement: "sidewalk", ko: "휘어진 파손 가로등 (1×3)", en: "Bent Broken Streetlamp", aliases: ["bent-streetlamp", "파손가로등", "휘어진가로등"] },
+  { slug: "rebar-debris", kitId: "mc-prop-cond-rebar-debris", theme: "apocalypse", w: 2, h: 1, solidRows: 1, placement: "sidewalk", ko: "휘어진 철근·아스팔트 파편 (2×1)", en: "Twisted Rebar & Asphalt Debris", aliases: ["rebar-debris", "철근파편", "아스팔트파편"] },
+
+  // Badlands (8)
+  { slug: "rusted-container", kitId: "mc-prop-cond-rusted-container", theme: "badlands", w: 4, h: 2, solidRows: 2, placement: "park", ko: "녹슨 화물 컨테이너 (4×2)", en: "Rusted Shipping Container", aliases: ["rusted-container", "녹슨컨테이너", "화물컨테이너"] },
+  { slug: "scrap-signpost", kitId: "mc-prop-cond-scrap-signpost", theme: "badlands", w: 1, h: 3, solidRows: 1, placement: "sidewalk", ko: "황무지 고철 이정표 (1×3)", en: "Wasteland Scrap Signpost", aliases: ["scrap-signpost", "고철이정표", "황무지이정표"] },
+  { slug: "saguaro-cactus", kitId: "mc-prop-cond-saguaro-cactus", theme: "badlands", w: 1, h: 2, solidRows: 1, placement: "park", ko: "사막 대형 선인장 (1×2)", en: "Desert Saguaro Cactus", aliases: ["saguaro-cactus", "선인장", "사막선인장", "cactus"] },
+  { slug: "desert-rocks", kitId: "mc-prop-cond-desert-rocks", theme: "badlands", w: 2, h: 1, solidRows: 1, placement: "sidewalk", ko: "황무지 적토 바위 무더기 (2×1)", en: "Badlands Red Sandstone Rocks", aliases: ["desert-rocks", "사막바위", "적토바위"] },
+  { slug: "rusty-water-tank", kitId: "mc-prop-cond-rusty-water-tank", theme: "badlands", w: 2, h: 3, solidRows: 1, placement: "park", ko: "녹슨 철제 물탱크 타워 (2×3)", en: "Rusty Sheet-Metal Water Tank", aliases: ["rusty-water-tank", "물탱크", "급수탑"] },
+  { slug: "tire-stack", kitId: "mc-prop-cond-tire-stack", theme: "badlands", w: 2, h: 2, solidRows: 1, placement: "sidewalk", ko: "폐타이어·고철 더미 (2×2)", en: "Wasteland Tire Stack", aliases: ["tire-stack", "폐타이어", "타이어더미"] },
+  { slug: "scrap-leanto", kitId: "mc-prop-cond-scrap-leanto", theme: "badlands", w: 3, h: 2, solidRows: 1, placement: "park", ko: "양철 그늘막 간이 천막 (3×2)", en: "Corrugated Scrap Lean-To", aliases: ["scrap-leanto", "양철천막", "간이그늘막"] },
+  { slug: "oil-drums", kitId: "mc-prop-cond-oil-drums", theme: "badlands", w: 2, h: 1, solidRows: 1, placement: "sidewalk", ko: "녹슨 연료 드럼통 한 쌍 (2×1)", en: "Rusted Fuel Oil Drums", aliases: ["oil-drums", "연료드럼통", "녹슨드럼통"] },
+
+  // Snow (6)
+  { slug: "snowbank-sm", kitId: "mc-prop-cond-snowbank-sm", theme: "snow", w: 2, h: 1, solidRows: 1, placement: "sidewalk", ko: "길가 제설 눈더미 소형 (2×1)", en: "Roadside Plowed Snowbank (S)", aliases: ["snowbank-sm", "눈더미", "제설눈더미"] },
+  { slug: "snowbank-lg", kitId: "mc-prop-cond-snowbank-lg", theme: "snow", w: 3, h: 1, solidRows: 1, placement: "park", ko: "보도 대형 눈더미 (3×1)", en: "Wide Sidewalk Snowbank (L)", aliases: ["snowbank-lg", "대형눈더미", "눈언덕"] },
+  { slug: "snowman", kitId: "mc-prop-cond-snowman", theme: "snow", w: 1, h: 2, solidRows: 1, placement: "sidewalk", ko: "빨간 목도리 눈사람 (1×2)", en: "Cozy Winter Snowman", aliases: ["snowman", "눈사람"] },
+  { slug: "frosted-pine", kitId: "mc-prop-cond-frosted-pine", theme: "snow", w: 2, h: 3, solidRows: 1, placement: "park", ko: "눈 쌓인 겨울 소나무 (2×3)", en: "Snow-Laden Frosted Pine", aliases: ["frosted-pine", "눈소나무", "겨울나무"] },
+  { slug: "salt-grit-bin", kitId: "mc-prop-cond-salt-grit-bin", theme: "snow", w: 2, h: 1, solidRows: 1, placement: "sidewalk", ko: "노란 제설함·모래함 (2×1)", en: "Winter Road-Salt Grit Bin", aliases: ["salt-grit-bin", "제설함", "염화칼슘함"] },
+  { slug: "icicle-lamp", kitId: "mc-prop-cond-icicle-lamp", theme: "snow", w: 1, h: 3, solidRows: 1, placement: "sidewalk", ko: "고드름 달린 겨울 가로등 (1×3)", en: "Frosted Icicle Streetlamp", aliases: ["icicle-lamp", "겨울가로등", "고드름가로등"] },
+
+  // Wet-Neon (6)
+  { slug: "neon-sign-cyan", kitId: "mc-prop-cond-neon-sign-cyan", theme: "wet-neon", w: 1, h: 3, solidRows: 1, placement: "sidewalk", ko: "시안 네온 세로 간판 (1×3)", en: "Vertical Cyan Neon Sign", aliases: ["neon-sign-cyan", "시안네온간판", "네온간판"] },
+  { slug: "neon-sign-magenta", kitId: "mc-prop-cond-neon-sign-magenta", theme: "wet-neon", w: 1, h: 3, solidRows: 1, placement: "sidewalk", ko: "레드·마젠타 네온 간판 (1×3)", en: "Vertical Crimson Neon Sign", aliases: ["neon-sign-magenta", "마젠타네온간판", "붉은네온"] },
+  { slug: "neon-sign-amber", kitId: "mc-prop-cond-neon-sign-amber", theme: "wet-neon", w: 1, h: 3, solidRows: 1, placement: "sidewalk", ko: "앰버 이자카야 네온 간판 (1×3)", en: "Vertical Amber Neon Sign", aliases: ["neon-sign-amber", "앰버네온간판", "이자카야네온"] },
+  { slug: "steam-vent", kitId: "mc-prop-cond-steam-vent", theme: "wet-neon", w: 1, h: 1, solidRows: 0, placement: "sidewalk", ko: "증기 뿜는 지하철 환풍구 (1×1)", en: "Steaming Subway Sidewalk Vent", aliases: ["steam-vent", "증기환풍구", "지하철환풍구"] },
+  { slug: "neon-vending", kitId: "mc-prop-cond-neon-vending", theme: "wet-neon", w: 2, h: 2, solidRows: 1, placement: "sidewalk", ko: "야간 발광 자판기 키오스크 (2×2)", en: "Glowing Night Vending Kiosk", aliases: ["neon-vending", "네온자판기", "야간자판기"] },
+  { slug: "neon-lantern-stand", kitId: "mc-prop-cond-neon-lantern-stand", theme: "wet-neon", w: 2, h: 2, solidRows: 1, placement: "park", ko: "야간 네온 라멘 포장마차 (2×2)", en: "Neon Ramen Lantern Stall", aliases: ["neon-lantern-stand", "라멘포장마차", "네온포장마차"] },
+
+  // Medieval / Ancient (8)
+  { slug: "merchant-cart", kitId: "mc-prop-cond-merchant-cart", theme: "medieval", w: 3, h: 2, solidRows: 1, placement: "road", ko: "중세 목재 상인 수레 (3×2)", en: "Medieval Wooden Merchant Cart", aliases: ["merchant-cart", "상인수레", "목재마차", "cart"] },
+  { slug: "stone-well", kitId: "mc-prop-cond-stone-well", theme: "medieval", w: 2, h: 2, solidRows: 1, placement: "park", ko: "이끼 낀 마을 석조 우물 (2×2)", en: "Mossy Stone Town Well", aliases: ["stone-well", "석조우물", "마을우물", "well"] },
+  { slug: "iron-brazier", kitId: "mc-prop-cond-iron-brazier", theme: "medieval", w: 1, h: 2, solidRows: 1, placement: "sidewalk", ko: "중세 철제 횃불 화로 (1×2)", en: "Wrought-Iron Fire Brazier", aliases: ["iron-brazier", "철제화로", "횃불화로", "brazier"] },
+  { slug: "barrel-crate-set", kitId: "mc-prop-cond-barrel-crate-set", theme: "medieval", w: 2, h: 2, solidRows: 1, placement: "sidewalk", ko: "오크통·나무상자 묶음 (2×2)", en: "Oak Barrels & Crates Cluster", aliases: ["barrel-crate-set", "오크통묶음", "나무상자묶음"] },
+  { slug: "market-stall", kitId: "mc-prop-cond-market-stall", theme: "medieval", w: 3, h: 2, solidRows: 1, placement: "park", ko: "중세 줄무늬 천막 노점 (3×2)", en: "Striped Canvas Market Stall", aliases: ["market-stall", "시장노점", "천막노점"] },
+  { slug: "mossy-obelisk", kitId: "mc-prop-cond-mossy-obelisk", theme: "medieval", w: 1, h: 3, solidRows: 1, placement: "park", ko: "고대 이끼 룬 오벨리스크 (1×3)", en: "Mossy Ancient Rune Obelisk", aliases: ["mossy-obelisk", "룬오벨리스크", "유적비석", "obelisk"] },
+  { slug: "ruined-pillar", kitId: "mc-prop-cond-ruined-pillar", theme: "medieval", w: 1, h: 2, solidRows: 1, placement: "sidewalk", ko: "부러진 고대 석조 기둥 (1×2)", en: "Broken Ancient Stone Pillar", aliases: ["ruined-pillar", "폐허기둥", "부러진석주"] },
+  { slug: "wood-signpost", kitId: "mc-prop-cond-wood-signpost", theme: "medieval", w: 1, h: 2, solidRows: 1, placement: "sidewalk", ko: "중세 목재 갈림길 이정표 (1×2)", en: "Carved Wooden Crossroads Sign", aliases: ["wood-signpost", "목재이정표", "갈림길이정표"] },
+];
+
+export const resolveModernBiomeAutotile = (query: string | undefined): ModernBiomeAutotileDef | null =>
+  resolveByAlias(MODERN_BIOME_AUTOTILES, query);
+
+export const resolveModernConditionProp = (query: string | undefined): ModernConditionPropDef | null =>
+  resolveByAlias(MODERN_CONDITION_PROPS, query);
+
+/** Map a road condition slug to its matching Pack F condition streetscape prop pool. */
+export function conditionPropsForRoadSlug(slug: string): readonly ModernConditionPropDef[] {
+  if (slug === "apocalypse" || slug === "zombieland") {
+    return MODERN_CONDITION_PROPS.filter((p) => p.theme === "apocalypse");
+  }
+  if (slug === "damaged") {
+    return MODERN_CONDITION_PROPS.filter((p) =>
+      p.slug === "toppled-barrier" || p.slug === "rubble-pile-sm" || p.slug === "rebar-debris",
+    );
+  }
+  if (slug === "badlands" || slug === "desert-sand") {
+    return MODERN_CONDITION_PROPS.filter((p) => p.theme === "badlands");
+  }
+  if (slug === "snow") {
+    return MODERN_CONDITION_PROPS.filter((p) => p.theme === "snow");
+  }
+  if (slug === "wet-neon" || slug === "cyber-metal") {
+    return MODERN_CONDITION_PROPS.filter((p) => p.theme === "wet-neon");
+  }
+  if (slug === "medieval-cobble" || slug === "medieval-dirt" || slug === "ancient-ruin" || slug === "east-asian") {
+    return MODERN_CONDITION_PROPS.filter((p) => p.theme === "medieval");
+  }
+  return [];
+}
+
 export const resolveModernWaterAutotile = (query: string | undefined): ModernWaterAutotileDef | null =>
   resolveByAlias(MODERN_WATER_AUTOTILES, query);
 
