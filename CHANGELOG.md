@@ -6,6 +6,18 @@
 
 <!-- releases -->
 
+## 0.540.0 — 2026-12-07
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r004 47종 (적대적 VQA 통과) (#5777) (`cdfdff8`)
+- **modern_city** — upgrade all 2,000 g2000 buildings to 2-tile tall RPG doors & ground floors (#5776) (`2678ee0`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r004 47종 (적대적 VQA 통과) (#5777) (`cdfdff8`)
+- **modern_city** — upgrade all 2,000 g2000 buildings to 2-tile tall RPG doors & ground floors (#5776) (`2678ee0`)
+
 ## 0.539.0 — 2026-12-07
 
 ### 주요 변경
