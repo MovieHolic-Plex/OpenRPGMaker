@@ -27,11 +27,17 @@ import {
   type ModernCityRegionId,
   type ModernCityStreetscape,
 } from "./modernCityRegions";
+import {
+  MODERN_ROAD_AUTOTILES,
+  resolveModernRoadCondition,
+  type ModernRoadAutotileDef,
+  type ModernRoadAutotileSlug,
+} from "./modernCityRoadAutotiles";
 import { autoTrafficRoutes, DEFAULT_MODERN_CAR_MIX, type RoadBand, type StopAnchor } from "./transitAuto";
-import { BIG_STREET_TREES, Board, MC_BUILDING_TYPES, mcBuildingType, mulberry, pick, shuffle, type MCBuilding, type MCCell, type MCKit, type MCPalette, type Use } from "./modernCityBoard";
+import { BIG_STREET_TREES, Board, cellHash, MC_BUILDING_TYPES, mcBuildingType, mulberry, pick, shuffle, type MCAutotile, type MCBuilding, type MCCell, type MCKit, type MCPalette, type Use } from "./modernCityBoard";
 
-export { MC_BUILDING_TYPES, mcBuildingType, MODERN_CITY_REGIONS, resolveModernCityRegion };
-export type { MCBuilding, MCCell, MCKit, MCPalette, ModernCityRegionDef, ModernCityRegionId };
+export { MC_BUILDING_TYPES, mcBuildingType, MODERN_CITY_REGIONS, MODERN_ROAD_AUTOTILES, resolveModernCityRegion, resolveModernRoadCondition };
+export type { MCAutotile, MCBuilding, MCCell, MCKit, MCPalette, ModernCityRegionDef, ModernCityRegionId, ModernRoadAutotileDef, ModernRoadAutotileSlug };
 
 /**
  * 업무 지구 꾸밈(선택). 없으면 예전 거리 그대로다.
@@ -54,6 +60,8 @@ export interface MCStreetSpec {
   readonly district?: MCDistrict;
   /** 전 세계 10권역 현대 건축 카탈로그 프리셋(jp·kr·cn·us·eu·sea·kp·af·latam·global 또는 도시/권역 별칭). */
   readonly region?: string;
+  /** 도로 노면 상태·장르 키워드 오버레이(damaged·apocalypse·zombieland·badlands·snow·wet-neon·medieval-cobble 등 또는 한국어 별칭). */
+  readonly condition?: string;
   readonly traffic?: boolean;
 }
 /** 지하철 출구 하나: 번호·입구 덩어리 왼쪽 위 칸·계단 칸(막힘, 문 이벤트 자리)·발판(계단 바로 아래 걸을 칸). */
@@ -74,6 +82,8 @@ export interface MCStreetResult {
   readonly district?: { readonly id: string; readonly ko: string; readonly en: string };
   /** 권역 프리셋으로 지었으면 그 권역 정보. */
   readonly region?: { readonly id: ModernCityRegionId; readonly ko: string; readonly en: string };
+  /** 노면 상태·장르 조건을 적용했으면 그 조건 정보. */
+  readonly condition?: { readonly id: ModernRoadAutotileSlug; readonly ko: string; readonly en: string };
   /** 거리 위에 배치된 건물·소품·차량의 기물 편집용 배치 기록. */
   readonly placements?: readonly StructurePlacement[];
 }
@@ -472,8 +482,13 @@ export function composeModernCityStreet(spec: MCStreetSpec, pal: MCPalette): MCS
   if (rawRegion && !regionDef) {
     throw new Error(`알 수 없는 현대 도시 권역 '${rawRegion}' — ${MODERN_CITY_REGIONS.map((d) => d.id).join(", ")} 중 하나를 쓴다`);
   }
-  // 한국 지구 종류를 받으면 한국 지구 구성기가 짓는다(길 위계·벽을 맞댄 건물 줄·필지 쓰임). region 을 명시하면 전 세계 10권역 카탈로그로 짓는다.
-  if (!regionDef && spec.district?.kind) return composeKoreanDistrict(spec, pal);
+  const rawCondition = typeof spec.condition === "string" ? spec.condition.trim() : "";
+  const conditionDef = rawCondition ? resolveModernRoadCondition(rawCondition) : undefined;
+  if (rawCondition && !conditionDef) {
+    throw new Error(`알 수 없는 도로·풍경 조건 '${rawCondition}' — ${MODERN_ROAD_AUTOTILES.map((d) => d.slug).join(", ")} 중 하나를 쓴다`);
+  }
+  // 한국 지구 종류를 받으면 한국 지구 구성기가 짓는다(길 위계·벽을 맞댄 건물 줄·필지 쓰임). region/condition 을 명시하면 거리 구성기로 짓는다.
+  if (!regionDef && !conditionDef && spec.district?.kind) return composeKoreanDistrict(spec, pal);
   const regionPool = regionDef
     ? pal.buildingKits()
         .filter((id) => id.startsWith("mc-bgen-g2000-"))
@@ -483,7 +498,15 @@ export function composeModernCityStreet(spec: MCStreetSpec, pal: MCPalette): MCS
   if (regionDef && !regionPool.length) throw new Error(`modern_city 칩셋에 권역 '${regionDef.id}' (mc-bgen-g2000-*) 건물이 없다`);
   const r = mulberry(seed * 7919 + W * 31 + H);
   const theme = regionDef ? regionalStreetscape(regionDef.id, pal) : undefined;
-  const b = new Board(W, H, pal, theme ? { sidewalkGroup: theme.sidewalkGroup, plazaGroup: theme.plazaGroup, vergeGroup: theme.vergeGroup } : undefined);
+  const conditionVergeGroup = conditionDef?.overrideVerge && pal.group(conditionDef.outerGroupId).length
+    ? conditionDef.outerGroupId
+    : theme?.vergeGroup;
+  const b = new Board(W, H, pal, (theme || conditionVergeGroup)
+    ? {
+        ...(theme ? { sidewalkGroup: theme.sidewalkGroup, plazaGroup: theme.plazaGroup } : {}),
+        ...(conditionVergeGroup ? { vergeGroup: conditionVergeGroup } : {}),
+      }
+    : undefined);
   // 계획: 가로 도로(12줄 단면) + 건물 띠. 띠 높이(8~13, 권역 카탈로그는 2타일 1층 대형 랜드마크까지 8~15)와 맨 아래 남는 줄을 씨앗으로 나눠 같은 맵 크기라도 도로망이 매번 달라지게 한다
   // (R5 적대적 QA: 씨앗만 바꾸면 가로 도로 y 가 늘 같았다). 맨 아래 남는 줄은 남향 건물 띠(10~maxStrip) 또는 길가 녹지 띠(4~7, roadsideVerge).
   // 남김 0 은 맵이 마지막 도로의 맨 보도 줄에서 끝나 빈 회색 보도가 바닥 가장자리를 이루므로(R6 VQA) 다른 나눔이 없을 때만 쓴다.
@@ -526,6 +549,9 @@ export function composeModernCityStreet(spec: MCStreetSpec, pal: MCPalette): MCS
   for (const yy of hz) for (let x = 0; x < W; x++) b.ground(theme?.streetEw ?? "mc-street-ew-section", x, yy, "road");
   for (const xx of vt) for (let yy = 0; yy < H; yy++) b.ground(theme?.streetNs ?? "mc-street-ns-section", xx, yy, "road");
   for (const yy of hz) for (const xx of vt) b.ground(theme?.intersection ?? "mc-intersection-12x12", xx, yy, "road");
+  if (conditionDef) {
+    applyRoadCondition(b, conditionDef, hz, vt, seed);
+  }
   // 띠: 가로 도로마다 북쪽(그 도로 첫 보도 줄이 접근칸 줄)
   const counts = new Map<string, number>();
   const queue = shuffle(r, MUST.map((m) => [...m]));
@@ -707,8 +733,9 @@ export function composeModernCityStreet(spec: MCStreetSpec, pal: MCPalette): MCS
     ...vt.map((xx): RoadBand => ({ axis: "ns", edge: xx + 3, width: 6, from: 0, to: H - 1, edgeToEdge: true })),
   ];
   const rotatedMix = DEFAULT_MODERN_CAR_MIX.map((_, i) => DEFAULT_MODERN_CAR_MIX[(i + Math.abs(seed)) % DEFAULT_MODERN_CAR_MIX.length]!);
+  const wantTraffic = spec.traffic ?? !(conditionDef?.defaultNoTraffic ?? false);
   const transit = {
-    routes: spec.traffic === false ? [] : autoTrafficRoutes(roadBands, { width: W, height: H }, {
+    routes: !wantTraffic ? [] : autoTrafficRoutes(roadBands, { width: W, height: H }, {
       vehicles: rotatedMix,
       busVehicle: "mc-veh-bus-a",
       drive: regionDef?.drive ?? "right",
@@ -719,17 +746,104 @@ export function composeModernCityStreet(spec: MCStreetSpec, pal: MCPalette): MCS
       busStops,
     }).routes,
   };
-  return { lower: b.lower, upper: b.upper, upper2: b.upper2, buildings, start, props: b.props, roads: { horizontal: hz, vertical: vt }, park: parkBlock ? { x: parkBlock.x0, y: parkBlock.y0, w: parkBlock.x1 - parkBlock.x0 + 1, h: parkBlock.y1 - parkBlock.y0 + 1 } : null, notes: b.notes, transit, subwayExits, placements: b.placements, ...(regionDef ? { region: { id: regionDef.id, ko: regionDef.ko, en: regionDef.en } } : {}) };
+  return {
+    lower: b.lower,
+    upper: b.upper,
+    upper2: b.upper2,
+    buildings,
+    start,
+    props: b.props,
+    roads: { horizontal: hz, vertical: vt },
+    park: parkBlock ? { x: parkBlock.x0, y: parkBlock.y0, w: parkBlock.x1 - parkBlock.x0 + 1, h: parkBlock.y1 - parkBlock.y0 + 1 } : null,
+    notes: b.notes,
+    transit,
+    subwayExits,
+    placements: b.placements,
+    ...(regionDef ? { region: { id: regionDef.id, ko: regionDef.ko, en: regionDef.en } } : {}),
+    ...(conditionDef ? { condition: { id: conditionDef.slug, ko: conditionDef.ko, en: conditionDef.en } } : {}),
+  };
+}
+
+/**
+ * 거리 차도(6칸 폭)에 16종 키워드 길 오토타일(노면파손·아포칼립스·좀비랜드·배드랜드·눈길·네온·중세·유적·화산 등)을 입힌다.
+ * keepCrosswalks 가 참이면 교차로 횡단보도/정지선 칸은 보존하고 차도 노면만 비율에 따라 교체하며,
+ * 거짓이면 교차로 차도 전체를 해당 길 오토타일의 4×4 내부 변형 타일로 갈아치운다.
+ */
+function applyRoadCondition(
+  b: Board,
+  cond: ModernRoadAutotileDef,
+  hz: readonly number[],
+  vt: readonly number[],
+  seed: number,
+) {
+  const at = b.pal.autotile?.(cond.autotileId);
+  const int16 = at?.interiorVariants?.[0];
+  const fallbackTile = at?.variantMap?.["255"] ?? b.pal.group(cond.tileGroupId)[0];
+  if (fallbackTile === undefined) return;
+
+  const isInCrosswalkBand = (x: number, y: number): boolean => {
+    for (const yy of hz) {
+      for (const xx of vt) {
+        if (x >= xx && x < xx + 12 && y >= yy && y < yy + 12) {
+          const lx = x - xx, ly = y - yy;
+          // 횡단보도(r=1,10 c=3..8 · c=1,10 r=3..8) 및 정지선(r=0,11 · c=0,11)
+          if (ly === 0 || ly === 1 || ly === 10 || ly === 11 || lx === 0 || lx === 1 || lx === 10 || lx === 11) {
+            return true;
+          }
+        }
+      }
+    }
+    return false;
+  };
+
+  const isCenterLine = (x: number, y: number): boolean => {
+    for (const yy of hz) if (y === yy + 5 || y === yy + 6) return true;
+    for (const xx of vt) if (x === xx + 5 || x === xx + 6) return true;
+    return false;
+  };
+
+  const isCarriageway = (x: number, y: number): boolean => {
+    for (const yy of hz) if (y >= yy + 3 && y <= yy + 8) return true;
+    for (const xx of vt) if (x >= xx + 3 && x <= xx + 8) return true;
+    return false;
+  };
+
+  // 차분한 기본 바탕 타일(v0 = mask 255)을 76~82% 깔고, 파손·균열·이끼·물웅덩이·눈더미 등 디테일 변형(v1..v4)을
+  // 해시 기반으로 18~24% 흩뿌려 넓은 차도에서 4×4 격자 반복감 없이 자연스럽게 연출한다.
+  const detailVariants = int16
+    ? [...new Set(int16.filter((t) => t !== fallbackTile))]
+    : [];
+  const detailChance = cond.roadReplaceRatio < 1.0 ? 0.52 : 0.22;
+
+  const tileAt = (x: number, y: number): number => {
+    if (detailVariants.length > 0 && cellHash(x, y, seed + 41) < detailChance) {
+      return detailVariants[Math.floor(cellHash(x, y, seed + 73) * detailVariants.length)]!;
+    }
+    return fallbackTile;
+  };
+
+  for (let y = 0; y < b.H; y++) {
+    for (let x = 0; x < b.W; x++) {
+      if (!isCarriageway(x, y)) continue;
+      if (cond.keepCrosswalks && isInCrosswalkBand(x, y)) continue;
+      if (cond.keepCrosswalks && cond.roadReplaceRatio < 0.8 && isCenterLine(x, y) && cellHash(x, y, seed + 19) > 0.3) continue;
+      if (cond.roadReplaceRatio < 1.0 && cellHash(x, y, seed + 7) > cond.roadReplaceRatio) continue;
+      const i = b.k(x, y);
+      b.lower[i] = tileAt(x, y);
+    }
+  }
 }
 
 /** 번들 정의(또는 그 사본)에서 사전을 만든다. */
 export function modernCityPaletteFromTileset(def: {
   readonly tileGroups?: readonly { readonly id: string; readonly tileIds: readonly number[] }[];
+  readonly autotileGroups?: readonly { readonly id: string; readonly variantMap: Readonly<Record<string, number>>; readonly interiorVariants?: readonly (readonly number[])[] }[];
   readonly structureKits?: readonly unknown[];
   readonly passability?: readonly ({ readonly up?: boolean } | undefined)[];
   readonly priority?: readonly (string | undefined)[];
 }): MCPalette {
   const groups = new Map((def.tileGroups ?? []).map((g) => [g.id, g.tileIds] as const));
+  const autotiles = new Map<string, MCAutotile>((def.autotileGroups ?? []).map((a) => [a.id, a] as const));
   const kits = new Map<string, MCKit>();
   for (const raw of def.structureKits ?? []) {
     const k = raw as { id: string; name?: string; width: number; height: number; rows: MCKit["rows"]; parts?: { kind?: string; dx?: number; dy?: number; w?: number }[]; ai?: { access?: { dx: number; dy: number }[]; tags?: string[]; roofFace?: MCKit["roof"] } };
@@ -747,5 +861,5 @@ export function modernCityPaletteFromTileset(def: {
     kits.set(k.id, { id: k.id, width: k.width, height: k.height, rows: k.rows, ...(k.ai?.access ? { access: k.ai.access } : derivedAccess ? { access: derivedAccess } : {}), ...(k.name ? { name: k.name } : {}), ...(k.ai?.tags ? { tags: k.ai.tags } : {}), ...(cells ? { cells } : {}), ...(k.ai?.roofFace ? { roof: k.ai.roofFace } : {}) });
   }
   const bld = [...kits.keys()].filter((id) => id.startsWith("mc-bgen-") || id.startsWith("mc-bld-"));
-  return { group: (id) => groups.get(id) ?? [], kit: (id) => kits.get(id), buildingKits: () => bld, kitIds: () => [...kits.keys()] };
+  return { group: (id) => groups.get(id) ?? [], kit: (id) => kits.get(id), buildingKits: () => bld, kitIds: () => [...kits.keys()], autotile: (id) => autotiles.get(id) };
 }

@@ -6,6 +6,7 @@
 // 공정 순서: build_wall → place_door/place_window → build_roof → lay_path → place_props.
 
 import { autotileGroupsForTileset } from "@/project/defaults/autotileGroups";
+import { resolveModernRoadCondition } from "@/project/modernCityRoadAutotiles";
 import { worldmapAutoTile, worldmapEraseTile, worldmapMaterialGroup } from '@/project/worldmapAutoBrush';
 import { autotileGroupLayer, shapeAllAutotileGroupsAround } from "@/project/defaults/autotileEngine";
 import { isPassable, tilePassability } from "@/project/collision";
@@ -750,7 +751,11 @@ const layPath: ToolDefinition = {
     const { map, tileset } = requireMapContext(draft, args, PATH_EXAMPLE);
     const points = coercePointArray(args.points, "points", PATH_EXAMPLE);
     if (points.length < 2) failWithExample("points는 경유점 2개 이상이어야 합니다", PATH_EXAMPLE);
-    const { group, softConfirm } = requireMaterialGroup(tileset, args.material, PATH_EXAMPLE, { preferRoles: ["terrain"] });
+    const roadCond = typeof args.material === "string" ? resolveModernRoadCondition(args.material) : undefined;
+    const directRoadGroup = roadCond ? (tileset.tileGroups ?? []).find((g) => g.id === roadCond.tileGroupId) : undefined;
+    const { group, softConfirm } = directRoadGroup && autotileGroupForVocab(tileset, directRoadGroup)
+      ? { group: directRoadGroup, softConfirm: undefined }
+      : requireMaterialGroup(tileset, args.material, PATH_EXAMPLE, { preferRoles: ["terrain"], requireAutotileGroup: true });
     const autotile = autotileGroupForVocab(tileset, group);
     const worldmapAuto = worldmapMaterialGroup(tileset, args.material)?.id === group.id;
     if (!autotile || (autotile.neighborhood ?? 4) !== 8 && !group.id.startsWith('worldmap-brush-road-')) {
