@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.545.0 — 2026-12-07
+
+### 주요 변경
+
+- **assets** — harden paged chipset texture loader for tall atlases (>16k px) (#5784) (`c79cd91`)
+
+### 기능
+
+- **assets** — harden paged chipset texture loader for tall atlases (>16k px) (#5784) (`c79cd91`)
+
 ## 0.544.1 — 2026-12-07
 
 <details>
