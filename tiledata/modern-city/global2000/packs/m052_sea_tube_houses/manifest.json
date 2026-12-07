@@ -1,0 +1,4579 @@
+{
+  "packId": "m052_sea_tube_houses",
+  "packCode": "m052",
+  "region": "sea",
+  "title": "동남아 하노이·호치민 튜브하우스 20종",
+  "count": 20,
+  "uniqueTilesInPack": 145,
+  "buildings": [
+    {
+      "id": "m052_01_hanoi_concrete_tube",
+      "packId": "m052_sea_tube_houses",
+      "packCode": "m052",
+      "region": "sea",
+      "nameKo": "하노이 협소 콘크리트 튜브하우스",
+      "nameEn": "4-Wide Tall Hanoi Concrete Tube House",
+      "category": "residential",
+      "style": "hanoi_tube_house",
+      "interior": "house",
+      "width": 4,
+      "height": 11,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m052_sea_tube_houses",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "하노이",
+        "베트남",
+        "튜브하우스",
+        "냐옹",
+        "협소주택",
+        "hanoi",
+        "vietnam",
+        "tube-house",
+        "nha-ong",
+        "narrow"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "sea_deck_conc_nw",
+          "n": "sea_deck_conc_n",
+          "ne": "sea_deck_conc_ne",
+          "w_edge": "sea_deck_conc_w",
+          "e_edge": "sea_deck_conc_e",
+          "sw": "sea_deck_conc_sw",
+          "s": "sea_deck_conc_s",
+          "se": "sea_deck_conc_se",
+          "center": [
+            "sea_deck_conc_cA",
+            "sea_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 4,
+          "left": "sea_wall_conc_gf_l",
+          "mids": [
+            "sea_wall_conc_gf_m"
+          ],
+          "right": "sea_wall_conc_gf_r"
+        },
+        {
+          "part": "m052_prop_inox_tank_1x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "sea_prop_sat_dish",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "m052_win_tiger_cage_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m052_win_tiger_cage_1x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m052_win_tiger_cage_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m052_win_tiger_cage_1x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "sea_prop_ac_unit",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "sea_awning_tarp_blue_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "sea_door_shutter_2x1",
+          "x": 1,
+          "y": 10
+        }
+      ],
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_01_hanoi_concrete_tube.png"
+    },
+    {
+      "id": "m052_02_pho_noodle_tube",
+      "packId": "m052_sea_tube_houses",
+      "packCode": "m052",
+      "region": "sea",
+      "nameKo": "베트남 쌀국수(퍼) 튜브하우스",
+      "nameEn": "Pho Noodle Ground-Floor Tube House",
+      "category": "dining",
+      "style": "hanoi_pho_shop",
+      "interior": "restaurant",
+      "width": 5,
+      "height": 9,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:dining",
+        "pack:m052_sea_tube_houses",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "쌀국수",
+        "퍼",
+        "하노이",
+        "베트남",
+        "식당",
+        "튜브하우스",
+        "pho",
+        "noodle",
+        "vietnam",
+        "street-food"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "sea_roof_tin_red_ridge_l",
+          "mids": [
+            "sea_roof_tin_red_ridge_m"
+          ],
+          "right": "sea_roof_tin_red_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "sea_roof_tin_red_eave_l",
+          "mids": [
+            "sea_roof_tin_red_eave_m"
+          ],
+          "right": "sea_roof_tin_red_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "left": "sea_wall_yellow_gf_l",
+          "mids": [
+            "sea_wall_yellow_gf_m"
+          ],
+          "right": "sea_wall_yellow_gf_r"
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "sea_win_balc",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sea_win_balc",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sea_sign_vert_1x2",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m052_sign_pho_red_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sea_awning_tarp_orange_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sea_prop_ac_unit",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "m052_door_scooter_bay_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "sea_prop_palm_planter_1x1",
+          "x": 3,
+          "y": 8
+        }
+      ],
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_02_pho_noodle_tube.png"
+    },
+    {
+      "id": "m052_03_banhmi_egg_coffee",
+      "packId": "m052_sea_tube_houses",
+      "packCode": "m052",
+      "region": "sea",
+      "nameKo": "반미·에그커피 협소 카페",
+      "nameEn": "Banh Mi & Egg-Coffee Narrow Shop",
+      "category": "dining",
+      "style": "hanoi_cafe_tube",
+      "interior": "cafe",
+      "width": 5,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:dining",
+        "pack:m052_sea_tube_houses",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "반미",
+        "에그커피",
+        "베트남카페",
+        "하노이",
+        "호치민",
+        "banh-mi",
+        "egg-coffee",
+        "cafe",
+        "vietnam"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "sea_roof_terra_ridge_l",
+          "mids": [
+            "sea_roof_terra_ridge_m"
+          ],
+          "right": "sea_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "sea_roof_terra_eave_l",
+          "mids": [
+            "sea_roof_terra_eave_m"
+          ],
+          "right": "sea_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA",
+            "sea_wall_teal_mB"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA",
+            "sea_wall_teal_mB"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA",
+            "sea_wall_teal_mB"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA",
+            "sea_wall_teal_mB"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA",
+            "sea_wall_teal_mB"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "sea_wall_teal_gf_l",
+          "mids": [
+            "sea_wall_teal_gf_m"
+          ],
+          "right": "sea_wall_teal_gf_r"
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "sea_win_balc",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sea_win_balc",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "sea_win_balc",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m052_sign_tube_vert_1x2",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "sea_sign_market_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "sea_awning_striped_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sea_door_fivefoot_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sea_prop_palm_planter_1x1",
+          "x": 3,
+          "y": 7
+        }
+      ],
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_03_banhmi_egg_coffee.png"
+    },
+    {
+      "id": "m052_04_scooter_repair_tube",
+      "packId": "m052_sea_tube_houses",
+      "packCode": "m052",
+      "region": "sea",
+      "nameKo": "오토바이 수리점 튜브하우스",
+      "nameEn": "Motor-Scooter Repair Tube House",
+      "category": "commercial",
+      "style": "sea_workshop_tube",
+      "interior": "workshop",
+      "width": 5,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 3,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m052_sea_tube_houses",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "오토바이",
+        "스쿠터",
+        "수리점",
+        "정비소",
+        "튜브하우스",
+        "scooter",
+        "motorbike",
+        "repair",
+        "workshop"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "sea_deck_metal_nw",
+          "n": "sea_deck_metal_n",
+          "ne": "sea_deck_metal_ne",
+          "w_edge": "sea_deck_metal_w",
+          "e_edge": "sea_deck_metal_e",
+          "sw": "sea_deck_metal_sw",
+          "s": "sea_deck_metal_s",
+          "se": "sea_deck_metal_se",
+          "center": [
+            "sea_deck_metal_cA",
+            "sea_deck_metal_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "sea_wall_conc_gf_l",
+          "mids": [
+            "sea_wall_conc_gf_m"
+          ],
+          "right": "sea_wall_conc_gf_r"
+        },
+        {
+          "part": "m052_prop_inox_tank_1x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "sea_prop_ac_unit",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "m052_win_tiger_cage_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m052_win_tiger_cage_1x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m052_sign_tube_vert_1x2",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "sea_awning_tarp_blue_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m052_door_scooter_bay_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sea_door_wood_1x1",
+          "x": 3,
+          "y": 6
+        }
+      ],
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_04_scooter_repair_tube.png"
+    },
+    {
+      "id": "m052_05_saigon_breeze_modernist",
+      "packId": "m052_sea_tube_houses",
+      "packCode": "m052",
+      "region": "sea",
+      "nameKo": "사이공 브리즈블록 모더니스트 주택",
+      "nameEn": "Breeze-Block Modernist Saigon Tube House",
+      "category": "residential",
+      "style": "saigon_modernist",
+      "interior": "modern_house",
+      "width": 6,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m052_sea_tube_houses",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "사이공",
+        "호치민",
+        "브리즈블록",
+        "모더니즘",
+        "튜브하우스",
+        "saigon",
+        "hcmc",
+        "breeze-block",
+        "modernist"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "sea_deck_conc_nw",
+          "n": "sea_deck_conc_n",
+          "ne": "sea_deck_conc_ne",
+          "w_edge": "sea_deck_conc_w",
+          "e_edge": "sea_deck_conc_e",
+          "sw": "sea_deck_conc_sw",
+          "s": "sea_deck_conc_s",
+          "se": "sea_deck_conc_se",
+          "center": [
+            "sea_deck_conc_cA",
+            "sea_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 6,
+          "left": "sea_wall_conc_gf_l",
+          "mids": [
+            "sea_wall_conc_gf_m"
+          ],
+          "right": "sea_wall_conc_gf_r"
+        },
+        {
+          "part": "sea_prop_solar_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m052_prop_inox_tank_1x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "sea_prop_palm_planter_1x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m052_win_glass_balc_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "m052_win_glass_balc_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "sea_door_glass_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "sea_win_shop_2x1",
+          "x": 3,
+          "y": 9
+        }
+      ],
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_05_saigon_breeze_modernist.png"
+    },
+    {
+      "id": "m052_06_pastel_yellow_4f",
+      "packId": "m052_sea_tube_houses",
+      "packCode": "m052",
+      "region": "sea",
+      "nameKo": "파스텔 옐로 4층 협소 주택",
+      "nameEn": "Pastel Yellow 4F Narrow Residence",
+      "category": "residential",
+      "style": "hanoi_colonial_tube",
+      "interior": "house",
+      "width": 4,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m052_sea_tube_houses",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "파스텔옐로",
+        "하노이구시가지",
+        "4층주택",
+        "협소주택",
+        "튜브하우스",
+        "pastel-yellow",
+        "hanoi",
+        "residence",
+        "narrow"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "left": "sea_roof_terra_ridge_l",
+          "mids": [
+            "sea_roof_terra_ridge_m"
+          ],
+          "right": "sea_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "left": "sea_roof_terra_eave_l",
+          "mids": [
+            "sea_roof_terra_eave_m"
+          ],
+          "right": "sea_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
+          "left": "sea_wall_yellow_gf_l",
+          "mids": [
+            "sea_wall_yellow_gf_m"
+          ],
+          "right": "sea_wall_yellow_gf_r"
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "sea_win_balc",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sea_win_balc",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "sea_awning_striped_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "sea_door_teak_2x1",
+          "x": 1,
+          "y": 9
+        }
+      ],
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_06_pastel_yellow_4f.png"
+    },
+    {
+      "id": "m052_07_rooftop_garden_tube",
+      "packId": "m052_sea_tube_houses",
+      "packCode": "m052",
+      "region": "sea",
+      "nameKo": "옥상 정원 테라스 튜브하우스",
+      "nameEn": "Rooftop-Garden Terrace Tube House",
+      "category": "residential",
+      "style": "tropical_green_tube",
+      "interior": "modern_house",
+      "width": 6,
+      "height": 9,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m052_sea_tube_houses",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "옥상정원",
+        "테라스",
+        "에코하우스",
+        "호치민",
+        "방콕",
+        "rooftop-garden",
+        "terrace",
+        "eco-house"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "h": 2,
+          "nw": "sea_deck_garden_nw",
+          "n": "sea_deck_garden_n",
+          "ne": "sea_deck_garden_ne",
+          "w_edge": "sea_deck_garden_w",
+          "e_edge": "sea_deck_garden_e",
+          "sw": "sea_deck_garden_sw",
+          "s": "sea_deck_garden_s",
+          "se": "sea_deck_garden_se",
+          "center": [
+            "sea_deck_garden_cA",
+            "sea_deck_garden_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA",
+            "sea_wall_teak_mB"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
+          "left": "sea_wall_teak_gf_l",
+          "mids": [
+            "sea_wall_teak_gf_m"
+          ],
+          "right": "sea_wall_teak_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "sea_deck_garden_nw",
+          "n": "sea_deck_garden_n",
+          "ne": "sea_deck_garden_ne",
+          "w_edge": "sea_deck_garden_w",
+          "e_edge": "sea_deck_garden_e",
+          "sw": "sea_deck_garden_sw",
+          "s": "sea_deck_garden_s",
+          "se": "sea_deck_garden_se",
+          "center": [
+            "sea_deck_garden_cA",
+            "sea_deck_garden_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "part": "sea_prop_palm_planter_1x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "sea_prop_palm_planter_1x1",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "sea_prop_palm_planter_1x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "sea_prop_ac_unit",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "m052_win_glass_balc_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sea_win_balc",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "sea_door_teak_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "sea_win_shop_2x1",
+          "x": 3,
+          "y": 8
+        }
+      ],
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_07_rooftop_garden_tube.png"
+    },
+    {
+      "id": "m052_08_corner_alley_mart",
+      "packId": "m052_sea_tube_houses",
+      "packCode": "m052",
+      "region": "sea",
+      "nameKo": "골목 코너 편의점 튜브하우스",
+      "nameEn": "Corner Alley Convenience Tube House",
+      "category": "commercial",
+      "style": "sea_corner_mart",
+      "interior": "convenience_store",
+      "width": 6,
+      "height": 8,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 3,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m052_sea_tube_houses",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "골목상점",
+        "편의점",
+        "잡화점",
+        "방콕",
+        "호치민",
+        "convenience",
+        "alley-mart",
+        "corner-shop",
+        "tap-hoa"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "sea_deck_conc_nw",
+          "n": "sea_deck_conc_n",
+          "ne": "sea_deck_conc_ne",
+          "w_edge": "sea_deck_conc_w",
+          "e_edge": "sea_deck_conc_e",
+          "sw": "sea_deck_conc_sw",
+          "s": "sea_deck_conc_s",
+          "se": "sea_deck_conc_se",
+          "center": [
+            "sea_deck_conc_cA",
+            "sea_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA",
+            "sea_wall_teal_mB"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA",
+            "sea_wall_teal_mB"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA",
+            "sea_wall_teal_mB"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA",
+            "sea_wall_teal_mB"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "sea_prop_water_tank",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "sea_prop_ac_unit",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "sea_prop_sat_dish",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "m052_win_tiger_cage_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m052_win_tiger_cage_1x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m052_sign_tube_vert_1x2",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "sea_sign_vert_1x2",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "sea_awning_tarp_blue_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sea_awning_tarp_orange_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "sea_door_glass_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sea_door_shutter_2x1",
+          "x": 3,
+          "y": 7
+        }
+      ],
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_08_corner_alley_mart.png"
+    },
+    {
+      "id": "m052_09_aodai_tailor_boutique",
+      "packId": "m052_sea_tube_houses",
+      "packCode": "m052",
+      "region": "sea",
+      "nameKo": "아오자이 양장점·부티크 튜브하우스",
+      "nameEn": "Tailor & Ao-Dai Boutique Tube House",
+      "category": "commercial",
+      "style": "vietnam_boutique_tube",
+      "interior": "boutique",
+      "width": 5,
+      "height": 9,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m052_sea_tube_houses",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "아오자이",
+        "양장점",
+        "부티크",
+        "의상실",
+        "베트남",
+        "ao-dai",
+        "tailor",
+        "boutique",
+        "silk"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "sea_roof_terra_ridge_l",
+          "mids": [
+            "sea_roof_terra_ridge_m"
+          ],
+          "right": "sea_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "sea_roof_terra_eave_l",
+          "mids": [
+            "sea_roof_terra_eave_m"
+          ],
+          "right": "sea_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA",
+            "sea_wall_pink_mB"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA",
+            "sea_wall_pink_mB"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA",
+            "sea_wall_pink_mB"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA",
+            "sea_wall_pink_mB"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA",
+            "sea_wall_pink_mB"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA",
+            "sea_wall_pink_mB"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "left": "sea_wall_pink_gf_l",
+          "mids": [
+            "sea_wall_pink_gf_m"
+          ],
+          "right": "sea_wall_pink_gf_r"
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "sea_win_balc",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sea_win_balc",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "sea_sign_vert_1x2",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "sea_sign_market_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sea_awning_striped_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sea_door_fivefoot_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "sea_prop_palm_planter_1x1",
+          "x": 3,
+          "y": 8
+        }
+      ],
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_09_aodai_tailor_boutique.png"
+    },
+    {
+      "id": "m052_10_print_photocopy_shop",
+      "packId": "m052_sea_tube_houses",
+      "packCode": "m052",
+      "region": "sea",
+      "nameKo": "인쇄·복사 골목 상가 튜브하우스",
+      "nameEn": "Printing & Photocopy Street Shop",
+      "category": "commercial",
+      "style": "sea_print_shop",
+      "interior": "shop",
+      "width": 5,
+      "height": 8,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 3,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m052_sea_tube_houses",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "인쇄소",
+        "복사점",
+        "카피숍",
+        "대학가",
+        "튜브하우스",
+        "printing",
+        "photocopy",
+        "copy-shop",
+        "street-shop"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "sea_deck_metal_nw",
+          "n": "sea_deck_metal_n",
+          "ne": "sea_deck_metal_ne",
+          "w_edge": "sea_deck_metal_w",
+          "e_edge": "sea_deck_metal_e",
+          "sw": "sea_deck_metal_sw",
+          "s": "sea_deck_metal_s",
+          "se": "sea_deck_metal_se",
+          "center": [
+            "sea_deck_metal_cA",
+            "sea_deck_metal_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "sea_wall_conc_gf_l",
+          "mids": [
+            "sea_wall_conc_gf_m"
+          ],
+          "right": "sea_wall_conc_gf_r"
+        },
+        {
+          "part": "m052_prop_inox_tank_1x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "sea_prop_ac_unit",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "gl_win_casement",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m052_sign_tube_vert_1x2",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "m052_sign_tube_vert_1x2",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "sea_awning_tarp_blue_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sea_door_shutter_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "gl_door_apt_1x1",
+          "x": 3,
+          "y": 7
+        }
+      ],
+      "dualCells": 19,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_10_print_photocopy_shop.png"
+    },
+    {
+      "id": "m052_11_blue_tin_3f_home",
+      "packId": "m052_sea_tube_houses",
+      "packCode": "m052",
+      "region": "sea",
+      "nameKo": "파란 양철지붕 3층 튜브홈",
+      "nameEn": "3F Blue-Tin-Roof Tube Home",
+      "category": "residential",
+      "style": "sea_tin_roof_home",
+      "interior": "house",
+      "width": 4,
+      "height": 8,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m052_sea_tube_houses",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "양철지붕",
+        "함석지붕",
+        "3층주택",
+        "튜브하우스",
+        "베트남",
+        "blue-tin-roof",
+        "corrugated",
+        "3f-home"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "left": "sea_roof_tin_blue_ridge_l",
+          "mids": [
+            "sea_roof_tin_blue_ridge_m"
+          ],
+          "right": "sea_roof_tin_blue_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "left": "sea_roof_tin_blue_eave_l",
+          "mids": [
+            "sea_roof_tin_blue_eave_m"
+          ],
+          "right": "sea_roof_tin_blue_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA",
+            "sea_wall_teal_mB"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA",
+            "sea_wall_teal_mB"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA",
+            "sea_wall_teal_mB"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA",
+            "sea_wall_teal_mB"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA",
+            "sea_wall_teal_mB"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "sea_wall_teal_gf_l",
+          "mids": [
+            "sea_wall_teal_gf_m"
+          ],
+          "right": "sea_wall_teal_gf_r"
+        },
+        {
+          "part": "m052_win_tiger_cage_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m052_win_tiger_cage_1x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "sea_prop_ac_unit",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sea_awning_tarp_blue_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sea_door_shutter_2x1",
+          "x": 1,
+          "y": 7
+        }
+      ],
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_11_blue_tin_3f_home.png"
+    },
+    {
+      "id": "m052_12_hcmc_glass_townhouse",
+      "packId": "m052_sea_tube_houses",
+      "packCode": "m052",
+      "region": "sea",
+      "nameKo": "호치민 글라스 발코니 모던 타운하우스",
+      "nameEn": "Glass-Balcony Modern HCMC Townhouse",
+      "category": "residential",
+      "style": "hcmc_modern_townhouse",
+      "interior": "modern_house",
+      "width": 5,
+      "height": 11,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m052_sea_tube_houses",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "호치민",
+        "타운하우스",
+        "유리발코니",
+        "모던주택",
+        "튜브하우스",
+        "hcmc",
+        "glass-balcony",
+        "townhouse",
+        "modern"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "sea_deck_conc_nw",
+          "n": "sea_deck_conc_n",
+          "ne": "sea_deck_conc_ne",
+          "w_edge": "sea_deck_conc_w",
+          "e_edge": "sea_deck_conc_e",
+          "sw": "sea_deck_conc_sw",
+          "s": "sea_deck_conc_s",
+          "se": "sea_deck_conc_se",
+          "center": [
+            "sea_deck_conc_cA",
+            "sea_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 5,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA",
+            "sea_wall_teak_mB"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 5,
+          "left": "sea_wall_teak_gf_l",
+          "mids": [
+            "sea_wall_teak_gf_m"
+          ],
+          "right": "sea_wall_teak_gf_r"
+        },
+        {
+          "part": "sea_prop_penthouse_2x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "sea_prop_palm_planter_1x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "m052_win_glass_balc_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m052_win_glass_balc_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m052_win_glass_balc_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "sea_door_glass_2x1",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "sea_prop_palm_planter_1x1",
+          "x": 3,
+          "y": 10
+        }
+      ],
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_12_hcmc_glass_townhouse.png"
+    },
+    {
+      "id": "m052_13_phone_repair_tube",
+      "packId": "m052_sea_tube_houses",
+      "packCode": "m052",
+      "region": "sea",
+      "nameKo": "전자·스마트폰 수리 튜브상가",
+      "nameEn": "Electronics & Phone Repair Tube House",
+      "category": "commercial",
+      "style": "sea_tech_tube",
+      "interior": "electronics_shop",
+      "width": 5,
+      "height": 9,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 3,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m052_sea_tube_houses",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "전자상가",
+        "스마트폰수리",
+        "휴대폰가게",
+        "방콕",
+        "하노이",
+        "electronics",
+        "phone-repair",
+        "mobile-shop"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "sea_deck_metal_nw",
+          "n": "sea_deck_metal_n",
+          "ne": "sea_deck_metal_ne",
+          "w_edge": "sea_deck_metal_w",
+          "e_edge": "sea_deck_metal_e",
+          "sw": "sea_deck_metal_sw",
+          "s": "sea_deck_metal_s",
+          "se": "sea_deck_metal_se",
+          "center": [
+            "sea_deck_metal_cA",
+            "sea_deck_metal_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "left": "gl_wall_industrial_gf_l",
+          "mids": [
+            "gl_wall_industrial_gf_m"
+          ],
+          "right": "gl_wall_industrial_gf_r"
+        },
+        {
+          "part": "gl_prop_antenna",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "sea_prop_sat_dish",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "sea_prop_ac_unit",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m052_win_tiger_cage_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m052_win_tiger_cage_1x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m052_sign_tube_vert_1x2",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "m052_sign_tube_vert_1x2",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sea_door_glass_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "sea_door_wood_1x1",
+          "x": 3,
+          "y": 8
+        }
+      ],
+      "dualCells": 18,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_13_phone_repair_tube.png"
+    },
+    {
+      "id": "m052_14_buncha_eatery_tube",
+      "packId": "m052_sea_tube_houses",
+      "packCode": "m052",
+      "region": "sea",
+      "nameKo": "하노이 분짜 노포 튜브식당",
+      "nameEn": "Street-Food Bun-Cha Eatery",
+      "category": "dining",
+      "style": "hanoi_eatery_tube",
+      "interior": "restaurant",
+      "width": 6,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:dining",
+        "pack:m052_sea_tube_houses",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "분짜",
+        "하노이맛집",
+        "노포",
+        "길거리음식",
+        "베트남식당",
+        "bun-cha",
+        "street-food",
+        "eatery",
+        "hanoi"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "sea_roof_tin_red_ridge_l",
+          "mids": [
+            "sea_roof_tin_red_ridge_m"
+          ],
+          "right": "sea_roof_tin_red_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "sea_roof_tin_red_eave_l",
+          "mids": [
+            "sea_roof_tin_red_eave_m"
+          ],
+          "right": "sea_roof_tin_red_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "sea_wall_yellow_gf_l",
+          "mids": [
+            "sea_wall_yellow_gf_m"
+          ],
+          "right": "sea_wall_yellow_gf_r"
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m052_sign_pho_red_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "sea_awning_tarp_orange_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sea_awning_tarp_orange_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m052_door_scooter_bay_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sea_win_shop_2x1",
+          "x": 3,
+          "y": 6
+        }
+      ],
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_14_buncha_eatery_tube.png"
+    },
+    {
+      "id": "m052_15_narrow_boutique_hostel",
+      "packId": "m052_sea_tube_houses",
+      "packCode": "m052",
+      "region": "sea",
+      "nameKo": "구시가지 협소 부티크 호스텔",
+      "nameEn": "Narrow Boutique Hostel",
+      "category": "hospitality",
+      "style": "sea_boutique_hostel",
+      "interior": "hotel",
+      "width": 6,
+      "height": 11,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:hospitality",
+        "pack:m052_sea_tube_houses",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "호스텔",
+        "게스트하우스",
+        "부티크호텔",
+        "하노이",
+        "방콕",
+        "hostel",
+        "boutique-hotel",
+        "backpacker"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "sea_deck_garden_nw",
+          "n": "sea_deck_garden_n",
+          "ne": "sea_deck_garden_ne",
+          "w_edge": "sea_deck_garden_w",
+          "e_edge": "sea_deck_garden_e",
+          "sw": "sea_deck_garden_sw",
+          "s": "sea_deck_garden_s",
+          "se": "sea_deck_garden_se",
+          "center": [
+            "sea_deck_garden_cA",
+            "sea_deck_garden_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA",
+            "sea_wall_pink_mB"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA",
+            "sea_wall_pink_mB"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA",
+            "sea_wall_pink_mB"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA",
+            "sea_wall_pink_mB"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA",
+            "sea_wall_pink_mB"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA",
+            "sea_wall_pink_mB"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA",
+            "sea_wall_pink_mB"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 6,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA",
+            "sea_wall_teak_mB"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 6,
+          "left": "sea_wall_teak_gf_l",
+          "mids": [
+            "sea_wall_teak_gf_m"
+          ],
+          "right": "sea_wall_teak_gf_r"
+        },
+        {
+          "part": "sea_prop_penthouse_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "sea_prop_palm_planter_1x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "sea_prop_palm_planter_1x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "sea_win_balc",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sea_win_balc",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "sea_win_balc",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "sea_win_balc",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m052_win_glass_balc_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "m052_win_glass_balc_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "sea_sign_vert_1x2",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "sea_sign_vert_1x2",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "sea_awning_striped_2x1",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "sea_door_teak_2x1",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "sea_win_shop_2x1",
+          "x": 3,
+          "y": 10
+        }
+      ],
+      "dualCells": 28,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_15_narrow_boutique_hostel.png"
+    },
+    {
+      "id": "m052_16_barber_salon_tube",
+      "packId": "m052_sea_tube_houses",
+      "packCode": "m052",
+      "region": "sea",
+      "nameKo": "이발소·헤어살롱 협소 튜브빌딩",
+      "nameEn": "Barber & Salon Narrow Block",
+      "category": "commercial",
+      "style": "sea_salon_tube",
+      "interior": "salon",
+      "width": 4,
+      "height": 9,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m052_sea_tube_houses",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "이발소",
+        "미용실",
+        "헤어살롱",
+        "바버숍",
+        "튜브하우스",
+        "barber",
+        "salon",
+        "hair-salon",
+        "narrow"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "sea_deck_conc_nw",
+          "n": "sea_deck_conc_n",
+          "ne": "sea_deck_conc_ne",
+          "w_edge": "sea_deck_conc_w",
+          "e_edge": "sea_deck_conc_e",
+          "sw": "sea_deck_conc_sw",
+          "s": "sea_deck_conc_s",
+          "se": "sea_deck_conc_se",
+          "center": [
+            "sea_deck_conc_cA",
+            "sea_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA",
+            "sea_wall_pink_mB"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA",
+            "sea_wall_pink_mB"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA",
+            "sea_wall_pink_mB"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA",
+            "sea_wall_pink_mB"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA",
+            "sea_wall_pink_mB"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "m052_prop_inox_tank_1x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "sea_prop_ac_unit",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "m052_win_glass_balc_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m052_sign_tube_vert_1x2",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "gl_awning_red_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sea_door_glass_2x1",
+          "x": 1,
+          "y": 8
+        }
+      ],
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_16_barber_salon_tube.png"
+    },
+    {
+      "id": "m052_17_herbal_tea_juice_shop",
+      "packId": "m052_sea_tube_houses",
+      "packCode": "m052",
+      "region": "sea",
+      "nameKo": "허브티·생과일주스 튜브상점",
+      "nameEn": "Herbal Tea & Fruit-Juice Shop",
+      "category": "dining",
+      "style": "sea_juice_shop",
+      "interior": "cafe",
+      "width": 5,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:dining",
+        "pack:m052_sea_tube_houses",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "생과일주스",
+        "사탕수수주스",
+        "허브티",
+        "음료가게",
+        "herbal-tea",
+        "fruit-juice",
+        "smoothie",
+        "nuoc-mia"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "sea_roof_tin_blue_ridge_l",
+          "mids": [
+            "sea_roof_tin_blue_ridge_m"
+          ],
+          "right": "sea_roof_tin_blue_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "sea_roof_tin_blue_eave_l",
+          "mids": [
+            "sea_roof_tin_blue_eave_m"
+          ],
+          "right": "sea_roof_tin_blue_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA",
+            "sea_wall_teak_mB"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA",
+            "sea_wall_teak_mB"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "sea_wall_yellow_gf_l",
+          "mids": [
+            "sea_wall_yellow_gf_m"
+          ],
+          "right": "sea_wall_yellow_gf_r"
+        },
+        {
+          "part": "sea_win_balc",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "sea_win_balc",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "sea_sign_market_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sea_awning_striped_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m052_door_scooter_bay_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sea_prop_palm_planter_1x1",
+          "x": 3,
+          "y": 6
+        }
+      ],
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_17_herbal_tea_juice_shop.png"
+    },
+    {
+      "id": "m052_18_twin_tube_house_row",
+      "packId": "m052_sea_tube_houses",
+      "packCode": "m052",
+      "region": "sea",
+      "nameKo": "쌍둥이 협소 튜브하우스 연립",
+      "nameEn": "Twin Narrow Tube-House Row",
+      "category": "residential",
+      "style": "sea_twin_tube_row",
+      "interior": "shophouse",
+      "width": 8,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m052_sea_tube_houses",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "쌍둥이주택",
+        "연립튜브하우스",
+        "하노이",
+        "호치민",
+        "주상복합",
+        "twin-tube-house",
+        "rowhouse",
+        "nha-ong"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "left": "sea_roof_tin_red_ridge_l",
+          "mids": [
+            "sea_roof_tin_red_ridge_m"
+          ],
+          "right": "sea_roof_tin_red_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "left": "sea_roof_tin_red_eave_l",
+          "mids": [
+            "sea_roof_tin_red_eave_m"
+          ],
+          "right": "sea_roof_tin_red_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
+          "left": "sea_wall_yellow_gf_l",
+          "mids": [
+            "sea_wall_yellow_gf_m"
+          ],
+          "right": "sea_wall_yellow_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "nw": "sea_deck_conc_nw",
+          "n": "sea_deck_conc_n",
+          "ne": "sea_deck_conc_ne",
+          "w_edge": "sea_deck_conc_w",
+          "e_edge": "sea_deck_conc_e",
+          "sw": "sea_deck_conc_sw",
+          "s": "sea_deck_conc_s",
+          "se": "sea_deck_conc_se",
+          "center": [
+            "sea_deck_conc_cA",
+            "sea_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 4,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA",
+            "sea_wall_teal_mB"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 4,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA",
+            "sea_wall_teal_mB"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 4,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA",
+            "sea_wall_teal_mB"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 4,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA",
+            "sea_wall_teal_mB"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 4,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA",
+            "sea_wall_teal_mB"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
+          "w": 4,
+          "left": "sea_wall_teal_gf_l",
+          "mids": [
+            "sea_wall_teal_gf_m"
+          ],
+          "right": "sea_wall_teal_gf_r"
+        },
+        {
+          "part": "m052_prop_inox_tank_1x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "sea_prop_ac_unit",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "m052_win_tiger_cage_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m052_win_tiger_cage_1x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m052_sign_pho_red_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sea_awning_tarp_orange_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "m052_win_glass_balc_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "sea_awning_tarp_blue_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "m052_door_scooter_bay_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "sea_door_shutter_2x1",
+          "x": 5,
+          "y": 9
+        }
+      ],
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_18_twin_tube_house_row.png"
+    },
+    {
+      "id": "m052_19_retro_saigon_tiled",
+      "packId": "m052_sea_tube_houses",
+      "packCode": "m052",
+      "region": "sea",
+      "nameKo": "레트로 타일 사이공 협소 빌딩",
+      "nameEn": "Retro Tiled Saigon Narrow Building",
+      "category": "residential",
+      "style": "saigon_retro_tube",
+      "interior": "apartment",
+      "width": 6,
+      "height": 9,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m052_sea_tube_houses",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "사이공",
+        "레트로",
+        "빈티지타일",
+        "호치민",
+        "협소빌딩",
+        "retro",
+        "saigon",
+        "vintage-tiled",
+        "narrow-building"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "sea_deck_conc_nw",
+          "n": "sea_deck_conc_n",
+          "ne": "sea_deck_conc_ne",
+          "w_edge": "sea_deck_conc_w",
+          "e_edge": "sea_deck_conc_e",
+          "sw": "sea_deck_conc_sw",
+          "s": "sea_deck_conc_s",
+          "se": "sea_deck_conc_se",
+          "center": [
+            "sea_deck_conc_cA",
+            "sea_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA",
+            "sea_wall_teal_mB"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA",
+            "sea_wall_teal_mB"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA",
+            "sea_wall_teal_mB"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA",
+            "sea_wall_pink_mB"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA",
+            "sea_wall_pink_mB"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
+          "left": "sea_wall_conc_gf_l",
+          "mids": [
+            "sea_wall_conc_gf_m"
+          ],
+          "right": "sea_wall_conc_gf_r"
+        },
+        {
+          "part": "sea_prop_water_tank",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "sea_prop_solar_2x1",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "sea_prop_ac_unit",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m052_win_tiger_cage_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m052_win_tiger_cage_1x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m052_win_tiger_cage_1x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m052_win_tiger_cage_1x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "sea_awning_striped_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "sea_sign_vert_1x2",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "sea_door_fivefoot_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "sea_win_shop_2x1",
+          "x": 3,
+          "y": 8
+        }
+      ],
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_19_retro_saigon_tiled.png"
+    },
+    {
+      "id": "m052_20_corner_5f_tube_tower",
+      "packId": "m052_sea_tube_houses",
+      "packCode": "m052",
+      "region": "sea",
+      "nameKo": "코너 5층 도심 튜브타워",
+      "nameEn": "Corner 5F Urban Tube Tower",
+      "category": "commercial",
+      "style": "sea_urban_tube_tower",
+      "interior": "commercial_tower",
+      "width": 9,
+      "height": 12,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 11,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 11,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m052_sea_tube_houses",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "코너빌딩",
+        "5층타워",
+        "도심상가",
+        "하노이",
+        "호치민",
+        "방콕",
+        "corner-tower",
+        "5f-tube",
+        "urban",
+        "mixed-use"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "h": 2,
+          "nw": "sea_deck_garden_nw",
+          "n": "sea_deck_garden_n",
+          "ne": "sea_deck_garden_ne",
+          "w_edge": "sea_deck_garden_w",
+          "e_edge": "sea_deck_garden_e",
+          "sw": "sea_deck_garden_sw",
+          "s": "sea_deck_garden_s",
+          "se": "sea_deck_garden_se",
+          "center": [
+            "sea_deck_garden_cA",
+            "sea_deck_garden_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 9,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 9,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 9,
+          "left": "sea_wall_conc_gf_l",
+          "mids": [
+            "sea_wall_conc_gf_m"
+          ],
+          "right": "sea_wall_conc_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "sea_deck_conc_nw",
+          "n": "sea_deck_conc_n",
+          "ne": "sea_deck_conc_ne",
+          "w_edge": "sea_deck_conc_w",
+          "e_edge": "sea_deck_conc_e",
+          "sw": "sea_deck_conc_sw",
+          "s": "sea_deck_conc_s",
+          "se": "sea_deck_conc_se",
+          "center": [
+            "sea_deck_conc_cA",
+            "sea_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "part": "sea_prop_penthouse_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_antenna",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "m052_prop_inox_tank_1x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "sea_prop_ac_unit",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "sea_prop_palm_planter_1x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "sea_prop_ac_unit",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "m052_win_glass_balc_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m052_win_glass_balc_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sea_win_balc",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sea_win_balc",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "sea_win_balc",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "sea_win_balc",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "m052_win_tiger_cage_1x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "m052_win_tiger_cage_1x1",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "m052_win_tiger_cage_1x1",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "m052_sign_tube_vert_1x2",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "sea_sign_vert_1x2",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "m052_sign_tube_vert_1x2",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "m052_sign_pho_red_2x1",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "sea_awning_tarp_blue_2x1",
+          "x": 3,
+          "y": 10
+        },
+        {
+          "part": "sea_awning_tarp_orange_2x1",
+          "x": 6,
+          "y": 10
+        },
+        {
+          "part": "sea_door_glass_2x1",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "sea_win_shop_2x1",
+          "x": 3,
+          "y": 11
+        },
+        {
+          "part": "m052_door_scooter_bay_2x1",
+          "x": 6,
+          "y": 11
+        }
+      ],
+      "dualCells": 46,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_20_corner_5f_tube_tower.png"
+    }
+  ]
+}

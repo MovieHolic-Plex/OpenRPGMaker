@@ -1,0 +1,5431 @@
+{
+  "packId": "m090_latam_port_industrial",
+  "packCode": "m090",
+  "region": "latam",
+  "title": "발파라이소·산토스·파나마 항만 창고·커피/설탕 가공공장·버스 터미널·정비소 20종",
+  "count": 20,
+  "uniqueTilesInPack": 178,
+  "buildings": [
+    {
+      "id": "m090_valparaiso_port_warehouse",
+      "packId": "m090_latam_port_industrial",
+      "packCode": "m090",
+      "region": "latam",
+      "nameKo": "발파라이소 항만 청색 함석 화물창고",
+      "nameEn": "Valparaiso Blue-Tin Port Cargo Warehouse",
+      "category": "industrial",
+      "style": "latam-port-warehouse",
+      "interior": "warehouse",
+      "width": 12,
+      "height": 8,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "pack:m090_latam_port_industrial",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "발파라이소",
+        "항만창고",
+        "화물창고",
+        "함석지붕",
+        "부두창고",
+        "valparaiso",
+        "port-warehouse",
+        "cargo-shed",
+        "corrugated-tin",
+        "industrial"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "la_roof_tin_blue_ridge_l",
+          "mids": [
+            "la_roof_tin_blue_ridge_m"
+          ],
+          "right": "la_roof_tin_blue_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "la_roof_tin_blue_slope_l",
+          "mids": [
+            "la_roof_tin_blue_slope_mA",
+            "la_roof_tin_blue_slope_mB"
+          ],
+          "right": "la_roof_tin_blue_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "la_roof_tin_blue_eave_l",
+          "mids": [
+            "la_roof_tin_blue_eave_m"
+          ],
+          "right": "la_roof_tin_blue_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "gl_wall_industrial_gf_l",
+          "mids": [
+            "gl_wall_industrial_gf_m"
+          ],
+          "right": "gl_wall_industrial_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 8,
+          "y": 1,
+          "w": 4,
+          "h": 2,
+          "nw": "la_deck_conc_nw",
+          "n": "la_deck_conc_n",
+          "ne": "la_deck_conc_ne",
+          "w_edge": "la_deck_conc_w",
+          "e_edge": "la_deck_conc_e",
+          "sw": "la_deck_conc_sw",
+          "s": "la_deck_conc_s",
+          "se": "la_deck_conc_se",
+          "center": [
+            "la_deck_conc_cA",
+            "la_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 3,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 4,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 7,
+          "w": 4,
+          "left": "la_wall_yellow_gf_l",
+          "mids": [
+            "la_wall_yellow_gf_m"
+          ],
+          "right": "la_wall_yellow_gf_r"
+        },
+        {
+          "part": "m090_prop_customs_cupola_2x1",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "la_prop_tinaco_1x1",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "la_win_casement",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "la_awning_teal_2x1",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "m090_door_crane_roller_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m090_door_crane_roller_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "la_door_glass_2x1",
+          "x": 9,
+          "y": 7
+        }
+      ],
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_valparaiso_port_warehouse.png"
+    },
+    {
+      "id": "m090_santos_coffee_export_mill",
+      "packId": "m090_latam_port_industrial",
+      "packCode": "m090",
+      "region": "latam",
+      "nameKo": "산토스 커피 정선·로스팅 수출공장",
+      "nameEn": "Santos Coffee Roasting & Export Mill",
+      "category": "industrial",
+      "style": "latam-coffee-mill",
+      "interior": "factory",
+      "width": 14,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 11,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "pack:m090_latam_port_industrial",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "산토스",
+        "커피공장",
+        "커피로스팅",
+        "수출공장",
+        "브라질",
+        "가공공장",
+        "santos",
+        "coffee-mill",
+        "coffee-roastery",
+        "export-plant",
+        "brazil",
+        "industrial"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 0,
+          "w": 6,
+          "h": 3,
+          "nw": "la_deck_conc_nw",
+          "n": "la_deck_conc_n",
+          "ne": "la_deck_conc_ne",
+          "w_edge": "la_deck_conc_w",
+          "e_edge": "la_deck_conc_e",
+          "sw": "la_deck_conc_sw",
+          "s": "la_deck_conc_s",
+          "se": "la_deck_conc_se",
+          "center": [
+            "la_deck_conc_cA",
+            "la_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 6,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 6,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 6,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 6,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 6,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 6,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
+          "w": 6,
+          "left": "la_wall_brick_gf_l",
+          "mids": [
+            "la_wall_brick_gf_m"
+          ],
+          "right": "la_wall_brick_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "la_roof_tin_red_ridge_l",
+          "mids": [
+            "la_roof_tin_red_ridge_m"
+          ],
+          "right": "la_roof_tin_red_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "la_roof_tin_red_eave_l",
+          "mids": [
+            "la_roof_tin_red_eave_m"
+          ],
+          "right": "la_roof_tin_red_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
+          "left": "la_wall_brick_gf_l",
+          "mids": [
+            "la_wall_brick_gf_m"
+          ],
+          "right": "la_wall_brick_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 2,
+          "w": 4,
+          "left": "la_roof_tin_red_ridge_l",
+          "mids": [
+            "la_roof_tin_red_ridge_m"
+          ],
+          "right": "la_roof_tin_red_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 3,
+          "w": 4,
+          "left": "la_roof_tin_red_eave_l",
+          "mids": [
+            "la_roof_tin_red_eave_m"
+          ],
+          "right": "la_roof_tin_red_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 4,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 5,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 6,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 7,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 8,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 9,
+          "w": 4,
+          "left": "la_wall_yellow_gf_l",
+          "mids": [
+            "la_wall_yellow_gf_m"
+          ],
+          "right": "la_wall_yellow_gf_r"
+        },
+        {
+          "part": "m090_prop_coffee_cyclone_2x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "m090_prop_sugar_stack_1x2",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "la_win_arched",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "la_awning_orange_2x1",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "m090_door_crane_roller_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "la_door_colonial_2x1",
+          "x": 11,
+          "y": 9
+        }
+      ],
+      "dualCells": 28,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_santos_coffee_export_mill.png"
+    },
+    {
+      "id": "m090_panama_canal_customs_house",
+      "packId": "m090_latam_port_industrial",
+      "packCode": "m090",
+      "region": "latam",
+      "nameKo": "파나마 운하 세관·항만통제청사",
+      "nameEn": "Panama Canal Maritime Customs & Port Control House",
+      "category": "civic",
+      "style": "latam-canal-customs",
+      "interior": "customs_office",
+      "width": 13,
+      "height": 9,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 10,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:civic",
+        "pack:m090_latam_port_industrial",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "파나마",
+        "파나마운하",
+        "세관",
+        "항만청사",
+        "통제소",
+        "panama",
+        "panama-canal",
+        "customs-house",
+        "aduana",
+        "port-authority",
+        "civic"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "la_deck_terra_nw",
+          "n": "la_deck_terra_n",
+          "ne": "la_deck_terra_ne",
+          "w_edge": "la_deck_terra_w",
+          "e_edge": "la_deck_terra_e",
+          "sw": "la_deck_terra_sw",
+          "s": "la_deck_terra_s",
+          "se": "la_deck_terra_se",
+          "center": [
+            "la_deck_terra_cA",
+            "la_deck_terra_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 5,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 5,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 5,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 5,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 5,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 5,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 5,
+          "left": "la_wall_modern_gf_l",
+          "mids": [
+            "la_wall_modern_gf_m"
+          ],
+          "right": "la_wall_modern_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "la_roof_terra_ridge_l",
+          "mids": [
+            "la_roof_terra_ridge_m"
+          ],
+          "right": "la_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "la_roof_terra_eave_l",
+          "mids": [
+            "la_roof_terra_eave_m"
+          ],
+          "right": "la_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "la_wall_yellow_gf_l",
+          "mids": [
+            "la_wall_yellow_gf_m"
+          ],
+          "right": "la_wall_yellow_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 2,
+          "w": 4,
+          "left": "la_roof_terra_ridge_l",
+          "mids": [
+            "la_roof_terra_ridge_m"
+          ],
+          "right": "la_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 3,
+          "w": 4,
+          "left": "la_roof_terra_eave_l",
+          "mids": [
+            "la_roof_terra_eave_m"
+          ],
+          "right": "la_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 4,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 5,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 6,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 7,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 8,
+          "w": 4,
+          "left": "la_wall_yellow_gf_l",
+          "mids": [
+            "la_wall_yellow_gf_m"
+          ],
+          "right": "la_wall_yellow_gf_r"
+        },
+        {
+          "part": "m090_prop_customs_cupola_2x1",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "la_prop_sat_dish",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "la_win_arched",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "la_win_arched",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "la_win_arched",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "la_win_brise",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "la_win_brise",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "la_win_brise",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "la_win_brise",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "la_awning_teal_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "la_awning_teal_2x1",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "la_door_colonial_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "la_door_colonial_2x1",
+          "x": 10,
+          "y": 8
+        }
+      ],
+      "dualCells": 24,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_panama_canal_customs_house.png"
+    },
+    {
+      "id": "m090_callao_cold_storage_depot",
+      "packId": "m090_latam_port_industrial",
+      "packCode": "m090",
+      "region": "latam",
+      "nameKo": "카야오 항구 수산물 냉동·보세창고",
+      "nameEn": "Callao Port Seafood Cold-Storage Depot",
+      "category": "industrial",
+      "style": "latam-cold-storage",
+      "interior": "cold_storage",
+      "width": 11,
+      "height": 8,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "pack:m090_latam_port_industrial",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "카야오",
+        "냉동창고",
+        "보세창고",
+        "수산물",
+        "항만물류",
+        "페루",
+        "callao",
+        "cold-storage",
+        "refrigerated-depot",
+        "peru",
+        "port",
+        "industrial"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 3,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "gl_wall_industrial_gf_l",
+          "mids": [
+            "gl_wall_industrial_gf_m"
+          ],
+          "right": "gl_wall_industrial_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 7,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "nw": "la_deck_conc_nw",
+          "n": "la_deck_conc_n",
+          "ne": "la_deck_conc_ne",
+          "w_edge": "la_deck_conc_w",
+          "e_edge": "la_deck_conc_e",
+          "sw": "la_deck_conc_sw",
+          "s": "la_deck_conc_s",
+          "se": "la_deck_conc_se",
+          "center": [
+            "la_deck_conc_cA",
+            "la_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 4,
+          "left": "la_wall_yellow_gf_l",
+          "mids": [
+            "la_wall_yellow_gf_m"
+          ],
+          "right": "la_wall_yellow_gf_r"
+        },
+        {
+          "part": "gl_prop_cooling_tower_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "la_prop_hvac",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "la_prop_hvac",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "la_prop_tinaco_1x1",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "la_win_casement",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m090_door_crane_roller_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "la_door_glass_2x1",
+          "x": 8,
+          "y": 7
+        }
+      ],
+      "dualCells": 21,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_callao_cold_storage_depot.png"
+    },
+    {
+      "id": "m090_valparaiso_ascensor_station",
+      "packId": "m090_latam_port_industrial",
+      "packCode": "m090",
+      "region": "latam",
+      "nameKo": "발파라이소 언덕 아센소르 푸니쿨라 정류장",
+      "nameEn": "Valparaiso Hillside Ascensor Funicular Station",
+      "category": "transit",
+      "style": "latam-valparaiso-ascensor",
+      "interior": "station",
+      "width": 8,
+      "height": 9,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:transit",
+        "pack:m090_latam_port_industrial",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "발파라이소",
+        "아센소르",
+        "푸니쿨라",
+        "케이블카",
+        "언덕정류장",
+        "칠레",
+        "valparaiso",
+        "ascensor",
+        "funicular",
+        "cable-car",
+        "station",
+        "chile",
+        "transit"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "la_deck_conc_nw",
+          "n": "la_deck_conc_n",
+          "ne": "la_deck_conc_ne",
+          "w_edge": "la_deck_conc_w",
+          "e_edge": "la_deck_conc_e",
+          "sw": "la_deck_conc_sw",
+          "s": "la_deck_conc_s",
+          "se": "la_deck_conc_se",
+          "center": [
+            "la_deck_conc_cA",
+            "la_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "left": "la_wall_brick_gf_l",
+          "mids": [
+            "la_wall_brick_gf_m"
+          ],
+          "right": "la_wall_brick_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 3,
+          "left": "la_roof_tin_red_ridge_l",
+          "mids": [
+            "la_roof_tin_red_ridge_m"
+          ],
+          "right": "la_roof_tin_red_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 3,
+          "left": "la_roof_tin_red_eave_l",
+          "mids": [
+            "la_roof_tin_red_eave_m"
+          ],
+          "right": "la_roof_tin_red_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 3,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 3,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 3,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 3,
+          "left": "la_wall_yellow_gf_l",
+          "mids": [
+            "la_wall_yellow_gf_m"
+          ],
+          "right": "la_wall_yellow_gf_r"
+        },
+        {
+          "part": "m090_prop_ascensor_house_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "la_prop_antenna",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "la_win_arched",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "la_awning_orange_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "la_door_colonial_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "la_door_house_1x1",
+          "x": 6,
+          "y": 8
+        }
+      ],
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_valparaiso_ascensor_station.png"
+    },
+    {
+      "id": "m090_santos_rodoviaria_bus_terminal",
+      "packId": "m090_latam_port_industrial",
+      "packCode": "m090",
+      "region": "latam",
+      "nameKo": "산토스 시외 호도비아리아 버스터미널",
+      "nameEn": "Santos Intercity Rodoviaria Bus Terminal",
+      "category": "transit",
+      "style": "latam-rodoviaria-modern",
+      "interior": "bus_terminal",
+      "width": 14,
+      "height": 8,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 11,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:transit",
+        "pack:m090_latam_port_industrial",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "산토스",
+        "버스터미널",
+        "호도비아리아",
+        "시외버스",
+        "브라질",
+        "교통",
+        "santos",
+        "rodoviaria",
+        "bus-terminal",
+        "intercity-bus",
+        "brazil",
+        "transit"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "la_deck_modern_nw",
+          "n": "la_deck_modern_n",
+          "ne": "la_deck_modern_ne",
+          "w_edge": "la_deck_modern_w",
+          "e_edge": "la_deck_modern_e",
+          "sw": "la_deck_modern_sw",
+          "s": "la_deck_modern_s",
+          "se": "la_deck_modern_se",
+          "center": [
+            "la_deck_modern_cA",
+            "la_deck_modern_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 6,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 6,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 6,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 6,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 6,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 6,
+          "left": "la_wall_modern_gf_l",
+          "mids": [
+            "la_wall_modern_gf_m"
+          ],
+          "right": "la_wall_modern_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "h": 2,
+          "nw": "la_deck_conc_nw",
+          "n": "la_deck_conc_n",
+          "ne": "la_deck_conc_ne",
+          "w_edge": "la_deck_conc_w",
+          "e_edge": "la_deck_conc_e",
+          "sw": "la_deck_conc_sw",
+          "s": "la_deck_conc_s",
+          "se": "la_deck_conc_se",
+          "center": [
+            "la_deck_conc_cA",
+            "la_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "la_wall_yellow_gf_l",
+          "mids": [
+            "la_wall_yellow_gf_m"
+          ],
+          "right": "la_wall_yellow_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 10,
+          "y": 1,
+          "w": 4,
+          "h": 2,
+          "nw": "la_deck_conc_nw",
+          "n": "la_deck_conc_n",
+          "ne": "la_deck_conc_ne",
+          "w_edge": "la_deck_conc_w",
+          "e_edge": "la_deck_conc_e",
+          "sw": "la_deck_conc_sw",
+          "s": "la_deck_conc_s",
+          "se": "la_deck_conc_se",
+          "center": [
+            "la_deck_conc_cA",
+            "la_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 3,
+          "w": 4,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 4,
+          "w": 4,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 5,
+          "w": 4,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 6,
+          "w": 4,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 7,
+          "w": 4,
+          "left": "la_wall_teal_gf_l",
+          "mids": [
+            "la_wall_teal_gf_m"
+          ],
+          "right": "la_wall_teal_gf_r"
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "la_prop_solar_2x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "la_prop_hvac",
+          "x": 11,
+          "y": 1
+        },
+        {
+          "part": "la_prop_hvac",
+          "x": 12,
+          "y": 1
+        },
+        {
+          "part": "la_win_brise",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "la_win_brise",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "la_win_brise",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "la_win_brise",
+          "x": 12,
+          "y": 4
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "m090_awning_rodoviaria_3x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m090_awning_rodoviaria_3x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "m090_awning_rodoviaria_3x1",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 11,
+          "y": 7
+        }
+      ],
+      "dualCells": 27,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_santos_rodoviaria_bus_terminal.png"
+    },
+    {
+      "id": "m090_colonial_sugar_ingenio_mill",
+      "packId": "m090_latam_port_industrial",
+      "packCode": "m090",
+      "region": "latam",
+      "nameKo": "브라질·카리브 적벽돌 설탕 인헤니오 제당공장",
+      "nameEn": "Brazilian-Caribbean Brick Sugar Ingenio Refinery",
+      "category": "industrial",
+      "style": "latam-sugar-ingenio",
+      "interior": "sugar_mill",
+      "width": 13,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 10,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "pack:m090_latam_port_industrial",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "설탕공장",
+        "제당소",
+        "인헤니오",
+        "사탕수수",
+        "벽돌굴뚝",
+        "가공공장",
+        "sugar-mill",
+        "ingenio",
+        "sugar-refinery",
+        "smokestack",
+        "industrial"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 3,
+          "nw": "la_deck_conc_nw",
+          "n": "la_deck_conc_n",
+          "ne": "la_deck_conc_ne",
+          "w_edge": "la_deck_conc_w",
+          "e_edge": "la_deck_conc_e",
+          "sw": "la_deck_conc_sw",
+          "s": "la_deck_conc_s",
+          "se": "la_deck_conc_se",
+          "center": [
+            "la_deck_conc_cA",
+            "la_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 5,
+          "left": "la_wall_brick_gf_l",
+          "mids": [
+            "la_wall_brick_gf_m"
+          ],
+          "right": "la_wall_brick_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 2,
+          "w": 8,
+          "left": "la_roof_terra_ridge_l",
+          "mids": [
+            "la_roof_terra_ridge_m"
+          ],
+          "right": "la_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 8,
+          "left": "la_roof_terra_slope_l",
+          "mids": [
+            "la_roof_terra_slope_mA",
+            "la_roof_terra_slope_mB"
+          ],
+          "right": "la_roof_terra_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 8,
+          "left": "la_roof_terra_eave_l",
+          "mids": [
+            "la_roof_terra_eave_m"
+          ],
+          "right": "la_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 8,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 8,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 8,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 8,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 9,
+          "w": 8,
+          "left": "la_wall_brick_gf_l",
+          "mids": [
+            "la_wall_brick_gf_m"
+          ],
+          "right": "la_wall_brick_gf_r"
+        },
+        {
+          "part": "m090_prop_sugar_stack_1x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m090_prop_sugar_stack_1x2",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "la_prop_tinaco_1x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "la_win_arched",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "la_win_arched",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "la_win_arched",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "la_win_arched",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "la_awning_red_2x1",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "m090_door_crane_roller_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "la_door_colonial_2x1",
+          "x": 10,
+          "y": 9
+        }
+      ],
+      "dualCells": 21,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_colonial_sugar_ingenio_mill.png"
+    },
+    {
+      "id": "m090_cacao_drying_processing_plant",
+      "packId": "m090_latam_port_industrial",
+      "packCode": "m090",
+      "region": "latam",
+      "nameKo": "과야킬 카카오 건조·선별 가공공장",
+      "nameEn": "Guayaquil Cacao Drying & Processing Plant",
+      "category": "industrial",
+      "style": "latam-agro-mill",
+      "interior": "factory",
+      "width": 11,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "pack:m090_latam_port_industrial",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "카카오공장",
+        "초콜릿원료",
+        "건조가공",
+        "과야킬",
+        "농산물공장",
+        "cacao-mill",
+        "cocoa-plant",
+        "guayaquil",
+        "agro-industrial",
+        "factory"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "la_deck_conc_nw",
+          "n": "la_deck_conc_n",
+          "ne": "la_deck_conc_ne",
+          "w_edge": "la_deck_conc_w",
+          "e_edge": "la_deck_conc_e",
+          "sw": "la_deck_conc_sw",
+          "s": "la_deck_conc_s",
+          "se": "la_deck_conc_se",
+          "center": [
+            "la_deck_conc_cA",
+            "la_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "la_wall_brick_gf_l",
+          "mids": [
+            "la_wall_brick_gf_m"
+          ],
+          "right": "la_wall_brick_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 1,
+          "w": 6,
+          "left": "la_roof_tin_red_ridge_l",
+          "mids": [
+            "la_roof_tin_red_ridge_m"
+          ],
+          "right": "la_roof_tin_red_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 2,
+          "w": 6,
+          "left": "la_roof_tin_red_eave_l",
+          "mids": [
+            "la_roof_tin_red_eave_m"
+          ],
+          "right": "la_roof_tin_red_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 6,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 6,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 6,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 6,
+          "left": "la_wall_yellow_gf_l",
+          "mids": [
+            "la_wall_yellow_gf_m"
+          ],
+          "right": "la_wall_yellow_gf_r"
+        },
+        {
+          "part": "m090_prop_coffee_cyclone_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "la_prop_hvac",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "la_awning_orange_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "la_door_shutter_2x1",
+          "x": 7,
+          "y": 6
+        }
+      ],
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_cacao_drying_processing_plant.png"
+    },
+    {
+      "id": "m090_panama_maritime_chandlery",
+      "packId": "m090_latam_port_industrial",
+      "packCode": "m090",
+      "region": "latam",
+      "nameKo": "파나마 발보아 선박용품·밧줄 보급상",
+      "nameEn": "Panama Balboa Ship Chandlery & Marine Supply",
+      "category": "commercial",
+      "style": "latam-port-shop",
+      "interior": "shop",
+      "width": 8,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m090_latam_port_industrial",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "발보아",
+        "선박용품",
+        "항만보급상",
+        "해양상점",
+        "파나마",
+        "chandlery",
+        "marine-supply",
+        "balboa",
+        "panama",
+        "harbor-shop"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "la_roof_tin_blue_ridge_l",
+          "mids": [
+            "la_roof_tin_blue_ridge_m"
+          ],
+          "right": "la_roof_tin_blue_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "la_roof_tin_blue_eave_l",
+          "mids": [
+            "la_roof_tin_blue_eave_m"
+          ],
+          "right": "la_roof_tin_blue_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "la_wall_modern_gf_l",
+          "mids": [
+            "la_wall_modern_gf_m"
+          ],
+          "right": "la_wall_modern_gf_r"
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "la_sign_vert_1x2",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "la_awning_teal_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m090_door_crane_roller_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "la_door_glass_2x1",
+          "x": 5,
+          "y": 6
+        }
+      ],
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_panama_maritime_chandlery.png"
+    },
+    {
+      "id": "m090_heavy_truck_diesel_garage",
+      "packId": "m090_latam_port_industrial",
+      "packCode": "m090",
+      "region": "latam",
+      "nameKo": "판아메리칸 고속도로 대형트럭 디젤정비소",
+      "nameEn": "Pan-American Highway Heavy Truck Diesel Garage",
+      "category": "service",
+      "style": "latam-truck-garage",
+      "interior": "garage",
+      "width": 10,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:service",
+        "pack:m090_latam_port_industrial",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "트럭정비소",
+        "디젤정비",
+        "대형차정비",
+        "화물차",
+        "정비공장",
+        "truck-garage",
+        "diesel-repair",
+        "auto-service",
+        "workshop"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "gl_wall_industrial_gf_l",
+          "mids": [
+            "gl_wall_industrial_gf_m"
+          ],
+          "right": "gl_wall_industrial_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 7,
+          "y": 1,
+          "w": 3,
+          "h": 2,
+          "nw": "la_deck_conc_nw",
+          "n": "la_deck_conc_n",
+          "ne": "la_deck_conc_ne",
+          "w_edge": "la_deck_conc_w",
+          "e_edge": "la_deck_conc_e",
+          "sw": "la_deck_conc_sw",
+          "s": "la_deck_conc_s",
+          "se": "la_deck_conc_se",
+          "center": [
+            "la_deck_conc_cA",
+            "la_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 3,
+          "w": 3,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 3,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 3,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 3,
+          "left": "la_wall_yellow_gf_l",
+          "mids": [
+            "la_wall_yellow_gf_m"
+          ],
+          "right": "la_wall_yellow_gf_r"
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "la_prop_hvac",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "la_prop_tinaco_1x1",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "la_awning_red_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "m090_door_crane_roller_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m090_door_crane_roller_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "la_door_shutter_2x1",
+          "x": 7,
+          "y": 6
+        }
+      ],
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_heavy_truck_diesel_garage.png"
+    },
+    {
+      "id": "m090_valparaiso_taller_mecanico",
+      "packId": "m090_latam_port_industrial",
+      "packCode": "m090",
+      "region": "latam",
+      "nameKo": "발파라이소 골목 자동차 정비소 타예르",
+      "nameEn": "Valparaiso Neighborhood Taller Mecanico Auto Shop",
+      "category": "service",
+      "style": "latam-auto-repair",
+      "interior": "garage",
+      "width": 7,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:service",
+        "pack:m090_latam_port_industrial",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "자동차정비소",
+        "타예르",
+        "카센터",
+        "발파라이소",
+        "정비소",
+        "taller-mecanico",
+        "auto-repair",
+        "garage",
+        "valparaiso",
+        "service"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "la_roof_tin_red_ridge_l",
+          "mids": [
+            "la_roof_tin_red_ridge_m"
+          ],
+          "right": "la_roof_tin_red_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "la_roof_tin_red_eave_l",
+          "mids": [
+            "la_roof_tin_red_eave_m"
+          ],
+          "right": "la_roof_tin_red_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "la_wall_brick_gf_l",
+          "mids": [
+            "la_wall_brick_gf_m"
+          ],
+          "right": "la_wall_brick_gf_r"
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "la_awning_red_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m090_door_crane_roller_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "la_win_casement",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "la_door_house_1x1",
+          "x": 5,
+          "y": 5
+        }
+      ],
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_valparaiso_taller_mecanico.png"
+    },
+    {
+      "id": "m090_colon_freezone_bonded_depot",
+      "packId": "m090_latam_port_industrial",
+      "packCode": "m090",
+      "region": "latam",
+      "nameKo": "콜론 자유무역지대 보세 물류센터",
+      "nameEn": "Colon Free Trade Zone Bonded Logistics Depot",
+      "category": "industrial",
+      "style": "latam-freezone-logistics",
+      "interior": "logistics_center",
+      "width": 12,
+      "height": 9,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "pack:m090_latam_port_industrial",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "콜론",
+        "자유무역지대",
+        "보세창고",
+        "물류센터",
+        "파나마",
+        "colon",
+        "free-trade-zone",
+        "bonded-warehouse",
+        "logistics",
+        "panama"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "la_deck_modern_nw",
+          "n": "la_deck_modern_n",
+          "ne": "la_deck_modern_ne",
+          "w_edge": "la_deck_modern_w",
+          "e_edge": "la_deck_modern_e",
+          "sw": "la_deck_modern_sw",
+          "s": "la_deck_modern_s",
+          "se": "la_deck_modern_se",
+          "center": [
+            "la_deck_modern_cA",
+            "la_deck_modern_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "left": "la_wall_modern_gf_l",
+          "mids": [
+            "la_wall_modern_gf_m"
+          ],
+          "right": "la_wall_modern_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 2,
+          "w": 7,
+          "left": "gl_roof_steel_ridge_l",
+          "mids": [
+            "gl_roof_steel_ridge_m"
+          ],
+          "right": "gl_roof_steel_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 7,
+          "left": "gl_roof_steel_eave_l",
+          "mids": [
+            "gl_roof_steel_eave_m"
+          ],
+          "right": "gl_roof_steel_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 7,
+          "left": "gl_wall_industrial_gf_l",
+          "mids": [
+            "gl_wall_industrial_gf_m"
+          ],
+          "right": "gl_wall_industrial_gf_r"
+        },
+        {
+          "part": "gl_prop_penthouse_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "la_prop_sat_dish",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "la_win_brise",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "la_win_brise",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "la_door_glass_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 9,
+          "y": 8
+        }
+      ],
+      "dualCells": 19,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_colon_freezone_bonded_depot.png"
+    },
+    {
+      "id": "m090_regional_colectivo_bus_depot",
+      "packId": "m090_latam_port_industrial",
+      "packCode": "m090",
+      "region": "latam",
+      "nameKo": "지방 소도시 콜렉티보·미니버스 정류장",
+      "nameEn": "Regional Colectivo & Minibus Terminal Depot",
+      "category": "transit",
+      "style": "latam-colectivo-depot",
+      "interior": "bus_terminal",
+      "width": 10,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:transit",
+        "pack:m090_latam_port_industrial",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "콜렉티보",
+        "미니버스",
+        "버스터미널",
+        "정류장",
+        "지방터미널",
+        "colectivo",
+        "minibus",
+        "bus-depot",
+        "station",
+        "transit"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "h": 2,
+          "nw": "la_deck_conc_nw",
+          "n": "la_deck_conc_n",
+          "ne": "la_deck_conc_ne",
+          "w_edge": "la_deck_conc_w",
+          "e_edge": "la_deck_conc_e",
+          "sw": "la_deck_conc_sw",
+          "s": "la_deck_conc_s",
+          "se": "la_deck_conc_se",
+          "center": [
+            "la_deck_conc_cA",
+            "la_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 10,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "la_wall_yellow_gf_l",
+          "mids": [
+            "la_wall_yellow_gf_m"
+          ],
+          "right": "la_wall_yellow_gf_r"
+        },
+        {
+          "part": "la_prop_tinaco_1x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "la_prop_solar_2x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "la_prop_antenna",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "m090_awning_rodoviaria_3x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m090_awning_rodoviaria_3x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "la_door_shutter_2x1",
+          "x": 6,
+          "y": 5
+        }
+      ],
+      "dualCells": 18,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_regional_colectivo_bus_depot.png"
+    },
+    {
+      "id": "m090_harbor_pilot_captaincy",
+      "packId": "m090_latam_port_industrial",
+      "packCode": "m090",
+      "region": "latam",
+      "nameKo": "항만 도선사·항구감시소 초소청사",
+      "nameEn": "Harbor Pilot & Port Captaincy Watchtower",
+      "category": "civic",
+      "style": "latam-harbor-watch",
+      "interior": "port_office",
+      "width": 7,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "pack:m090_latam_port_industrial",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "도선사",
+        "항만감시소",
+        "항구초소",
+        "선장청",
+        "해양관제",
+        "harbor-pilot",
+        "port-captaincy",
+        "watchtower",
+        "maritime",
+        "civic"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "la_deck_modern_nw",
+          "n": "la_deck_modern_n",
+          "ne": "la_deck_modern_ne",
+          "w_edge": "la_deck_modern_w",
+          "e_edge": "la_deck_modern_e",
+          "sw": "la_deck_modern_sw",
+          "s": "la_deck_modern_s",
+          "se": "la_deck_modern_se",
+          "center": [
+            "la_deck_modern_cA",
+            "la_deck_modern_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "la_wall_teal_gf_l",
+          "mids": [
+            "la_wall_teal_gf_m"
+          ],
+          "right": "la_wall_teal_gf_r"
+        },
+        {
+          "part": "m090_prop_customs_cupola_2x1",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "la_prop_antenna",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "la_win_arched",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "la_awning_teal_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "la_win_arched",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "la_door_colonial_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "la_win_arched",
+          "x": 5,
+          "y": 7
+        }
+      ],
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_harbor_pilot_captaincy.png"
+    },
+    {
+      "id": "m090_santos_coffee_silo_roastery",
+      "packId": "m090_latam_port_industrial",
+      "packCode": "m090",
+      "region": "latam",
+      "nameKo": "산토스 커피 생두 사일로·드럼 배전동",
+      "nameEn": "Santos Green-Coffee Silo & Drum Roastery",
+      "category": "industrial",
+      "style": "latam-coffee-silo",
+      "interior": "factory",
+      "width": 9,
+      "height": 9,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "pack:m090_latam_port_industrial",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "커피사일로",
+        "배전공장",
+        "생두창고",
+        "산토스",
+        "로스터리",
+        "coffee-silo",
+        "roastery",
+        "santos",
+        "agro-mill",
+        "industrial"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 3,
+          "nw": "la_deck_conc_nw",
+          "n": "la_deck_conc_n",
+          "ne": "la_deck_conc_ne",
+          "w_edge": "la_deck_conc_w",
+          "e_edge": "la_deck_conc_e",
+          "sw": "la_deck_conc_sw",
+          "s": "la_deck_conc_s",
+          "se": "la_deck_conc_se",
+          "center": [
+            "la_deck_conc_cA",
+            "la_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "left": "gl_wall_industrial_gf_l",
+          "mids": [
+            "gl_wall_industrial_gf_m"
+          ],
+          "right": "gl_wall_industrial_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "nw": "la_deck_conc_nw",
+          "n": "la_deck_conc_n",
+          "ne": "la_deck_conc_ne",
+          "w_edge": "la_deck_conc_w",
+          "e_edge": "la_deck_conc_e",
+          "sw": "la_deck_conc_sw",
+          "s": "la_deck_conc_s",
+          "se": "la_deck_conc_se",
+          "center": [
+            "la_deck_conc_cA",
+            "la_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 4,
+          "left": "la_wall_brick_gf_l",
+          "mids": [
+            "la_wall_brick_gf_m"
+          ],
+          "right": "la_wall_brick_gf_r"
+        },
+        {
+          "part": "m090_prop_coffee_cyclone_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "la_prop_hvac",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "m090_prop_sugar_stack_1x2",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "la_win_arched",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "la_win_arched",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "la_awning_orange_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "m090_door_crane_roller_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "la_door_house_1x1",
+          "x": 6,
+          "y": 8
+        }
+      ],
+      "dualCells": 18,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_santos_coffee_silo_roastery.png"
+    },
+    {
+      "id": "m090_port_shipyard_foundry",
+      "packId": "m090_latam_port_industrial",
+      "packCode": "m090",
+      "region": "latam",
+      "nameKo": "카야오·발파라이소 조선소 선박수리 주물공장",
+      "nameEn": "Callao-Valparaiso Shipyard Marine Foundry",
+      "category": "industrial",
+      "style": "latam-shipyard-foundry",
+      "interior": "foundry",
+      "width": 12,
+      "height": 8,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "pack:m090_latam_port_industrial",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "조선소",
+        "선박수리",
+        "주물공장",
+        "철공소",
+        "항만공장",
+        "shipyard",
+        "marine-foundry",
+        "metalworks",
+        "callao",
+        "industrial"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "gl_roof_steel_ridge_l",
+          "mids": [
+            "gl_roof_steel_ridge_m"
+          ],
+          "right": "gl_roof_steel_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "gl_roof_steel_slope_l",
+          "mids": [
+            "gl_roof_steel_slope_mA",
+            "gl_roof_steel_slope_mB"
+          ],
+          "right": "gl_roof_steel_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "gl_roof_steel_eave_l",
+          "mids": [
+            "gl_roof_steel_eave_m"
+          ],
+          "right": "gl_roof_steel_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "gl_wall_industrial_gf_l",
+          "mids": [
+            "gl_wall_industrial_gf_m"
+          ],
+          "right": "gl_wall_industrial_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 8,
+          "y": 1,
+          "w": 4,
+          "h": 2,
+          "nw": "la_deck_conc_nw",
+          "n": "la_deck_conc_n",
+          "ne": "la_deck_conc_ne",
+          "w_edge": "la_deck_conc_w",
+          "e_edge": "la_deck_conc_e",
+          "sw": "la_deck_conc_sw",
+          "s": "la_deck_conc_s",
+          "se": "la_deck_conc_se",
+          "center": [
+            "la_deck_conc_cA",
+            "la_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 3,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 4,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 7,
+          "w": 4,
+          "left": "la_wall_brick_gf_l",
+          "mids": [
+            "la_wall_brick_gf_m"
+          ],
+          "right": "la_wall_brick_gf_r"
+        },
+        {
+          "part": "m090_prop_sugar_stack_1x2",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "m090_door_crane_roller_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m090_door_crane_roller_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 9,
+          "y": 7
+        }
+      ],
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_port_shipyard_foundry.png"
+    },
+    {
+      "id": "m090_rum_molasses_distillery",
+      "packId": "m090_latam_port_industrial",
+      "packCode": "m090",
+      "region": "latam",
+      "nameKo": "카리브 사탕수수 당밀·럼 증류공장",
+      "nameEn": "Caribbean Molasses & Rum Distillery",
+      "category": "industrial",
+      "style": "latam-distillery",
+      "interior": "distillery",
+      "width": 10,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "pack:m090_latam_port_industrial",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "럼증류소",
+        "당밀공장",
+        "사탕수수",
+        "카리브",
+        "양조장",
+        "rum-distillery",
+        "molasses",
+        "sugarcane",
+        "caribbean",
+        "industrial"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "la_roof_terra_ridge_l",
+          "mids": [
+            "la_roof_terra_ridge_m"
+          ],
+          "right": "la_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "la_roof_terra_eave_l",
+          "mids": [
+            "la_roof_terra_eave_m"
+          ],
+          "right": "la_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "la_wall_brick_gf_l",
+          "mids": [
+            "la_wall_brick_gf_m"
+          ],
+          "right": "la_wall_brick_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 6,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "la_deck_conc_nw",
+          "n": "la_deck_conc_n",
+          "ne": "la_deck_conc_ne",
+          "w_edge": "la_deck_conc_w",
+          "e_edge": "la_deck_conc_e",
+          "sw": "la_deck_conc_sw",
+          "s": "la_deck_conc_s",
+          "se": "la_deck_conc_se",
+          "center": [
+            "la_deck_conc_cA",
+            "la_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 2,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 3,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 4,
+          "left": "la_wall_brick_gf_l",
+          "mids": [
+            "la_wall_brick_gf_m"
+          ],
+          "right": "la_wall_brick_gf_r"
+        },
+        {
+          "part": "m090_prop_sugar_stack_1x2",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "la_prop_tinaco_1x1",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "la_win_arched",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "la_win_arched",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "la_win_arched",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "la_prop_bougainvillea_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "la_door_colonial_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 6,
+          "y": 7
+        }
+      ],
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_rum_molasses_distillery.png"
+    },
+    {
+      "id": "m090_valparaiso_hill_cable_workshop",
+      "packId": "m090_latam_port_industrial",
+      "packCode": "m090",
+      "region": "latam",
+      "nameKo": "발파라이소 언덕 케이블카 권양기계실",
+      "nameEn": "Valparaiso Hillside Cable-Car Winch Workshop",
+      "category": "transit",
+      "style": "latam-cable-winch",
+      "interior": "workshop",
+      "width": 6,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:transit",
+        "pack:m090_latam_port_industrial",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "권양실",
+        "케이블카",
+        "기계실",
+        "발파라이소",
+        "아센소르",
+        "winch-house",
+        "cable-car",
+        "ascensor",
+        "valparaiso",
+        "transit"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "la_deck_conc_nw",
+          "n": "la_deck_conc_n",
+          "ne": "la_deck_conc_ne",
+          "w_edge": "la_deck_conc_w",
+          "e_edge": "la_deck_conc_e",
+          "sw": "la_deck_conc_sw",
+          "s": "la_deck_conc_s",
+          "se": "la_deck_conc_se",
+          "center": [
+            "la_deck_conc_cA",
+            "la_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "la_wall_brick_gf_l",
+          "mids": [
+            "la_wall_brick_gf_m"
+          ],
+          "right": "la_wall_brick_gf_r"
+        },
+        {
+          "part": "m090_prop_ascensor_house_2x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "la_awning_orange_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "la_door_shutter_2x1",
+          "x": 2,
+          "y": 6
+        }
+      ],
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_valparaiso_hill_cable_workshop.png"
+    },
+    {
+      "id": "m090_port_tire_welding_shop",
+      "packId": "m090_latam_port_industrial",
+      "packCode": "m090",
+      "region": "latam",
+      "nameKo": "항만 부두 타이어·용접 간이정비소",
+      "nameEn": "Dockside Tire & Welding Service Bay",
+      "category": "service",
+      "style": "latam-dock-garage",
+      "interior": "garage",
+      "width": 5,
+      "height": 5,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:service",
+        "pack:m090_latam_port_industrial",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "타이어정비",
+        "용접소",
+        "간이정비소",
+        "부두정비",
+        "카센터",
+        "tire-shop",
+        "welding-bay",
+        "dockside-garage",
+        "service"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "la_roof_tin_blue_ridge_l",
+          "mids": [
+            "la_roof_tin_blue_ridge_m"
+          ],
+          "right": "la_roof_tin_blue_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "la_roof_tin_blue_eave_l",
+          "mids": [
+            "la_roof_tin_blue_eave_m"
+          ],
+          "right": "la_roof_tin_blue_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "la_wall_yellow_gf_l",
+          "mids": [
+            "la_wall_yellow_gf_m"
+          ],
+          "right": "la_wall_yellow_gf_r"
+        },
+        {
+          "part": "la_awning_teal_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m090_door_crane_roller_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 3,
+          "y": 4
+        }
+      ],
+      "dualCells": 5,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_port_tire_welding_shop.png"
+    },
+    {
+      "id": "m090_panama_freight_forwarding_hub",
+      "packId": "m090_latam_port_industrial",
+      "packCode": "m090",
+      "region": "latam",
+      "nameKo": "파나마 항만 복합화물·컨테이너 운송터미널",
+      "nameEn": "Panama Intermodal Freight & Container Terminal",
+      "category": "industrial",
+      "style": "latam-intermodal-hub",
+      "interior": "freight_terminal",
+      "width": 13,
+      "height": 9,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 10,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "pack:m090_latam_port_industrial",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "파나마",
+        "복합화물",
+        "컨테이너터미널",
+        "항만물류",
+        "운송터미널",
+        "panama",
+        "intermodal",
+        "freight-terminal",
+        "container-port",
+        "logistics"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "la_deck_modern_nw",
+          "n": "la_deck_modern_n",
+          "ne": "la_deck_modern_ne",
+          "w_edge": "la_deck_modern_w",
+          "e_edge": "la_deck_modern_e",
+          "sw": "la_deck_modern_sw",
+          "s": "la_deck_modern_s",
+          "se": "la_deck_modern_se",
+          "center": [
+            "la_deck_modern_cA",
+            "la_deck_modern_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 5,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 5,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 5,
+          "left": "la_wall_glass_l",
+          "mids": [
+            "la_wall_glass_mA",
+            "la_wall_glass_mB"
+          ],
+          "right": "la_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 5,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 5,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 5,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 5,
+          "left": "la_wall_modern_gf_l",
+          "mids": [
+            "la_wall_modern_gf_m"
+          ],
+          "right": "la_wall_modern_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "gl_roof_steel_ridge_l",
+          "mids": [
+            "gl_roof_steel_ridge_m"
+          ],
+          "right": "gl_roof_steel_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "gl_roof_steel_eave_l",
+          "mids": [
+            "gl_roof_steel_eave_m"
+          ],
+          "right": "gl_roof_steel_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "gl_wall_industrial_gf_l",
+          "mids": [
+            "gl_wall_industrial_gf_m"
+          ],
+          "right": "gl_wall_industrial_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 9,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "nw": "la_deck_conc_nw",
+          "n": "la_deck_conc_n",
+          "ne": "la_deck_conc_ne",
+          "w_edge": "la_deck_conc_w",
+          "e_edge": "la_deck_conc_e",
+          "sw": "la_deck_conc_sw",
+          "s": "la_deck_conc_s",
+          "se": "la_deck_conc_se",
+          "center": [
+            "la_deck_conc_cA",
+            "la_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 4,
+          "w": 4,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 5,
+          "w": 4,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 6,
+          "w": 4,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 7,
+          "w": 4,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 8,
+          "w": 4,
+          "left": "la_wall_teal_gf_l",
+          "mids": [
+            "la_wall_teal_gf_m"
+          ],
+          "right": "la_wall_teal_gf_r"
+        },
+        {
+          "part": "m090_prop_customs_cupola_2x1",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "la_prop_sat_dish",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "la_prop_hvac",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "la_prop_tinaco_1x1",
+          "x": 11,
+          "y": 2
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "la_win_brise",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "la_win_brise",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "m090_awning_rodoviaria_3x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "m090_awning_rodoviaria_3x1",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "m090_door_crane_roller_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 10,
+          "y": 8
+        }
+      ],
+      "dualCells": 23,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_panama_freight_forwarding_hub.png"
+    }
+  ]
+}

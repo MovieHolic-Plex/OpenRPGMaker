@@ -1,0 +1,5660 @@
+{
+  "packId": "m040_us_coastal_west",
+  "packCode": "m040",
+  "region": "us",
+  "title": "미국 서부·마이애미·지역 건축 20종",
+  "count": 20,
+  "uniqueTilesInPack": 209,
+  "buildings": [
+    {
+      "id": "m040_sf_victorian_house",
+      "packId": "m040_us_coastal_west",
+      "packCode": "m040",
+      "region": "us",
+      "nameKo": "샌프란시스코 빅토리안 베이윈도우 주택",
+      "nameEn": "San Francisco Bay-Window Victorian House",
+      "category": "residential",
+      "style": "us-victorian",
+      "interior": "house",
+      "width": 6,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m040_us_coastal_west",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "san-francisco",
+        "victorian",
+        "bay-window",
+        "west-coast",
+        "샌프란시스코",
+        "빅토리안",
+        "주택"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "gl_roof_teal_ridge_l",
+          "mids": [
+            "gl_roof_teal_ridge_m"
+          ],
+          "right": "gl_roof_teal_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "gl_roof_teal_slope_l",
+          "mids": [
+            "gl_roof_teal_slope_mA",
+            "gl_roof_teal_slope_mB"
+          ],
+          "right": "gl_roof_teal_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "gl_roof_teal_eave_l",
+          "mids": [
+            "gl_roof_teal_eave_m"
+          ],
+          "right": "gl_roof_teal_eave_r"
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA",
+            "us_wall_suburb_blue_mB"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA",
+            "us_wall_suburb_blue_mB"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA",
+            "us_wall_suburb_blue_mB"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "us_wall_suburb_blue_gf_l",
+          "mids": [
+            "us_wall_suburb_blue_gf_m"
+          ],
+          "right": "us_wall_suburb_blue_gf_r"
+        },
+        {
+          "part": "m040_win_sf_bay_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m040_win_sf_bay_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "us_door_stoop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m040_win_sf_bay_2x1",
+          "x": 3,
+          "y": 6
+        }
+      ],
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_sf_victorian_house.png"
+    },
+    {
+      "id": "m040_sf_painted_ladies",
+      "packId": "m040_us_coastal_west",
+      "packCode": "m040",
+      "region": "us",
+      "nameKo": "샌프란시스코 페인티드 레이디스 연립주택",
+      "nameEn": "SF Twin Painted-Lady Rowhouse",
+      "category": "residential",
+      "style": "us-victorian",
+      "interior": "apartment",
+      "width": 10,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m040_us_coastal_west",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "san-francisco",
+        "painted-ladies",
+        "rowhouse",
+        "victorian",
+        "샌프란시스코",
+        "연립주택",
+        "빅토리안"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "gl_roof_teal_ridge_l",
+          "mids": [
+            "gl_roof_teal_ridge_m"
+          ],
+          "right": "gl_roof_teal_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "gl_roof_teal_eave_l",
+          "mids": [
+            "gl_roof_teal_eave_m"
+          ],
+          "right": "gl_roof_teal_eave_r"
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA",
+            "us_wall_suburb_blue_mB"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA",
+            "us_wall_suburb_blue_mB"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA",
+            "us_wall_suburb_blue_mB"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA",
+            "us_wall_suburb_blue_mB"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA",
+            "us_wall_suburb_blue_mB"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "us_wall_suburb_blue_gf_l",
+          "mids": [
+            "us_wall_suburb_blue_gf_m"
+          ],
+          "right": "us_wall_suburb_blue_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 1,
+          "w": 5,
+          "left": "us_roof_red_ridge_l",
+          "mids": [
+            "us_roof_red_ridge_m"
+          ],
+          "right": "us_roof_red_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 2,
+          "w": 5,
+          "left": "us_roof_red_eave_l",
+          "mids": [
+            "us_roof_red_eave_m"
+          ],
+          "right": "us_roof_red_eave_r"
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 5,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 5,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 5,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 5,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 5,
+          "left": "us_wall_clapboard_gf_l",
+          "mids": [
+            "us_wall_clapboard_gf_m"
+          ],
+          "right": "us_wall_clapboard_gf_r"
+        },
+        {
+          "part": "m040_win_sf_bay_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m040_win_sf_bay_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "m040_win_sf_bay_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "us_door_stoop_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "m040_win_sf_bay_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "m040_win_sf_bay_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "us_door_stoop_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 8,
+          "y": 7
+        }
+      ],
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_sf_painted_ladies.png"
+    },
+    {
+      "id": "m040_miami_artdeco_hotel",
+      "packId": "m040_us_coastal_west",
+      "packCode": "m040",
+      "region": "us",
+      "nameKo": "마이애미 비치 파스텔 아르데코 호텔",
+      "nameEn": "Miami Beach Pastel Art Deco Hotel",
+      "category": "commercial",
+      "style": "us-miami-deco",
+      "interior": "hotel",
+      "width": 10,
+      "height": 9,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "pack:m040_us_coastal_west",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "miami",
+        "art-deco",
+        "hotel",
+        "beach",
+        "pastel",
+        "마이애미",
+        "아르데코",
+        "호텔"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "part": "us_prop_penthouse_2x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 8,
+          "w": 6,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 2,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 2,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 2,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 2,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 2,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 2,
+          "left": "us_wall_artdeco_gf_l",
+          "mids": [
+            "us_wall_artdeco_gf_m"
+          ],
+          "right": "us_wall_artdeco_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 8,
+          "y": 2,
+          "w": 2,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 4,
+          "w": 2,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 2,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 2,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 7,
+          "w": 2,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
+          "w": 2,
+          "left": "us_wall_artdeco_gf_l",
+          "mids": [
+            "us_wall_artdeco_gf_m"
+          ],
+          "right": "us_wall_artdeco_gf_r"
+        },
+        {
+          "part": "m040_sign_miami_neon_2x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "us_win_arched",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "m040_sign_miami_neon_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "m040_prop_palm_terrace_1x2",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "m040_prop_palm_terrace_1x2",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 6,
+          "y": 8
+        }
+      ],
+      "dualCells": 38,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_miami_artdeco_hotel.png"
+    },
+    {
+      "id": "m040_miami_neon_cafe",
+      "packId": "m040_us_coastal_west",
+      "packCode": "m040",
+      "region": "us",
+      "nameKo": "마이애미 오션드라이브 네온 카페",
+      "nameEn": "Miami Ocean Drive Neon Cafe",
+      "category": "commercial",
+      "style": "us-miami-deco",
+      "interior": "cafe",
+      "width": 8,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m040_us_coastal_west",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "miami",
+        "ocean-drive",
+        "neon",
+        "cafe",
+        "art-deco",
+        "마이애미",
+        "네온",
+        "카페"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_solar_2x1",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "us_wall_artdeco_gf_l",
+          "mids": [
+            "us_wall_artdeco_gf_m"
+          ],
+          "right": "us_wall_artdeco_gf_r"
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m040_sign_miami_neon_2x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m040_prop_palm_terrace_1x2",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "m040_prop_palm_terrace_1x2",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_door_diner_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 5,
+          "y": 5
+        }
+      ],
+      "dualCells": 25,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_miami_neon_cafe.png"
+    },
+    {
+      "id": "m040_nola_french_quarter",
+      "packId": "m040_us_coastal_west",
+      "packCode": "m040",
+      "region": "us",
+      "nameKo": "뉴올리언스 프렌치쿼터 철제발코니 주택",
+      "nameEn": "New Orleans French Quarter Balcony House",
+      "category": "residential",
+      "style": "us-new-orleans",
+      "interior": "apartment",
+      "width": 8,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m040_us_coastal_west",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "new-orleans",
+        "french-quarter",
+        "balcony",
+        "wrought-iron",
+        "뉴올리언스",
+        "프렌치쿼터",
+        "발코니"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "us_roof_red_ridge_l",
+          "mids": [
+            "us_roof_red_ridge_m"
+          ],
+          "right": "us_roof_red_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "us_roof_red_eave_l",
+          "mids": [
+            "us_roof_red_eave_m"
+          ],
+          "right": "us_roof_red_eave_r"
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "us_win_arched",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "us_win_arched",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "us_win_arched",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m040_balc_nola_iron_2x1",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "m040_balc_nola_iron_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "m040_balc_nola_iron_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m040_balc_nola_iron_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_win_arched",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "us_win_arched",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "m040_balc_nola_iron_2x1",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "m040_balc_nola_iron_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "m040_balc_nola_iron_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m040_balc_nola_iron_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "us_door_stoop_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 5,
+          "y": 7
+        }
+      ],
+      "dualCells": 32,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_nola_french_quarter.png"
+    },
+    {
+      "id": "m040_nola_jazz_hall",
+      "packId": "m040_us_coastal_west",
+      "packCode": "m040",
+      "region": "us",
+      "nameKo": "뉴올리언스 코너 재즈홀",
+      "nameEn": "New Orleans Corner Jazz Hall",
+      "category": "commercial",
+      "style": "us-new-orleans",
+      "interior": "tavern",
+      "width": 9,
+      "height": 8,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "pack:m040_us_coastal_west",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "new-orleans",
+        "jazz",
+        "music",
+        "club",
+        "bourbon-street",
+        "뉴올리언스",
+        "재즈홀",
+        "공연장"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "us_deck_tar_nw",
+          "n": "us_deck_tar_n",
+          "ne": "us_deck_tar_ne",
+          "w_edge": "us_deck_tar_w",
+          "e_edge": "us_deck_tar_e",
+          "sw": "us_deck_tar_sw",
+          "s": "us_deck_tar_s",
+          "se": "us_deck_tar_se",
+          "center": [
+            "us_deck_tar_cA",
+            "us_deck_tar_cB"
+          ]
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "us_prop_skylight_2x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 7,
+          "y": 2,
+          "w": 2,
+          "h": 2,
+          "nw": "us_deck_tar_nw",
+          "n": "us_deck_tar_n",
+          "ne": "us_deck_tar_ne",
+          "w_edge": "us_deck_tar_w",
+          "e_edge": "us_deck_tar_e",
+          "sw": "us_deck_tar_sw",
+          "s": "us_deck_tar_s",
+          "se": "us_deck_tar_se",
+          "center": [
+            "us_deck_tar_cA",
+            "us_deck_tar_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 2,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 2,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 2,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 2,
+          "left": "us_wall_artdeco_gf_l",
+          "mids": [
+            "us_wall_artdeco_gf_m"
+          ],
+          "right": "us_wall_artdeco_gf_r"
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "us_win_arched",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "us_win_arched",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m040_balc_nola_iron_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m040_balc_nola_iron_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "us_sign_motel_1x2",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m040_sign_marquee_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 7,
+          "y": 7
+        }
+      ],
+      "dualCells": 24,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_nola_jazz_hall.png"
+    },
+    {
+      "id": "m040_seattle_coffee_roaster",
+      "packId": "m040_us_coastal_west",
+      "packCode": "m040",
+      "region": "us",
+      "nameKo": "시애틀 시더·글라스 커피 로스터리",
+      "nameEn": "Seattle Cedar-and-Glass Coffee Roaster",
+      "category": "commercial",
+      "style": "us-pacific-nw",
+      "interior": "cafe",
+      "width": 8,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m040_us_coastal_west",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "seattle",
+        "coffee",
+        "roaster",
+        "pacific-northwest",
+        "cafe",
+        "시애틀",
+        "커피",
+        "로스터리"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "gl_roof_steel_ridge_l",
+          "mids": [
+            "gl_roof_steel_ridge_m"
+          ],
+          "right": "gl_roof_steel_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "gl_roof_steel_eave_l",
+          "mids": [
+            "gl_roof_steel_eave_m"
+          ],
+          "right": "gl_roof_steel_eave_r"
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 6,
+          "y": 1,
+          "w": 2,
+          "h": 2,
+          "nw": "us_deck_metal_nw",
+          "n": "us_deck_metal_n",
+          "ne": "us_deck_metal_ne",
+          "w_edge": "us_deck_metal_w",
+          "e_edge": "us_deck_metal_e",
+          "sw": "us_deck_metal_sw",
+          "s": "us_deck_metal_s",
+          "se": "us_deck_metal_se",
+          "center": [
+            "us_deck_metal_cA",
+            "us_deck_metal_cB"
+          ]
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 3,
+          "w": 2,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 2,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 2,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 2,
+          "left": "us_wall_glass_gf_l",
+          "mids": [
+            "us_wall_glass_gf_m"
+          ],
+          "right": "us_wall_glass_gf_r"
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "us_awning_green_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_awning_green_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 6,
+          "y": 6
+        }
+      ],
+      "dualCells": 19,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_seattle_coffee_roaster.png"
+    },
+    {
+      "id": "m040_portland_food_hall",
+      "packId": "m040_us_coastal_west",
+      "packCode": "m040",
+      "region": "us",
+      "nameKo": "포틀랜드 크래프트 푸드홀",
+      "nameEn": "Portland Craft Food-Hall Building",
+      "category": "commercial",
+      "style": "us-pacific-nw",
+      "interior": "market",
+      "width": 11,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m040_us_coastal_west",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "portland",
+        "food-hall",
+        "craft",
+        "market",
+        "warehouse",
+        "포틀랜드",
+        "푸드홀",
+        "마켓"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 11,
+          "h": 2,
+          "nw": "us_deck_tar_nw",
+          "n": "us_deck_tar_n",
+          "ne": "us_deck_tar_ne",
+          "w_edge": "us_deck_tar_w",
+          "e_edge": "us_deck_tar_e",
+          "sw": "us_deck_tar_sw",
+          "s": "us_deck_tar_s",
+          "se": "us_deck_tar_se",
+          "center": [
+            "us_deck_tar_cA",
+            "us_deck_tar_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 0,
+          "w": 5,
+          "left": "gl_roof_steel_ridge_l",
+          "mids": [
+            "gl_roof_steel_ridge_m"
+          ],
+          "right": "gl_roof_steel_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 1,
+          "w": 5,
+          "left": "gl_roof_steel_eave_l",
+          "mids": [
+            "gl_roof_steel_eave_m"
+          ],
+          "right": "gl_roof_steel_eave_r"
+        },
+        {
+          "part": "us_prop_skylight_2x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "us_prop_skylight_2x1",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 11,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 11,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 11,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 11,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "m040_sign_marquee_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "us_awning_green_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "us_awning_blue_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "us_door_warehouse_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "us_door_diner_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 9,
+          "y": 6
+        }
+      ],
+      "dualCells": 28,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_portland_food_hall.png"
+    },
+    {
+      "id": "m040_ca_mission_villa",
+      "packId": "m040_us_coastal_west",
+      "packCode": "m040",
+      "region": "us",
+      "nameKo": "캘리포니아 스패니시 미션 스터코 빌라",
+      "nameEn": "California Spanish-Mission Stucco Villa",
+      "category": "residential",
+      "style": "us-spanish-mission",
+      "interior": "house",
+      "width": 9,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m040_us_coastal_west",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "california",
+        "spanish-mission",
+        "stucco",
+        "villa",
+        "terracotta",
+        "캘리포니아",
+        "스패니시",
+        "빌라"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "gl_roof_terra_ridge_l",
+          "mids": [
+            "gl_roof_terra_ridge_m"
+          ],
+          "right": "gl_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "gl_roof_terra_eave_l",
+          "mids": [
+            "gl_roof_terra_eave_m"
+          ],
+          "right": "gl_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 7,
+          "y": 0,
+          "w": 2,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "part": "m040_crown_cupola_2x2",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 2,
+          "w": 2,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 3,
+          "w": 2,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 2,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 2,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 2,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "m040_balc_nola_iron_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "m040_prop_palm_terrace_1x2",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "m040_prop_palm_terrace_1x2",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "gl_door_souq_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 4,
+          "y": 6
+        }
+      ],
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_ca_mission_villa.png"
+    },
+    {
+      "id": "m040_la_courtyard_apt",
+      "packId": "m040_us_coastal_west",
+      "packCode": "m040",
+      "region": "us",
+      "nameKo": "로스앤젤레스 야자수 중정 아파트",
+      "nameEn": "Los Angeles Palm-Trim Courtyard Apartment",
+      "category": "residential",
+      "style": "us-la-courtyard",
+      "interior": "apartment",
+      "width": 10,
+      "height": 8,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:residential",
+        "pack:m040_us_coastal_west",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "los-angeles",
+        "courtyard",
+        "apartment",
+        "palm",
+        "california",
+        "로스앤젤레스",
+        "중정",
+        "아파트"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "left": "gl_roof_terra_ridge_l",
+          "mids": [
+            "gl_roof_terra_ridge_m"
+          ],
+          "right": "gl_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "left": "gl_roof_terra_eave_l",
+          "mids": [
+            "gl_roof_terra_eave_m"
+          ],
+          "right": "gl_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 0,
+          "w": 4,
+          "left": "gl_roof_terra_ridge_l",
+          "mids": [
+            "gl_roof_terra_ridge_m"
+          ],
+          "right": "gl_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 1,
+          "w": 4,
+          "left": "gl_roof_terra_eave_l",
+          "mids": [
+            "gl_roof_terra_eave_m"
+          ],
+          "right": "gl_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 2,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 3,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 1,
+          "w": 2,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 2,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 2,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 2,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 2,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "left": "us_wall_artdeco_gf_l",
+          "mids": [
+            "us_wall_artdeco_gf_m"
+          ],
+          "right": "us_wall_artdeco_gf_r"
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "us_win_arched",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "us_win_arched",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "us_win_arched",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "m040_balc_nola_iron_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m040_balc_nola_iron_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m040_prop_palm_terrace_1x2",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "m040_prop_palm_terrace_1x2",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 7,
+          "y": 7
+        }
+      ],
+      "dualCells": 26,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_la_courtyard_apt.png"
+    },
+    {
+      "id": "m040_santafe_adobe_gallery",
+      "packId": "m040_us_coastal_west",
+      "packCode": "m040",
+      "region": "us",
+      "nameKo": "산타페 어도비 모던 갤러리",
+      "nameEn": "Santa Fe Adobe-Modern Gallery",
+      "category": "cultural",
+      "style": "us-southwest-adobe",
+      "interior": "gallery",
+      "width": 9,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:cultural",
+        "pack:m040_us_coastal_west",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "santa-fe",
+        "adobe",
+        "southwest",
+        "gallery",
+        "new-mexico",
+        "산타페",
+        "어도비",
+        "갤러리"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 3,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 6,
+          "y": 1,
+          "w": 3,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 3,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 3,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "part": "gl_prop_solar_2x1",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 5,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "gl_win_mashrabiya",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "gl_win_mashrabiya",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_door_souq_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 6,
+          "y": 5
+        }
+      ],
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_santafe_adobe_gallery.png"
+    },
+    {
+      "id": "m040_texas_ranch_house",
+      "packId": "m040_us_coastal_west",
+      "packCode": "m040",
+      "region": "us",
+      "nameKo": "텍사스 스톤 포치 랜치 하우스",
+      "nameEn": "Texas Stone-and-Porch Ranch House",
+      "category": "residential",
+      "style": "us-texas-ranch",
+      "interior": "house",
+      "width": 10,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m040_us_coastal_west",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "texas",
+        "ranch",
+        "stone",
+        "porch",
+        "southwest",
+        "텍사스",
+        "랜치하우스",
+        "석조주택"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "left": "us_roof_shingle_ridge_l",
+          "mids": [
+            "us_roof_shingle_ridge_m"
+          ],
+          "right": "us_roof_shingle_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 10,
+          "left": "us_roof_shingle_slope_l",
+          "mids": [
+            "us_roof_shingle_slope_mA",
+            "us_roof_shingle_slope_mB"
+          ],
+          "right": "us_roof_shingle_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 10,
+          "left": "us_roof_shingle_eave_l",
+          "mids": [
+            "us_roof_shingle_eave_m"
+          ],
+          "right": "us_roof_shingle_eave_r"
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_door_stoop_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 7,
+          "y": 5
+        }
+      ],
+      "dualCells": 18,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_texas_ranch_house.png"
+    },
+    {
+      "id": "m040_austin_honkytonk",
+      "packId": "m040_us_coastal_west",
+      "packCode": "m040",
+      "region": "us",
+      "nameKo": "오스틴 라이브뮤직 홍키통크 홀",
+      "nameEn": "Austin Live-Music Honky-Tonk Hall",
+      "category": "commercial",
+      "style": "us-texas-music",
+      "interior": "tavern",
+      "width": 10,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m040_us_coastal_west",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "austin",
+        "texas",
+        "live-music",
+        "honky-tonk",
+        "neon",
+        "오스틴",
+        "라이브뮤직",
+        "공연장"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 10,
+          "left": "us_roof_red_ridge_l",
+          "mids": [
+            "us_roof_red_ridge_m"
+          ],
+          "right": "us_roof_red_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 10,
+          "left": "us_roof_red_eave_l",
+          "mids": [
+            "us_roof_red_eave_m"
+          ],
+          "right": "us_roof_red_eave_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "us_deck_tar_nw",
+          "n": "us_deck_tar_n",
+          "ne": "us_deck_tar_ne",
+          "w_edge": "us_deck_tar_w",
+          "e_edge": "us_deck_tar_e",
+          "sw": "us_deck_tar_sw",
+          "s": "us_deck_tar_s",
+          "se": "us_deck_tar_se",
+          "center": [
+            "us_deck_tar_cA",
+            "us_deck_tar_cB"
+          ]
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 6,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "us_wall_clapboard_gf_l",
+          "mids": [
+            "us_wall_clapboard_gf_m"
+          ],
+          "right": "us_wall_clapboard_gf_r"
+        },
+        {
+          "part": "m040_sign_marquee_2x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "us_sign_motel_1x2",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "us_sign_motel_1x2",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "us_sign_diner_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "us_door_diner_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 7,
+          "y": 6
+        }
+      ],
+      "dualCells": 23,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_austin_honkytonk.png"
+    },
+    {
+      "id": "m040_coastal_surf_shop",
+      "packId": "m040_us_coastal_west",
+      "packCode": "m040",
+      "region": "us",
+      "nameKo": "해변 서핑·보드 대여샵",
+      "nameEn": "Coastal Surf & Board Rental Shop",
+      "category": "commercial",
+      "style": "us-coastal",
+      "interior": "shop",
+      "width": 7,
+      "height": 5,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 4,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m040_us_coastal_west",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "surf",
+        "beach",
+        "coastal",
+        "california",
+        "shop",
+        "서핑샵",
+        "해변",
+        "상점"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "us_roof_slate_ridge_l",
+          "mids": [
+            "us_roof_slate_ridge_m"
+          ],
+          "right": "us_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "us_roof_slate_eave_l",
+          "mids": [
+            "us_roof_slate_eave_m"
+          ],
+          "right": "us_roof_slate_eave_r"
+        },
+        {
+          "part": "gl_prop_solar_2x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA",
+            "us_wall_suburb_blue_mB"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA",
+            "us_wall_suburb_blue_mB"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "us_wall_suburb_blue_gf_l",
+          "mids": [
+            "us_wall_suburb_blue_gf_m"
+          ],
+          "right": "us_wall_suburb_blue_gf_r"
+        },
+        {
+          "part": "m040_sign_miami_neon_2x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "us_awning_blue_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m040_prop_palm_terrace_1x2",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "m040_prop_palm_terrace_1x2",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "us_door_porch_1x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 3,
+          "y": 4
+        }
+      ],
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_coastal_surf_shop.png"
+    },
+    {
+      "id": "m040_capecod_lighthouse_cottage",
+      "packId": "m040_us_coastal_west",
+      "packCode": "m040",
+      "region": "us",
+      "nameKo": "케이프코드 등대지기 코티지",
+      "nameEn": "Cape Cod Lighthouse-Keeper Cottage",
+      "category": "residential",
+      "style": "us-coastal-newengland",
+      "interior": "house",
+      "width": 8,
+      "height": 8,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m040_us_coastal_west",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "cape-cod",
+        "lighthouse",
+        "cottage",
+        "coastal",
+        "new-england",
+        "케이프코드",
+        "등대",
+        "코티지"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 6,
+          "y": 0,
+          "w": 2,
+          "h": 2,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "part": "m040_crown_cupola_2x2",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 2,
+          "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 3,
+          "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 2,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "us_roof_slate_ridge_l",
+          "mids": [
+            "us_roof_slate_ridge_m"
+          ],
+          "right": "us_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "us_roof_slate_eave_l",
+          "mids": [
+            "us_roof_slate_eave_m"
+          ],
+          "right": "us_roof_slate_eave_r"
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA",
+            "us_wall_suburb_blue_mB"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA",
+            "us_wall_suburb_blue_mB"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "us_wall_suburb_blue_gf_l",
+          "mids": [
+            "us_wall_suburb_blue_gf_m"
+          ],
+          "right": "us_wall_suburb_blue_gf_r"
+        },
+        {
+          "part": "us_win_arched",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "us_win_arched",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "us_door_porch_1x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "gl_door_apt_1x1",
+          "x": 6,
+          "y": 7
+        }
+      ],
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_capecod_lighthouse_cottage.png"
+    },
+    {
+      "id": "m040_wharf_seafood_house",
+      "packId": "m040_us_coastal_west",
+      "packCode": "m040",
+      "region": "us",
+      "nameKo": "피셔맨스 워프 해산물 식당",
+      "nameEn": "Fisherman's Wharf Seafood House",
+      "category": "commercial",
+      "style": "us-waterfront",
+      "interior": "restaurant",
+      "width": 10,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m040_us_coastal_west",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "wharf",
+        "seafood",
+        "san-francisco",
+        "restaurant",
+        "waterfront",
+        "피셔맨스워프",
+        "해산물",
+        "식당"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 10,
+          "left": "us_roof_red_ridge_l",
+          "mids": [
+            "us_roof_red_ridge_m"
+          ],
+          "right": "us_roof_red_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 10,
+          "left": "us_roof_red_eave_l",
+          "mids": [
+            "us_roof_red_eave_m"
+          ],
+          "right": "us_roof_red_eave_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "us_deck_metal_nw",
+          "n": "us_deck_metal_n",
+          "ne": "us_deck_metal_ne",
+          "w_edge": "us_deck_metal_w",
+          "e_edge": "us_deck_metal_e",
+          "sw": "us_deck_metal_sw",
+          "s": "us_deck_metal_s",
+          "se": "us_deck_metal_se",
+          "center": [
+            "us_deck_metal_cA",
+            "us_deck_metal_cB"
+          ]
+        },
+        {
+          "part": "m040_crown_cupola_2x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "us_wall_clapboard_gf_l",
+          "mids": [
+            "us_wall_clapboard_gf_m"
+          ],
+          "right": "us_wall_clapboard_gf_r"
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "us_sign_diner_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "us_awning_blue_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_awning_blue_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "us_door_diner_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 7,
+          "y": 6
+        }
+      ],
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_wharf_seafood_house.png"
+    },
+    {
+      "id": "m040_hollywood_neon_theater",
+      "packId": "m040_us_coastal_west",
+      "packCode": "m040",
+      "region": "us",
+      "nameKo": "할리우드 레트로 네온 극장",
+      "nameEn": "Hollywood Retro Neon Theater",
+      "category": "cultural",
+      "style": "us-hollywood-deco",
+      "interior": "cinema",
+      "width": 10,
+      "height": 9,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:cultural",
+        "pack:m040_us_coastal_west",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "hollywood",
+        "theater",
+        "cinema",
+        "retro",
+        "neon",
+        "art-deco",
+        "할리우드",
+        "극장",
+        "네온"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "us_deck_conc_nw",
+          "n": "us_deck_conc_n",
+          "ne": "us_deck_conc_ne",
+          "w_edge": "us_deck_conc_w",
+          "e_edge": "us_deck_conc_e",
+          "sw": "us_deck_conc_sw",
+          "s": "us_deck_conc_s",
+          "se": "us_deck_conc_se",
+          "center": [
+            "us_deck_conc_cA",
+            "us_deck_conc_cB"
+          ]
+        },
+        {
+          "part": "us_prop_antenna",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "us_prop_penthouse_2x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 6,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 6,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 6,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 6,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 6,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 6,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 8,
+          "w": 6,
+          "left": "us_wall_artdeco_gf_l",
+          "mids": [
+            "us_wall_artdeco_gf_m"
+          ],
+          "right": "us_wall_artdeco_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 2,
+          "h": 2,
+          "nw": "us_deck_conc_nw",
+          "n": "us_deck_conc_n",
+          "ne": "us_deck_conc_ne",
+          "w_edge": "us_deck_conc_w",
+          "e_edge": "us_deck_conc_e",
+          "sw": "us_deck_conc_sw",
+          "s": "us_deck_conc_s",
+          "se": "us_deck_conc_se",
+          "center": [
+            "us_deck_conc_cA",
+            "us_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 2,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 8,
+          "y": 2,
+          "w": 2,
+          "h": 2,
+          "nw": "us_deck_conc_nw",
+          "n": "us_deck_conc_n",
+          "ne": "us_deck_conc_ne",
+          "w_edge": "us_deck_conc_w",
+          "e_edge": "us_deck_conc_e",
+          "sw": "us_deck_conc_sw",
+          "s": "us_deck_conc_s",
+          "se": "us_deck_conc_se",
+          "center": [
+            "us_deck_conc_cA",
+            "us_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 4,
+          "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 7,
+          "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
+          "w": 2,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "m040_sign_miami_neon_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "us_sign_motel_1x2",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "us_sign_motel_1x2",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "us_win_arched",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "us_win_arched",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m040_sign_marquee_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "m040_sign_marquee_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "m040_prop_palm_terrace_1x2",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "m040_prop_palm_terrace_1x2",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 6,
+          "y": 8
+        }
+      ],
+      "dualCells": 26,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_hollywood_neon_theater.png"
+    },
+    {
+      "id": "m040_silicon_valley_office",
+      "packId": "m040_us_coastal_west",
+      "packCode": "m040",
+      "region": "us",
+      "nameKo": "실리콘밸리 글라스·팀버 테크 오피스",
+      "nameEn": "Silicon Valley Glass-Timber Tech Office",
+      "category": "commercial",
+      "style": "us-silicon-valley",
+      "interior": "office",
+      "width": 11,
+      "height": 8,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "pack:m040_us_coastal_west",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "silicon-valley",
+        "tech",
+        "office",
+        "campus",
+        "solar",
+        "glass",
+        "실리콘밸리",
+        "테크오피스",
+        "사옥"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 11,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "part": "gl_prop_solar_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_solar_2x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_solar_2x1",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 11,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 11,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 11,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 11,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 11,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 11,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m040_prop_palm_terrace_1x2",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "m040_prop_palm_terrace_1x2",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 7,
+          "y": 7
+        }
+      ],
+      "dualCells": 41,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_silicon_valley_office.png"
+    },
+    {
+      "id": "m040_pacific_beach_hotel",
+      "packId": "m040_us_coastal_west",
+      "packCode": "m040",
+      "region": "us",
+      "nameKo": "태평양 비치사이드 리조트 호텔",
+      "nameEn": "Pacific Beachside Resort Hotel",
+      "category": "commercial",
+      "style": "us-pacific-resort",
+      "interior": "hotel",
+      "width": 10,
+      "height": 10,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "pack:m040_us_coastal_west",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "pacific",
+        "beach",
+        "resort",
+        "hotel",
+        "california",
+        "oceanfront",
+        "태평양",
+        "비치호텔",
+        "리조트"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "part": "gl_prop_penthouse_2x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 2,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 8,
+          "y": 2,
+          "w": 2,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 4,
+          "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 7,
+          "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 10,
+          "left": "us_wall_artdeco_gf_l",
+          "mids": [
+            "us_wall_artdeco_gf_m"
+          ],
+          "right": "us_wall_artdeco_gf_r"
+        },
+        {
+          "part": "m040_sign_miami_neon_2x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "m040_balc_nola_iron_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "m040_balc_nola_iron_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "m040_balc_nola_iron_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "m040_balc_nola_iron_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "m040_prop_palm_terrace_1x2",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "m040_prop_palm_terrace_1x2",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 6,
+          "y": 9
+        }
+      ],
+      "dualCells": 36,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_pacific_beach_hotel.png"
+    },
+    {
+      "id": "m040_grand_western_hotel",
+      "packId": "m040_us_coastal_west",
+      "packCode": "m040",
+      "region": "us",
+      "nameKo": "그랜드 웨스턴 랜드마크 호텔",
+      "nameEn": "Grand Western Landmark Hotel",
+      "category": "commercial",
+      "style": "us-western-landmark",
+      "interior": "hotel",
+      "width": 13,
+      "height": 11,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m040_us_coastal_west",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "landmark",
+        "grand-hotel",
+        "western",
+        "california",
+        "resort",
+        "historic",
+        "랜드마크",
+        "그랜드호텔"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "part": "m040_crown_cupola_2x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "m040_crown_cupola_2x2",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 7,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 7,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 7,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 7,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 7,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 7,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "left": "gl_roof_terra_ridge_l",
+          "mids": [
+            "gl_roof_terra_ridge_m"
+          ],
+          "right": "gl_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "left": "gl_roof_terra_eave_l",
+          "mids": [
+            "gl_roof_terra_eave_m"
+          ],
+          "right": "gl_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 2,
+          "w": 3,
+          "left": "gl_roof_terra_ridge_l",
+          "mids": [
+            "gl_roof_terra_ridge_m"
+          ],
+          "right": "gl_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 3,
+          "w": 3,
+          "left": "gl_roof_terra_eave_l",
+          "mids": [
+            "gl_roof_terra_eave_m"
+          ],
+          "right": "gl_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 4,
+          "w": 3,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 5,
+          "w": 3,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 6,
+          "w": 3,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 7,
+          "w": 3,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 13,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 13,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 13,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "us_win_arched",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "us_win_arched",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "us_win_arched",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "m040_win_sf_bay_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m040_win_sf_bay_2x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_win_arched",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m040_balc_nola_iron_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m040_balc_nola_iron_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "us_win_arched",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "us_win_arched",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "us_win_arched",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "us_win_arched",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "us_win_arched",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "m040_sign_marquee_2x1",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "m040_sign_marquee_2x1",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "m040_prop_palm_terrace_1x2",
+          "x": 0,
+          "y": 9
+        },
+        {
+          "part": "m040_prop_palm_terrace_1x2",
+          "x": 12,
+          "y": 9
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "us_win_arched",
+          "x": 6,
+          "y": 10
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 7,
+          "y": 10
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 10,
+          "y": 10
+        }
+      ],
+      "dualCells": 50,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m040_us_coastal_west/assembled/m040_grand_western_hotel.png"
+    }
+  ]
+}

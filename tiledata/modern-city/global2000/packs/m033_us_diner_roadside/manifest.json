@@ -1,0 +1,4915 @@
+{
+  "packId": "m033_us_diner_roadside",
+  "packCode": "m033",
+  "region": "us",
+  "title": "미국 다이너·모텔·로드사이드 20종",
+  "count": 20,
+  "uniqueTilesInPack": 207,
+  "buildings": [
+    {
+      "id": "m033_classic_1950s_diner",
+      "packId": "m033_us_diner_roadside",
+      "packCode": "m033",
+      "region": "us",
+      "nameKo": "1950년대 크롬 다이너",
+      "nameEn": "Classic 1950s Chrome Diner",
+      "category": "commercial",
+      "style": "us-roadside",
+      "interior": "restaurant",
+      "width": 9,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m033_us_diner_roadside",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "diner",
+        "roadside",
+        "route66",
+        "retro",
+        "chrome",
+        "food",
+        "다이너",
+        "식당",
+        "로드사이드"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "h": 2,
+          "nw": "us_deck_metal_nw",
+          "n": "us_deck_metal_n",
+          "ne": "us_deck_metal_ne",
+          "w_edge": "us_deck_metal_w",
+          "e_edge": "us_deck_metal_e",
+          "sw": "us_deck_metal_sw",
+          "s": "us_deck_metal_s",
+          "se": "us_deck_metal_se",
+          "center": [
+            "us_deck_metal_cA",
+            "us_deck_metal_cB"
+          ]
+        },
+        {
+          "part": "m033_sign_route66_neon_2x1",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "us_prop_skylight_2x1",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 9,
+          "left": "us_wall_diner_l",
+          "mids": [
+            "us_wall_diner_mA",
+            "us_wall_diner_mB"
+          ],
+          "right": "us_wall_diner_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "us_wall_diner_l",
+          "mids": [
+            "us_wall_diner_mA",
+            "us_wall_diner_mB"
+          ],
+          "right": "us_wall_diner_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "us_wall_diner_l",
+          "mids": [
+            "us_wall_diner_mA",
+            "us_wall_diner_mB"
+          ],
+          "right": "us_wall_diner_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "us_wall_diner_gf_l",
+          "mids": [
+            "us_wall_diner_gf_m"
+          ],
+          "right": "us_wall_diner_gf_r"
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "us_sign_diner_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_door_diner_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m033_win_drive_thru_2x1",
+          "x": 6,
+          "y": 5
+        }
+      ],
+      "dualCells": 25,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_classic_1950s_diner.png"
+    },
+    {
+      "id": "m033_route66_neon_motel",
+      "packId": "m033_us_diner_roadside",
+      "packCode": "m033",
+      "region": "us",
+      "nameKo": "루트66 2층 네온 모텔",
+      "nameEn": "2F Route-66 Neon Roadside Motel",
+      "category": "residential",
+      "style": "us-roadside",
+      "interior": "inn",
+      "width": 11,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m033_us_diner_roadside",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "motel",
+        "inn",
+        "route66",
+        "neon",
+        "roadside",
+        "숙박",
+        "모텔",
+        "루트66"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 11,
+          "h": 2,
+          "nw": "us_deck_conc_nw",
+          "n": "us_deck_conc_n",
+          "ne": "us_deck_conc_ne",
+          "w_edge": "us_deck_conc_w",
+          "e_edge": "us_deck_conc_e",
+          "sw": "us_deck_conc_sw",
+          "s": "us_deck_conc_s",
+          "se": "us_deck_conc_se",
+          "center": [
+            "us_deck_conc_cA",
+            "us_deck_conc_cB"
+          ]
+        },
+        {
+          "part": "m033_sign_route66_neon_2x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_solar_2x1",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 11,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA",
+            "us_wall_suburb_blue_mB"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 11,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA",
+            "us_wall_suburb_blue_mB"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 11,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA",
+            "us_wall_suburb_blue_mB"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 11,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 11,
+          "left": "us_wall_clapboard_gf_l",
+          "mids": [
+            "us_wall_clapboard_gf_m"
+          ],
+          "right": "us_wall_clapboard_gf_r"
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "us_sign_motel_1x2",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "us_win_sash",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "m033_prop_motel_balcony_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m033_prop_motel_balcony_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m033_prop_motel_balcony_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m033_prop_motel_balcony_2x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "us_door_diner_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "us_door_porch_1x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "us_door_porch_1x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash",
+          "x": 9,
+          "y": 6
+        }
+      ],
+      "dualCells": 38,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_route66_neon_motel.png"
+    },
+    {
+      "id": "m033_l_shaped_motor_lodge",
+      "packId": "m033_us_diner_roadside",
+      "packCode": "m033",
+      "region": "us",
+      "nameKo": "L자형 모터 로지",
+      "nameEn": "L-Shaped Motor Lodge",
+      "category": "residential",
+      "style": "us-roadside",
+      "interior": "inn",
+      "width": 12,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m033_us_diner_roadside",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "motel",
+        "lodge",
+        "motor-lodge",
+        "route66",
+        "roadside",
+        "모터로지",
+        "모텔",
+        "여관"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "us_roof_shingle_ridge_l",
+          "mids": [
+            "us_roof_shingle_ridge_m"
+          ],
+          "right": "us_roof_shingle_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "us_roof_shingle_eave_l",
+          "mids": [
+            "us_roof_shingle_eave_m"
+          ],
+          "right": "us_roof_shingle_eave_r"
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "us_wall_clapboard_gf_l",
+          "mids": [
+            "us_wall_clapboard_gf_m"
+          ],
+          "right": "us_wall_clapboard_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 2,
+          "w": 5,
+          "left": "gl_roof_teal_ridge_l",
+          "mids": [
+            "gl_roof_teal_ridge_m"
+          ],
+          "right": "gl_roof_teal_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 3,
+          "w": 5,
+          "left": "gl_roof_teal_eave_l",
+          "mids": [
+            "gl_roof_teal_eave_m"
+          ],
+          "right": "gl_roof_teal_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 5,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 5,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 5,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 5,
+          "left": "us_wall_artdeco_gf_l",
+          "mids": [
+            "us_wall_artdeco_gf_m"
+          ],
+          "right": "us_wall_artdeco_gf_r"
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m033_prop_motel_balcony_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m033_prop_motel_balcony_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m033_prop_motel_balcony_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "us_awning_blue_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "us_awning_blue_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "us_door_porch_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "us_door_porch_1x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "m033_sign_route66_neon_2x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "us_sign_motel_1x2",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 10,
+          "y": 7
+        }
+      ],
+      "dualCells": 28,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_l_shaped_motor_lodge.png"
+    },
+    {
+      "id": "m033_gas_station_mart",
+      "packId": "m033_us_diner_roadside",
+      "packCode": "m033",
+      "region": "us",
+      "nameKo": "주유소·편의점·정비베이",
+      "nameEn": "Gas Station with Mart & Service Bay",
+      "category": "commercial",
+      "style": "us-roadside",
+      "interior": "shop",
+      "width": 11,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m033_us_diner_roadside",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "gas-station",
+        "fuel",
+        "mart",
+        "service-bay",
+        "route66",
+        "주유소",
+        "편의점",
+        "정비소"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "us_deck_metal_nw",
+          "n": "us_deck_metal_n",
+          "ne": "us_deck_metal_ne",
+          "w_edge": "us_deck_metal_w",
+          "e_edge": "us_deck_metal_e",
+          "sw": "us_deck_metal_sw",
+          "s": "us_deck_metal_s",
+          "se": "us_deck_metal_se",
+          "center": [
+            "us_deck_metal_cA",
+            "us_deck_metal_cB"
+          ]
+        },
+        {
+          "part": "m033_sign_route66_neon_2x1",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "us_wall_clapboard_gf_l",
+          "mids": [
+            "us_wall_clapboard_gf_m"
+          ],
+          "right": "us_wall_clapboard_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 7,
+          "y": 1,
+          "w": 4,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 3,
+          "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_industrial_gf_l",
+          "mids": [
+            "gl_wall_industrial_gf_m"
+          ],
+          "right": "gl_wall_industrial_gf_r"
+        },
+        {
+          "part": "us_sign_diner_2x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_awning_red_2x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "m033_prop_gas_pump_1x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "us_door_diner_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m033_prop_gas_pump_1x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m033_door_service_bay_2x1",
+          "x": 8,
+          "y": 5
+        }
+      ],
+      "dualCells": 26,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_gas_station_mart.png"
+    },
+    {
+      "id": "m033_drive_thru_burger",
+      "packId": "m033_us_diner_roadside",
+      "packCode": "m033",
+      "region": "us",
+      "nameKo": "드라이브스루 버거집",
+      "nameEn": "Drive-Thru Burger Joint",
+      "category": "commercial",
+      "style": "us-roadside",
+      "interior": "restaurant",
+      "width": 7,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m033_us_diner_roadside",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "burger",
+        "drive-thru",
+        "fastfood",
+        "diner",
+        "roadside",
+        "버거",
+        "드라이브스루",
+        "패스트푸드"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "gl_roof_teal_ridge_l",
+          "mids": [
+            "gl_roof_teal_ridge_m"
+          ],
+          "right": "gl_roof_teal_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "gl_roof_teal_eave_l",
+          "mids": [
+            "gl_roof_teal_eave_m"
+          ],
+          "right": "gl_roof_teal_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "us_wall_diner_l",
+          "mids": [
+            "us_wall_diner_mA",
+            "us_wall_diner_mB"
+          ],
+          "right": "us_wall_diner_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "us_wall_diner_l",
+          "mids": [
+            "us_wall_diner_mA",
+            "us_wall_diner_mB"
+          ],
+          "right": "us_wall_diner_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "us_wall_diner_l",
+          "mids": [
+            "us_wall_diner_mA",
+            "us_wall_diner_mB"
+          ],
+          "right": "us_wall_diner_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "us_wall_diner_gf_l",
+          "mids": [
+            "us_wall_diner_gf_m"
+          ],
+          "right": "us_wall_diner_gf_r"
+        },
+        {
+          "part": "m033_sign_route66_neon_2x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "us_door_diner_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m033_win_drive_thru_2x1",
+          "x": 4,
+          "y": 5
+        }
+      ],
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_drive_thru_burger.png"
+    },
+    {
+      "id": "m033_pancake_waffle_house",
+      "packId": "m033_us_diner_roadside",
+      "packCode": "m033",
+      "region": "us",
+      "nameKo": "팬케이크·와플 하우스",
+      "nameEn": "Pancake & Waffle House",
+      "category": "commercial",
+      "style": "us-roadside",
+      "interior": "restaurant",
+      "width": 8,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m033_us_diner_roadside",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "pancake",
+        "waffle",
+        "breakfast",
+        "diner",
+        "roadside",
+        "팬케이크",
+        "와플",
+        "브런치"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "us_roof_red_ridge_l",
+          "mids": [
+            "us_roof_red_ridge_m"
+          ],
+          "right": "us_roof_red_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "us_roof_red_slope_l",
+          "mids": [
+            "us_roof_red_slope_mA",
+            "us_roof_red_slope_mB"
+          ],
+          "right": "us_roof_red_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "us_roof_red_eave_l",
+          "mids": [
+            "us_roof_red_eave_m"
+          ],
+          "right": "us_roof_red_eave_r"
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m033_sign_bowling_marquee_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "us_win_arched",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "us_awning_blue_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_awning_blue_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "us_door_diner_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 5,
+          "y": 5
+        }
+      ],
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_pancake_waffle_house.png"
+    },
+    {
+      "id": "m033_retro_bowling_alley",
+      "packId": "m033_us_diner_roadside",
+      "packCode": "m033",
+      "region": "us",
+      "nameKo": "레트로 네온 볼링장",
+      "nameEn": "Retro Neon Bowling Alley",
+      "category": "entertainment",
+      "style": "us-roadside",
+      "interior": "arcade",
+      "width": 12,
+      "height": 7,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:entertainment",
+        "pack:m033_us_diner_roadside",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "bowling",
+        "neon",
+        "retro",
+        "entertainment",
+        "googie",
+        "볼링장",
+        "오락",
+        "네온"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "us_deck_metal_nw",
+          "n": "us_deck_metal_n",
+          "ne": "us_deck_metal_ne",
+          "w_edge": "us_deck_metal_w",
+          "e_edge": "us_deck_metal_e",
+          "sw": "us_deck_metal_sw",
+          "s": "us_deck_metal_s",
+          "se": "us_deck_metal_se",
+          "center": [
+            "us_deck_metal_cA",
+            "us_deck_metal_cB"
+          ]
+        },
+        {
+          "part": "m033_sign_bowling_marquee_2x1",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "us_prop_antenna",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 6,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 6,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 6,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 6,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 6,
+          "left": "us_wall_artdeco_gf_l",
+          "mids": [
+            "us_wall_artdeco_gf_m"
+          ],
+          "right": "us_wall_artdeco_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "gl_wall_industrial_gf_l",
+          "mids": [
+            "gl_wall_industrial_gf_m"
+          ],
+          "right": "gl_wall_industrial_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 9,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 4,
+          "w": 3,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 5,
+          "w": 3,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 6,
+          "w": 3,
+          "left": "gl_wall_industrial_gf_l",
+          "mids": [
+            "gl_wall_industrial_gf_m"
+          ],
+          "right": "gl_wall_industrial_gf_r"
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "us_sign_motel_1x2",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "us_win_arched",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "us_win_arched",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 9,
+          "y": 6
+        }
+      ],
+      "dualCells": 27,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_retro_bowling_alley.png"
+    },
+    {
+      "id": "m033_auto_repair_garage",
+      "packId": "m033_us_diner_roadside",
+      "packCode": "m033",
+      "region": "us",
+      "nameKo": "자동차 정비·타이어 개러지",
+      "nameEn": "Auto Repair & Tire Garage",
+      "category": "industrial",
+      "style": "us-roadside",
+      "interior": "garage",
+      "width": 10,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "pack:m033_us_diner_roadside",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "auto-repair",
+        "garage",
+        "tire",
+        "mechanic",
+        "roadside",
+        "정비소",
+        "타이어",
+        "카센터"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "h": 2,
+          "nw": "us_deck_tar_nw",
+          "n": "us_deck_tar_n",
+          "ne": "us_deck_tar_ne",
+          "w_edge": "us_deck_tar_w",
+          "e_edge": "us_deck_tar_e",
+          "sw": "us_deck_tar_sw",
+          "s": "us_deck_tar_s",
+          "se": "us_deck_tar_se",
+          "center": [
+            "us_deck_tar_cA",
+            "us_deck_tar_cB"
+          ]
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 6,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 6,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_industrial_gf_l",
+          "mids": [
+            "gl_wall_industrial_gf_m"
+          ],
+          "right": "gl_wall_industrial_gf_r"
+        },
+        {
+          "part": "us_win_sash",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "us_win_sash",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "us_sign_diner_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m033_sign_route66_neon_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "us_awning_blue_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_door_porch_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m033_door_service_bay_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m033_door_service_bay_2x1",
+          "x": 7,
+          "y": 5
+        }
+      ],
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_auto_repair_garage.png"
+    },
+    {
+      "id": "m033_car_wash_lube",
+      "packId": "m033_us_diner_roadside",
+      "packCode": "m033",
+      "region": "us",
+      "nameKo": "자동 세차·오일교환소",
+      "nameEn": "Car Wash & Lube Shop",
+      "category": "commercial",
+      "style": "us-roadside",
+      "interior": "garage",
+      "width": 9,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m033_us_diner_roadside",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "car-wash",
+        "lube",
+        "auto",
+        "roadside",
+        "세차장",
+        "오일교환",
+        "정비"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "left": "gl_roof_teal_ridge_l",
+          "mids": [
+            "gl_roof_teal_ridge_m"
+          ],
+          "right": "gl_roof_teal_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 9,
+          "left": "gl_roof_teal_eave_l",
+          "mids": [
+            "gl_roof_teal_eave_m"
+          ],
+          "right": "gl_roof_teal_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "us_wall_diner_gf_l",
+          "mids": [
+            "us_wall_diner_gf_m"
+          ],
+          "right": "us_wall_diner_gf_r"
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m033_sign_bowling_marquee_2x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "m033_prop_gas_pump_1x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "m033_door_service_bay_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_door_warehouse_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 6,
+          "y": 5
+        }
+      ],
+      "dualCells": 23,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_car_wash_lube.png"
+    },
+    {
+      "id": "m033_roadside_bbq_smokehouse",
+      "packId": "m033_us_diner_roadside",
+      "packCode": "m033",
+      "region": "us",
+      "nameKo": "로드사이드 바비큐 훈연소",
+      "nameEn": "Roadside BBQ Smokehouse",
+      "category": "commercial",
+      "style": "us-roadside",
+      "interior": "restaurant",
+      "width": 8,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m033_us_diner_roadside",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "bbq",
+        "smokehouse",
+        "ribs",
+        "roadside",
+        "restaurant",
+        "바비큐",
+        "훈연",
+        "고기집"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "us_roof_shingle_ridge_l",
+          "mids": [
+            "us_roof_shingle_ridge_m"
+          ],
+          "right": "us_roof_shingle_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "us_roof_shingle_slope_l",
+          "mids": [
+            "us_roof_shingle_slope_mA",
+            "us_roof_shingle_slope_mB"
+          ],
+          "right": "us_roof_shingle_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "us_roof_shingle_eave_l",
+          "mids": [
+            "us_roof_shingle_eave_m"
+          ],
+          "right": "us_roof_shingle_eave_r"
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "us_sign_diner_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "us_door_stoop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m033_win_drive_thru_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 6,
+          "y": 6
+        }
+      ],
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_roadside_bbq_smokehouse.png"
+    },
+    {
+      "id": "m033_ice_cream_parlor",
+      "packId": "m033_us_diner_roadside",
+      "packCode": "m033",
+      "region": "us",
+      "nameKo": "아이스크림·밀크셰이크 팔러",
+      "nameEn": "Ice-Cream & Milkshake Parlor",
+      "category": "commercial",
+      "style": "us-roadside",
+      "interior": "cafe",
+      "width": 6,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m033_us_diner_roadside",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "ice-cream",
+        "milkshake",
+        "parlor",
+        "dessert",
+        "retro",
+        "아이스크림",
+        "밀크셰이크",
+        "디저트"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "us_roof_red_ridge_l",
+          "mids": [
+            "us_roof_red_ridge_m"
+          ],
+          "right": "us_roof_red_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "us_roof_red_eave_l",
+          "mids": [
+            "us_roof_red_eave_m"
+          ],
+          "right": "us_roof_red_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA",
+            "us_wall_suburb_blue_mB"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA",
+            "us_wall_suburb_blue_mB"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA",
+            "us_wall_suburb_blue_mB"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "us_wall_suburb_blue_gf_l",
+          "mids": [
+            "us_wall_suburb_blue_gf_m"
+          ],
+          "right": "us_wall_suburb_blue_gf_r"
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "us_win_arched",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "m033_sign_bowling_marquee_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_awning_blue_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "us_door_porch_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m033_win_drive_thru_2x1",
+          "x": 3,
+          "y": 5
+        }
+      ],
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_ice_cream_parlor.png"
+    },
+    {
+      "id": "m033_truck_stop_plaza",
+      "packId": "m033_us_diner_roadside",
+      "packCode": "m033",
+      "region": "us",
+      "nameKo": "고속도로 트럭스톱 트래블 플라자",
+      "nameEn": "Truck-Stop Travel Plaza",
+      "category": "commercial",
+      "style": "us-roadside",
+      "interior": "mall",
+      "width": 14,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 11,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m033_us_diner_roadside",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "truck-stop",
+        "travel-plaza",
+        "highway",
+        "gas",
+        "diner",
+        "트럭스톱",
+        "휴게소",
+        "주유소"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 8,
+          "h": 2,
+          "nw": "us_deck_metal_nw",
+          "n": "us_deck_metal_n",
+          "ne": "us_deck_metal_ne",
+          "w_edge": "us_deck_metal_w",
+          "e_edge": "us_deck_metal_e",
+          "sw": "us_deck_metal_sw",
+          "s": "us_deck_metal_s",
+          "se": "us_deck_metal_se",
+          "center": [
+            "us_deck_metal_cA",
+            "us_deck_metal_cB"
+          ]
+        },
+        {
+          "part": "us_prop_penthouse_2x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "m033_sign_route66_neon_2x1",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_sat_dish",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 8,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 8,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 8,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 8,
+          "left": "us_wall_diner_l",
+          "mids": [
+            "us_wall_diner_mA",
+            "us_wall_diner_mB"
+          ],
+          "right": "us_wall_diner_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 8,
+          "left": "us_wall_diner_l",
+          "mids": [
+            "us_wall_diner_mA",
+            "us_wall_diner_mB"
+          ],
+          "right": "us_wall_diner_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 8,
+          "left": "us_wall_diner_gf_l",
+          "mids": [
+            "us_wall_diner_gf_m"
+          ],
+          "right": "us_wall_diner_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 11,
+          "y": 3,
+          "w": 3,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 5,
+          "w": 3,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 6,
+          "w": 3,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 7,
+          "w": 3,
+          "left": "gl_wall_industrial_gf_l",
+          "mids": [
+            "gl_wall_industrial_gf_m"
+          ],
+          "right": "gl_wall_industrial_gf_r"
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "us_sign_diner_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_sign_motel_1x2",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "gl_awning_red_2x1",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "gl_awning_red_2x1",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "m033_prop_gas_pump_1x1",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "m033_prop_gas_pump_1x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "us_door_diner_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "m033_win_drive_thru_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "m033_door_service_bay_2x1",
+          "x": 11,
+          "y": 7
+        }
+      ],
+      "dualCells": 41,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_truck_stop_plaza.png"
+    },
+    {
+      "id": "m033_country_general_store",
+      "packId": "m033_us_diner_roadside",
+      "packCode": "m033",
+      "region": "us",
+      "nameKo": "컨트리 제너럴 스토어",
+      "nameEn": "Country General Store",
+      "category": "commercial",
+      "style": "us-roadside",
+      "interior": "shop",
+      "width": 7,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m033_us_diner_roadside",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "general-store",
+        "country",
+        "grocery",
+        "roadside",
+        "잡화점",
+        "시골상점",
+        "로드사이드"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "us_roof_shingle_ridge_l",
+          "mids": [
+            "us_roof_shingle_ridge_m"
+          ],
+          "right": "us_roof_shingle_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "us_roof_shingle_eave_l",
+          "mids": [
+            "us_roof_shingle_eave_m"
+          ],
+          "right": "us_roof_shingle_eave_r"
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "us_wall_clapboard_gf_l",
+          "mids": [
+            "us_wall_clapboard_gf_m"
+          ],
+          "right": "us_wall_clapboard_gf_r"
+        },
+        {
+          "part": "us_win_sash",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "us_win_sash",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "m033_sign_route66_neon_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "us_awning_green_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_awning_green_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m033_prop_gas_pump_1x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "us_door_porch_1x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 4,
+          "y": 5
+        }
+      ],
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_country_general_store.png"
+    },
+    {
+      "id": "m033_pawn_antique_shop",
+      "packId": "m033_us_diner_roadside",
+      "packCode": "m033",
+      "region": "us",
+      "nameKo": "로드사이드 전당포·앤티크숍",
+      "nameEn": "Pawn & Antique Roadside Shop",
+      "category": "commercial",
+      "style": "us-roadside",
+      "interior": "shop",
+      "width": 6,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m033_us_diner_roadside",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "pawn",
+        "antique",
+        "vintage",
+        "roadside",
+        "shop",
+        "전당포",
+        "앤티크",
+        "골동품"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "us_deck_tar_nw",
+          "n": "us_deck_tar_n",
+          "ne": "us_deck_tar_ne",
+          "w_edge": "us_deck_tar_w",
+          "e_edge": "us_deck_tar_e",
+          "sw": "us_deck_tar_sw",
+          "s": "us_deck_tar_s",
+          "se": "us_deck_tar_se",
+          "center": [
+            "us_deck_tar_cA",
+            "us_deck_tar_cB"
+          ]
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "us_prop_antenna",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "part": "us_win_sash",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "us_sign_motel_1x2",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "us_awning_green_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_awning_green_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "us_door_stoop_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 3,
+          "y": 5
+        }
+      ],
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_pawn_antique_shop.png"
+    },
+    {
+      "id": "m033_roller_skating_rink",
+      "packId": "m033_us_diner_roadside",
+      "packCode": "m033",
+      "region": "us",
+      "nameKo": "레트로 롤러스케이트장",
+      "nameEn": "Retro Roller-Skating Rink",
+      "category": "entertainment",
+      "style": "us-roadside",
+      "interior": "arcade",
+      "width": 12,
+      "height": 7,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:entertainment",
+        "pack:m033_us_diner_roadside",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "roller-rink",
+        "skating",
+        "retro",
+        "neon",
+        "entertainment",
+        "롤러장",
+        "스케이트장",
+        "레트로"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 2,
+          "nw": "us_deck_conc_nw",
+          "n": "us_deck_conc_n",
+          "ne": "us_deck_conc_ne",
+          "w_edge": "us_deck_conc_w",
+          "e_edge": "us_deck_conc_e",
+          "sw": "us_deck_conc_sw",
+          "s": "us_deck_conc_s",
+          "se": "us_deck_conc_se",
+          "center": [
+            "us_deck_conc_cA",
+            "us_deck_conc_cB"
+          ]
+        },
+        {
+          "part": "us_prop_skylight_2x1",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "us_prop_skylight_2x1",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "us_wall_artdeco_gf_l",
+          "mids": [
+            "us_wall_artdeco_gf_m"
+          ],
+          "right": "us_wall_artdeco_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 4,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 4,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 4,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 4,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 4,
+          "left": "us_wall_glass_gf_l",
+          "mids": [
+            "us_wall_glass_gf_m"
+          ],
+          "right": "us_wall_glass_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 2,
+          "w": 4,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 3,
+          "w": 4,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 4,
+          "w": 4,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 4,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 4,
+          "left": "us_wall_artdeco_gf_l",
+          "mids": [
+            "us_wall_artdeco_gf_m"
+          ],
+          "right": "us_wall_artdeco_gf_r"
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "us_win_arched",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "us_win_arched",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "us_win_arched",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m033_sign_bowling_marquee_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 9,
+          "y": 6
+        }
+      ],
+      "dualCells": 29,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_roller_skating_rink.png"
+    },
+    {
+      "id": "m033_laundromat_plaza",
+      "packId": "m033_us_diner_roadside",
+      "packCode": "m033",
+      "region": "us",
+      "nameKo": "코인 세탁소·카스톱 플라자",
+      "nameEn": "Laundromat & Car-Stop Plaza",
+      "category": "commercial",
+      "style": "us-roadside",
+      "interior": "shop",
+      "width": 9,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m033_us_diner_roadside",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "laundromat",
+        "plaza",
+        "strip-mall",
+        "roadside",
+        "코인세탁소",
+        "빨래방",
+        "상가"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "h": 2,
+          "nw": "us_deck_conc_nw",
+          "n": "us_deck_conc_n",
+          "ne": "us_deck_conc_ne",
+          "w_edge": "us_deck_conc_w",
+          "e_edge": "us_deck_conc_e",
+          "sw": "us_deck_conc_sw",
+          "s": "us_deck_conc_s",
+          "se": "us_deck_conc_se",
+          "center": [
+            "us_deck_conc_cA",
+            "us_deck_conc_cB"
+          ]
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_solar_2x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 9,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA",
+            "us_wall_suburb_blue_mB"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA",
+            "us_wall_suburb_blue_mB"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "us_wall_clapboard_gf_l",
+          "mids": [
+            "us_wall_clapboard_gf_m"
+          ],
+          "right": "us_wall_clapboard_gf_r"
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "us_sign_diner_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m033_sign_route66_neon_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_door_diner_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 7,
+          "y": 5
+        }
+      ],
+      "dualCells": 26,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_laundromat_plaza.png"
+    },
+    {
+      "id": "m033_donut_coffee_shop",
+      "packId": "m033_us_diner_roadside",
+      "packCode": "m033",
+      "region": "us",
+      "nameKo": "도넛·커피 코너숍",
+      "nameEn": "Donut & Coffee Corner Shop",
+      "category": "commercial",
+      "style": "us-roadside",
+      "interior": "cafe",
+      "width": 5,
+      "height": 5,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m033_us_diner_roadside",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "donut",
+        "coffee",
+        "cafe",
+        "corner-shop",
+        "roadside",
+        "도넛",
+        "커피",
+        "카페"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "gl_roof_teal_ridge_l",
+          "mids": [
+            "gl_roof_teal_ridge_m"
+          ],
+          "right": "gl_roof_teal_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "gl_roof_teal_eave_l",
+          "mids": [
+            "gl_roof_teal_eave_m"
+          ],
+          "right": "gl_roof_teal_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "us_wall_clapboard_gf_l",
+          "mids": [
+            "us_wall_clapboard_gf_m"
+          ],
+          "right": "us_wall_clapboard_gf_r"
+        },
+        {
+          "part": "us_sign_diner_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "us_door_porch_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m033_win_drive_thru_2x1",
+          "x": 2,
+          "y": 4
+        }
+      ],
+      "dualCells": 8,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_donut_coffee_shop.png"
+    },
+    {
+      "id": "m033_vintage_steakhouse",
+      "packId": "m033_us_diner_roadside",
+      "packCode": "m033",
+      "region": "us",
+      "nameKo": "빈티지 로드사이드 스테이크하우스",
+      "nameEn": "Vintage Roadside Steakhouse",
+      "category": "commercial",
+      "style": "us-roadside",
+      "interior": "restaurant",
+      "width": 9,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m033_us_diner_roadside",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "steakhouse",
+        "vintage",
+        "dining",
+        "roadside",
+        "route66",
+        "스테이크",
+        "레스토랑",
+        "식당"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "left": "us_roof_slate_ridge_l",
+          "mids": [
+            "us_roof_slate_ridge_m"
+          ],
+          "right": "us_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 9,
+          "left": "us_roof_slate_slope_l",
+          "mids": [
+            "us_roof_slate_slope_mA",
+            "us_roof_slate_slope_mB"
+          ],
+          "right": "us_roof_slate_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 9,
+          "left": "us_roof_slate_eave_l",
+          "mids": [
+            "us_roof_slate_eave_m"
+          ],
+          "right": "us_roof_slate_eave_r"
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "us_win_arched",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "us_win_arched",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "us_win_arched",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "m033_sign_bowling_marquee_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "us_door_stoop_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 6,
+          "y": 6
+        }
+      ],
+      "dualCells": 19,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_vintage_steakhouse.png"
+    },
+    {
+      "id": "m033_desert_trading_post",
+      "packId": "m033_us_diner_roadside",
+      "packCode": "m033",
+      "region": "us",
+      "nameKo": "사막 하이웨이 트레이딩 포스트",
+      "nameEn": "Desert Highway Trading Post",
+      "category": "commercial",
+      "style": "us-southwest",
+      "interior": "shop",
+      "width": 9,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m033_us_diner_roadside",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "desert",
+        "trading-post",
+        "southwest",
+        "route66",
+        "souvenir",
+        "사막",
+        "트레이딩포스트",
+        "기념품점"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "part": "gl_prop_solar_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 2,
+          "w": 3,
+          "left": "gl_roof_terra_ridge_l",
+          "mids": [
+            "gl_roof_terra_ridge_m"
+          ],
+          "right": "gl_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 3,
+          "w": 3,
+          "left": "gl_roof_terra_eave_l",
+          "mids": [
+            "gl_roof_terra_eave_m"
+          ],
+          "right": "gl_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 3,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "m033_sign_route66_neon_2x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "gl_awning_red_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_awning_red_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "gl_door_souq_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m033_prop_gas_pump_1x1",
+          "x": 7,
+          "y": 5
+        }
+      ],
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_desert_trading_post.png"
+    },
+    {
+      "id": "m033_grand_route66_resort_motel",
+      "packId": "m033_us_diner_roadside",
+      "packCode": "m033",
+      "region": "us",
+      "nameKo": "그랜드 루트66 리조트 모텔",
+      "nameEn": "Grand Route-66 Resort Motel",
+      "category": "residential",
+      "style": "us-southwest",
+      "interior": "hotel",
+      "width": 14,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 9,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 12,
+          "y": 9,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m033_us_diner_roadside",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "resort",
+        "motel",
+        "hotel",
+        "route66",
+        "landmark",
+        "southwest",
+        "리조트",
+        "모텔",
+        "호텔"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "part": "us_prop_water_tower_2x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "us_prop_antenna",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 6,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 6,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 6,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 6,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
+          "w": 6,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "gl_roof_terra_ridge_l",
+          "mids": [
+            "gl_roof_terra_ridge_m"
+          ],
+          "right": "gl_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "gl_roof_terra_eave_l",
+          "mids": [
+            "gl_roof_terra_eave_m"
+          ],
+          "right": "gl_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 3,
+          "w": 4,
+          "left": "gl_roof_terra_ridge_l",
+          "mids": [
+            "gl_roof_terra_ridge_m"
+          ],
+          "right": "gl_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 4,
+          "w": 4,
+          "left": "gl_roof_terra_eave_l",
+          "mids": [
+            "gl_roof_terra_eave_m"
+          ],
+          "right": "gl_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 8,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 9,
+          "w": 4,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "us_win_arched",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "us_win_arched",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "us_win_arched",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "m033_sign_route66_neon_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "us_sign_motel_1x2",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "m033_prop_motel_balcony_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "m033_prop_motel_balcony_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "m033_prop_motel_balcony_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "us_door_porch_1x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "us_win_sash",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 12,
+          "y": 7
+        },
+        {
+          "part": "m033_prop_motel_balcony_2x1",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 11,
+          "y": 9
+        },
+        {
+          "part": "us_door_porch_1x1",
+          "x": 12,
+          "y": 9
+        }
+      ],
+      "dualCells": 40,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m033_us_diner_roadside/assembled/m033_grand_route66_resort_motel.png"
+    }
+  ]
+}

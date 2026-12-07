@@ -1,0 +1,5053 @@
+{
+  "packId": "m038_us_warehouse_loft",
+  "packCode": "m038",
+  "region": "us",
+  "title": "미국 벽돌 창고·양조장·로프트 20종",
+  "count": 20,
+  "uniqueTilesInPack": 217,
+  "buildings": [
+    {
+      "id": "m038_brooklyn_craft_brewery",
+      "packId": "m038_us_warehouse_loft",
+      "packCode": "m038",
+      "region": "us",
+      "nameKo": "브루클린 벽돌 수제맥주 양조장",
+      "nameEn": "Brooklyn Brick Craft Brewery",
+      "category": "industrial",
+      "style": "us-brooklyn-warehouse",
+      "interior": "brewery",
+      "width": 12,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "pack:m038_us_warehouse_loft",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "브루클린",
+        "양조장",
+        "브루어리",
+        "수제맥주",
+        "벽돌창고",
+        "brooklyn",
+        "craft-brewery",
+        "brewery",
+        "brick",
+        "warehouse"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 3,
+          "nw": "us_deck_tar_nw",
+          "n": "us_deck_tar_n",
+          "ne": "us_deck_tar_ne",
+          "w_edge": "us_deck_tar_w",
+          "e_edge": "us_deck_tar_e",
+          "sw": "us_deck_tar_sw",
+          "s": "us_deck_tar_s",
+          "se": "us_deck_tar_se",
+          "center": [
+            "us_deck_tar_cA",
+            "us_deck_tar_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 8,
+          "y": 1,
+          "w": 4,
+          "h": 3,
+          "nw": "us_deck_metal_nw",
+          "n": "us_deck_metal_n",
+          "ne": "us_deck_metal_ne",
+          "w_edge": "us_deck_metal_w",
+          "e_edge": "us_deck_metal_e",
+          "sw": "us_deck_metal_sw",
+          "s": "us_deck_metal_s",
+          "se": "us_deck_metal_se",
+          "center": [
+            "us_deck_metal_cA",
+            "us_deck_metal_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 4,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 7,
+          "w": 4,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "part": "us_prop_water_tower_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m038_prop_sawtooth_skylight_3x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "m038_prop_brew_silo_2x2",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "m038_win_factory_arch_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m038_win_factory_arch_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m038_sign_loft_marquee_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "us_win_arched",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "us_win_arched",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "m038_door_loading_bay_2x1",
+          "x": 8,
+          "y": 7
+        }
+      ],
+      "dualCells": 29,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_brooklyn_craft_brewery.png"
+    },
+    {
+      "id": "m038_coffee_roastery_hall",
+      "packId": "m038_us_warehouse_loft",
+      "packCode": "m038",
+      "region": "us",
+      "nameKo": "인더스트리얼 커피 로스터리 홀",
+      "nameEn": "Industrial Coffee Roastery Hall",
+      "category": "cafe",
+      "style": "us-brooklyn-warehouse",
+      "interior": "roastery",
+      "width": 10,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:cafe",
+        "pack:m038_us_warehouse_loft",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "로스터리",
+        "커피공장",
+        "벽돌카페",
+        "브루클린",
+        "창고카페",
+        "coffee",
+        "roastery",
+        "warehouse",
+        "cafe",
+        "brick"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "us_roof_slate_ridge_l",
+          "mids": [
+            "us_roof_slate_ridge_m"
+          ],
+          "right": "us_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "us_roof_slate_slope_l",
+          "mids": [
+            "us_roof_slate_slope_mA",
+            "us_roof_slate_slope_mB"
+          ],
+          "right": "us_roof_slate_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "us_roof_slate_eave_l",
+          "mids": [
+            "us_roof_slate_eave_m"
+          ],
+          "right": "us_roof_slate_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 6,
+          "y": 1,
+          "w": 4,
+          "h": 2,
+          "nw": "us_deck_tar_nw",
+          "n": "us_deck_tar_n",
+          "ne": "us_deck_tar_ne",
+          "w_edge": "us_deck_tar_w",
+          "e_edge": "us_deck_tar_e",
+          "sw": "us_deck_tar_sw",
+          "s": "us_deck_tar_s",
+          "se": "us_deck_tar_se",
+          "center": [
+            "us_deck_tar_cA",
+            "us_deck_tar_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 3,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 4,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "part": "us_prop_skylight_2x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "m038_prop_brew_silo_2x2",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "m038_win_factory_arch_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m038_sign_loft_marquee_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "us_awning_green_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_awning_green_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "us_door_warehouse_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 7,
+          "y": 6
+        }
+      ],
+      "dualCells": 23,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_coffee_roastery_hall.png"
+    },
+    {
+      "id": "m038_skylight_artist_loft",
+      "packId": "m038_us_warehouse_loft",
+      "packCode": "m038",
+      "region": "us",
+      "nameKo": "채광창 아티스트 로프트 창고",
+      "nameEn": "Skylight Artist Loft Warehouse",
+      "category": "residential",
+      "style": "us-soho-loft",
+      "interior": "loft",
+      "width": 9,
+      "height": 9,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:residential",
+        "pack:m038_us_warehouse_loft",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "로프트",
+        "아티스트",
+        "아틀리에",
+        "채광창",
+        "소호",
+        "벽돌창고",
+        "artist-loft",
+        "skylight",
+        "soho",
+        "studio"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "h": 3,
+          "nw": "us_deck_tar_nw",
+          "n": "us_deck_tar_n",
+          "ne": "us_deck_tar_ne",
+          "w_edge": "us_deck_tar_w",
+          "e_edge": "us_deck_tar_e",
+          "sw": "us_deck_tar_sw",
+          "s": "us_deck_tar_s",
+          "se": "us_deck_tar_se",
+          "center": [
+            "us_deck_tar_cA",
+            "us_deck_tar_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "part": "us_prop_water_tower_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m038_prop_sawtooth_skylight_3x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "m038_win_factory_arch_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m038_win_factory_arch_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "m038_win_factory_arch_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m038_win_factory_arch_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "us_prop_fire_escape_1x2",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "m038_sign_loft_marquee_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 6,
+          "y": 8
+        }
+      ],
+      "dualCells": 27,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_skylight_artist_loft.png"
+    },
+    {
+      "id": "m038_dockside_freight_shed",
+      "packId": "m038_us_warehouse_loft",
+      "packCode": "m038",
+      "region": "us",
+      "nameKo": "부두 화물 하역 창고",
+      "nameEn": "Dockside Cargo Freight Shed",
+      "category": "industrial",
+      "style": "us-harbor-industrial",
+      "interior": "warehouse",
+      "width": 13,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "pack:m038_us_warehouse_loft",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "부두",
+        "항만",
+        "화물창고",
+        "물류",
+        "하역장",
+        "dockside",
+        "cargo",
+        "freight-shed",
+        "harbor",
+        "warehouse"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 13,
+          "left": "gl_roof_steel_ridge_l",
+          "mids": [
+            "gl_roof_steel_ridge_m"
+          ],
+          "right": "gl_roof_steel_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 13,
+          "left": "gl_roof_steel_slope_l",
+          "mids": [
+            "gl_roof_steel_slope_mA",
+            "gl_roof_steel_slope_mB"
+          ],
+          "right": "gl_roof_steel_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 13,
+          "left": "gl_roof_steel_eave_l",
+          "mids": [
+            "gl_roof_steel_eave_m"
+          ],
+          "right": "gl_roof_steel_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 13,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 13,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 13,
+          "left": "gl_wall_industrial_gf_l",
+          "mids": [
+            "gl_wall_industrial_gf_m"
+          ],
+          "right": "gl_wall_industrial_gf_r"
+        },
+        {
+          "part": "us_prop_skylight_2x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "m038_prop_hoist_gantry_2x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "us_prop_skylight_2x1",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "m038_sign_loft_marquee_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m038_door_loading_bay_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "us_door_warehouse_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "m038_door_loading_bay_2x1",
+          "x": 9,
+          "y": 5
+        }
+      ],
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_dockside_freight_shed.png"
+    },
+    {
+      "id": "m038_steel_logistics_warehouse",
+      "packId": "m038_us_warehouse_loft",
+      "packCode": "m038",
+      "region": "us",
+      "nameKo": "철골 물류 센터 창고",
+      "nameEn": "Steel-Framed Logistics Warehouse",
+      "category": "industrial",
+      "style": "us-modern-industrial",
+      "interior": "warehouse",
+      "width": 14,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 11,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "pack:m038_us_warehouse_loft",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "물류센터",
+        "철골창고",
+        "배송센터",
+        "하역도크",
+        "산업단지",
+        "logistics",
+        "steel-warehouse",
+        "distribution",
+        "freight"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "h": 3,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "gl_wall_industrial_gf_l",
+          "mids": [
+            "gl_wall_industrial_gf_m"
+          ],
+          "right": "gl_wall_industrial_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 10,
+          "y": 1,
+          "w": 4,
+          "h": 2,
+          "nw": "us_deck_conc_nw",
+          "n": "us_deck_conc_n",
+          "ne": "us_deck_conc_ne",
+          "w_edge": "us_deck_conc_w",
+          "e_edge": "us_deck_conc_e",
+          "sw": "us_deck_conc_sw",
+          "s": "us_deck_conc_s",
+          "se": "us_deck_conc_se",
+          "center": [
+            "us_deck_conc_cA",
+            "us_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 3,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_panelka_gf_l",
+          "mids": [
+            "gl_wall_panelka_gf_m"
+          ],
+          "right": "gl_wall_panelka_gf_r"
+        },
+        {
+          "part": "gl_prop_cooling_tower_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_solar_2x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_solar_2x1",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 11,
+          "y": 1
+        },
+        {
+          "part": "us_prop_antenna",
+          "x": 12,
+          "y": 1
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 12,
+          "y": 4
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "m038_door_loading_bay_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 11,
+          "y": 6
+        }
+      ],
+      "dualCells": 26,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_steel_logistics_warehouse.png"
+    },
+    {
+      "id": "m038_textile_factory_offices",
+      "packId": "m038_us_warehouse_loft",
+      "packCode": "m038",
+      "region": "us",
+      "nameKo": "벽돌 방직공장 개조 오피스",
+      "nameEn": "Brick Textile Factory Converted to Offices",
+      "category": "office",
+      "style": "us-brooklyn-warehouse",
+      "interior": "office",
+      "width": 12,
+      "height": 10,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:office",
+        "pack:m038_us_warehouse_loft",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "방직공장",
+        "개조오피스",
+        "리모델링",
+        "벽돌빌딩",
+        "크리에이티브오피스",
+        "textile-factory",
+        "adaptive-reuse",
+        "office",
+        "loft"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 3,
+          "nw": "us_deck_tar_nw",
+          "n": "us_deck_tar_n",
+          "ne": "us_deck_tar_ne",
+          "w_edge": "us_deck_tar_w",
+          "e_edge": "us_deck_tar_e",
+          "sw": "us_deck_tar_sw",
+          "s": "us_deck_tar_s",
+          "se": "us_deck_tar_se",
+          "center": [
+            "us_deck_tar_cA",
+            "us_deck_tar_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 12,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 12,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "part": "us_prop_water_tower_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "us_prop_penthouse_2x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "m038_prop_sawtooth_skylight_3x1",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "m038_win_factory_arch_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m038_win_factory_arch_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m038_win_factory_arch_2x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "us_win_arched",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "m038_win_factory_arch_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m038_win_factory_arch_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m038_win_factory_arch_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "us_prop_fire_escape_1x2",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "m038_sign_loft_marquee_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 8,
+          "y": 9
+        }
+      ],
+      "dualCells": 38,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_textile_factory_offices.png"
+    },
+    {
+      "id": "m038_vintage_print_shop_loft",
+      "packId": "m038_us_warehouse_loft",
+      "packCode": "m038",
+      "region": "us",
+      "nameKo": "빈티지 인쇄소 벽돌 로프트",
+      "nameEn": "Vintage Print-Shop Loft",
+      "category": "commercial",
+      "style": "us-brooklyn-warehouse",
+      "interior": "workshop",
+      "width": 6,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m038_us_warehouse_loft",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "인쇄소",
+        "활판인쇄",
+        "로프트",
+        "벽돌공방",
+        "빈티지",
+        "print-shop",
+        "letterpress",
+        "loft",
+        "brick",
+        "workshop"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "us_deck_tar_nw",
+          "n": "us_deck_tar_n",
+          "ne": "us_deck_tar_ne",
+          "w_edge": "us_deck_tar_w",
+          "e_edge": "us_deck_tar_e",
+          "sw": "us_deck_tar_sw",
+          "s": "us_deck_tar_s",
+          "se": "us_deck_tar_se",
+          "center": [
+            "us_deck_tar_cA",
+            "us_deck_tar_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "us_prop_skylight_2x1",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "m038_win_factory_arch_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m038_sign_loft_marquee_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "us_awning_blue_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "us_door_warehouse_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 4,
+          "y": 6
+        }
+      ],
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_vintage_print_shop_loft.png"
+    },
+    {
+      "id": "m038_film_recording_studio",
+      "packId": "m038_us_warehouse_loft",
+      "packCode": "m038",
+      "region": "us",
+      "nameKo": "영화·레코딩 스튜디오 창고",
+      "nameEn": "Film & Recording Studio Warehouse",
+      "category": "entertainment",
+      "style": "us-modern-industrial",
+      "interior": "studio",
+      "width": 11,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:entertainment",
+        "pack:m038_us_warehouse_loft",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "영화스튜디오",
+        "사운드스테이지",
+        "녹음실",
+        "레코딩스튜디오",
+        "촬영장",
+        "film-studio",
+        "recording-studio",
+        "soundstage"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 3,
+          "nw": "us_deck_metal_nw",
+          "n": "us_deck_metal_n",
+          "ne": "us_deck_metal_ne",
+          "w_edge": "us_deck_metal_w",
+          "e_edge": "us_deck_metal_e",
+          "sw": "us_deck_metal_sw",
+          "s": "us_deck_metal_s",
+          "se": "us_deck_metal_se",
+          "center": [
+            "us_deck_metal_cA",
+            "us_deck_metal_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "gl_wall_industrial_gf_l",
+          "mids": [
+            "gl_wall_industrial_gf_m"
+          ],
+          "right": "gl_wall_industrial_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 7,
+          "y": 1,
+          "w": 4,
+          "h": 2,
+          "nw": "us_deck_tar_nw",
+          "n": "us_deck_tar_n",
+          "ne": "us_deck_tar_ne",
+          "w_edge": "us_deck_tar_w",
+          "e_edge": "us_deck_tar_e",
+          "sw": "us_deck_tar_sw",
+          "s": "us_deck_tar_s",
+          "se": "us_deck_tar_se",
+          "center": [
+            "us_deck_tar_cA",
+            "us_deck_tar_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 3,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 4,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "part": "us_prop_penthouse_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_sat_dish",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "us_prop_antenna",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "m038_sign_loft_marquee_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "us_awning_blue_2x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "m038_door_loading_bay_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 8,
+          "y": 6
+        }
+      ],
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_film_recording_studio.png"
+    },
+    {
+      "id": "m038_food_hall_warehouse",
+      "packId": "m038_us_warehouse_loft",
+      "packCode": "m038",
+      "region": "us",
+      "nameKo": "푸드홀 마켓 벽돌 창고",
+      "nameEn": "Food-Hall Market Warehouse",
+      "category": "commercial",
+      "style": "us-brooklyn-warehouse",
+      "interior": "market",
+      "width": 13,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m038_us_warehouse_loft",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "푸드홀",
+        "첼시마켓",
+        "실내시장",
+        "벽돌창고",
+        "미식마켓",
+        "food-hall",
+        "market",
+        "chelsea-market",
+        "brick"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 0,
+          "w": 7,
+          "left": "us_roof_slate_ridge_l",
+          "mids": [
+            "us_roof_slate_ridge_m"
+          ],
+          "right": "us_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 1,
+          "w": 7,
+          "left": "us_roof_slate_slope_l",
+          "mids": [
+            "us_roof_slate_slope_mA",
+            "us_roof_slate_slope_mB"
+          ],
+          "right": "us_roof_slate_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 7,
+          "left": "us_roof_slate_eave_l",
+          "mids": [
+            "us_roof_slate_eave_m"
+          ],
+          "right": "us_roof_slate_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 7,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "nw": "us_deck_tar_nw",
+          "n": "us_deck_tar_n",
+          "ne": "us_deck_tar_ne",
+          "w_edge": "us_deck_tar_w",
+          "e_edge": "us_deck_tar_e",
+          "sw": "us_deck_tar_sw",
+          "s": "us_deck_tar_s",
+          "se": "us_deck_tar_se",
+          "center": [
+            "us_deck_tar_cA",
+            "us_deck_tar_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 10,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "nw": "us_deck_tar_nw",
+          "n": "us_deck_tar_n",
+          "ne": "us_deck_tar_ne",
+          "w_edge": "us_deck_tar_w",
+          "e_edge": "us_deck_tar_e",
+          "sw": "us_deck_tar_sw",
+          "s": "us_deck_tar_s",
+          "se": "us_deck_tar_se",
+          "center": [
+            "us_deck_tar_cA",
+            "us_deck_tar_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 4,
+          "w": 3,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 5,
+          "w": 3,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 6,
+          "w": 3,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 7,
+          "w": 3,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "part": "m038_prop_sawtooth_skylight_3x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 11,
+          "y": 2
+        },
+        {
+          "part": "m038_win_factory_arch_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m038_win_factory_arch_2x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m038_sign_loft_marquee_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "us_win_arched",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "us_awning_green_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "us_awning_blue_2x1",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 10,
+          "y": 7
+        }
+      ],
+      "dualCells": 29,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_food_hall_warehouse.png"
+    },
+    {
+      "id": "m038_metalworking_fab_shop",
+      "packId": "m038_us_warehouse_loft",
+      "packCode": "m038",
+      "region": "us",
+      "nameKo": "금속 가공·용접 공방 창고",
+      "nameEn": "Metalworking & Fabrication Shop",
+      "category": "industrial",
+      "style": "us-harbor-industrial",
+      "interior": "workshop",
+      "width": 8,
+      "height": 5,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "pack:m038_us_warehouse_loft",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "금속공방",
+        "용접소",
+        "철공소",
+        "제작소",
+        "공업창고",
+        "metalworking",
+        "fabrication",
+        "welding",
+        "shop",
+        "industrial"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "gl_roof_steel_ridge_l",
+          "mids": [
+            "gl_roof_steel_ridge_m"
+          ],
+          "right": "gl_roof_steel_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "gl_roof_steel_eave_l",
+          "mids": [
+            "gl_roof_steel_eave_m"
+          ],
+          "right": "gl_roof_steel_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "gl_wall_industrial_gf_l",
+          "mids": [
+            "gl_wall_industrial_gf_m"
+          ],
+          "right": "gl_wall_industrial_gf_r"
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m038_prop_hoist_gantry_2x1",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "m038_door_loading_bay_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_win_garage_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "us_door_porch_1x1",
+          "x": 6,
+          "y": 4
+        }
+      ],
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_metalworking_fab_shop.png"
+    },
+    {
+      "id": "m038_cold_storage_depot",
+      "packId": "m038_us_warehouse_loft",
+      "packCode": "m038",
+      "region": "us",
+      "nameKo": "항만 냉동·냉장 보관 창고",
+      "nameEn": "Cold-Storage Harbor Depot",
+      "category": "industrial",
+      "style": "us-harbor-industrial",
+      "interior": "warehouse",
+      "width": 11,
+      "height": 9,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "pack:m038_us_warehouse_loft",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "냉동창고",
+        "냉장창고",
+        "항만물류",
+        "수산창고",
+        "콘크리트창고",
+        "cold-storage",
+        "harbor",
+        "depot",
+        "refrigerated"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 11,
+          "h": 3,
+          "nw": "us_deck_conc_nw",
+          "n": "us_deck_conc_n",
+          "ne": "us_deck_conc_ne",
+          "w_edge": "us_deck_conc_w",
+          "e_edge": "us_deck_conc_e",
+          "sw": "us_deck_conc_sw",
+          "s": "us_deck_conc_s",
+          "se": "us_deck_conc_se",
+          "center": [
+            "us_deck_conc_cA",
+            "us_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 11,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 11,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 11,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 11,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 11,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 11,
+          "left": "us_wall_artdeco_gf_l",
+          "mids": [
+            "us_wall_artdeco_gf_m"
+          ],
+          "right": "us_wall_artdeco_gf_r"
+        },
+        {
+          "part": "gl_prop_cooling_tower_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "m038_prop_brew_silo_2x2",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "m038_sign_loft_marquee_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "m038_door_loading_bay_2x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "us_win_sash",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "m038_door_loading_bay_2x1",
+          "x": 7,
+          "y": 8
+        }
+      ],
+      "dualCells": 23,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_cold_storage_depot.png"
+    },
+    {
+      "id": "m038_railway_freight_house",
+      "packId": "m038_us_warehouse_loft",
+      "packCode": "m038",
+      "region": "us",
+      "nameKo": "철도 화물 취급소 창고",
+      "nameEn": "Railway Freight House",
+      "category": "transit",
+      "style": "us-historic-rail",
+      "interior": "warehouse",
+      "width": 13,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 10,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:transit",
+        "pack:m038_us_warehouse_loft",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "철도창고",
+        "화물취급소",
+        "기차역창고",
+        "벽돌창고",
+        "물류역",
+        "railway",
+        "freight-house",
+        "rail-depot",
+        "brick"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 13,
+          "left": "us_roof_red_ridge_l",
+          "mids": [
+            "us_roof_red_ridge_m"
+          ],
+          "right": "us_roof_red_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 13,
+          "left": "us_roof_red_slope_l",
+          "mids": [
+            "us_roof_red_slope_mA",
+            "us_roof_red_slope_mB"
+          ],
+          "right": "us_roof_red_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 13,
+          "left": "us_roof_red_eave_l",
+          "mids": [
+            "us_roof_red_eave_m"
+          ],
+          "right": "us_roof_red_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 13,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 13,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 13,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "m038_prop_hoist_gantry_2x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "us_prop_skylight_2x1",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "m038_win_factory_arch_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m038_sign_loft_marquee_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m038_win_factory_arch_2x1",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "us_door_warehouse_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m038_door_loading_bay_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "us_door_warehouse_2x1",
+          "x": 10,
+          "y": 5
+        }
+      ],
+      "dualCells": 21,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_railway_freight_house.png"
+    },
+    {
+      "id": "m038_auto_custom_garage",
+      "packId": "m038_us_warehouse_loft",
+      "packCode": "m038",
+      "region": "us",
+      "nameKo": "미국식 커스텀 자동차 정비소",
+      "nameEn": "Auto Custom-Shop Garage",
+      "category": "commercial",
+      "style": "us-retro-industrial",
+      "interior": "garage",
+      "width": 10,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m038_us_warehouse_loft",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "자동차정비소",
+        "커스텀개러지",
+        "튜닝샵",
+        "차고",
+        "정비공장",
+        "auto-shop",
+        "custom-garage",
+        "mechanic",
+        "retro"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "us_deck_metal_nw",
+          "n": "us_deck_metal_n",
+          "ne": "us_deck_metal_ne",
+          "w_edge": "us_deck_metal_w",
+          "e_edge": "us_deck_metal_e",
+          "sw": "us_deck_metal_sw",
+          "s": "us_deck_metal_s",
+          "se": "us_deck_metal_se",
+          "center": [
+            "us_deck_metal_cA",
+            "us_deck_metal_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 7,
+          "y": 0,
+          "w": 3,
+          "h": 2,
+          "nw": "us_deck_metal_nw",
+          "n": "us_deck_metal_n",
+          "ne": "us_deck_metal_ne",
+          "w_edge": "us_deck_metal_w",
+          "e_edge": "us_deck_metal_e",
+          "sw": "us_deck_metal_sw",
+          "s": "us_deck_metal_s",
+          "se": "us_deck_metal_se",
+          "center": [
+            "us_deck_metal_cA",
+            "us_deck_metal_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 2,
+          "w": 3,
+          "left": "us_wall_diner_l",
+          "mids": [
+            "us_wall_diner_mA",
+            "us_wall_diner_mB"
+          ],
+          "right": "us_wall_diner_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 3,
+          "w": 3,
+          "left": "us_wall_diner_l",
+          "mids": [
+            "us_wall_diner_mA",
+            "us_wall_diner_mB"
+          ],
+          "right": "us_wall_diner_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 3,
+          "left": "us_wall_diner_l",
+          "mids": [
+            "us_wall_diner_mA",
+            "us_wall_diner_mB"
+          ],
+          "right": "us_wall_diner_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 3,
+          "left": "us_wall_diner_gf_l",
+          "mids": [
+            "us_wall_diner_gf_m"
+          ],
+          "right": "us_wall_diner_gf_r"
+        },
+        {
+          "part": "us_prop_skylight_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "us_prop_antenna",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "us_sign_diner_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "us_awning_blue_2x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "m038_door_loading_bay_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_win_garage_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "us_door_diner_2x1",
+          "x": 7,
+          "y": 5
+        }
+      ],
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_auto_custom_garage.png"
+    },
+    {
+      "id": "m038_climbing_gym_warehouse",
+      "packId": "m038_us_warehouse_loft",
+      "packCode": "m038",
+      "region": "us",
+      "nameKo": "실내 클라이밍 짐 창고",
+      "nameEn": "Indoor Climbing Gym Warehouse",
+      "category": "sports",
+      "style": "us-brooklyn-warehouse",
+      "interior": "gym",
+      "width": 10,
+      "height": 9,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:sports",
+        "pack:m038_us_warehouse_loft",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "클라이밍",
+        "볼더링",
+        "실내암벽",
+        "체육관창고",
+        "스포츠로프트",
+        "climbing-gym",
+        "bouldering",
+        "warehouse",
+        "sports"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "gl_roof_steel_ridge_l",
+          "mids": [
+            "gl_roof_steel_ridge_m"
+          ],
+          "right": "gl_roof_steel_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "gl_roof_steel_slope_l",
+          "mids": [
+            "gl_roof_steel_slope_mA",
+            "gl_roof_steel_slope_mB"
+          ],
+          "right": "gl_roof_steel_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "gl_roof_steel_eave_l",
+          "mids": [
+            "gl_roof_steel_eave_m"
+          ],
+          "right": "gl_roof_steel_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
+          "left": "us_wall_glass_gf_l",
+          "mids": [
+            "us_wall_glass_gf_m"
+          ],
+          "right": "us_wall_glass_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 7,
+          "y": 1,
+          "w": 3,
+          "h": 2,
+          "nw": "us_deck_tar_nw",
+          "n": "us_deck_tar_n",
+          "ne": "us_deck_tar_ne",
+          "w_edge": "us_deck_tar_w",
+          "e_edge": "us_deck_tar_e",
+          "sw": "us_deck_tar_sw",
+          "s": "us_deck_tar_s",
+          "se": "us_deck_tar_se",
+          "center": [
+            "us_deck_tar_cA",
+            "us_deck_tar_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 3,
+          "w": 3,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 3,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 3,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 3,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 3,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 8,
+          "w": 3,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "part": "m038_prop_sawtooth_skylight_3x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "m038_prop_hoist_gantry_2x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "m038_win_factory_arch_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m038_win_factory_arch_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "m038_sign_loft_marquee_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "us_awning_blue_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 7,
+          "y": 8
+        }
+      ],
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_climbing_gym_warehouse.png"
+    },
+    {
+      "id": "m038_antique_furniture_loft",
+      "packId": "m038_us_warehouse_loft",
+      "packCode": "m038",
+      "region": "us",
+      "nameKo": "앤티크 가구 쇼룸 로프트",
+      "nameEn": "Antique Furniture Showroom Loft",
+      "category": "commercial",
+      "style": "us-soho-loft",
+      "interior": "showroom",
+      "width": 8,
+      "height": 9,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "pack:m038_us_warehouse_loft",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "앤티크가구",
+        "쇼룸",
+        "빈티지가구",
+        "소호로프트",
+        "인테리어샵",
+        "antique-furniture",
+        "showroom",
+        "soho",
+        "loft"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 3,
+          "nw": "us_deck_tar_nw",
+          "n": "us_deck_tar_n",
+          "ne": "us_deck_tar_ne",
+          "w_edge": "us_deck_tar_w",
+          "e_edge": "us_deck_tar_e",
+          "sw": "us_deck_tar_sw",
+          "s": "us_deck_tar_s",
+          "se": "us_deck_tar_se",
+          "center": [
+            "us_deck_tar_cA",
+            "us_deck_tar_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "part": "us_prop_water_tower_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "us_prop_skylight_2x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m038_win_factory_arch_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m038_sign_loft_marquee_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "m038_win_factory_arch_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "us_awning_green_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "us_awning_green_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "us_door_stoop_2x1",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 5,
+          "y": 8
+        }
+      ],
+      "dualCells": 27,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_antique_furniture_loft.png"
+    },
+    {
+      "id": "m038_brick_bottling_plant",
+      "packId": "m038_us_warehouse_loft",
+      "packCode": "m038",
+      "region": "us",
+      "nameKo": "벽돌 음료 보틀링 공장",
+      "nameEn": "Brick Bottling Plant",
+      "category": "industrial",
+      "style": "us-brooklyn-warehouse",
+      "interior": "factory",
+      "width": 12,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "pack:m038_us_warehouse_loft",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "보틀링공장",
+        "음료공장",
+        "병입공장",
+        "벽돌공장",
+        "산업유산",
+        "bottling-plant",
+        "soda-works",
+        "brick-factory"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 3,
+          "nw": "us_deck_tar_nw",
+          "n": "us_deck_tar_n",
+          "ne": "us_deck_tar_ne",
+          "w_edge": "us_deck_tar_w",
+          "e_edge": "us_deck_tar_e",
+          "sw": "us_deck_tar_sw",
+          "s": "us_deck_tar_s",
+          "se": "us_deck_tar_se",
+          "center": [
+            "us_deck_tar_cA",
+            "us_deck_tar_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 8,
+          "y": 1,
+          "w": 4,
+          "h": 3,
+          "nw": "us_deck_conc_nw",
+          "n": "us_deck_conc_n",
+          "ne": "us_deck_conc_ne",
+          "w_edge": "us_deck_conc_w",
+          "e_edge": "us_deck_conc_e",
+          "sw": "us_deck_conc_sw",
+          "s": "us_deck_conc_s",
+          "se": "us_deck_conc_se",
+          "center": [
+            "us_deck_conc_cA",
+            "us_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "m038_prop_brew_silo_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m038_prop_sawtooth_skylight_3x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "m038_win_factory_arch_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m038_win_factory_arch_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m038_sign_loft_marquee_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "us_door_warehouse_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "m038_door_loading_bay_2x1",
+          "x": 9,
+          "y": 7
+        }
+      ],
+      "dualCells": 24,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_brick_bottling_plant.png"
+    },
+    {
+      "id": "m038_lumber_supply_hall",
+      "packId": "m038_us_warehouse_loft",
+      "packCode": "m038",
+      "region": "us",
+      "nameKo": "목재·건축자재 대형 창고",
+      "nameEn": "Lumber & Building-Supply Hall",
+      "category": "commercial",
+      "style": "us-historic-rail",
+      "interior": "warehouse",
+      "width": 11,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m038_us_warehouse_loft",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "목재상",
+        "건축자재",
+        "목재창고",
+        "철물창고",
+        "하드웨어",
+        "lumber-yard",
+        "building-supply",
+        "timber-hall",
+        "hardware"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 11,
+          "left": "us_roof_shingle_ridge_l",
+          "mids": [
+            "us_roof_shingle_ridge_m"
+          ],
+          "right": "us_roof_shingle_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 11,
+          "left": "us_roof_shingle_slope_l",
+          "mids": [
+            "us_roof_shingle_slope_mA",
+            "us_roof_shingle_slope_mB"
+          ],
+          "right": "us_roof_shingle_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 11,
+          "left": "us_roof_shingle_eave_l",
+          "mids": [
+            "us_roof_shingle_eave_m"
+          ],
+          "right": "us_roof_shingle_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 11,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 11,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 11,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "part": "us_prop_skylight_2x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "m038_prop_hoist_gantry_2x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m038_sign_loft_marquee_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "m038_door_loading_bay_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "us_win_garage_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "us_door_warehouse_2x1",
+          "x": 7,
+          "y": 5
+        }
+      ],
+      "dualCells": 19,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_lumber_supply_hall.png"
+    },
+    {
+      "id": "m038_tech_incubator_factory",
+      "packId": "m038_us_warehouse_loft",
+      "packCode": "m038",
+      "region": "us",
+      "nameKo": "테크 인큐베이터 개조 공장",
+      "nameEn": "Modern Tech-Incubator Factory",
+      "category": "office",
+      "style": "us-modern-loft",
+      "interior": "office",
+      "width": 12,
+      "height": 9,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 8,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:office",
+        "pack:m038_us_warehouse_loft",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "스타트업",
+        "테크인큐베이터",
+        "코워킹",
+        "개조공장",
+        "IT오피스",
+        "tech-incubator",
+        "startup-hub",
+        "coworking",
+        "loft"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 3,
+          "nw": "us_deck_tar_nw",
+          "n": "us_deck_tar_n",
+          "ne": "us_deck_tar_ne",
+          "w_edge": "us_deck_tar_w",
+          "e_edge": "us_deck_tar_e",
+          "sw": "us_deck_tar_sw",
+          "s": "us_deck_tar_s",
+          "se": "us_deck_tar_se",
+          "center": [
+            "us_deck_tar_cA",
+            "us_deck_tar_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 7,
+          "y": 1,
+          "w": 5,
+          "h": 2,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 3,
+          "w": 5,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 5,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 5,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 5,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 5,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 8,
+          "w": 5,
+          "left": "us_wall_glass_gf_l",
+          "mids": [
+            "us_wall_glass_gf_m"
+          ],
+          "right": "us_wall_glass_gf_r"
+        },
+        {
+          "part": "m038_prop_sawtooth_skylight_3x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_solar_2x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_penthouse_2x2",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "m038_win_factory_arch_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m038_win_factory_arch_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "m038_win_factory_arch_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m038_sign_loft_marquee_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 8,
+          "y": 8
+        }
+      ],
+      "dualCells": 29,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_tech_incubator_factory.png"
+    },
+    {
+      "id": "m038_hydroponic_greenhouse_loft",
+      "packId": "m038_us_warehouse_loft",
+      "packCode": "m038",
+      "region": "us",
+      "nameKo": "도심 수경재배 온실 로프트",
+      "nameEn": "Urban Hydroponic Greenhouse Loft",
+      "category": "industrial",
+      "style": "us-brooklyn-warehouse",
+      "interior": "greenhouse",
+      "width": 9,
+      "height": 8,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:industrial",
+        "pack:m038_us_warehouse_loft",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "스마트팜",
+        "수경재배",
+        "도심온실",
+        "루프탑농장",
+        "벽돌로프트",
+        "hydroponic",
+        "urban-farm",
+        "greenhouse",
+        "loft"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "h": 3,
+          "nw": "us_deck_metal_nw",
+          "n": "us_deck_metal_n",
+          "ne": "us_deck_metal_ne",
+          "w_edge": "us_deck_metal_w",
+          "e_edge": "us_deck_metal_e",
+          "sw": "us_deck_metal_sw",
+          "s": "us_deck_metal_s",
+          "se": "us_deck_metal_se",
+          "center": [
+            "us_deck_metal_cA",
+            "us_deck_metal_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "part": "us_prop_water_tower_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m038_prop_sawtooth_skylight_3x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_solar_2x1",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "m038_win_factory_arch_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_win_arched",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m038_win_factory_arch_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "us_awning_green_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m038_sign_loft_marquee_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "us_awning_green_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "us_door_warehouse_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 6,
+          "y": 7
+        }
+      ],
+      "dualCells": 33,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_hydroponic_greenhouse_loft.png"
+    },
+    {
+      "id": "m038_grand_pier_warehouse",
+      "packId": "m038_us_warehouse_loft",
+      "packCode": "m038",
+      "region": "us",
+      "nameKo": "그랜드 워터프론트 부두 창고",
+      "nameEn": "Grand Waterfront Pier Warehouse",
+      "category": "landmark",
+      "style": "us-harbor-landmark",
+      "interior": "pier_hall",
+      "width": 15,
+      "height": 11,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 12,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:landmark",
+        "pack:m038_us_warehouse_loft",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "워터프론트",
+        "부두창고",
+        "피어",
+        "랜드마크",
+        "대형벽돌창고",
+        "레드훅",
+        "waterfront",
+        "pier-warehouse",
+        "landmark",
+        "red-hook"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 0,
+          "w": 7,
+          "left": "us_roof_slate_ridge_l",
+          "mids": [
+            "us_roof_slate_ridge_m"
+          ],
+          "right": "us_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 1,
+          "w": 7,
+          "left": "us_roof_slate_slope_l",
+          "mids": [
+            "us_roof_slate_slope_mA",
+            "us_roof_slate_slope_mB"
+          ],
+          "right": "us_roof_slate_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 7,
+          "left": "us_roof_slate_eave_l",
+          "mids": [
+            "us_roof_slate_eave_m"
+          ],
+          "right": "us_roof_slate_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 10,
+          "w": 7,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "h": 3,
+          "nw": "us_deck_tar_nw",
+          "n": "us_deck_tar_n",
+          "ne": "us_deck_tar_ne",
+          "w_edge": "us_deck_tar_w",
+          "e_edge": "us_deck_tar_e",
+          "sw": "us_deck_tar_sw",
+          "s": "us_deck_tar_s",
+          "se": "us_deck_tar_se",
+          "center": [
+            "us_deck_tar_cA",
+            "us_deck_tar_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 4,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 11,
+          "y": 2,
+          "w": 4,
+          "h": 3,
+          "nw": "us_deck_tar_nw",
+          "n": "us_deck_tar_n",
+          "ne": "us_deck_tar_ne",
+          "w_edge": "us_deck_tar_w",
+          "e_edge": "us_deck_tar_e",
+          "sw": "us_deck_tar_sw",
+          "s": "us_deck_tar_s",
+          "se": "us_deck_tar_se",
+          "center": [
+            "us_deck_tar_cA",
+            "us_deck_tar_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 5,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 6,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 7,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 8,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 9,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 10,
+          "w": 4,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "part": "m038_prop_sawtooth_skylight_3x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "m038_prop_hoist_gantry_2x1",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "us_prop_water_tower_2x2",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "us_prop_penthouse_2x2",
+          "x": 12,
+          "y": 2
+        },
+        {
+          "part": "m038_win_factory_arch_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m038_win_factory_arch_2x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "m038_win_factory_arch_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "m038_win_factory_arch_2x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 13,
+          "y": 6
+        },
+        {
+          "part": "us_prop_fire_escape_1x2",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "us_prop_fire_escape_1x2",
+          "x": 13,
+          "y": 7
+        },
+        {
+          "part": "us_win_arched",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "m038_sign_loft_marquee_2x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "us_win_arched",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "m038_door_loading_bay_2x1",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 6,
+          "y": 10
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 9,
+          "y": 10
+        },
+        {
+          "part": "m038_door_loading_bay_2x1",
+          "x": 12,
+          "y": 10
+        }
+      ],
+      "dualCells": 47,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_grand_pier_warehouse.png"
+    }
+  ]
+}

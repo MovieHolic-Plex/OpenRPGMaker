@@ -1,0 +1,8719 @@
+{
+  "packId": "m035_us_artdeco_towers",
+  "packCode": "m035",
+  "region": "us",
+  "title": "미국 맨해튼 아트데코·마천루 20종",
+  "count": 20,
+  "uniqueTilesInPack": 177,
+  "buildings": [
+    {
+      "id": "m035_stepped_artdeco_tower",
+      "packId": "m035_us_artdeco_towers",
+      "packCode": "m035",
+      "region": "us",
+      "nameKo": "맨해튼 계단식 아트데코 마천루",
+      "nameEn": "Stepped Limestone Art Deco Skyscraper",
+      "category": "office",
+      "style": "us_artdeco",
+      "interior": "office",
+      "width": 11,
+      "height": 14,
+      "tier": "xlarge",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 13,
+          "w": 3,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:xlarge",
+        "xlarge",
+        "cat:office",
+        "pack:m035_us_artdeco_towers",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "아트데코",
+        "마천루",
+        "계단식타워",
+        "석회암",
+        "맨해튼",
+        "art-deco",
+        "skyscraper",
+        "setback",
+        "manhattan"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 9,
+          "w": 11,
+          "h": 2,
+          "nw": "us_deck_conc_nw",
+          "n": "us_deck_conc_n",
+          "ne": "us_deck_conc_ne",
+          "w_edge": "us_deck_conc_w",
+          "center": [
+            "us_deck_conc_cA",
+            "us_deck_conc_cB"
+          ],
+          "e_edge": "us_deck_conc_e",
+          "sw": "us_deck_conc_sw",
+          "s": "us_deck_conc_s",
+          "se": "us_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 11,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mB",
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 11,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
+          "w": 11,
+          "left": "us_wall_artdeco_gf_l",
+          "mids": [
+            "us_wall_artdeco_gf_m"
+          ],
+          "right": "us_wall_artdeco_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 1,
+          "y": 5,
+          "w": 9,
+          "h": 2,
+          "nw": "us_deck_conc_nw",
+          "n": "us_deck_conc_n",
+          "ne": "us_deck_conc_ne",
+          "w_edge": "us_deck_conc_w",
+          "center": [
+            "us_deck_conc_cA",
+            "us_deck_conc_cB"
+          ],
+          "e_edge": "us_deck_conc_e",
+          "sw": "us_deck_conc_sw",
+          "s": "us_deck_conc_s",
+          "se": "us_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 7,
+          "w": 9,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mB",
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 8,
+          "w": 9,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 9,
+          "w": 9,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mB",
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 10,
+          "w": 9,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 7,
+          "h": 3,
+          "nw": "us_deck_conc_nw",
+          "n": "us_deck_conc_n",
+          "ne": "us_deck_conc_ne",
+          "w_edge": "us_deck_conc_w",
+          "center": [
+            "us_deck_conc_cA",
+            "us_deck_conc_cB"
+          ],
+          "e_edge": "us_deck_conc_e",
+          "sw": "us_deck_conc_sw",
+          "s": "us_deck_conc_s",
+          "se": "us_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 7,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mB",
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 7,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 7,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mB",
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 7,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "part": "m035_crown_artdeco_spire_3x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "us_prop_antenna",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "us_prop_antenna",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 0,
+          "y": 9
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "us_win_sash",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "us_win_sash",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "us_win_sash",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "us_win_sash",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "us_win_arched",
+          "x": 2,
+          "y": 11
+        },
+        {
+          "part": "us_win_arched",
+          "x": 4,
+          "y": 11
+        },
+        {
+          "part": "us_win_arched",
+          "x": 5,
+          "y": 11
+        },
+        {
+          "part": "us_win_arched",
+          "x": 6,
+          "y": 11
+        },
+        {
+          "part": "us_win_arched",
+          "x": 8,
+          "y": 11
+        },
+        {
+          "part": "us_win_arched",
+          "x": 9,
+          "y": 11
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 12
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 9,
+          "y": 12
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 2,
+          "y": 12
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 7,
+          "y": 12
+        },
+        {
+          "part": "us_win_arched",
+          "x": 4,
+          "y": 12
+        },
+        {
+          "part": "us_win_arched",
+          "x": 5,
+          "y": 12
+        },
+        {
+          "part": "us_win_arched",
+          "x": 6,
+          "y": 12
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 1,
+          "y": 13
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 8,
+          "y": 13
+        },
+        {
+          "part": "m035_door_artdeco_revolving_3x1",
+          "x": 4,
+          "y": 13
+        }
+      ],
+      "dualCells": 63,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_stepped_artdeco_tower.png"
+    },
+    {
+      "id": "m035_midtown_glass_hq",
+      "packId": "m035_us_artdeco_towers",
+      "packCode": "m035",
+      "region": "us",
+      "nameKo": "미드타운 글래스 본사 타워",
+      "nameEn": "Glass-and-Steel Midtown HQ",
+      "category": "office",
+      "style": "us_midtown",
+      "interior": "office",
+      "width": 12,
+      "height": 13,
+      "tier": "xlarge",
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 12,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:xlarge",
+        "xlarge",
+        "cat:office",
+        "pack:m035_us_artdeco_towers",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "미드타운",
+        "유리빌딩",
+        "본사",
+        "오피스",
+        "커튼월",
+        "midtown",
+        "glass-tower",
+        "corporate-hq",
+        "park-ave"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 3,
+          "nw": "us_deck_metal_nw",
+          "n": "us_deck_metal_n",
+          "ne": "us_deck_metal_ne",
+          "w_edge": "us_deck_metal_w",
+          "center": [
+            "us_deck_metal_cA",
+            "us_deck_metal_cB"
+          ],
+          "e_edge": "us_deck_metal_e",
+          "sw": "us_deck_metal_sw",
+          "s": "us_deck_metal_s",
+          "se": "us_deck_metal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mB",
+            "us_wall_glass_mA"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mB",
+            "us_wall_glass_mA"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mB",
+            "us_wall_glass_mA"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 12,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 12,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mB",
+            "us_wall_glass_mA"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 12,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 12,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mB",
+            "us_wall_glass_mA"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 12,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "us_prop_penthouse_2x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "us_prop_antenna",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_sat_dish",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 2,
+          "y": 10
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 3,
+          "y": 10
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 6,
+          "y": 10
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 7,
+          "y": 10
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 8,
+          "y": 10
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 9,
+          "y": 10
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 10,
+          "y": 10
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 11
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 11
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 11
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 11
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 11
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 11
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 11
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 11
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 10,
+          "y": 11
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 2,
+          "y": 12
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 8,
+          "y": 12
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 5,
+          "y": 12
+        }
+      ],
+      "dualCells": 89,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_midtown_glass_hq.png"
+    },
+    {
+      "id": "m035_wall_street_bank",
+      "packId": "m035_us_artdeco_towers",
+      "packCode": "m035",
+      "region": "us",
+      "nameKo": "월스트리트 신고전주의 은행",
+      "nameEn": "Wall Street Neoclassical Bank",
+      "category": "civic",
+      "style": "us_neoclassical",
+      "interior": "bank",
+      "width": 13,
+      "height": 10,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 9,
+          "w": 3,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:civic",
+        "pack:m035_us_artdeco_towers",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "월스트리트",
+        "은행",
+        "금융",
+        "신고전주의",
+        "대리석",
+        "wall-street",
+        "bank",
+        "neoclassical",
+        "finance"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 13,
+          "h": 3,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ],
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 13,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mB",
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 13,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 13,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mB",
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 13,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 13,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mB",
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 13,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 13,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "gl_prop_dome_2x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "us_prop_skylight_2x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "us_prop_skylight_2x1",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 11,
+          "y": 0
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_win_arched",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "us_win_arched",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "us_win_arched",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "us_win_arched",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "us_win_arched",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "us_win_arched",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "us_win_arched",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "us_win_arched",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "us_win_arched",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "us_win_arched",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "us_win_arched",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "us_win_arched",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "us_win_arched",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "us_win_arched",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "us_win_arched",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "us_win_arched",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "us_win_arched",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "us_win_arched",
+          "x": 11,
+          "y": 9
+        },
+        {
+          "part": "m035_door_neoclassical_portico_3x1",
+          "x": 5,
+          "y": 9
+        }
+      ],
+      "dualCells": 48,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_wall_street_bank.png"
+    },
+    {
+      "id": "m035_chicago_brick_highrise",
+      "packId": "m035_us_artdeco_towers",
+      "packCode": "m035",
+      "region": "us",
+      "nameKo": "시카고 적벽돌 테라코타 고층빌딩",
+      "nameEn": "Chicago Red-Brick & Terracotta Highrise",
+      "category": "office",
+      "style": "us_chicago",
+      "interior": "office",
+      "width": 10,
+      "height": 12,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 11,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:office",
+        "pack:m035_us_artdeco_towers",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "시카고",
+        "적벽돌",
+        "테라코타",
+        "고층빌딩",
+        "비상계단",
+        "chicago",
+        "brick-highrise",
+        "terracotta",
+        "office"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "h": 3,
+          "nw": "us_deck_tar_nw",
+          "n": "us_deck_tar_n",
+          "ne": "us_deck_tar_ne",
+          "w_edge": "us_deck_tar_w",
+          "center": [
+            "us_deck_tar_cA",
+            "us_deck_tar_cB"
+          ],
+          "e_edge": "us_deck_tar_e",
+          "sw": "us_deck_tar_sw",
+          "s": "us_deck_tar_s",
+          "se": "us_deck_tar_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mB",
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mB",
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mB",
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 10,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mB",
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 10,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 10,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "us_prop_water_tower_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "us_prop_skylight_2x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "us_win_sash",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "us_win_sash",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "us_win_sash",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "us_win_sash",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "us_prop_fire_escape_1x2",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "us_prop_fire_escape_1x2",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "us_win_arched",
+          "x": 2,
+          "y": 10
+        },
+        {
+          "part": "us_win_arched",
+          "x": 7,
+          "y": 10
+        },
+        {
+          "part": "us_win_arched",
+          "x": 8,
+          "y": 10
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 7,
+          "y": 11
+        },
+        {
+          "part": "us_awning_green_2x1",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 4,
+          "y": 11
+        }
+      ],
+      "dualCells": 60,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_chicago_brick_highrise.png"
+    },
+    {
+      "id": "m035_fifth_ave_flagship",
+      "packId": "m035_us_artdeco_towers",
+      "packCode": "m035",
+      "region": "us",
+      "nameKo": "피프스 애비뉴 플래그십 백화점",
+      "nameEn": "Fifth Avenue Flagship Department Store",
+      "category": "commercial",
+      "style": "us_artdeco",
+      "interior": "shop",
+      "width": 15,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 9,
+          "w": 3,
+          "h": 1
+        },
+        {
+          "x": 12,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m035_us_artdeco_towers",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "피프스애비뉴",
+        "백화점",
+        "플래그십",
+        "명품",
+        "쇼핑",
+        "fifth-avenue",
+        "department-store",
+        "flagship",
+        "retail"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 15,
+          "h": 3,
+          "nw": "us_deck_conc_nw",
+          "n": "us_deck_conc_n",
+          "ne": "us_deck_conc_ne",
+          "w_edge": "us_deck_conc_w",
+          "center": [
+            "us_deck_conc_cA",
+            "us_deck_conc_cB"
+          ],
+          "e_edge": "us_deck_conc_e",
+          "sw": "us_deck_conc_sw",
+          "s": "us_deck_conc_s",
+          "se": "us_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 15,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mB",
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 15,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 15,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mB",
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 15,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 15,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mB",
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 15,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 15,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 7,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mB",
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 7,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 7,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mB",
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 7,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 7,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mB",
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 7,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
+          "w": 7,
+          "left": "us_wall_artdeco_gf_l",
+          "mids": [
+            "us_wall_artdeco_gf_m"
+          ],
+          "right": "us_wall_artdeco_gf_r"
+        },
+        {
+          "part": "us_prop_penthouse_2x2",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "us_prop_skylight_2x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "us_prop_skylight_2x1",
+          "x": 11,
+          "y": 1
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 13,
+          "y": 0
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_win_arched",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "us_win_arched",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "us_win_arched",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "us_win_arched",
+          "x": 13,
+          "y": 4
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_win_arched",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "us_win_arched",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "us_win_arched",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "us_win_arched",
+          "x": 13,
+          "y": 5
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 13,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 13,
+          "y": 7
+        },
+        {
+          "part": "us_win_arched",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "us_win_arched",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "us_win_arched",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "m035_prop_marquee_broadway_3x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "m035_door_artdeco_revolving_3x1",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 12,
+          "y": 9
+        }
+      ],
+      "dualCells": 61,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_fifth_ave_flagship.png"
+    },
+    {
+      "id": "m035_artdeco_luxury_hotel",
+      "packId": "m035_us_artdeco_towers",
+      "packCode": "m035",
+      "region": "us",
+      "nameKo": "그랜드 아트데코 럭셔리 호텔",
+      "nameEn": "Grand Art Deco Luxury Hotel",
+      "category": "hotel",
+      "style": "us_artdeco",
+      "interior": "hotel",
+      "width": 13,
+      "height": 13,
+      "tier": "xlarge",
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 12,
+          "w": 3,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:xlarge",
+        "xlarge",
+        "cat:hotel",
+        "pack:m035_us_artdeco_towers",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "럭셔리호텔",
+        "아트데코",
+        "맨해튼",
+        "특급호텔",
+        "월도프",
+        "luxury-hotel",
+        "art-deco",
+        "manhattan",
+        "hotel"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 7,
+          "w": 13,
+          "h": 2,
+          "nw": "us_deck_conc_nw",
+          "n": "us_deck_conc_n",
+          "ne": "us_deck_conc_ne",
+          "w_edge": "us_deck_conc_w",
+          "center": [
+            "us_deck_conc_cA",
+            "us_deck_conc_cB"
+          ],
+          "e_edge": "us_deck_conc_e",
+          "sw": "us_deck_conc_sw",
+          "s": "us_deck_conc_s",
+          "se": "us_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 13,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mB",
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 13,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 13,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mB",
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 13,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 9,
+          "h": 3,
+          "nw": "us_deck_conc_nw",
+          "n": "us_deck_conc_n",
+          "ne": "us_deck_conc_ne",
+          "w_edge": "us_deck_conc_w",
+          "center": [
+            "us_deck_conc_cA",
+            "us_deck_conc_cB"
+          ],
+          "e_edge": "us_deck_conc_e",
+          "sw": "us_deck_conc_sw",
+          "s": "us_deck_conc_s",
+          "se": "us_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 9,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mB",
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 9,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 9,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mB",
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 9,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 9,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mB",
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 8,
+          "w": 9,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "part": "m035_crown_artdeco_spire_3x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "us_win_arched",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "us_win_arched",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "us_win_arched",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "us_win_arched",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "us_win_arched",
+          "x": 11,
+          "y": 9
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "us_win_arched",
+          "x": 3,
+          "y": 10
+        },
+        {
+          "part": "us_win_arched",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "part": "us_win_arched",
+          "x": 7,
+          "y": 10
+        },
+        {
+          "part": "us_win_arched",
+          "x": 9,
+          "y": 10
+        },
+        {
+          "part": "us_win_arched",
+          "x": 11,
+          "y": 10
+        },
+        {
+          "part": "m035_prop_marquee_broadway_3x1",
+          "x": 5,
+          "y": 11
+        },
+        {
+          "part": "us_awning_green_2x1",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "us_awning_green_2x1",
+          "x": 10,
+          "y": 11
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 1,
+          "y": 12
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 10,
+          "y": 12
+        },
+        {
+          "part": "m035_door_artdeco_revolving_3x1",
+          "x": 5,
+          "y": 12
+        }
+      ],
+      "dualCells": 70,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_artdeco_luxury_hotel.png"
+    },
+    {
+      "id": "m035_media_newspaper_tower",
+      "packId": "m035_us_artdeco_towers",
+      "packCode": "m035",
+      "region": "us",
+      "nameKo": "미드타운 미디어·신문사 타워",
+      "nameEn": "Media & Newspaper Skyscraper",
+      "category": "office",
+      "style": "us_artdeco",
+      "interior": "office",
+      "width": 10,
+      "height": 13,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 12,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:office",
+        "pack:m035_us_artdeco_towers",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "신문사",
+        "미디어",
+        "방송",
+        "언론",
+        "마천루",
+        "media",
+        "newspaper",
+        "press-tower",
+        "times-square"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "h": 2,
+          "nw": "us_deck_tar_nw",
+          "n": "us_deck_tar_n",
+          "ne": "us_deck_tar_ne",
+          "w_edge": "us_deck_tar_w",
+          "center": [
+            "us_deck_tar_cA",
+            "us_deck_tar_cB"
+          ],
+          "e_edge": "us_deck_tar_e",
+          "sw": "us_deck_tar_sw",
+          "s": "us_deck_tar_s",
+          "se": "us_deck_tar_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 10,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mB",
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 10,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 10,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mB",
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 10,
+          "left": "us_wall_artdeco_gf_l",
+          "mids": [
+            "us_wall_artdeco_gf_m"
+          ],
+          "right": "us_wall_artdeco_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 1,
+          "y": 0,
+          "w": 8,
+          "h": 3,
+          "nw": "us_deck_conc_nw",
+          "n": "us_deck_conc_n",
+          "ne": "us_deck_conc_ne",
+          "w_edge": "us_deck_conc_w",
+          "center": [
+            "us_deck_conc_cA",
+            "us_deck_conc_cB"
+          ],
+          "e_edge": "us_deck_conc_e",
+          "sw": "us_deck_conc_sw",
+          "s": "us_deck_conc_s",
+          "se": "us_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 8,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mB",
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 8,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 5,
+          "w": 8,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mB",
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 6,
+          "w": 8,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 7,
+          "w": 8,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mB",
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 8,
+          "w": 8,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 2,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mB",
+            "us_wall_glass_mA"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 2,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 2,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mB",
+            "us_wall_glass_mA"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 2,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mB",
+            "us_wall_glass_mA"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 2,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
+          "w": 2,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mB",
+            "us_wall_glass_mA"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 10,
+          "w": 2,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "part": "m035_prop_broadcast_spire_2x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_sat_dish",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "us_prop_antenna",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "us_win_sash",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 2,
+          "y": 10
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 7,
+          "y": 10
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 8,
+          "y": 10
+        },
+        {
+          "part": "m035_prop_marquee_broadway_3x1",
+          "x": 3,
+          "y": 11
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 1,
+          "y": 12
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 7,
+          "y": 12
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 4,
+          "y": 12
+        }
+      ],
+      "dualCells": 50,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_media_newspaper_tower.png"
+    },
+    {
+      "id": "m035_twin_setback_corporate",
+      "packId": "m035_us_artdeco_towers",
+      "packCode": "m035",
+      "region": "us",
+      "nameKo": "트윈 셋백 코퍼레이트 타워",
+      "nameEn": "Twin-Setback Corporate Tower",
+      "category": "office",
+      "style": "us_artdeco",
+      "interior": "office",
+      "width": 13,
+      "height": 13,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 12,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 12,
+          "w": 3,
+          "h": 1
+        },
+        {
+          "x": 10,
+          "y": 12,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:office",
+        "pack:m035_us_artdeco_towers",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "쌍둥이빌딩",
+        "트윈타워",
+        "코퍼레이트",
+        "오피스",
+        "기업본사",
+        "twin-tower",
+        "corporate",
+        "setback",
+        "office"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 7,
+          "w": 13,
+          "h": 2,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ],
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 13,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mB",
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 13,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 13,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mB",
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 13,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 3,
+          "nw": "us_deck_conc_nw",
+          "n": "us_deck_conc_n",
+          "ne": "us_deck_conc_ne",
+          "w_edge": "us_deck_conc_w",
+          "center": [
+            "us_deck_conc_cA",
+            "us_deck_conc_cB"
+          ],
+          "e_edge": "us_deck_conc_e",
+          "sw": "us_deck_conc_sw",
+          "s": "us_deck_conc_s",
+          "se": "us_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mB",
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mB",
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mB",
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 8,
+          "y": 0,
+          "w": 5,
+          "h": 3,
+          "nw": "us_deck_conc_nw",
+          "n": "us_deck_conc_n",
+          "ne": "us_deck_conc_ne",
+          "w_edge": "us_deck_conc_w",
+          "center": [
+            "us_deck_conc_cA",
+            "us_deck_conc_cB"
+          ],
+          "e_edge": "us_deck_conc_e",
+          "sw": "us_deck_conc_sw",
+          "s": "us_deck_conc_s",
+          "se": "us_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 3,
+          "w": 5,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mB",
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 4,
+          "w": 5,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 5,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mB",
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 5,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 7,
+          "w": 5,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mB",
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
+          "w": 5,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "part": "us_prop_penthouse_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "us_prop_antenna",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "us_prop_penthouse_2x2",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "part": "us_prop_antenna",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "part": "us_prop_skylight_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "us_win_arched",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "us_win_arched",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "us_win_arched",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "us_win_arched",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "us_win_arched",
+          "x": 11,
+          "y": 9
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "us_win_arched",
+          "x": 3,
+          "y": 10
+        },
+        {
+          "part": "us_win_arched",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "part": "us_win_arched",
+          "x": 7,
+          "y": 10
+        },
+        {
+          "part": "us_win_arched",
+          "x": 9,
+          "y": 10
+        },
+        {
+          "part": "us_win_arched",
+          "x": 11,
+          "y": 10
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 3,
+          "y": 12
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 8,
+          "y": 12
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 1,
+          "y": 12
+        },
+        {
+          "part": "m035_door_artdeco_revolving_3x1",
+          "x": 5,
+          "y": 12
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 10,
+          "y": 12
+        }
+      ],
+      "dualCells": 64,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_twin_setback_corporate.png"
+    },
+    {
+      "id": "m035_helipad_financial_hq",
+      "packId": "m035_us_artdeco_towers",
+      "packCode": "m035",
+      "region": "us",
+      "nameKo": "헬기장 금융 본사 타워",
+      "nameEn": "Rooftop-Helipad Financial HQ",
+      "category": "office",
+      "style": "us_midtown",
+      "interior": "bank",
+      "width": 13,
+      "height": 13,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 12,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 12,
+          "w": 3,
+          "h": 1
+        },
+        {
+          "x": 10,
+          "y": 12,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:office",
+        "pack:m035_us_artdeco_towers",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "헬기장",
+        "금융본사",
+        "월스트리트",
+        "초고층",
+        "오피스",
+        "helipad",
+        "financial-hq",
+        "skyscraper",
+        "wall-street"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 13,
+          "h": 4,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ],
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 13,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 13,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mB",
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 13,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 13,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mB",
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 13,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 13,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mB",
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 13,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 13,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mB",
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 13,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "gl_prop_helipad_3x3",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 11,
+          "y": 1
+        },
+        {
+          "part": "us_prop_antenna",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_sat_dish",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 11,
+          "y": 9
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 7,
+          "y": 10
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 10,
+          "y": 10
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 2,
+          "y": 11
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 3,
+          "y": 11
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 11
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 11
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 6,
+          "y": 11
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 7,
+          "y": 11
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 8,
+          "y": 11
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 9,
+          "y": 11
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 10,
+          "y": 11
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 11,
+          "y": 11
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 3,
+          "y": 12
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 8,
+          "y": 12
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 1,
+          "y": 12
+        },
+        {
+          "part": "m035_door_artdeco_revolving_3x1",
+          "x": 5,
+          "y": 12
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 10,
+          "y": 12
+        }
+      ],
+      "dualCells": 92,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_helipad_financial_hq.png"
+    },
+    {
+      "id": "m035_broadway_theater_tower",
+      "packId": "m035_us_artdeco_towers",
+      "packCode": "m035",
+      "region": "us",
+      "nameKo": "브로드웨이 극장·오피스 타워",
+      "nameEn": "Broadway Theater & Office Tower",
+      "category": "entertainment",
+      "style": "us_broadway",
+      "interior": "shop",
+      "width": 11,
+      "height": 12,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 11,
+          "w": 3,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:entertainment",
+        "pack:m035_us_artdeco_towers",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "브로드웨이",
+        "극장",
+        "뮤지컬",
+        "마키간판",
+        "복합타워",
+        "broadway",
+        "theater",
+        "marquee",
+        "manhattan"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 7,
+          "w": 11,
+          "h": 2,
+          "nw": "us_deck_tar_nw",
+          "n": "us_deck_tar_n",
+          "ne": "us_deck_tar_ne",
+          "w_edge": "us_deck_tar_w",
+          "center": [
+            "us_deck_tar_cA",
+            "us_deck_tar_cB"
+          ],
+          "e_edge": "us_deck_tar_e",
+          "sw": "us_deck_tar_sw",
+          "s": "us_deck_tar_s",
+          "se": "us_deck_tar_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 11,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mB",
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 11,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 11,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "us_deck_tar_nw",
+          "n": "us_deck_tar_n",
+          "ne": "us_deck_tar_ne",
+          "w_edge": "us_deck_tar_w",
+          "center": [
+            "us_deck_tar_cA",
+            "us_deck_tar_cB"
+          ],
+          "e_edge": "us_deck_tar_e",
+          "sw": "us_deck_tar_sw",
+          "s": "us_deck_tar_s",
+          "se": "us_deck_tar_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 7,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 7,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mB",
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 7,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 7,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mB",
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 7,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 7,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mB",
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 8,
+          "w": 7,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "part": "us_prop_water_tower_2x2",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "us_prop_antenna",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "us_win_arched",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "us_win_arched",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "us_win_arched",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "us_win_arched",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "m035_prop_marquee_broadway_3x1",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 8,
+          "y": 10
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 8,
+          "y": 11
+        },
+        {
+          "part": "m035_door_artdeco_revolving_3x1",
+          "x": 4,
+          "y": 11
+        }
+      ],
+      "dualCells": 48,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_broadway_theater_tower.png"
+    },
+    {
+      "id": "m035_tech_hub_glass_tower",
+      "packId": "m035_us_artdeco_towers",
+      "packCode": "m035",
+      "region": "us",
+      "nameKo": "실리콘 앨리 테크허브 글래스 타워",
+      "nameEn": "Modern Tech-Hub Glass Tower",
+      "category": "office",
+      "style": "us_modern",
+      "interior": "office",
+      "width": 11,
+      "height": 12,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 11,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:office",
+        "pack:m035_us_artdeco_towers",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "테크허브",
+        "IT사옥",
+        "유리타워",
+        "허드슨야드",
+        "친환경",
+        "tech-hub",
+        "glass-tower",
+        "modern",
+        "silicon-alley"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 5,
+          "w": 11,
+          "h": 2,
+          "nw": "us_deck_metal_nw",
+          "n": "us_deck_metal_n",
+          "ne": "us_deck_metal_ne",
+          "w_edge": "us_deck_metal_w",
+          "center": [
+            "us_deck_metal_cA",
+            "us_deck_metal_cB"
+          ],
+          "e_edge": "us_deck_metal_e",
+          "sw": "us_deck_metal_sw",
+          "s": "us_deck_metal_s",
+          "se": "us_deck_metal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 11,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mB",
+            "us_wall_glass_mA"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 11,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 11,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mB",
+            "us_wall_glass_mA"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 11,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 11,
+          "left": "us_wall_glass_gf_l",
+          "mids": [
+            "us_wall_glass_gf_m"
+          ],
+          "right": "us_wall_glass_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 0,
+          "w": 7,
+          "h": 3,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ],
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mB",
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mB",
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "part": "gl_prop_solar_2x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_solar_2x1",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_sat_dish",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "us_prop_antenna",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 7,
+          "y": 10
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 8,
+          "y": 11
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 4,
+          "y": 11
+        }
+      ],
+      "dualCells": 59,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_tech_hub_glass_tower.png"
+    },
+    {
+      "id": "m035_miesian_black_steel_tower",
+      "packId": "m035_us_artdeco_towers",
+      "packCode": "m035",
+      "region": "us",
+      "nameKo": "미스 양식 블랙스틸 모놀리스 타워",
+      "nameEn": "Sleek Black-Steel Miesian Tower",
+      "category": "office",
+      "style": "us_miesian",
+      "interior": "office",
+      "width": 10,
+      "height": 14,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 13,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:office",
+        "pack:m035_us_artdeco_towers",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "미스반데어로에",
+        "블랙스틸",
+        "국제주의",
+        "모놀리스",
+        "마천루",
+        "miesian",
+        "black-steel",
+        "seagram",
+        "skyscraper"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "h": 3,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ],
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mB",
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mB",
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mB",
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 10,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mB",
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 10,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 10,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mB",
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 10,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
+          "w": 10,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "us_prop_penthouse_2x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "us_prop_antenna",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 2,
+          "y": 10
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 3,
+          "y": 10
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 6,
+          "y": 10
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 7,
+          "y": 10
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 8,
+          "y": 10
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 1,
+          "y": 12
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 2,
+          "y": 12
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 3,
+          "y": 12
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 12
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 12
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 6,
+          "y": 12
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 7,
+          "y": 12
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 8,
+          "y": 12
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 4,
+          "y": 11
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 7,
+          "y": 11
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 1,
+          "y": 13
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 7,
+          "y": 13
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 4,
+          "y": 13
+        }
+      ],
+      "dualCells": 77,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_miesian_black_steel_tower.png"
+    },
+    {
+      "id": "m035_historic_exchange",
+      "packId": "m035_us_artdeco_towers",
+      "packCode": "m035",
+      "region": "us",
+      "nameKo": "역사적 증권거래소 빌딩",
+      "nameEn": "Historic Exchange Building",
+      "category": "civic",
+      "style": "us_neoclassical",
+      "interior": "bank",
+      "width": 15,
+      "height": 11,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 10,
+          "w": 3,
+          "h": 1
+        },
+        {
+          "x": 12,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "pack:m035_us_artdeco_towers",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "증권거래소",
+        "월스트리트",
+        "금융",
+        "신고전주의",
+        "랜드마크",
+        "exchange",
+        "stock-exchange",
+        "wall-street",
+        "historic"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 5,
+          "w": 15,
+          "h": 2,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ],
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 15,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mB",
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 15,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 15,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mB",
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 15,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 9,
+          "h": 3,
+          "nw": "us_deck_conc_nw",
+          "n": "us_deck_conc_n",
+          "ne": "us_deck_conc_ne",
+          "w_edge": "us_deck_conc_w",
+          "center": [
+            "us_deck_conc_cA",
+            "us_deck_conc_cB"
+          ],
+          "e_edge": "us_deck_conc_e",
+          "sw": "us_deck_conc_sw",
+          "s": "us_deck_conc_s",
+          "se": "us_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 9,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mB",
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 9,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 9,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mB",
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 9,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "part": "gl_prop_dome_2x2",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "us_prop_skylight_2x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "us_prop_skylight_2x1",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 13,
+          "y": 5
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "us_win_arched",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "us_win_arched",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "us_win_arched",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "us_win_arched",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "us_win_arched",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "us_win_arched",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "us_win_arched",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "us_win_arched",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "us_win_arched",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "us_win_arched",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "us_win_arched",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "part": "us_win_arched",
+          "x": 13,
+          "y": 8
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "us_win_arched",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "us_win_arched",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "us_win_arched",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "us_win_arched",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "us_win_arched",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "us_win_arched",
+          "x": 12,
+          "y": 9
+        },
+        {
+          "part": "us_win_arched",
+          "x": 13,
+          "y": 9
+        },
+        {
+          "part": "us_win_arched",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "us_win_arched",
+          "x": 10,
+          "y": 10
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "m035_door_neoclassical_portico_3x1",
+          "x": 6,
+          "y": 10
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 12,
+          "y": 10
+        }
+      ],
+      "dualCells": 45,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_historic_exchange.png"
+    },
+    {
+      "id": "m035_penthouse_condo_tower",
+      "packId": "m035_us_artdeco_towers",
+      "packCode": "m035",
+      "region": "us",
+      "nameKo": "센트럴파크 펜트하우스 콘도 타워",
+      "nameEn": "Penthouse Luxury Condominium Tower",
+      "category": "residential",
+      "style": "us_artdeco",
+      "interior": "apartment",
+      "width": 8,
+      "height": 14,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 13,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:residential",
+        "pack:m035_us_artdeco_towers",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "펜트하우스",
+        "럭셔리콘도",
+        "고급아파트",
+        "맨해튼",
+        "주거타워",
+        "penthouse",
+        "condominium",
+        "luxury-apt",
+        "manhattan"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "h": 2,
+          "nw": "us_deck_conc_nw",
+          "n": "us_deck_conc_n",
+          "ne": "us_deck_conc_ne",
+          "w_edge": "us_deck_conc_w",
+          "center": [
+            "us_deck_conc_cA",
+            "us_deck_conc_cB"
+          ],
+          "e_edge": "us_deck_conc_e",
+          "sw": "us_deck_conc_sw",
+          "s": "us_deck_conc_s",
+          "se": "us_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mB",
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 8,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mB",
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 8,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 8,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mB",
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 8,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
+          "w": 8,
+          "left": "us_wall_artdeco_gf_l",
+          "mids": [
+            "us_wall_artdeco_gf_m"
+          ],
+          "right": "us_wall_artdeco_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 1,
+          "y": 0,
+          "w": 6,
+          "h": 3,
+          "nw": "us_deck_conc_nw",
+          "n": "us_deck_conc_n",
+          "ne": "us_deck_conc_ne",
+          "w_edge": "us_deck_conc_w",
+          "center": [
+            "us_deck_conc_cA",
+            "us_deck_conc_cB"
+          ],
+          "e_edge": "us_deck_conc_e",
+          "sw": "us_deck_conc_sw",
+          "s": "us_deck_conc_s",
+          "se": "us_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 6,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mB",
+            "us_wall_glass_mA"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 6,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 5,
+          "w": 6,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mB",
+            "us_wall_glass_mA"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 6,
+          "w": 6,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "part": "us_prop_penthouse_2x2",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "us_prop_antenna",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 5,
+          "y": 11
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 3,
+          "y": 11
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 4,
+          "y": 11
+        },
+        {
+          "part": "us_win_sash",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "us_win_sash",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "us_win_sash",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "us_win_sash",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "us_win_sash",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "us_win_sash",
+          "x": 6,
+          "y": 10
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 2,
+          "y": 10
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 3,
+          "y": 10
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 12
+        },
+        {
+          "part": "us_win_arched",
+          "x": 6,
+          "y": 12
+        },
+        {
+          "part": "us_awning_blue_2x1",
+          "x": 3,
+          "y": 12
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 13
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 6,
+          "y": 13
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 3,
+          "y": 13
+        }
+      ],
+      "dualCells": 56,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_penthouse_condo_tower.png"
+    },
+    {
+      "id": "m035_corner_stone_insurance",
+      "packId": "m035_us_artdeco_towers",
+      "packCode": "m035",
+      "region": "us",
+      "nameKo": "코너 스톤 보험회사 빌딩",
+      "nameEn": "Corner Stone Insurance Building",
+      "category": "office",
+      "style": "us_chicago",
+      "interior": "office",
+      "width": 9,
+      "height": 11,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 10,
+          "w": 3,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:office",
+        "pack:m035_us_artdeco_towers",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "보험회사",
+        "석조빌딩",
+        "코너빌딩",
+        "금융",
+        "클래식오피스",
+        "insurance",
+        "stone-building",
+        "corner-office",
+        "classic"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "h": 3,
+          "nw": "us_deck_tar_nw",
+          "n": "us_deck_tar_n",
+          "ne": "us_deck_tar_ne",
+          "w_edge": "us_deck_tar_w",
+          "center": [
+            "us_deck_tar_cA",
+            "us_deck_tar_cB"
+          ],
+          "e_edge": "us_deck_tar_e",
+          "sw": "us_deck_tar_sw",
+          "s": "us_deck_tar_s",
+          "se": "us_deck_tar_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mB",
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mB",
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mB",
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 9,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mB",
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 9,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "us_prop_water_tower_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_win_arched",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "us_win_arched",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "us_win_arched",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "us_win_sash",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "us_win_sash",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "us_win_arched",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "us_win_arched",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "us_win_arched",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "us_win_arched",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "us_win_arched",
+          "x": 7,
+          "y": 10
+        },
+        {
+          "part": "m035_door_neoclassical_portico_3x1",
+          "x": 3,
+          "y": 10
+        }
+      ],
+      "dualCells": 44,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_corner_stone_insurance.png"
+    },
+    {
+      "id": "m035_boutique_law_tower",
+      "packId": "m035_us_artdeco_towers",
+      "packCode": "m035",
+      "region": "us",
+      "nameKo": "부티크 로펌 석조 타워",
+      "nameEn": "Boutique Law-Firm Tower",
+      "category": "office",
+      "style": "us_artdeco",
+      "interior": "office",
+      "width": 7,
+      "height": 11,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 10,
+          "w": 3,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:office",
+        "pack:m035_us_artdeco_towers",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "로펌",
+        "법률사무소",
+        "협소타워",
+        "아트데코",
+        "오피스",
+        "law-firm",
+        "boutique-tower",
+        "limestone",
+        "midtown"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "us_deck_conc_nw",
+          "n": "us_deck_conc_n",
+          "ne": "us_deck_conc_ne",
+          "w_edge": "us_deck_conc_w",
+          "center": [
+            "us_deck_conc_cA",
+            "us_deck_conc_cB"
+          ],
+          "e_edge": "us_deck_conc_e",
+          "sw": "us_deck_conc_sw",
+          "s": "us_deck_conc_s",
+          "se": "us_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mB",
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mB",
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mB",
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 7,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mB",
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 7,
+          "left": "us_wall_artdeco_gf_l",
+          "mids": [
+            "us_wall_artdeco_gf_m"
+          ],
+          "right": "us_wall_artdeco_gf_r"
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "us_prop_antenna",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "us_win_sash",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "us_win_sash",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "us_win_arched",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "us_win_arched",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "part": "m035_door_artdeco_revolving_3x1",
+          "x": 2,
+          "y": 10
+        }
+      ],
+      "dualCells": 37,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_boutique_law_tower.png"
+    },
+    {
+      "id": "m035_publishing_house_midrise",
+      "packId": "m035_us_artdeco_towers",
+      "packCode": "m035",
+      "region": "us",
+      "nameKo": "미드타운 출판사 중층 빌딩",
+      "nameEn": "Publishing House Midrise",
+      "category": "office",
+      "style": "us_brownstone",
+      "interior": "office",
+      "width": 10,
+      "height": 8,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:office",
+        "pack:m035_us_artdeco_towers",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "출판사",
+        "적벽돌",
+        "중층빌딩",
+        "그라머시",
+        "오피스",
+        "publishing-house",
+        "midrise",
+        "brownstone",
+        "literary"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "h": 2,
+          "nw": "us_deck_tar_nw",
+          "n": "us_deck_tar_n",
+          "ne": "us_deck_tar_ne",
+          "w_edge": "us_deck_tar_w",
+          "center": [
+            "us_deck_tar_cA",
+            "us_deck_tar_cB"
+          ],
+          "e_edge": "us_deck_tar_e",
+          "sw": "us_deck_tar_sw",
+          "s": "us_deck_tar_s",
+          "se": "us_deck_tar_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 10,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mB",
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mB",
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "us_prop_water_tower_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "us_prop_skylight_2x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "us_prop_fire_escape_1x2",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "us_awning_blue_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "us_door_stoop_2x1",
+          "x": 4,
+          "y": 7
+        }
+      ],
+      "dualCells": 40,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_publishing_house_midrise.png"
+    },
+    {
+      "id": "m035_financial_plaza_atrium",
+      "packId": "m035_us_artdeco_towers",
+      "packCode": "m035",
+      "region": "us",
+      "nameKo": "파이낸셜 플라자 아트리움 타워",
+      "nameEn": "Financial Plaza Atrium Tower",
+      "category": "commercial",
+      "style": "us_midtown",
+      "interior": "office",
+      "width": 14,
+      "height": 12,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 11,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 11,
+          "w": 3,
+          "h": 1
+        },
+        {
+          "x": 11,
+          "y": 11,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m035_us_artdeco_towers",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "파이낸셜플라자",
+        "아트리움",
+        "복합오피스",
+        "유리돔",
+        "금융",
+        "financial-plaza",
+        "atrium",
+        "winter-garden",
+        "tower"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 6,
+          "w": 14,
+          "h": 2,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ],
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 14,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 14,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mB",
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 14,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 14,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 6,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
+          "w": 6,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mB",
+            "us_wall_glass_mA"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 10,
+          "w": 6,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 11,
+          "w": 6,
+          "left": "us_wall_glass_gf_l",
+          "mids": [
+            "us_wall_glass_gf_m"
+          ],
+          "right": "us_wall_glass_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 3,
+          "nw": "us_deck_metal_nw",
+          "n": "us_deck_metal_n",
+          "ne": "us_deck_metal_ne",
+          "w_edge": "us_deck_metal_w",
+          "center": [
+            "us_deck_metal_cA",
+            "us_deck_metal_cB"
+          ],
+          "e_edge": "us_deck_metal_e",
+          "sw": "us_deck_metal_sw",
+          "s": "us_deck_metal_s",
+          "se": "us_deck_metal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mB",
+            "us_wall_glass_mA"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mB",
+            "us_wall_glass_mA"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mB",
+            "us_wall_glass_mA"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "part": "us_prop_penthouse_2x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "us_prop_antenna",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_dome_2x2",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "us_win_arched",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "us_win_arched",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "us_win_arched",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "us_win_arched",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "us_win_arched",
+          "x": 11,
+          "y": 9
+        },
+        {
+          "part": "us_win_arched",
+          "x": 12,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "us_win_arched",
+          "x": 2,
+          "y": 10
+        },
+        {
+          "part": "us_win_arched",
+          "x": 11,
+          "y": 10
+        },
+        {
+          "part": "us_win_arched",
+          "x": 12,
+          "y": 10
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 10
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 10
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 10
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 3,
+          "y": 11
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 9,
+          "y": 11
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "m035_door_artdeco_revolving_3x1",
+          "x": 5,
+          "y": 11
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 11,
+          "y": 11
+        }
+      ],
+      "dualCells": 64,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_financial_plaza_atrium.png"
+    },
+    {
+      "id": "m035_broadcast_spire_highrise",
+      "packId": "m035_us_artdeco_towers",
+      "packCode": "m035",
+      "region": "us",
+      "nameKo": "브로드캐스트 첨탑 초고층 타워",
+      "nameEn": "Broadcast Spire Highrise",
+      "category": "office",
+      "style": "us_artdeco",
+      "interior": "office",
+      "width": 9,
+      "height": 14,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 13,
+          "w": 3,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:office",
+        "pack:m035_us_artdeco_towers",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "방송타워",
+        "송신탑",
+        "첨탑",
+        "초고층",
+        "록펠러",
+        "broadcast-spire",
+        "highrise",
+        "telecom",
+        "skyscraper"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 8,
+          "w": 9,
+          "h": 2,
+          "nw": "us_deck_conc_nw",
+          "n": "us_deck_conc_n",
+          "ne": "us_deck_conc_ne",
+          "w_edge": "us_deck_conc_w",
+          "center": [
+            "us_deck_conc_cA",
+            "us_deck_conc_cB"
+          ],
+          "e_edge": "us_deck_conc_e",
+          "sw": "us_deck_conc_sw",
+          "s": "us_deck_conc_s",
+          "se": "us_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 9,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 9,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mB",
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 9,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
+          "w": 9,
+          "left": "us_wall_artdeco_gf_l",
+          "mids": [
+            "us_wall_artdeco_gf_m"
+          ],
+          "right": "us_wall_artdeco_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 1,
+          "y": 0,
+          "w": 7,
+          "h": 3,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ],
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mB",
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 5,
+          "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mB",
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 6,
+          "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 7,
+          "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mB",
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 8,
+          "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 9,
+          "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mB",
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "part": "m035_prop_broadcast_spire_2x2",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "us_prop_antenna",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_sat_dish",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "us_win_arched",
+          "x": 3,
+          "y": 10
+        },
+        {
+          "part": "us_win_arched",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "part": "us_win_arched",
+          "x": 7,
+          "y": 10
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "us_win_arched",
+          "x": 3,
+          "y": 11
+        },
+        {
+          "part": "us_win_arched",
+          "x": 5,
+          "y": 11
+        },
+        {
+          "part": "us_win_arched",
+          "x": 7,
+          "y": 11
+        },
+        {
+          "part": "m035_prop_marquee_broadway_3x1",
+          "x": 3,
+          "y": 12
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 1,
+          "y": 13
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 6,
+          "y": 13
+        },
+        {
+          "part": "m035_door_artdeco_revolving_3x1",
+          "x": 3,
+          "y": 13
+        }
+      ],
+      "dualCells": 51,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_broadcast_spire_highrise.png"
+    },
+    {
+      "id": "m035_manhattan_landmark_tower",
+      "packId": "m035_us_artdeco_towers",
+      "packCode": "m035",
+      "region": "us",
+      "nameKo": "맨해튼 아이코닉 랜드마크 타워",
+      "nameEn": "Iconic Manhattan Landmark Tower",
+      "category": "landmark",
+      "style": "us_artdeco",
+      "interior": "office",
+      "width": 15,
+      "height": 14,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 13,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 13,
+          "w": 3,
+          "h": 1
+        },
+        {
+          "x": 12,
+          "y": 13,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:landmark",
+        "pack:m035_us_artdeco_towers",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "맨해튼",
+        "랜드마크",
+        "엠파이어",
+        "크라이슬러",
+        "아트데코",
+        "초고층",
+        "landmark",
+        "manhattan",
+        "art-deco",
+        "supertall"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 9,
+          "w": 15,
+          "h": 2,
+          "nw": "us_deck_conc_nw",
+          "n": "us_deck_conc_n",
+          "ne": "us_deck_conc_ne",
+          "w_edge": "us_deck_conc_w",
+          "center": [
+            "us_deck_conc_cA",
+            "us_deck_conc_cB"
+          ],
+          "e_edge": "us_deck_conc_e",
+          "sw": "us_deck_conc_sw",
+          "s": "us_deck_conc_s",
+          "se": "us_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 15,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mB",
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 15,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
+          "w": 15,
+          "left": "us_wall_artdeco_gf_l",
+          "mids": [
+            "us_wall_artdeco_gf_m"
+          ],
+          "right": "us_wall_artdeco_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 5,
+          "w": 11,
+          "h": 2,
+          "nw": "us_deck_conc_nw",
+          "n": "us_deck_conc_n",
+          "ne": "us_deck_conc_ne",
+          "w_edge": "us_deck_conc_w",
+          "center": [
+            "us_deck_conc_cA",
+            "us_deck_conc_cB"
+          ],
+          "e_edge": "us_deck_conc_e",
+          "sw": "us_deck_conc_sw",
+          "s": "us_deck_conc_s",
+          "se": "us_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 11,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mB",
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 8,
+          "w": 11,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 9,
+          "w": 11,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mB",
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 10,
+          "w": 11,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 0,
+          "w": 7,
+          "h": 3,
+          "nw": "us_deck_conc_nw",
+          "n": "us_deck_conc_n",
+          "ne": "us_deck_conc_ne",
+          "w_edge": "us_deck_conc_w",
+          "center": [
+            "us_deck_conc_cA",
+            "us_deck_conc_cB"
+          ],
+          "e_edge": "us_deck_conc_e",
+          "sw": "us_deck_conc_sw",
+          "s": "us_deck_conc_s",
+          "se": "us_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 7,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mB",
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 7,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 7,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mB",
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 7,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "part": "m035_crown_artdeco_spire_3x2",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "us_prop_antenna",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "us_prop_antenna",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 13,
+          "y": 9
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "us_win_arched",
+          "x": 2,
+          "y": 11
+        },
+        {
+          "part": "us_win_arched",
+          "x": 4,
+          "y": 11
+        },
+        {
+          "part": "us_win_arched",
+          "x": 6,
+          "y": 11
+        },
+        {
+          "part": "us_win_arched",
+          "x": 8,
+          "y": 11
+        },
+        {
+          "part": "us_win_arched",
+          "x": 10,
+          "y": 11
+        },
+        {
+          "part": "us_win_arched",
+          "x": 12,
+          "y": 11
+        },
+        {
+          "part": "us_win_arched",
+          "x": 13,
+          "y": 11
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 1,
+          "y": 12
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 3,
+          "y": 12
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 10,
+          "y": 12
+        },
+        {
+          "part": "m035_win_artdeco_brass_2x1",
+          "x": 12,
+          "y": 12
+        },
+        {
+          "part": "m035_prop_marquee_broadway_3x1",
+          "x": 6,
+          "y": 12
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 3,
+          "y": 13
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 10,
+          "y": 13
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 1,
+          "y": 13
+        },
+        {
+          "part": "m035_door_artdeco_revolving_3x1",
+          "x": 6,
+          "y": 13
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 12,
+          "y": 13
+        }
+      ],
+      "dualCells": 77,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m035_us_artdeco_towers/assembled/m035_manhattan_landmark_tower.png"
+    }
+  ]
+}

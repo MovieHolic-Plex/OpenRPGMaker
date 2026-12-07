@@ -1,0 +1,4852 @@
+{
+  "packId": "m030_cn_rural_canal",
+  "packCode": "m030",
+  "region": "cn",
+  "title": "중국 강남 수향·농촌·물류산업 20종",
+  "count": 20,
+  "uniqueTilesInPack": 208,
+  "buildings": [
+    {
+      "id": "m030_jiangnan_canal_house",
+      "packId": "m030_cn_rural_canal",
+      "packCode": "m030",
+      "region": "cn",
+      "nameKo": "강남 백벽 흑와 수향 가옥",
+      "nameEn": "Jiangnan Whitewall Black-Tile Canal House",
+      "category": "residential",
+      "style": "cn-jiangnan",
+      "interior": "house",
+      "width": 5,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m030_cn_rural_canal",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "jiangnan",
+        "wuzhen",
+        "zhouzhuang",
+        "canal-house",
+        "whitewall",
+        "강남수향",
+        "우전",
+        "백벽흑와",
+        "운하가옥"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "cn_roof_grey_ridge_l",
+          "mids": [
+            "cn_roof_grey_ridge_m"
+          ],
+          "right": "cn_roof_grey_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "cn_roof_grey_slope_l",
+          "mids": [
+            "cn_roof_grey_slope_mA",
+            "cn_roof_grey_slope_mB"
+          ],
+          "right": "cn_roof_grey_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "cn_roof_grey_eave_l",
+          "mids": [
+            "cn_roof_grey_eave_m"
+          ],
+          "right": "cn_roof_grey_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "m030_prop_matouqiang_l_1x2",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "m030_prop_matouqiang_r_1x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m030_win_jiangnan_moon_1x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m030_door_canal_timber_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 3,
+          "y": 5
+        }
+      ],
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_jiangnan_canal_house.png"
+    },
+    {
+      "id": "m030_watertown_boutique_inn",
+      "packId": "m030_cn_rural_canal",
+      "packCode": "m030",
+      "region": "cn",
+      "nameKo": "우전 수향 부티크 객잔",
+      "nameEn": "Water-Town Boutique Canal Inn",
+      "category": "hospitality",
+      "style": "cn-jiangnan",
+      "interior": "inn",
+      "width": 10,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:hospitality",
+        "pack:m030_cn_rural_canal",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "jiangnan",
+        "water-town",
+        "boutique-inn",
+        "hotel",
+        "wuzhen",
+        "수향객잔",
+        "부티크호텔",
+        "우전민박"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 2,
+          "w": 4,
+          "left": "cn_roof_grey_ridge_l",
+          "mids": [
+            "cn_roof_grey_ridge_m"
+          ],
+          "right": "cn_roof_grey_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 3,
+          "w": 4,
+          "left": "cn_roof_grey_eave_l",
+          "mids": [
+            "cn_roof_grey_eave_m"
+          ],
+          "right": "cn_roof_grey_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 4,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 4,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 4,
+          "left": "cn_wall_tonglau_gf_l",
+          "mids": [
+            "cn_wall_tonglau_gf_m"
+          ],
+          "right": "cn_wall_tonglau_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "cn_roof_grey_ridge_l",
+          "mids": [
+            "cn_roof_grey_ridge_m"
+          ],
+          "right": "cn_roof_grey_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "cn_roof_grey_slope_l",
+          "mids": [
+            "cn_roof_grey_slope_mA",
+            "cn_roof_grey_slope_mB"
+          ],
+          "right": "cn_roof_grey_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "cn_roof_grey_eave_l",
+          "mids": [
+            "cn_roof_grey_eave_m"
+          ],
+          "right": "cn_roof_grey_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "m030_prop_matouqiang_l_1x2",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "m030_prop_matouqiang_r_1x2",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "m030_prop_matouqiang_r_1x2",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "m030_sign_rural_banner_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m030_win_jiangnan_moon_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "m030_win_jiangnan_moon_1x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "m030_door_canal_timber_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cn_win_shop_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 5,
+          "y": 6
+        }
+      ],
+      "dualCells": 19,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_watertown_boutique_inn.png"
+    },
+    {
+      "id": "m030_matouqiang_merchant_house",
+      "packId": "m030_cn_rural_canal",
+      "packCode": "m030",
+      "region": "cn",
+      "nameKo": "휘파 마두벽 상인 대저택",
+      "nameEn": "Stepped Horse-Head Wall Merchant House",
+      "category": "commercial",
+      "style": "cn-jiangnan",
+      "interior": "mansion",
+      "width": 11,
+      "height": 8,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "pack:m030_cn_rural_canal",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "matouqiang",
+        "huizhou",
+        "merchant-house",
+        "jiangnan",
+        "마두벽",
+        "휘파건축",
+        "상인저택",
+        "수향고택"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "cn_roof_grey_ridge_l",
+          "mids": [
+            "cn_roof_grey_ridge_m"
+          ],
+          "right": "cn_roof_grey_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "cn_roof_grey_eave_l",
+          "mids": [
+            "cn_roof_grey_eave_m"
+          ],
+          "right": "cn_roof_grey_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "cn_wall_hutong_gf_l",
+          "mids": [
+            "cn_wall_hutong_gf_m"
+          ],
+          "right": "cn_wall_hutong_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 2,
+          "w": 4,
+          "left": "cn_roof_grey_ridge_l",
+          "mids": [
+            "cn_roof_grey_ridge_m"
+          ],
+          "right": "cn_roof_grey_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 3,
+          "w": 4,
+          "left": "cn_roof_grey_eave_l",
+          "mids": [
+            "cn_roof_grey_eave_m"
+          ],
+          "right": "cn_roof_grey_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 4,
+          "left": "cn_wall_hutong_gf_l",
+          "mids": [
+            "cn_wall_hutong_gf_m"
+          ],
+          "right": "cn_wall_hutong_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 0,
+          "w": 7,
+          "left": "cn_roof_grey_ridge_l",
+          "mids": [
+            "cn_roof_grey_ridge_m"
+          ],
+          "right": "cn_roof_grey_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 1,
+          "w": 7,
+          "left": "cn_roof_grey_slope_l",
+          "mids": [
+            "cn_roof_grey_slope_mA",
+            "cn_roof_grey_slope_mB"
+          ],
+          "right": "cn_roof_grey_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 7,
+          "left": "cn_roof_grey_eave_l",
+          "mids": [
+            "cn_roof_grey_eave_m"
+          ],
+          "right": "cn_roof_grey_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 7,
+          "left": "cn_wall_hutong_gf_l",
+          "mids": [
+            "cn_wall_hutong_gf_m"
+          ],
+          "right": "cn_wall_hutong_gf_r"
+        },
+        {
+          "part": "m030_prop_matouqiang_l_1x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "m030_prop_matouqiang_r_1x2",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "m030_prop_matouqiang_l_1x2",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "m030_prop_matouqiang_r_1x2",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "cn_sign_gold_red_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m030_win_jiangnan_moon_1x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cn_door_shikumen_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "m030_win_jiangnan_moon_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m030_win_jiangnan_moon_1x1",
+          "x": 9,
+          "y": 7
+        }
+      ],
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_matouqiang_merchant_house.png"
+    },
+    {
+      "id": "m030_rural_3f_farmhouse",
+      "packId": "m030_cn_rural_canal",
+      "packCode": "m030",
+      "region": "cn",
+      "nameKo": "중국 농촌 3층 태양열 양옥",
+      "nameEn": "Modern Rural 3F Concrete Farmhouse with Solar Heater",
+      "category": "residential",
+      "style": "cn-rural-modern",
+      "interior": "house",
+      "width": 7,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m030_cn_rural_canal",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "rural",
+        "farmhouse",
+        "solar-heater",
+        "3f",
+        "concrete",
+        "농촌주택",
+        "자건방",
+        "태양열온수기",
+        "중국시골"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "cn_deck_conc_nw",
+          "n": "cn_deck_conc_n",
+          "ne": "cn_deck_conc_ne",
+          "w_edge": "cn_deck_conc_w",
+          "center": [
+            "cn_deck_conc_cA",
+            "cn_deck_conc_cB"
+          ],
+          "e_edge": "cn_deck_conc_e",
+          "sw": "cn_deck_conc_sw",
+          "s": "cn_deck_conc_s",
+          "se": "cn_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "cn_wall_xiaoqu_gf_l",
+          "mids": [
+            "cn_wall_xiaoqu_gf_m"
+          ],
+          "right": "cn_wall_xiaoqu_gf_r"
+        },
+        {
+          "part": "cn_prop_solar_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cn_prop_tank",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cn_prop_sat_dish",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cn_win_casement",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cn_prop_hvac",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cn_awning_teal_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cn_door_crimson_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cn_win_casement",
+          "x": 5,
+          "y": 7
+        }
+      ],
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_rural_3f_farmhouse.png"
+    },
+    {
+      "id": "m030_village_coop_store",
+      "packId": "m030_cn_rural_canal",
+      "packCode": "m030",
+      "region": "cn",
+      "nameKo": "농촌 공소사 마을 상점",
+      "nameEn": "Village Cooperative General Store",
+      "category": "commercial",
+      "style": "cn-rural-modern",
+      "interior": "shop",
+      "width": 8,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m030_cn_rural_canal",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "cooperative",
+        "village-store",
+        "gongxiaoshe",
+        "rural-shop",
+        "공소사",
+        "마을상점",
+        "농촌잡화점"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "cn_roof_crimson_ridge_l",
+          "mids": [
+            "cn_roof_crimson_ridge_m"
+          ],
+          "right": "cn_roof_crimson_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "cn_roof_crimson_eave_l",
+          "mids": [
+            "cn_roof_crimson_eave_m"
+          ],
+          "right": "cn_roof_crimson_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "cn_wall_tonglau_gf_l",
+          "mids": [
+            "cn_wall_tonglau_gf_m"
+          ],
+          "right": "cn_wall_tonglau_gf_r"
+        },
+        {
+          "part": "cn_prop_sat_dish",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "m030_sign_rural_banner_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cn_sign_gold_red_2x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cn_win_casement",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cn_awning_red_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cn_awning_teal_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cn_win_casement",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cn_door_shop_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cn_door_shutter_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cn_prop_hvac",
+          "x": 7,
+          "y": 3
+        }
+      ],
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_village_coop_store.png"
+    },
+    {
+      "id": "m030_tea_processing_house",
+      "packId": "m030_cn_rural_canal",
+      "packCode": "m030",
+      "region": "cn",
+      "nameKo": "강남 차밭 제다·덖음 공방",
+      "nameEn": "Tea Plantation Processing House",
+      "category": "industrial",
+      "style": "cn-jiangnan",
+      "interior": "workshop",
+      "width": 10,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "pack:m030_cn_rural_canal",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "tea",
+        "tea-factory",
+        "plantation",
+        "longjing",
+        "workshop",
+        "차공장",
+        "제다공방",
+        "용정차",
+        "녹차공방"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 6,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "nw": "cn_deck_tile_nw",
+          "n": "cn_deck_tile_n",
+          "ne": "cn_deck_tile_ne",
+          "w_edge": "cn_deck_tile_w",
+          "center": [
+            "cn_deck_tile_cA",
+            "cn_deck_tile_cB"
+          ],
+          "e_edge": "cn_deck_tile_e",
+          "sw": "cn_deck_tile_sw",
+          "s": "cn_deck_tile_s",
+          "se": "cn_deck_tile_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 4,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 4,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 4,
+          "left": "cn_wall_hutong_gf_l",
+          "mids": [
+            "cn_wall_hutong_gf_m"
+          ],
+          "right": "cn_wall_hutong_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "cn_roof_grey_ridge_l",
+          "mids": [
+            "cn_roof_grey_ridge_m"
+          ],
+          "right": "cn_roof_grey_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "cn_roof_grey_slope_l",
+          "mids": [
+            "cn_roof_grey_slope_mA",
+            "cn_roof_grey_slope_mB"
+          ],
+          "right": "cn_roof_grey_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "cn_roof_grey_eave_l",
+          "mids": [
+            "cn_roof_grey_eave_m"
+          ],
+          "right": "cn_roof_grey_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "cn_wall_hutong_gf_l",
+          "mids": [
+            "cn_wall_hutong_gf_m"
+          ],
+          "right": "cn_wall_hutong_gf_r"
+        },
+        {
+          "part": "m030_prop_matouqiang_l_1x2",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "m030_prop_kiln_chimney_1x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cn_prop_hvac",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "m030_sign_rural_banner_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "m030_door_canal_timber_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 2,
+          "y": 5
+        }
+      ],
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_tea_processing_house.png"
+    },
+    {
+      "id": "m030_bamboo_silk_workshop",
+      "packId": "m030_cn_rural_canal",
+      "packCode": "m030",
+      "region": "cn",
+      "nameKo": "강남 비단·대나무 공예 공방",
+      "nameEn": "Bamboo & Silk Craft Workshop",
+      "category": "commercial",
+      "style": "cn-jiangnan",
+      "interior": "workshop",
+      "width": 8,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m030_cn_rural_canal",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "silk",
+        "bamboo",
+        "craft",
+        "workshop",
+        "jiangnan",
+        "비단공방",
+        "대나무공예",
+        "수향공방"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "cn_roof_grey_ridge_l",
+          "mids": [
+            "cn_roof_grey_ridge_m"
+          ],
+          "right": "cn_roof_grey_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "cn_roof_grey_slope_l",
+          "mids": [
+            "cn_roof_grey_slope_mA",
+            "cn_roof_grey_slope_mB"
+          ],
+          "right": "cn_roof_grey_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "cn_roof_grey_eave_l",
+          "mids": [
+            "cn_roof_grey_eave_m"
+          ],
+          "right": "cn_roof_grey_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "cn_wall_tonglau_gf_l",
+          "mids": [
+            "cn_wall_tonglau_gf_m"
+          ],
+          "right": "cn_wall_tonglau_gf_r"
+        },
+        {
+          "part": "m030_prop_matouqiang_l_1x2",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "m030_prop_matouqiang_r_1x2",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "m030_sign_rural_banner_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m030_win_jiangnan_moon_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m030_win_jiangnan_moon_1x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cn_awning_teal_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cn_awning_teal_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cn_win_shop_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cn_win_shop_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m030_door_canal_timber_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 3,
+          "y": 4
+        }
+      ],
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_bamboo_silk_workshop.png"
+    },
+    {
+      "id": "m030_township_clinic",
+      "packId": "m030_cn_rural_canal",
+      "packCode": "m030",
+      "region": "cn",
+      "nameKo": "향진 위생원 농촌 보건소",
+      "nameEn": "Rural Township Health Clinic",
+      "category": "civic",
+      "style": "cn-rural-modern",
+      "interior": "hospital",
+      "width": 9,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "pack:m030_cn_rural_canal",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "clinic",
+        "hospital",
+        "township",
+        "health-center",
+        "rural",
+        "향진위생원",
+        "농촌보건소",
+        "의원"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "h": 2,
+          "nw": "cn_deck_conc_nw",
+          "n": "cn_deck_conc_n",
+          "ne": "cn_deck_conc_ne",
+          "w_edge": "cn_deck_conc_w",
+          "center": [
+            "cn_deck_conc_cA",
+            "cn_deck_conc_cB"
+          ],
+          "e_edge": "cn_deck_conc_e",
+          "sw": "cn_deck_conc_sw",
+          "s": "cn_deck_conc_s",
+          "se": "cn_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 9,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "cn_wall_xiaoqu_gf_l",
+          "mids": [
+            "cn_wall_xiaoqu_gf_m"
+          ],
+          "right": "cn_wall_xiaoqu_gf_r"
+        },
+        {
+          "part": "cn_prop_solar_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cn_prop_hvac",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cn_prop_tank",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "gl_sign_hospital_1x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cn_win_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cn_win_shop_2x1",
+          "x": 6,
+          "y": 6
+        }
+      ],
+      "dualCells": 23,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_township_clinic.png"
+    },
+    {
+      "id": "m030_suburban_logistics_hub",
+      "packId": "m030_cn_rural_canal",
+      "packCode": "m030",
+      "region": "cn",
+      "nameKo": "교외 택배·물류 창고 허브",
+      "nameEn": "Suburban Logistics & Express Warehouse",
+      "category": "industrial",
+      "style": "cn-industrial",
+      "interior": "warehouse",
+      "width": 14,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 10,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "pack:m030_cn_rural_canal",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "logistics",
+        "warehouse",
+        "delivery",
+        "suburban",
+        "cargo",
+        "물류창고",
+        "택배허브",
+        "화물창고"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 14,
+          "left": "gl_roof_teal_ridge_l",
+          "mids": [
+            "gl_roof_teal_ridge_m"
+          ],
+          "right": "gl_roof_teal_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 14,
+          "left": "gl_roof_teal_slope_l",
+          "mids": [
+            "gl_roof_teal_slope_mA",
+            "gl_roof_teal_slope_mB"
+          ],
+          "right": "gl_roof_teal_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 14,
+          "left": "gl_roof_teal_eave_l",
+          "mids": [
+            "gl_roof_teal_eave_m"
+          ],
+          "right": "gl_roof_teal_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 14,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 14,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 14,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 14,
+          "left": "gl_wall_industrial_gf_l",
+          "mids": [
+            "gl_wall_industrial_gf_m"
+          ],
+          "right": "gl_wall_industrial_gf_r"
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 12,
+          "y": 1
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cn_door_shutter_2x1",
+          "x": 10,
+          "y": 6
+        }
+      ],
+      "dualCells": 24,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_suburban_logistics_hub.png"
+    },
+    {
+      "id": "m030_electronics_factory",
+      "packId": "m030_cn_rural_canal",
+      "packCode": "m030",
+      "region": "cn",
+      "nameKo": "경공업 전자 부품 조립 공장",
+      "nameEn": "Light-Industrial Electronics Assembly Factory",
+      "category": "industrial",
+      "style": "cn-industrial",
+      "interior": "factory",
+      "width": 13,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "pack:m030_cn_rural_canal",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "factory",
+        "electronics",
+        "light-industry",
+        "manufacturing",
+        "전자공장",
+        "조립공장",
+        "경공업"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 13,
+          "h": 2,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ],
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "gl_wall_panelka_gf_l",
+          "mids": [
+            "gl_wall_panelka_gf_m"
+          ],
+          "right": "gl_wall_panelka_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 2,
+          "w": 5,
+          "left": "cn_wall_glass_l",
+          "mids": [
+            "cn_wall_glass_mA",
+            "cn_wall_glass_mB"
+          ],
+          "right": "cn_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 3,
+          "w": 5,
+          "left": "cn_wall_glass_l",
+          "mids": [
+            "cn_wall_glass_mA",
+            "cn_wall_glass_mB"
+          ],
+          "right": "cn_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 4,
+          "w": 5,
+          "left": "cn_wall_glass_l",
+          "mids": [
+            "cn_wall_glass_mA",
+            "cn_wall_glass_mB"
+          ],
+          "right": "cn_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 5,
+          "left": "cn_wall_glass_l",
+          "mids": [
+            "cn_wall_glass_mA",
+            "cn_wall_glass_mB"
+          ],
+          "right": "cn_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 5,
+          "left": "cn_wall_glass_l",
+          "mids": [
+            "cn_wall_glass_mA",
+            "cn_wall_glass_mB"
+          ],
+          "right": "cn_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 7,
+          "w": 5,
+          "left": "cn_wall_glass_gf_l",
+          "mids": [
+            "cn_wall_glass_gf_m"
+          ],
+          "right": "cn_wall_glass_gf_r"
+        },
+        {
+          "part": "gl_prop_cooling_tower_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_solar_2x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_solar_2x1",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 11,
+          "y": 0
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 9,
+          "y": 7
+        }
+      ],
+      "dualCells": 30,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_electronics_factory.png"
+    },
+    {
+      "id": "m030_textile_mill",
+      "packId": "m030_cn_rural_canal",
+      "packCode": "m030",
+      "region": "cn",
+      "nameKo": "강남 적벽돌 방직 공장",
+      "nameEn": "Heritage Brick Textile Mill Building",
+      "category": "industrial",
+      "style": "cn-industrial",
+      "interior": "factory",
+      "width": 12,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "pack:m030_cn_rural_canal",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "textile",
+        "mill",
+        "brick-factory",
+        "weaving",
+        "industrial",
+        "방직공장",
+        "직물공장",
+        "벽돌공장"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "left": "gl_roof_steel_ridge_l",
+          "mids": [
+            "gl_roof_steel_ridge_m"
+          ],
+          "right": "gl_roof_steel_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "left": "gl_roof_steel_slope_l",
+          "mids": [
+            "gl_roof_steel_slope_mA",
+            "gl_roof_steel_slope_mB"
+          ],
+          "right": "gl_roof_steel_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 12,
+          "left": "gl_roof_steel_eave_l",
+          "mids": [
+            "gl_roof_steel_eave_m"
+          ],
+          "right": "gl_roof_steel_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "left": "cn_wall_shikumen_gf_l",
+          "mids": [
+            "cn_wall_shikumen_gf_m"
+          ],
+          "right": "cn_wall_shikumen_gf_r"
+        },
+        {
+          "part": "m030_prop_kiln_chimney_1x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "m030_sign_rural_banner_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cn_win_arched",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cn_win_arched",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cn_win_arched",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cn_win_arched",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cn_door_shutter_2x1",
+          "x": 8,
+          "y": 7
+        }
+      ],
+      "dualCells": 23,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_textile_mill.png"
+    },
+    {
+      "id": "m030_wholesale_produce_depot",
+      "packId": "m030_cn_rural_canal",
+      "packCode": "m030",
+      "region": "cn",
+      "nameKo": "농산물 도매 집하장",
+      "nameEn": "Wholesale Agricultural Produce Depot",
+      "category": "commercial",
+      "style": "cn-rural-modern",
+      "interior": "market",
+      "width": 11,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m030_cn_rural_canal",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "wholesale",
+        "produce",
+        "agriculture",
+        "market-depot",
+        "농산물도매",
+        "집하장",
+        "청과도매"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 11,
+          "left": "gl_roof_teal_ridge_l",
+          "mids": [
+            "gl_roof_teal_ridge_m"
+          ],
+          "right": "gl_roof_teal_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 11,
+          "left": "gl_roof_teal_eave_l",
+          "mids": [
+            "gl_roof_teal_eave_m"
+          ],
+          "right": "gl_roof_teal_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 11,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 11,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 11,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 11,
+          "left": "gl_wall_industrial_gf_l",
+          "mids": [
+            "gl_wall_industrial_gf_m"
+          ],
+          "right": "gl_wall_industrial_gf_r"
+        },
+        {
+          "part": "cn_prop_hvac",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cn_prop_hvac",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "m030_sign_rural_banner_2x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cn_win_casement",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cn_win_casement",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "cn_awning_teal_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cn_awning_red_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cn_awning_teal_2x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cn_door_shutter_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cn_door_shutter_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 8,
+          "y": 5
+        }
+      ],
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_wholesale_produce_depot.png"
+    },
+    {
+      "id": "m030_brick_kiln_workshop",
+      "packId": "m030_cn_rural_canal",
+      "packCode": "m030",
+      "region": "cn",
+      "nameKo": "농촌 벽돌·도기 가마 공방",
+      "nameEn": "Rural Brick & Ceramic Kiln Workshop",
+      "category": "industrial",
+      "style": "cn-rural-modern",
+      "interior": "workshop",
+      "width": 9,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "pack:m030_cn_rural_canal",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "kiln",
+        "brick",
+        "pottery",
+        "chimney",
+        "workshop",
+        "벽돌가마",
+        "도기가마",
+        "가마공방"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "left": "cn_roof_crimson_ridge_l",
+          "mids": [
+            "cn_roof_crimson_ridge_m"
+          ],
+          "right": "cn_roof_crimson_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 9,
+          "left": "cn_roof_crimson_slope_l",
+          "mids": [
+            "cn_roof_crimson_slope_mA",
+            "cn_roof_crimson_slope_mB"
+          ],
+          "right": "cn_roof_crimson_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 9,
+          "left": "cn_roof_crimson_eave_l",
+          "mids": [
+            "cn_roof_crimson_eave_m"
+          ],
+          "right": "cn_roof_crimson_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "cn_wall_shikumen_gf_l",
+          "mids": [
+            "cn_wall_shikumen_gf_m"
+          ],
+          "right": "cn_wall_shikumen_gf_r"
+        },
+        {
+          "part": "m030_prop_kiln_chimney_1x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "m030_prop_kiln_chimney_1x2",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cn_win_arched",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cn_win_arched",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cn_door_apt_1x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 2,
+          "y": 5
+        }
+      ],
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_brick_kiln_workshop.png"
+    },
+    {
+      "id": "m030_rural_bus_station",
+      "packId": "m030_cn_rural_canal",
+      "packCode": "m030",
+      "region": "cn",
+      "nameKo": "향진 시외 버스 터미널",
+      "nameEn": "Rural Township Bus Station",
+      "category": "transit",
+      "style": "cn-rural-modern",
+      "interior": "station",
+      "width": 11,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:transit",
+        "pack:m030_cn_rural_canal",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "bus-station",
+        "terminal",
+        "transit",
+        "township",
+        "rural",
+        "시외버스터미널",
+        "향진역",
+        "버스정류장"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 1,
+          "w": 5,
+          "left": "gl_roof_teal_ridge_l",
+          "mids": [
+            "gl_roof_teal_ridge_m"
+          ],
+          "right": "gl_roof_teal_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 2,
+          "w": 5,
+          "left": "gl_roof_teal_eave_l",
+          "mids": [
+            "gl_roof_teal_eave_m"
+          ],
+          "right": "gl_roof_teal_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 3,
+          "w": 5,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 5,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 5,
+          "left": "cn_wall_xiaoqu_gf_l",
+          "mids": [
+            "cn_wall_xiaoqu_gf_m"
+          ],
+          "right": "cn_wall_xiaoqu_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "cn_deck_conc_nw",
+          "n": "cn_deck_conc_n",
+          "ne": "cn_deck_conc_ne",
+          "w_edge": "cn_deck_conc_w",
+          "center": [
+            "cn_deck_conc_cA",
+            "cn_deck_conc_cB"
+          ],
+          "e_edge": "cn_deck_conc_e",
+          "sw": "cn_deck_conc_sw",
+          "s": "cn_deck_conc_s",
+          "se": "cn_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "cn_wall_xiaoqu_gf_l",
+          "mids": [
+            "cn_wall_xiaoqu_gf_m"
+          ],
+          "right": "cn_wall_xiaoqu_gf_r"
+        },
+        {
+          "part": "gl_prop_antenna",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cn_prop_hvac",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 10,
+          "y": 5
+        }
+      ],
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_rural_bus_station.png"
+    },
+    {
+      "id": "m030_ferry_pier_house",
+      "packId": "m030_cn_rural_canal",
+      "packCode": "m030",
+      "region": "cn",
+      "nameKo": "수향 나루터 여객 대합실",
+      "nameEn": "Canal Ferry Pier Waiting House",
+      "category": "transit",
+      "style": "cn-jiangnan",
+      "interior": "station",
+      "width": 7,
+      "height": 5,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 4,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:transit",
+        "pack:m030_cn_rural_canal",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "ferry",
+        "pier",
+        "water-bus",
+        "canal",
+        "waiting-house",
+        "나루터",
+        "여객대합실",
+        "수상버스"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "cn_roof_grey_ridge_l",
+          "mids": [
+            "cn_roof_grey_ridge_m"
+          ],
+          "right": "cn_roof_grey_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "cn_roof_grey_eave_l",
+          "mids": [
+            "cn_roof_grey_eave_m"
+          ],
+          "right": "cn_roof_grey_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "m030_prop_matouqiang_l_1x2",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "m030_prop_matouqiang_r_1x2",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "m030_sign_rural_banner_2x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m030_win_jiangnan_moon_1x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 6,
+          "y": 4
+        }
+      ],
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_ferry_pier_house.png"
+    },
+    {
+      "id": "m030_eco_canal_villa",
+      "packId": "m030_cn_rural_canal",
+      "packCode": "m030",
+      "region": "cn",
+      "nameKo": "강남 에코 리조트 수변 빌라",
+      "nameEn": "Jiangnan Eco-Resort Canal Villa",
+      "category": "hospitality",
+      "style": "cn-jiangnan-modern",
+      "interior": "resort",
+      "width": 10,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:hospitality",
+        "pack:m030_cn_rural_canal",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "eco-resort",
+        "villa",
+        "canal",
+        "boutique",
+        "garden-roof",
+        "에코리조트",
+        "수변빌라",
+        "강남풀빌라"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 2,
+          "w": 5,
+          "h": 2,
+          "nw": "cn_deck_garden_nw",
+          "n": "cn_deck_garden_n",
+          "ne": "cn_deck_garden_ne",
+          "w_edge": "cn_deck_garden_w",
+          "center": [
+            "cn_deck_garden_cA",
+            "cn_deck_garden_cB"
+          ],
+          "e_edge": "cn_deck_garden_e",
+          "sw": "cn_deck_garden_sw",
+          "s": "cn_deck_garden_s",
+          "se": "cn_deck_garden_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 5,
+          "left": "cn_wall_glass_l",
+          "mids": [
+            "cn_wall_glass_mA",
+            "cn_wall_glass_mB"
+          ],
+          "right": "cn_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 5,
+          "left": "cn_wall_glass_l",
+          "mids": [
+            "cn_wall_glass_mA",
+            "cn_wall_glass_mB"
+          ],
+          "right": "cn_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 5,
+          "left": "cn_wall_glass_gf_l",
+          "mids": [
+            "cn_wall_glass_gf_m"
+          ],
+          "right": "cn_wall_glass_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "cn_roof_grey_ridge_l",
+          "mids": [
+            "cn_roof_grey_ridge_m"
+          ],
+          "right": "cn_roof_grey_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "cn_roof_grey_slope_l",
+          "mids": [
+            "cn_roof_grey_slope_mA",
+            "cn_roof_grey_slope_mB"
+          ],
+          "right": "cn_roof_grey_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "cn_roof_grey_eave_l",
+          "mids": [
+            "cn_roof_grey_eave_m"
+          ],
+          "right": "cn_roof_grey_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "m030_prop_matouqiang_l_1x2",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cn_prop_solar_2x1",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "m030_win_jiangnan_moon_1x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m030_door_canal_timber_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cn_door_shop_2x1",
+          "x": 7,
+          "y": 6
+        }
+      ],
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_eco_canal_villa.png"
+    },
+    {
+      "id": "m030_winery_soysauce_house",
+      "packId": "m030_cn_rural_canal",
+      "packCode": "m030",
+      "region": "cn",
+      "nameKo": "소흥 황주·전통 간장 양조장",
+      "nameEn": "Artisan Huangjiu Winery & Soy-Sauce House",
+      "category": "commercial",
+      "style": "cn-jiangnan",
+      "interior": "brewery",
+      "width": 9,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m030_cn_rural_canal",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "winery",
+        "soy-sauce",
+        "brewery",
+        "shaoxing",
+        "artisan",
+        "양조장",
+        "황주",
+        "전통간장",
+        "장원"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "left": "cn_roof_grey_ridge_l",
+          "mids": [
+            "cn_roof_grey_ridge_m"
+          ],
+          "right": "cn_roof_grey_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 9,
+          "left": "cn_roof_grey_slope_l",
+          "mids": [
+            "cn_roof_grey_slope_mA",
+            "cn_roof_grey_slope_mB"
+          ],
+          "right": "cn_roof_grey_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 9,
+          "left": "cn_roof_grey_eave_l",
+          "mids": [
+            "cn_roof_grey_eave_m"
+          ],
+          "right": "cn_roof_grey_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "cn_wall_hutong_gf_l",
+          "mids": [
+            "cn_wall_hutong_gf_m"
+          ],
+          "right": "cn_wall_hutong_gf_r"
+        },
+        {
+          "part": "m030_prop_matouqiang_l_1x2",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "m030_prop_matouqiang_r_1x2",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "cn_sign_gold_red_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "m030_sign_rural_banner_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m030_win_jiangnan_moon_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m030_win_jiangnan_moon_1x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m030_door_canal_timber_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cn_door_shutter_2x1",
+          "x": 6,
+          "y": 6
+        }
+      ],
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_winery_soysauce_house.png"
+    },
+    {
+      "id": "m030_village_cultural_hall",
+      "packId": "m030_cn_rural_canal",
+      "packCode": "m030",
+      "region": "cn",
+      "nameKo": "농촌 문화 예당·마을 회관",
+      "nameEn": "Village Cultural Hall & Heritage Auditorium",
+      "category": "civic",
+      "style": "cn-jiangnan-civic",
+      "interior": "hall",
+      "width": 12,
+      "height": 8,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:civic",
+        "pack:m030_cn_rural_canal",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "cultural-hall",
+        "village-hall",
+        "auditorium",
+        "civic",
+        "문화예당",
+        "마을회관",
+        "강당"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "cn_roof_grey_ridge_l",
+          "mids": [
+            "cn_roof_grey_ridge_m"
+          ],
+          "right": "cn_roof_grey_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "cn_roof_grey_eave_l",
+          "mids": [
+            "cn_roof_grey_eave_m"
+          ],
+          "right": "cn_roof_grey_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 2,
+          "w": 4,
+          "left": "cn_roof_grey_ridge_l",
+          "mids": [
+            "cn_roof_grey_ridge_m"
+          ],
+          "right": "cn_roof_grey_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 3,
+          "w": 4,
+          "left": "cn_roof_grey_eave_l",
+          "mids": [
+            "cn_roof_grey_eave_m"
+          ],
+          "right": "cn_roof_grey_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 0,
+          "w": 8,
+          "left": "cn_roof_gold_ridge_l",
+          "mids": [
+            "cn_roof_gold_ridge_m"
+          ],
+          "right": "cn_roof_gold_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 1,
+          "w": 8,
+          "left": "cn_roof_gold_slope_l",
+          "mids": [
+            "cn_roof_gold_slope_mA",
+            "cn_roof_gold_slope_mB"
+          ],
+          "right": "cn_roof_gold_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 8,
+          "left": "cn_roof_gold_eave_l",
+          "mids": [
+            "cn_roof_gold_eave_m"
+          ],
+          "right": "cn_roof_gold_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 8,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 8,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 8,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 8,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 8,
+          "left": "cn_wall_tonglau_gf_l",
+          "mids": [
+            "cn_wall_tonglau_gf_m"
+          ],
+          "right": "cn_wall_tonglau_gf_r"
+        },
+        {
+          "part": "m030_prop_matouqiang_l_1x2",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "m030_prop_matouqiang_r_1x2",
+          "x": 11,
+          "y": 2
+        },
+        {
+          "part": "cn_sign_gold_red_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cn_win_arched",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cn_win_arched",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cn_door_crimson_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cn_win_shop_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cn_win_shop_2x1",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 7,
+          "y": 7
+        }
+      ],
+      "dualCells": 18,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_village_cultural_hall.png"
+    },
+    {
+      "id": "m030_truck_stop_diner",
+      "packId": "m030_cn_rural_canal",
+      "packCode": "m030",
+      "region": "cn",
+      "nameKo": "국도변 화물차 기사 식당",
+      "nameEn": "Roadside Highway Truck-Stop Diner",
+      "category": "commercial",
+      "style": "cn-rural-modern",
+      "interior": "restaurant",
+      "width": 8,
+      "height": 5,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 4,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m030_cn_rural_canal",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "diner",
+        "truck-stop",
+        "roadside",
+        "highway",
+        "canteen",
+        "기사식당",
+        "국도식당",
+        "농가락"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 2,
+          "nw": "cn_deck_tile_nw",
+          "n": "cn_deck_tile_n",
+          "ne": "cn_deck_tile_ne",
+          "w_edge": "cn_deck_tile_w",
+          "center": [
+            "cn_deck_tile_cA",
+            "cn_deck_tile_cB"
+          ],
+          "e_edge": "cn_deck_tile_e",
+          "sw": "cn_deck_tile_sw",
+          "s": "cn_deck_tile_s",
+          "se": "cn_deck_tile_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "cn_wall_tonglau_gf_l",
+          "mids": [
+            "cn_wall_tonglau_gf_m"
+          ],
+          "right": "cn_wall_tonglau_gf_r"
+        },
+        {
+          "part": "cn_prop_solar_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cn_prop_sat_dish",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "m030_sign_rural_banner_2x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cn_sign_neon_hk_1x2",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cn_awning_red_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cn_awning_red_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cn_win_shop_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cn_door_shop_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cn_win_shop_2x1",
+          "x": 5,
+          "y": 4
+        }
+      ],
+      "dualCells": 19,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_truck_stop_diner.png"
+    },
+    {
+      "id": "m030_industrial_park_office",
+      "packId": "m030_cn_rural_canal",
+      "packCode": "m030",
+      "region": "cn",
+      "nameKo": "산업단지 하이테크 관리 본부동",
+      "nameEn": "Suburban Industrial Park Office Block",
+      "category": "office",
+      "style": "cn-industrial-modern",
+      "interior": "office",
+      "width": 13,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 10,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:office",
+        "pack:m030_cn_rural_canal",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "industrial-park",
+        "office",
+        "hq",
+        "tech-park",
+        "suburban",
+        "산업단지",
+        "관리본부",
+        "오피스빌딩"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 13,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ],
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
+          "left": "cn_wall_xiaoqu_gf_l",
+          "mids": [
+            "cn_wall_xiaoqu_gf_m"
+          ],
+          "right": "cn_wall_xiaoqu_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 2,
+          "w": 4,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 3,
+          "w": 4,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 4,
+          "w": 4,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 5,
+          "w": 4,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 6,
+          "w": 4,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 7,
+          "w": 4,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 8,
+          "w": 4,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 9,
+          "w": 4,
+          "left": "cn_wall_xiaoqu_gf_l",
+          "mids": [
+            "cn_wall_xiaoqu_gf_m"
+          ],
+          "right": "cn_wall_xiaoqu_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 5,
+          "left": "cn_wall_glass_l",
+          "mids": [
+            "cn_wall_glass_mA",
+            "cn_wall_glass_mB"
+          ],
+          "right": "cn_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 5,
+          "left": "cn_wall_glass_l",
+          "mids": [
+            "cn_wall_glass_mA",
+            "cn_wall_glass_mB"
+          ],
+          "right": "cn_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 5,
+          "left": "cn_wall_glass_l",
+          "mids": [
+            "cn_wall_glass_mA",
+            "cn_wall_glass_mB"
+          ],
+          "right": "cn_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 5,
+          "left": "cn_wall_glass_l",
+          "mids": [
+            "cn_wall_glass_mA",
+            "cn_wall_glass_mB"
+          ],
+          "right": "cn_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 5,
+          "left": "cn_wall_glass_l",
+          "mids": [
+            "cn_wall_glass_mA",
+            "cn_wall_glass_mB"
+          ],
+          "right": "cn_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 5,
+          "left": "cn_wall_glass_l",
+          "mids": [
+            "cn_wall_glass_mA",
+            "cn_wall_glass_mB"
+          ],
+          "right": "cn_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 5,
+          "left": "cn_wall_glass_l",
+          "mids": [
+            "cn_wall_glass_mA",
+            "cn_wall_glass_mB"
+          ],
+          "right": "cn_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
+          "w": 5,
+          "left": "cn_wall_glass_gf_l",
+          "mids": [
+            "cn_wall_glass_gf_m"
+          ],
+          "right": "cn_wall_glass_gf_r"
+        },
+        {
+          "part": "gl_prop_penthouse_2x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_solar_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_solar_2x1",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_antenna",
+          "x": 11,
+          "y": 0
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 10,
+          "y": 9
+        }
+      ],
+      "dualCells": 41,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m030_cn_rural_canal/assembled/m030_industrial_park_office.png"
+    }
+  ]
+}

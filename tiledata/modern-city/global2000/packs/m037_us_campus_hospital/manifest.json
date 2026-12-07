@@ -1,0 +1,7850 @@
+{
+  "packId": "m037_us_campus_hospital",
+  "packCode": "m037",
+  "region": "us",
+  "title": "미국 대학·병원·박물관·교회 20종",
+  "count": 20,
+  "uniqueTilesInPack": 227,
+  "buildings": [
+    {
+      "id": "m037_01_us_ivy_humanities",
+      "packId": "m037_us_campus_hospital",
+      "packCode": "m037",
+      "region": "us",
+      "nameKo": "아이비리그 벽돌 인문관",
+      "nameEn": "Ivy League Brick Humanities Hall",
+      "category": "civic",
+      "style": "us",
+      "interior": "university",
+      "width": 14,
+      "height": 9,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 6,
+          "y": 8,
+          "w": 2,
+          "h": 1,
+          "label": "인문관 중앙 현관"
+        },
+        {
+          "x": 1,
+          "y": 8,
+          "w": 1,
+          "h": 1,
+          "label": "서측 강의동 출입구"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "pack:m037_us_campus_hospital",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "대학교",
+        "아이비리그",
+        "인문관",
+        "적벽돌",
+        "시계탑",
+        "ivy-league",
+        "university",
+        "humanities",
+        "campus",
+        "clocktower"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 14,
+          "left": "us_roof_slate_ridge_l",
+          "mids": [
+            "us_roof_slate_ridge_m"
+          ],
+          "right": "us_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 14,
+          "left": "us_roof_slate_slope_l",
+          "mids": [
+            "us_roof_slate_slope_mA",
+            "us_roof_slate_slope_mB"
+          ],
+          "right": "us_roof_slate_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 14,
+          "left": "us_roof_slate_eave_l",
+          "mids": [
+            "us_roof_slate_eave_m"
+          ],
+          "right": "us_roof_slate_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 14,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 14,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 14,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 14,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 14,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "us_deck_tar_nw",
+          "n": "us_deck_tar_n",
+          "ne": "us_deck_tar_ne",
+          "w_edge": "us_deck_tar_w",
+          "e_edge": "us_deck_tar_e",
+          "center": [
+            "us_deck_tar_cA",
+            "us_deck_tar_cB"
+          ],
+          "sw": "us_deck_tar_sw",
+          "s": "us_deck_tar_s",
+          "se": "us_deck_tar_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 2,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 4,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "part": "us_win_sash",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 12,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "m037_sign_pediment_crest_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "us_win_arched",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "us_win_arched",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "us_door_stoop_2x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "us_door_porch_1x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "us_win_sash",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "us_win_sash",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "us_win_sash",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "us_win_sash",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "us_win_sash",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "part": "m037_prop_ivy_clocktower_2x2",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 11,
+          "y": 2
+        }
+      ],
+      "dualCells": 44,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m037_us_campus_hospital/assembled/m037_01_us_ivy_humanities.png"
+    },
+    {
+      "id": "m037_02_us_campus_robotics_lab",
+      "packId": "m037_us_campus_hospital",
+      "packCode": "m037",
+      "region": "us",
+      "nameKo": "대학 과학·로보틱스 연구동",
+      "nameEn": "Campus Science and Robotics Lab",
+      "category": "civic",
+      "style": "us",
+      "interior": "university",
+      "width": 14,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 10,
+          "y": 9,
+          "w": 2,
+          "h": 1,
+          "label": "로보틱스 아트리움 정문"
+        },
+        {
+          "x": 3,
+          "y": 9,
+          "w": 1,
+          "h": 1,
+          "label": "실험동 출입구"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "pack:m037_us_campus_hospital",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "대학교",
+        "과학관",
+        "로보틱스",
+        "연구동",
+        "공학관",
+        "science",
+        "robotics",
+        "lab",
+        "university",
+        "campus"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 9,
+          "h": 2,
+          "nw": "us_deck_metal_nw",
+          "n": "us_deck_metal_n",
+          "ne": "us_deck_metal_ne",
+          "w_edge": "us_deck_metal_w",
+          "e_edge": "us_deck_metal_e",
+          "center": [
+            "us_deck_metal_cA",
+            "us_deck_metal_cB"
+          ],
+          "sw": "us_deck_metal_sw",
+          "s": "us_deck_metal_s",
+          "se": "us_deck_metal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 9,
+          "left": "gl_wall_industrial_gf_l",
+          "mids": [
+            "gl_wall_industrial_gf_m"
+          ],
+          "right": "gl_wall_industrial_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 8,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ],
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 2,
+          "w": 6,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 3,
+          "w": 6,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 4,
+          "w": 6,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 6,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 6,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 7,
+          "w": 6,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
+          "w": 6,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 9,
+          "w": 6,
+          "left": "us_wall_glass_gf_l",
+          "mids": [
+            "us_wall_glass_gf_m"
+          ],
+          "right": "us_wall_glass_gf_r"
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 12,
+          "y": 3
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 12,
+          "y": 7
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "us_door_porch_1x1",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "gl_prop_cooling_tower_2x2",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_solar_2x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_sat_dish",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "part": "us_prop_antenna",
+          "x": 12,
+          "y": 0
+        }
+      ],
+      "dualCells": 46,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m037_us_campus_hospital/assembled/m037_02_us_campus_robotics_lab.png"
+    },
+    {
+      "id": "m037_03_us_univ_library",
+      "packId": "m037_us_campus_hospital",
+      "packCode": "m037",
+      "region": "us",
+      "nameKo": "대학교 중앙도서관",
+      "nameEn": "University Central Library",
+      "category": "civic",
+      "style": "us",
+      "interior": "library",
+      "width": 16,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 7,
+          "y": 9,
+          "w": 2,
+          "h": 1,
+          "label": "중앙 열람실 정문"
+        },
+        {
+          "x": 2,
+          "y": 9,
+          "w": 2,
+          "h": 1,
+          "label": "서편 자료실 입구"
+        },
+        {
+          "x": 12,
+          "y": 9,
+          "w": 2,
+          "h": 1,
+          "label": "동편 자료실 입구"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "pack:m037_us_campus_hospital",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "도서관",
+        "중앙도서관",
+        "대학교",
+        "열람실",
+        "library",
+        "university",
+        "campus",
+        "beaux-arts"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 16,
+          "h": 2,
+          "nw": "us_deck_conc_nw",
+          "n": "us_deck_conc_n",
+          "ne": "us_deck_conc_ne",
+          "w_edge": "us_deck_conc_w",
+          "e_edge": "us_deck_conc_e",
+          "center": [
+            "us_deck_conc_cA",
+            "us_deck_conc_cB"
+          ],
+          "sw": "us_deck_conc_sw",
+          "s": "us_deck_conc_s",
+          "se": "us_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 16,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 16,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 16,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 16,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 16,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 16,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 16,
+          "left": "us_wall_artdeco_gf_l",
+          "mids": [
+            "us_wall_artdeco_gf_m"
+          ],
+          "right": "us_wall_artdeco_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ],
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 2,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 9,
+          "w": 6,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_win_arched",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "us_win_arched",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "us_win_arched",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "us_win_arched",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "us_win_arched",
+          "x": 12,
+          "y": 4
+        },
+        {
+          "part": "us_win_arched",
+          "x": 13,
+          "y": 4
+        },
+        {
+          "part": "us_win_arched",
+          "x": 14,
+          "y": 4
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 13,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 14,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "us_win_arched",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "us_win_arched",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "us_win_arched",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "us_win_arched",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "m037_sign_pediment_crest_2x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 13,
+          "y": 8
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 12,
+          "y": 9
+        },
+        {
+          "part": "gl_prop_dome_2x2",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "us_prop_skylight_2x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "us_prop_skylight_2x1",
+          "x": 13,
+          "y": 1
+        }
+      ],
+      "dualCells": 46,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m037_us_campus_hospital/assembled/m037_03_us_univ_library.png"
+    },
+    {
+      "id": "m037_04_us_brick_dormitory",
+      "packId": "m037_us_campus_hospital",
+      "packCode": "m037",
+      "region": "us",
+      "nameKo": "대학교 벽돌 기숙사",
+      "nameEn": "Brick Student Dormitory",
+      "category": "residential",
+      "style": "us",
+      "interior": "apartment",
+      "width": 12,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 9,
+          "w": 2,
+          "h": 1,
+          "label": "기숙사 중앙 현관"
+        },
+        {
+          "x": 10,
+          "y": 9,
+          "w": 1,
+          "h": 1,
+          "label": "동측 계단실 출입구"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m037_us_campus_hospital",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "기숙사",
+        "벽돌",
+        "대학교",
+        "학생",
+        "dormitory",
+        "dorm",
+        "residence-hall",
+        "university",
+        "campus"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "left": "us_roof_red_ridge_l",
+          "mids": [
+            "us_roof_red_ridge_m"
+          ],
+          "right": "us_roof_red_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "left": "us_roof_red_slope_l",
+          "mids": [
+            "us_roof_red_slope_mA",
+            "us_roof_red_slope_mB"
+          ],
+          "right": "us_roof_red_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 12,
+          "left": "us_roof_red_eave_l",
+          "mids": [
+            "us_roof_red_eave_m"
+          ],
+          "right": "us_roof_red_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 12,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 12,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "part": "us_win_sash",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "us_awning_green_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "us_door_stoop_2x1",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "us_door_porch_1x1",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "us_prop_fire_escape_1x2",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "us_prop_skylight_2x1",
+          "x": 5,
+          "y": 1
+        }
+      ],
+      "dualCells": 54,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m037_us_campus_hospital/assembled/m037_04_us_brick_dormitory.png"
+    },
+    {
+      "id": "m037_05_us_suburban_high_school",
+      "packId": "m037_us_campus_hospital",
+      "packCode": "m037",
+      "region": "us",
+      "nameKo": "미국 교외 공립 고등학교",
+      "nameEn": "American Suburban High School",
+      "category": "civic",
+      "style": "us",
+      "interior": "school",
+      "width": 16,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 7,
+          "y": 7,
+          "w": 2,
+          "h": 1,
+          "label": "고등학교 정문"
+        },
+        {
+          "x": 1,
+          "y": 7,
+          "w": 1,
+          "h": 1,
+          "label": "서편 교사 출입구"
+        },
+        {
+          "x": 14,
+          "y": 7,
+          "w": 1,
+          "h": 1,
+          "label": "동편 교사 출입구"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "pack:m037_us_campus_hospital",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "고등학교",
+        "학교",
+        "교외",
+        "공립학교",
+        "high-school",
+        "school",
+        "suburban",
+        "campus"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 16,
+          "h": 2,
+          "nw": "us_deck_tar_nw",
+          "n": "us_deck_tar_n",
+          "ne": "us_deck_tar_ne",
+          "w_edge": "us_deck_tar_w",
+          "e_edge": "us_deck_tar_e",
+          "center": [
+            "us_deck_tar_cA",
+            "us_deck_tar_cB"
+          ],
+          "sw": "us_deck_tar_sw",
+          "s": "us_deck_tar_s",
+          "se": "us_deck_tar_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 16,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 16,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 16,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 16,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 16,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 6,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "us_deck_conc_nw",
+          "n": "us_deck_conc_n",
+          "ne": "us_deck_conc_ne",
+          "w_edge": "us_deck_conc_w",
+          "e_edge": "us_deck_conc_e",
+          "center": [
+            "us_deck_conc_cA",
+            "us_deck_conc_cB"
+          ],
+          "sw": "us_deck_conc_sw",
+          "s": "us_deck_conc_s",
+          "se": "us_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 2,
+          "w": 4,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 3,
+          "w": 4,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 4,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 4,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 4,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 4,
+          "left": "us_wall_artdeco_gf_l",
+          "mids": [
+            "us_wall_artdeco_gf_m"
+          ],
+          "right": "us_wall_artdeco_gf_r"
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 12,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 13,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 14,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 14,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash",
+          "x": 13,
+          "y": 5
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 13,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 14,
+          "y": 6
+        },
+        {
+          "part": "m037_sign_pediment_crest_2x1",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "us_awning_blue_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "us_door_porch_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "us_door_porch_1x1",
+          "x": 14,
+          "y": 7
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "gl_prop_solar_2x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 11,
+          "y": 1
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 13,
+          "y": 1
+        },
+        {
+          "part": "us_prop_antenna",
+          "x": 7,
+          "y": 0
+        }
+      ],
+      "dualCells": 49,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m037_us_campus_hospital/assembled/m037_05_us_suburban_high_school.png"
+    },
+    {
+      "id": "m037_06_us_school_gymnasium",
+      "packId": "m037_us_campus_hospital",
+      "packCode": "m037",
+      "region": "us",
+      "nameKo": "학교 농구 체육관·필드하우스",
+      "nameEn": "School Basketball Gymnasium",
+      "category": "civic",
+      "style": "us",
+      "interior": "gym",
+      "width": 12,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 7,
+          "w": 2,
+          "h": 1,
+          "label": "체육관 주 출입구"
+        },
+        {
+          "x": 1,
+          "y": 7,
+          "w": 1,
+          "h": 1,
+          "label": "라커룸 출입구"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "pack:m037_us_campus_hospital",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "체육관",
+        "농구장",
+        "필드하우스",
+        "학교",
+        "gymnasium",
+        "basketball",
+        "fieldhouse",
+        "school",
+        "sports"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "left": "gl_roof_steel_ridge_l",
+          "mids": [
+            "gl_roof_steel_ridge_m"
+          ],
+          "right": "gl_roof_steel_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "left": "gl_roof_steel_slope_l",
+          "mids": [
+            "gl_roof_steel_slope_mA",
+            "gl_roof_steel_slope_mB"
+          ],
+          "right": "gl_roof_steel_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 12,
+          "left": "gl_roof_steel_eave_l",
+          "mids": [
+            "gl_roof_steel_eave_m"
+          ],
+          "right": "gl_roof_steel_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "us_door_porch_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "us_prop_skylight_2x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "us_prop_skylight_2x1",
+          "x": 8,
+          "y": 1
+        }
+      ],
+      "dualCells": 19,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m037_us_campus_hospital/assembled/m037_06_us_school_gymnasium.png"
+    },
+    {
+      "id": "m037_07_us_metro_hospital",
+      "packId": "m037_us_campus_hospital",
+      "packCode": "m037",
+      "region": "us",
+      "nameKo": "헬기장 대도시 종합병원",
+      "nameEn": "Metropolitan General Hospital with Helipad",
+      "category": "civic",
+      "style": "us",
+      "interior": "hospital",
+      "width": 16,
+      "height": 13,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 7,
+          "y": 12,
+          "w": 2,
+          "h": 1,
+          "label": "종합병원 로비 정문"
+        },
+        {
+          "x": 1,
+          "y": 12,
+          "w": 2,
+          "h": 1,
+          "label": "응급실(ER) 입구"
+        },
+        {
+          "x": 13,
+          "y": 12,
+          "w": 2,
+          "h": 1,
+          "label": "외래진료 동편 입구"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "pack:m037_us_campus_hospital",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "병원",
+        "종합병원",
+        "응급실",
+        "헬기장",
+        "메디컬",
+        "hospital",
+        "emergency",
+        "helipad",
+        "medical"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 5,
+          "w": 16,
+          "h": 2,
+          "nw": "us_deck_conc_nw",
+          "n": "us_deck_conc_n",
+          "ne": "us_deck_conc_ne",
+          "w_edge": "us_deck_conc_w",
+          "e_edge": "us_deck_conc_e",
+          "center": [
+            "us_deck_conc_cA",
+            "us_deck_conc_cB"
+          ],
+          "sw": "us_deck_conc_sw",
+          "s": "us_deck_conc_s",
+          "se": "us_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 16,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 16,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 16,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 16,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 16,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 16,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 10,
+          "h": 3,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ],
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 9,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 10,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 11,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 12,
+          "w": 10,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 3,
+          "w": 4,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 4,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 4,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 4,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 4,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 8,
+          "w": 4,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 9,
+          "w": 4,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 10,
+          "w": 4,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 11,
+          "w": 4,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 12,
+          "w": 4,
+          "left": "us_wall_glass_gf_l",
+          "mids": [
+            "us_wall_glass_gf_m"
+          ],
+          "right": "us_wall_glass_gf_r"
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 13,
+          "y": 8
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 14,
+          "y": 8
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 11,
+          "y": 9
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 14,
+          "y": 9
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 13,
+          "y": 9
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 2,
+          "y": 10
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 10,
+          "y": 10
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 11,
+          "y": 10
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 13,
+          "y": 10
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 14,
+          "y": 10
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "m037_sign_hospital_er_2x1",
+          "x": 7,
+          "y": 10
+        },
+        {
+          "part": "gl_sign_hospital_1x1",
+          "x": 4,
+          "y": 11
+        },
+        {
+          "part": "gl_sign_hospital_1x1",
+          "x": 11,
+          "y": 11
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "us_awning_blue_2x1",
+          "x": 7,
+          "y": 11
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 7,
+          "y": 12
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 1,
+          "y": 12
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 13,
+          "y": 12
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 4,
+          "y": 12
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 10,
+          "y": 12
+        },
+        {
+          "part": "gl_prop_helipad_3x3",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "us_prop_antenna",
+          "x": 11,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_cooling_tower_2x2",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 14,
+          "y": 5
+        }
+      ],
+      "dualCells": 79,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m037_us_campus_hospital/assembled/m037_07_us_metro_hospital.png"
+    },
+    {
+      "id": "m037_08_us_urgent_care",
+      "packId": "m037_us_campus_hospital",
+      "packCode": "m037",
+      "region": "us",
+      "nameKo": "동네 응급 클리닉",
+      "nameEn": "Neighborhood Urgent-Care Clinic",
+      "category": "commercial",
+      "style": "us",
+      "interior": "clinic",
+      "width": 8,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 2,
+          "h": 1,
+          "label": "응급 클리닉 정문"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m037_us_campus_hospital",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "클리닉",
+        "응급클리닉",
+        "병원",
+        "의원",
+        "urgent-care",
+        "clinic",
+        "medical",
+        "neighborhood"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 2,
+          "nw": "us_deck_conc_nw",
+          "n": "us_deck_conc_n",
+          "ne": "us_deck_conc_ne",
+          "w_edge": "us_deck_conc_w",
+          "e_edge": "us_deck_conc_e",
+          "center": [
+            "us_deck_conc_cA",
+            "us_deck_conc_cB"
+          ],
+          "sw": "us_deck_conc_sw",
+          "s": "us_deck_conc_s",
+          "se": "us_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m037_sign_hospital_er_2x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "gl_sign_hospital_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_awning_blue_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_prop_skylight_2x1",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 6,
+          "y": 0
+        }
+      ],
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m037_us_campus_hospital/assembled/m037_08_us_urgent_care.png"
+    },
+    {
+      "id": "m037_09_us_dental_optometry",
+      "packId": "m037_us_campus_hospital",
+      "packCode": "m037",
+      "region": "us",
+      "nameKo": "치과·안과 메디컬 빌딩",
+      "nameEn": "Dental and Optometry Building",
+      "category": "commercial",
+      "style": "us",
+      "interior": "clinic",
+      "width": 6,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 2,
+          "h": 1,
+          "label": "치과·안과 현관"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m037_us_campus_hospital",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "치과",
+        "안과",
+        "클리닉",
+        "의원",
+        "dental",
+        "optometry",
+        "clinic",
+        "medical"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "us_roof_shingle_ridge_l",
+          "mids": [
+            "us_roof_shingle_ridge_m"
+          ],
+          "right": "us_roof_shingle_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "us_roof_shingle_eave_l",
+          "mids": [
+            "us_roof_shingle_eave_m"
+          ],
+          "right": "us_roof_shingle_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA",
+            "us_wall_suburb_blue_mB"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA",
+            "us_wall_suburb_blue_mB"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA",
+            "us_wall_suburb_blue_mB"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "us_wall_clapboard_gf_l",
+          "mids": [
+            "us_wall_clapboard_gf_m"
+          ],
+          "right": "us_wall_clapboard_gf_r"
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "gl_sign_hospital_1x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m037_us_campus_hospital/assembled/m037_09_us_dental_optometry.png"
+    },
+    {
+      "id": "m037_10_us_new_england_church",
+      "packId": "m037_us_campus_hospital",
+      "packCode": "m037",
+      "region": "us",
+      "nameKo": "뉴잉글랜드 백색 첨탑 교회",
+      "nameEn": "New England White-Steeple Church",
+      "category": "civic",
+      "style": "us",
+      "interior": "church",
+      "width": 8,
+      "height": 10,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 9,
+          "w": 2,
+          "h": 1,
+          "label": "교회 본당 정문"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:civic",
+        "pack:m037_us_campus_hospital",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "교회",
+        "첨탑",
+        "뉴잉글랜드",
+        "성당",
+        "종교시설",
+        "church",
+        "steeple",
+        "new-england",
+        "chapel"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "us_roof_slate_ridge_l",
+          "mids": [
+            "us_roof_slate_ridge_m"
+          ],
+          "right": "us_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "us_roof_slate_slope_l",
+          "mids": [
+            "us_roof_slate_slope_mA",
+            "us_roof_slate_slope_mB"
+          ],
+          "right": "us_roof_slate_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "us_roof_slate_eave_l",
+          "mids": [
+            "us_roof_slate_eave_m"
+          ],
+          "right": "us_roof_slate_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 8,
+          "left": "us_wall_clapboard_gf_l",
+          "mids": [
+            "us_wall_clapboard_gf_m"
+          ],
+          "right": "us_wall_clapboard_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "us_deck_conc_nw",
+          "n": "us_deck_conc_n",
+          "ne": "us_deck_conc_ne",
+          "w_edge": "us_deck_conc_w",
+          "e_edge": "us_deck_conc_e",
+          "center": [
+            "us_deck_conc_cA",
+            "us_deck_conc_cB"
+          ],
+          "sw": "us_deck_conc_sw",
+          "s": "us_deck_conc_s",
+          "se": "us_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 4,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 4,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 4,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 4,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 4,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 4,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 8,
+          "w": 4,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 9,
+          "w": 4,
+          "left": "us_wall_clapboard_gf_l",
+          "mids": [
+            "us_wall_clapboard_gf_m"
+          ],
+          "right": "us_wall_clapboard_gf_r"
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "us_win_arched",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "us_win_arched",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "us_win_arched",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m037_sign_pediment_crest_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "us_door_stoop_2x1",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "m037_prop_white_steeple_2x2",
+          "x": 3,
+          "y": 0
+        }
+      ],
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m037_us_campus_hospital/assembled/m037_10_us_new_england_church.png"
+    },
+    {
+      "id": "m037_11_us_urban_parish_church",
+      "packId": "m037_us_campus_hospital",
+      "packCode": "m037",
+      "region": "us",
+      "nameKo": "도심 벽돌 교구 성당",
+      "nameEn": "Urban Brick Parish Church",
+      "category": "civic",
+      "style": "us",
+      "interior": "church",
+      "width": 10,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 9,
+          "w": 2,
+          "h": 1,
+          "label": "성당 주 출입구"
+        },
+        {
+          "x": 1,
+          "y": 9,
+          "w": 1,
+          "h": 1,
+          "label": "종탑 출입구"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "pack:m037_us_campus_hospital",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "성당",
+        "교회",
+        "적벽돌",
+        "교구",
+        "종교시설",
+        "church",
+        "parish",
+        "brick",
+        "urban"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 7,
+          "left": "us_roof_red_ridge_l",
+          "mids": [
+            "us_roof_red_ridge_m"
+          ],
+          "right": "us_roof_red_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 7,
+          "left": "us_roof_red_slope_l",
+          "mids": [
+            "us_roof_red_slope_mA",
+            "us_roof_red_slope_mB"
+          ],
+          "right": "us_roof_red_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 7,
+          "left": "us_roof_red_eave_l",
+          "mids": [
+            "us_roof_red_eave_m"
+          ],
+          "right": "us_roof_red_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 9,
+          "w": 7,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "us_deck_tar_nw",
+          "n": "us_deck_tar_n",
+          "ne": "us_deck_tar_ne",
+          "w_edge": "us_deck_tar_w",
+          "e_edge": "us_deck_tar_e",
+          "center": [
+            "us_deck_tar_cA",
+            "us_deck_tar_cB"
+          ],
+          "sw": "us_deck_tar_sw",
+          "s": "us_deck_tar_s",
+          "se": "us_deck_tar_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "us_win_arched",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_win_arched",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "us_win_arched",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "us_win_arched",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "m037_sign_pediment_crest_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "us_door_porch_1x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "m037_prop_white_steeple_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 8,
+          "y": 3
+        }
+      ],
+      "dualCells": 23,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m037_us_campus_hospital/assembled/m037_11_us_urban_parish_church.png"
+    },
+    {
+      "id": "m037_12_us_natural_history_museum",
+      "packId": "m037_us_campus_hospital",
+      "packCode": "m037",
+      "region": "us",
+      "nameKo": "자연사 석조 박물관",
+      "nameEn": "Natural History Stone Museum",
+      "category": "civic",
+      "style": "us",
+      "interior": "museum",
+      "width": 16,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 7,
+          "y": 9,
+          "w": 2,
+          "h": 1,
+          "label": "박물관 중앙 로툰다 정문"
+        },
+        {
+          "x": 1,
+          "y": 9,
+          "w": 2,
+          "h": 1,
+          "label": "서편 전시관 입구"
+        },
+        {
+          "x": 13,
+          "y": 9,
+          "w": 2,
+          "h": 1,
+          "label": "동편 전시관 입구"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "pack:m037_us_campus_hospital",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "박물관",
+        "자연사박물관",
+        "석조",
+        "전시관",
+        "문화시설",
+        "museum",
+        "natural-history",
+        "stone",
+        "neoclassical"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 16,
+          "h": 2,
+          "nw": "us_deck_conc_nw",
+          "n": "us_deck_conc_n",
+          "ne": "us_deck_conc_ne",
+          "w_edge": "us_deck_conc_w",
+          "e_edge": "us_deck_conc_e",
+          "center": [
+            "us_deck_conc_cA",
+            "us_deck_conc_cB"
+          ],
+          "sw": "us_deck_conc_sw",
+          "s": "us_deck_conc_s",
+          "se": "us_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 16,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 16,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 16,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 16,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 16,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 16,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 16,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 0,
+          "w": 8,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ],
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 8,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 8,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 8,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 8,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 8,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 8,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 8,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
+          "w": 8,
+          "left": "us_wall_artdeco_gf_l",
+          "mids": [
+            "us_wall_artdeco_gf_m"
+          ],
+          "right": "us_wall_artdeco_gf_r"
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 12,
+          "y": 4
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 13,
+          "y": 4
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 14,
+          "y": 4
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 13,
+          "y": 6
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 14,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "us_win_arched",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "us_win_arched",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "us_win_arched",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "us_win_arched",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "us_win_arched",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "us_win_arched",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "us_win_arched",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "m037_sign_pediment_crest_2x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 13,
+          "y": 9
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "gl_prop_dome_2x2",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 13,
+          "y": 1
+        }
+      ],
+      "dualCells": 40,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m037_us_campus_hospital/assembled/m037_12_us_natural_history_museum.png"
+    },
+    {
+      "id": "m037_13_us_modern_art_gallery",
+      "packId": "m037_us_campus_hospital",
+      "packCode": "m037",
+      "region": "us",
+      "nameKo": "현대미술관 유리 갤러리",
+      "nameEn": "Modern Art Glass Gallery",
+      "category": "civic",
+      "style": "us",
+      "interior": "museum",
+      "width": 12,
+      "height": 9,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 7,
+          "y": 8,
+          "w": 2,
+          "h": 1,
+          "label": "미술관 유리 아트리움 정문"
+        },
+        {
+          "x": 2,
+          "y": 8,
+          "w": 2,
+          "h": 1,
+          "label": "조각관 출입구"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "pack:m037_us_campus_hospital",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "미술관",
+        "현대미술관",
+        "갤러리",
+        "유리",
+        "문화시설",
+        "art-gallery",
+        "modern-art",
+        "museum",
+        "glass"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ],
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "us_deck_metal_nw",
+          "n": "us_deck_metal_n",
+          "ne": "us_deck_metal_ne",
+          "w_edge": "us_deck_metal_w",
+          "e_edge": "us_deck_metal_e",
+          "center": [
+            "us_deck_metal_cA",
+            "us_deck_metal_cB"
+          ],
+          "sw": "us_deck_metal_sw",
+          "s": "us_deck_metal_s",
+          "se": "us_deck_metal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 2,
+          "w": 7,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 7,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 7,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 7,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 7,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 7,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 7,
+          "left": "us_wall_glass_gf_l",
+          "mids": [
+            "us_wall_glass_gf_m"
+          ],
+          "right": "us_wall_glass_gf_r"
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "us_prop_skylight_2x1",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_solar_2x1",
+          "x": 9,
+          "y": 0
+        }
+      ],
+      "dualCells": 31,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m037_us_campus_hospital/assembled/m037_13_us_modern_art_gallery.png"
+    },
+    {
+      "id": "m037_14_us_broadway_theater",
+      "packId": "m037_us_campus_hospital",
+      "packCode": "m037",
+      "region": "us",
+      "nameKo": "브로드웨이 역사 극장",
+      "nameEn": "Historic Broadway and Civic Theater",
+      "category": "commercial",
+      "style": "us",
+      "interior": "theater",
+      "width": 10,
+      "height": 10,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 9,
+          "w": 2,
+          "h": 1,
+          "label": "극장 마키 정문"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "pack:m037_us_campus_hospital",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "극장",
+        "브로드웨이",
+        "공연장",
+        "뮤지컬",
+        "마키",
+        "theater",
+        "broadway",
+        "civic-theater",
+        "marquee"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 10,
+          "h": 2,
+          "nw": "us_deck_tar_nw",
+          "n": "us_deck_tar_n",
+          "ne": "us_deck_tar_ne",
+          "w_edge": "us_deck_tar_w",
+          "e_edge": "us_deck_tar_e",
+          "center": [
+            "us_deck_tar_cA",
+            "us_deck_tar_cB"
+          ],
+          "sw": "us_deck_tar_sw",
+          "s": "us_deck_tar_s",
+          "se": "us_deck_tar_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 10,
+          "left": "us_wall_artdeco_gf_l",
+          "mids": [
+            "us_wall_artdeco_gf_m"
+          ],
+          "right": "us_wall_artdeco_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 1,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "us_deck_conc_nw",
+          "n": "us_deck_conc_n",
+          "ne": "us_deck_conc_ne",
+          "w_edge": "us_deck_conc_w",
+          "e_edge": "us_deck_conc_e",
+          "center": [
+            "us_deck_conc_cA",
+            "us_deck_conc_cB"
+          ],
+          "sw": "us_deck_conc_sw",
+          "s": "us_deck_conc_s",
+          "se": "us_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 2,
+          "w": 5,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_win_arched",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "us_win_arched",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "us_win_arched",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "m037_sign_broadway_marquee_3x1",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "us_prop_water_tower_2x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 7,
+          "y": 1
+        }
+      ],
+      "dualCells": 30,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m037_us_campus_hospital/assembled/m037_14_us_broadway_theater.png"
+    },
+    {
+      "id": "m037_15_us_symphony_hall",
+      "packId": "m037_us_campus_hospital",
+      "packCode": "m037",
+      "region": "us",
+      "nameKo": "심포니 콘서트홀",
+      "nameEn": "Symphony Concert Hall",
+      "category": "civic",
+      "style": "us",
+      "interior": "theater",
+      "width": 14,
+      "height": 11,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 6,
+          "y": 10,
+          "w": 2,
+          "h": 1,
+          "label": "콘서트홀 중앙 포이어"
+        },
+        {
+          "x": 1,
+          "y": 10,
+          "w": 2,
+          "h": 1,
+          "label": "서편 박스오피스 출입구"
+        },
+        {
+          "x": 11,
+          "y": 10,
+          "w": 2,
+          "h": 1,
+          "label": "동편 VIP 로비 출입구"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "pack:m037_us_campus_hospital",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "콘서트홀",
+        "심포니",
+        "오케스트라",
+        "공연장",
+        "문화시설",
+        "symphony",
+        "concert-hall",
+        "performing-arts"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 14,
+          "h": 2,
+          "nw": "us_deck_conc_nw",
+          "n": "us_deck_conc_n",
+          "ne": "us_deck_conc_ne",
+          "w_edge": "us_deck_conc_w",
+          "e_edge": "us_deck_conc_e",
+          "center": [
+            "us_deck_conc_cA",
+            "us_deck_conc_cB"
+          ],
+          "sw": "us_deck_conc_sw",
+          "s": "us_deck_conc_s",
+          "se": "us_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 14,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 14,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 14,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 14,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 14,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 14,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 14,
+          "left": "us_wall_artdeco_gf_l",
+          "mids": [
+            "us_wall_artdeco_gf_m"
+          ],
+          "right": "us_wall_artdeco_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 8,
+          "h": 2,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ],
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 6,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 6,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 6,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 6,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
+          "w": 6,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 10,
+          "w": 6,
+          "left": "us_wall_glass_gf_l",
+          "mids": [
+            "us_wall_glass_gf_m"
+          ],
+          "right": "us_wall_glass_gf_r"
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_win_arched",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "us_win_arched",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "us_win_arched",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "us_win_arched",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "us_win_arched",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "us_win_arched",
+          "x": 12,
+          "y": 7
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "m037_sign_pediment_crest_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m037_sign_broadway_marquee_3x1",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 6,
+          "y": 10
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 11,
+          "y": 10
+        },
+        {
+          "part": "us_prop_penthouse_2x2",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "us_prop_skylight_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "us_prop_skylight_2x1",
+          "x": 11,
+          "y": 2
+        }
+      ],
+      "dualCells": 37,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m037_us_campus_hospital/assembled/m037_15_us_symphony_hall.png"
+    },
+    {
+      "id": "m037_16_us_planetarium_science",
+      "packId": "m037_us_campus_hospital",
+      "packCode": "m037",
+      "region": "us",
+      "nameKo": "천문대·과학관 플라네타리움",
+      "nameEn": "Planetarium and Science Center",
+      "category": "civic",
+      "style": "us",
+      "interior": "museum",
+      "width": 12,
+      "height": 9,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 8,
+          "w": 2,
+          "h": 1,
+          "label": "플라네타리움 로비"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:civic",
+        "pack:m037_us_campus_hospital",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "플라네타리움",
+        "천문대",
+        "과학관",
+        "박물관",
+        "planetarium",
+        "observatory",
+        "science-center",
+        "museum"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 12,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ],
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 4,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 4,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 4,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 4,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 4,
+          "left": "us_wall_glass_gf_l",
+          "mids": [
+            "us_wall_glass_gf_m"
+          ],
+          "right": "us_wall_glass_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
+          "w": 4,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "us_deck_metal_nw",
+          "n": "us_deck_metal_n",
+          "ne": "us_deck_metal_ne",
+          "w_edge": "us_deck_metal_w",
+          "e_edge": "us_deck_metal_e",
+          "center": [
+            "us_deck_metal_cA",
+            "us_deck_metal_cB"
+          ],
+          "sw": "us_deck_metal_sw",
+          "s": "us_deck_metal_s",
+          "se": "us_deck_metal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "m037_prop_planetarium_dome_2x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_solar_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "gl_prop_sat_dish",
+          "x": 9,
+          "y": 2
+        }
+      ],
+      "dualCells": 25,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m037_us_campus_hospital/assembled/m037_16_us_planetarium_science.png"
+    },
+    {
+      "id": "m037_17_us_law_school",
+      "packId": "m037_us_campus_hospital",
+      "packCode": "m037",
+      "region": "us",
+      "nameKo": "로스쿨 법학대학원관",
+      "nameEn": "Law School Collegiate Hall",
+      "category": "civic",
+      "style": "us",
+      "interior": "university",
+      "width": 12,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 9,
+          "w": 2,
+          "h": 1,
+          "label": "로스쿨 정문"
+        },
+        {
+          "x": 1,
+          "y": 9,
+          "w": 1,
+          "h": 1,
+          "label": "교수 연구동 출입구"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "pack:m037_us_campus_hospital",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "로스쿨",
+        "법학대학원",
+        "대학교",
+        "아이비리그",
+        "law-school",
+        "university",
+        "collegiate",
+        "campus"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "left": "us_roof_slate_ridge_l",
+          "mids": [
+            "us_roof_slate_ridge_m"
+          ],
+          "right": "us_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 12,
+          "left": "us_roof_slate_slope_l",
+          "mids": [
+            "us_roof_slate_slope_mA",
+            "us_roof_slate_slope_mB"
+          ],
+          "right": "us_roof_slate_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "left": "us_roof_slate_eave_l",
+          "mids": [
+            "us_roof_slate_eave_m"
+          ],
+          "right": "us_roof_slate_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 12,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 12,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "us_deck_conc_nw",
+          "n": "us_deck_conc_n",
+          "ne": "us_deck_conc_ne",
+          "w_edge": "us_deck_conc_w",
+          "e_edge": "us_deck_conc_e",
+          "center": [
+            "us_deck_conc_cA",
+            "us_deck_conc_cB"
+          ],
+          "sw": "us_deck_conc_sw",
+          "s": "us_deck_conc_s",
+          "se": "us_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
+          "w": 4,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_win_arched",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "us_win_arched",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "us_win_arched",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "us_win_arched",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "us_win_arched",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "us_win_arched",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "us_win_arched",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "us_win_arched",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "us_win_arched",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "us_win_arched",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "m037_sign_pediment_crest_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "us_win_arched",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "us_win_arched",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "us_door_porch_1x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "us_win_sash",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "us_win_sash",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "us_win_sash",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "us_win_sash",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "us_win_sash",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "m037_prop_ivy_clocktower_2x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 9,
+          "y": 2
+        }
+      ],
+      "dualCells": 38,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m037_us_campus_hospital/assembled/m037_17_us_law_school.png"
+    },
+    {
+      "id": "m037_18_us_student_union",
+      "packId": "m037_us_campus_hospital",
+      "packCode": "m037",
+      "region": "us",
+      "nameKo": "대학교 학생회관·스튜던트 유니온",
+      "nameEn": "Campus Student Union",
+      "category": "civic",
+      "style": "us",
+      "interior": "university",
+      "width": 12,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 7,
+          "w": 2,
+          "h": 1,
+          "label": "학생회관 중앙 로비"
+        },
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1,
+          "label": "캠퍼스 카페테리아 출입구"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "pack:m037_us_campus_hospital",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "학생회관",
+        "대학교",
+        "캠퍼스",
+        "라운지",
+        "student-union",
+        "university",
+        "campus",
+        "commons"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "left": "us_roof_shingle_ridge_l",
+          "mids": [
+            "us_roof_shingle_ridge_m"
+          ],
+          "right": "us_roof_shingle_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "left": "us_roof_shingle_slope_l",
+          "mids": [
+            "us_roof_shingle_slope_mA",
+            "us_roof_shingle_slope_mB"
+          ],
+          "right": "us_roof_shingle_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 12,
+          "left": "us_roof_shingle_eave_l",
+          "mids": [
+            "us_roof_shingle_eave_m"
+          ],
+          "right": "us_roof_shingle_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 4,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 4,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 4,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 4,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 4,
+          "left": "us_wall_glass_gf_l",
+          "mids": [
+            "us_wall_glass_gf_m"
+          ],
+          "right": "us_wall_glass_gf_r"
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "us_awning_green_2x1",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "us_door_stoop_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "us_prop_skylight_2x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 9,
+          "y": 1
+        }
+      ],
+      "dualCells": 28,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m037_us_campus_hospital/assembled/m037_18_us_student_union.png"
+    },
+    {
+      "id": "m037_19_us_community_ymca",
+      "packId": "m037_us_campus_hospital",
+      "packCode": "m037",
+      "region": "us",
+      "nameKo": "지역 YMCA 커뮤니티 센터",
+      "nameEn": "Community YMCA Center",
+      "category": "civic",
+      "style": "us",
+      "interior": "gym",
+      "width": 10,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 1,
+          "label": "YMCA 정문"
+        },
+        {
+          "x": 1,
+          "y": 7,
+          "w": 1,
+          "h": 1,
+          "label": "수영장·체육관 출입구"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "pack:m037_us_campus_hospital",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "YMCA",
+        "커뮤니티센터",
+        "체육관",
+        "지역회관",
+        "ymca",
+        "community-center",
+        "gym",
+        "recreation"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "h": 2,
+          "nw": "us_deck_tar_nw",
+          "n": "us_deck_tar_n",
+          "ne": "us_deck_tar_ne",
+          "w_edge": "us_deck_tar_w",
+          "e_edge": "us_deck_tar_e",
+          "center": [
+            "us_deck_tar_cA",
+            "us_deck_tar_cB"
+          ],
+          "sw": "us_deck_tar_sw",
+          "s": "us_deck_tar_s",
+          "se": "us_deck_tar_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 10,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "m037_sign_pediment_crest_2x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "us_awning_blue_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "us_door_porch_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "us_prop_water_tower_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "us_prop_skylight_2x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 7,
+          "y": 0
+        }
+      ],
+      "dualCells": 26,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m037_us_campus_hospital/assembled/m037_19_us_community_ymca.png"
+    },
+    {
+      "id": "m037_20_us_univ_medical_center",
+      "packId": "m037_us_campus_hospital",
+      "packCode": "m037",
+      "region": "us",
+      "nameKo": "플래그십 대학병원 메디컬센터",
+      "nameEn": "Flagship University Medical Center",
+      "category": "civic",
+      "style": "us",
+      "interior": "hospital",
+      "width": 16,
+      "height": 13,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 7,
+          "y": 12,
+          "w": 2,
+          "h": 1,
+          "label": "대학병원 메인 아트리움"
+        },
+        {
+          "x": 1,
+          "y": 12,
+          "w": 2,
+          "h": 1,
+          "label": "권역응급의료센터 구급차 베이"
+        },
+        {
+          "x": 13,
+          "y": 12,
+          "w": 2,
+          "h": 1,
+          "label": "의과대학 연구동 로비"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "pack:m037_us_campus_hospital",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "대학병원",
+        "메디컬센터",
+        "응급실",
+        "헬기장",
+        "의과대학",
+        "medical-center",
+        "university-hospital",
+        "hospital",
+        "helipad"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 5,
+          "w": 16,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ],
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 16,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 16,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 16,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 16,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 16,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 16,
+          "left": "us_wall_artdeco_gf_l",
+          "mids": [
+            "us_wall_artdeco_gf_m"
+          ],
+          "right": "us_wall_artdeco_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 12,
+          "h": 3,
+          "nw": "us_deck_conc_nw",
+          "n": "us_deck_conc_n",
+          "ne": "us_deck_conc_ne",
+          "w_edge": "us_deck_conc_w",
+          "e_edge": "us_deck_conc_e",
+          "center": [
+            "us_deck_conc_cA",
+            "us_deck_conc_cB"
+          ],
+          "sw": "us_deck_conc_sw",
+          "s": "us_deck_conc_s",
+          "se": "us_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 12,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 12,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 12,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 12,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 12,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 8,
+          "w": 12,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 9,
+          "w": 12,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 10,
+          "w": 12,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 11,
+          "w": 12,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 12,
+          "w": 12,
+          "left": "us_wall_artdeco_gf_l",
+          "mids": [
+            "us_wall_artdeco_gf_m"
+          ],
+          "right": "us_wall_artdeco_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 6,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 6,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 6,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 6,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 6,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 6,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 9,
+          "w": 6,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 10,
+          "w": 6,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 11,
+          "w": 6,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 12,
+          "w": 6,
+          "left": "us_wall_glass_gf_l",
+          "mids": [
+            "us_wall_glass_gf_m"
+          ],
+          "right": "us_wall_glass_gf_r"
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 12,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 12,
+          "y": 7
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 14,
+          "y": 8
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 11,
+          "y": 9
+        },
+        {
+          "part": "gl_win_casement_lit",
+          "x": 14,
+          "y": 9
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 12,
+          "y": 9
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 3,
+          "y": 10
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 11,
+          "y": 10
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 14,
+          "y": 10
+        },
+        {
+          "part": "m037_sign_hospital_er_2x1",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "m037_sign_hospital_er_2x1",
+          "x": 7,
+          "y": 10
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 12,
+          "y": 10
+        },
+        {
+          "part": "gl_sign_hospital_1x1",
+          "x": 5,
+          "y": 11
+        },
+        {
+          "part": "gl_sign_hospital_1x1",
+          "x": 10,
+          "y": 11
+        },
+        {
+          "part": "gl_awning_red_2x1",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 7,
+          "y": 11
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 1,
+          "y": 12
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 7,
+          "y": 12
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 13,
+          "y": 12
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 4,
+          "y": 12
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 10,
+          "y": 12
+        },
+        {
+          "part": "us_prop_penthouse_2x2",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_helipad_3x3",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_cooling_tower_2x2",
+          "x": 11,
+          "y": 0
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_prop_antenna",
+          "x": 14,
+          "y": 5
+        }
+      ],
+      "dualCells": 96,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m037_us_campus_hospital/assembled/m037_20_us_univ_medical_center.png"
+    }
+  ]
+}

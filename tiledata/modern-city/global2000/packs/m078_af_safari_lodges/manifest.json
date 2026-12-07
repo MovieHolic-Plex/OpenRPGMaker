@@ -1,0 +1,4465 @@
+{
+  "packId": "m078_af_safari_lodges",
+  "packCode": "m078",
+  "region": "af",
+  "title": "아프리카 사파리 로지·생태 리조트 20종",
+  "count": 20,
+  "uniqueTilesInPack": 197,
+  "buildings": [
+    {
+      "id": "m078_serengeti_main_lodge",
+      "packId": "m078_af_safari_lodges",
+      "packCode": "m078",
+      "region": "af",
+      "nameKo": "세렝게티 초가지붕 메인 사파리 로지",
+      "nameEn": "Serengeti Thatched-Roof Main Safari Lodge",
+      "category": "commercial",
+      "style": "af-safari-lodge",
+      "interior": "hotel",
+      "width": 10,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m078_af_safari_lodges",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "safari",
+        "lodge",
+        "serengeti",
+        "tanzania",
+        "thatch",
+        "makuti",
+        "세렝게티",
+        "사파리로지",
+        "초가지붕"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "left": "af_roof_thatch_ridge_l",
+          "mids": [
+            "af_roof_thatch_ridge_m"
+          ],
+          "right": "af_roof_thatch_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 10,
+          "left": "af_roof_thatch_slope_l",
+          "mids": [
+            "af_roof_thatch_slope_mA",
+            "af_roof_thatch_slope_mB"
+          ],
+          "right": "af_roof_thatch_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 10,
+          "left": "af_roof_thatch_eave_l",
+          "mids": [
+            "af_roof_thatch_eave_m"
+          ],
+          "right": "af_roof_thatch_eave_r"
+        },
+        {
+          "part": "m078_crown_makuti_cupola_2x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "m078_balc_safari_deck_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m078_sign_safari_lodge_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m078_balc_safari_deck_2x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "af_win_louver",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "af_win_louver",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m078_awning_canvas_shade_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "af_win_louver",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "af_win_louver",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "m078_prop_acacia_planter_1x2",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "af_door_carved_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "m078_prop_acacia_planter_1x2",
+          "x": 9,
+          "y": 5
+        }
+      ],
+      "dualCells": 24,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_serengeti_main_lodge.png"
+    },
+    {
+      "id": "m078_adobe_thatch_bungalow",
+      "packId": "m078_af_safari_lodges",
+      "packCode": "m078",
+      "region": "af",
+      "nameKo": "어도비 초가 생태 방갈로",
+      "nameEn": "Adobe-and-Thatch Eco-Bungalow",
+      "category": "residential",
+      "style": "af-safari-banda",
+      "interior": "house",
+      "width": 5,
+      "height": 5,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m078_af_safari_lodges",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "safari",
+        "bungalow",
+        "banda",
+        "adobe",
+        "thatch",
+        "eco",
+        "방갈로",
+        "초가",
+        "어도비"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "af_roof_thatch_ridge_l",
+          "mids": [
+            "af_roof_thatch_ridge_m"
+          ],
+          "right": "af_roof_thatch_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "af_roof_thatch_eave_l",
+          "mids": [
+            "af_roof_thatch_eave_m"
+          ],
+          "right": "af_roof_thatch_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "af_wall_adobe_gf_l",
+          "mids": [
+            "af_wall_adobe_gf_m"
+          ],
+          "right": "af_wall_adobe_gf_r"
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "m078_awning_canvas_shade_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "af_door_carved_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m078_prop_acacia_planter_1x2",
+          "x": 4,
+          "y": 3
+        }
+      ],
+      "dualCells": 8,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_adobe_thatch_bungalow.png"
+    },
+    {
+      "id": "m078_savanna_obs_lodge_2f",
+      "packId": "m078_af_safari_lodges",
+      "packCode": "m078",
+      "region": "af",
+      "nameKo": "2층 사바나 전망 데크 로지",
+      "nameEn": "2F Savanna Observation Deck Lodge",
+      "category": "commercial",
+      "style": "af-safari-lookout",
+      "interior": "hotel",
+      "width": 10,
+      "height": 8,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "pack:m078_af_safari_lodges",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "safari",
+        "observation",
+        "deck",
+        "savanna",
+        "lookout",
+        "kenya",
+        "전망로지",
+        "사바나",
+        "데크"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 6,
+          "h": 3,
+          "nw": "af_deck_ochre_nw",
+          "n": "af_deck_ochre_n",
+          "ne": "af_deck_ochre_ne",
+          "w_edge": "af_deck_ochre_w",
+          "e_edge": "af_deck_ochre_e",
+          "sw": "af_deck_ochre_sw",
+          "s": "af_deck_ochre_s",
+          "se": "af_deck_ochre_se",
+          "center": [
+            "af_deck_ochre_cA",
+            "af_deck_ochre_cB"
+          ]
+        },
+        {
+          "part": "m078_prop_canvas_tent_2x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "af_prop_solar_2x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 6,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 6,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 6,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 2,
+          "left": "af_roof_thatch_ridge_l",
+          "mids": [
+            "af_roof_thatch_ridge_m"
+          ],
+          "right": "af_roof_thatch_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 2,
+          "left": "af_roof_thatch_eave_l",
+          "mids": [
+            "af_roof_thatch_eave_m"
+          ],
+          "right": "af_roof_thatch_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 4,
+          "w": 2,
+          "left": "af_roof_thatch_ridge_l",
+          "mids": [
+            "af_roof_thatch_ridge_m"
+          ],
+          "right": "af_roof_thatch_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 2,
+          "left": "af_roof_thatch_eave_l",
+          "mids": [
+            "af_roof_thatch_eave_m"
+          ],
+          "right": "af_roof_thatch_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "m078_balc_safari_deck_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m078_balc_safari_deck_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m078_sign_safari_lodge_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "m078_awning_canvas_shade_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m078_awning_canvas_shade_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m078_awning_canvas_shade_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "m078_prop_acacia_planter_1x2",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "af_door_carved_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "m078_prop_acacia_planter_1x2",
+          "x": 9,
+          "y": 6
+        }
+      ],
+      "dualCells": 28,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_savanna_obs_lodge_2f.png"
+    },
+    {
+      "id": "m078_park_ranger_hq",
+      "packId": "m078_af_safari_lodges",
+      "packCode": "m078",
+      "region": "af",
+      "nameKo": "국립공원 레인저 본부",
+      "nameEn": "National Park Ranger Headquarters",
+      "category": "civic",
+      "style": "af-park-ranger",
+      "interior": "office",
+      "width": 9,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:civic",
+        "pack:m078_af_safari_lodges",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "ranger",
+        "park",
+        "hq",
+        "kenya",
+        "tanzania",
+        "wildlife",
+        "국립공원",
+        "레인저",
+        "본부"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "af_roof_tin_blue_ridge_l",
+          "mids": [
+            "af_roof_tin_blue_ridge_m"
+          ],
+          "right": "af_roof_tin_blue_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "af_roof_tin_blue_eave_l",
+          "mids": [
+            "af_roof_tin_blue_eave_m"
+          ],
+          "right": "af_roof_tin_blue_eave_r"
+        },
+        {
+          "part": "af_prop_solar_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 6,
+          "y": 0,
+          "w": 3,
+          "h": 2,
+          "nw": "af_deck_conc_nw",
+          "n": "af_deck_conc_n",
+          "ne": "af_deck_conc_ne",
+          "w_edge": "af_deck_conc_w",
+          "e_edge": "af_deck_conc_e",
+          "sw": "af_deck_conc_sw",
+          "s": "af_deck_conc_s",
+          "se": "af_deck_conc_se",
+          "center": [
+            "af_deck_conc_cA",
+            "af_deck_conc_cB"
+          ]
+        },
+        {
+          "part": "af_prop_antenna",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "af_prop_sat_dish",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 2,
+          "w": 3,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA",
+            "af_wall_conc_mB"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 3,
+          "w": 3,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA",
+            "af_wall_conc_mB"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 3,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA",
+            "af_wall_conc_mB"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 3,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA",
+            "af_wall_conc_mB"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 3,
+          "left": "af_wall_conc_gf_l",
+          "mids": [
+            "af_wall_conc_gf_m"
+          ],
+          "right": "af_wall_conc_gf_r"
+        },
+        {
+          "part": "af_win_casement",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "af_win_casement",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "af_win_louver",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "af_awning_teal_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "af_door_glass_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "af_door_shutter_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "m078_prop_acacia_planter_1x2",
+          "x": 0,
+          "y": 5
+        }
+      ],
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_park_ranger_hq.png"
+    },
+    {
+      "id": "m078_wildlife_research_station",
+      "packId": "m078_af_safari_lodges",
+      "packCode": "m078",
+      "region": "af",
+      "nameKo": "야생동물 보전 연구소",
+      "nameEn": "Wildlife Conservation Research Station",
+      "category": "civic",
+      "style": "af-eco-research",
+      "interior": "lab",
+      "width": 10,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "pack:m078_af_safari_lodges",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "wildlife",
+        "conservation",
+        "research",
+        "science",
+        "solar",
+        "야생동물",
+        "보전",
+        "연구소"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "h": 3,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "part": "af_prop_solar_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "af_prop_solar_2x1",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "af_prop_water_tank",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "af_prop_sat_dish",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "af_wall_adobe_gf_l",
+          "mids": [
+            "af_wall_adobe_gf_m"
+          ],
+          "right": "af_wall_adobe_gf_r"
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "af_win_louver",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "af_win_louver",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "af_awning_teal_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "af_door_glass_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "m078_prop_acacia_planter_1x2",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "m078_prop_acacia_planter_1x2",
+          "x": 9,
+          "y": 5
+        }
+      ],
+      "dualCells": 28,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_wildlife_research_station.png"
+    },
+    {
+      "id": "m078_bush_dining_pavilion",
+      "packId": "m078_af_safari_lodges",
+      "packCode": "m078",
+      "region": "af",
+      "nameKo": "부시캠프 목조 다이닝 파빌리온",
+      "nameEn": "Bush-Camp Timber Dining Pavilion",
+      "category": "commercial",
+      "style": "af-bush-boma",
+      "interior": "restaurant",
+      "width": 8,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m078_af_safari_lodges",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "bush",
+        "dining",
+        "pavilion",
+        "boma",
+        "safari",
+        "restaurant",
+        "부시캠프",
+        "다이닝",
+        "파빌리온"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "af_roof_thatch_ridge_l",
+          "mids": [
+            "af_roof_thatch_ridge_m"
+          ],
+          "right": "af_roof_thatch_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "af_roof_thatch_slope_l",
+          "mids": [
+            "af_roof_thatch_slope_mA",
+            "af_roof_thatch_slope_mB"
+          ],
+          "right": "af_roof_thatch_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "af_roof_thatch_eave_l",
+          "mids": [
+            "af_roof_thatch_eave_m"
+          ],
+          "right": "af_roof_thatch_eave_r"
+        },
+        {
+          "part": "m078_crown_makuti_cupola_2x2",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "af_wall_adobe_gf_l",
+          "mids": [
+            "af_wall_adobe_gf_m"
+          ],
+          "right": "af_wall_adobe_gf_r"
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m078_sign_safari_lodge_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m078_awning_canvas_shade_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m078_awning_canvas_shade_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m078_awning_canvas_shade_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m078_prop_acacia_planter_1x2",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "af_door_carved_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m078_prop_acacia_planter_1x2",
+          "x": 7,
+          "y": 4
+        }
+      ],
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_bush_dining_pavilion.png"
+    },
+    {
+      "id": "m078_luxury_tented_villa",
+      "packId": "m078_af_safari_lodges",
+      "packCode": "m078",
+      "region": "af",
+      "nameKo": "럭셔리 텐트·석조 에코 빌라",
+      "nameEn": "Luxury Tented-Stone Eco-Villa",
+      "category": "residential",
+      "style": "af-glamping-villa",
+      "interior": "hotel",
+      "width": 7,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m078_af_safari_lodges",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "glamping",
+        "tented",
+        "villa",
+        "luxury",
+        "botswana",
+        "eco",
+        "럭셔리텐트",
+        "에코빌라",
+        "글램핑"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 3,
+          "nw": "af_deck_ochre_nw",
+          "n": "af_deck_ochre_n",
+          "ne": "af_deck_ochre_ne",
+          "w_edge": "af_deck_ochre_w",
+          "e_edge": "af_deck_ochre_e",
+          "sw": "af_deck_ochre_sw",
+          "s": "af_deck_ochre_s",
+          "se": "af_deck_ochre_se",
+          "center": [
+            "af_deck_ochre_cA",
+            "af_deck_ochre_cB"
+          ]
+        },
+        {
+          "part": "m078_prop_canvas_tent_2x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "m078_prop_canvas_tent_2x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "m078_balc_safari_deck_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m078_balc_safari_deck_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m078_awning_canvas_shade_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m078_prop_acacia_planter_1x2",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "af_door_carved_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m078_prop_acacia_planter_1x2",
+          "x": 6,
+          "y": 4
+        }
+      ],
+      "dualCells": 18,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_luxury_tented_villa.png"
+    },
+    {
+      "id": "m078_solar_safari_cabin",
+      "packId": "m078_af_safari_lodges",
+      "packCode": "m078",
+      "region": "af",
+      "nameKo": "태양광 오프그리드 사파리 캐빈",
+      "nameEn": "Solar-Powered Off-Grid Safari Cabin",
+      "category": "residential",
+      "style": "af-offgrid-cabin",
+      "interior": "house",
+      "width": 6,
+      "height": 5,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 4,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m078_af_safari_lodges",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "solar",
+        "offgrid",
+        "cabin",
+        "eco",
+        "safari",
+        "태양광",
+        "오프그리드",
+        "사파리캐빈"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "af_roof_tin_rust_ridge_l",
+          "mids": [
+            "af_roof_tin_rust_ridge_m"
+          ],
+          "right": "af_roof_tin_rust_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "af_roof_tin_rust_eave_l",
+          "mids": [
+            "af_roof_tin_rust_eave_m"
+          ],
+          "right": "af_roof_tin_rust_eave_r"
+        },
+        {
+          "part": "af_prop_solar_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "af_prop_water_tank",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "af_wall_adobe_gf_l",
+          "mids": [
+            "af_wall_adobe_gf_m"
+          ],
+          "right": "af_wall_adobe_gf_r"
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "m078_awning_canvas_shade_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "af_win_louver",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "af_door_arch_1x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m078_prop_acacia_planter_1x2",
+          "x": 5,
+          "y": 3
+        }
+      ],
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_solar_safari_cabin.png"
+    },
+    {
+      "id": "m078_crater_rim_lodge",
+      "packId": "m078_af_safari_lodges",
+      "packCode": "m078",
+      "region": "af",
+      "nameKo": "분화구 능선 석조·초가 로지",
+      "nameEn": "Crater-Rim Stone-and-Thatch Lodge",
+      "category": "commercial",
+      "style": "af-ngorongoro-lodge",
+      "interior": "hotel",
+      "width": 12,
+      "height": 8,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "pack:m078_af_safari_lodges",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "crater",
+        "ngorongoro",
+        "tanzania",
+        "stone",
+        "thatch",
+        "lodge",
+        "분화구",
+        "응고롱고로",
+        "석조로지"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 0,
+          "w": 6,
+          "left": "af_roof_thatch_ridge_l",
+          "mids": [
+            "af_roof_thatch_ridge_m"
+          ],
+          "right": "af_roof_thatch_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 1,
+          "w": 6,
+          "left": "af_roof_thatch_slope_l",
+          "mids": [
+            "af_roof_thatch_slope_mA",
+            "af_roof_thatch_slope_mB"
+          ],
+          "right": "af_roof_thatch_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 6,
+          "left": "af_roof_thatch_eave_l",
+          "mids": [
+            "af_roof_thatch_eave_m"
+          ],
+          "right": "af_roof_thatch_eave_r"
+        },
+        {
+          "part": "m078_crown_makuti_cupola_2x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "nw": "af_deck_ochre_nw",
+          "n": "af_deck_ochre_n",
+          "ne": "af_deck_ochre_ne",
+          "w_edge": "af_deck_ochre_w",
+          "e_edge": "af_deck_ochre_e",
+          "sw": "af_deck_ochre_sw",
+          "s": "af_deck_ochre_s",
+          "se": "af_deck_ochre_se",
+          "center": [
+            "af_deck_ochre_cA",
+            "af_deck_ochre_cB"
+          ]
+        },
+        {
+          "part": "m078_prop_canvas_tent_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 9,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "nw": "af_deck_ochre_nw",
+          "n": "af_deck_ochre_n",
+          "ne": "af_deck_ochre_ne",
+          "w_edge": "af_deck_ochre_w",
+          "e_edge": "af_deck_ochre_e",
+          "sw": "af_deck_ochre_sw",
+          "s": "af_deck_ochre_s",
+          "se": "af_deck_ochre_se",
+          "center": [
+            "af_deck_ochre_cA",
+            "af_deck_ochre_cB"
+          ]
+        },
+        {
+          "part": "m078_prop_canvas_tent_2x1",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 4,
+          "w": 3,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 5,
+          "w": 3,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "m078_balc_safari_deck_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m078_balc_safari_deck_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "m078_sign_safari_lodge_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "m078_awning_canvas_shade_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m078_awning_canvas_shade_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "m078_awning_canvas_shade_2x1",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "m078_prop_acacia_planter_1x2",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "af_door_carved_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "m078_prop_acacia_planter_1x2",
+          "x": 11,
+          "y": 6
+        }
+      ],
+      "dualCells": 30,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_crater_rim_lodge.png"
+    },
+    {
+      "id": "m078_river_camp_boathouse",
+      "packId": "m078_af_safari_lodges",
+      "packCode": "m078",
+      "region": "af",
+      "nameKo": "리버캠프 보트·카약 하우스",
+      "nameEn": "River-Camp Boat & Kayak House",
+      "category": "commercial",
+      "style": "af-delta-boathouse",
+      "interior": "shop",
+      "width": 8,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m078_af_safari_lodges",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "river",
+        "okavango",
+        "botswana",
+        "boathouse",
+        "kayak",
+        "mokoro",
+        "리버캠프",
+        "보트하우스",
+        "카약"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "af_roof_tin_blue_ridge_l",
+          "mids": [
+            "af_roof_tin_blue_ridge_m"
+          ],
+          "right": "af_roof_tin_blue_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "af_roof_tin_blue_eave_l",
+          "mids": [
+            "af_roof_tin_blue_eave_m"
+          ],
+          "right": "af_roof_tin_blue_eave_r"
+        },
+        {
+          "part": "af_prop_solar_2x1",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m078_sign_safari_lodge_2x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "af_awning_yellow_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m078_awning_canvas_shade_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m078_prop_acacia_planter_1x2",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "af_door_shutter_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "af_door_glass_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m078_prop_acacia_planter_1x2",
+          "x": 7,
+          "y": 4
+        }
+      ],
+      "dualCells": 18,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_river_camp_boathouse.png"
+    },
+    {
+      "id": "m078_artisan_craft_gallery",
+      "packId": "m078_af_safari_lodges",
+      "packCode": "m078",
+      "region": "af",
+      "nameKo": "원주민 비즈·공예 갤러리 로지",
+      "nameEn": "Artisan Beadwork & Craft Gallery Lodge",
+      "category": "commercial",
+      "style": "af-artisan-gallery",
+      "interior": "shop",
+      "width": 7,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m078_af_safari_lodges",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "artisan",
+        "beadwork",
+        "maasai",
+        "craft",
+        "gallery",
+        "shop",
+        "공예",
+        "비즈",
+        "갤러리"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "af_roof_terra_ridge_l",
+          "mids": [
+            "af_roof_terra_ridge_m"
+          ],
+          "right": "af_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "af_roof_terra_eave_l",
+          "mids": [
+            "af_roof_terra_eave_m"
+          ],
+          "right": "af_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "af_wall_adobe_gf_l",
+          "mids": [
+            "af_wall_adobe_gf_m"
+          ],
+          "right": "af_wall_adobe_gf_r"
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "af_sign_market_2x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "af_awning_red_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "af_awning_teal_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m078_prop_acacia_planter_1x2",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "af_door_carved_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m078_prop_acacia_planter_1x2",
+          "x": 6,
+          "y": 4
+        }
+      ],
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_artisan_craft_gallery.png"
+    },
+    {
+      "id": "m078_bush_airstrip_terminal",
+      "packId": "m078_af_safari_lodges",
+      "packCode": "m078",
+      "region": "af",
+      "nameKo": "부시 에어스트립 경비행장 터미널",
+      "nameEn": "Bush Airstrip Terminal Pavilion",
+      "category": "civic",
+      "style": "af-bush-airstrip",
+      "interior": "station",
+      "width": 11,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:civic",
+        "pack:m078_af_safari_lodges",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "airstrip",
+        "airport",
+        "terminal",
+        "bush",
+        "safari",
+        "flight",
+        "에어스트립",
+        "경비행장",
+        "터미널"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "af_roof_thatch_ridge_l",
+          "mids": [
+            "af_roof_thatch_ridge_m"
+          ],
+          "right": "af_roof_thatch_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "af_roof_thatch_eave_l",
+          "mids": [
+            "af_roof_thatch_eave_m"
+          ],
+          "right": "af_roof_thatch_eave_r"
+        },
+        {
+          "part": "af_prop_solar_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 8,
+          "y": 0,
+          "w": 3,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "part": "af_prop_antenna",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "af_prop_sat_dish",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 2,
+          "w": 3,
+          "left": "af_wall_glass_l",
+          "mids": [
+            "af_wall_glass_mA",
+            "af_wall_glass_mB"
+          ],
+          "right": "af_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 3,
+          "w": 3,
+          "left": "af_wall_glass_l",
+          "mids": [
+            "af_wall_glass_mA",
+            "af_wall_glass_mB"
+          ],
+          "right": "af_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 4,
+          "w": 3,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA",
+            "af_wall_conc_mB"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 3,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA",
+            "af_wall_conc_mB"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 3,
+          "left": "af_wall_conc_gf_l",
+          "mids": [
+            "af_wall_conc_gf_m"
+          ],
+          "right": "af_wall_conc_gf_r"
+        },
+        {
+          "part": "m078_sign_safari_lodge_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "af_win_louver",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "af_win_louver",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "m078_awning_canvas_shade_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "af_win_casement",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "m078_prop_acacia_planter_1x2",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "gl_door_apt_1x1",
+          "x": 9,
+          "y": 6
+        }
+      ],
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_bush_airstrip_terminal.png"
+    },
+    {
+      "id": "m078_spa_sunset_resort",
+      "packId": "m078_af_safari_lodges",
+      "packCode": "m078",
+      "region": "af",
+      "nameKo": "스파·선셋 테라스 에코 리조트",
+      "nameEn": "Spa & Sunset Terrace Eco-Resort",
+      "category": "commercial",
+      "style": "af-spa-resort",
+      "interior": "hotel",
+      "width": 10,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m078_af_safari_lodges",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "spa",
+        "wellness",
+        "sunset",
+        "terrace",
+        "eco",
+        "resort",
+        "스파",
+        "선셋테라스",
+        "에코리조트"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "h": 3,
+          "nw": "af_deck_white_nw",
+          "n": "af_deck_white_n",
+          "ne": "af_deck_white_ne",
+          "w_edge": "af_deck_white_w",
+          "e_edge": "af_deck_white_e",
+          "sw": "af_deck_white_sw",
+          "s": "af_deck_white_s",
+          "se": "af_deck_white_se",
+          "center": [
+            "af_deck_white_cA",
+            "af_deck_white_cB"
+          ]
+        },
+        {
+          "part": "m078_prop_canvas_tent_2x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "af_prop_dome_2x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "m078_prop_canvas_tent_2x1",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "af_wall_white_gf_l",
+          "mids": [
+            "af_wall_white_gf_m"
+          ],
+          "right": "af_wall_white_gf_r"
+        },
+        {
+          "part": "m078_balc_safari_deck_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m078_balc_safari_deck_2x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m078_awning_canvas_shade_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "m078_prop_acacia_planter_1x2",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "af_door_glass_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "m078_prop_acacia_planter_1x2",
+          "x": 9,
+          "y": 5
+        }
+      ],
+      "dualCells": 28,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_spa_sunset_resort.png"
+    },
+    {
+      "id": "m078_botanical_acacia_greenhouse",
+      "packId": "m078_af_safari_lodges",
+      "packCode": "m078",
+      "region": "af",
+      "nameKo": "아카시아 식물 온실 로지",
+      "nameEn": "Botanical Acacia Greenhouse Lodge",
+      "category": "civic",
+      "style": "af-botanical-glass",
+      "interior": "shop",
+      "width": 9,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "pack:m078_af_safari_lodges",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "botanical",
+        "greenhouse",
+        "acacia",
+        "garden",
+        "conservatory",
+        "식물원",
+        "온실",
+        "아카시아"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "gl_roof_teal_ridge_l",
+          "mids": [
+            "gl_roof_teal_ridge_m"
+          ],
+          "right": "gl_roof_teal_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "gl_roof_teal_eave_l",
+          "mids": [
+            "gl_roof_teal_eave_m"
+          ],
+          "right": "gl_roof_teal_eave_r"
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "af_wall_glass_l",
+          "mids": [
+            "af_wall_glass_mA",
+            "af_wall_glass_mB"
+          ],
+          "right": "af_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "af_wall_glass_l",
+          "mids": [
+            "af_wall_glass_mA",
+            "af_wall_glass_mB"
+          ],
+          "right": "af_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "af_wall_glass_l",
+          "mids": [
+            "af_wall_glass_mA",
+            "af_wall_glass_mB"
+          ],
+          "right": "af_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 1,
+          "w": 3,
+          "left": "af_roof_thatch_ridge_l",
+          "mids": [
+            "af_roof_thatch_ridge_m"
+          ],
+          "right": "af_roof_thatch_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 2,
+          "w": 3,
+          "left": "af_roof_thatch_eave_l",
+          "mids": [
+            "af_roof_thatch_eave_m"
+          ],
+          "right": "af_roof_thatch_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 3,
+          "w": 3,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 3,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 3,
+          "left": "af_wall_adobe_gf_l",
+          "mids": [
+            "af_wall_adobe_gf_m"
+          ],
+          "right": "af_wall_adobe_gf_r"
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "af_win_louver",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "m078_awning_canvas_shade_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "m078_prop_acacia_planter_1x2",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "af_door_glass_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m078_prop_acacia_planter_1x2",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m078_prop_acacia_planter_1x2",
+          "x": 8,
+          "y": 4
+        }
+      ],
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_botanical_acacia_greenhouse.png"
+    },
+    {
+      "id": "m078_twin_thatch_family_suite",
+      "packId": "m078_af_safari_lodges",
+      "packCode": "m078",
+      "region": "af",
+      "nameKo": "패밀리 쌍둥이 초가 사파리 스위트",
+      "nameEn": "Family Twin-Thatch Safari Suite",
+      "category": "residential",
+      "style": "af-twin-banda",
+      "interior": "hotel",
+      "width": 10,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m078_af_safari_lodges",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "family",
+        "suite",
+        "twin",
+        "thatch",
+        "safari",
+        "resort",
+        "패밀리스위트",
+        "쌍둥이초가",
+        "사파리"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "left": "af_roof_thatch_ridge_l",
+          "mids": [
+            "af_roof_thatch_ridge_m"
+          ],
+          "right": "af_roof_thatch_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "left": "af_roof_thatch_slope_l",
+          "mids": [
+            "af_roof_thatch_slope_mA",
+            "af_roof_thatch_slope_mB"
+          ],
+          "right": "af_roof_thatch_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "af_roof_thatch_eave_l",
+          "mids": [
+            "af_roof_thatch_eave_m"
+          ],
+          "right": "af_roof_thatch_eave_r"
+        },
+        {
+          "part": "m078_crown_makuti_cupola_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "af_wall_adobe_gf_l",
+          "mids": [
+            "af_wall_adobe_gf_m"
+          ],
+          "right": "af_wall_adobe_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 0,
+          "w": 4,
+          "left": "af_roof_thatch_ridge_l",
+          "mids": [
+            "af_roof_thatch_ridge_m"
+          ],
+          "right": "af_roof_thatch_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 1,
+          "w": 4,
+          "left": "af_roof_thatch_slope_l",
+          "mids": [
+            "af_roof_thatch_slope_mA",
+            "af_roof_thatch_slope_mB"
+          ],
+          "right": "af_roof_thatch_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 2,
+          "w": 4,
+          "left": "af_roof_thatch_eave_l",
+          "mids": [
+            "af_roof_thatch_eave_m"
+          ],
+          "right": "af_roof_thatch_eave_r"
+        },
+        {
+          "part": "m078_crown_makuti_cupola_2x2",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 3,
+          "w": 4,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 4,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 4,
+          "left": "af_wall_adobe_gf_l",
+          "mids": [
+            "af_wall_adobe_gf_m"
+          ],
+          "right": "af_wall_adobe_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 2,
+          "w": 2,
+          "h": 2,
+          "nw": "af_deck_ochre_nw",
+          "n": "af_deck_ochre_n",
+          "ne": "af_deck_ochre_ne",
+          "w_edge": "af_deck_ochre_w",
+          "e_edge": "af_deck_ochre_e",
+          "sw": "af_deck_ochre_sw",
+          "s": "af_deck_ochre_s",
+          "se": "af_deck_ochre_se",
+          "center": [
+            "af_deck_ochre_cA",
+            "af_deck_ochre_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 2,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 2,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "m078_awning_canvas_shade_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m078_awning_canvas_shade_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m078_awning_canvas_shade_2x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "m078_prop_acacia_planter_1x2",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "af_door_carved_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "af_door_carved_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "m078_prop_acacia_planter_1x2",
+          "x": 9,
+          "y": 4
+        }
+      ],
+      "dualCells": 24,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_twin_thatch_family_suite.png"
+    },
+    {
+      "id": "m078_ecovillage_coop_clinic",
+      "packId": "m078_af_safari_lodges",
+      "packCode": "m078",
+      "region": "af",
+      "nameKo": "에코빌리지 협동조합 클리닉",
+      "nameEn": "Eco-Village Cooperative Clinic",
+      "category": "civic",
+      "style": "af-rural-clinic",
+      "interior": "hospital",
+      "width": 8,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "pack:m078_af_safari_lodges",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "clinic",
+        "medical",
+        "ecovillage",
+        "cooperative",
+        "solar",
+        "클리닉",
+        "보건소",
+        "협동조합"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "af_roof_terra_ridge_l",
+          "mids": [
+            "af_roof_terra_ridge_m"
+          ],
+          "right": "af_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "af_roof_terra_eave_l",
+          "mids": [
+            "af_roof_terra_eave_m"
+          ],
+          "right": "af_roof_terra_eave_r"
+        },
+        {
+          "part": "af_prop_solar_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "af_prop_water_tank",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "af_wall_white_gf_l",
+          "mids": [
+            "af_wall_white_gf_m"
+          ],
+          "right": "af_wall_white_gf_r"
+        },
+        {
+          "part": "gl_sign_hospital_1x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "af_win_casement",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "af_awning_red_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "m078_prop_acacia_planter_1x2",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "af_door_glass_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "m078_prop_acacia_planter_1x2",
+          "x": 7,
+          "y": 4
+        }
+      ],
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_ecovillage_coop_clinic.png"
+    },
+    {
+      "id": "m078_coffee_estate_guesthouse",
+      "packId": "m078_af_safari_lodges",
+      "packCode": "m078",
+      "region": "af",
+      "nameKo": "고원 커피 농장 게스트하우스",
+      "nameEn": "Rural Coffee-Estate Guesthouse",
+      "category": "residential",
+      "style": "af-highland-estate",
+      "interior": "hotel",
+      "width": 8,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m078_af_safari_lodges",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "coffee",
+        "estate",
+        "guesthouse",
+        "kilimanjaro",
+        "arusha",
+        "kenya",
+        "커피농장",
+        "게스트하우스",
+        "고원"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "af_roof_terra_ridge_l",
+          "mids": [
+            "af_roof_terra_ridge_m"
+          ],
+          "right": "af_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "af_roof_terra_slope_l",
+          "mids": [
+            "af_roof_terra_slope_mA",
+            "af_roof_terra_slope_mB"
+          ],
+          "right": "af_roof_terra_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "af_roof_terra_eave_l",
+          "mids": [
+            "af_roof_terra_eave_m"
+          ],
+          "right": "af_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "m078_balc_safari_deck_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m078_balc_safari_deck_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m078_awning_canvas_shade_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "af_awning_yellow_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m078_awning_canvas_shade_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m078_prop_acacia_planter_1x2",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "af_door_carved_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "m078_prop_acacia_planter_1x2",
+          "x": 7,
+          "y": 5
+        }
+      ],
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_coffee_estate_guesthouse.png"
+    },
+    {
+      "id": "m078_highland_timber_lodge",
+      "packId": "m078_af_safari_lodges",
+      "packCode": "m078",
+      "region": "af",
+      "nameKo": "고산 하이랜드 목조 로지",
+      "nameEn": "Mountain Highland Timber Lodge",
+      "category": "residential",
+      "style": "af-mountain-lodge",
+      "interior": "hotel",
+      "width": 6,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m078_af_safari_lodges",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "mountain",
+        "highland",
+        "timber",
+        "kilimanjaro",
+        "mtkenya",
+        "lodge",
+        "고산로지",
+        "하이랜드",
+        "목조로지"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "af_roof_tin_rust_ridge_l",
+          "mids": [
+            "af_roof_tin_rust_ridge_m"
+          ],
+          "right": "af_roof_tin_rust_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "af_roof_tin_rust_slope_l",
+          "mids": [
+            "af_roof_tin_rust_slope_mA",
+            "af_roof_tin_rust_slope_mB"
+          ],
+          "right": "af_roof_tin_rust_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "af_roof_tin_rust_eave_l",
+          "mids": [
+            "af_roof_tin_rust_eave_m"
+          ],
+          "right": "af_roof_tin_rust_eave_r"
+        },
+        {
+          "part": "af_prop_solar_2x1",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m078_balc_safari_deck_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "af_win_louver",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m078_sign_safari_lodge_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "af_win_louver",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m078_awning_canvas_shade_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "m078_prop_acacia_planter_1x2",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "af_door_carved_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "m078_prop_acacia_planter_1x2",
+          "x": 5,
+          "y": 6
+        }
+      ],
+      "dualCells": 18,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_highland_timber_lodge.png"
+    },
+    {
+      "id": "m078_stargazing_adobe_lodge",
+      "packId": "m078_af_safari_lodges",
+      "packCode": "m078",
+      "region": "af",
+      "nameKo": "별빛 관측 루프탑 어도비 로지",
+      "nameEn": "Star-Gazing Rooftop Adobe Lodge",
+      "category": "residential",
+      "style": "af-stargazing-adobe",
+      "interior": "hotel",
+      "width": 8,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m078_af_safari_lodges",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "stargazing",
+        "observatory",
+        "rooftop",
+        "adobe",
+        "kalahari",
+        "botswana",
+        "별빛관측",
+        "루프탑로지",
+        "천문대"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 3,
+          "nw": "af_deck_ochre_nw",
+          "n": "af_deck_ochre_n",
+          "ne": "af_deck_ochre_ne",
+          "w_edge": "af_deck_ochre_w",
+          "e_edge": "af_deck_ochre_e",
+          "sw": "af_deck_ochre_sw",
+          "s": "af_deck_ochre_s",
+          "se": "af_deck_ochre_se",
+          "center": [
+            "af_deck_ochre_cA",
+            "af_deck_ochre_cB"
+          ]
+        },
+        {
+          "part": "m078_prop_canvas_tent_2x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "af_prop_dome_2x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "af_prop_crenel_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "af_prop_crenel_2x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "af_prop_crenel_2x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "af_wall_adobe_gf_l",
+          "mids": [
+            "af_wall_adobe_gf_m"
+          ],
+          "right": "af_wall_adobe_gf_r"
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m078_balc_safari_deck_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m078_awning_canvas_shade_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m078_prop_acacia_planter_1x2",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "af_door_carved_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "m078_prop_acacia_planter_1x2",
+          "x": 7,
+          "y": 5
+        }
+      ],
+      "dualCells": 26,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_stargazing_adobe_lodge.png"
+    },
+    {
+      "id": "m078_grand_okavango_flagship_lodge",
+      "packId": "m078_af_safari_lodges",
+      "packCode": "m078",
+      "region": "af",
+      "nameKo": "그랜드 오카방고·세렝게티 플래그십 사파리 로지",
+      "nameEn": "Grand Okavango / Serengeti Flagship Safari Lodge",
+      "category": "commercial",
+      "style": "af-grand-safari-flagship",
+      "interior": "hotel",
+      "width": 14,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m078_af_safari_lodges",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "grand",
+        "flagship",
+        "okavango",
+        "serengeti",
+        "botswana",
+        "tanzania",
+        "safari",
+        "lodge",
+        "resort",
+        "landmark",
+        "오카방고",
+        "세렝게티",
+        "플래그십로지"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 0,
+          "w": 8,
+          "left": "af_roof_thatch_ridge_l",
+          "mids": [
+            "af_roof_thatch_ridge_m"
+          ],
+          "right": "af_roof_thatch_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 1,
+          "w": 8,
+          "left": "af_roof_thatch_slope_l",
+          "mids": [
+            "af_roof_thatch_slope_mA",
+            "af_roof_thatch_slope_mB"
+          ],
+          "right": "af_roof_thatch_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 8,
+          "left": "af_roof_thatch_eave_l",
+          "mids": [
+            "af_roof_thatch_eave_m"
+          ],
+          "right": "af_roof_thatch_eave_r"
+        },
+        {
+          "part": "m078_crown_makuti_cupola_2x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "m078_crown_makuti_cupola_2x2",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 8,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 8,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 8,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 8,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "nw": "af_deck_ochre_nw",
+          "n": "af_deck_ochre_n",
+          "ne": "af_deck_ochre_ne",
+          "w_edge": "af_deck_ochre_w",
+          "e_edge": "af_deck_ochre_e",
+          "sw": "af_deck_ochre_sw",
+          "s": "af_deck_ochre_s",
+          "se": "af_deck_ochre_se",
+          "center": [
+            "af_deck_ochre_cA",
+            "af_deck_ochre_cB"
+          ]
+        },
+        {
+          "part": "m078_prop_canvas_tent_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 11,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "nw": "af_deck_ochre_nw",
+          "n": "af_deck_ochre_n",
+          "ne": "af_deck_ochre_ne",
+          "w_edge": "af_deck_ochre_w",
+          "e_edge": "af_deck_ochre_e",
+          "sw": "af_deck_ochre_sw",
+          "s": "af_deck_ochre_s",
+          "se": "af_deck_ochre_se",
+          "center": [
+            "af_deck_ochre_cA",
+            "af_deck_ochre_cB"
+          ]
+        },
+        {
+          "part": "m078_prop_canvas_tent_2x1",
+          "x": 11,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 4,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 5,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 6,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 14,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 14,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 14,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "m078_balc_safari_deck_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "m078_balc_safari_deck_2x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 12,
+          "y": 4
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m078_sign_safari_lodge_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "af_win_louver",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "af_win_louver",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m078_sign_safari_lodge_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "m078_sign_safari_lodge_2x1",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 12,
+          "y": 7
+        },
+        {
+          "part": "m078_awning_canvas_shade_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "m078_awning_canvas_shade_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "m078_awning_canvas_shade_2x1",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "m078_awning_canvas_shade_2x1",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "m078_prop_acacia_planter_1x2",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "af_door_carved_2x1",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "af_door_carved_2x1",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 11,
+          "y": 9
+        },
+        {
+          "part": "m078_prop_acacia_planter_1x2",
+          "x": 13,
+          "y": 8
+        }
+      ],
+      "dualCells": 48,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m078_af_safari_lodges/assembled/m078_grand_okavango_flagship_lodge.png"
+    }
+  ]
+}

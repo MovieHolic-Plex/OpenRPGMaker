@@ -150,7 +150,7 @@ describe("집 벌 — 게임마다 다른 집 그림 가족", () => {
     // 집 자리·통행을 견줄 판은 같은 게임(같은 열쇠)의 벌 없는 마을이다. 열쇠 없는 판과는 견주지 않는다 —
     // 열쇠가 있으면 그 게임의 마을 종류(editor/tools/beodeulVillageKinds.ts)가 일터 건물과 장면 터를 먼저 잡아 집 자리가 다르고,
     // 그 게임의 새 종류 기물이 놓여(editor/tools/beodeulObjectSets.ts) 막힌 칸과 그 뒤 나무 자리도 다르다.
-    const sameGame = village({}, KEY);
+    const sameGame = withoutHouseSet(() => village({ houses: set }, KEY));
     expect(setCellsOnMap(plain.project, plain.map)).toBe(0);
     expect((plain.project.tilesets[TS]!.tileGrafts ?? []).some((graft) => graft.sourceChipset === table.texture)).toBe(false);
     expect(setCellsOnMap(looked.project, looked.map)).toBeGreaterThan(100);
@@ -211,7 +211,7 @@ describe("집 벌 — 게임마다 다른 집 그림 가족", () => {
   }, 480_000);
 
   it("입구·건물 찾기: 벌 마을의 집 문·건물 칸·놓인 집이 같은 게임의 벌 없는 마을과 같다(v2 가 문을 잇고 잠그는 자리)", () => {
-    const same = village({}, KEY), looked = village({ houses: SETS[3]! }, KEY);
+    const same = withoutHouseSet(() => village({ houses: SETS[3]! }, KEY)), looked = village({ houses: SETS[3]! }, KEY);
     expect(setCellsOnMap(looked.project, looked.map)).toBeGreaterThan(100);
     const doors = (v: { project: Project; map: GameMap }) => buildingEntrances(v.project, v.map).map((e) => `${e.x},${e.y},${e.kit}`);
     expect(doors(looked)).toEqual(doors(same));

@@ -1,0 +1,6916 @@
+{
+  "packId": "m066_kp_stations_transit",
+  "packCode": "m066",
+  "region": "kp",
+  "title": "북한 기차역·지하철·우체국·교통 20종",
+  "count": 20,
+  "uniqueTilesInPack": 193,
+  "buildings": [
+    {
+      "id": "m066_kp_pyongyang_station",
+      "packId": "m066_kp_stations_transit",
+      "packCode": "m066",
+      "region": "kp",
+      "nameKo": "평양역풍 신고전 시계탑 철도역",
+      "nameEn": "Pyongyang-Style Neoclassical Clock-Tower Rail Terminal",
+      "category": "transit",
+      "style": "kp_neoclassical_station",
+      "interior": "station",
+      "width": 14,
+      "height": 11,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 11,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:transit",
+        "pack:m066_kp_stations_transit",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "평양역",
+        "중앙역",
+        "기차역",
+        "시계탑",
+        "신고전주의",
+        "철도터미널",
+        "pyongyang-station",
+        "rail-terminal",
+        "clock-tower"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 4,
+          "w": 14,
+          "h": 2,
+          "nw": "kp_deck_cream_nw",
+          "n": "kp_deck_cream_n",
+          "ne": "kp_deck_cream_ne",
+          "w_edge": "kp_deck_cream_w",
+          "center": [
+            "kp_deck_cream_cA",
+            "kp_deck_cream_cB"
+          ],
+          "e_edge": "kp_deck_cream_e",
+          "sw": "kp_deck_cream_sw",
+          "s": "kp_deck_cream_s",
+          "se": "kp_deck_cream_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 14,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 14,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 14,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 14,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 14,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 0,
+          "w": 6,
+          "h": 3,
+          "nw": "kp_deck_cream_nw",
+          "n": "kp_deck_cream_n",
+          "ne": "kp_deck_cream_ne",
+          "w_edge": "kp_deck_cream_w",
+          "center": [
+            "kp_deck_cream_cA",
+            "kp_deck_cream_cB"
+          ],
+          "e_edge": "kp_deck_cream_e",
+          "sw": "kp_deck_cream_sw",
+          "s": "kp_deck_cream_s",
+          "se": "kp_deck_cream_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
+          "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 10,
+          "w": 6,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "part": "m066_prop_clock_tower_2x2",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_hvac",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kp_prop_antenna",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "kp_prop_antenna",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "kp_prop_hvac",
+          "x": 12,
+          "y": 4
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m066_sign_station_arch_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "kp_prop_mosaic_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 12,
+          "y": 7
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "part": "kp_sign_civic_red_2x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "kp_awning_teal_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "kp_prop_mosaic_2x1",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "kp_awning_teal_2x1",
+          "x": 11,
+          "y": 9
+        },
+        {
+          "part": "kp_door_colonnade_2x1",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 3,
+          "y": 10
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "part": "kp_door_colonnade_2x1",
+          "x": 6,
+          "y": 10
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 8,
+          "y": 10
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 10,
+          "y": 10
+        },
+        {
+          "part": "kp_door_colonnade_2x1",
+          "x": 11,
+          "y": 10
+        }
+      ],
+      "dualCells": 66,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_pyongyang_station.png"
+    },
+    {
+      "id": "m066_kp_provincial_station",
+      "packId": "m066_kp_stations_transit",
+      "packCode": "m066",
+      "region": "kp",
+      "nameKo": "지방 벽돌·회벽 기차역",
+      "nameEn": "Provincial Brick-and-Plaster Train Station",
+      "category": "transit",
+      "style": "kp_provincial_station",
+      "interior": "station",
+      "width": 10,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:transit",
+        "pack:m066_kp_stations_transit",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "지방역",
+        "간이역",
+        "기차역",
+        "기와지붕",
+        "회벽",
+        "철도",
+        "provincial-station",
+        "train-station",
+        "railway"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 10,
+          "left": "kp_roof_giwa_ridge_l",
+          "mids": [
+            "kp_roof_giwa_ridge_m"
+          ],
+          "right": "kp_roof_giwa_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "kp_roof_giwa_eave_l",
+          "mids": [
+            "kp_roof_giwa_eave_m"
+          ],
+          "right": "kp_roof_giwa_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA",
+            "kp_wall_rural_mB"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "kp_wall_rural_gf_l",
+          "mids": [
+            "kp_wall_rural_gf_m"
+          ],
+          "right": "kp_wall_rural_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 0,
+          "w": 4,
+          "left": "kp_roof_giwa_ridge_l",
+          "mids": [
+            "kp_roof_giwa_ridge_m"
+          ],
+          "right": "kp_roof_giwa_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 1,
+          "w": 4,
+          "left": "kp_roof_giwa_eave_l",
+          "mids": [
+            "kp_roof_giwa_eave_m"
+          ],
+          "right": "kp_roof_giwa_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 4,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 4,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 4,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 4,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 4,
+          "left": "kp_wall_coral_gf_l",
+          "mids": [
+            "kp_wall_coral_gf_m"
+          ],
+          "right": "kp_wall_coral_gf_r"
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "m066_sign_station_arch_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "kp_awning_red_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "kp_door_rural_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "kp_door_colonnade_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "kp_door_rural_1x1",
+          "x": 8,
+          "y": 6
+        }
+      ],
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_provincial_station.png"
+    },
+    {
+      "id": "m066_kp_deep_metro_marble",
+      "packId": "m066_kp_stations_transit",
+      "packCode": "m066",
+      "region": "kp",
+      "nameKo": "심층 지하철 대리석 고전 출입구",
+      "nameEn": "Deep-Metro Classical Marble Entrance Pavilion",
+      "category": "transit",
+      "style": "kp_classical_metro",
+      "interior": "station",
+      "width": 8,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:transit",
+        "pack:m066_kp_stations_transit",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "평양지하철",
+        "지하철역",
+        "대리석",
+        "고전누각",
+        "출입구",
+        "metro",
+        "subway-pavilion",
+        "marble"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 3,
+          "nw": "kp_deck_cream_nw",
+          "n": "kp_deck_cream_n",
+          "ne": "kp_deck_cream_ne",
+          "w_edge": "kp_deck_cream_w",
+          "center": [
+            "kp_deck_cream_cA",
+            "kp_deck_cream_cB"
+          ],
+          "e_edge": "kp_deck_cream_e",
+          "sw": "kp_deck_cream_sw",
+          "s": "kp_deck_cream_s",
+          "se": "kp_deck_cream_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "part": "gl_prop_dome_2x2",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_hvac",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "kp_prop_hvac",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m066_sign_metro_m_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "kp_prop_mosaic_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "kp_awning_teal_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "kp_door_colonnade_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 6,
+          "y": 6
+        }
+      ],
+      "dualCells": 26,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_deep_metro_marble.png"
+    },
+    {
+      "id": "m066_kp_modern_metro_glass",
+      "packId": "m066_kp_stations_transit",
+      "packCode": "m066",
+      "region": "kp",
+      "nameKo": "현대식 유리 지하철 출입구",
+      "nameEn": "Modern Glass Metro Headhouse",
+      "category": "transit",
+      "style": "kp_modern_metro",
+      "interior": "station",
+      "width": 8,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:transit",
+        "pack:m066_kp_stations_transit",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "지하철",
+        "유리출입구",
+        "현대역사",
+        "전철",
+        "metro-headhouse",
+        "glass-pavilion",
+        "subway"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ],
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_gf_l",
+          "mids": [
+            "gl_wall_glass_dubai_gf_m"
+          ],
+          "right": "gl_wall_glass_dubai_gf_r"
+        },
+        {
+          "part": "kp_prop_hvac",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_antenna",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m066_sign_metro_m_2x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kp_awning_teal_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "kp_win_shop_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "kp_win_shop_2x1",
+          "x": 5,
+          "y": 5
+        }
+      ],
+      "dualCells": 26,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_modern_metro_glass.png"
+    },
+    {
+      "id": "m066_kp_trolleybus_depot",
+      "packId": "m066_kp_stations_transit",
+      "packCode": "m066",
+      "region": "kp",
+      "nameKo": "무궤도전차 차고·정비고",
+      "nameEn": "Trolleybus Depot & Maintenance Barn",
+      "category": "transit",
+      "style": "kp_industrial_depot",
+      "interior": "garage",
+      "width": 12,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:transit",
+        "pack:m066_kp_stations_transit",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "무궤도전차",
+        "트롤리버스",
+        "차고지",
+        "정비고",
+        "버스기지",
+        "trolleybus",
+        "depot",
+        "maintenance-barn"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 12,
+          "left": "kp_roof_slate_ridge_l",
+          "mids": [
+            "kp_roof_slate_ridge_m"
+          ],
+          "right": "kp_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "left": "kp_roof_slate_eave_l",
+          "mids": [
+            "kp_roof_slate_eave_m"
+          ],
+          "right": "kp_roof_slate_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "kp_wall_panel_gf_l",
+          "mids": [
+            "kp_wall_panel_gf_m"
+          ],
+          "right": "kp_wall_panel_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ],
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_industrial_gf_l",
+          "mids": [
+            "gl_wall_industrial_gf_m"
+          ],
+          "right": "gl_wall_industrial_gf_r"
+        },
+        {
+          "part": "kp_prop_hvac",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_antenna",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "kp_sign_civic_red_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "m066_door_depot_bay_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "m066_door_depot_bay_2x1",
+          "x": 9,
+          "y": 6
+        }
+      ],
+      "dualCells": 24,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_trolleybus_depot.png"
+    },
+    {
+      "id": "m066_kp_tramway_dispatch",
+      "packId": "m066_kp_stations_transit",
+      "packCode": "m066",
+      "region": "kp",
+      "nameKo": "노면전차 배차·관제역",
+      "nameEn": "Tramway Dispatch Station",
+      "category": "transit",
+      "style": "kp_pastel_transit",
+      "interior": "station",
+      "width": 9,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:transit",
+        "pack:m066_kp_stations_transit",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "노면전차",
+        "궤도전차",
+        "배차장",
+        "관제역",
+        "전차기지",
+        "tramway",
+        "dispatch",
+        "transit"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "h": 2,
+          "nw": "kp_deck_teal_nw",
+          "n": "kp_deck_teal_n",
+          "ne": "kp_deck_teal_ne",
+          "w_edge": "kp_deck_teal_w",
+          "center": [
+            "kp_deck_teal_cA",
+            "kp_deck_teal_cB"
+          ],
+          "e_edge": "kp_deck_teal_e",
+          "sw": "kp_deck_teal_sw",
+          "s": "kp_deck_teal_s",
+          "se": "kp_deck_teal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "kp_wall_mint_gf_l",
+          "mids": [
+            "kp_wall_mint_gf_m"
+          ],
+          "right": "kp_wall_mint_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "kp_deck_conc_nw",
+          "n": "kp_deck_conc_n",
+          "ne": "kp_deck_conc_ne",
+          "w_edge": "kp_deck_conc_w",
+          "center": [
+            "kp_deck_conc_cA",
+            "kp_deck_conc_cB"
+          ],
+          "e_edge": "kp_deck_conc_e",
+          "sw": "kp_deck_conc_sw",
+          "s": "kp_deck_conc_s",
+          "se": "kp_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 2,
+          "w": 4,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 4,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 4,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 4,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 4,
+          "left": "kp_wall_panel_gf_l",
+          "mids": [
+            "kp_wall_panel_gf_m"
+          ],
+          "right": "kp_wall_panel_gf_r"
+        },
+        {
+          "part": "kp_prop_antenna",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_hvac",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_solar_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "m066_sign_station_arch_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "kp_awning_teal_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "m066_door_depot_bay_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "kp_door_apt_2x1",
+          "x": 6,
+          "y": 6
+        }
+      ],
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_tramway_dispatch.png"
+    },
+    {
+      "id": "m066_kp_intercity_bus_terminal",
+      "packId": "m066_kp_stations_transit",
+      "packCode": "m066",
+      "region": "kp",
+      "nameKo": "시외버스 종합터미널",
+      "nameEn": "Intercity Bus Terminal Hall",
+      "category": "transit",
+      "style": "kp_modern_terminal",
+      "interior": "station",
+      "width": 12,
+      "height": 8,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:transit",
+        "pack:m066_kp_stations_transit",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "시외버스",
+        "버스터미널",
+        "여객터미널",
+        "대합실",
+        "bus-terminal",
+        "intercity",
+        "transit-hall"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 12,
+          "h": 2,
+          "nw": "kp_deck_teal_nw",
+          "n": "kp_deck_teal_n",
+          "ne": "kp_deck_teal_ne",
+          "w_edge": "kp_deck_teal_w",
+          "center": [
+            "kp_deck_teal_cA",
+            "kp_deck_teal_cB"
+          ],
+          "e_edge": "kp_deck_teal_e",
+          "sw": "kp_deck_teal_sw",
+          "s": "kp_deck_teal_s",
+          "se": "kp_deck_teal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "left": "kp_wall_mint_gf_l",
+          "mids": [
+            "kp_wall_mint_gf_m"
+          ],
+          "right": "kp_wall_mint_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "kp_deck_cream_nw",
+          "n": "kp_deck_cream_n",
+          "ne": "kp_deck_cream_ne",
+          "w_edge": "kp_deck_cream_w",
+          "center": [
+            "kp_deck_cream_cA",
+            "kp_deck_cream_cB"
+          ],
+          "e_edge": "kp_deck_cream_e",
+          "sw": "kp_deck_cream_sw",
+          "s": "kp_deck_cream_s",
+          "se": "kp_deck_cream_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 6,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_hvac",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "kp_prop_solar_2x1",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "m066_sign_station_arch_2x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "kp_prop_mosaic_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "kp_win_shop_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "kp_win_shop_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "kp_awning_teal_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "kp_awning_red_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "kp_awning_teal_2x1",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "kp_door_colonnade_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 9,
+          "y": 7
+        }
+      ],
+      "dualCells": 41,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_intercity_bus_terminal.png"
+    },
+    {
+      "id": "m066_kp_central_post_telegraph",
+      "packId": "m066_kp_stations_transit",
+      "packCode": "m066",
+      "region": "kp",
+      "nameKo": "중앙 우편·전신 석조건물",
+      "nameEn": "Central Post & Telegraph Stone Building",
+      "category": "civic",
+      "style": "kp_neoclassical_civic",
+      "interior": "office",
+      "width": 12,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "pack:m066_kp_stations_transit",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "중앙우체국",
+        "전신국",
+        "체신부",
+        "석조건물",
+        "우편국",
+        "post-office",
+        "telegraph",
+        "civic-stone"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "h": 2,
+          "nw": "kp_deck_cream_nw",
+          "n": "kp_deck_cream_n",
+          "ne": "kp_deck_cream_ne",
+          "w_edge": "kp_deck_cream_w",
+          "center": [
+            "kp_deck_cream_cA",
+            "kp_deck_cream_cB"
+          ],
+          "e_edge": "kp_deck_cream_e",
+          "sw": "kp_deck_cream_sw",
+          "s": "kp_deck_cream_s",
+          "se": "kp_deck_cream_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 12,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 12,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 6,
+          "h": 3,
+          "nw": "kp_deck_teal_nw",
+          "n": "kp_deck_teal_n",
+          "ne": "kp_deck_teal_ne",
+          "w_edge": "kp_deck_teal_w",
+          "center": [
+            "kp_deck_teal_cA",
+            "kp_deck_teal_cB"
+          ],
+          "e_edge": "kp_deck_teal_e",
+          "sw": "kp_deck_teal_sw",
+          "s": "kp_deck_teal_s",
+          "se": "kp_deck_teal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 9,
+          "w": 6,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "gl_prop_dome_2x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_antenna",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_sat_dish",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "kp_prop_hvac",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kp_prop_hvac",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m066_prop_post_crest_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "kp_prop_mosaic_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "kp_awning_teal_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "kp_sign_civic_red_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "kp_awning_teal_2x1",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "kp_door_shop_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "kp_door_colonnade_2x1",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "kp_door_shop_2x1",
+          "x": 9,
+          "y": 9
+        }
+      ],
+      "dualCells": 54,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_central_post_telegraph.png"
+    },
+    {
+      "id": "m066_kp_neighborhood_post",
+      "packId": "m066_kp_stations_transit",
+      "packCode": "m066",
+      "region": "kp",
+      "nameKo": "동네 우체국",
+      "nameEn": "Neighborhood Post Office",
+      "category": "civic",
+      "style": "kp_neighborhood_civic",
+      "interior": "office",
+      "width": 8,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "pack:m066_kp_stations_transit",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "우체국",
+        "동네우체국",
+        "우편분국",
+        "청기와",
+        "post-office",
+        "neighborhood",
+        "postal"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "kp_roof_green_ridge_l",
+          "mids": [
+            "kp_roof_green_ridge_m"
+          ],
+          "right": "kp_roof_green_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "kp_roof_green_eave_l",
+          "mids": [
+            "kp_roof_green_eave_m"
+          ],
+          "right": "kp_roof_green_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "kp_wall_coral_gf_l",
+          "mids": [
+            "kp_wall_coral_gf_m"
+          ],
+          "right": "kp_wall_coral_gf_r"
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m066_prop_post_crest_2x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kp_awning_red_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kp_door_shop_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 6,
+          "y": 5
+        }
+      ],
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_neighborhood_post.png"
+    },
+    {
+      "id": "m066_kp_telecom_radio_tower",
+      "packId": "m066_kp_stations_transit",
+      "packCode": "m066",
+      "region": "kp",
+      "nameKo": "체신·방송 통신탑 청사",
+      "nameEn": "Telecommunications & Radio Tower Building",
+      "category": "civic",
+      "style": "kp_telecom_tower",
+      "interior": "office",
+      "width": 10,
+      "height": 12,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 11,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:civic",
+        "pack:m066_kp_stations_transit",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "통신탑",
+        "방송국",
+        "체신국",
+        "전파탑",
+        "중계국",
+        "telecom",
+        "radio-tower",
+        "broadcast"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "h": 2,
+          "nw": "kp_deck_conc_nw",
+          "n": "kp_deck_conc_n",
+          "ne": "kp_deck_conc_ne",
+          "w_edge": "kp_deck_conc_w",
+          "center": [
+            "kp_deck_conc_cA",
+            "kp_deck_conc_cB"
+          ],
+          "e_edge": "kp_deck_conc_e",
+          "sw": "kp_deck_conc_sw",
+          "s": "kp_deck_conc_s",
+          "se": "kp_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 10,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 10,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 10,
+          "left": "kp_wall_panel_gf_l",
+          "mids": [
+            "kp_wall_panel_gf_m"
+          ],
+          "right": "kp_wall_panel_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 6,
+          "h": 3,
+          "nw": "kp_deck_teal_nw",
+          "n": "kp_deck_teal_n",
+          "ne": "kp_deck_teal_ne",
+          "w_edge": "kp_deck_teal_w",
+          "center": [
+            "kp_deck_teal_cA",
+            "kp_deck_teal_cB"
+          ],
+          "e_edge": "kp_deck_teal_e",
+          "sw": "kp_deck_teal_sw",
+          "s": "kp_deck_teal_s",
+          "se": "kp_deck_teal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 8,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 9,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 10,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 11,
+          "w": 6,
+          "left": "kp_wall_mint_gf_l",
+          "mids": [
+            "kp_wall_mint_gf_m"
+          ],
+          "right": "kp_wall_mint_gf_r"
+        },
+        {
+          "part": "m066_prop_radio_mast_2x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_sat_dish",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "kp_prop_hvac",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "kp_prop_antenna",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kp_prop_antenna",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m066_prop_post_crest_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "kp_prop_mosaic_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "kp_sign_civic_red_2x1",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 8,
+          "y": 10
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "kp_door_apt_2x1",
+          "x": 4,
+          "y": 11
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 8,
+          "y": 11
+        }
+      ],
+      "dualCells": 50,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_telecom_radio_tower.png"
+    },
+    {
+      "id": "m066_kp_railway_freight_customs",
+      "packId": "m066_kp_stations_transit",
+      "packCode": "m066",
+      "region": "kp",
+      "nameKo": "철도 화물·통관 창고",
+      "nameEn": "Railway Freight & Customs Shed",
+      "category": "industrial",
+      "style": "kp_rail_freight",
+      "interior": "warehouse",
+      "width": 12,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "pack:m066_kp_stations_transit",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "화물창고",
+        "철도화물",
+        "통관소",
+        "세관창고",
+        "물류",
+        "freight-shed",
+        "customs",
+        "railway-cargo"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 9,
+          "left": "gl_roof_steel_ridge_l",
+          "mids": [
+            "gl_roof_steel_ridge_m"
+          ],
+          "right": "gl_roof_steel_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "gl_roof_steel_eave_l",
+          "mids": [
+            "gl_roof_steel_eave_m"
+          ],
+          "right": "gl_roof_steel_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "gl_wall_industrial_gf_l",
+          "mids": [
+            "gl_wall_industrial_gf_m"
+          ],
+          "right": "gl_wall_industrial_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 8,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "kp_deck_conc_nw",
+          "n": "kp_deck_conc_n",
+          "ne": "kp_deck_conc_ne",
+          "w_edge": "kp_deck_conc_w",
+          "center": [
+            "kp_deck_conc_cA",
+            "kp_deck_conc_cB"
+          ],
+          "e_edge": "kp_deck_conc_e",
+          "sw": "kp_deck_conc_sw",
+          "s": "kp_deck_conc_s",
+          "se": "kp_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 2,
+          "w": 4,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 3,
+          "w": 4,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 4,
+          "w": 4,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 4,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 4,
+          "left": "kp_wall_panel_gf_l",
+          "mids": [
+            "kp_wall_panel_gf_m"
+          ],
+          "right": "kp_wall_panel_gf_r"
+        },
+        {
+          "part": "kp_prop_tank",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_antenna",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "kp_sign_civic_red_2x1",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "kp_awning_teal_2x1",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m066_door_depot_bay_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "kp_door_apt_2x1",
+          "x": 9,
+          "y": 6
+        }
+      ],
+      "dualCells": 24,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_railway_freight_customs.png"
+    },
+    {
+      "id": "m066_kp_taedong_ferry_terminal",
+      "packId": "m066_kp_stations_transit",
+      "packCode": "m066",
+      "region": "kp",
+      "nameKo": "대동강 유람선·여객선 터미널",
+      "nameEn": "Taedong River Ferry Terminal",
+      "category": "transit",
+      "style": "kp_riverfront_pavilion",
+      "interior": "station",
+      "width": 12,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:transit",
+        "pack:m066_kp_stations_transit",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "대동강",
+        "유람선",
+        "여객선터미널",
+        "선착장",
+        "청기와누각",
+        "ferry-terminal",
+        "river-pier",
+        "taedong"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 12,
+          "h": 2,
+          "nw": "kp_deck_teal_nw",
+          "n": "kp_deck_teal_n",
+          "ne": "kp_deck_teal_ne",
+          "w_edge": "kp_deck_teal_w",
+          "center": [
+            "kp_deck_teal_cA",
+            "kp_deck_teal_cB"
+          ],
+          "e_edge": "kp_deck_teal_e",
+          "sw": "kp_deck_teal_sw",
+          "s": "kp_deck_teal_s",
+          "se": "kp_deck_teal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "left": "kp_wall_mint_gf_l",
+          "mids": [
+            "kp_wall_mint_gf_m"
+          ],
+          "right": "kp_wall_mint_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 0,
+          "w": 8,
+          "left": "kp_roof_green_ridge_l",
+          "mids": [
+            "kp_roof_green_ridge_m"
+          ],
+          "right": "kp_roof_green_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 1,
+          "w": 8,
+          "left": "kp_roof_green_eave_l",
+          "mids": [
+            "kp_roof_green_eave_m"
+          ],
+          "right": "kp_roof_green_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 8,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "kp_prop_hvac",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "kp_prop_antenna",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "kp_prop_solar_2x1",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "m066_sign_station_arch_2x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "kp_win_shop_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "kp_prop_mosaic_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "kp_win_shop_2x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "kp_awning_teal_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "kp_awning_teal_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "kp_win_shop_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 10,
+          "y": 7
+        }
+      ],
+      "dualCells": 42,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_taedong_ferry_terminal.png"
+    },
+    {
+      "id": "m066_kp_coastal_port_station",
+      "packId": "m066_kp_stations_transit",
+      "packCode": "m066",
+      "region": "kp",
+      "nameKo": "연안 항만 여객터미널",
+      "nameEn": "Coastal Port Passenger Station",
+      "category": "transit",
+      "style": "kp_maritime_terminal",
+      "interior": "station",
+      "width": 12,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:transit",
+        "pack:m066_kp_stations_transit",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "항만터미널",
+        "여객선",
+        "부두역사",
+        "연안항",
+        "남포항",
+        "port-station",
+        "ferry",
+        "maritime"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ],
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 6,
+          "h": 3,
+          "nw": "kp_deck_teal_nw",
+          "n": "kp_deck_teal_n",
+          "ne": "kp_deck_teal_ne",
+          "w_edge": "kp_deck_teal_w",
+          "center": [
+            "kp_deck_teal_cA",
+            "kp_deck_teal_cB"
+          ],
+          "e_edge": "kp_deck_teal_e",
+          "sw": "kp_deck_teal_sw",
+          "s": "kp_deck_teal_s",
+          "se": "kp_deck_teal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 6,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 6,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 6,
+          "left": "gl_wall_glass_dubai_gf_l",
+          "mids": [
+            "gl_wall_glass_dubai_gf_m"
+          ],
+          "right": "gl_wall_glass_dubai_gf_r"
+        },
+        {
+          "part": "kp_prop_penthouse_2x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_sat_dish",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "kp_prop_antenna",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "kp_prop_hvac",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kp_prop_tank",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m066_sign_station_arch_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "kp_prop_mosaic_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 9,
+          "y": 7
+        }
+      ],
+      "dualCells": 38,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_coastal_port_station.png"
+    },
+    {
+      "id": "m066_kp_border_rail_station",
+      "packId": "m066_kp_stations_transit",
+      "packCode": "m066",
+      "region": "kp",
+      "nameKo": "국경 도시 철도역·검문청사",
+      "nameEn": "Border-Town Rail Station",
+      "category": "transit",
+      "style": "kp_border_station",
+      "interior": "station",
+      "width": 12,
+      "height": 8,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 10,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:transit",
+        "pack:m066_kp_stations_transit",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "국경역",
+        "신의주역",
+        "세관역",
+        "철도역",
+        "검문청사",
+        "border-station",
+        "rail-customs",
+        "train-station"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 12,
+          "h": 2,
+          "nw": "kp_deck_conc_nw",
+          "n": "kp_deck_conc_n",
+          "ne": "kp_deck_conc_ne",
+          "w_edge": "kp_deck_conc_w",
+          "center": [
+            "kp_deck_conc_cA",
+            "kp_deck_conc_cB"
+          ],
+          "e_edge": "kp_deck_conc_e",
+          "sw": "kp_deck_conc_sw",
+          "s": "kp_deck_conc_s",
+          "se": "kp_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "left": "kp_wall_panel_gf_l",
+          "mids": [
+            "kp_wall_panel_gf_m"
+          ],
+          "right": "kp_wall_panel_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 0,
+          "w": 6,
+          "left": "kp_roof_giwa_ridge_l",
+          "mids": [
+            "kp_roof_giwa_ridge_m"
+          ],
+          "right": "kp_roof_giwa_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 1,
+          "w": 6,
+          "left": "kp_roof_giwa_eave_l",
+          "mids": [
+            "kp_roof_giwa_eave_m"
+          ],
+          "right": "kp_roof_giwa_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 6,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "part": "kp_prop_antenna",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "kp_prop_hvac",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m066_sign_station_arch_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "kp_sign_civic_red_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "kp_awning_red_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "kp_door_rural_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "kp_door_colonnade_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "kp_door_rural_1x1",
+          "x": 10,
+          "y": 7
+        }
+      ],
+      "dualCells": 38,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_border_rail_station.png"
+    },
+    {
+      "id": "m066_kp_aviation_ticket_annex",
+      "packId": "m066_kp_stations_transit",
+      "packCode": "m066",
+      "region": "kp",
+      "nameKo": "항공 매표소·공항 별관",
+      "nameEn": "Aviation Ticket & Airport Annex",
+      "category": "transit",
+      "style": "kp_aviation_modern",
+      "interior": "station",
+      "width": 10,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:transit",
+        "pack:m066_kp_stations_transit",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "공항별관",
+        "항공매표소",
+        "순안공항",
+        "항공청사",
+        "airport-annex",
+        "aviation",
+        "ticket-office"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 10,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ],
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "kp_deck_teal_nw",
+          "n": "kp_deck_teal_n",
+          "ne": "kp_deck_teal_ne",
+          "w_edge": "kp_deck_teal_w",
+          "center": [
+            "kp_deck_teal_cA",
+            "kp_deck_teal_cB"
+          ],
+          "e_edge": "kp_deck_teal_e",
+          "sw": "kp_deck_teal_sw",
+          "s": "kp_deck_teal_s",
+          "se": "kp_deck_teal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 6,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 6,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 6,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 6,
+          "left": "gl_wall_glass_dubai_gf_l",
+          "mids": [
+            "gl_wall_glass_dubai_gf_m"
+          ],
+          "right": "gl_wall_glass_dubai_gf_r"
+        },
+        {
+          "part": "gl_prop_sat_dish",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_antenna",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_hvac",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "kp_prop_hvac",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "m066_prop_post_crest_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "gl_win_shop_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 6,
+          "y": 7
+        }
+      ],
+      "dualCells": 36,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_aviation_ticket_annex.png"
+    },
+    {
+      "id": "m066_kp_transit_control_center",
+      "packId": "m066_kp_stations_transit",
+      "packCode": "m066",
+      "region": "kp",
+      "nameKo": "시 교통관제·지령센터",
+      "nameEn": "Municipal Transit Control Center",
+      "category": "civic",
+      "style": "kp_transit_command",
+      "interior": "office",
+      "width": 10,
+      "height": 10,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:civic",
+        "pack:m066_kp_stations_transit",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "교통관제센터",
+        "지령실",
+        "운행통제",
+        "관제탑",
+        "transit-control",
+        "dispatch-center",
+        "command"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "h": 2,
+          "nw": "kp_deck_conc_nw",
+          "n": "kp_deck_conc_n",
+          "ne": "kp_deck_conc_ne",
+          "w_edge": "kp_deck_conc_w",
+          "center": [
+            "kp_deck_conc_cA",
+            "kp_deck_conc_cB"
+          ],
+          "e_edge": "kp_deck_conc_e",
+          "sw": "kp_deck_conc_sw",
+          "s": "kp_deck_conc_s",
+          "se": "kp_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 10,
+          "left": "kp_wall_panel_gf_l",
+          "mids": [
+            "kp_wall_panel_gf_m"
+          ],
+          "right": "kp_wall_panel_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 6,
+          "h": 3,
+          "nw": "kp_deck_conc_nw",
+          "n": "kp_deck_conc_n",
+          "ne": "kp_deck_conc_ne",
+          "w_edge": "kp_deck_conc_w",
+          "center": [
+            "kp_deck_conc_cA",
+            "kp_deck_conc_cB"
+          ],
+          "e_edge": "kp_deck_conc_e",
+          "sw": "kp_deck_conc_sw",
+          "s": "kp_deck_conc_s",
+          "se": "kp_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 8,
+          "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 9,
+          "w": 6,
+          "left": "kp_wall_mint_gf_l",
+          "mids": [
+            "kp_wall_mint_gf_m"
+          ],
+          "right": "kp_wall_mint_gf_r"
+        },
+        {
+          "part": "m066_prop_radio_mast_2x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_hvac",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_sat_dish",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "kp_prop_hvac",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kp_prop_tank",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m066_sign_metro_m_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "kp_prop_mosaic_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "kp_sign_civic_red_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 8,
+          "y": 9
+        }
+      ],
+      "dualCells": 42,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_transit_control_center.png"
+    },
+    {
+      "id": "m066_kp_locomotive_repair_hall",
+      "packId": "m066_kp_stations_transit",
+      "packCode": "m066",
+      "region": "kp",
+      "nameKo": "기관차 수리창·정비창",
+      "nameEn": "Locomotive Repair Hall",
+      "category": "industrial",
+      "style": "kp_heavy_rail_depot",
+      "interior": "warehouse",
+      "width": 14,
+      "height": 8,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 11,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "pack:m066_kp_stations_transit",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "기관차",
+        "철도정비창",
+        "차량기지",
+        "수리공장",
+        "검수고",
+        "locomotive",
+        "repair-hall",
+        "rail-depot"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 14,
+          "left": "kp_roof_slate_ridge_l",
+          "mids": [
+            "kp_roof_slate_ridge_m"
+          ],
+          "right": "kp_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 14,
+          "left": "kp_roof_slate_slope_l",
+          "mids": [
+            "kp_roof_slate_slope_mA",
+            "kp_roof_slate_slope_mB"
+          ],
+          "right": "kp_roof_slate_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 14,
+          "left": "kp_roof_slate_eave_l",
+          "mids": [
+            "kp_roof_slate_eave_m"
+          ],
+          "right": "kp_roof_slate_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 14,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 14,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 14,
+          "left": "gl_wall_industrial_gf_l",
+          "mids": [
+            "gl_wall_industrial_gf_m"
+          ],
+          "right": "gl_wall_industrial_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ],
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 6,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 6,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 6,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 6,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 6,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA",
+            "kp_wall_panel_mB"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 6,
+          "left": "kp_wall_panel_gf_l",
+          "mids": [
+            "kp_wall_panel_gf_m"
+          ],
+          "right": "kp_wall_panel_gf_r"
+        },
+        {
+          "part": "kp_prop_chimney",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_hvac",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "kp_sign_civic_red_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "part": "m066_sign_station_arch_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "m066_door_depot_bay_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m066_door_depot_bay_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "m066_door_depot_bay_2x1",
+          "x": 11,
+          "y": 7
+        }
+      ],
+      "dualCells": 38,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_locomotive_repair_hall.png"
+    },
+    {
+      "id": "m066_kp_bridgehead_guard_pavilion",
+      "packId": "m066_kp_stations_transit",
+      "packCode": "m066",
+      "region": "kp",
+      "nameKo": "교두보 요금소·초소 누각",
+      "nameEn": "Bridgehead Toll & Guard Pavilion",
+      "category": "transit",
+      "style": "kp_bridge_pavilion",
+      "interior": "office",
+      "width": 6,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:transit",
+        "pack:m066_kp_stations_transit",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "교두보",
+        "요금소",
+        "초소",
+        "대교관리소",
+        "누각",
+        "bridgehead",
+        "toll-pavilion",
+        "checkpoint"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "kp_roof_green_ridge_l",
+          "mids": [
+            "kp_roof_green_ridge_m"
+          ],
+          "right": "kp_roof_green_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "kp_roof_green_eave_l",
+          "mids": [
+            "kp_roof_green_eave_m"
+          ],
+          "right": "kp_roof_green_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "kp_prop_mosaic_2x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kp_sign_civic_red_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "kp_awning_teal_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "kp_door_colonnade_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 4,
+          "y": 5
+        }
+      ],
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_bridgehead_guard_pavilion.png"
+    },
+    {
+      "id": "m066_kp_taxi_motorpool_garage",
+      "packId": "m066_kp_stations_transit",
+      "packCode": "m066",
+      "region": "kp",
+      "nameKo": "택시·차량기지 차고",
+      "nameEn": "Taxi & Motor-Pool Garage",
+      "category": "transit",
+      "style": "kp_motorpool_garage",
+      "interior": "garage",
+      "width": 9,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:transit",
+        "pack:m066_kp_stations_transit",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "택시차고",
+        "차량기지",
+        "운수사업소",
+        "정비소",
+        "taxi-garage",
+        "motor-pool",
+        "depot"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "h": 2,
+          "nw": "kp_deck_conc_nw",
+          "n": "kp_deck_conc_n",
+          "ne": "kp_deck_conc_ne",
+          "w_edge": "kp_deck_conc_w",
+          "center": [
+            "kp_deck_conc_cA",
+            "kp_deck_conc_cB"
+          ],
+          "e_edge": "kp_deck_conc_e",
+          "sw": "kp_deck_conc_sw",
+          "s": "kp_deck_conc_s",
+          "se": "kp_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 9,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA",
+            "kp_wall_coral_mB"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "kp_wall_coral_gf_l",
+          "mids": [
+            "kp_wall_coral_gf_m"
+          ],
+          "right": "kp_wall_coral_gf_r"
+        },
+        {
+          "part": "kp_prop_solar_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_tank",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "kp_prop_hvac",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "kp_sign_shop_blue_2x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "kp_win_ribbon",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "kp_awning_teal_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "kp_win_casement",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "m066_door_depot_bay_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m066_door_depot_bay_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "kp_door_rural_1x1",
+          "x": 7,
+          "y": 5
+        }
+      ],
+      "dualCells": 27,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_taxi_motorpool_garage.png"
+    },
+    {
+      "id": "m066_kp_grand_railway_hq",
+      "packId": "m066_kp_stations_transit",
+      "packCode": "m066",
+      "region": "kp",
+      "nameKo": "철도총국 대형 청사",
+      "nameEn": "Grand Railway Headquarters Hall",
+      "category": "civic",
+      "style": "kp_monumental_landmark",
+      "interior": "office",
+      "width": 15,
+      "height": 12,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 11,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 11,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 11,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 11,
+          "y": 11,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "pack:m066_kp_stations_transit",
+        "country:kp",
+        "region:kp",
+        "북한",
+        "평양",
+        "north-korea",
+        "pyongyang",
+        "철도총국",
+        "철도성",
+        "교통본부",
+        "대형청사",
+        "청기와",
+        "랜드마크",
+        "railway-hq",
+        "grand-hall",
+        "landmark"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 5,
+          "w": 15,
+          "h": 2,
+          "nw": "kp_deck_teal_nw",
+          "n": "kp_deck_teal_n",
+          "ne": "kp_deck_teal_ne",
+          "w_edge": "kp_deck_teal_w",
+          "center": [
+            "kp_deck_teal_cA",
+            "kp_deck_teal_cB"
+          ],
+          "e_edge": "kp_deck_teal_e",
+          "sw": "kp_deck_teal_sw",
+          "s": "kp_deck_teal_s",
+          "se": "kp_deck_teal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 15,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 15,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 15,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 15,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA",
+            "kp_wall_mint_mB"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 15,
+          "left": "kp_wall_mint_gf_l",
+          "mids": [
+            "kp_wall_mint_gf_m"
+          ],
+          "right": "kp_wall_mint_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 1,
+          "y": 2,
+          "w": 4,
+          "h": 3,
+          "nw": "kp_deck_cream_nw",
+          "n": "kp_deck_cream_n",
+          "ne": "kp_deck_cream_ne",
+          "w_edge": "kp_deck_cream_w",
+          "center": [
+            "kp_deck_cream_cA",
+            "kp_deck_cream_cB"
+          ],
+          "e_edge": "kp_deck_cream_e",
+          "sw": "kp_deck_cream_sw",
+          "s": "kp_deck_cream_s",
+          "se": "kp_deck_cream_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 5,
+          "w": 4,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 6,
+          "w": 4,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 7,
+          "w": 4,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 8,
+          "w": 4,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 9,
+          "w": 4,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 10,
+          "w": 4,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 11,
+          "w": 4,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 10,
+          "y": 2,
+          "w": 4,
+          "h": 3,
+          "nw": "kp_deck_cream_nw",
+          "n": "kp_deck_cream_n",
+          "ne": "kp_deck_cream_ne",
+          "w_edge": "kp_deck_cream_w",
+          "center": [
+            "kp_deck_cream_cA",
+            "kp_deck_cream_cB"
+          ],
+          "e_edge": "kp_deck_cream_e",
+          "sw": "kp_deck_cream_sw",
+          "s": "kp_deck_cream_s",
+          "se": "kp_deck_cream_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 5,
+          "w": 4,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 6,
+          "w": 4,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 7,
+          "w": 4,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 8,
+          "w": 4,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 9,
+          "w": 4,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 10,
+          "w": 4,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 11,
+          "w": 4,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 0,
+          "w": 5,
+          "left": "kp_roof_green_ridge_l",
+          "mids": [
+            "kp_roof_green_ridge_m"
+          ],
+          "right": "kp_roof_green_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 1,
+          "w": 5,
+          "left": "kp_roof_green_eave_l",
+          "mids": [
+            "kp_roof_green_eave_m"
+          ],
+          "right": "kp_roof_green_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 2,
+          "w": 5,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 5,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 5,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 5,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 5,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 5,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 5,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 9,
+          "w": 5,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 10,
+          "w": 5,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA",
+            "kp_wall_cream_mB"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 11,
+          "w": 5,
+          "left": "kp_wall_cream_gf_l",
+          "mids": [
+            "kp_wall_cream_gf_m"
+          ],
+          "right": "kp_wall_cream_gf_r"
+        },
+        {
+          "part": "kp_prop_spire_2x2",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "kp_prop_spire_2x2",
+          "x": 11,
+          "y": 2
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "m066_sign_station_arch_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "m066_sign_station_arch_2x1",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "kp_prop_mosaic_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "kp_win_casement_lit",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "kp_prop_mosaic_2x1",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "kp_win_balc_sym",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "m066_prop_post_crest_2x1",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "m066_prop_post_crest_2x1",
+          "x": 11,
+          "y": 9
+        },
+        {
+          "part": "kp_awning_teal_2x1",
+          "x": 2,
+          "y": 10
+        },
+        {
+          "part": "kp_sign_civic_red_2x1",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 7,
+          "y": 10
+        },
+        {
+          "part": "kp_sign_civic_red_2x1",
+          "x": 8,
+          "y": 10
+        },
+        {
+          "part": "kp_awning_teal_2x1",
+          "x": 11,
+          "y": 10
+        },
+        {
+          "part": "kp_door_colonnade_2x1",
+          "x": 2,
+          "y": 11
+        },
+        {
+          "part": "kp_door_colonnade_2x1",
+          "x": 5,
+          "y": 11
+        },
+        {
+          "part": "kp_win_monument_arch",
+          "x": 7,
+          "y": 11
+        },
+        {
+          "part": "kp_door_colonnade_2x1",
+          "x": 8,
+          "y": 11
+        },
+        {
+          "part": "kp_door_colonnade_2x1",
+          "x": 11,
+          "y": 11
+        }
+      ],
+      "dualCells": 70,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m066_kp_stations_transit/assembled/m066_kp_grand_railway_hq.png"
+    }
+  ]
+}

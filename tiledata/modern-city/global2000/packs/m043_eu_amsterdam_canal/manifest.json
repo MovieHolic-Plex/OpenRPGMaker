@@ -1,0 +1,5952 @@
+{
+  "packId": "m043_eu_amsterdam_canal",
+  "packCode": "m043",
+  "region": "eu",
+  "title": "유럽 암스테르담 운하 박공주택 20종",
+  "count": 20,
+  "uniqueTilesInPack": 214,
+  "buildings": [
+    {
+      "id": "m043_01_narrow_brick_house",
+      "packId": "m043_eu_amsterdam_canal",
+      "packCode": "m043",
+      "region": "eu",
+      "nameKo": "좁은 적벽돌 운하 박공주택",
+      "nameEn": "Narrow 5-Wide Dark-Brick Canal House",
+      "category": "residential",
+      "style": "eu_amsterdam_canal",
+      "interior": "townhouse",
+      "width": 5,
+      "height": 9,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 8,
+          "w": 1,
+          "h": 1,
+          "label": "운하 주택 현관"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m043_eu_amsterdam_canal",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "암스테르담",
+        "운하주택",
+        "계단박공",
+        "협소주택",
+        "적벽돌",
+        "amsterdam",
+        "canal-house",
+        "stepped-gable",
+        "narrow"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "eu_roof_slate_ridge_l",
+          "mids": [
+            "eu_roof_slate_ridge_m"
+          ],
+          "right": "eu_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "eu_roof_slate_eave_l",
+          "mids": [
+            "eu_roof_slate_eave_m"
+          ],
+          "right": "eu_roof_slate_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mB",
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mB",
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mB",
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "left": "eu_wall_victorian_gf_l",
+          "mids": [
+            "eu_wall_victorian_gf_m"
+          ],
+          "right": "eu_wall_victorian_gf_r"
+        },
+        {
+          "part": "m043_prop_gable_step_3x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "eu_door_med_1x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 8
+        }
+      ],
+      "dualCells": 23,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_01_narrow_brick_house.png"
+    },
+    {
+      "id": "m043_02_twin_stepped_townhouses",
+      "packId": "m043_eu_amsterdam_canal",
+      "packCode": "m043",
+      "region": "eu",
+      "nameKo": "쌍둥이 계단박공 운하 타운하우스",
+      "nameEn": "Twin Stepped-Gable Dutch Townhouses",
+      "category": "residential",
+      "style": "eu_amsterdam_canal",
+      "interior": "townhouse",
+      "width": 10,
+      "height": 9,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 8,
+          "w": 1,
+          "h": 1,
+          "label": "좌측 운하 주택 현관"
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "w": 1,
+          "h": 1,
+          "label": "우측 운하 주택 현관"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m043_eu_amsterdam_canal",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "쌍둥이주택",
+        "계단박공",
+        "암스테르담",
+        "연립주택",
+        "타운하우스",
+        "twin-gable",
+        "amsterdam",
+        "townhouse"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "eu_roof_slate_ridge_l",
+          "mids": [
+            "eu_roof_slate_ridge_m"
+          ],
+          "right": "eu_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "eu_roof_slate_eave_l",
+          "mids": [
+            "eu_roof_slate_eave_m"
+          ],
+          "right": "eu_roof_slate_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mB",
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mB",
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mB",
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "left": "eu_wall_victorian_gf_l",
+          "mids": [
+            "eu_wall_victorian_gf_m"
+          ],
+          "right": "eu_wall_victorian_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 1,
+          "w": 5,
+          "left": "eu_roof_red_ridge_l",
+          "mids": [
+            "eu_roof_red_ridge_m"
+          ],
+          "right": "eu_roof_red_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 2,
+          "w": 5,
+          "left": "eu_roof_red_eave_l",
+          "mids": [
+            "eu_roof_red_eave_m"
+          ],
+          "right": "eu_roof_red_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 5,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mB",
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 5,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 5,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mB",
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 5,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 5,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mB",
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 5,
+          "left": "eu_wall_ochre_gf_l",
+          "mids": [
+            "eu_wall_ochre_gf_m"
+          ],
+          "right": "eu_wall_ochre_gf_r"
+        },
+        {
+          "part": "m043_prop_gable_step_3x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m043_prop_gable_bell_3x2",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "eu_win_shutter",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "eu_win_shutter",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "eu_door_med_1x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "gl_door_apt_1x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 8,
+          "y": 8
+        }
+      ],
+      "dualCells": 39,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_02_twin_stepped_townhouses.png"
+    },
+    {
+      "id": "m043_03_brown_cafe_pub",
+      "packId": "m043_eu_amsterdam_canal",
+      "packCode": "m043",
+      "region": "eu",
+      "nameKo": "암스테르담 브라운카페 펍",
+      "nameEn": "Amsterdam Brown-Cafe Pub",
+      "category": "commercial",
+      "style": "eu_amsterdam_canal",
+      "interior": "pub",
+      "width": 7,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1,
+          "label": "브라운카페 펍 입구"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m043_eu_amsterdam_canal",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "브라운카페",
+        "펍",
+        "암스테르담",
+        "선술집",
+        "운하카페",
+        "brown-cafe",
+        "pub",
+        "bruin-cafe",
+        "amsterdam"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "eu_roof_slate_ridge_l",
+          "mids": [
+            "eu_roof_slate_ridge_m"
+          ],
+          "right": "eu_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "eu_roof_slate_eave_l",
+          "mids": [
+            "eu_roof_slate_eave_m"
+          ],
+          "right": "eu_roof_slate_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mB",
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mB",
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "eu_wall_victorian_gf_l",
+          "mids": [
+            "eu_wall_victorian_gf_m"
+          ],
+          "right": "eu_wall_victorian_gf_r"
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m043_prop_gable_bell_3x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m043_prop_canal_sign_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "eu_awning_bistro_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "eu_awning_bistro_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "eu_door_pub_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 4,
+          "y": 7
+        }
+      ],
+      "dualCells": 25,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_03_brown_cafe_pub.png"
+    },
+    {
+      "id": "m043_04_cheese_bakery_shop",
+      "packId": "m043_eu_amsterdam_canal",
+      "packCode": "m043",
+      "region": "eu",
+      "nameKo": "네덜란드 치즈·베이커리 상점",
+      "nameEn": "Dutch Cheese & Bakery Shop",
+      "category": "commercial",
+      "style": "eu_amsterdam_canal",
+      "interior": "bakery",
+      "width": 6,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 7,
+          "w": 1,
+          "h": 1,
+          "label": "치즈·베이커리 입구"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m043_eu_amsterdam_canal",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "치즈상점",
+        "베이커리",
+        "고다치즈",
+        "빵집",
+        "네덜란드",
+        "cheese-shop",
+        "bakery",
+        "dutch",
+        "gouda"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "eu_roof_terra_ridge_l",
+          "mids": [
+            "eu_roof_terra_ridge_m"
+          ],
+          "right": "eu_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "eu_roof_terra_eave_l",
+          "mids": [
+            "eu_roof_terra_eave_m"
+          ],
+          "right": "eu_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mB",
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mB",
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "eu_wall_ochre_gf_l",
+          "mids": [
+            "eu_wall_ochre_gf_m"
+          ],
+          "right": "eu_wall_ochre_gf_r"
+        },
+        {
+          "part": "m043_prop_gable_step_3x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m043_prop_hoist_beam_1x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m043_prop_canal_sign_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "eu_awning_cafe_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "eu_door_med_1x1",
+          "x": 4,
+          "y": 7
+        }
+      ],
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_04_cheese_bakery_shop.png"
+    },
+    {
+      "id": "m043_05_canal_art_gallery",
+      "packId": "m043_eu_amsterdam_canal",
+      "packCode": "m043",
+      "region": "eu",
+      "nameKo": "운하변 아트 갤러리",
+      "nameEn": "Canal-Side Art Gallery",
+      "category": "cultural",
+      "style": "eu_amsterdam_canal",
+      "interior": "gallery",
+      "width": 7,
+      "height": 9,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 8,
+          "w": 2,
+          "h": 1,
+          "label": "아트 갤러리 출입구"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:cultural",
+        "pack:m043_eu_amsterdam_canal",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "아트갤러리",
+        "미술관",
+        "화랑",
+        "운하",
+        "암스테르담",
+        "art-gallery",
+        "canal",
+        "museum",
+        "culture"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "eu_roof_mansard_ridge_l",
+          "mids": [
+            "eu_roof_mansard_ridge_m"
+          ],
+          "right": "eu_roof_mansard_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "eu_roof_mansard_slope_l",
+          "mids": [
+            "eu_roof_mansard_slope_mA",
+            "eu_roof_mansard_slope_mB"
+          ],
+          "right": "eu_roof_mansard_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "eu_roof_mansard_eave_l",
+          "mids": [
+            "eu_roof_mansard_eave_m"
+          ],
+          "right": "eu_roof_mansard_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
+          "left": "eu_wall_haussmann_gf_l",
+          "mids": [
+            "eu_wall_haussmann_gf_m"
+          ],
+          "right": "eu_wall_haussmann_gf_r"
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "m043_prop_gable_bell_3x2",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_sign_bistro_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "eu_awning_cafe_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "eu_door_glass_2x1",
+          "x": 4,
+          "y": 8
+        }
+      ],
+      "dualCells": 28,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_05_canal_art_gallery.png"
+    },
+    {
+      "id": "m043_06_bicycle_rental_shop",
+      "packId": "m043_eu_amsterdam_canal",
+      "packCode": "m043",
+      "region": "eu",
+      "nameKo": "암스테르담 자전거 대여·수리점",
+      "nameEn": "Bicycle Rental & Repair Shop",
+      "category": "commercial",
+      "style": "eu_amsterdam_canal",
+      "interior": "shop",
+      "width": 6,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1,
+          "label": "자전거 대여점 출입구"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m043_eu_amsterdam_canal",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "자전거대여",
+        "자전거수리",
+        "암스테르담",
+        "운하상점",
+        "bicycle-rental",
+        "bike-shop",
+        "fiets",
+        "amsterdam"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "eu_roof_red_ridge_l",
+          "mids": [
+            "eu_roof_red_ridge_m"
+          ],
+          "right": "eu_roof_red_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "eu_roof_red_eave_l",
+          "mids": [
+            "eu_roof_red_eave_m"
+          ],
+          "right": "eu_roof_red_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mB",
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mB",
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "eu_wall_victorian_gf_l",
+          "mids": [
+            "eu_wall_victorian_gf_m"
+          ],
+          "right": "eu_wall_victorian_gf_r"
+        },
+        {
+          "part": "m043_prop_gable_step_3x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m043_prop_canal_sign_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "eu_awning_gelato_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_awning_gelato_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 3,
+          "y": 6
+        }
+      ],
+      "dualCells": 19,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_06_bicycle_rental_shop.png"
+    },
+    {
+      "id": "m043_07_flower_bulb_boutique",
+      "packId": "m043_eu_amsterdam_canal",
+      "packCode": "m043",
+      "region": "eu",
+      "nameKo": "튤립 구근·온실 플라워 부티크",
+      "nameEn": "Flower-Bulb & Greenhouse Boutique",
+      "category": "commercial",
+      "style": "eu_amsterdam_canal",
+      "interior": "shop",
+      "width": 7,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1,
+          "label": "플라워 부티크 입구"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m043_eu_amsterdam_canal",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "튤립",
+        "꽃집",
+        "온실",
+        "블루멘마르크트",
+        "플라워부티크",
+        "flower-shop",
+        "tulip",
+        "greenhouse",
+        "bloemenmarkt"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "eu_deck_nordic_nw",
+          "n": "eu_deck_nordic_n",
+          "ne": "eu_deck_nordic_ne",
+          "w_edge": "eu_deck_nordic_w",
+          "center": [
+            "eu_deck_nordic_cA",
+            "eu_deck_nordic_cB"
+          ],
+          "e_edge": "eu_deck_nordic_e",
+          "sw": "eu_deck_nordic_sw",
+          "s": "eu_deck_nordic_s",
+          "se": "eu_deck_nordic_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "eu_wall_med_l",
+          "mids": [
+            "eu_wall_med_mA",
+            "eu_wall_med_mB"
+          ],
+          "right": "eu_wall_med_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "eu_wall_med_l",
+          "mids": [
+            "eu_wall_med_mB",
+            "eu_wall_med_mA"
+          ],
+          "right": "eu_wall_med_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "eu_wall_med_l",
+          "mids": [
+            "eu_wall_med_mA",
+            "eu_wall_med_mB"
+          ],
+          "right": "eu_wall_med_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "eu_wall_med_l",
+          "mids": [
+            "eu_wall_med_mB",
+            "eu_wall_med_mA"
+          ],
+          "right": "eu_wall_med_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "eu_wall_med_gf_l",
+          "mids": [
+            "eu_wall_med_gf_m"
+          ],
+          "right": "eu_wall_med_gf_r"
+        },
+        {
+          "part": "m043_prop_gable_bell_3x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_skylight_2x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "eu_win_shutter",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "eu_win_shutter",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m043_prop_canal_sign_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "eu_awning_gelato_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_awning_gelato_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "eu_door_glass_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 4,
+          "y": 6
+        }
+      ],
+      "dualCells": 28,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_07_flower_bulb_boutique.png"
+    },
+    {
+      "id": "m043_08_bruges_merchant_house",
+      "packId": "m043_eu_amsterdam_canal",
+      "packCode": "m043",
+      "region": "eu",
+      "nameKo": "브뤼헤 적색지붕 상인 주택",
+      "nameEn": "Bruges Red-Roof Merchant House",
+      "category": "residential",
+      "style": "eu_bruges_flemish",
+      "interior": "townhouse",
+      "width": 7,
+      "height": 9,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 8,
+          "w": 2,
+          "h": 1,
+          "label": "상인 저택 대문"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m043_eu_amsterdam_canal",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "브뤼헤",
+        "플랑드르",
+        "상인주택",
+        "적색지붕",
+        "고딕박공",
+        "bruges",
+        "merchant-house",
+        "flemish",
+        "red-roof"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "eu_roof_red_ridge_l",
+          "mids": [
+            "eu_roof_red_ridge_m"
+          ],
+          "right": "eu_roof_red_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "eu_roof_red_slope_l",
+          "mids": [
+            "eu_roof_red_slope_mA",
+            "eu_roof_red_slope_mB"
+          ],
+          "right": "eu_roof_red_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "eu_roof_red_eave_l",
+          "mids": [
+            "eu_roof_red_eave_m"
+          ],
+          "right": "eu_roof_red_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mB",
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mB",
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mB",
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
+          "left": "eu_wall_victorian_gf_l",
+          "mids": [
+            "eu_wall_victorian_gf_m"
+          ],
+          "right": "eu_wall_victorian_gf_r"
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "m043_prop_gable_bruges_3x2",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m043_prop_hoist_beam_1x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "eu_win_shutter",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "eu_win_shutter",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "eu_door_haussmann_2x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 5,
+          "y": 8
+        }
+      ],
+      "dualCells": 25,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_08_bruges_merchant_house.png"
+    },
+    {
+      "id": "m043_09_canal_boutique_hotel",
+      "packId": "m043_eu_amsterdam_canal",
+      "packCode": "m043",
+      "region": "eu",
+      "nameKo": "운하 부티크 호텔",
+      "nameEn": "Canal Boutique Hotel",
+      "category": "hospitality",
+      "style": "eu_amsterdam_canal",
+      "interior": "hotel",
+      "width": 9,
+      "height": 10,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 9,
+          "w": 2,
+          "h": 1,
+          "label": "부티크 호텔 로비"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:hospitality",
+        "pack:m043_eu_amsterdam_canal",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "부티크호텔",
+        "운하호텔",
+        "암스테르담",
+        "숙박",
+        "호텔",
+        "boutique-hotel",
+        "canal-hotel",
+        "amsterdam"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "left": "eu_roof_mansard_ridge_l",
+          "mids": [
+            "eu_roof_mansard_ridge_m"
+          ],
+          "right": "eu_roof_mansard_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 9,
+          "left": "eu_roof_mansard_slope_l",
+          "mids": [
+            "eu_roof_mansard_slope_mA",
+            "eu_roof_mansard_slope_mB"
+          ],
+          "right": "eu_roof_mansard_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 9,
+          "left": "eu_roof_mansard_eave_l",
+          "mids": [
+            "eu_roof_mansard_eave_m"
+          ],
+          "right": "eu_roof_mansard_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 9,
+          "left": "eu_wall_haussmann_gf_l",
+          "mids": [
+            "eu_wall_haussmann_gf_m"
+          ],
+          "right": "eu_wall_haussmann_gf_r"
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "m043_prop_gable_bell_3x2",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "eu_sign_bistro_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "eu_awning_cafe_2x1",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "eu_door_haussmann_2x1",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 6,
+          "y": 9
+        }
+      ],
+      "dualCells": 37,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_09_canal_boutique_hotel.png"
+    },
+    {
+      "id": "m043_10_antique_map_bookshop",
+      "packId": "m043_eu_amsterdam_canal",
+      "packCode": "m043",
+      "region": "eu",
+      "nameKo": "고지도·고서점 운하 상가",
+      "nameEn": "Antique Map & Bookshop",
+      "category": "commercial",
+      "style": "eu_amsterdam_canal",
+      "interior": "bookshop",
+      "width": 6,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1,
+          "label": "고서점 출입구"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m043_eu_amsterdam_canal",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "고서점",
+        "고지도",
+        "서점",
+        "앤티크",
+        "운하상점",
+        "bookshop",
+        "antique-maps",
+        "antiquariaat",
+        "canal"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "eu_roof_slate_ridge_l",
+          "mids": [
+            "eu_roof_slate_ridge_m"
+          ],
+          "right": "eu_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "eu_roof_slate_eave_l",
+          "mids": [
+            "eu_roof_slate_eave_m"
+          ],
+          "right": "eu_roof_slate_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mB",
+            "eu_wall_nordic_mA"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mB",
+            "eu_wall_nordic_mA"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "eu_wall_nordic_gf_l",
+          "mids": [
+            "eu_wall_nordic_gf_m"
+          ],
+          "right": "eu_wall_nordic_gf_r"
+        },
+        {
+          "part": "m043_prop_gable_bruges_3x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "eu_win_shutter",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "eu_win_shutter",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m043_prop_canal_sign_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "eu_awning_cafe_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_awning_cafe_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "eu_door_pub_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 3,
+          "y": 7
+        }
+      ],
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_10_antique_map_bookshop.png"
+    },
+    {
+      "id": "m043_11_antwerp_guild_office",
+      "packId": "m043_eu_amsterdam_canal",
+      "packCode": "m043",
+      "region": "eu",
+      "nameKo": "안트베르펜 벽돌 길드형 오피스",
+      "nameEn": "Antwerp Brick Guild-Style Office",
+      "category": "office",
+      "style": "eu_bruges_flemish",
+      "interior": "office",
+      "width": 8,
+      "height": 10,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 9,
+          "w": 2,
+          "h": 1,
+          "label": "길드 오피스 정문"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:office",
+        "pack:m043_eu_amsterdam_canal",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "안트베르펜",
+        "길드하우스",
+        "오피스",
+        "적벽돌",
+        "시계탑",
+        "antwerp",
+        "guild-house",
+        "office",
+        "flemish"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "eu_roof_red_ridge_l",
+          "mids": [
+            "eu_roof_red_ridge_m"
+          ],
+          "right": "eu_roof_red_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "eu_roof_red_slope_l",
+          "mids": [
+            "eu_roof_red_slope_mA",
+            "eu_roof_red_slope_mB"
+          ],
+          "right": "eu_roof_red_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "eu_roof_red_eave_l",
+          "mids": [
+            "eu_roof_red_eave_m"
+          ],
+          "right": "eu_roof_red_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mB",
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mB",
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mB",
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 8,
+          "left": "eu_wall_victorian_gf_l",
+          "mids": [
+            "eu_wall_victorian_gf_m"
+          ],
+          "right": "eu_wall_victorian_gf_r"
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "m043_prop_gable_bruges_3x2",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "eu_prop_clock_2x2",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "eu_door_haussmann_2x1",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 6,
+          "y": 9
+        }
+      ],
+      "dualCells": 37,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_11_antwerp_guild_office.png"
+    },
+    {
+      "id": "m043_12_three_gable_canal_row",
+      "packId": "m043_eu_amsterdam_canal",
+      "packCode": "m043",
+      "region": "eu",
+      "nameKo": "3연동 암스테르담 운하 박공 연립동",
+      "nameEn": "3-Gable Canal Row Block",
+      "category": "residential",
+      "style": "eu_amsterdam_canal",
+      "interior": "townhouse",
+      "width": 11,
+      "height": 9,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 1,
+          "h": 1,
+          "label": "좌측 운하 주택 현관"
+        },
+        {
+          "x": 5,
+          "y": 8,
+          "w": 1,
+          "h": 1,
+          "label": "중앙 운하 주택 현관"
+        },
+        {
+          "x": 9,
+          "y": 8,
+          "w": 1,
+          "h": 1,
+          "label": "우측 운하 주택 현관"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m043_eu_amsterdam_canal",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "3연동",
+        "운하연립",
+        "박공주택",
+        "암스테르담",
+        "프린센흐라흐트",
+        "canal-row",
+        "three-gable",
+        "rowhouse",
+        "amsterdam"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "left": "eu_roof_slate_ridge_l",
+          "mids": [
+            "eu_roof_slate_ridge_m"
+          ],
+          "right": "eu_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "eu_roof_slate_eave_l",
+          "mids": [
+            "eu_roof_slate_eave_m"
+          ],
+          "right": "eu_roof_slate_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mB",
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mB",
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mB",
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "eu_wall_victorian_gf_l",
+          "mids": [
+            "eu_wall_victorian_gf_m"
+          ],
+          "right": "eu_wall_victorian_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 0,
+          "w": 3,
+          "left": "eu_roof_red_ridge_l",
+          "mids": [
+            "eu_roof_red_ridge_m"
+          ],
+          "right": "eu_roof_red_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 1,
+          "w": 3,
+          "left": "eu_roof_red_eave_l",
+          "mids": [
+            "eu_roof_red_eave_m"
+          ],
+          "right": "eu_roof_red_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 3,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 3,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mB",
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 3,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 3,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mB",
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 3,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 3,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mB",
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 3,
+          "left": "eu_wall_ochre_gf_l",
+          "mids": [
+            "eu_wall_ochre_gf_m"
+          ],
+          "right": "eu_wall_ochre_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 1,
+          "w": 4,
+          "left": "eu_roof_terra_ridge_l",
+          "mids": [
+            "eu_roof_terra_ridge_m"
+          ],
+          "right": "eu_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 2,
+          "w": 4,
+          "left": "eu_roof_terra_eave_l",
+          "mids": [
+            "eu_roof_terra_eave_m"
+          ],
+          "right": "eu_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 3,
+          "w": 4,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 4,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 4,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 4,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 4,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 8,
+          "w": 4,
+          "left": "eu_wall_haussmann_gf_l",
+          "mids": [
+            "eu_wall_haussmann_gf_m"
+          ],
+          "right": "eu_wall_haussmann_gf_r"
+        },
+        {
+          "part": "m043_prop_gable_step_3x2",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "m043_prop_gable_bell_3x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "m043_prop_gable_bruges_3x2",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "eu_door_med_1x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "gl_door_apt_1x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "eu_door_med_1x1",
+          "x": 9,
+          "y": 8
+        }
+      ],
+      "dualCells": 33,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_12_three_gable_canal_row.png"
+    },
+    {
+      "id": "m043_13_pancake_waffle_house",
+      "packId": "m043_eu_amsterdam_canal",
+      "packCode": "m043",
+      "region": "eu",
+      "nameKo": "네덜란드 팬케이크·와플 하우스",
+      "nameEn": "Pancake & Waffle House",
+      "category": "commercial",
+      "style": "eu_amsterdam_canal",
+      "interior": "cafe",
+      "width": 6,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1,
+          "label": "팬케이크 하우스 입구"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m043_eu_amsterdam_canal",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "팬케이크",
+        "와플",
+        "네덜란드맛집",
+        "카페",
+        "파넨쿠켄",
+        "pancake-house",
+        "waffle",
+        "cafe",
+        "pannenkoek"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "eu_roof_terra_ridge_l",
+          "mids": [
+            "eu_roof_terra_ridge_m"
+          ],
+          "right": "eu_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "eu_roof_terra_eave_l",
+          "mids": [
+            "eu_roof_terra_eave_m"
+          ],
+          "right": "eu_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "eu_wall_med_l",
+          "mids": [
+            "eu_wall_med_mA",
+            "eu_wall_med_mB"
+          ],
+          "right": "eu_wall_med_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "eu_wall_med_l",
+          "mids": [
+            "eu_wall_med_mB",
+            "eu_wall_med_mA"
+          ],
+          "right": "eu_wall_med_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "eu_wall_med_l",
+          "mids": [
+            "eu_wall_med_mA",
+            "eu_wall_med_mB"
+          ],
+          "right": "eu_wall_med_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "eu_wall_med_l",
+          "mids": [
+            "eu_wall_med_mB",
+            "eu_wall_med_mA"
+          ],
+          "right": "eu_wall_med_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "eu_wall_med_gf_l",
+          "mids": [
+            "eu_wall_med_gf_m"
+          ],
+          "right": "eu_wall_med_gf_r"
+        },
+        {
+          "part": "m043_prop_gable_bell_3x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "eu_win_shutter",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "eu_win_shutter",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m043_prop_canal_sign_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "eu_awning_bistro_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_awning_bistro_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "eu_door_pub_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 3,
+          "y": 6
+        }
+      ],
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_13_pancake_waffle_house.png"
+    },
+    {
+      "id": "m043_14_craft_beer_cellar_pub",
+      "packId": "m043_eu_amsterdam_canal",
+      "packCode": "m043",
+      "region": "eu",
+      "nameKo": "브뤼헤 크래프트 맥주 셀러 펍",
+      "nameEn": "Craft Beer Cellar Pub",
+      "category": "commercial",
+      "style": "eu_bruges_flemish",
+      "interior": "pub",
+      "width": 7,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 1,
+          "label": "맥주 셀러 펍 입구"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m043_eu_amsterdam_canal",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "크래프트맥주",
+        "벨기에맥주",
+        "브뤼헤",
+        "양조장펍",
+        "셀러펍",
+        "craft-beer",
+        "brewery",
+        "cellar-pub",
+        "bruges"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "eu_roof_red_ridge_l",
+          "mids": [
+            "eu_roof_red_ridge_m"
+          ],
+          "right": "eu_roof_red_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "eu_roof_red_eave_l",
+          "mids": [
+            "eu_roof_red_eave_m"
+          ],
+          "right": "eu_roof_red_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mB",
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mB",
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "gl_wall_industrial_gf_l",
+          "mids": [
+            "gl_wall_industrial_gf_m"
+          ],
+          "right": "gl_wall_industrial_gf_r"
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m043_prop_gable_bruges_3x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m043_prop_hoist_beam_1x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_sign_bistro_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_awning_bistro_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "eu_door_pub_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 4,
+          "y": 7
+        }
+      ],
+      "dualCells": 25,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_14_craft_beer_cellar_pub.png"
+    },
+    {
+      "id": "m043_15_modern_glass_annex",
+      "packId": "m043_eu_amsterdam_canal",
+      "packCode": "m043",
+      "region": "eu",
+      "nameKo": "현대 유리 별관 결합 운하 주택",
+      "nameEn": "Modern Glass-Annex Canal House",
+      "category": "mixed",
+      "style": "eu_amsterdam_modern",
+      "interior": "loft",
+      "width": 9,
+      "height": 9,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 8,
+          "w": 1,
+          "h": 1,
+          "label": "구관 운하 현관"
+        },
+        {
+          "x": 6,
+          "y": 8,
+          "w": 2,
+          "h": 1,
+          "label": "유리 별관 입구"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:mixed",
+        "pack:m043_eu_amsterdam_canal",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "유리별관",
+        "현대건축",
+        "신구결합",
+        "암스테르담",
+        "운하로프트",
+        "glass-annex",
+        "modern-canal",
+        "contemporary"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "eu_roof_slate_ridge_l",
+          "mids": [
+            "eu_roof_slate_ridge_m"
+          ],
+          "right": "eu_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "eu_roof_slate_eave_l",
+          "mids": [
+            "eu_roof_slate_eave_m"
+          ],
+          "right": "eu_roof_slate_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mB",
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mB",
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mB",
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "left": "eu_wall_victorian_gf_l",
+          "mids": [
+            "eu_wall_victorian_gf_m"
+          ],
+          "right": "eu_wall_victorian_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 1,
+          "w": 4,
+          "h": 2,
+          "nw": "eu_deck_zinc_nw",
+          "n": "eu_deck_zinc_n",
+          "ne": "eu_deck_zinc_ne",
+          "w_edge": "eu_deck_zinc_w",
+          "center": [
+            "eu_deck_zinc_cA",
+            "eu_deck_zinc_cB"
+          ],
+          "e_edge": "eu_deck_zinc_e",
+          "sw": "eu_deck_zinc_sw",
+          "s": "eu_deck_zinc_s",
+          "se": "eu_deck_zinc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mB",
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mB",
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mB",
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_gf_l",
+          "mids": [
+            "gl_wall_glass_dubai_gf_m"
+          ],
+          "right": "gl_wall_glass_dubai_gf_r"
+        },
+        {
+          "part": "m043_prop_gable_step_3x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_solar_2x1",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "eu_door_med_1x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "eu_door_glass_2x1",
+          "x": 6,
+          "y": 8
+        }
+      ],
+      "dualCells": 34,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_15_modern_glass_annex.png"
+    },
+    {
+      "id": "m043_16_corner_canal_pharmacy",
+      "packId": "m043_eu_amsterdam_canal",
+      "packCode": "m043",
+      "region": "eu",
+      "nameKo": "운하 코너 아포테이크 약국",
+      "nameEn": "Corner Canal Pharmacy",
+      "category": "medical",
+      "style": "eu_amsterdam_canal",
+      "interior": "pharmacy",
+      "width": 7,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1,
+          "label": "운하 약국 입구"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:medical",
+        "pack:m043_eu_amsterdam_canal",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "약국",
+        "아포테이크",
+        "운하코너",
+        "의료",
+        "암스테르담",
+        "pharmacy",
+        "apotheek",
+        "corner",
+        "medical"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "eu_roof_mansard_ridge_l",
+          "mids": [
+            "eu_roof_mansard_ridge_m"
+          ],
+          "right": "eu_roof_mansard_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "eu_roof_mansard_eave_l",
+          "mids": [
+            "eu_roof_mansard_eave_m"
+          ],
+          "right": "eu_roof_mansard_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "eu_wall_haussmann_gf_l",
+          "mids": [
+            "eu_wall_haussmann_gf_m"
+          ],
+          "right": "eu_wall_haussmann_gf_r"
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m043_prop_gable_step_3x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "gl_sign_hospital_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m043_prop_canal_sign_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "eu_awning_gelato_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_awning_gelato_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "eu_door_glass_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 4,
+          "y": 7
+        }
+      ],
+      "dualCells": 23,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_16_corner_canal_pharmacy.png"
+    },
+    {
+      "id": "m043_17_maritime_museum_house",
+      "packId": "m043_eu_amsterdam_canal",
+      "packCode": "m043",
+      "region": "eu",
+      "nameKo": "해양 박물관 운하 저택",
+      "nameEn": "Maritime Museum Townhouse",
+      "category": "cultural",
+      "style": "eu_amsterdam_canal",
+      "interior": "museum",
+      "width": 10,
+      "height": 10,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 9,
+          "w": 2,
+          "h": 1,
+          "label": "해양 박물관 정문"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:cultural",
+        "pack:m043_eu_amsterdam_canal",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "해양박물관",
+        "박물관",
+        "네덜란드",
+        "동인도회사",
+        "운하저택",
+        "maritime-museum",
+        "museum",
+        "voc",
+        "amsterdam"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "left": "eu_roof_slate_ridge_l",
+          "mids": [
+            "eu_roof_slate_ridge_m"
+          ],
+          "right": "eu_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 10,
+          "left": "eu_roof_slate_slope_l",
+          "mids": [
+            "eu_roof_slate_slope_mA",
+            "eu_roof_slate_slope_mB"
+          ],
+          "right": "eu_roof_slate_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 10,
+          "left": "eu_roof_slate_eave_l",
+          "mids": [
+            "eu_roof_slate_eave_m"
+          ],
+          "right": "eu_roof_slate_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mB",
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mB",
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mB",
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 10,
+          "left": "eu_wall_victorian_gf_l",
+          "mids": [
+            "eu_wall_victorian_gf_m"
+          ],
+          "right": "eu_wall_victorian_gf_r"
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_cupola_2x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "m043_prop_hoist_beam_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m043_prop_hoist_beam_1x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 7,
+          "y": 9
+        }
+      ],
+      "dualCells": 38,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_17_maritime_museum_house.png"
+    },
+    {
+      "id": "m043_18_rooftop_terrace_loft",
+      "packId": "m043_eu_amsterdam_canal",
+      "packCode": "m043",
+      "region": "eu",
+      "nameKo": "루프탑 테라스 운하 로프트",
+      "nameEn": "Rooftop-Terrace Canal Loft",
+      "category": "residential",
+      "style": "eu_amsterdam_modern",
+      "interior": "loft",
+      "width": 8,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 7,
+          "w": 2,
+          "h": 1,
+          "label": "운하 로프트 현관"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m043_eu_amsterdam_canal",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "루프탑",
+        "테라스",
+        "운하로프트",
+        "창고개조",
+        "암스테르담",
+        "rooftop-terrace",
+        "canal-loft",
+        "warehouse-loft"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 3,
+          "nw": "eu_deck_nordic_nw",
+          "n": "eu_deck_nordic_n",
+          "ne": "eu_deck_nordic_ne",
+          "w_edge": "eu_deck_nordic_w",
+          "center": [
+            "eu_deck_nordic_cA",
+            "eu_deck_nordic_cB"
+          ],
+          "e_edge": "eu_deck_nordic_e",
+          "sw": "eu_deck_nordic_sw",
+          "s": "eu_deck_nordic_s",
+          "se": "eu_deck_nordic_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mB",
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mB",
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "eu_wall_ochre_gf_l",
+          "mids": [
+            "eu_wall_ochre_gf_m"
+          ],
+          "right": "eu_wall_ochre_gf_r"
+        },
+        {
+          "part": "eu_prop_skylight_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_solar_2x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "eu_door_glass_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 5,
+          "y": 7
+        }
+      ],
+      "dualCells": 31,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_18_rooftop_terrace_loft.png"
+    },
+    {
+      "id": "m043_19_designer_studio_gable",
+      "packId": "m043_eu_amsterdam_canal",
+      "packCode": "m043",
+      "region": "eu",
+      "nameKo": "디자이너 스튜디오 박공 주택",
+      "nameEn": "Designer Studio Gable House",
+      "category": "office",
+      "style": "eu_amsterdam_modern",
+      "interior": "studio",
+      "width": 5,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1,
+          "label": "스튜디오 출입구"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:office",
+        "pack:m043_eu_amsterdam_canal",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "디자이너스튜디오",
+        "아틀리에",
+        "박공주택",
+        "모던운하",
+        "암스테르담",
+        "designer-studio",
+        "atelier",
+        "gable-house"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "eu_roof_slate_ridge_l",
+          "mids": [
+            "eu_roof_slate_ridge_m"
+          ],
+          "right": "eu_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "eu_roof_slate_eave_l",
+          "mids": [
+            "eu_roof_slate_eave_m"
+          ],
+          "right": "eu_roof_slate_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mB",
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mB",
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "m043_prop_gable_bell_3x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "eu_door_glass_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 3,
+          "y": 7
+        }
+      ],
+      "dualCells": 19,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_19_designer_studio_gable.png"
+    },
+    {
+      "id": "m043_20_herengracht_mansion",
+      "packId": "m043_eu_amsterdam_canal",
+      "packCode": "m043",
+      "region": "eu",
+      "nameKo": "헤렌흐라흐트 대운하 저택",
+      "nameEn": "Grand Herengracht Canal Mansion",
+      "category": "residential",
+      "style": "eu_amsterdam_canal",
+      "interior": "mansion",
+      "width": 12,
+      "height": 11,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 10,
+          "w": 2,
+          "h": 1,
+          "label": "대운하 저택 정문"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:residential",
+        "pack:m043_eu_amsterdam_canal",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "헤렌흐라흐트",
+        "대저택",
+        "황금의굽이",
+        "암스테르담",
+        "귀족저택",
+        "herengracht",
+        "canal-mansion",
+        "patrician",
+        "landmark"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "left": "eu_roof_mansard_ridge_l",
+          "mids": [
+            "eu_roof_mansard_ridge_m"
+          ],
+          "right": "eu_roof_mansard_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "left": "eu_roof_mansard_slope_l",
+          "mids": [
+            "eu_roof_mansard_slope_mA",
+            "eu_roof_mansard_slope_mB"
+          ],
+          "right": "eu_roof_mansard_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 12,
+          "left": "eu_roof_mansard_eave_l",
+          "mids": [
+            "eu_roof_mansard_eave_m"
+          ],
+          "right": "eu_roof_mansard_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 12,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 12,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mB",
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 12,
+          "left": "eu_wall_haussmann_gf_l",
+          "mids": [
+            "eu_wall_haussmann_gf_m"
+          ],
+          "right": "eu_wall_haussmann_gf_r"
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_cupola_2x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "part": "m043_prop_gable_bell_3x2",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "m043_prop_gable_bell_3x2",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "m043_win_dutch_tall_1x1",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "eu_awning_cafe_2x1",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 3,
+          "y": 10
+        },
+        {
+          "part": "eu_door_haussmann_2x1",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 8,
+          "y": 10
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 9,
+          "y": 10
+        }
+      ],
+      "dualCells": 64,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_20_herengracht_mansion.png"
+    }
+  ]
+}

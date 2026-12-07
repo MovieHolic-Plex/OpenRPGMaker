@@ -1,0 +1,4160 @@
+{
+  "packId": "m032_us_suburban_homes",
+  "packCode": "m032",
+  "region": "us",
+  "title": "미국 교외 목조주택·방갈로 20종",
+  "count": 20,
+  "uniqueTilesInPack": 137,
+  "buildings": [
+    {
+      "id": "m032_01_colonial_clapboard",
+      "packId": "m032_us_suburban_homes",
+      "packCode": "m032",
+      "region": "us",
+      "nameKo": "화이트 클랩보드 콜로니얼 주택",
+      "nameEn": "Classic White-Clapboard Colonial 2F House",
+      "category": "residential",
+      "style": "us_suburban",
+      "interior": "house",
+      "width": 8,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m032_us_suburban_homes",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "콜로니얼",
+        "클랩보드",
+        "목조주택",
+        "현관포치",
+        "colonial",
+        "clapboard",
+        "suburban-house",
+        "porch"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "us_roof_shingle_ridge_l",
+          "mids": [
+            "us_roof_shingle_ridge_m"
+          ],
+          "right": "us_roof_shingle_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "us_roof_shingle_slope_l",
+          "mids": [
+            "us_roof_shingle_slope_mA",
+            "us_roof_shingle_slope_mB"
+          ],
+          "right": "us_roof_shingle_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "us_roof_shingle_eave_l",
+          "mids": [
+            "us_roof_shingle_eave_m"
+          ],
+          "right": "us_roof_shingle_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "us_wall_clapboard_gf_l",
+          "mids": [
+            "us_wall_clapboard_gf_m"
+          ],
+          "right": "us_wall_clapboard_gf_r"
+        },
+        {
+          "part": "m032_win_dormer_1x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "m032_win_dormer_1x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "m032_win_shuttered_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m032_win_shuttered_1x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m032_win_shuttered_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m032_door_porch_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m032_win_shuttered_1x1",
+          "x": 6,
+          "y": 5
+        }
+      ],
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m032_us_suburban_homes/assembled/m032_01_colonial_clapboard.png"
+    },
+    {
+      "id": "m032_02_attached_garage_home",
+      "packId": "m032_us_suburban_homes",
+      "packCode": "m032",
+      "region": "us",
+      "nameKo": "2대 차고 부착형 교외 주택",
+      "nameEn": "Suburban House with Attached 2-Car Garage",
+      "category": "residential",
+      "style": "us_suburban",
+      "interior": "house",
+      "width": 11,
+      "height": 7,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:residential",
+        "pack:m032_us_suburban_homes",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "차고주택",
+        "교외주택",
+        "단독주택",
+        "attached-garage",
+        "two-car-garage",
+        "suburban-home"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "us_roof_shingle_ridge_l",
+          "mids": [
+            "us_roof_shingle_ridge_m"
+          ],
+          "right": "us_roof_shingle_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "us_roof_shingle_slope_l",
+          "mids": [
+            "us_roof_shingle_slope_mA",
+            "us_roof_shingle_slope_mB"
+          ],
+          "right": "us_roof_shingle_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "us_roof_shingle_eave_l",
+          "mids": [
+            "us_roof_shingle_eave_m"
+          ],
+          "right": "us_roof_shingle_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "us_wall_clapboard_gf_l",
+          "mids": [
+            "us_wall_clapboard_gf_m"
+          ],
+          "right": "us_wall_clapboard_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 2,
+          "w": 6,
+          "left": "us_roof_shingle_ridge_l",
+          "mids": [
+            "us_roof_shingle_ridge_m"
+          ],
+          "right": "us_roof_shingle_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 6,
+          "left": "us_roof_shingle_eave_l",
+          "mids": [
+            "us_roof_shingle_eave_m"
+          ],
+          "right": "us_roof_shingle_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 6,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 6,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 6,
+          "left": "us_wall_clapboard_gf_l",
+          "mids": [
+            "us_wall_clapboard_gf_m"
+          ],
+          "right": "us_wall_clapboard_gf_r"
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "m032_win_dormer_1x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "m032_win_shuttered_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m032_door_porch_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "us_win_garage_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "us_win_garage_2x1",
+          "x": 8,
+          "y": 6
+        }
+      ],
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m032_us_suburban_homes/assembled/m032_02_attached_garage_home.png"
+    },
+    {
+      "id": "m032_03_cape_cod_cottage",
+      "packId": "m032_us_suburban_homes",
+      "packCode": "m032",
+      "region": "us",
+      "nameKo": "케이프코드 슁글 코티지",
+      "nameEn": "Cape Cod Shingle Cottage",
+      "category": "residential",
+      "style": "us_suburban",
+      "interior": "house",
+      "width": 7,
+      "height": 5,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 4,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m032_us_suburban_homes",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "케이프코드",
+        "코티지",
+        "슁글지붕",
+        "소형주택",
+        "cape-cod",
+        "shingle-cottage",
+        "cottage"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "us_roof_shingle_ridge_l",
+          "mids": [
+            "us_roof_shingle_ridge_m"
+          ],
+          "right": "us_roof_shingle_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "us_roof_shingle_slope_l",
+          "mids": [
+            "us_roof_shingle_slope_mA",
+            "us_roof_shingle_slope_mB"
+          ],
+          "right": "us_roof_shingle_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "us_roof_shingle_eave_l",
+          "mids": [
+            "us_roof_shingle_eave_m"
+          ],
+          "right": "us_roof_shingle_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "us_wall_clapboard_gf_l",
+          "mids": [
+            "us_wall_clapboard_gf_m"
+          ],
+          "right": "us_wall_clapboard_gf_r"
+        },
+        {
+          "part": "m032_win_dormer_1x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "m032_win_dormer_1x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "m032_win_shuttered_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_door_porch_1x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m032_win_shuttered_1x1",
+          "x": 5,
+          "y": 4
+        }
+      ],
+      "dualCells": 6,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m032_us_suburban_homes/assembled/m032_03_cape_cod_cottage.png"
+    },
+    {
+      "id": "m032_04_new_england_blue",
+      "packId": "m032_us_suburban_homes",
+      "packCode": "m032",
+      "region": "us",
+      "nameKo": "뉴잉글랜드 블루 해안 주택",
+      "nameEn": "Blue Coastal New England House",
+      "category": "residential",
+      "style": "us_suburban",
+      "interior": "house",
+      "width": 8,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m032_us_suburban_homes",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "뉴잉글랜드",
+        "해안주택",
+        "블루사이딩",
+        "슬레이트지붕",
+        "new-england",
+        "coastal-house",
+        "blue-siding"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "us_roof_slate_ridge_l",
+          "mids": [
+            "us_roof_slate_ridge_m"
+          ],
+          "right": "us_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "us_roof_slate_slope_l",
+          "mids": [
+            "us_roof_slate_slope_mA",
+            "us_roof_slate_slope_mB"
+          ],
+          "right": "us_roof_slate_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "us_roof_slate_eave_l",
+          "mids": [
+            "us_roof_slate_eave_m"
+          ],
+          "right": "us_roof_slate_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA",
+            "us_wall_suburb_blue_mB"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA",
+            "us_wall_suburb_blue_mB"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "us_wall_suburb_blue_gf_l",
+          "mids": [
+            "us_wall_suburb_blue_gf_m"
+          ],
+          "right": "us_wall_suburb_blue_gf_r"
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "m032_win_dormer_1x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "m032_win_dormer_1x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "us_win_sash",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m032_door_porch_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m032_prop_porch_swing_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m032_win_shuttered_1x1",
+          "x": 6,
+          "y": 5
+        }
+      ],
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m032_us_suburban_homes/assembled/m032_04_new_england_blue.png"
+    },
+    {
+      "id": "m032_05_craftsman_bungalow",
+      "packId": "m032_us_suburban_homes",
+      "packCode": "m032",
+      "region": "us",
+      "nameKo": "중서부 크래프츠맨 방갈로",
+      "nameEn": "Midwest Craftsman Bungalow",
+      "category": "residential",
+      "style": "us_suburban",
+      "interior": "house",
+      "width": 8,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m032_us_suburban_homes",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "크래프츠맨",
+        "방갈로",
+        "중서부",
+        "목조방갈로",
+        "craftsman",
+        "bungalow",
+        "midwest"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "us_roof_shingle_ridge_l",
+          "mids": [
+            "us_roof_shingle_ridge_m"
+          ],
+          "right": "us_roof_shingle_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "us_roof_shingle_slope_l",
+          "mids": [
+            "us_roof_shingle_slope_mA",
+            "us_roof_shingle_slope_mB"
+          ],
+          "right": "us_roof_shingle_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "us_roof_shingle_eave_l",
+          "mids": [
+            "us_roof_shingle_eave_m"
+          ],
+          "right": "us_roof_shingle_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "part": "m032_win_dormer_1x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "m032_win_timber_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m032_prop_porch_swing_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m032_door_porch_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m032_win_timber_2x1",
+          "x": 5,
+          "y": 5
+        }
+      ],
+      "dualCells": 8,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m032_us_suburban_homes/assembled/m032_05_craftsman_bungalow.png"
+    },
+    {
+      "id": "m032_06_midcentury_modern",
+      "packId": "m032_us_suburban_homes",
+      "packCode": "m032",
+      "region": "us",
+      "nameKo": "캘리포니아 미드센추리 모던 주택",
+      "nameEn": "California Mid-Century Modern Flat-Roof House",
+      "category": "residential",
+      "style": "us_suburban",
+      "interior": "house",
+      "width": 9,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m032_us_suburban_homes",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "미드센추리",
+        "캘리포니아",
+        "평지붕",
+        "모던주택",
+        "mid-century-modern",
+        "california",
+        "flat-roof"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "h": 3,
+          "nw": "us_deck_conc_nw",
+          "n": "us_deck_conc_n",
+          "ne": "us_deck_conc_ne",
+          "w_edge": "us_deck_conc_w",
+          "center": [
+            "us_deck_conc_cA",
+            "us_deck_conc_cB"
+          ],
+          "e_edge": "us_deck_conc_e",
+          "sw": "us_deck_conc_sw",
+          "s": "us_deck_conc_s",
+          "se": "us_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "us_prop_skylight_2x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_solar_2x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "us_door_porch_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m032_win_timber_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m032_win_timber_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "us_win_garage_2x1",
+          "x": 6,
+          "y": 5
+        }
+      ],
+      "dualCells": 18,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m032_us_suburban_homes/assembled/m032_06_midcentury_modern.png"
+    },
+    {
+      "id": "m032_07_split_level_home",
+      "packId": "m032_us_suburban_homes",
+      "packCode": "m032",
+      "region": "us",
+      "nameKo": "스플릿레벨 복층 교외 주택",
+      "nameEn": "Split-Level Suburban Home",
+      "category": "residential",
+      "style": "us_suburban",
+      "interior": "house",
+      "width": 10,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m032_us_suburban_homes",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "스플릿레벨",
+        "교외주택",
+        "복층주택",
+        "split-level",
+        "suburban-home"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "us_roof_shingle_ridge_l",
+          "mids": [
+            "us_roof_shingle_ridge_m"
+          ],
+          "right": "us_roof_shingle_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "us_roof_shingle_slope_l",
+          "mids": [
+            "us_roof_shingle_slope_mA",
+            "us_roof_shingle_slope_mB"
+          ],
+          "right": "us_roof_shingle_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "us_roof_shingle_eave_l",
+          "mids": [
+            "us_roof_shingle_eave_m"
+          ],
+          "right": "us_roof_shingle_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA",
+            "us_wall_suburb_blue_mB"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA",
+            "us_wall_suburb_blue_mB"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 1,
+          "w": 5,
+          "left": "us_roof_shingle_ridge_l",
+          "mids": [
+            "us_roof_shingle_ridge_m"
+          ],
+          "right": "us_roof_shingle_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 2,
+          "w": 5,
+          "left": "us_roof_shingle_eave_l",
+          "mids": [
+            "us_roof_shingle_eave_m"
+          ],
+          "right": "us_roof_shingle_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 5,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA",
+            "us_wall_suburb_blue_mB"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 5,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA",
+            "us_wall_suburb_blue_mB"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 5,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA",
+            "us_wall_suburb_blue_mB"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 5,
+          "left": "us_wall_suburb_blue_gf_l",
+          "mids": [
+            "us_wall_suburb_blue_gf_m"
+          ],
+          "right": "us_wall_suburb_blue_gf_r"
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "m032_win_shuttered_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "us_win_garage_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "m032_door_porch_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "m032_prop_picket_mailbox_2x1",
+          "x": 7,
+          "y": 6
+        }
+      ],
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m032_us_suburban_homes/assembled/m032_07_split_level_home.png"
+    },
+    {
+      "id": "m032_08_brick_siding_family",
+      "packId": "m032_us_suburban_homes",
+      "packCode": "m032",
+      "region": "us",
+      "nameKo": "벽돌·사이딩 혼합 가족 주택",
+      "nameEn": "Brick-and-Siding Family House",
+      "category": "residential",
+      "style": "us_suburban",
+      "interior": "house",
+      "width": 9,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m032_us_suburban_homes",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "벽돌주택",
+        "사이딩",
+        "가족주택",
+        "brick-and-siding",
+        "family-house",
+        "suburban"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "left": "us_roof_slate_ridge_l",
+          "mids": [
+            "us_roof_slate_ridge_m"
+          ],
+          "right": "us_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 9,
+          "left": "us_roof_slate_slope_l",
+          "mids": [
+            "us_roof_slate_slope_mA",
+            "us_roof_slate_slope_mB"
+          ],
+          "right": "us_roof_slate_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 9,
+          "left": "us_roof_slate_eave_l",
+          "mids": [
+            "us_roof_slate_eave_m"
+          ],
+          "right": "us_roof_slate_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "m032_win_dormer_1x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "m032_win_shuttered_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m032_win_shuttered_1x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m032_door_porch_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "us_win_garage_2x1",
+          "x": 6,
+          "y": 5
+        }
+      ],
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m032_us_suburban_homes/assembled/m032_08_brick_siding_family.png"
+    },
+    {
+      "id": "m032_09_country_farmhouse",
+      "packId": "m032_us_suburban_homes",
+      "packCode": "m032",
+      "region": "us",
+      "nameKo": "붉은 지붕 컨트리 팜하우스",
+      "nameEn": "Red-Roof Country Farmhouse",
+      "category": "residential",
+      "style": "us_suburban",
+      "interior": "house",
+      "width": 9,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m032_us_suburban_homes",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "팜하우스",
+        "붉은지붕",
+        "컨트리주택",
+        "전원주택",
+        "farmhouse",
+        "red-roof",
+        "country-home"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "left": "us_roof_red_ridge_l",
+          "mids": [
+            "us_roof_red_ridge_m"
+          ],
+          "right": "us_roof_red_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 9,
+          "left": "us_roof_red_slope_l",
+          "mids": [
+            "us_roof_red_slope_mA",
+            "us_roof_red_slope_mB"
+          ],
+          "right": "us_roof_red_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 9,
+          "left": "us_roof_red_eave_l",
+          "mids": [
+            "us_roof_red_eave_m"
+          ],
+          "right": "us_roof_red_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "us_wall_clapboard_gf_l",
+          "mids": [
+            "us_wall_clapboard_gf_m"
+          ],
+          "right": "us_wall_clapboard_gf_r"
+        },
+        {
+          "part": "m032_win_dormer_1x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "m032_win_dormer_1x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "m032_win_shuttered_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m032_win_shuttered_1x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "m032_prop_porch_swing_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m032_door_porch_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m032_prop_picket_mailbox_2x1",
+          "x": 6,
+          "y": 5
+        }
+      ],
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m032_us_suburban_homes/assembled/m032_09_country_farmhouse.png"
+    },
+    {
+      "id": "m032_10_southern_wrap_porch",
+      "packId": "m032_us_suburban_homes",
+      "packCode": "m032",
+      "region": "us",
+      "nameKo": "남부 랩어라운드 포치 저택",
+      "nameEn": "Southern Wrap-Around Porch Home",
+      "category": "residential",
+      "style": "us_suburban",
+      "interior": "house",
+      "width": 10,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m032_us_suburban_homes",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "남부주택",
+        "랩어라운드포치",
+        "베란다저택",
+        "southern-home",
+        "wrap-around-porch",
+        "veranda"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "left": "us_roof_slate_ridge_l",
+          "mids": [
+            "us_roof_slate_ridge_m"
+          ],
+          "right": "us_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 10,
+          "left": "us_roof_slate_slope_l",
+          "mids": [
+            "us_roof_slate_slope_mA",
+            "us_roof_slate_slope_mB"
+          ],
+          "right": "us_roof_slate_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 10,
+          "left": "us_roof_slate_eave_l",
+          "mids": [
+            "us_roof_slate_eave_m"
+          ],
+          "right": "us_roof_slate_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "us_wall_clapboard_gf_l",
+          "mids": [
+            "us_wall_clapboard_gf_m"
+          ],
+          "right": "us_wall_clapboard_gf_r"
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "m032_win_dormer_1x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "m032_win_dormer_1x1",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "m032_win_shuttered_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "us_win_arched",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "us_win_arched",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m032_win_shuttered_1x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "us_awning_green_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_awning_green_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "m032_prop_porch_swing_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m032_door_porch_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m032_prop_porch_swing_2x1",
+          "x": 7,
+          "y": 6
+        }
+      ],
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m032_us_suburban_homes/assembled/m032_10_southern_wrap_porch.png"
+    },
+    {
+      "id": "m032_11_tudor_suburban_villa",
+      "packId": "m032_us_suburban_homes",
+      "packCode": "m032",
+      "region": "us",
+      "nameKo": "튜더 양식 교외 빌라",
+      "nameEn": "Tudor-Accent Suburban Villa",
+      "category": "residential",
+      "style": "us_suburban",
+      "interior": "house",
+      "width": 9,
+      "height": 8,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:residential",
+        "pack:m032_us_suburban_homes",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "튜더",
+        "교외빌라",
+        "아치창",
+        "벽돌빌라",
+        "tudor",
+        "suburban-villa",
+        "tudor-revival"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "us_roof_slate_ridge_l",
+          "mids": [
+            "us_roof_slate_ridge_m"
+          ],
+          "right": "us_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "us_roof_slate_slope_l",
+          "mids": [
+            "us_roof_slate_slope_mA",
+            "us_roof_slate_slope_mB"
+          ],
+          "right": "us_roof_slate_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "us_roof_slate_eave_l",
+          "mids": [
+            "us_roof_slate_eave_m"
+          ],
+          "right": "us_roof_slate_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 1,
+          "w": 3,
+          "left": "us_roof_slate_ridge_l",
+          "mids": [
+            "us_roof_slate_ridge_m"
+          ],
+          "right": "us_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 2,
+          "w": 3,
+          "left": "us_roof_slate_slope_l",
+          "mids": [
+            "us_roof_slate_slope_mA",
+            "us_roof_slate_slope_mB"
+          ],
+          "right": "us_roof_slate_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 3,
+          "w": 3,
+          "left": "us_roof_slate_eave_l",
+          "mids": [
+            "us_roof_slate_eave_m"
+          ],
+          "right": "us_roof_slate_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 3,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 3,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "m032_win_dormer_1x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m032_win_timber_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "us_win_arched",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "us_door_stoop_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "m032_win_timber_2x1",
+          "x": 6,
+          "y": 7
+        }
+      ],
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m032_us_suburban_homes/assembled/m032_11_tudor_suburban_villa.png"
+    },
+    {
+      "id": "m032_12_duplex_suburban",
+      "packId": "m032_us_suburban_homes",
+      "packCode": "m032",
+      "region": "us",
+      "nameKo": "교외 듀플렉스 임대주택",
+      "nameEn": "Suburban Duplex Rental Home",
+      "category": "residential",
+      "style": "us_suburban",
+      "interior": "house",
+      "width": 10,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m032_us_suburban_homes",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "듀플렉스",
+        "임대주택",
+        "다가구",
+        "교외연립",
+        "duplex",
+        "suburban-rental"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "left": "us_roof_shingle_ridge_l",
+          "mids": [
+            "us_roof_shingle_ridge_m"
+          ],
+          "right": "us_roof_shingle_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 10,
+          "left": "us_roof_shingle_slope_l",
+          "mids": [
+            "us_roof_shingle_slope_mA",
+            "us_roof_shingle_slope_mB"
+          ],
+          "right": "us_roof_shingle_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 10,
+          "left": "us_roof_shingle_eave_l",
+          "mids": [
+            "us_roof_shingle_eave_m"
+          ],
+          "right": "us_roof_shingle_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA",
+            "us_wall_suburb_blue_mB"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA",
+            "us_wall_suburb_blue_mB"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "us_wall_suburb_blue_gf_l",
+          "mids": [
+            "us_wall_suburb_blue_gf_m"
+          ],
+          "right": "us_wall_suburb_blue_gf_r"
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "us_prop_antenna",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "m032_win_shuttered_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m032_win_shuttered_1x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_door_porch_1x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m032_prop_picket_mailbox_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m032_prop_picket_mailbox_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "us_door_porch_1x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 8,
+          "y": 5
+        }
+      ],
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m032_us_suburban_homes/assembled/m032_12_duplex_suburban.png"
+    },
+    {
+      "id": "m032_13_corner_bay_clapboard",
+      "packId": "m032_us_suburban_homes",
+      "packCode": "m032",
+      "region": "us",
+      "nameKo": "코너 베이윈도우 목조주택",
+      "nameEn": "Corner Bay-Window Clapboard House",
+      "category": "residential",
+      "style": "us_suburban",
+      "interior": "house",
+      "width": 8,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m032_us_suburban_homes",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "베이윈도우",
+        "코너주택",
+        "클랩보드",
+        "bay-window",
+        "corner-house",
+        "clapboard"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "us_roof_red_ridge_l",
+          "mids": [
+            "us_roof_red_ridge_m"
+          ],
+          "right": "us_roof_red_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "us_roof_red_slope_l",
+          "mids": [
+            "us_roof_red_slope_mA",
+            "us_roof_red_slope_mB"
+          ],
+          "right": "us_roof_red_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "us_roof_red_eave_l",
+          "mids": [
+            "us_roof_red_eave_m"
+          ],
+          "right": "us_roof_red_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "us_wall_clapboard_gf_l",
+          "mids": [
+            "us_wall_clapboard_gf_m"
+          ],
+          "right": "us_wall_clapboard_gf_r"
+        },
+        {
+          "part": "m032_win_dormer_1x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m032_win_shuttered_1x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m032_door_porch_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash",
+          "x": 6,
+          "y": 5
+        }
+      ],
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m032_us_suburban_homes/assembled/m032_13_corner_bay_clapboard.png"
+    },
+    {
+      "id": "m032_14_pnw_timber_glass",
+      "packId": "m032_us_suburban_homes",
+      "packCode": "m032",
+      "region": "us",
+      "nameKo": "태평양 북서부 목재·유리 모던 주택",
+      "nameEn": "Modern Pacific Northwest Timber-Glass Home",
+      "category": "residential",
+      "style": "us_suburban",
+      "interior": "house",
+      "width": 9,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m032_us_suburban_homes",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "북서부",
+        "목재유리주택",
+        "시애틀",
+        "모던주택",
+        "pacific-northwest",
+        "timber-glass",
+        "modern-home"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "gl_roof_steel_ridge_l",
+          "mids": [
+            "gl_roof_steel_ridge_m"
+          ],
+          "right": "gl_roof_steel_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "gl_roof_steel_slope_l",
+          "mids": [
+            "gl_roof_steel_slope_mA",
+            "gl_roof_steel_slope_mB"
+          ],
+          "right": "gl_roof_steel_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "gl_roof_steel_eave_l",
+          "mids": [
+            "gl_roof_steel_eave_m"
+          ],
+          "right": "gl_roof_steel_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 1,
+          "w": 4,
+          "left": "gl_roof_steel_ridge_l",
+          "mids": [
+            "gl_roof_steel_ridge_m"
+          ],
+          "right": "gl_roof_steel_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 2,
+          "w": 4,
+          "left": "gl_roof_steel_eave_l",
+          "mids": [
+            "gl_roof_steel_eave_m"
+          ],
+          "right": "gl_roof_steel_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 4,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 4,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA",
+            "us_wall_glass_mB"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 4,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "part": "us_prop_skylight_2x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "m032_win_timber_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m032_win_timber_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m032_door_porch_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m032_win_timber_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "us_win_garage_2x1",
+          "x": 6,
+          "y": 6
+        }
+      ],
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m032_us_suburban_homes/assembled/m032_14_pnw_timber_glass.png"
+    },
+    {
+      "id": "m032_15_solar_eco_suburb",
+      "packId": "m032_us_suburban_homes",
+      "packCode": "m032",
+      "region": "us",
+      "nameKo": "태양광 에코 교외 주택",
+      "nameEn": "Solar-Roof Eco Suburb House",
+      "category": "residential",
+      "style": "us_suburban",
+      "interior": "house",
+      "width": 8,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m032_us_suburban_homes",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "태양광",
+        "에코주택",
+        "친환경",
+        "solar-roof",
+        "eco-house",
+        "suburban"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "gl_roof_steel_ridge_l",
+          "mids": [
+            "gl_roof_steel_ridge_m"
+          ],
+          "right": "gl_roof_steel_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "gl_roof_steel_slope_l",
+          "mids": [
+            "gl_roof_steel_slope_mA",
+            "gl_roof_steel_slope_mB"
+          ],
+          "right": "gl_roof_steel_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "gl_roof_steel_eave_l",
+          "mids": [
+            "gl_roof_steel_eave_m"
+          ],
+          "right": "gl_roof_steel_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA",
+            "us_wall_suburb_blue_mB"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "us_wall_suburb_blue_gf_l",
+          "mids": [
+            "us_wall_suburb_blue_gf_m"
+          ],
+          "right": "us_wall_suburb_blue_gf_r"
+        },
+        {
+          "part": "gl_prop_solar_2x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_solar_2x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "m032_win_timber_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "us_door_porch_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m032_prop_picket_mailbox_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "us_win_garage_2x1",
+          "x": 5,
+          "y": 5
+        }
+      ],
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m032_us_suburban_homes/assembled/m032_15_solar_eco_suburb.png"
+    },
+    {
+      "id": "m032_16_townhouse_triplex",
+      "packId": "m032_us_suburban_homes",
+      "packCode": "m032",
+      "region": "us",
+      "nameKo": "교외 3세대 타운하우스 연립",
+      "nameEn": "Suburban Townhouse Triplex Row",
+      "category": "residential",
+      "style": "us_suburban",
+      "interior": "house",
+      "width": 12,
+      "height": 8,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m032_us_suburban_homes",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "타운하우스",
+        "트리플렉스",
+        "연립주택",
+        "townhouse",
+        "triplex",
+        "rowhouse"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "left": "us_roof_slate_ridge_l",
+          "mids": [
+            "us_roof_slate_ridge_m"
+          ],
+          "right": "us_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "left": "us_roof_slate_slope_l",
+          "mids": [
+            "us_roof_slate_slope_mA",
+            "us_roof_slate_slope_mB"
+          ],
+          "right": "us_roof_slate_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 12,
+          "left": "us_roof_slate_eave_l",
+          "mids": [
+            "us_roof_slate_eave_m"
+          ],
+          "right": "us_roof_slate_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 4,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 4,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 4,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 4,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 4,
+          "left": "us_wall_clapboard_gf_l",
+          "mids": [
+            "us_wall_clapboard_gf_m"
+          ],
+          "right": "us_wall_clapboard_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 3,
+          "w": 4,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA",
+            "us_wall_suburb_blue_mB"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 4,
+          "w": 4,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA",
+            "us_wall_suburb_blue_mB"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 4,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA",
+            "us_wall_suburb_blue_mB"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 4,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA",
+            "us_wall_suburb_blue_mB"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 7,
+          "w": 4,
+          "left": "us_wall_suburb_blue_gf_l",
+          "mids": [
+            "us_wall_suburb_blue_gf_m"
+          ],
+          "right": "us_wall_suburb_blue_gf_r"
+        },
+        {
+          "part": "m032_win_dormer_1x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "m032_win_dormer_1x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "m032_win_dormer_1x1",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "m032_win_shuttered_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m032_win_shuttered_1x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m032_win_shuttered_1x1",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "us_door_porch_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "us_door_porch_1x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "us_door_porch_1x1",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 10,
+          "y": 7
+        }
+      ],
+      "dualCells": 23,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m032_us_suburban_homes/assembled/m032_16_townhouse_triplex.png"
+    },
+    {
+      "id": "m032_17_lakeside_cabin_modern",
+      "packId": "m032_us_suburban_homes",
+      "packCode": "m032",
+      "region": "us",
+      "nameKo": "호숫가 모던 캐빈 하우스",
+      "nameEn": "Lakeside Cabin-Modern House",
+      "category": "residential",
+      "style": "us_suburban",
+      "interior": "house",
+      "width": 8,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m032_us_suburban_homes",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "호숫가주택",
+        "캐빈",
+        "별장",
+        "목조캐빈",
+        "lakeside",
+        "cabin-modern",
+        "lake-house"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "gl_roof_terra_ridge_l",
+          "mids": [
+            "gl_roof_terra_ridge_m"
+          ],
+          "right": "gl_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "gl_roof_terra_slope_l",
+          "mids": [
+            "gl_roof_terra_slope_mA",
+            "gl_roof_terra_slope_mB"
+          ],
+          "right": "gl_roof_terra_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "gl_roof_terra_eave_l",
+          "mids": [
+            "gl_roof_terra_eave_m"
+          ],
+          "right": "gl_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "part": "us_prop_skylight_2x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "m032_win_timber_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m032_win_timber_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m032_prop_porch_swing_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m032_door_porch_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m032_win_timber_2x1",
+          "x": 5,
+          "y": 5
+        }
+      ],
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m032_us_suburban_homes/assembled/m032_17_lakeside_cabin_modern.png"
+    },
+    {
+      "id": "m032_18_culdesac_lwing",
+      "packId": "m032_us_suburban_homes",
+      "packCode": "m032",
+      "region": "us",
+      "nameKo": "컬드삭 L자형 가족 주택",
+      "nameEn": "Cul-de-Sac L-Wing Family Residence",
+      "category": "residential",
+      "style": "us_suburban",
+      "interior": "house",
+      "width": 11,
+      "height": 7,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 6,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:residential",
+        "pack:m032_us_suburban_homes",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "컬드삭",
+        "L자주택",
+        "가족주택",
+        "교외주택",
+        "cul-de-sac",
+        "l-wing",
+        "family-residence"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "us_roof_shingle_ridge_l",
+          "mids": [
+            "us_roof_shingle_ridge_m"
+          ],
+          "right": "us_roof_shingle_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "us_roof_shingle_eave_l",
+          "mids": [
+            "us_roof_shingle_eave_m"
+          ],
+          "right": "us_roof_shingle_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "us_wall_clapboard_gf_l",
+          "mids": [
+            "us_wall_clapboard_gf_m"
+          ],
+          "right": "us_wall_clapboard_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 0,
+          "w": 6,
+          "left": "us_roof_shingle_ridge_l",
+          "mids": [
+            "us_roof_shingle_ridge_m"
+          ],
+          "right": "us_roof_shingle_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 1,
+          "w": 6,
+          "left": "us_roof_shingle_slope_l",
+          "mids": [
+            "us_roof_shingle_slope_mA",
+            "us_roof_shingle_slope_mB"
+          ],
+          "right": "us_roof_shingle_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 2,
+          "w": 6,
+          "left": "us_roof_shingle_eave_l",
+          "mids": [
+            "us_roof_shingle_eave_m"
+          ],
+          "right": "us_roof_shingle_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 6,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 6,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 6,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 6,
+          "left": "us_wall_clapboard_gf_l",
+          "mids": [
+            "us_wall_clapboard_gf_m"
+          ],
+          "right": "us_wall_clapboard_gf_r"
+        },
+        {
+          "part": "m032_win_dormer_1x1",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "m032_win_shuttered_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "us_win_garage_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m032_prop_picket_mailbox_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "m032_win_shuttered_1x1",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "m032_door_porch_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "m032_win_shuttered_1x1",
+          "x": 9,
+          "y": 6
+        }
+      ],
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m032_us_suburban_homes/assembled/m032_18_culdesac_lwing.png"
+    },
+    {
+      "id": "m032_19_white_picket_cottage",
+      "packId": "m032_us_suburban_homes",
+      "packCode": "m032",
+      "region": "us",
+      "nameKo": "하얀 울타리 정원 코티지",
+      "nameEn": "White-Picket-Trim Cottage",
+      "category": "residential",
+      "style": "us_suburban",
+      "interior": "house",
+      "width": 6,
+      "height": 5,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m032_us_suburban_homes",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "화이트피켓",
+        "울타리코티지",
+        "소형주택",
+        "정원주택",
+        "white-picket",
+        "cottage",
+        "storybook"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "gl_roof_teal_ridge_l",
+          "mids": [
+            "gl_roof_teal_ridge_m"
+          ],
+          "right": "gl_roof_teal_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "gl_roof_teal_slope_l",
+          "mids": [
+            "gl_roof_teal_slope_mA",
+            "gl_roof_teal_slope_mB"
+          ],
+          "right": "gl_roof_teal_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "gl_roof_teal_eave_l",
+          "mids": [
+            "gl_roof_teal_eave_m"
+          ],
+          "right": "gl_roof_teal_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "us_wall_clapboard_gf_l",
+          "mids": [
+            "us_wall_clapboard_gf_m"
+          ],
+          "right": "us_wall_clapboard_gf_r"
+        },
+        {
+          "part": "m032_win_dormer_1x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "us_door_porch_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m032_prop_picket_mailbox_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "m032_win_shuttered_1x1",
+          "x": 4,
+          "y": 4
+        }
+      ],
+      "dualCells": 6,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m032_us_suburban_homes/assembled/m032_19_white_picket_cottage.png"
+    },
+    {
+      "id": "m032_20_grand_suburban_estate",
+      "packId": "m032_us_suburban_homes",
+      "packCode": "m032",
+      "region": "us",
+      "nameKo": "그랜드 교외 저택",
+      "nameEn": "Grand Suburban Estate Home",
+      "category": "residential",
+      "style": "us_suburban",
+      "interior": "house",
+      "width": 12,
+      "height": 9,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:residential",
+        "pack:m032_us_suburban_homes",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "대저택",
+        "교외저택",
+        "조지안",
+        "고급주택",
+        "grand-estate",
+        "suburban-mansion",
+        "georgian"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 0,
+          "w": 6,
+          "left": "us_roof_slate_ridge_l",
+          "mids": [
+            "us_roof_slate_ridge_m"
+          ],
+          "right": "us_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 1,
+          "w": 6,
+          "left": "us_roof_slate_slope_l",
+          "mids": [
+            "us_roof_slate_slope_mA",
+            "us_roof_slate_slope_mB"
+          ],
+          "right": "us_roof_slate_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 6,
+          "left": "us_roof_slate_slope_l",
+          "mids": [
+            "us_roof_slate_slope_mA",
+            "us_roof_slate_slope_mB"
+          ],
+          "right": "us_roof_slate_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 6,
+          "left": "us_roof_slate_eave_l",
+          "mids": [
+            "us_roof_slate_eave_m"
+          ],
+          "right": "us_roof_slate_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 6,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 6,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 6,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 6,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
+          "w": 6,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "left": "us_roof_slate_ridge_l",
+          "mids": [
+            "us_roof_slate_ridge_m"
+          ],
+          "right": "us_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "left": "us_roof_slate_eave_l",
+          "mids": [
+            "us_roof_slate_eave_m"
+          ],
+          "right": "us_roof_slate_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 3,
+          "left": "us_wall_clapboard_gf_l",
+          "mids": [
+            "us_wall_clapboard_gf_m"
+          ],
+          "right": "us_wall_clapboard_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 2,
+          "w": 3,
+          "left": "us_roof_slate_ridge_l",
+          "mids": [
+            "us_roof_slate_ridge_m"
+          ],
+          "right": "us_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 3,
+          "w": 3,
+          "left": "us_roof_slate_eave_l",
+          "mids": [
+            "us_roof_slate_eave_m"
+          ],
+          "right": "us_roof_slate_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 4,
+          "w": 3,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 5,
+          "w": 3,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 6,
+          "w": 3,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 7,
+          "w": 3,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 8,
+          "w": 3,
+          "left": "us_wall_clapboard_gf_l",
+          "mids": [
+            "us_wall_clapboard_gf_m"
+          ],
+          "right": "us_wall_clapboard_gf_r"
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "us_prop_skylight_2x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "us_win_arched",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "us_win_arched",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "m032_win_shuttered_1x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "m032_win_shuttered_1x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "m032_door_porch_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "m032_win_shuttered_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "us_win_garage_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "m032_win_shuttered_1x1",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "m032_prop_porch_swing_2x1",
+          "x": 9,
+          "y": 8
+        }
+      ],
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m032_us_suburban_homes/assembled/m032_20_grand_suburban_estate.png"
+    }
+  ]
+}

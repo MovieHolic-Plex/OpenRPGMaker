@@ -1,0 +1,5267 @@
+{
+  "packId": "m046_eu_nordic_modern",
+  "packCode": "m046",
+  "region": "eu",
+  "title": "유럽 북유럽 목조·친환경 모던 20종",
+  "count": 20,
+  "uniqueTilesInPack": 181,
+  "buildings": [
+    {
+      "id": "m046_nyhavn_harbor_townhouse",
+      "packId": "m046_eu_nordic_modern",
+      "packCode": "m046",
+      "region": "eu",
+      "nameKo": "코펜하겐 뉘하운 운하 타운하우스",
+      "nameEn": "Copenhagen Nyhavn Harbor Townhouse",
+      "category": "residential",
+      "style": "eu-nordic-nyhavn",
+      "interior": "house",
+      "width": 5,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m046_eu_nordic_modern",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "copenhagen",
+        "nyhavn",
+        "denmark",
+        "harbor",
+        "townhouse",
+        "nordic",
+        "코펜하겐",
+        "뉘하운",
+        "타운하우스",
+        "북유럽"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "eu_roof_red_ridge_l",
+          "mids": [
+            "eu_roof_red_ridge_m"
+          ],
+          "right": "eu_roof_red_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "eu_roof_red_slope_l",
+          "mids": [
+            "eu_roof_red_slope_mA",
+            "eu_roof_red_slope_mB"
+          ],
+          "right": "eu_roof_red_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "eu_roof_red_eave_l",
+          "mids": [
+            "eu_roof_red_eave_m"
+          ],
+          "right": "eu_roof_red_eave_r"
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "eu_wall_victorian_gf_l",
+          "mids": [
+            "eu_wall_victorian_gf_m"
+          ],
+          "right": "eu_wall_victorian_gf_r"
+        },
+        {
+          "part": "eu_win_shutter",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "eu_win_shutter",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_awning_cafe_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "eu_door_med_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 2,
+          "y": 7
+        }
+      ],
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_nyhavn_harbor_townhouse.png"
+    },
+    {
+      "id": "m046_gamla_stan_townhouse",
+      "packId": "m046_eu_nordic_modern",
+      "packCode": "m046",
+      "region": "eu",
+      "nameKo": "스톡홀름 감라스탄 황토 타운하우스",
+      "nameEn": "Stockholm Gamla Stan Ochre Townhouse",
+      "category": "residential",
+      "style": "eu-nordic-stockholm",
+      "interior": "apartment",
+      "width": 6,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m046_eu_nordic_modern",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "stockholm",
+        "gamla-stan",
+        "sweden",
+        "ochre",
+        "townhouse",
+        "nordic",
+        "스톡홀름",
+        "감라스탄",
+        "타운하우스"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "eu_roof_slate_ridge_l",
+          "mids": [
+            "eu_roof_slate_ridge_m"
+          ],
+          "right": "eu_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "eu_roof_slate_slope_l",
+          "mids": [
+            "eu_roof_slate_slope_mA",
+            "eu_roof_slate_slope_mB"
+          ],
+          "right": "eu_roof_slate_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "eu_roof_slate_eave_l",
+          "mids": [
+            "eu_roof_slate_eave_m"
+          ],
+          "right": "eu_roof_slate_eave_r"
+        },
+        {
+          "part": "m046_crown_nordic_gable_2x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "eu_wall_haussmann_gf_l",
+          "mids": [
+            "eu_wall_haussmann_gf_m"
+          ],
+          "right": "eu_wall_haussmann_gf_r"
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "eu_door_haussmann_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 4,
+          "y": 7
+        }
+      ],
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_gamla_stan_townhouse.png"
+    },
+    {
+      "id": "m046_nordic_cedar_eco_house",
+      "packId": "m046_eu_nordic_modern",
+      "packCode": "m046",
+      "region": "eu",
+      "nameKo": "북유럽 시더·글라스 친환경 주택",
+      "nameEn": "Modern Cedar-and-Glass Nordic Eco-House",
+      "category": "residential",
+      "style": "eu-nordic-eco",
+      "interior": "house",
+      "width": 7,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m046_eu_nordic_modern",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "nordic",
+        "cedar",
+        "glass",
+        "eco-house",
+        "timber",
+        "scandinavian",
+        "친환경주택",
+        "목조주택",
+        "시더"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "eu_deck_nordic_nw",
+          "n": "eu_deck_nordic_n",
+          "ne": "eu_deck_nordic_ne",
+          "w_edge": "eu_deck_nordic_w",
+          "e_edge": "eu_deck_nordic_e",
+          "sw": "eu_deck_nordic_sw",
+          "s": "eu_deck_nordic_s",
+          "se": "eu_deck_nordic_se",
+          "center": [
+            "eu_deck_nordic_cA",
+            "eu_deck_nordic_cB"
+          ]
+        },
+        {
+          "part": "m046_prop_sedum_roof_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "eu_wall_nordic_gf_l",
+          "mids": [
+            "eu_wall_nordic_gf_m"
+          ],
+          "right": "eu_wall_nordic_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 1,
+          "w": 3,
+          "h": 2,
+          "nw": "eu_deck_zinc_nw",
+          "n": "eu_deck_zinc_n",
+          "ne": "eu_deck_zinc_ne",
+          "w_edge": "eu_deck_zinc_w",
+          "e_edge": "eu_deck_zinc_e",
+          "sw": "eu_deck_zinc_sw",
+          "s": "eu_deck_zinc_s",
+          "se": "eu_deck_zinc_se",
+          "center": [
+            "eu_deck_zinc_cA",
+            "eu_deck_zinc_cB"
+          ]
+        },
+        {
+          "part": "eu_prop_solar_2x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 3,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 3,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 3,
+          "left": "gl_wall_glass_dubai_gf_l",
+          "mids": [
+            "gl_wall_glass_dubai_gf_m"
+          ],
+          "right": "gl_wall_glass_dubai_gf_r"
+        },
+        {
+          "part": "m046_win_nordic_glass_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m046_balc_nordic_cedar_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m046_win_nordic_glass_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "eu_door_glass_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 4,
+          "y": 5
+        }
+      ],
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_nordic_cedar_eco_house.png"
+    },
+    {
+      "id": "m046_oslo_fjord_timber_apt",
+      "packId": "m046_eu_nordic_modern",
+      "packCode": "m046",
+      "region": "eu",
+      "nameKo": "오슬로 피오르 목조 아파트",
+      "nameEn": "Oslo Fjord-Side Timber Apartment",
+      "category": "residential",
+      "style": "eu-nordic-timber",
+      "interior": "apartment",
+      "width": 9,
+      "height": 9,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:residential",
+        "pack:m046_eu_nordic_modern",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "oslo",
+        "norway",
+        "fjord",
+        "timber",
+        "apartment",
+        "mass-timber",
+        "오슬로",
+        "목조아파트",
+        "피오르"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "eu_deck_nordic_nw",
+          "n": "eu_deck_nordic_n",
+          "ne": "eu_deck_nordic_ne",
+          "w_edge": "eu_deck_nordic_w",
+          "e_edge": "eu_deck_nordic_e",
+          "sw": "eu_deck_nordic_sw",
+          "s": "eu_deck_nordic_s",
+          "se": "eu_deck_nordic_se",
+          "center": [
+            "eu_deck_nordic_cA",
+            "eu_deck_nordic_cB"
+          ]
+        },
+        {
+          "part": "m046_prop_sedum_roof_2x1",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_skylight_2x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 5,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 5,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 5,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 5,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 5,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 5,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 2,
+          "h": 2,
+          "nw": "eu_deck_nordic_nw",
+          "n": "eu_deck_nordic_n",
+          "ne": "eu_deck_nordic_ne",
+          "w_edge": "eu_deck_nordic_w",
+          "e_edge": "eu_deck_nordic_e",
+          "sw": "eu_deck_nordic_sw",
+          "s": "eu_deck_nordic_s",
+          "se": "eu_deck_nordic_se",
+          "center": [
+            "eu_deck_nordic_cA",
+            "eu_deck_nordic_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 2,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 2,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 2,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 2,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 7,
+          "y": 2,
+          "w": 2,
+          "h": 2,
+          "nw": "eu_deck_nordic_nw",
+          "n": "eu_deck_nordic_n",
+          "ne": "eu_deck_nordic_ne",
+          "w_edge": "eu_deck_nordic_w",
+          "e_edge": "eu_deck_nordic_e",
+          "sw": "eu_deck_nordic_sw",
+          "s": "eu_deck_nordic_s",
+          "se": "eu_deck_nordic_se",
+          "center": [
+            "eu_deck_nordic_cA",
+            "eu_deck_nordic_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 2,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 2,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 2,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 2,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
+          "left": "gl_wall_panelka_gf_l",
+          "mids": [
+            "gl_wall_panelka_gf_m"
+          ],
+          "right": "gl_wall_panelka_gf_r"
+        },
+        {
+          "part": "m046_win_nordic_glass_2x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "m046_balc_nordic_cedar_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "m046_win_nordic_glass_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "m046_win_nordic_glass_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "m046_balc_nordic_cedar_2x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "m046_balc_nordic_cedar_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m046_balc_nordic_cedar_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m046_win_nordic_glass_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "m046_balc_nordic_cedar_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "eu_door_glass_2x1",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "m046_prop_bike_shelter_2x1",
+          "x": 6,
+          "y": 8
+        }
+      ],
+      "dualCells": 31,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_oslo_fjord_timber_apt.png"
+    },
+    {
+      "id": "m046_scandi_fika_bakery",
+      "packId": "m046_eu_nordic_modern",
+      "packCode": "m046",
+      "region": "eu",
+      "nameKo": "스칸디나비아 피카 베이커리 & 로스터리",
+      "nameEn": "Scandinavian Fika Bakery & Coffee Roaster",
+      "category": "commercial",
+      "style": "eu-nordic-cafe",
+      "interior": "cafe",
+      "width": 7,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m046_eu_nordic_modern",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "fika",
+        "bakery",
+        "coffee",
+        "roaster",
+        "cafe",
+        "nordic",
+        "sweden",
+        "피카",
+        "베이커리",
+        "카페"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "eu_roof_slate_ridge_l",
+          "mids": [
+            "eu_roof_slate_ridge_m"
+          ],
+          "right": "eu_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "eu_roof_slate_eave_l",
+          "mids": [
+            "eu_roof_slate_eave_m"
+          ],
+          "right": "eu_roof_slate_eave_r"
+        },
+        {
+          "part": "eu_prop_skylight_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "eu_wall_nordic_gf_l",
+          "mids": [
+            "eu_wall_nordic_gf_m"
+          ],
+          "right": "eu_wall_nordic_gf_r"
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "m046_sign_fika_nordic_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "eu_awning_cafe_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "eu_awning_cafe_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "eu_door_glass_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 4,
+          "y": 5
+        }
+      ],
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_scandi_fika_bakery.png"
+    },
+    {
+      "id": "m046_nordic_furniture_showroom",
+      "packId": "m046_eu_nordic_modern",
+      "packCode": "m046",
+      "region": "eu",
+      "nameKo": "북유럽 미니멀 가구 쇼룸",
+      "nameEn": "Nordic Minimalist Furniture Showroom",
+      "category": "commercial",
+      "style": "eu-nordic-design",
+      "interior": "shop",
+      "width": 9,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m046_eu_nordic_modern",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "furniture",
+        "showroom",
+        "minimalist",
+        "design",
+        "nordic",
+        "scandinavian",
+        "가구쇼룸",
+        "미니멀",
+        "디자인"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "h": 2,
+          "nw": "eu_deck_zinc_nw",
+          "n": "eu_deck_zinc_n",
+          "ne": "eu_deck_zinc_ne",
+          "w_edge": "eu_deck_zinc_w",
+          "e_edge": "eu_deck_zinc_e",
+          "sw": "eu_deck_zinc_sw",
+          "s": "eu_deck_zinc_s",
+          "se": "eu_deck_zinc_se",
+          "center": [
+            "eu_deck_zinc_cA",
+            "eu_deck_zinc_cB"
+          ]
+        },
+        {
+          "part": "eu_prop_skylight_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m046_prop_sedum_roof_2x1",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_skylight_2x1",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "eu_wall_nordic_gf_l",
+          "mids": [
+            "eu_wall_nordic_gf_m"
+          ],
+          "right": "eu_wall_nordic_gf_r"
+        },
+        {
+          "part": "m046_win_nordic_glass_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m046_win_nordic_glass_2x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "m046_win_nordic_glass_2x1",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "m046_balc_nordic_cedar_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "m046_sign_fika_nordic_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_door_glass_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 6,
+          "y": 6
+        }
+      ],
+      "dualCells": 30,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_nordic_furniture_showroom.png"
+    },
+    {
+      "id": "m046_green_roof_ecoblock",
+      "packId": "m046_eu_nordic_modern",
+      "packCode": "m046",
+      "region": "eu",
+      "nameKo": "그린루프 친환경 주거 블록",
+      "nameEn": "Green-Roof Eco-Housing Block",
+      "category": "residential",
+      "style": "eu-nordic-eco",
+      "interior": "apartment",
+      "width": 10,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m046_eu_nordic_modern",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "green-roof",
+        "eco-housing",
+        "sedum",
+        "sustainable",
+        "nordic",
+        "apartment",
+        "그린루프",
+        "친환경",
+        "주거블록"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "eu_deck_nordic_nw",
+          "n": "eu_deck_nordic_n",
+          "ne": "eu_deck_nordic_ne",
+          "w_edge": "eu_deck_nordic_w",
+          "e_edge": "eu_deck_nordic_e",
+          "sw": "eu_deck_nordic_sw",
+          "s": "eu_deck_nordic_s",
+          "se": "eu_deck_nordic_se",
+          "center": [
+            "eu_deck_nordic_cA",
+            "eu_deck_nordic_cB"
+          ]
+        },
+        {
+          "part": "m046_prop_sedum_roof_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m046_prop_sedum_roof_2x1",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "eu_wall_nordic_gf_l",
+          "mids": [
+            "eu_wall_nordic_gf_m"
+          ],
+          "right": "eu_wall_nordic_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 6,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "nw": "eu_deck_nordic_nw",
+          "n": "eu_deck_nordic_n",
+          "ne": "eu_deck_nordic_ne",
+          "w_edge": "eu_deck_nordic_w",
+          "e_edge": "eu_deck_nordic_e",
+          "sw": "eu_deck_nordic_sw",
+          "s": "eu_deck_nordic_s",
+          "se": "eu_deck_nordic_se",
+          "center": [
+            "eu_deck_nordic_cA",
+            "eu_deck_nordic_cB"
+          ]
+        },
+        {
+          "part": "m046_prop_sedum_roof_2x1",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "m046_win_nordic_glass_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m046_win_nordic_glass_2x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "m046_balc_nordic_cedar_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m046_balc_nordic_cedar_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m046_win_nordic_glass_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m046_win_nordic_glass_2x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "m046_balc_nordic_cedar_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m046_balc_nordic_cedar_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "eu_door_glass_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "gl_door_apt_1x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "m046_prop_bike_shelter_2x1",
+          "x": 7,
+          "y": 7
+        }
+      ],
+      "dualCells": 32,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_green_roof_ecoblock.png"
+    },
+    {
+      "id": "m046_solar_passive_townhouse",
+      "packId": "m046_eu_nordic_modern",
+      "packCode": "m046",
+      "region": "eu",
+      "nameKo": "태양광 패시브하우스 연립주택",
+      "nameEn": "Solar-Roof Passive Townhouse",
+      "category": "residential",
+      "style": "eu-nordic-passive",
+      "interior": "house",
+      "width": 8,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m046_eu_nordic_modern",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "solar",
+        "passive-house",
+        "eco",
+        "townhouse",
+        "nordic",
+        "태양광",
+        "패시브하우스",
+        "연립주택"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "gl_roof_steel_ridge_l",
+          "mids": [
+            "gl_roof_steel_ridge_m"
+          ],
+          "right": "gl_roof_steel_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "gl_roof_steel_slope_l",
+          "mids": [
+            "gl_roof_steel_slope_mA",
+            "gl_roof_steel_slope_mB"
+          ],
+          "right": "gl_roof_steel_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "gl_roof_steel_eave_l",
+          "mids": [
+            "gl_roof_steel_eave_m"
+          ],
+          "right": "gl_roof_steel_eave_r"
+        },
+        {
+          "part": "eu_prop_skylight_2x1",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_solar_2x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "eu_prop_solar_2x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "eu_wall_nordic_gf_l",
+          "mids": [
+            "eu_wall_nordic_gf_m"
+          ],
+          "right": "eu_wall_nordic_gf_r"
+        },
+        {
+          "part": "m046_win_nordic_glass_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m046_win_nordic_glass_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m046_balc_nordic_cedar_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m046_balc_nordic_cedar_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "eu_door_glass_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_door_med_1x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 6,
+          "y": 6
+        }
+      ],
+      "dualCells": 19,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_solar_passive_townhouse.png"
+    },
+    {
+      "id": "m046_falu_red_nordic_cottage",
+      "packId": "m046_eu_nordic_modern",
+      "packCode": "m046",
+      "region": "eu",
+      "nameKo": "북유럽 팔루 레드 목조 패밀리 코티지",
+      "nameEn": "Red-Timber Nordic Family Cottage",
+      "category": "residential",
+      "style": "eu-nordic-cottage",
+      "interior": "house",
+      "width": 6,
+      "height": 5,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 4,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m046_eu_nordic_modern",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "falu-red",
+        "cottage",
+        "sweden",
+        "norway",
+        "family-home",
+        "nordic",
+        "코티지",
+        "빨간목조주택",
+        "북유럽주택"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "eu_roof_slate_ridge_l",
+          "mids": [
+            "eu_roof_slate_ridge_m"
+          ],
+          "right": "eu_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "eu_roof_slate_eave_l",
+          "mids": [
+            "eu_roof_slate_eave_m"
+          ],
+          "right": "eu_roof_slate_eave_r"
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "eu_wall_victorian_gf_l",
+          "mids": [
+            "eu_wall_victorian_gf_m"
+          ],
+          "right": "eu_wall_victorian_gf_r"
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "eu_win_shutter",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "eu_win_shutter",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "eu_door_med_1x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 4,
+          "y": 4
+        }
+      ],
+      "dualCells": 7,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_falu_red_nordic_cottage.png"
+    },
+    {
+      "id": "m046_helsinki_func_white_apt",
+      "packId": "m046_eu_nordic_modern",
+      "packCode": "m046",
+      "region": "eu",
+      "nameKo": "헬싱키 기능주의 화이트 아파트",
+      "nameEn": "Helsinki Functionalist White Apartment",
+      "category": "residential",
+      "style": "eu-nordic-functionalist",
+      "interior": "apartment",
+      "width": 9,
+      "height": 9,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:residential",
+        "pack:m046_eu_nordic_modern",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "helsinki",
+        "finland",
+        "functionalist",
+        "white",
+        "modernist",
+        "apartment",
+        "헬싱키",
+        "기능주의",
+        "아파트"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "h": 2,
+          "nw": "eu_deck_zinc_nw",
+          "n": "eu_deck_zinc_n",
+          "ne": "eu_deck_zinc_ne",
+          "w_edge": "eu_deck_zinc_w",
+          "e_edge": "eu_deck_zinc_e",
+          "sw": "eu_deck_zinc_sw",
+          "s": "eu_deck_zinc_s",
+          "se": "eu_deck_zinc_se",
+          "center": [
+            "eu_deck_zinc_cA",
+            "eu_deck_zinc_cB"
+          ]
+        },
+        {
+          "part": "eu_prop_skylight_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_penthouse_2x2",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "m046_balc_nordic_cedar_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m046_balc_nordic_cedar_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "m046_balc_nordic_cedar_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m046_win_nordic_glass_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m046_balc_nordic_cedar_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "eu_door_glass_2x1",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "m046_prop_bike_shelter_2x1",
+          "x": 6,
+          "y": 8
+        }
+      ],
+      "dualCells": 44,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_helsinki_func_white_apt.png"
+    },
+    {
+      "id": "m046_nordic_design_studio",
+      "packId": "m046_eu_nordic_modern",
+      "packCode": "m046",
+      "region": "eu",
+      "nameKo": "북유럽 건축·디자인 스튜디오",
+      "nameEn": "Nordic Design Studio & Architecture Office",
+      "category": "commercial",
+      "style": "eu-nordic-studio",
+      "interior": "office",
+      "width": 8,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m046_eu_nordic_modern",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "design-studio",
+        "architecture",
+        "office",
+        "nordic",
+        "atelier",
+        "디자인스튜디오",
+        "건축사무소",
+        "오피스"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 2,
+          "nw": "eu_deck_zinc_nw",
+          "n": "eu_deck_zinc_n",
+          "ne": "eu_deck_zinc_ne",
+          "w_edge": "eu_deck_zinc_w",
+          "e_edge": "eu_deck_zinc_e",
+          "sw": "eu_deck_zinc_sw",
+          "s": "eu_deck_zinc_s",
+          "se": "eu_deck_zinc_se",
+          "center": [
+            "eu_deck_zinc_cA",
+            "eu_deck_zinc_cB"
+          ]
+        },
+        {
+          "part": "eu_prop_skylight_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m046_crown_nordic_gable_2x2",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_solar_2x1",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "eu_wall_nordic_gf_l",
+          "mids": [
+            "eu_wall_nordic_gf_m"
+          ],
+          "right": "eu_wall_nordic_gf_r"
+        },
+        {
+          "part": "m046_win_nordic_glass_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m046_win_nordic_glass_2x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m046_win_nordic_glass_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m046_win_nordic_glass_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m046_sign_fika_nordic_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_door_glass_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 5,
+          "y": 6
+        }
+      ],
+      "dualCells": 30,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_nordic_design_studio.png"
+    },
+    {
+      "id": "m046_lakeside_sauna_pavilion",
+      "packId": "m046_eu_nordic_modern",
+      "packCode": "m046",
+      "region": "eu",
+      "nameKo": "호숫가 북유럽 사우나 & 목욕 파빌리온",
+      "nameEn": "Lakeside Sauna & Bathhouse Pavilion",
+      "category": "civic",
+      "style": "eu-nordic-sauna",
+      "interior": "bathhouse",
+      "width": 7,
+      "height": 5,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:civic",
+        "pack:m046_eu_nordic_modern",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "sauna",
+        "bathhouse",
+        "lakeside",
+        "finland",
+        "timber",
+        "pavilion",
+        "사우나",
+        "호숫가",
+        "파빌리온"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "eu_roof_slate_ridge_l",
+          "mids": [
+            "eu_roof_slate_ridge_m"
+          ],
+          "right": "eu_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "eu_roof_slate_eave_l",
+          "mids": [
+            "eu_roof_slate_eave_m"
+          ],
+          "right": "eu_roof_slate_eave_r"
+        },
+        {
+          "part": "eu_prop_skylight_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "eu_wall_nordic_gf_l",
+          "mids": [
+            "eu_wall_nordic_gf_m"
+          ],
+          "right": "eu_wall_nordic_gf_r"
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m046_win_nordic_glass_2x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "m046_balc_nordic_cedar_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "eu_door_glass_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m046_win_nordic_glass_2x1",
+          "x": 4,
+          "y": 4
+        }
+      ],
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_lakeside_sauna_pavilion.png"
+    },
+    {
+      "id": "m046_bike_commuter_courtyard",
+      "packId": "m046_eu_nordic_modern",
+      "packCode": "m046",
+      "region": "eu",
+      "nameKo": "자전거 통근자 친환경 중정 주택",
+      "nameEn": "Bike-Commuter Residential Courtyard",
+      "category": "residential",
+      "style": "eu-nordic-courtyard",
+      "interior": "apartment",
+      "width": 11,
+      "height": 8,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:residential",
+        "pack:m046_eu_nordic_modern",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "bike",
+        "courtyard",
+        "copenhagen",
+        "commuter",
+        "eco",
+        "apartment",
+        "자전거",
+        "중정주택",
+        "친환경아파트"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "left": "eu_roof_red_ridge_l",
+          "mids": [
+            "eu_roof_red_ridge_m"
+          ],
+          "right": "eu_roof_red_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "left": "eu_roof_red_eave_l",
+          "mids": [
+            "eu_roof_red_eave_m"
+          ],
+          "right": "eu_roof_red_eave_r"
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "eu_wall_ochre_gf_l",
+          "mids": [
+            "eu_wall_ochre_gf_m"
+          ],
+          "right": "eu_wall_ochre_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "nw": "eu_deck_nordic_nw",
+          "n": "eu_deck_nordic_n",
+          "ne": "eu_deck_nordic_ne",
+          "w_edge": "eu_deck_nordic_w",
+          "e_edge": "eu_deck_nordic_e",
+          "sw": "eu_deck_nordic_sw",
+          "s": "eu_deck_nordic_s",
+          "se": "eu_deck_nordic_se",
+          "center": [
+            "eu_deck_nordic_cA",
+            "eu_deck_nordic_cB"
+          ]
+        },
+        {
+          "part": "m046_prop_sedum_roof_2x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 3,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 3,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 3,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 3,
+          "left": "eu_wall_nordic_gf_l",
+          "mids": [
+            "eu_wall_nordic_gf_m"
+          ],
+          "right": "eu_wall_nordic_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 0,
+          "w": 4,
+          "left": "eu_roof_red_ridge_l",
+          "mids": [
+            "eu_roof_red_ridge_m"
+          ],
+          "right": "eu_roof_red_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 1,
+          "w": 4,
+          "left": "eu_roof_red_eave_l",
+          "mids": [
+            "eu_roof_red_eave_m"
+          ],
+          "right": "eu_roof_red_eave_r"
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 2,
+          "w": 4,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 3,
+          "w": 4,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 4,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 4,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 4,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 4,
+          "left": "eu_wall_ochre_gf_l",
+          "mids": [
+            "eu_wall_ochre_gf_m"
+          ],
+          "right": "eu_wall_ochre_gf_r"
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "m046_balc_nordic_cedar_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m046_win_nordic_glass_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m046_balc_nordic_cedar_2x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m046_balc_nordic_cedar_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "m046_prop_bike_shelter_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "eu_door_glass_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "m046_prop_bike_shelter_2x1",
+          "x": 8,
+          "y": 7
+        }
+      ],
+      "dualCells": 23,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_bike_commuter_courtyard.png"
+    },
+    {
+      "id": "m046_nordic_public_library",
+      "packId": "m046_eu_nordic_modern",
+      "packCode": "m046",
+      "region": "eu",
+      "nameKo": "북유럽 모던 공공 도서관",
+      "nameEn": "Modern Nordic Public Library",
+      "category": "civic",
+      "style": "eu-nordic-civic",
+      "interior": "library",
+      "width": 11,
+      "height": 8,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:civic",
+        "pack:m046_eu_nordic_modern",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "library",
+        "civic",
+        "oodi",
+        "nordic",
+        "timber",
+        "cultural",
+        "도서관",
+        "공공도서관",
+        "북유럽"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 11,
+          "left": "gl_roof_teal_ridge_l",
+          "mids": [
+            "gl_roof_teal_ridge_m"
+          ],
+          "right": "gl_roof_teal_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 11,
+          "left": "gl_roof_teal_eave_l",
+          "mids": [
+            "gl_roof_teal_eave_m"
+          ],
+          "right": "gl_roof_teal_eave_r"
+        },
+        {
+          "part": "eu_prop_skylight_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m046_crown_nordic_gable_2x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_skylight_2x1",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 11,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 11,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 11,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 11,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 11,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 11,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "m046_win_nordic_glass_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m046_win_nordic_glass_2x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "m046_win_nordic_glass_2x1",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "m046_balc_nordic_cedar_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m046_balc_nordic_cedar_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m046_balc_nordic_cedar_2x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 8,
+          "y": 7
+        }
+      ],
+      "dualCells": 26,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_nordic_public_library.png"
+    },
+    {
+      "id": "m046_waterfront_seafood_hall",
+      "packId": "m046_eu_nordic_modern",
+      "packCode": "m046",
+      "region": "eu",
+      "nameKo": "항구 수산물 마켓 홀",
+      "nameEn": "Waterfront Seafood Market Hall",
+      "category": "commercial",
+      "style": "eu-nordic-harbor",
+      "interior": "market",
+      "width": 10,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m046_eu_nordic_modern",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "seafood",
+        "market-hall",
+        "harbor",
+        "waterfront",
+        "bergen",
+        "nordic",
+        "수산시장",
+        "마켓홀",
+        "항구"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "left": "gl_roof_teal_ridge_l",
+          "mids": [
+            "gl_roof_teal_ridge_m"
+          ],
+          "right": "gl_roof_teal_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 10,
+          "left": "gl_roof_teal_slope_l",
+          "mids": [
+            "gl_roof_teal_slope_mA",
+            "gl_roof_teal_slope_mB"
+          ],
+          "right": "gl_roof_teal_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 10,
+          "left": "gl_roof_teal_eave_l",
+          "mids": [
+            "gl_roof_teal_eave_m"
+          ],
+          "right": "gl_roof_teal_eave_r"
+        },
+        {
+          "part": "m046_crown_nordic_gable_2x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_skylight_2x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "eu_prop_skylight_2x1",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "eu_wall_med_l",
+          "mids": [
+            "eu_wall_med_mA",
+            "eu_wall_med_mB"
+          ],
+          "right": "eu_wall_med_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "eu_wall_med_l",
+          "mids": [
+            "eu_wall_med_mA",
+            "eu_wall_med_mB"
+          ],
+          "right": "eu_wall_med_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "eu_wall_med_gf_l",
+          "mids": [
+            "eu_wall_med_gf_m"
+          ],
+          "right": "eu_wall_med_gf_r"
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "m046_sign_fika_nordic_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_door_glass_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 7,
+          "y": 5
+        }
+      ],
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_waterfront_seafood_hall.png"
+    },
+    {
+      "id": "m046_eco_kindergarten_hall",
+      "packId": "m046_eu_nordic_modern",
+      "packCode": "m046",
+      "region": "eu",
+      "nameKo": "친환경 목조 숲속 유치원",
+      "nameEn": "Eco-Kindergarten Timber Hall",
+      "category": "civic",
+      "style": "eu-nordic-eco",
+      "interior": "school",
+      "width": 9,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "pack:m046_eu_nordic_modern",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "kindergarten",
+        "school",
+        "eco",
+        "timber",
+        "green-roof",
+        "nordic",
+        "유치원",
+        "친환경",
+        "목조"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "h": 2,
+          "nw": "eu_deck_nordic_nw",
+          "n": "eu_deck_nordic_n",
+          "ne": "eu_deck_nordic_ne",
+          "w_edge": "eu_deck_nordic_w",
+          "e_edge": "eu_deck_nordic_e",
+          "sw": "eu_deck_nordic_sw",
+          "s": "eu_deck_nordic_s",
+          "se": "eu_deck_nordic_se",
+          "center": [
+            "eu_deck_nordic_cA",
+            "eu_deck_nordic_cB"
+          ]
+        },
+        {
+          "part": "m046_prop_sedum_roof_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m046_prop_sedum_roof_2x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "m046_prop_sedum_roof_2x1",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 9,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "eu_wall_nordic_gf_l",
+          "mids": [
+            "eu_wall_nordic_gf_m"
+          ],
+          "right": "eu_wall_nordic_gf_r"
+        },
+        {
+          "part": "m046_win_nordic_glass_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "m046_win_nordic_glass_2x1",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "eu_awning_gelato_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "eu_awning_gelato_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "m046_prop_bike_shelter_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_door_glass_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 6,
+          "y": 5
+        }
+      ],
+      "dualCells": 23,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_eco_kindergarten_hall.png"
+    },
+    {
+      "id": "m046_organic_grocery_deli",
+      "packId": "m046_eu_nordic_modern",
+      "packCode": "m046",
+      "region": "eu",
+      "nameKo": "북유럽 오가닉 식료품 & 델리",
+      "nameEn": "Nordic Organic Grocery & Deli",
+      "category": "commercial",
+      "style": "eu-nordic-retail",
+      "interior": "shop",
+      "width": 8,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m046_eu_nordic_modern",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "organic",
+        "grocery",
+        "deli",
+        "market",
+        "nordic",
+        "eco",
+        "오가닉",
+        "식료품점",
+        "델리"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 2,
+          "nw": "eu_deck_nordic_nw",
+          "n": "eu_deck_nordic_n",
+          "ne": "eu_deck_nordic_ne",
+          "w_edge": "eu_deck_nordic_w",
+          "e_edge": "eu_deck_nordic_e",
+          "sw": "eu_deck_nordic_sw",
+          "s": "eu_deck_nordic_s",
+          "se": "eu_deck_nordic_se",
+          "center": [
+            "eu_deck_nordic_cA",
+            "eu_deck_nordic_cB"
+          ]
+        },
+        {
+          "part": "eu_prop_solar_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m046_prop_sedum_roof_2x1",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "eu_wall_nordic_gf_l",
+          "mids": [
+            "eu_wall_nordic_gf_m"
+          ],
+          "right": "eu_wall_nordic_gf_r"
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "m046_sign_fika_nordic_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "eu_awning_gelato_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "eu_awning_cafe_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_door_glass_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 5,
+          "y": 5
+        }
+      ],
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_organic_grocery_deli.png"
+    },
+    {
+      "id": "m046_boutique_nordic_hotel",
+      "packId": "m046_eu_nordic_modern",
+      "packCode": "m046",
+      "region": "eu",
+      "nameKo": "부티크 북유럽 디자인 호텔",
+      "nameEn": "Boutique Nordic Design Hotel",
+      "category": "commercial",
+      "style": "eu-nordic-hotel",
+      "interior": "hotel",
+      "width": 10,
+      "height": 10,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "pack:m046_eu_nordic_modern",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "boutique-hotel",
+        "design-hotel",
+        "nordic",
+        "scandinavian",
+        "hotel",
+        "부티크호텔",
+        "디자인호텔"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "eu_deck_zinc_nw",
+          "n": "eu_deck_zinc_n",
+          "ne": "eu_deck_zinc_ne",
+          "w_edge": "eu_deck_zinc_w",
+          "e_edge": "eu_deck_zinc_e",
+          "sw": "eu_deck_zinc_sw",
+          "s": "eu_deck_zinc_s",
+          "se": "eu_deck_zinc_se",
+          "center": [
+            "eu_deck_zinc_cA",
+            "eu_deck_zinc_cB"
+          ]
+        },
+        {
+          "part": "m046_crown_nordic_gable_2x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_solar_2x1",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_solar_2x1",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 6,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 6,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 6,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 6,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 6,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 6,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 2,
+          "h": 2,
+          "nw": "eu_deck_nordic_nw",
+          "n": "eu_deck_nordic_n",
+          "ne": "eu_deck_nordic_ne",
+          "w_edge": "eu_deck_nordic_w",
+          "e_edge": "eu_deck_nordic_e",
+          "sw": "eu_deck_nordic_sw",
+          "s": "eu_deck_nordic_s",
+          "se": "eu_deck_nordic_se",
+          "center": [
+            "eu_deck_nordic_cA",
+            "eu_deck_nordic_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 2,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 2,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 2,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 2,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 8,
+          "y": 2,
+          "w": 2,
+          "h": 2,
+          "nw": "eu_deck_nordic_nw",
+          "n": "eu_deck_nordic_n",
+          "ne": "eu_deck_nordic_ne",
+          "w_edge": "eu_deck_nordic_w",
+          "e_edge": "eu_deck_nordic_e",
+          "sw": "eu_deck_nordic_sw",
+          "s": "eu_deck_nordic_s",
+          "se": "eu_deck_nordic_se",
+          "center": [
+            "eu_deck_nordic_cA",
+            "eu_deck_nordic_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 4,
+          "w": 2,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 2,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 2,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 7,
+          "w": 2,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 10,
+          "left": "eu_wall_nordic_gf_l",
+          "mids": [
+            "eu_wall_nordic_gf_m"
+          ],
+          "right": "eu_wall_nordic_gf_r"
+        },
+        {
+          "part": "m046_win_nordic_glass_2x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "m046_win_nordic_glass_2x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "m046_balc_nordic_cedar_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m046_win_nordic_glass_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m046_win_nordic_glass_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m046_balc_nordic_cedar_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "m046_balc_nordic_cedar_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "m046_sign_fika_nordic_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "eu_awning_cafe_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "eu_awning_cafe_2x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "eu_door_glass_2x1",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 7,
+          "y": 9
+        }
+      ],
+      "dualCells": 36,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_boutique_nordic_hotel.png"
+    },
+    {
+      "id": "m046_twin_timber_concrete_loft",
+      "packId": "m046_eu_nordic_modern",
+      "packCode": "m046",
+      "region": "eu",
+      "nameKo": "트윈 목조·콘크리트 로프트 블록",
+      "nameEn": "Twin Timber-Concrete Loft Block",
+      "category": "residential",
+      "style": "eu-nordic-loft",
+      "interior": "apartment",
+      "width": 12,
+      "height": 9,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m046_eu_nordic_modern",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "twin-loft",
+        "timber",
+        "concrete",
+        "malmo",
+        "oslo",
+        "waterfront",
+        "로프트",
+        "목조콘크리트",
+        "트윈블록"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "eu_deck_nordic_nw",
+          "n": "eu_deck_nordic_n",
+          "ne": "eu_deck_nordic_ne",
+          "w_edge": "eu_deck_nordic_w",
+          "e_edge": "eu_deck_nordic_e",
+          "sw": "eu_deck_nordic_sw",
+          "s": "eu_deck_nordic_s",
+          "se": "eu_deck_nordic_se",
+          "center": [
+            "eu_deck_nordic_cA",
+            "eu_deck_nordic_cB"
+          ]
+        },
+        {
+          "part": "m046_prop_sedum_roof_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_skylight_2x1",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "left": "eu_wall_nordic_gf_l",
+          "mids": [
+            "eu_wall_nordic_gf_m"
+          ],
+          "right": "eu_wall_nordic_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 3,
+          "w": 2,
+          "h": 2,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 2,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 2,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 2,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 2,
+          "left": "gl_wall_glass_dubai_gf_l",
+          "mids": [
+            "gl_wall_glass_dubai_gf_m"
+          ],
+          "right": "gl_wall_glass_dubai_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 7,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "part": "eu_prop_solar_2x1",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 2,
+          "w": 5,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 3,
+          "w": 5,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 5,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 5,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 5,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 5,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 8,
+          "w": 5,
+          "left": "gl_wall_panelka_gf_l",
+          "mids": [
+            "gl_wall_panelka_gf_m"
+          ],
+          "right": "gl_wall_panelka_gf_r"
+        },
+        {
+          "part": "m046_win_nordic_glass_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m046_balc_nordic_cedar_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m046_win_nordic_glass_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m046_balc_nordic_cedar_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m046_win_nordic_glass_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_door_glass_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "m046_win_nordic_glass_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "m046_prop_bike_shelter_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "m046_balc_nordic_cedar_2x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "m046_win_nordic_glass_2x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "m046_balc_nordic_cedar_2x1",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "m046_win_nordic_glass_2x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "eu_door_glass_2x1",
+          "x": 9,
+          "y": 8
+        }
+      ],
+      "dualCells": 37,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_twin_timber_concrete_loft.png"
+    },
+    {
+      "id": "m046_flagship_nordic_cultural_center",
+      "packId": "m046_eu_nordic_modern",
+      "packCode": "m046",
+      "region": "eu",
+      "nameKo": "북유럽 플래그십 문화센터",
+      "nameEn": "Flagship Nordic Cultural Center",
+      "category": "civic",
+      "style": "eu-nordic-landmark",
+      "interior": "museum",
+      "width": 13,
+      "height": 11,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "pack:m046_eu_nordic_modern",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "cultural-center",
+        "landmark",
+        "museum",
+        "concert-hall",
+        "nordic",
+        "scandinavian",
+        "문화센터",
+        "랜드마크",
+        "미술관"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "eu_deck_nordic_nw",
+          "n": "eu_deck_nordic_n",
+          "ne": "eu_deck_nordic_ne",
+          "w_edge": "eu_deck_nordic_w",
+          "e_edge": "eu_deck_nordic_e",
+          "sw": "eu_deck_nordic_sw",
+          "s": "eu_deck_nordic_s",
+          "se": "eu_deck_nordic_se",
+          "center": [
+            "eu_deck_nordic_cA",
+            "eu_deck_nordic_cB"
+          ]
+        },
+        {
+          "part": "m046_prop_sedum_roof_2x1",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "m046_crown_nordic_gable_2x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "m046_prop_sedum_roof_2x1",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 7,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 7,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 7,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA",
+            "eu_wall_nordic_mB"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "left": "gl_roof_teal_ridge_l",
+          "mids": [
+            "gl_roof_teal_ridge_m"
+          ],
+          "right": "gl_roof_teal_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "left": "gl_roof_teal_eave_l",
+          "mids": [
+            "gl_roof_teal_eave_m"
+          ],
+          "right": "gl_roof_teal_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 2,
+          "w": 3,
+          "left": "gl_roof_teal_ridge_l",
+          "mids": [
+            "gl_roof_teal_ridge_m"
+          ],
+          "right": "gl_roof_teal_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 3,
+          "w": 3,
+          "left": "gl_roof_teal_eave_l",
+          "mids": [
+            "gl_roof_teal_eave_m"
+          ],
+          "right": "gl_roof_teal_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 4,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 5,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 6,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 7,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 13,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 13,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 13,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "m046_win_nordic_glass_2x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "m046_win_nordic_glass_2x1",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "m046_win_nordic_glass_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m046_win_nordic_glass_2x1",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "m046_balc_nordic_cedar_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m046_balc_nordic_cedar_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m046_win_nordic_glass_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m046_win_nordic_glass_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "m046_win_nordic_glass_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "m046_win_nordic_glass_2x1",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "m046_prop_bike_shelter_2x1",
+          "x": 0,
+          "y": 10
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 2,
+          "y": 10
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 7,
+          "y": 10
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 9,
+          "y": 10
+        },
+        {
+          "part": "m046_prop_bike_shelter_2x1",
+          "x": 11,
+          "y": 10
+        }
+      ],
+      "dualCells": 55,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m046_eu_nordic_modern/assembled/m046_flagship_nordic_cultural_center.png"
+    }
+  ]
+}

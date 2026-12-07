@@ -1,0 +1,5200 @@
+{
+  "packId": "m060_sea_harbor_stilt",
+  "packCode": "m060",
+  "region": "sea",
+  "title": "동남아 항구·수산시장·고상가옥 20종",
+  "count": 20,
+  "uniqueTilesInPack": 190,
+  "buildings": [
+    {
+      "id": "m060_waterfront_fish_market",
+      "packId": "m060_sea_harbor_stilt",
+      "packCode": "m060",
+      "region": "sea",
+      "nameKo": "부두 함석 수산시장 홀",
+      "nameEn": "Waterfront Tin-Roof Fish Market Hall",
+      "category": "market",
+      "style": "sea-harbor-market",
+      "interior": "fish_market",
+      "width": 12,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:market",
+        "pack:m060_sea_harbor_stilt",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "수산시장",
+        "어시장",
+        "부두시장",
+        "함석지붕",
+        "자카르타",
+        "마닐라",
+        "fish-market",
+        "harbor",
+        "tin-roof",
+        "seafood"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "sea_roof_tin_blue_ridge_l",
+          "mids": [
+            "sea_roof_tin_blue_ridge_m"
+          ],
+          "right": "sea_roof_tin_blue_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "sea_roof_tin_blue_slope_l",
+          "mids": [
+            "sea_roof_tin_blue_slope_mA",
+            "sea_roof_tin_blue_slope_mB"
+          ],
+          "right": "sea_roof_tin_blue_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "sea_roof_tin_blue_eave_l",
+          "mids": [
+            "sea_roof_tin_blue_eave_m"
+          ],
+          "right": "sea_roof_tin_blue_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "sea_wall_conc_gf_l",
+          "mids": [
+            "sea_wall_conc_gf_m"
+          ],
+          "right": "sea_wall_conc_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 1,
+          "w": 4,
+          "left": "sea_roof_tin_red_ridge_l",
+          "mids": [
+            "sea_roof_tin_red_ridge_m"
+          ],
+          "right": "sea_roof_tin_red_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 2,
+          "w": 4,
+          "left": "sea_roof_tin_red_eave_l",
+          "mids": [
+            "sea_roof_tin_red_eave_m"
+          ],
+          "right": "sea_roof_tin_red_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 3,
+          "w": 4,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA",
+            "sea_wall_teal_mB"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 4,
+          "w": 4,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA",
+            "sea_wall_teal_mB"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 4,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA",
+            "sea_wall_teal_mB"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 4,
+          "left": "sea_wall_teal_gf_l",
+          "mids": [
+            "sea_wall_teal_gf_m"
+          ],
+          "right": "sea_wall_teal_gf_r"
+        },
+        {
+          "part": "m060_prop_vent_monitor_2x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "m060_prop_vent_monitor_2x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "sea_prop_water_tank",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "sea_sign_market_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "sea_awning_tarp_blue_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sea_awning_tarp_orange_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "sea_awning_tarp_blue_2x1",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "sea_door_shutter_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m060_prop_fish_crate_stall_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "sea_door_shutter_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "m060_prop_fish_crate_stall_2x1",
+          "x": 9,
+          "y": 6
+        }
+      ],
+      "dualCells": 27,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m060_sea_harbor_stilt/assembled/m060_waterfront_fish_market.png"
+    },
+    {
+      "id": "m060_mekong_stilt_house",
+      "packId": "m060_sea_harbor_stilt",
+      "packCode": "m060",
+      "region": "sea",
+      "nameKo": "메콩 목조 고상가옥",
+      "nameEn": "Mekong Timber Stilt Village House",
+      "category": "residential",
+      "style": "sea-mekong-stilt",
+      "interior": "stilt_house",
+      "width": 6,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m060_sea_harbor_stilt",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "고상가옥",
+        "메콩",
+        "수상가옥",
+        "목조주택",
+        "초가지붕",
+        "mekong",
+        "stilt-house",
+        "village",
+        "thatch",
+        "timber"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "sea_roof_thatch_ridge_l",
+          "mids": [
+            "sea_roof_thatch_ridge_m"
+          ],
+          "right": "sea_roof_thatch_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "sea_roof_thatch_slope_l",
+          "mids": [
+            "sea_roof_thatch_slope_mA",
+            "sea_roof_thatch_slope_mB"
+          ],
+          "right": "sea_roof_thatch_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "sea_roof_thatch_eave_l",
+          "mids": [
+            "sea_roof_thatch_eave_m"
+          ],
+          "right": "sea_roof_thatch_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA",
+            "sea_wall_teak_mB"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA",
+            "sea_wall_teak_mB"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "sea_wall_teak_gf_l",
+          "mids": [
+            "sea_wall_teak_gf_m"
+          ],
+          "right": "sea_wall_teak_gf_r"
+        },
+        {
+          "part": "sea_prop_sat_dish",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sea_win_balc",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "sea_win_balc",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "sea_awning_tarp_blue_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "m060_prop_stilt_pilings_2x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "m060_door_stilt_gangway_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m060_prop_stilt_pilings_2x1",
+          "x": 4,
+          "y": 5
+        }
+      ],
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m060_sea_harbor_stilt/assembled/m060_mekong_stilt_house.png"
+    },
+    {
+      "id": "m060_riverside_boat_workshop",
+      "packId": "m060_sea_harbor_stilt",
+      "packCode": "m060",
+      "region": "sea",
+      "nameKo": "강변 목선 수리 공방",
+      "nameEn": "Riverside Boat-Repair Workshop",
+      "category": "industrial",
+      "style": "sea-mekong-stilt",
+      "interior": "boat_workshop",
+      "width": 9,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "pack:m060_sea_harbor_stilt",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "조선소",
+        "목선수리",
+        "보트공방",
+        "강변공방",
+        "메콩",
+        "boat-repair",
+        "shipwright",
+        "riverside",
+        "workshop",
+        "timber"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "sea_roof_tin_red_ridge_l",
+          "mids": [
+            "sea_roof_tin_red_ridge_m"
+          ],
+          "right": "sea_roof_tin_red_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "sea_roof_tin_red_eave_l",
+          "mids": [
+            "sea_roof_tin_red_eave_m"
+          ],
+          "right": "sea_roof_tin_red_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA",
+            "sea_wall_teak_mB"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA",
+            "sea_wall_teak_mB"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA",
+            "sea_wall_teak_mB"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "sea_wall_teak_gf_l",
+          "mids": [
+            "sea_wall_teak_gf_m"
+          ],
+          "right": "sea_wall_teak_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 1,
+          "w": 3,
+          "left": "sea_roof_thatch_ridge_l",
+          "mids": [
+            "sea_roof_thatch_ridge_m"
+          ],
+          "right": "sea_roof_thatch_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 2,
+          "w": 3,
+          "left": "sea_roof_thatch_eave_l",
+          "mids": [
+            "sea_roof_thatch_eave_m"
+          ],
+          "right": "sea_roof_thatch_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 3,
+          "w": 3,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA",
+            "sea_wall_teak_mB"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 3,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA",
+            "sea_wall_teak_mB"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 3,
+          "left": "sea_wall_teak_gf_l",
+          "mids": [
+            "sea_wall_teak_gf_m"
+          ],
+          "right": "sea_wall_teak_gf_r"
+        },
+        {
+          "part": "m060_prop_vent_monitor_2x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "sea_sign_market_2x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "sea_awning_tarp_orange_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m060_prop_stilt_pilings_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m060_door_stilt_gangway_2x1",
+          "x": 6,
+          "y": 5
+        }
+      ],
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m060_sea_harbor_stilt/assembled/m060_riverside_boat_workshop.png"
+    },
+    {
+      "id": "m060_port_customs_warehouse",
+      "packId": "m060_sea_harbor_stilt",
+      "packCode": "m060",
+      "region": "sea",
+      "nameKo": "항만 화물 세관 창고",
+      "nameEn": "Port Cargo Customs Warehouse",
+      "category": "industrial",
+      "style": "sea-port-industrial",
+      "interior": "customs_warehouse",
+      "width": 11,
+      "height": 8,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "pack:m060_sea_harbor_stilt",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "세관창고",
+        "화물창고",
+        "항만물류",
+        "보세창고",
+        "자카르타항",
+        "customs",
+        "cargo-warehouse",
+        "port",
+        "freight",
+        "crane"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 3,
+          "nw": "sea_deck_metal_nw",
+          "n": "sea_deck_metal_n",
+          "ne": "sea_deck_metal_ne",
+          "w_edge": "sea_deck_metal_w",
+          "e_edge": "sea_deck_metal_e",
+          "sw": "sea_deck_metal_sw",
+          "s": "sea_deck_metal_s",
+          "se": "sea_deck_metal_se",
+          "center": [
+            "sea_deck_metal_cA",
+            "sea_deck_metal_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "gl_wall_industrial_gf_l",
+          "mids": [
+            "gl_wall_industrial_gf_m"
+          ],
+          "right": "gl_wall_industrial_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 7,
+          "y": 1,
+          "w": 4,
+          "h": 2,
+          "nw": "sea_deck_conc_nw",
+          "n": "sea_deck_conc_n",
+          "ne": "sea_deck_conc_ne",
+          "w_edge": "sea_deck_conc_w",
+          "e_edge": "sea_deck_conc_e",
+          "sw": "sea_deck_conc_sw",
+          "s": "sea_deck_conc_s",
+          "se": "sea_deck_conc_se",
+          "center": [
+            "sea_deck_conc_cA",
+            "sea_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 3,
+          "w": 4,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 4,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 4,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 4,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 4,
+          "left": "sea_wall_conc_gf_l",
+          "mids": [
+            "sea_wall_conc_gf_m"
+          ],
+          "right": "sea_wall_conc_gf_r"
+        },
+        {
+          "part": "m060_prop_harbor_crane_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m060_prop_vent_monitor_2x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "sea_prop_ac_unit",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "sea_prop_sat_dish",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 8,
+          "y": 7
+        }
+      ],
+      "dualCells": 24,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m060_sea_harbor_stilt/assembled/m060_port_customs_warehouse.png"
+    },
+    {
+      "id": "m060_spice_coffee_depot",
+      "packId": "m060_sea_harbor_stilt",
+      "packCode": "m060",
+      "region": "sea",
+      "nameKo": "향신료·원두 가공 창고",
+      "nameEn": "Spice & Coffee Bean Processing Depot",
+      "category": "industrial",
+      "style": "sea-colonial-depot",
+      "interior": "spice_depot",
+      "width": 10,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "pack:m060_sea_harbor_stilt",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "향신료",
+        "커피원두",
+        "가공창고",
+        "무역창고",
+        "열대농산",
+        "spice-depot",
+        "coffee-bean",
+        "roastery",
+        "processing",
+        "warehouse"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "sea_roof_terra_ridge_l",
+          "mids": [
+            "sea_roof_terra_ridge_m"
+          ],
+          "right": "sea_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "sea_roof_terra_slope_l",
+          "mids": [
+            "sea_roof_terra_slope_mA",
+            "sea_roof_terra_slope_mB"
+          ],
+          "right": "sea_roof_terra_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "sea_roof_terra_eave_l",
+          "mids": [
+            "sea_roof_terra_eave_m"
+          ],
+          "right": "sea_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "sea_wall_yellow_gf_l",
+          "mids": [
+            "sea_wall_yellow_gf_m"
+          ],
+          "right": "sea_wall_yellow_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 6,
+          "y": 1,
+          "w": 4,
+          "h": 2,
+          "nw": "sea_deck_conc_nw",
+          "n": "sea_deck_conc_n",
+          "ne": "sea_deck_conc_ne",
+          "w_edge": "sea_deck_conc_w",
+          "e_edge": "sea_deck_conc_e",
+          "sw": "sea_deck_conc_sw",
+          "s": "sea_deck_conc_s",
+          "se": "sea_deck_conc_se",
+          "center": [
+            "sea_deck_conc_cA",
+            "sea_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 3,
+          "w": 4,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA",
+            "sea_wall_teak_mB"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 4,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA",
+            "sea_wall_teak_mB"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 4,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA",
+            "sea_wall_teak_mB"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 4,
+          "left": "sea_wall_teak_gf_l",
+          "mids": [
+            "sea_wall_teak_gf_m"
+          ],
+          "right": "sea_wall_teak_gf_r"
+        },
+        {
+          "part": "m060_prop_vent_monitor_2x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "sea_prop_solar_2x1",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "sea_sign_market_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "sea_awning_striped_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sea_awning_tarp_orange_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "sea_door_teak_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m060_prop_fish_crate_stall_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "sea_door_shutter_2x1",
+          "x": 7,
+          "y": 6
+        }
+      ],
+      "dualCells": 21,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m060_sea_harbor_stilt/assembled/m060_spice_coffee_depot.png"
+    },
+    {
+      "id": "m060_tropical_ice_factory",
+      "packId": "m060_sea_harbor_stilt",
+      "packCode": "m060",
+      "region": "sea",
+      "nameKo": "열대 제빙·냉동 창고",
+      "nameEn": "Tropical Ice-Factory & Cold Storage",
+      "category": "industrial",
+      "style": "sea-port-industrial",
+      "interior": "ice_factory",
+      "width": 11,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "pack:m060_sea_harbor_stilt",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "제빙공장",
+        "냉동창고",
+        "수산냉장",
+        "항구공장",
+        "얼음공장",
+        "ice-factory",
+        "cold-storage",
+        "harbor",
+        "industrial",
+        "cooling"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 11,
+          "h": 3,
+          "nw": "sea_deck_metal_nw",
+          "n": "sea_deck_metal_n",
+          "ne": "sea_deck_metal_ne",
+          "w_edge": "sea_deck_metal_w",
+          "e_edge": "sea_deck_metal_e",
+          "sw": "sea_deck_metal_sw",
+          "s": "sea_deck_metal_s",
+          "se": "sea_deck_metal_se",
+          "center": [
+            "sea_deck_metal_cA",
+            "sea_deck_metal_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 11,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA",
+            "sea_wall_teal_mB"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 11,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA",
+            "sea_wall_teal_mB"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 11,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 11,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 11,
+          "left": "sea_wall_conc_gf_l",
+          "mids": [
+            "sea_wall_conc_gf_m"
+          ],
+          "right": "sea_wall_conc_gf_r"
+        },
+        {
+          "part": "gl_prop_cooling_tower_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m060_prop_vent_monitor_2x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "sea_prop_ac_unit",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "m060_prop_harbor_crane_2x2",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "sea_sign_market_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m060_prop_fish_crate_stall_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 8,
+          "y": 7
+        }
+      ],
+      "dualCells": 30,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m060_sea_harbor_stilt/assembled/m060_tropical_ice_factory.png"
+    },
+    {
+      "id": "m060_fishermans_cooperative",
+      "packId": "m060_sea_harbor_stilt",
+      "packCode": "m060",
+      "region": "sea",
+      "nameKo": "연안 어업협동조합 회관",
+      "nameEn": "Coastal Fisherman's Cooperative",
+      "category": "civic",
+      "style": "sea-harbor-civic",
+      "interior": "fish_coop",
+      "width": 9,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:civic",
+        "pack:m060_sea_harbor_stilt",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "어업협동조합",
+        "수협",
+        "어촌회관",
+        "항구조합",
+        "연안어업",
+        "fishermans-coop",
+        "cooperative",
+        "coastal",
+        "harbor",
+        "civic"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "left": "sea_roof_tin_blue_ridge_l",
+          "mids": [
+            "sea_roof_tin_blue_ridge_m"
+          ],
+          "right": "sea_roof_tin_blue_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 9,
+          "left": "sea_roof_tin_blue_slope_l",
+          "mids": [
+            "sea_roof_tin_blue_slope_mA",
+            "sea_roof_tin_blue_slope_mB"
+          ],
+          "right": "sea_roof_tin_blue_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 9,
+          "left": "sea_roof_tin_blue_eave_l",
+          "mids": [
+            "sea_roof_tin_blue_eave_m"
+          ],
+          "right": "sea_roof_tin_blue_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA",
+            "sea_wall_teal_mB"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA",
+            "sea_wall_teal_mB"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "sea_wall_conc_gf_l",
+          "mids": [
+            "sea_wall_conc_gf_m"
+          ],
+          "right": "sea_wall_conc_gf_r"
+        },
+        {
+          "part": "sea_prop_water_tank",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "m060_prop_vent_monitor_2x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "sea_prop_sat_dish",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "sea_sign_market_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "sea_awning_tarp_blue_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sea_awning_tarp_blue_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "sea_door_fivefoot_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m060_prop_fish_crate_stall_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "sea_door_fivefoot_2x1",
+          "x": 6,
+          "y": 6
+        }
+      ],
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m060_sea_harbor_stilt/assembled/m060_fishermans_cooperative.png"
+    },
+    {
+      "id": "m060_coral_ferry_office",
+      "packId": "m060_sea_harbor_stilt",
+      "packCode": "m060",
+      "region": "sea",
+      "nameKo": "산호항 페리 매표소",
+      "nameEn": "Coral-Port Ferry Ticket Office",
+      "category": "transit",
+      "style": "sea-coastal-transit",
+      "interior": "ferry_terminal",
+      "width": 8,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:transit",
+        "pack:m060_sea_harbor_stilt",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "페리터미널",
+        "여객선매표소",
+        "선착장",
+        "산호항",
+        "도선장",
+        "ferry",
+        "ticket-office",
+        "terminal",
+        "coral-port",
+        "transit"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "sea_deck_conc_nw",
+          "n": "sea_deck_conc_n",
+          "ne": "sea_deck_conc_ne",
+          "w_edge": "sea_deck_conc_w",
+          "e_edge": "sea_deck_conc_e",
+          "sw": "sea_deck_conc_sw",
+          "s": "sea_deck_conc_s",
+          "se": "sea_deck_conc_se",
+          "center": [
+            "sea_deck_conc_cA",
+            "sea_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 1,
+          "w": 4,
+          "left": "sea_roof_tin_blue_ridge_l",
+          "mids": [
+            "sea_roof_tin_blue_ridge_m"
+          ],
+          "right": "sea_roof_tin_blue_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 4,
+          "left": "sea_roof_tin_blue_eave_l",
+          "mids": [
+            "sea_roof_tin_blue_eave_m"
+          ],
+          "right": "sea_roof_tin_blue_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 4,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA",
+            "sea_wall_pink_mB"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 4,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA",
+            "sea_wall_pink_mB"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 4,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA",
+            "sea_wall_pink_mB"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 4,
+          "left": "sea_wall_pink_gf_l",
+          "mids": [
+            "sea_wall_pink_gf_m"
+          ],
+          "right": "sea_wall_pink_gf_r"
+        },
+        {
+          "part": "m060_prop_beacon_tower_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "sea_sign_vert_1x2",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "sea_awning_striped_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sea_prop_palm_planter_1x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "sea_door_glass_2x1",
+          "x": 5,
+          "y": 6
+        }
+      ],
+      "dualCells": 19,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m060_sea_harbor_stilt/assembled/m060_coral_ferry_office.png"
+    },
+    {
+      "id": "m060_tin_rice_mill",
+      "packId": "m060_sea_harbor_stilt",
+      "packCode": "m060",
+      "region": "sea",
+      "nameKo": "함석 지붕 정미소 창고",
+      "nameEn": "Tin-Roof Rice-Mill Warehouse",
+      "category": "industrial",
+      "style": "sea-agro-industrial",
+      "interior": "rice_mill",
+      "width": 10,
+      "height": 8,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "pack:m060_sea_harbor_stilt",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "정미소",
+        "쌀창고",
+        "함석창고",
+        "메콩델타",
+        "곡물창고",
+        "rice-mill",
+        "grain-warehouse",
+        "tin-roof",
+        "mekong",
+        "industrial"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "sea_roof_tin_red_ridge_l",
+          "mids": [
+            "sea_roof_tin_red_ridge_m"
+          ],
+          "right": "sea_roof_tin_red_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "sea_roof_tin_red_slope_l",
+          "mids": [
+            "sea_roof_tin_red_slope_mA",
+            "sea_roof_tin_red_slope_mB"
+          ],
+          "right": "sea_roof_tin_red_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "sea_roof_tin_red_eave_l",
+          "mids": [
+            "sea_roof_tin_red_eave_m"
+          ],
+          "right": "sea_roof_tin_red_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "sea_wall_conc_gf_l",
+          "mids": [
+            "sea_wall_conc_gf_m"
+          ],
+          "right": "sea_wall_conc_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 7,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "nw": "sea_deck_metal_nw",
+          "n": "sea_deck_metal_n",
+          "ne": "sea_deck_metal_ne",
+          "w_edge": "sea_deck_metal_w",
+          "e_edge": "sea_deck_metal_e",
+          "sw": "sea_deck_metal_sw",
+          "s": "sea_deck_metal_s",
+          "se": "sea_deck_metal_se",
+          "center": [
+            "sea_deck_metal_cA",
+            "sea_deck_metal_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 3,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 3,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 3,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 3,
+          "left": "sea_wall_conc_gf_l",
+          "mids": [
+            "sea_wall_conc_gf_m"
+          ],
+          "right": "sea_wall_conc_gf_r"
+        },
+        {
+          "part": "m060_prop_vent_monitor_2x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "m060_prop_vent_monitor_2x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "sea_prop_water_tank",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "sea_awning_tarp_orange_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sea_door_shutter_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "sea_prop_palm_planter_1x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "sea_door_wood_1x1",
+          "x": 8,
+          "y": 7
+        }
+      ],
+      "dualCells": 18,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m060_sea_harbor_stilt/assembled/m060_tin_rice_mill.png"
+    },
+    {
+      "id": "m060_garment_textile_workshop",
+      "packId": "m060_sea_harbor_stilt",
+      "packCode": "m060",
+      "region": "sea",
+      "nameKo": "봉제·섬유 작업장 빌딩",
+      "nameEn": "Garment & Textile Workshop Building",
+      "category": "industrial",
+      "style": "sea-urban-workshop",
+      "interior": "textile_workshop",
+      "width": 9,
+      "height": 9,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "pack:m060_sea_harbor_stilt",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "봉제공장",
+        "섬유작업장",
+        "의류공방",
+        "동남아공장",
+        "작업장",
+        "garment",
+        "textile",
+        "workshop",
+        "sewing-factory",
+        "industrial"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "h": 3,
+          "nw": "sea_deck_conc_nw",
+          "n": "sea_deck_conc_n",
+          "ne": "sea_deck_conc_ne",
+          "w_edge": "sea_deck_conc_w",
+          "e_edge": "sea_deck_conc_e",
+          "sw": "sea_deck_conc_sw",
+          "s": "sea_deck_conc_s",
+          "se": "sea_deck_conc_se",
+          "center": [
+            "sea_deck_conc_cA",
+            "sea_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
+          "left": "sea_wall_conc_gf_l",
+          "mids": [
+            "sea_wall_conc_gf_m"
+          ],
+          "right": "sea_wall_conc_gf_r"
+        },
+        {
+          "part": "sea_prop_penthouse_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "sea_prop_water_tank",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "m060_prop_vent_monitor_2x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "sea_prop_solar_2x1",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "sea_prop_ac_unit",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sea_prop_ac_unit",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "sea_sign_vert_1x2",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "sea_awning_tarp_blue_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sea_sign_market_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "sea_awning_tarp_blue_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "sea_win_shop_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "sea_door_shutter_2x1",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "sea_door_glass_2x1",
+          "x": 6,
+          "y": 8
+        }
+      ],
+      "dualCells": 35,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m060_sea_harbor_stilt/assembled/m060_garment_textile_workshop.png"
+    },
+    {
+      "id": "m060_shipping_logistics_office",
+      "packId": "m060_sea_harbor_stilt",
+      "packCode": "m060",
+      "region": "sea",
+      "nameKo": "항만 해운 물류 오피스",
+      "nameEn": "Shipping-Port Logistics Office",
+      "category": "office",
+      "style": "sea-port-office",
+      "interior": "logistics_office",
+      "width": 10,
+      "height": 9,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:office",
+        "pack:m060_sea_harbor_stilt",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "해운사",
+        "물류오피스",
+        "항만사무소",
+        "선박물류",
+        "포워딩",
+        "shipping",
+        "logistics",
+        "port-office",
+        "freight-office",
+        "maritime"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 3,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 6,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "nw": "sea_deck_metal_nw",
+          "n": "sea_deck_metal_n",
+          "ne": "sea_deck_metal_ne",
+          "w_edge": "sea_deck_metal_w",
+          "e_edge": "sea_deck_metal_e",
+          "sw": "sea_deck_metal_sw",
+          "s": "sea_deck_metal_s",
+          "se": "sea_deck_metal_se",
+          "center": [
+            "sea_deck_metal_cA",
+            "sea_deck_metal_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 4,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA",
+            "sea_wall_teal_mB"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 4,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA",
+            "sea_wall_teal_mB"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 4,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA",
+            "sea_wall_teal_mB"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 4,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA",
+            "sea_wall_teal_mB"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 8,
+          "w": 4,
+          "left": "sea_wall_teal_gf_l",
+          "mids": [
+            "sea_wall_teal_gf_m"
+          ],
+          "right": "sea_wall_teal_gf_r"
+        },
+        {
+          "part": "sea_prop_penthouse_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "sea_prop_sat_dish",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "m060_prop_harbor_crane_2x2",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 7,
+          "y": 8
+        }
+      ],
+      "dualCells": 28,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m060_sea_harbor_stilt/assembled/m060_shipping_logistics_office.png"
+    },
+    {
+      "id": "m060_palm_agro_depot",
+      "packId": "m060_sea_harbor_stilt",
+      "packCode": "m060",
+      "region": "sea",
+      "nameKo": "팜유·농산물 집하 창고",
+      "nameEn": "Palm-Oil & Agro-Produce Depot",
+      "category": "industrial",
+      "style": "sea-agro-industrial",
+      "interior": "agro_depot",
+      "width": 11,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "pack:m060_sea_harbor_stilt",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "팜유창고",
+        "농산물집하장",
+        "열대물류",
+        "플랜테이션",
+        "집하창고",
+        "palm-oil",
+        "agro-produce",
+        "depot",
+        "warehouse"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "sea_roof_terra_ridge_l",
+          "mids": [
+            "sea_roof_terra_ridge_m"
+          ],
+          "right": "sea_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "sea_roof_terra_slope_l",
+          "mids": [
+            "sea_roof_terra_slope_mA",
+            "sea_roof_terra_slope_mB"
+          ],
+          "right": "sea_roof_terra_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "sea_roof_terra_eave_l",
+          "mids": [
+            "sea_roof_terra_eave_m"
+          ],
+          "right": "sea_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "sea_wall_yellow_gf_l",
+          "mids": [
+            "sea_wall_yellow_gf_m"
+          ],
+          "right": "sea_wall_yellow_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 7,
+          "y": 1,
+          "w": 4,
+          "h": 2,
+          "nw": "sea_deck_metal_nw",
+          "n": "sea_deck_metal_n",
+          "ne": "sea_deck_metal_ne",
+          "w_edge": "sea_deck_metal_w",
+          "e_edge": "sea_deck_metal_e",
+          "sw": "sea_deck_metal_sw",
+          "s": "sea_deck_metal_s",
+          "se": "sea_deck_metal_se",
+          "center": [
+            "sea_deck_metal_cA",
+            "sea_deck_metal_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 3,
+          "w": 4,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA",
+            "sea_wall_teak_mB"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 4,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA",
+            "sea_wall_teak_mB"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 4,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA",
+            "sea_wall_teak_mB"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 4,
+          "left": "sea_wall_teak_gf_l",
+          "mids": [
+            "sea_wall_teak_gf_m"
+          ],
+          "right": "sea_wall_teak_gf_r"
+        },
+        {
+          "part": "m060_prop_vent_monitor_2x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_cooling_tower_2x2",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "sea_sign_market_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "sea_awning_tarp_orange_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sea_awning_tarp_orange_2x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m060_prop_fish_crate_stall_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "sea_door_shutter_2x1",
+          "x": 8,
+          "y": 6
+        }
+      ],
+      "dualCells": 23,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m060_sea_harbor_stilt/assembled/m060_palm_agro_depot.png"
+    },
+    {
+      "id": "m060_dried_fish_merchant",
+      "packId": "m060_sea_harbor_stilt",
+      "packCode": "m060",
+      "region": "sea",
+      "nameKo": "해변 건어물 상인 가옥",
+      "nameEn": "Seaside Dried-Fish Merchant House",
+      "category": "commercial",
+      "style": "sea-harbor-shophouse",
+      "interior": "dried_fish_shop",
+      "width": 7,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m060_sea_harbor_stilt",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "건어물상",
+        "해변상가",
+        "상인가옥",
+        "고상상점",
+        "어촌상회",
+        "dried-fish",
+        "merchant-house",
+        "seaside",
+        "shophouse",
+        "stilt"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "sea_roof_terra_ridge_l",
+          "mids": [
+            "sea_roof_terra_ridge_m"
+          ],
+          "right": "sea_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "sea_roof_terra_slope_l",
+          "mids": [
+            "sea_roof_terra_slope_mA",
+            "sea_roof_terra_slope_mB"
+          ],
+          "right": "sea_roof_terra_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "sea_roof_terra_eave_l",
+          "mids": [
+            "sea_roof_terra_eave_m"
+          ],
+          "right": "sea_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA",
+            "sea_wall_pink_mB"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA",
+            "sea_wall_pink_mB"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA",
+            "sea_wall_teak_mB"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "sea_wall_teak_gf_l",
+          "mids": [
+            "sea_wall_teak_gf_m"
+          ],
+          "right": "sea_wall_teak_gf_r"
+        },
+        {
+          "part": "sea_prop_ac_unit",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "sea_prop_water_tank",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "sea_sign_market_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sea_win_balc",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "sea_awning_tarp_orange_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sea_awning_striped_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m060_door_stilt_gangway_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m060_prop_fish_crate_stall_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "m060_prop_stilt_pilings_2x1",
+          "x": 5,
+          "y": 6
+        }
+      ],
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m060_sea_harbor_stilt/assembled/m060_dried_fish_merchant.png"
+    },
+    {
+      "id": "m060_canal_wooden_store",
+      "packId": "m060_sea_harbor_stilt",
+      "packCode": "m060",
+      "region": "sea",
+      "nameKo": "운하변 목조 구멍가게",
+      "nameEn": "Canal-Side Wooden Corner Store",
+      "category": "commercial",
+      "style": "sea-mekong-stilt",
+      "interior": "corner_store",
+      "width": 5,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m060_sea_harbor_stilt",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "운하상점",
+        "구멍가게",
+        "목조가게",
+        "수상상점",
+        "잡화점",
+        "canal-store",
+        "corner-store",
+        "wooden-shop",
+        "stilt",
+        "mekong"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "sea_roof_tin_red_ridge_l",
+          "mids": [
+            "sea_roof_tin_red_ridge_m"
+          ],
+          "right": "sea_roof_tin_red_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "sea_roof_tin_red_eave_l",
+          "mids": [
+            "sea_roof_tin_red_eave_m"
+          ],
+          "right": "sea_roof_tin_red_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA",
+            "sea_wall_teak_mB"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA",
+            "sea_wall_teak_mB"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA",
+            "sea_wall_teak_mB"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "sea_wall_teak_gf_l",
+          "mids": [
+            "sea_wall_teak_gf_m"
+          ],
+          "right": "sea_wall_teak_gf_r"
+        },
+        {
+          "part": "sea_prop_sat_dish",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "sea_sign_market_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "sea_awning_striped_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sea_prop_ac_unit",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m060_door_stilt_gangway_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m060_prop_stilt_pilings_2x1",
+          "x": 3,
+          "y": 5
+        }
+      ],
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m060_sea_harbor_stilt/assembled/m060_canal_wooden_store.png"
+    },
+    {
+      "id": "m060_tropical_auto_garage",
+      "packId": "m060_sea_harbor_stilt",
+      "packCode": "m060",
+      "region": "sea",
+      "nameKo": "열대 자동차·오토바이 정비소",
+      "nameEn": "Tropical Auto & Motorbike Garage",
+      "category": "commercial",
+      "style": "sea-urban-workshop",
+      "interior": "auto_garage",
+      "width": 8,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m060_sea_harbor_stilt",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "오토바이정비소",
+        "카센터",
+        "수리점",
+        "열대정비소",
+        "스쿠터수리",
+        "motorbike-garage",
+        "auto-repair",
+        "garage",
+        "workshop",
+        "shutter"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "sea_roof_tin_blue_ridge_l",
+          "mids": [
+            "sea_roof_tin_blue_ridge_m"
+          ],
+          "right": "sea_roof_tin_blue_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "sea_roof_tin_blue_eave_l",
+          "mids": [
+            "sea_roof_tin_blue_eave_m"
+          ],
+          "right": "sea_roof_tin_blue_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "sea_wall_conc_gf_l",
+          "mids": [
+            "sea_wall_conc_gf_m"
+          ],
+          "right": "sea_wall_conc_gf_r"
+        },
+        {
+          "part": "m060_prop_vent_monitor_2x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "sea_prop_water_tank",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sea_sign_market_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "sea_win_breeze",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "sea_awning_tarp_blue_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sea_awning_tarp_orange_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "sea_door_shutter_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sea_prop_palm_planter_1x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sea_door_shutter_2x1",
+          "x": 5,
+          "y": 5
+        }
+      ],
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m060_sea_harbor_stilt/assembled/m060_tropical_auto_garage.png"
+    },
+    {
+      "id": "m060_port_authority_control",
+      "packId": "m060_sea_harbor_stilt",
+      "packCode": "m060",
+      "region": "sea",
+      "nameKo": "항만청 관제 본부",
+      "nameEn": "Port Authority Control House",
+      "category": "civic",
+      "style": "sea-harbor-civic",
+      "interior": "port_control",
+      "width": 8,
+      "height": 10,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:civic",
+        "pack:m060_sea_harbor_stilt",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "항만청",
+        "관제탑",
+        "항구관제소",
+        "해양경찰",
+        "관공서",
+        "port-authority",
+        "control-house",
+        "harbor-master",
+        "radar",
+        "civic"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 3,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA",
+            "sea_wall_teal_mB"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA",
+            "sea_wall_teal_mB"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 8,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "m060_prop_beacon_tower_2x2",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "sea_prop_sat_dish",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_antenna",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "sea_win_shop_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "sea_win_shop_2x1",
+          "x": 5,
+          "y": 9
+        }
+      ],
+      "dualCells": 33,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m060_sea_harbor_stilt/assembled/m060_port_authority_control.png"
+    },
+    {
+      "id": "m060_riverside_lumber_shed",
+      "packId": "m060_sea_harbor_stilt",
+      "packCode": "m060",
+      "region": "sea",
+      "nameKo": "강변 목재·대나무 자재 창고",
+      "nameEn": "Riverside Lumber & Bamboo Yard Shed",
+      "category": "industrial",
+      "style": "sea-mekong-stilt",
+      "interior": "lumber_shed",
+      "width": 9,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "pack:m060_sea_harbor_stilt",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "목재소",
+        "대나무자재",
+        "제재소",
+        "강변창고",
+        "건축자재",
+        "lumber-yard",
+        "bamboo-shed",
+        "timber",
+        "riverside",
+        "sawmill"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "sea_roof_thatch_ridge_l",
+          "mids": [
+            "sea_roof_thatch_ridge_m"
+          ],
+          "right": "sea_roof_thatch_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "sea_roof_thatch_eave_l",
+          "mids": [
+            "sea_roof_thatch_eave_m"
+          ],
+          "right": "sea_roof_thatch_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA",
+            "sea_wall_teak_mB"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA",
+            "sea_wall_teak_mB"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA",
+            "sea_wall_teak_mB"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "sea_wall_teak_gf_l",
+          "mids": [
+            "sea_wall_teak_gf_m"
+          ],
+          "right": "sea_wall_teak_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 0,
+          "w": 4,
+          "left": "sea_roof_tin_red_ridge_l",
+          "mids": [
+            "sea_roof_tin_red_ridge_m"
+          ],
+          "right": "sea_roof_tin_red_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 1,
+          "w": 4,
+          "left": "sea_roof_tin_red_eave_l",
+          "mids": [
+            "sea_roof_tin_red_eave_m"
+          ],
+          "right": "sea_roof_tin_red_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 2,
+          "w": 4,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA",
+            "sea_wall_teak_mB"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 4,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA",
+            "sea_wall_teak_mB"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 4,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA",
+            "sea_wall_teak_mB"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 4,
+          "left": "sea_wall_teak_gf_l",
+          "mids": [
+            "sea_wall_teak_gf_m"
+          ],
+          "right": "sea_wall_teak_gf_r"
+        },
+        {
+          "part": "m060_prop_vent_monitor_2x1",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "sea_awning_tarp_orange_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m060_door_stilt_gangway_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m060_prop_stilt_pilings_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sea_door_teak_2x1",
+          "x": 6,
+          "y": 5
+        }
+      ],
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m060_sea_harbor_stilt/assembled/m060_riverside_lumber_shed.png"
+    },
+    {
+      "id": "m060_coastal_lighthouse_annex",
+      "packId": "m060_sea_harbor_stilt",
+      "packCode": "m060",
+      "region": "sea",
+      "nameKo": "해안 등대·항구 별관",
+      "nameEn": "Coastal Lighthouse-Port Annex",
+      "category": "landmark",
+      "style": "sea-coastal-landmark",
+      "interior": "lighthouse_annex",
+      "width": 7,
+      "height": 10,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 9,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:landmark",
+        "pack:m060_sea_harbor_stilt",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "등대",
+        "해안등대",
+        "항구별관",
+        "등대지기",
+        "랜드마크",
+        "lighthouse",
+        "beacon",
+        "coastal-annex",
+        "maritime",
+        "landmark"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 3,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 3,
+          "left": "sea_roof_terra_ridge_l",
+          "mids": [
+            "sea_roof_terra_ridge_m"
+          ],
+          "right": "sea_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 3,
+          "left": "sea_roof_terra_eave_l",
+          "mids": [
+            "sea_roof_terra_eave_m"
+          ],
+          "right": "sea_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 3,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA",
+            "sea_wall_pink_mB"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 3,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA",
+            "sea_wall_pink_mB"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 3,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA",
+            "sea_wall_pink_mB"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
+          "w": 3,
+          "left": "sea_wall_pink_gf_l",
+          "mids": [
+            "sea_wall_pink_gf_m"
+          ],
+          "right": "sea_wall_pink_gf_r"
+        },
+        {
+          "part": "m060_prop_beacon_tower_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "sea_prop_sat_dish",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sea_win_louver",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "sea_awning_striped_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "sea_door_teak_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "sea_door_wood_1x1",
+          "x": 5,
+          "y": 9
+        }
+      ],
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m060_sea_harbor_stilt/assembled/m060_coastal_lighthouse_annex.png"
+    },
+    {
+      "id": "m060_harbor_night_seafood",
+      "packId": "m060_sea_harbor_stilt",
+      "packCode": "m060",
+      "region": "sea",
+      "nameKo": "항구 야시장 해산물 홀",
+      "nameEn": "Harbor Night-Seafood Hall",
+      "category": "dining",
+      "style": "sea-harbor-market",
+      "interior": "seafood_hall",
+      "width": 12,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:dining",
+        "pack:m060_sea_harbor_stilt",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "해산물홀",
+        "야시장식당",
+        "항구포차",
+        "씨푸드레스토랑",
+        "부두야시장",
+        "night-seafood",
+        "seafood-hall",
+        "harbor-dining",
+        "night-market",
+        "restaurant"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 0,
+          "w": 6,
+          "left": "sea_roof_terra_ridge_l",
+          "mids": [
+            "sea_roof_terra_ridge_m"
+          ],
+          "right": "sea_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 1,
+          "w": 6,
+          "left": "sea_roof_terra_slope_l",
+          "mids": [
+            "sea_roof_terra_slope_mA",
+            "sea_roof_terra_slope_mB"
+          ],
+          "right": "sea_roof_terra_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 6,
+          "left": "sea_roof_terra_eave_l",
+          "mids": [
+            "sea_roof_terra_eave_m"
+          ],
+          "right": "sea_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 6,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 6,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 6,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 6,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA",
+            "sea_wall_yellow_mB"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 6,
+          "left": "sea_wall_yellow_gf_l",
+          "mids": [
+            "sea_wall_yellow_gf_m"
+          ],
+          "right": "sea_wall_yellow_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "left": "sea_roof_tin_blue_ridge_l",
+          "mids": [
+            "sea_roof_tin_blue_ridge_m"
+          ],
+          "right": "sea_roof_tin_blue_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "left": "sea_roof_tin_blue_eave_l",
+          "mids": [
+            "sea_roof_tin_blue_eave_m"
+          ],
+          "right": "sea_roof_tin_blue_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA",
+            "sea_wall_pink_mB"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA",
+            "sea_wall_pink_mB"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA",
+            "sea_wall_pink_mB"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "left": "sea_wall_pink_gf_l",
+          "mids": [
+            "sea_wall_pink_gf_m"
+          ],
+          "right": "sea_wall_pink_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 2,
+          "w": 3,
+          "left": "sea_roof_tin_blue_ridge_l",
+          "mids": [
+            "sea_roof_tin_blue_ridge_m"
+          ],
+          "right": "sea_roof_tin_blue_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 3,
+          "w": 3,
+          "left": "sea_roof_tin_blue_eave_l",
+          "mids": [
+            "sea_roof_tin_blue_eave_m"
+          ],
+          "right": "sea_roof_tin_blue_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 4,
+          "w": 3,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA",
+            "sea_wall_pink_mB"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 5,
+          "w": 3,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA",
+            "sea_wall_pink_mB"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 6,
+          "w": 3,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA",
+            "sea_wall_pink_mB"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 7,
+          "w": 3,
+          "left": "sea_wall_pink_gf_l",
+          "mids": [
+            "sea_wall_pink_gf_m"
+          ],
+          "right": "sea_wall_pink_gf_r"
+        },
+        {
+          "part": "m060_prop_vent_monitor_2x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "sea_prop_ac_unit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sea_prop_ac_unit",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "sea_win_balc",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sea_win_balc",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "sea_win_balc",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "sea_win_balc",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "sea_sign_vert_1x2",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sea_sign_vert_1x2",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sea_sign_market_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "sea_win_casement_lit",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "sea_awning_tarp_orange_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sea_awning_striped_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "sea_awning_striped_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "sea_awning_tarp_orange_2x1",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "m060_prop_fish_crate_stall_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sea_door_fivefoot_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "sea_door_fivefoot_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "m060_prop_fish_crate_stall_2x1",
+          "x": 9,
+          "y": 7
+        }
+      ],
+      "dualCells": 32,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m060_sea_harbor_stilt/assembled/m060_harbor_night_seafood.png"
+    },
+    {
+      "id": "m060_grand_port_warehouse",
+      "packId": "m060_sea_harbor_stilt",
+      "packCode": "m060",
+      "region": "sea",
+      "nameKo": "그랜드 열대 항만 무역 창고",
+      "nameEn": "Grand Tropical Port Trade Warehouse",
+      "category": "landmark",
+      "style": "sea-harbor-landmark",
+      "interior": "grand_port_warehouse",
+      "width": 14,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 11,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:landmark",
+        "pack:m060_sea_harbor_stilt",
+        "country:sea",
+        "region:sea",
+        "동남아",
+        "southeast-asia",
+        "tropical",
+        "무역창고",
+        "대형항만창고",
+        "그랜드부두",
+        "수출입물류",
+        "랜드마크",
+        "grand-port",
+        "trade-warehouse",
+        "harbor-landmark",
+        "crane",
+        "export"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 0,
+          "w": 6,
+          "left": "sea_roof_tin_blue_ridge_l",
+          "mids": [
+            "sea_roof_tin_blue_ridge_m"
+          ],
+          "right": "sea_roof_tin_blue_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 1,
+          "w": 6,
+          "left": "sea_roof_tin_blue_slope_l",
+          "mids": [
+            "sea_roof_tin_blue_slope_mA",
+            "sea_roof_tin_blue_slope_mB"
+          ],
+          "right": "sea_roof_tin_blue_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 6,
+          "left": "sea_roof_tin_blue_eave_l",
+          "mids": [
+            "sea_roof_tin_blue_eave_m"
+          ],
+          "right": "sea_roof_tin_blue_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 6,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 6,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 6,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 6,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 6,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 6,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA",
+            "sea_wall_conc_mB"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
+          "w": 6,
+          "left": "sea_wall_conc_gf_l",
+          "mids": [
+            "sea_wall_conc_gf_m"
+          ],
+          "right": "sea_wall_conc_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "h": 3,
+          "nw": "sea_deck_metal_nw",
+          "n": "sea_deck_metal_n",
+          "ne": "sea_deck_metal_ne",
+          "w_edge": "sea_deck_metal_w",
+          "e_edge": "sea_deck_metal_e",
+          "sw": "sea_deck_metal_sw",
+          "s": "sea_deck_metal_s",
+          "se": "sea_deck_metal_se",
+          "center": [
+            "sea_deck_metal_cA",
+            "sea_deck_metal_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
+          "left": "gl_wall_industrial_gf_l",
+          "mids": [
+            "gl_wall_industrial_gf_m"
+          ],
+          "right": "gl_wall_industrial_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 10,
+          "y": 2,
+          "w": 4,
+          "h": 3,
+          "nw": "sea_deck_metal_nw",
+          "n": "sea_deck_metal_n",
+          "ne": "sea_deck_metal_ne",
+          "w_edge": "sea_deck_metal_w",
+          "e_edge": "sea_deck_metal_e",
+          "sw": "sea_deck_metal_sw",
+          "s": "sea_deck_metal_s",
+          "se": "sea_deck_metal_se",
+          "center": [
+            "sea_deck_metal_cA",
+            "sea_deck_metal_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 8,
+          "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 9,
+          "w": 4,
+          "left": "gl_wall_industrial_gf_l",
+          "mids": [
+            "gl_wall_industrial_gf_m"
+          ],
+          "right": "gl_wall_industrial_gf_r"
+        },
+        {
+          "part": "m060_prop_vent_monitor_2x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "m060_prop_vent_monitor_2x1",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "m060_prop_harbor_crane_2x2",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m060_prop_harbor_crane_2x2",
+          "x": 11,
+          "y": 2
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "sea_win_arched",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "sea_awning_tarp_orange_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "sea_awning_tarp_orange_2x1",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "m060_prop_fish_crate_stall_2x1",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "m060_prop_fish_crate_stall_2x1",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 11,
+          "y": 9
+        }
+      ],
+      "dualCells": 44,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m060_sea_harbor_stilt/assembled/m060_grand_port_warehouse.png"
+    }
+  ]
+}

@@ -1,0 +1,4500 @@
+{
+  "packId": "m073_af_west_markets",
+  "packCode": "m073",
+  "region": "af",
+  "title": "아프리카 라고스·아크라 시장·상가 20종",
+  "count": 20,
+  "uniqueTilesInPack": 157,
+  "buildings": [
+    {
+      "id": "m073_af_lagos_commercial",
+      "packId": "m073_af_west_markets",
+      "packCode": "m073",
+      "region": "af",
+      "nameKo": "라고스 옐로·콘크리트 2층 상가",
+      "nameEn": "Lagos Yellow-and-Concrete 2F Commercial Block",
+      "category": "commercial",
+      "style": "af",
+      "interior": "shop",
+      "width": 8,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m073_af_west_markets",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "라고스",
+        "나이지리아",
+        "콘크리트상가",
+        "옐로상가",
+        "상업블록",
+        "lagos",
+        "nigeria",
+        "commercial-block"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 2,
+          "nw": "af_deck_conc_nw",
+          "n": "af_deck_conc_n",
+          "ne": "af_deck_conc_ne",
+          "w_edge": "af_deck_conc_w",
+          "center": [
+            "af_deck_conc_cA",
+            "af_deck_conc_cB"
+          ],
+          "e_edge": "af_deck_conc_e",
+          "sw": "af_deck_conc_sw",
+          "s": "af_deck_conc_s",
+          "se": "af_deck_conc_se"
+        },
+        {
+          "part": "af_prop_water_tank",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "af_prop_hvac",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "af_prop_sat_dish",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA",
+            "af_wall_conc_mB"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA",
+            "af_wall_conc_mB"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA",
+            "af_wall_conc_mB"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA",
+            "af_wall_conc_mB"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "af_wall_conc_gf_l",
+          "mids": [
+            "af_wall_conc_gf_m"
+          ],
+          "right": "af_wall_conc_gf_r"
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "m073_prop_balc_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m073_sign_lagos_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m073_prop_balc_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "af_win_louver",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "af_win_louver",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "af_awning_yellow_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "af_awning_red_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "af_awning_yellow_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m073_door_market_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "m073_win_ankara_2x1",
+          "x": 5,
+          "y": 6
+        }
+      ],
+      "dualCells": 27,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_lagos_commercial.png"
+    },
+    {
+      "id": "m073_af_accra_tailor",
+      "packId": "m073_af_west_markets",
+      "packCode": "m073",
+      "region": "af",
+      "nameKo": "아크라 앙카라 원단·양복점",
+      "nameEn": "Accra Painted Tailoring & Ankara Fabric Shop",
+      "category": "commercial",
+      "style": "af",
+      "interior": "shop",
+      "width": 7,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m073_af_west_markets",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "아크라",
+        "가나",
+        "앙카라",
+        "원단",
+        "양복점",
+        "테일러",
+        "accra",
+        "ghana",
+        "ankara",
+        "tailor",
+        "fabric"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "af_roof_tin_blue_ridge_l",
+          "mids": [
+            "af_roof_tin_blue_ridge_m"
+          ],
+          "right": "af_roof_tin_blue_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "af_roof_tin_blue_eave_l",
+          "mids": [
+            "af_roof_tin_blue_eave_m"
+          ],
+          "right": "af_roof_tin_blue_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "af_wall_bokaap_teal_gf_l",
+          "mids": [
+            "af_wall_bokaap_teal_gf_m"
+          ],
+          "right": "af_wall_bokaap_teal_gf_r"
+        },
+        {
+          "part": "af_win_louver",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m073_sign_lagos_2x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "af_win_louver",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "m073_sign_barber_1x2",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m073_awning_ankara_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "m073_awning_ankara_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m073_door_market_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m073_win_ankara_2x1",
+          "x": 4,
+          "y": 5
+        }
+      ],
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_accra_tailor.png"
+    },
+    {
+      "id": "m073_af_dakar_bakery",
+      "packId": "m073_af_west_markets",
+      "packCode": "m073",
+      "region": "af",
+      "nameKo": "다카르 컬러풀 코너 베이커리·카페",
+      "nameEn": "Dakar Colorful Corner Bakery & Cafe",
+      "category": "commercial",
+      "style": "af",
+      "interior": "cafe",
+      "width": 7,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m073_af_west_markets",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "다카르",
+        "세네갈",
+        "베이커리",
+        "카페",
+        "코너상가",
+        "dakar",
+        "senegal",
+        "bakery",
+        "cafe"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "af_deck_white_nw",
+          "n": "af_deck_white_n",
+          "ne": "af_deck_white_ne",
+          "w_edge": "af_deck_white_w",
+          "center": [
+            "af_deck_white_cA",
+            "af_deck_white_cB"
+          ],
+          "e_edge": "af_deck_white_e",
+          "sw": "af_deck_white_sw",
+          "s": "af_deck_white_s",
+          "se": "af_deck_white_se"
+        },
+        {
+          "part": "af_prop_sat_dish",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "af_wall_bokaap_orange_gf_l",
+          "mids": [
+            "af_wall_bokaap_orange_gf_m"
+          ],
+          "right": "af_wall_bokaap_orange_gf_r"
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "m073_prop_balc_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "af_sign_market_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "af_awning_teal_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "af_door_glass_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "nw": "af_deck_white_nw",
+          "n": "af_deck_white_n",
+          "ne": "af_deck_white_ne",
+          "w_edge": "af_deck_white_w",
+          "center": [
+            "af_deck_white_cA",
+            "af_deck_white_cB"
+          ],
+          "e_edge": "af_deck_white_e",
+          "sw": "af_deck_white_sw",
+          "s": "af_deck_white_s",
+          "se": "af_deck_white_se"
+        },
+        {
+          "part": "af_prop_hvac",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 3,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 3,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 3,
+          "left": "af_wall_white_gf_l",
+          "mids": [
+            "af_wall_white_gf_m"
+          ],
+          "right": "af_wall_white_gf_r"
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "af_awning_yellow_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 4,
+          "y": 6
+        }
+      ],
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_dakar_bakery.png"
+    },
+    {
+      "id": "m073_af_tin_market_hall",
+      "packId": "m073_af_west_markets",
+      "packCode": "m073",
+      "region": "af",
+      "nameKo": "함석지붕 서아프리카 재래시장 홀",
+      "nameEn": "Corrugated-Tin Bustling Market Hall",
+      "category": "commercial",
+      "style": "af",
+      "interior": "market",
+      "width": 11,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m073_af_west_markets",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "함석지붕",
+        "시장홀",
+        "재래시장",
+        "마콜라",
+        "발로군",
+        "tin-roof",
+        "market-hall",
+        "bazaar"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 0,
+          "w": 5,
+          "left": "af_roof_tin_blue_ridge_l",
+          "mids": [
+            "af_roof_tin_blue_ridge_m"
+          ],
+          "right": "af_roof_tin_blue_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 1,
+          "w": 5,
+          "left": "af_roof_tin_blue_eave_l",
+          "mids": [
+            "af_roof_tin_blue_eave_m"
+          ],
+          "right": "af_roof_tin_blue_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 5,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA",
+            "af_wall_conc_mB"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 5,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA",
+            "af_wall_conc_mB"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 11,
+          "left": "af_roof_tin_rust_ridge_l",
+          "mids": [
+            "af_roof_tin_rust_ridge_m"
+          ],
+          "right": "af_roof_tin_rust_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 11,
+          "left": "af_roof_tin_rust_eave_l",
+          "mids": [
+            "af_roof_tin_rust_eave_m"
+          ],
+          "right": "af_roof_tin_rust_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 11,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 11,
+          "left": "af_wall_adobe_gf_l",
+          "mids": [
+            "af_wall_adobe_gf_m"
+          ],
+          "right": "af_wall_adobe_gf_r"
+        },
+        {
+          "part": "m073_awning_ankara_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m073_sign_lagos_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "af_awning_yellow_2x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "af_door_shutter_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m073_win_ankara_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "m073_door_market_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "af_door_shutter_2x1",
+          "x": 8,
+          "y": 6
+        }
+      ],
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_tin_market_hall.png"
+    },
+    {
+      "id": "m073_af_suya_diner",
+      "packId": "m073_af_west_markets",
+      "packCode": "m073",
+      "region": "af",
+      "nameKo": "길거리 수야그릴·졸로프 식당",
+      "nameEn": "Roadside Suya-Grill & Jollof Diner",
+      "category": "commercial",
+      "style": "af",
+      "interior": "restaurant",
+      "width": 6,
+      "height": 5,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m073_af_west_markets",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "수야",
+        "졸로프",
+        "길거리식당",
+        "그릴",
+        "촙바",
+        "suya",
+        "jollof",
+        "diner",
+        "chop-bar"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "af_roof_tin_rust_ridge_l",
+          "mids": [
+            "af_roof_tin_rust_ridge_m"
+          ],
+          "right": "af_roof_tin_rust_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "af_roof_tin_rust_eave_l",
+          "mids": [
+            "af_roof_tin_rust_eave_m"
+          ],
+          "right": "af_roof_tin_rust_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "af_wall_bokaap_orange_gf_l",
+          "mids": [
+            "af_wall_bokaap_orange_gf_m"
+          ],
+          "right": "af_wall_bokaap_orange_gf_r"
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m073_sign_lagos_2x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "af_awning_red_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m073_awning_ankara_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "af_door_shutter_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m073_win_ankara_2x1",
+          "x": 3,
+          "y": 4
+        }
+      ],
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_suya_diner.png"
+    },
+    {
+      "id": "m073_af_barber_salon",
+      "packId": "m073_af_west_markets",
+      "packCode": "m073",
+      "region": "af",
+      "nameKo": "서아프리카 이발소·헤어살롱",
+      "nameEn": "West African Barbershop & Salon",
+      "category": "commercial",
+      "style": "af",
+      "interior": "shop",
+      "width": 5,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m073_af_west_markets",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "이발소",
+        "바버샵",
+        "헤어살롱",
+        "브레이딩",
+        "아크라",
+        "barbershop",
+        "salon",
+        "hand-painted"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "af_roof_tin_blue_ridge_l",
+          "mids": [
+            "af_roof_tin_blue_ridge_m"
+          ],
+          "right": "af_roof_tin_blue_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "af_roof_tin_blue_eave_l",
+          "mids": [
+            "af_roof_tin_blue_eave_m"
+          ],
+          "right": "af_roof_tin_blue_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "af_wall_white_gf_l",
+          "mids": [
+            "af_wall_white_gf_m"
+          ],
+          "right": "af_wall_white_gf_r"
+        },
+        {
+          "part": "m073_sign_barber_1x2",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "m073_sign_barber_1x2",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "af_sign_market_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "af_awning_teal_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m073_door_market_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "af_win_louver",
+          "x": 3,
+          "y": 5
+        }
+      ],
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_barber_salon.png"
+    },
+    {
+      "id": "m073_af_mobile_money",
+      "packId": "m073_af_west_markets",
+      "packCode": "m073",
+      "region": "af",
+      "nameKo": "모바일머니·전자기기 코너샵",
+      "nameEn": "Mobile-Money & Electronics Corner Shop",
+      "category": "commercial",
+      "style": "af",
+      "interior": "shop",
+      "width": 6,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m073_af_west_markets",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "모바일머니",
+        "통신사",
+        "전자상가",
+        "휴대폰",
+        "라고스",
+        "mobile-money",
+        "telecom",
+        "electronics"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "af_deck_conc_nw",
+          "n": "af_deck_conc_n",
+          "ne": "af_deck_conc_ne",
+          "w_edge": "af_deck_conc_w",
+          "center": [
+            "af_deck_conc_cA",
+            "af_deck_conc_cB"
+          ],
+          "e_edge": "af_deck_conc_e",
+          "sw": "af_deck_conc_sw",
+          "s": "af_deck_conc_s",
+          "se": "af_deck_conc_se"
+        },
+        {
+          "part": "af_prop_antenna",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "af_prop_sat_dish",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA",
+            "af_wall_conc_mB"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA",
+            "af_wall_conc_mB"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA",
+            "af_wall_conc_mB"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "af_wall_conc_gf_l",
+          "mids": [
+            "af_wall_conc_gf_m"
+          ],
+          "right": "af_wall_conc_gf_r"
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m073_sign_lagos_2x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "af_awning_yellow_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "af_awning_yellow_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "af_door_glass_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 3,
+          "y": 5
+        }
+      ],
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_mobile_money.png"
+    },
+    {
+      "id": "m073_af_moto_garage",
+      "packId": "m073_af_west_markets",
+      "packCode": "m073",
+      "region": "af",
+      "nameKo": "오토바이·자동차 부품 정비소",
+      "nameEn": "Motorbike & Auto-Parts Garage",
+      "category": "industrial",
+      "style": "af",
+      "interior": "garage",
+      "width": 9,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 3,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "pack:m073_af_west_markets",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "오토바이",
+        "오카다",
+        "정비소",
+        "자동차부품",
+        "공업사",
+        "motorbike",
+        "garage",
+        "auto-parts"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "af_roof_tin_rust_ridge_l",
+          "mids": [
+            "af_roof_tin_rust_ridge_m"
+          ],
+          "right": "af_roof_tin_rust_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "af_roof_tin_rust_eave_l",
+          "mids": [
+            "af_roof_tin_rust_eave_m"
+          ],
+          "right": "af_roof_tin_rust_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_industrial_gf_l",
+          "mids": [
+            "gl_wall_industrial_gf_m"
+          ],
+          "right": "gl_wall_industrial_gf_r"
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "m073_sign_lagos_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "af_awning_red_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "af_awning_yellow_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "af_door_shutter_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 6,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "nw": "af_deck_conc_nw",
+          "n": "af_deck_conc_n",
+          "ne": "af_deck_conc_ne",
+          "w_edge": "af_deck_conc_w",
+          "center": [
+            "af_deck_conc_cA",
+            "af_deck_conc_cB"
+          ],
+          "e_edge": "af_deck_conc_e",
+          "sw": "af_deck_conc_sw",
+          "s": "af_deck_conc_s",
+          "se": "af_deck_conc_se"
+        },
+        {
+          "part": "af_prop_hvac",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 3,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA",
+            "af_wall_conc_mB"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 3,
+          "left": "af_wall_conc_gf_l",
+          "mids": [
+            "af_wall_conc_gf_m"
+          ],
+          "right": "af_wall_conc_gf_r"
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 6,
+          "y": 5
+        }
+      ],
+      "dualCells": 18,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_moto_garage.png"
+    },
+    {
+      "id": "m073_af_afrobeat_lounge",
+      "packId": "m073_af_west_markets",
+      "packCode": "m073",
+      "region": "af",
+      "nameKo": "아프로비트 음악스튜디오·라운지",
+      "nameEn": "Music-Studio & Afrobeat Lounge",
+      "category": "commercial",
+      "style": "af",
+      "interior": "club",
+      "width": 8,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m073_af_west_markets",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "아프로비트",
+        "음악스튜디오",
+        "라운지",
+        "클럽",
+        "라고스",
+        "afrobeat",
+        "music-studio",
+        "lounge"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "af_deck_white_nw",
+          "n": "af_deck_white_n",
+          "ne": "af_deck_white_ne",
+          "w_edge": "af_deck_white_w",
+          "center": [
+            "af_deck_white_cA",
+            "af_deck_white_cB"
+          ],
+          "e_edge": "af_deck_white_e",
+          "sw": "af_deck_white_sw",
+          "s": "af_deck_white_s",
+          "se": "af_deck_white_se"
+        },
+        {
+          "part": "af_prop_antenna",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "af_prop_sat_dish",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "af_wall_bokaap_teal_gf_l",
+          "mids": [
+            "af_wall_bokaap_teal_gf_m"
+          ],
+          "right": "af_wall_bokaap_teal_gf_r"
+        },
+        {
+          "part": "m073_sign_lagos_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "m073_sign_barber_1x2",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m073_prop_balc_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "af_sign_market_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m073_awning_ankara_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "af_door_glass_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "nw": "af_deck_ochre_nw",
+          "n": "af_deck_ochre_n",
+          "ne": "af_deck_ochre_ne",
+          "w_edge": "af_deck_ochre_w",
+          "center": [
+            "af_deck_ochre_cA",
+            "af_deck_ochre_cB"
+          ],
+          "e_edge": "af_deck_ochre_e",
+          "sw": "af_deck_ochre_sw",
+          "s": "af_deck_ochre_s",
+          "se": "af_deck_ochre_se"
+        },
+        {
+          "part": "af_prop_hvac",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 3,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 3,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 3,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 3,
+          "left": "af_wall_bokaap_orange_gf_l",
+          "mids": [
+            "af_wall_bokaap_orange_gf_m"
+          ],
+          "right": "af_wall_bokaap_orange_gf_r"
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "af_win_louver",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "af_awning_yellow_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 5,
+          "y": 7
+        }
+      ],
+      "dualCells": 26,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_afrobeat_lounge.png"
+    },
+    {
+      "id": "m073_af_corner_pharmacy",
+      "packId": "m073_af_west_markets",
+      "packCode": "m073",
+      "region": "af",
+      "nameKo": "코너 약국·케미스트 상가",
+      "nameEn": "Corner Pharmacy & Chemist",
+      "category": "civic",
+      "style": "af",
+      "interior": "pharmacy",
+      "width": 6,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "pack:m073_af_west_markets",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "약국",
+        "케미스트",
+        "의약품",
+        "코너상가",
+        "pharmacy",
+        "chemist",
+        "clinic"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "af_deck_white_nw",
+          "n": "af_deck_white_n",
+          "ne": "af_deck_white_ne",
+          "w_edge": "af_deck_white_w",
+          "center": [
+            "af_deck_white_cA",
+            "af_deck_white_cB"
+          ],
+          "e_edge": "af_deck_white_e",
+          "sw": "af_deck_white_sw",
+          "s": "af_deck_white_s",
+          "se": "af_deck_white_se"
+        },
+        {
+          "part": "af_prop_water_tank",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "af_prop_hvac",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "af_wall_white_gf_l",
+          "mids": [
+            "af_wall_white_gf_m"
+          ],
+          "right": "af_wall_white_gf_r"
+        },
+        {
+          "part": "af_win_louver",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "af_win_louver",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "gl_sign_hospital_1x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "af_awning_teal_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "af_awning_teal_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "af_door_glass_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 3,
+          "y": 6
+        }
+      ],
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_corner_pharmacy.png"
+    },
+    {
+      "id": "m073_af_yam_warehouse",
+      "packId": "m073_af_west_markets",
+      "packCode": "m073",
+      "region": "af",
+      "nameKo": "함석지붕 얌·농산물 도매창고",
+      "nameEn": "Tin-Roof Produce & Yam Warehouse",
+      "category": "industrial",
+      "style": "af",
+      "interior": "warehouse",
+      "width": 10,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "pack:m073_af_west_markets",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "얌",
+        "농산물",
+        "도매창고",
+        "청과창고",
+        "함석지붕",
+        "yam",
+        "produce",
+        "warehouse",
+        "depot"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "left": "af_roof_tin_rust_ridge_l",
+          "mids": [
+            "af_roof_tin_rust_ridge_m"
+          ],
+          "right": "af_roof_tin_rust_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 10,
+          "left": "af_roof_tin_rust_slope_l",
+          "mids": [
+            "af_roof_tin_rust_slope_mA",
+            "af_roof_tin_rust_slope_mB"
+          ],
+          "right": "af_roof_tin_rust_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 10,
+          "left": "af_roof_tin_rust_eave_l",
+          "mids": [
+            "af_roof_tin_rust_eave_m"
+          ],
+          "right": "af_roof_tin_rust_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "af_wall_adobe_gf_l",
+          "mids": [
+            "af_wall_adobe_gf_m"
+          ],
+          "right": "af_wall_adobe_gf_r"
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "af_sign_market_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "af_awning_red_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "m073_awning_ankara_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m073_win_ankara_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "af_door_shutter_2x1",
+          "x": 6,
+          "y": 5
+        }
+      ],
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_yam_warehouse.png"
+    },
+    {
+      "id": "m073_af_coastal_verandah",
+      "packId": "m073_af_west_markets",
+      "packCode": "m073",
+      "region": "af",
+      "nameKo": "해안 파스텔 베란다 타운하우스",
+      "nameEn": "Pastel Coastal Verandah Townhouse",
+      "category": "residential",
+      "style": "af",
+      "interior": "house",
+      "width": 7,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m073_af_west_markets",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "베란다",
+        "타운하우스",
+        "해안주택",
+        "다카르",
+        "생루이",
+        "케이프코스트",
+        "verandah",
+        "townhouse",
+        "coastal"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "af_roof_terra_ridge_l",
+          "mids": [
+            "af_roof_terra_ridge_m"
+          ],
+          "right": "af_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "af_roof_terra_eave_l",
+          "mids": [
+            "af_roof_terra_eave_m"
+          ],
+          "right": "af_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "af_wall_bokaap_teal_gf_l",
+          "mids": [
+            "af_wall_bokaap_teal_gf_m"
+          ],
+          "right": "af_wall_bokaap_teal_gf_r"
+        },
+        {
+          "part": "af_win_louver",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "af_win_louver",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "m073_prop_balc_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m073_prop_balc_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "af_win_casement",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m073_prop_balc_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m073_prop_balc_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "af_awning_yellow_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "af_win_louver",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "af_door_carved_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "af_win_louver",
+          "x": 5,
+          "y": 7
+        }
+      ],
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_coastal_verandah.png"
+    },
+    {
+      "id": "m073_af_market_plaza_3f",
+      "packId": "m073_af_west_markets",
+      "packCode": "m073",
+      "region": "af",
+      "nameKo": "콘크리트 3층 복합 마켓 플라자",
+      "nameEn": "Concrete 3F Mixed-Use Market Plaza",
+      "category": "commercial",
+      "style": "af",
+      "interior": "mall",
+      "width": 10,
+      "height": 9,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 4,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m073_af_west_markets",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "플라자",
+        "복합상가",
+        "3층상가",
+        "라고스",
+        "아비장",
+        "market-plaza",
+        "mixed-use",
+        "concrete"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "af_deck_conc_nw",
+          "n": "af_deck_conc_n",
+          "ne": "af_deck_conc_ne",
+          "w_edge": "af_deck_conc_w",
+          "center": [
+            "af_deck_conc_cA",
+            "af_deck_conc_cB"
+          ],
+          "e_edge": "af_deck_conc_e",
+          "sw": "af_deck_conc_sw",
+          "s": "af_deck_conc_s",
+          "se": "af_deck_conc_se"
+        },
+        {
+          "part": "af_prop_water_tank",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "af_prop_solar_2x1",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "af_prop_hvac",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA",
+            "af_wall_conc_mB"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA",
+            "af_wall_conc_mB"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA",
+            "af_wall_conc_mB"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA",
+            "af_wall_conc_mB"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA",
+            "af_wall_conc_mB"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA",
+            "af_wall_conc_mB"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
+          "left": "af_wall_conc_gf_l",
+          "mids": [
+            "af_wall_conc_gf_m"
+          ],
+          "right": "af_wall_conc_gf_r"
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "af_win_casement",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "m073_prop_balc_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m073_prop_balc_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "af_win_louver",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m073_sign_lagos_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "af_win_louver",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "af_win_casement",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m073_prop_balc_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m073_prop_balc_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "af_awning_yellow_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m073_awning_ankara_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "m073_door_market_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "af_door_glass_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 7,
+          "y": 3,
+          "w": 3,
+          "h": 2,
+          "nw": "af_deck_ochre_nw",
+          "n": "af_deck_ochre_n",
+          "ne": "af_deck_ochre_ne",
+          "w_edge": "af_deck_ochre_w",
+          "center": [
+            "af_deck_ochre_cA",
+            "af_deck_ochre_cB"
+          ],
+          "e_edge": "af_deck_ochre_e",
+          "sw": "af_deck_ochre_sw",
+          "s": "af_deck_ochre_s",
+          "se": "af_deck_ochre_se"
+        },
+        {
+          "part": "af_prop_sat_dish",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 3,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 3,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 3,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 8,
+          "w": 3,
+          "left": "af_wall_bokaap_orange_gf_l",
+          "mids": [
+            "af_wall_bokaap_orange_gf_m"
+          ],
+          "right": "af_wall_bokaap_orange_gf_r"
+        },
+        {
+          "part": "af_win_louver",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "m073_sign_barber_1x2",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "af_awning_teal_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "m073_win_ankara_2x1",
+          "x": 7,
+          "y": 8
+        }
+      ],
+      "dualCells": 39,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_market_plaza_3f.png"
+    },
+    {
+      "id": "m073_af_fuel_mart",
+      "packId": "m073_af_west_markets",
+      "packCode": "m073",
+      "region": "af",
+      "nameKo": "도로변 주유소 마트·키오스크",
+      "nameEn": "Roadside Fuel-and-Mart Kiosk Building",
+      "category": "commercial",
+      "style": "af",
+      "interior": "shop",
+      "width": 9,
+      "height": 5,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m073_af_west_markets",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "주유소",
+        "키오스크",
+        "편의점",
+        "도로변",
+        "미니마트",
+        "fuel-station",
+        "mart",
+        "kiosk",
+        "roadside"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ],
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se"
+        },
+        {
+          "part": "af_prop_solar_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "af_prop_hvac",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "af_prop_water_tank",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "af_wall_white_gf_l",
+          "mids": [
+            "af_wall_white_gf_m"
+          ],
+          "right": "af_wall_white_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 2,
+          "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_industrial_gf_l",
+          "mids": [
+            "gl_wall_industrial_gf_m"
+          ],
+          "right": "gl_wall_industrial_gf_r"
+        },
+        {
+          "part": "m073_sign_lagos_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "af_sign_market_2x1",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "af_awning_red_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "af_awning_yellow_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "af_awning_red_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "af_door_glass_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "af_door_shutter_2x1",
+          "x": 6,
+          "y": 4
+        }
+      ],
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_fuel_mart.png"
+    },
+    {
+      "id": "m073_af_timber_hardware",
+      "packId": "m073_af_west_markets",
+      "packCode": "m073",
+      "region": "af",
+      "nameKo": "목재·철물 자재상 건물",
+      "nameEn": "Timber & Hardware Yard Building",
+      "category": "industrial",
+      "style": "af",
+      "interior": "warehouse",
+      "width": 8,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "pack:m073_af_west_markets",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "목재상",
+        "철물점",
+        "건자재",
+        "시멘트",
+        "창고",
+        "timber",
+        "hardware",
+        "lumber-yard"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "af_roof_tin_rust_ridge_l",
+          "mids": [
+            "af_roof_tin_rust_ridge_m"
+          ],
+          "right": "af_roof_tin_rust_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "af_roof_tin_rust_eave_l",
+          "mids": [
+            "af_roof_tin_rust_eave_m"
+          ],
+          "right": "af_roof_tin_rust_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "m073_sign_lagos_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "af_awning_yellow_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m073_door_market_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "af_win_louver",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 1,
+          "w": 3,
+          "left": "af_roof_tin_blue_ridge_l",
+          "mids": [
+            "af_roof_tin_blue_ridge_m"
+          ],
+          "right": "af_roof_tin_blue_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 2,
+          "w": 3,
+          "left": "af_roof_tin_blue_eave_l",
+          "mids": [
+            "af_roof_tin_blue_eave_m"
+          ],
+          "right": "af_roof_tin_blue_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 3,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 3,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 3,
+          "left": "gl_wall_industrial_gf_l",
+          "mids": [
+            "gl_wall_industrial_gf_m"
+          ],
+          "right": "gl_wall_industrial_gf_r"
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "af_awning_red_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 5,
+          "y": 5
+        }
+      ],
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_timber_hardware.png"
+    },
+    {
+      "id": "m073_af_internet_print",
+      "packId": "m073_af_west_markets",
+      "packCode": "m073",
+      "region": "af",
+      "nameKo": "동네 인터넷카페·복사 출력센터",
+      "nameEn": "Neighborhood Internet & Print Center",
+      "category": "commercial",
+      "style": "af",
+      "interior": "office",
+      "width": 6,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m073_af_west_markets",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "인터넷카페",
+        "사이버카페",
+        "복사",
+        "출력센터",
+        "비즈니스센터",
+        "internet-cafe",
+        "print-shop",
+        "cybercafe"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "af_deck_conc_nw",
+          "n": "af_deck_conc_n",
+          "ne": "af_deck_conc_ne",
+          "w_edge": "af_deck_conc_w",
+          "center": [
+            "af_deck_conc_cA",
+            "af_deck_conc_cB"
+          ],
+          "e_edge": "af_deck_conc_e",
+          "sw": "af_deck_conc_sw",
+          "s": "af_deck_conc_s",
+          "se": "af_deck_conc_se"
+        },
+        {
+          "part": "af_prop_sat_dish",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "af_prop_solar_2x1",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "af_prop_antenna",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "af_wall_bokaap_teal_gf_l",
+          "mids": [
+            "af_wall_bokaap_teal_gf_m"
+          ],
+          "right": "af_wall_bokaap_teal_gf_r"
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "m073_sign_lagos_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m073_sign_barber_1x2",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "af_awning_yellow_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "af_win_louver",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "af_door_glass_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 4,
+          "y": 6
+        }
+      ],
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_internet_print.png"
+    },
+    {
+      "id": "m073_af_cold_drink_bar",
+      "packId": "m073_af_west_markets",
+      "packCode": "m073",
+      "region": "af",
+      "nameKo": "길모퉁이 콜드드링크·야자주 바",
+      "nameEn": "Street-Corner Cold-Drink Bar",
+      "category": "commercial",
+      "style": "af",
+      "interior": "bar",
+      "width": 6,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m073_af_west_markets",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "드링크바",
+        "스팟",
+        "음료점",
+        "초가지붕",
+        "거리바",
+        "cold-drink",
+        "bar",
+        "spot",
+        "palm-wine"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "af_roof_thatch_ridge_l",
+          "mids": [
+            "af_roof_thatch_ridge_m"
+          ],
+          "right": "af_roof_thatch_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "af_roof_thatch_eave_l",
+          "mids": [
+            "af_roof_thatch_eave_m"
+          ],
+          "right": "af_roof_thatch_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "af_wall_bokaap_orange_gf_l",
+          "mids": [
+            "af_wall_bokaap_orange_gf_m"
+          ],
+          "right": "af_wall_bokaap_orange_gf_r"
+        },
+        {
+          "part": "af_win_louver",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "af_sign_market_2x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "af_win_louver",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "m073_sign_barber_1x2",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m073_awning_ankara_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "af_awning_teal_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m073_door_market_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 4,
+          "y": 5
+        }
+      ],
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_cold_drink_bar.png"
+    },
+    {
+      "id": "m073_af_textile_coop",
+      "packId": "m073_af_west_markets",
+      "packCode": "m073",
+      "region": "af",
+      "nameKo": "직물·비즈 공예 협동조합관",
+      "nameEn": "Textile & Bead Craft Cooperative",
+      "category": "cultural",
+      "style": "af",
+      "interior": "market",
+      "width": 9,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:cultural",
+        "pack:m073_af_west_markets",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "직물",
+        "비즈",
+        "공예협동조합",
+        "켄테",
+        "앙카라",
+        "수공예",
+        "textile",
+        "beads",
+        "craft",
+        "cooperative"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "h": 2,
+          "nw": "af_deck_ochre_nw",
+          "n": "af_deck_ochre_n",
+          "ne": "af_deck_ochre_ne",
+          "w_edge": "af_deck_ochre_w",
+          "center": [
+            "af_deck_ochre_cA",
+            "af_deck_ochre_cB"
+          ],
+          "e_edge": "af_deck_ochre_e",
+          "sw": "af_deck_ochre_sw",
+          "s": "af_deck_ochre_s",
+          "se": "af_deck_ochre_se"
+        },
+        {
+          "part": "af_prop_crenel_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "af_prop_solar_2x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "af_prop_crenel_2x1",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 9,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA",
+            "af_wall_adobe_mB"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "af_wall_adobe_gf_l",
+          "mids": [
+            "af_wall_adobe_gf_m"
+          ],
+          "right": "af_wall_adobe_gf_r"
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "m073_prop_balc_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "af_sign_market_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m073_prop_balc_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "af_win_louver",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "m073_sign_lagos_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "af_win_louver",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "m073_awning_ankara_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "af_awning_yellow_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m073_awning_ankara_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "m073_win_ankara_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "af_door_carved_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "m073_win_ankara_2x1",
+          "x": 6,
+          "y": 6
+        }
+      ],
+      "dualCells": 32,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_textile_coop.png"
+    },
+    {
+      "id": "m073_af_buspark_arcade",
+      "packId": "m073_af_west_markets",
+      "packCode": "m073",
+      "region": "af",
+      "nameKo": "버스파크 지붕형 시장 아케이드",
+      "nameEn": "Covered Bus-Park Market Arcade",
+      "category": "transit",
+      "style": "af",
+      "interior": "station",
+      "width": 12,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:transit",
+        "pack:m073_af_west_markets",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "버스파크",
+        "터미널",
+        "단포",
+        "트로트로",
+        "시장아케이드",
+        "bus-park",
+        "arcade",
+        "transit-market"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "af_deck_conc_nw",
+          "n": "af_deck_conc_n",
+          "ne": "af_deck_conc_ne",
+          "w_edge": "af_deck_conc_w",
+          "center": [
+            "af_deck_conc_cA",
+            "af_deck_conc_cB"
+          ],
+          "e_edge": "af_deck_conc_e",
+          "sw": "af_deck_conc_sw",
+          "s": "af_deck_conc_s",
+          "se": "af_deck_conc_se"
+        },
+        {
+          "part": "af_prop_antenna",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "af_prop_water_tank",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 6,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA",
+            "af_wall_conc_mB"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 6,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA",
+            "af_wall_conc_mB"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "m073_sign_lagos_2x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "left": "af_roof_tin_blue_ridge_l",
+          "mids": [
+            "af_roof_tin_blue_ridge_m"
+          ],
+          "right": "af_roof_tin_blue_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "af_roof_tin_blue_eave_l",
+          "mids": [
+            "af_roof_tin_blue_eave_m"
+          ],
+          "right": "af_roof_tin_blue_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA",
+            "af_wall_conc_mB"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "af_wall_conc_gf_l",
+          "mids": [
+            "af_wall_conc_gf_m"
+          ],
+          "right": "af_wall_conc_gf_r"
+        },
+        {
+          "part": "af_awning_yellow_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m073_sign_lagos_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m073_awning_ankara_2x1",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m073_win_ankara_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "m073_door_market_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 9,
+          "y": 6
+        }
+      ],
+      "dualCells": 28,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_buspark_arcade.png"
+    },
+    {
+      "id": "m073_af_grand_trade_hall",
+      "packId": "m073_af_west_markets",
+      "packCode": "m073",
+      "region": "af",
+      "nameKo": "대형 서아프리카 교역 대시장 홀",
+      "nameEn": "Grand West African Trade Market Hall",
+      "category": "commercial",
+      "style": "af",
+      "interior": "market",
+      "width": 13,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m073_af_west_markets",
+        "country:af",
+        "region:af",
+        "아프리카",
+        "africa",
+        "african",
+        "대시장",
+        "교역홀",
+        "랜드마크",
+        "라고스",
+        "아크라",
+        "다카르",
+        "grand-market",
+        "trade-hall",
+        "landmark"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 7,
+          "h": 3,
+          "nw": "af_deck_ochre_nw",
+          "n": "af_deck_ochre_n",
+          "ne": "af_deck_ochre_ne",
+          "w_edge": "af_deck_ochre_w",
+          "center": [
+            "af_deck_ochre_cA",
+            "af_deck_ochre_cB"
+          ],
+          "e_edge": "af_deck_ochre_e",
+          "sw": "af_deck_ochre_sw",
+          "s": "af_deck_ochre_s",
+          "se": "af_deck_ochre_se"
+        },
+        {
+          "part": "af_prop_crenel_2x1",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "af_prop_antenna",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "af_prop_crenel_2x1",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "af_prop_water_tank",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "af_prop_solar_2x1",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 7,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 7,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 7,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 7,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 7,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
+          "w": 7,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA",
+            "af_wall_bokaap_orange_mB"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 9,
+          "w": 7,
+          "left": "af_wall_bokaap_orange_gf_l",
+          "mids": [
+            "af_wall_bokaap_orange_gf_m"
+          ],
+          "right": "af_wall_bokaap_orange_gf_r"
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "af_win_arch_maghreb",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "m073_prop_balc_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m073_prop_balc_2x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "af_win_louver",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m073_sign_lagos_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "af_win_louver",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "m073_prop_balc_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "m073_prop_balc_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "m073_awning_ankara_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "m073_awning_ankara_2x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "m073_door_market_2x1",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "af_win_breeze",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "m073_door_market_2x1",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "left": "af_roof_tin_blue_ridge_l",
+          "mids": [
+            "af_roof_tin_blue_ridge_m"
+          ],
+          "right": "af_roof_tin_blue_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "left": "af_roof_tin_blue_eave_l",
+          "mids": [
+            "af_roof_tin_blue_eave_m"
+          ],
+          "right": "af_roof_tin_blue_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 3,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA",
+            "af_wall_bokaap_teal_mB"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 3,
+          "left": "af_wall_bokaap_teal_gf_l",
+          "mids": [
+            "af_wall_bokaap_teal_gf_m"
+          ],
+          "right": "af_wall_bokaap_teal_gf_r"
+        },
+        {
+          "part": "m073_sign_barber_1x2",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "af_win_louver",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "af_awning_yellow_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "m073_win_ankara_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 3,
+          "w": 3,
+          "left": "af_roof_tin_rust_ridge_l",
+          "mids": [
+            "af_roof_tin_rust_ridge_m"
+          ],
+          "right": "af_roof_tin_rust_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 4,
+          "w": 3,
+          "left": "af_roof_tin_rust_eave_l",
+          "mids": [
+            "af_roof_tin_rust_eave_m"
+          ],
+          "right": "af_roof_tin_rust_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 5,
+          "w": 3,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 6,
+          "w": 3,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 7,
+          "w": 3,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 8,
+          "w": 3,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA",
+            "af_wall_white_mB"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 9,
+          "w": 3,
+          "left": "af_wall_white_gf_l",
+          "mids": [
+            "af_wall_white_gf_m"
+          ],
+          "right": "af_wall_white_gf_r"
+        },
+        {
+          "part": "af_win_louver",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "m073_sign_barber_1x2",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "part": "af_win_casement_lit",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "af_awning_red_2x1",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "af_win_shop_2x1",
+          "x": 10,
+          "y": 9
+        }
+      ],
+      "dualCells": 49,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m073_af_west_markets/assembled/m073_af_grand_trade_hall.png"
+    }
+  ]
+}
