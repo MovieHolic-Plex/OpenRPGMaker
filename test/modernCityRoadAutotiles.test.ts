@@ -12,7 +12,7 @@ import { freshBlankProject as createBlankProject } from "./support/blankProject"
 const ts = createModernCityTileset();
 const baseProject = createBlankProject() as Project;
 
-function freshModernProject(mapId: string, width = 60, height = 48): Project {
+function freshModernProject(mapId: string, width = 60, height = 48, fillTile = 0): Project {
   const map: GameMap = {
     id: mapId as GameMap["id"],
     name: mapId,
@@ -20,7 +20,7 @@ function freshModernProject(mapId: string, width = 60, height = 48): Project {
     height,
     tileSize: 16,
     tilesetId: MODERN_CITY_ID,
-    lowerTiles: Array(width * height).fill(0),
+    lowerTiles: Array(width * height).fill(fillTile),
     upperTiles: Array(width * height).fill(-1),
     events: [],
     locations: [],
@@ -103,7 +103,9 @@ describe("lay_path & compose_modern_city_street road conditions", () => {
     ];
     for (const [material, expectedAtId] of samples) {
       const mapId = `path_${expectedAtId}`;
-      const project = freshModernProject(mapId, 32, 24);
+      const def = MODERN_ROAD_AUTOTILES.find((d) => d.autotileId === expectedAtId)!;
+      const outerTid = (ts.tileGroups ?? []).find((g) => g.id === def.outerGroupId)?.tileIds[0] ?? 0;
+      const project = freshModernProject(mapId, 32, 24, outerTid);
       const ctx: ToolContext = { project, currentMapId: mapId };
       const res = runTool(ctx, "lay_path", {
         mapId,
