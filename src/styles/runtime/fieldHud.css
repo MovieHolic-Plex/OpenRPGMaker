@@ -8,7 +8,7 @@
 .hud-value { font-size:6px; line-height:1.1; white-space:nowrap; font-variant-numeric:tabular-nums; flex-shrink:0; }
 /* 판 없는 기본 HUD 의 숫자는 맵 위에 그대로 얹혀 밝은 풀밭에서 읽히지 않았다(대비 1.1, HIG C-101). 숫자와 이름표에 작은 어두운 판을 깐다(이름표: 2026-11-11 사막 모래 위 「마력」). */
 .hud-widget:not([data-panel="paper"]):not([data-panel="dark"]) > :is(.hud-value,.hud-label) { align-self:flex-start; background:#101816b8; border-radius:2px; padding:1px 3px; }
-.hud-widget[data-kind="clock"]:not([data-panel="paper"]):not([data-panel="dark"]) { background:#101816b8; border-radius:2px; padding:1px 4px; width:auto !important; min-width:56px; overflow:visible; }
+.hud-widget[data-kind="clock"]:not([data-panel="paper"]):not([data-panel="dark"]) { background:rgb(16 24 22 / 0.72); border-radius:2px; padding:1px 4px; min-width:max-content; overflow:visible; }
 .hud-meter { background:#131c2188; border:1px solid #ffffff25; box-sizing:border-box; border-radius:1px; overflow:hidden; }
 .hud-meter-bar { height:7px; flex-shrink:0; }
 .hud-meter-fill { width:calc(var(--hud-ratio) * 100%); height:100%; background:linear-gradient(0deg,color-mix(in srgb,var(--hud-accent),#000 18%),var(--hud-accent)); box-shadow:inset 0 1px 0 #ffffff45; }

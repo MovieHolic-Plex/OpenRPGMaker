@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T08:32:01.014Z",
+  "generatedAt": "2026-12-07T04:12:03.419Z",
   "counts": {
     "tokens": {
       "important": 0,
@@ -2336,9 +2336,6 @@
     "R2|map/inline-assist.css|.ai-start-recent-instruction|ai-start-recent-instruction",
     "R2|map/inline-assist.css|.ai-start-recent-meta|ai-start-recent-meta",
     "R2|map/inline-assist.css|.ai-start-recent-row|ai-start-recent-row",
-    "R2|map/left-column.css|.editor-layout .ai-chat-sidebar.left-column .left-column-body > .ai-thread-gamewide|ai-chat-sidebar",
-    "R2|map/left-column.css|.editor-layout .ai-chat-sidebar.left-column .left-column-body > .ai-thread-gamewide|left-column",
-    "R2|map/left-column.css|.editor-layout .ai-chat-sidebar.left-column .left-column-body > .ai-thread-gamewide|left-column-body",
     "R2|map/left-column.css|.editor-layout .ai-chat-sidebar.left-column .left-column-body > .left-column-split::after|ai-chat-sidebar",
     "R2|map/left-column.css|.editor-layout .ai-chat-sidebar.left-column .left-column-body > .left-column-split::after|left-column",
     "R2|map/left-column.css|.editor-layout .ai-chat-sidebar.left-column .left-column-body > .left-column-split::after|left-column-body",

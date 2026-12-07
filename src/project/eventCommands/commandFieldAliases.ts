@@ -626,9 +626,10 @@ export function canonicalizeCommandFieldAlias(raw: unknown): string | undefined 
       const EMOTE_ALIASES: Record<string, string> = {
         "!": "exclamation", exclaim: "exclamation", surprise: "exclamation", shock: "exclamation",
         "?": "question", confused: "question",
-        "...": "silence", dots: "silence", ellipsis: "silence",
+        "...": "ellipsis", dots: "ellipsis", silence: "ellipsis",
         angry: "anger", mad: "anger",
-        happy: "note", music: "note", smile: "note",
+        happy: "smile",
+        note: "music",
         love: "heart",
         sweatdrop: "sweat", nervous: "sweat",
       };

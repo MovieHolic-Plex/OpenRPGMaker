@@ -468,8 +468,8 @@ export function ensureStartingGold(run: BuildRun): string[] {
   const potions = priced.filter((i) => heals.has(i.id)).map((i) => i.price ?? 0).sort((a, b) => a - b);
   const prices = potions.length ? potions : priced.filter((i) => i.type === "medicine").map((i) => i.price ?? 0).sort((a, b) => a - b);
   const had = project.session.gold ?? 0, cheapest = prices[0];
-  // 저자가 시작 골드를 명시(>0, 예: 1렙 짠내 용사의 5G)했으면 덮어쓰지 않는다 — 0G 일 때만 기본 회복약 값을 채운다.
-  if (cheapest === undefined || had > 0) return [];
+  // 저자가 공장 기본값(0G·100G)이 아닌 특정 시작 골드(예: 1렙 짠내 용사의 5G)를 명시했으면 덮어쓰지 않는다.
+  if (cheapest === undefined || had >= cheapest || (had > 0 && had !== 100)) return [];
   const want = Math.max(cheapest, Math.min(300, Math.max(100, Math.ceil((cheapest * 2) / 10) * 10)));
   run.ctx.project = { ...project, session: { ...project.session, gold: want } };
   return [`시작 돈 ${had}G → ${want}G (첫 상점의 가장 싼 ${potions.length ? "회복약" : "약"} ${cheapest}G 둘 값)`];
