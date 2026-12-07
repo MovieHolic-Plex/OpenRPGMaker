@@ -28,6 +28,10 @@ export const POST_FX_PRESET_IDS = [
 
 export type PostFxPresetId = (typeof POST_FX_PRESET_IDS)[number];
 
+/** 2D 벽 레이캐스트 차폐는 공포·던전 횃불 프리셋에만 기본 활성화한다 — 일반 광장·카페·사무실·도심에서 45° 삼각 그림자 쐐기 발생 방지. */
+const WALL_OCCLUSION_DEFAULT_PRESETS: ReadonlySet<PostFxPresetId> = new Set(["gothic-horror", "dungeon-torch"]);
+const defaultWallOcclusionFor = (preset: PostFxPresetId): boolean => WALL_OCCLUSION_DEFAULT_PRESETS.has(preset);
+
 export interface MapPostFx {
   preset: PostFxPresetId;
   /** 전체 후처리 강도 0..1 (기본 1). */
@@ -439,7 +443,7 @@ export function normalizePostFx(raw: unknown): MapPostFx {
     adaptWeather: obj.adaptWeather !== false,
     horrorReactive: obj.horrorReactive !== false,
     spriteRimLight: obj.spriteRimLight !== false,
-    wallOcclusion: obj.wallOcclusion !== false,
+    wallOcclusion: typeof obj.wallOcclusion === "boolean" ? obj.wallOcclusion : defaultWallOcclusionFor(preset),
     waterReflections: obj.waterReflections !== false,
   };
 }
@@ -474,7 +478,7 @@ export function patchPostFx(current: MapPostFx | undefined, patch: Partial<MapPo
       adaptWeather: current?.adaptWeather ?? true,
       horrorReactive: current?.horrorReactive ?? true,
       spriteRimLight: current?.spriteRimLight ?? true,
-      wallOcclusion: current?.wallOcclusion ?? true,
+      wallOcclusion: defaultWallOcclusionFor(nextPreset),
       waterReflections: current?.waterReflections ?? true,
     }
     : normalizePostFx(current);
@@ -513,7 +517,7 @@ export function resolvePostFx(mapPostFx: MapPostFx | undefined, systemPostFx?: M
     adaptWeather: effective.adaptWeather !== false,
     horrorReactive: effective.horrorReactive !== false,
     spriteRimLight: effective.spriteRimLight !== false,
-    wallOcclusion: effective.wallOcclusion !== false,
+    wallOcclusion: typeof effective.wallOcclusion === "boolean" ? effective.wallOcclusion : defaultWallOcclusionFor(effective.preset),
     waterReflections: effective.waterReflections !== false,
   };
 }

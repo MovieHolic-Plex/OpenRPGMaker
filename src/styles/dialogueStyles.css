@@ -120,7 +120,7 @@
   --dlg-weight: 600;
 }
 
-.dialogue-overlay[data-dialogue-style="dual-fullbody-veil"] .dialogue-box {
+.dialogue-overlay[data-dialogue-style="dual-fullbody-veil"] .dialogue-box:not(.dialogue-balloon) {
   height: 100%;
   max-width: none;
   min-height: 0;
@@ -128,11 +128,11 @@
   padding-inline: calc(8px * var(--dialogue-ui-scale, 1)) calc(10px * var(--dialogue-ui-scale, 1));
 }
 
-.dialogue-overlay[data-dialogue-style="dual-fullbody-veil"] .dialogue-box .body {
+.dialogue-overlay[data-dialogue-style="dual-fullbody-veil"] .dialogue-box:not(.dialogue-balloon) .body {
   line-height: 1.35;
 }
 
-.dialogue-overlay[data-dialogue-style="dual-fullbody-veil"] .dialogue-box .speaker.speaker-nameplate {
+.dialogue-overlay[data-dialogue-style="dual-fullbody-veil"] .dialogue-box:not(.dialogue-balloon) .speaker.speaker-nameplate {
   background: transparent;
   border: 0;
   box-shadow: none;
@@ -146,11 +146,11 @@
   top: calc(2px * var(--dialogue-ui-scale, 1));
 }
 
-.dialogue-overlay[data-dialogue-style="dual-fullbody-veil"] .dialogue-box.has-veil-speaker-face .speaker.speaker-nameplate {
+.dialogue-overlay[data-dialogue-style="dual-fullbody-veil"] .dialogue-box.has-veil-speaker-face:not(.dialogue-balloon) .speaker.speaker-nameplate {
   left: calc(60px * var(--dialogue-ui-scale, 1));
 }
 
-.dialogue-overlay[data-dialogue-style="dual-fullbody-veil"] .dialogue-page-cursor {
+.dialogue-overlay[data-dialogue-style="dual-fullbody-veil"]:not(.balloon-active) .dialogue-page-cursor {
   background: rgb(255, 255, 255);
   bottom: calc(2px * var(--dialogue-ui-scale, 1));
   height: calc(6px * var(--dialogue-ui-scale, 1));
@@ -798,12 +798,19 @@
 }
 
 .dialogue-overlay.balloon-active .dialogue-box.dialogue-balloon {
-  max-width: calc(150px + 22px);
+  height: auto;
+  max-width: calc(168px + 28px);
   min-height: 0;
-  padding: 4px 13px 5px 8px;
+  padding: 5px 13px 5px 9px;
   position: absolute;
   transform-origin: var(--balloon-tail-x, 50%) bottom;
   width: max-content;
+}
+
+.dialogue-overlay.balloon-active[data-dialogue-style="dual-fullbody-veil"] .dialogue-box.dialogue-balloon {
+  background: rgba(14, 12, 22, 0.92);
+  border: 1px solid rgba(243, 210, 140, 0.42);
+  border-radius: 6px;
 }
 
 .dialogue-overlay.balloon-active .dialogue-box.dialogue-balloon.tail-up {
@@ -812,15 +819,16 @@
 
 /* 말풍선은 꼬리가 화자를 직접 가리키므로 이름표를 미니 배지로 슬림화한다(Paper Mario · FFIX 감각). */
 .dialogue-overlay.balloon-active .dialogue-box.dialogue-balloon.has-speaker {
-  padding-top: 9px;
+  padding-top: 11px;
 }
 
 .dialogue-overlay.balloon-active .dialogue-box.dialogue-balloon .speaker.speaker-nameplate {
   font-size: 7.5px;
+  height: auto;
   left: 6px;
   line-height: 1.1;
   padding: 1px 5px;
-  top: -6px;
+  top: -8px;
 }
 
 .dialogue-box.dialogue-balloon .dialogue-page-cursor {

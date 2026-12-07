@@ -924,6 +924,20 @@ export const V2_TOOL_EN: Readonly<Record<string, ToolTextEn>> = {
     d: "Stamp a multi-tile object from the map's own tileset at (x,y).",
     p: { mapId: "Target map id.", objectId: "Object id from list_tileset_objects.", x: "Top-left X.", y: "Top-left Y." },
   },
+  author_pixel_art: {
+    en: true,
+    d: "Author missing 16px 3/4 pixel-art tiles, objects, or props directly from a character grid + palette and bake them into the map's tileset as `workshop:<id>` (then place with stamp_tileset_object). Use whenever the chipset lacks a needed architectural piece or prop (e.g., ship hull/bulwark/prow/helm/wooden stern cabin on a ship deck, custom signs, quest props) instead of faking with an off-theme building or empty floor.",
+    p: {
+      kind: "object | charset | picture | walker (use 'object' for map tiles/props/structures up to 128×128px = 8×8 tiles).",
+      name: "Readable display name.",
+      id: "Optional ASCII slug id (re-calling with same id updates the art).",
+      mapId: "Target map id whose 16px tileset receives the baked object.",
+      objectKind: "standing (solid prop/wall/bulwark) | flat (walkable floor/deck/trim tile) | wall_front | wall_hung.",
+      palette: "Map of single character to '#rrggbb' hex color ('.' is transparent; use 4-6 shading tones per material).",
+      rows: "Equal-length pixel-row strings (multiple of 16px recommended, max 128×128).",
+      footRows: "Blocking bottom tile rows for standing objects (default 1).",
+    },
+  },
   generate_missing_object: {
     en: true,
     d: "Generate a missing 16px 3/4 pixel-art map object in the chipset's palette when no catalog object exists.",

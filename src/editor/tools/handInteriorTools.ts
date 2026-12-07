@@ -1155,6 +1155,7 @@ export const BUILD_HAND_INTERIOR_ROOM_TOOL: ToolDefinition = {
     // 2026-10-22 장면 교훈 시험(Sonnet 5.5): 환상 실내(손 도트 v5)도 새로 지으면 무음으로 남아 지하 창고·여관·집 2층·서재 등 7건에서
     // scene-map-no-bgm 이 났다 — create_map 처럼 새 실내는 모두 이름으로 곡을 고른다(현대 실내는 일상 곡, 환상 실내는 마을 곡이 기본).
     if ((!existing || existingUntouched) && !map.bgm) assignCreatedMapBgm(map, {}, { draft, fallbackTheme: MODERN_BGM_TILESETS.has(tilesetId) ? "everyday" : "village" });
+    // 오너 결정(2026-11-04 · 2026-12-07): 실내는 야외와 같은 1× 자연 배율로 가운데 배치한다 — 자동 cameraZoom=2 과대 확대 금지.
     liftTravelLinksOntoArt(draft, map, tileset, doorNotes);
     draft.maps[mapId] = map;
     snapArrivalsToTravelArt(draft, doorNotes);

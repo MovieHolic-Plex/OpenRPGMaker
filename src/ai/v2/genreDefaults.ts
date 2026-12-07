@@ -17,9 +17,14 @@ import { charsetBattlerForCharacter } from "@/assets/charsetBattlers";
 import { sharedFaceIdForCharset } from "@/project/sharedCharacterFaceResolver";
 import type { Project } from "@/project/types";
 import { declaredTurn, type TurnDeclaration } from "./request/declaration";
-const PRISTINE_HERO = new Set([undefined, "easyrpg-charset-actor1"]);
+const PRISTINE_HERO = new Set([undefined, "easyrpg-charset-actor1", "oprn-charset-heroes1"]);
 const isPristineHero = (hero: Project["database"]["actors"][number] | undefined): boolean =>
   !!hero && PRISTINE_HERO.has(hero.characterResourceId) && (hero.characterIndex ?? 0) === 0;
+const isPristineHeroFace = (faceId: string | undefined): boolean =>
+  faceId === undefined
+  || faceId === "easyrpg-faceset-actor1-00"
+  || faceId === "easyrpg-faceset-people2-03"
+  || /^generated-faceset-missing-heroes1-/u.test(faceId);
 
 /** 첫 현대 장소를 지은 뒤 한 번. 깐 것 이름 목록(보고용). */
 const gameStart = (turn: TurnDeclaration | undefined, freshStart: boolean): boolean => freshStart || turn?.scope === "wholeGame";
@@ -45,7 +50,7 @@ export function applyModernSetupDefaults(project: Project, task: string, freshSt
     const look = GENRE_LOCK_PRESETS.romance.charsets!.playerDefault;
     hero!.characterResourceId = look.resourceId;
     hero!.characterIndex = look.characterIndex;
-    if (hero!.faceResourceId === "easyrpg-faceset-actor1-00") delete hero!.faceResourceId;
+    if (isPristineHeroFace(hero!.faceResourceId)) delete hero!.faceResourceId;
     applied.push("주인공 현대 칩");
   }
   applied.push(...applyStorySetupDefaults(project, task, freshStart));
@@ -122,7 +127,7 @@ function redressStoryHero(project: Project, turn: TurnDeclaration | undefined, o
   const pick = (filter ? withNpcGraphicCatalogFilter(filter, () => resolveNpcGraphic(query)) : null) ?? resolveNpcGraphic(query);
   const asset = pick ? findCharsetAsset(pick.textureKey) : undefined;
   if (!pick || !asset) return undefined;
-  const pristineFace = hero.faceResourceId === undefined || hero.faceResourceId === "easyrpg-faceset-actor1-00";
+  const pristineFace = isPristineHeroFace(hero.faceResourceId);
   hero.characterResourceId = asset.id;
   hero.characterIndex = pick.characterIndex;
   const battler = charsetBattlerForCharacter(asset.id, pick.characterIndex);

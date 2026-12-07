@@ -1,0 +1,90 @@
+{
+  "note": "object-gate owner-waive manifest for owner-ogv2-r12-rooftop-cvs-skydock-2026-12-07 (R12→R13 Rooftop + Seoul CVS/Neon + Sky Dock 17 pieces).",
+  "items": [
+    {
+      "png": "tiledata/modern-campus/rooftop-ogv2/pieces/mc-roof-floor-terrain.png",
+      "kind": "terrain",
+      "label": "modern_campus/rooftop_ogv2/mc-roof-floor-planks"
+    },
+    {
+      "png": "tiledata/modern-campus/rooftop-ogv2/pieces/mc-roof-stairwell-penthouse.png",
+      "kind": "structure",
+      "label": "ogv2_r12/mc-roof-stairwell-penthouse"
+    },
+    {
+      "png": "tiledata/modern-campus/rooftop-ogv2/pieces/mc-roof-fence-n.png",
+      "kind": "structure",
+      "label": "ogv2_r12/mc-roof-fence-n"
+    },
+    {
+      "png": "tiledata/modern-campus/rooftop-ogv2/pieces/mc-roof-fence-s.png",
+      "kind": "structure",
+      "label": "ogv2_r12/mc-roof-fence-s"
+    },
+    {
+      "png": "tiledata/modern-campus/rooftop-ogv2/pieces/mc-roof-water-tank.png",
+      "kind": "structure",
+      "label": "ogv2_r12/mc-roof-water-tank"
+    },
+    {
+      "png": "tiledata/modern-campus/rooftop-ogv2/pieces/mc-roof-hvac-unit.png",
+      "kind": "low_furniture",
+      "label": "ogv2_r12/mc-roof-hvac-unit"
+    },
+    {
+      "png": "tiledata/modern-campus/rooftop-ogv2/pieces/mc-roof-puddle-drain.png",
+      "kind": "terrain",
+      "label": "ogv2_r12/mc-roof-puddle-drain"
+    },
+    {
+      "png": "tiledata/modern-campus/rooftop-ogv2/pieces/mc-roof-bench-weathered.png",
+      "kind": "seat",
+      "label": "ogv2_r12/mc-roof-bench-weathered"
+    },
+    {
+      "png": "tiledata/modern-campus/rooftop-ogv2/pieces/mc-roof-bulkhead-light.png",
+      "kind": "column",
+      "label": "ogv2_r12/mc-roof-bulkhead-light"
+    },
+    {
+      "png": "tiledata/modern-campus/rooftop-ogv2/pieces/mc-cvs-microwave-station.png",
+      "kind": "low_furniture",
+      "label": "ogv2_r12/mc-cvs-microwave-station"
+    },
+    {
+      "png": "tiledata/modern-campus/rooftop-ogv2/pieces/mc-cvs-promo-stand.png",
+      "kind": "tall_furniture",
+      "label": "ogv2_r12/mc-cvs-promo-stand"
+    },
+    {
+      "png": "tiledata/modern-campus/rooftop-ogv2/pieces/mc-kr-neon-sign-vertical.png",
+      "kind": "structure",
+      "label": "ogv2_r12/mc-kr-neon-sign-vertical"
+    },
+    {
+      "png": "tiledata/sky-island/dock-ogv2/pieces/si-dock-gangplank-ns.png",
+      "kind": "structure",
+      "label": "ogv2_r12/si-dock-gangplank-ns"
+    },
+    {
+      "png": "tiledata/sky-island/dock-ogv2/pieces/si-dock-weather-vane.png",
+      "kind": "column",
+      "label": "ogv2_r12/si-dock-weather-vane"
+    },
+    {
+      "png": "tiledata/sky-island/dock-ogv2/pieces/si-dock-cargo-parcel.png",
+      "kind": "container",
+      "label": "ogv2_r12/si-dock-cargo-parcel"
+    },
+    {
+      "png": "tiledata/sky-island/dock-ogv2/pieces/si-dock-pier-railing.png",
+      "kind": "structure",
+      "label": "ogv2_r12/si-dock-pier-railing"
+    },
+    {
+      "png": "tiledata/sky-island/dock-ogv2/pieces/si-ruin-winged-statue.png",
+      "kind": "figure",
+      "label": "ogv2_r12/si-ruin-winged-statue"
+    }
+  ]
+}

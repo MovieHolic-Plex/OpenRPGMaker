@@ -220,12 +220,14 @@ export function bespokeArtProblems(project: Project, session: V2Session, canGene
     out.push(tagged("ship", "art-generation", "타이틀 화면에 이 게임 전용 생성 원화가 없다 — 이미지 생성이 가능하므로 번들/기본 배경 대신 generate_art{target:\"title\", prompt:<이 게임의 대표 장면>} 으로 타이틀 키아트를 만든다.", { variant: "title" }));
   }
 
-  // 2) 주인공 커스텀 흉상/초상
+  // 2) 주인공 + 핵심 주요 화자(라이벌·히로인·보스 등) 커스텀 흉상/초상 — 기본 번들 흉상(shared-*/easyrpg-*) 그대로 사용 금지
+  const appearances = project.database?.characterAppearances ?? [];
+  const hasUploadedAppearancePortrait = (app: (typeof appearances)[number] | undefined): boolean =>
+    Boolean(app && (isUploaded(app.bust?.resourceId) || isUploaded(app.face?.resourceId)));
   const hero = project.database?.actors?.[0];
   if (hero) {
-    const appearances = project.database?.characterAppearances ?? [];
     const app = hero.appearanceId ? appearances.find((a) => a.id === hero.appearanceId) : undefined;
-    const hasHeroPortrait = isUploaded(app?.bust?.resourceId) || isUploaded(app?.face?.resourceId) || isUploaded(hero.faceResourceId);
+    const hasHeroPortrait = hasUploadedAppearancePortrait(app) || isUploaded(hero.faceResourceId);
     if (!hasHeroPortrait && !accepted("portrait")) {
       out.push(tagged(
         "ship",
@@ -233,6 +235,68 @@ export function bespokeArtProblems(project: Project, session: V2Session, canGene
         `주인공 「${hero.name || hero.id}」(${hero.id})의 흉상·초상이 번들 기본 그림이다 — generate_character_appearance{name:${JSON.stringify(hero.name || "주인공")}, description:<외형·복장·분위기>, slot:"bust", portraitStyle:"pixel-hd", actorIds:[${JSON.stringify(hero.id)}], replace:true} 로 이 게임 전용 흉상을 그린다.`,
         { variant: "hero-portrait" },
       ));
+    }
+  }
+  if (!accepted("portrait")) {
+    const GENERIC_SPEAKER = /^(?:안내|시스템|나레이션|내레이션|해설|표지판|게시판|방송|목소리|주민|시민|행인|손님|직원|상인|경비원|경비병|병사|해적|선원|학생|선생님|의사|간호사|주인공|플레이어|narrator|system|voice|guard|villager)$/iu;
+    const heroName = (hero?.name ?? "").trim();
+    const speakerLines = new Map<string, number>();
+    const walkSpeakers = (node: unknown): void => {
+      if (!node || typeof node !== "object") return;
+      if (Array.isArray(node)) { for (const item of node) walkSpeakers(item); return; }
+      const o = node as Record<string, unknown>;
+      if (o.kind === "text" && typeof o.speaker === "string") {
+        const sp = o.speaker.trim();
+        if (sp.length >= 2 && sp !== heroName && !GENERIC_SPEAKER.test(sp) && !/[0-9_]/u.test(sp)) {
+          speakerLines.set(sp, (speakerLines.get(sp) ?? 0) + 1);
+        }
+      }
+      for (const v of Object.values(o)) if (v && typeof v === "object") walkSpeakers(v);
+    };
+    for (const m of Object.values(project.maps ?? {})) walkSpeakers(m.events ?? []);
+    const keySpeakers = [...speakerLines.entries()]
+      .filter(([, count]) => count >= 2)
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .slice(0, 2)
+      .map(([name]) => name);
+    const speakerHasCustomBust = (speakerName: string): boolean => {
+      if (appearances.some((a) => hasUploadedAppearancePortrait(a) && (a.name.trim() === speakerName || a.name.includes(speakerName) || speakerName.includes(a.name.trim())))) {
+        return true;
+      }
+      for (const m of Object.values(project.maps ?? {})) {
+        for (const ev of m.events ?? []) {
+          const en = (ev.name ?? "").trim();
+          if (!en || (en !== speakerName && !en.includes(speakerName) && !speakerName.includes(en))) continue;
+          for (const pg of ev.pages ?? []) {
+            const appId = (pg.graphic as { appearanceId?: string } | undefined)?.appearanceId;
+            if (appId && hasUploadedAppearancePortrait(appearances.find((a) => a.id === appId))) return true;
+          }
+        }
+      }
+      return false;
+    };
+    const missingCast = keySpeakers.filter((sp) => !speakerHasCustomBust(sp));
+    if (missingCast.length > 0) {
+      out.push(tagged(
+        "ship",
+        "art-generation",
+        `핵심 화자 ${missingCast.map((n) => `「${n}」`).join("·")}이(가) 기본 번들 흉상(shared-*/easyrpg-*)을 그대로 쓰고 있다(기본 에셋 사용 감점) — 각 인물마다 generate_character_appearance{name:${JSON.stringify(missingCast[0])}, description:<외형·복장·표정>, slot:"bust", portraitStyle:"pixel-hd", replace:true} 로 전용 흉상을 생성해 대사에 연결한다.`,
+        { variant: "cast-portrait" },
+      ));
+    }
+  }
+
+  // 2.5) 엔딩 전용 배경 원화 (map-view 는 mapViewArtProblems 가 짚으므로, 비어 있거나 번들 기본 배경인 엔딩을 여기서 잡는다)
+  for (const ending of project.endings ?? []) {
+    const bg = ending.presentation?.backgroundResourceId;
+    if (!isUploaded(bg) && !isView(bg) && !accepted("ending")) {
+      out.push(tagged(
+        "ship",
+        "art-generation",
+        `엔딩 「${ending.name || ending.id}」에 전용 생성 배경 원화가 없다 — 기본/빈 배경으로 두지 말고 generate_art{target:"ending", endingId:${JSON.stringify(ending.id)}, prompt:<엔딩 장면>} 으로 전용 엔딩 일러스트를 만든다.`,
+        { variant: "ending" },
+      ));
+      break;
     }
   }
 
@@ -246,23 +310,37 @@ export function bespokeArtProblems(project: Project, session: V2Session, canGene
 
   if (hasCombat) {
     const troops = project.database?.troops ?? [];
-    const hasCustomBattleBg = troops.some((t) => isUploaded(t.previewBackgroundResourceId)) || maps.some((m) => isUploaded(m.battleBackground));
-    if (!hasCustomBattleBg && !accepted("battleBackdrop")) {
-      const hitTroopIds = new Set(battleHits.map((h) => h.troopId));
-      const bossTroop = troops.find((t) => BOSS_TROOP_NAME.test(t.name) && hitTroopIds.has(t.id))
+    const troopsById = new Map(troops.map((t) => [t.id, t]));
+    const battleMapIds = new Set<string>();
+    for (const hit of battleHits) battleMapIds.add(hit.mapId);
+    for (const m of maps) {
+      if (Array.isArray((m as { encounters?: unknown[] }).encounters) && (m as { encounters?: unknown[] }).encounters!.length > 0) {
+        battleMapIds.add(m.id);
+      }
+    }
+    const hasAnyCustomBattleBg = troops.some((t) => isUploaded(t.previewBackgroundResourceId)) || maps.some((m) => isUploaded(m.battleBackground));
+    const uncoveredBattleMaps = hasAnyCustomBattleBg ? [] : [...battleMapIds].filter((mapId) => {
+      const m = project.maps?.[mapId];
+      if (!m) return false;
+      if (isUploaded(m.battleBackground)) return false;
+      const mapTroops = battleHits.filter((h) => h.mapId === mapId).map((h) => troopsById.get(h.troopId)).filter(Boolean);
+      if (mapTroops.length > 0 && mapTroops.every((t) => isUploaded(t?.previewBackgroundResourceId))) return false;
+      return true;
+    });
+    if ((uncoveredBattleMaps.length > 0 || (!battleMapIds.size && !troops.some((t) => isUploaded(t.previewBackgroundResourceId)) && !maps.some((m) => isUploaded(m.battleBackground)))) && !accepted("battleBackdrop")) {
+      const targetMapId = uncoveredBattleMaps[0] ?? battleHits[0]?.mapId ?? project.startMapId;
+      const targetMap = project.maps?.[targetMapId];
+      const mapHitTroopIds = new Set(battleHits.filter((h) => h.mapId === targetMapId).map((h) => h.troopId));
+      const bossTroop = troops.find((t) => BOSS_TROOP_NAME.test(t.name) && mapHitTroopIds.has(t.id))
+        ?? troops.find((t) => mapHitTroopIds.has(t.id))
         ?? troops.find((t) => BOSS_TROOP_NAME.test(t.name))
-        ?? troops.find((t) => hitTroopIds.has(t.id))
         ?? troops[0];
-      const hitSite = bossTroop ? battleHits.find((h) => h.troopId === bossTroop.id) : battleHits[0];
-      const mapId = hitSite?.mapId ?? project.startMapId;
-      const callHint = bossTroop
-        ? `generate_battle_backdrop{mapId:${JSON.stringify(mapId)}, troopId:${JSON.stringify(bossTroop.id)}, target:"troop"} (또는 generate_art{target:"battleBackdrop", mapId:${JSON.stringify(mapId)}, troopId:${JSON.stringify(bossTroop.id)}, prompt:<전투 장소와 분위기>})`
-        : `generate_battle_backdrop{mapId:${JSON.stringify(mapId)}, target:"map"}`;
+      const callHint = `generate_battle_backdrop{mapId:${JSON.stringify(targetMapId)}, target:"map"} (또는 generate_art{target:"battleBackdrop", mapId:${JSON.stringify(targetMapId)}, prompt:<이 장소에 맞는 측면 전투 배경>})`;
       out.push(tagged(
         "ship",
         "art-generation",
-        `전투가 있는 게임인데 보스·핵심 전투 배경이 전부 기본 바이옴이다 — ${callHint} 로 이 장소에 맞는 320×180 측면 도트 전투 배경을 생성해 연결한다.`,
-        { variant: "battle-backdrop", target: { mapId, ...(bossTroop ? { troopId: bossTroop.id } : {}) } },
+        `전투가 있는 맵 「${targetMap?.name || targetMapId}」의 전투 배경이 기본 바이옴/풀밭이다 — ${callHint} 로 이 장소에 맞는 320×180 측면 도트 전투 배경을 생성해 연결한다.`,
+        { variant: "battle-backdrop", target: { mapId: targetMapId, ...(bossTroop ? { troopId: bossTroop.id } : {}) } },
       ));
     }
 
@@ -277,7 +355,27 @@ export function bespokeArtProblems(project: Project, session: V2Session, canGene
     }
   }
 
-  // 4) 오프닝 또는 핵심 이벤트 CG 최소 1장
+  // 4) 오프닝 전용 생성 CG 및 핵심 이벤트 CG
+  const openingSeq = (project.system as unknown as { opening?: { enabled?: boolean; scenes?: Array<{ kind?: string; resourceId?: string; composition?: unknown }> } } | undefined)?.opening;
+  const openingHasCustomArt = Boolean(
+    openingSeq?.enabled && Array.isArray(openingSeq.scenes) && openingSeq.scenes.some((sc) => {
+      if (sc.kind === "image") return isUploaded(sc.resourceId);
+      if (sc.kind === "animatic" && sc.composition) {
+        const serialized = JSON.stringify(sc.composition);
+        return Object.keys(uploaded).some((id) => !id.startsWith("appearance-") && serialized.includes(id));
+      }
+      return false;
+    }),
+  );
+  if (openingSeq?.enabled && !openingHasCustomArt && !accepted("opening")) {
+    const refHint = isUploaded(titleBg) ? `, referenceResourceId:${JSON.stringify(titleBg)}` : "";
+    out.push(tagged(
+      "ship",
+      "art-generation",
+      `오프닝이 켜져 있지만 전용 생성 일러스트 없이 맵 화면·텍스트만 쓰고 있다 — generate_art{target:"opening", prompt:<이 게임의 도입 핵심 장면>${refHint}} 으로 오프닝 일러스트를 생성하고 compose_opening 에 연결한다.`,
+      { variant: "opening-art" },
+    ));
+  }
   const nonCgIds = new Set<string>();
   if (titleBg) nonCgIds.add(titleBg);
   if (project.system?.gameOver?.backgroundResourceId) nonCgIds.add(project.system.gameOver.backgroundResourceId);
@@ -290,13 +388,13 @@ export function bespokeArtProblems(project: Project, session: V2Session, canGene
     for (const id of Object.values(a.portraitExpressions?.bust ?? {})) if (id) nonCgIds.add(id);
     for (const id of Object.values(a.portraitExpressions?.face ?? {})) if (id) nonCgIds.add(id);
   }
-  const hasStoryCg = Object.values(uploaded).some((asset) => {
+  const hasStoryCg = openingHasCustomArt || Object.values(uploaded).some((asset) => {
     if (!asset || nonCgIds.has(asset.id)) return false;
     if (asset.kind !== "picture" && asset.kind !== "backdrop") return false;
     return !asset.id.startsWith("appearance-");
   });
   const totalEvents = maps.reduce((sum, m) => sum + (m.events?.length ?? 0), 0);
-  const hasOpening = !!(project.system as unknown as { opening?: { enabled?: boolean } } | undefined)?.opening?.enabled;
+  const hasOpening = !!openingSeq?.enabled;
   if ((hasOpening || totalEvents >= 2) && !hasStoryCg && !accepted("cg") && !accepted("opening")) {
     const refHint = isUploaded(titleBg) ? `, referenceResourceId:${JSON.stringify(titleBg)}` : "";
     out.push(tagged(

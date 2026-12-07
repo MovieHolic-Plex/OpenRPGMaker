@@ -61,8 +61,9 @@ export function normalizeLowLevelCommandArray(value: unknown, label: string, war
   }
   if (isRecord(value)) {
     warnings?.push(`${label} 단일 커맨드 객체를 Command[] 배열로 감쌌습니다.`);
-    canonicalizeCommandFieldAliases([value], (fixed) => warnings?.push(`${label}: ${fixed}`));
-    return [value as Command];
+    const wrapped: unknown[] = [value];
+    canonicalizeCommandFieldAliases(wrapped, (fixed) => warnings?.push(`${label}: ${fixed}`));
+    return wrapped as Command[];
   }
   throw commandShapeError(
     `커맨드 형식 오류: ${label}은 Command[] 배열 또는 단일 Command 객체여야 합니다. 실제 타입: ${describeValue(value)}.`

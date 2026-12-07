@@ -174,6 +174,11 @@ function declaredMusicOverride(turn: TurnDeclaration | undefined, source: string
     return { genre: "호러 공포", mood: "으스스 어두운 긴장" };
   }
   if (turn.genre === "romance" || turn.genre === "warm") {
+    const periodOrSciFiWorld = /(?:joseon|murim|sengoku|cyberpunk|sf_station|gothic|wizarding|snow_north|sky_island|pirate|steampunk|desert_east|wasteland|prehistoric|occult)/iu.test(ts)
+      || /(?:조선|한양|궁궐|무림|무협|강호|객잔|사이버펑크|네온|우주\s*정거장|우주선|궤도|마법학교|마법\s*아카데미|무도회|귀족\s*저택|비공정|하늘섬|눈보라|설원|스팀펑크)/u.test(source);
+    if (periodOrSciFiWorld) {
+      return { genre: "", mood: "서정 감성 잔잔" };
+    }
     return { genre: "연애 일상", mood: "따뜻 포근 평온" };
   }
   if (turn.genre === "monster") {
@@ -399,6 +404,18 @@ export async function assignStoreBgmToNewMaps(
       assigned.push({ mapId: map.id, mapName: map.name || map.id, resourceId, title, slug: top.slug, assetId: top.assetId, scene });
     } catch {
       // 개별 맵의 스토어 다운로드·매칭 실패는 기존 내장 BGM으로 조용히 폴백한다.
+    }
+  }
+
+  // 시작 맵에 장르 맞춤 스토어 BGM이 배정됐는데 타이틀·오프닝이 공장 기본 중세곡(cc0-bgm-rtp-ttl-001)のまま이면 자동 동기화한다.
+  if (assigned.length > 0) {
+    const leadTrack = assigned.find((a) => a.mapId === project.startMapId) ?? assigned[0]!;
+    const isFactoryTitleBgm = (id: string | undefined): boolean => !id || id === "cc0-bgm-rtp-ttl-001";
+    if (project.system.titleScreen && isFactoryTitleBgm(project.system.titleScreen.musicResourceId)) {
+      project.system.titleScreen.musicResourceId = leadTrack.resourceId;
+    }
+    if (project.system.opening && isFactoryTitleBgm(project.system.opening.musicResourceId)) {
+      project.system.opening.musicResourceId = leadTrack.resourceId;
     }
   }
 

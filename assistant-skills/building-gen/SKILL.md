@@ -1,13 +1,13 @@
 ---
 name: building-gen
-description: "Author modular 16px-grid 3/4 architectural part kits (~18-30 small parts + monumental 2-storey portals + skybridges/piloti/terraces) and assemble diverse L/XL multi-topology RPG buildings via OpenRPGMaker's harness/building-gen (`npm run harness -- building-gen`). S/M(<=8x8)은 object-gen-v2 단품으로, L/XL(>=9x8) 대형 건물은 반드시 building-gen 조립형으로 제작한다. 권장 LLM: Carbon (gemini-4-carbon, medium)."
+description: "Author modular ('조립식') 16px-grid 3/4 architectural part kits (roof/wall/door/window/overlay modular parts + monumental portals + skybridges/piloti/terraces) and assemble diverse S/M/L/XL RPG buildings via OpenRPGMaker's harness/building-gen (`npm run harness -- building-gen`). 모든 건물·건축 구조물(소형 선루·옥탑·포장마차부터 L/XL 랜드마크까지)은 단일 통짜 PNG가 아니라 반드시 조립식 부품 키트로 제작한다. 권장 LLM: Carbon (gemini-4-carbon, medium)."
 ---
 
-# building-gen — 조립형 3/4 중·대형(`L`·`XL`) 건축 타일셋 & 다중 시공 하네스 스킬
+# building-gen — 조립식 3/4 건축 타일셋 & 다중 시공 하네스 스킬
 
-> **핵심 분업 원칙 (필수):**
-> - **`S` (`3×4 ~ 5×6`) · `M` (`6×6 ~ 8×8`) 건물:** `object-gen-v2` 단품 스탬프로 제작한다(소형 화폭에서 밀도 최적).
-> - **`L` (`9×8 ~ 14×11`) · `XL` (`15×12 ~ 24×18`) 대형 건물·랜드마크:** 거대 단일 PNG 를 한 번에 코드 루프로 찍으면 평면 정면 입면도(`flat_depth`)·벽지식 반복 슬롭으로 퇴행하므로 **절대 통짜로 그리지 않고 `building-gen` 조립형 부품 타일셋 + 다중 시공 토폴로지로 제작한다.**
+> **핵심 조립식 원칙 (`2026-12-07` 오너 확정, 필수):**
+> - **모든 건물·건축 구조물(`S`·`M`·`L`·`XL` 전 체급):** 선장실 선루·옥상 계단실·포장마차·민가·상점부터 대형 랜드마크까지 **절대 통짜 단일 PNG 오브젝트로 그리지 않고 `building-gen` 조립식 부품(`roof_l/mA/mB/r`, `wall_l/mA/mB/r`, `bay_door/window/overlay`)으로 제작**해, 개별 조립 부품(`mod-*`)과 16px 타일 중복 제거 조합본을 함께 굽고 컴포저도 부품 조합으로 시공한다.
+> - **`object-gen-v2` 는 소품·가구·차량·수목·난간·지형 전용:** 건물이 아닌 독립 기물·지형에만 사용한다.
 
 ## 진입점 & 명령
 

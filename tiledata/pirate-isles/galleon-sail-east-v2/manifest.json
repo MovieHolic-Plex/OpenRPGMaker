@@ -1,0 +1,53 @@
+{
+  "version": 3,
+  "parts": [
+    {
+      "id": "pi-gal-mast-east",
+      "size": [
+        96,
+        144
+      ],
+      "sha256": "5f042553301b9a34ca081bfdc98f63c3baebd8cd81014307d0a19a2b6791088f",
+      "pv": 0,
+      "av": 0,
+      "black": 0,
+      "dark0": 0.0847
+    },
+    {
+      "id": "pi-gal-foremast-east",
+      "size": [
+        64,
+        128
+      ],
+      "sha256": "f78a9495dd1eaf768e0d0a09c5acac7d60779d4d4f4364ea9462a0c6a4addde2",
+      "pv": 0,
+      "av": 0,
+      "black": 0,
+      "dark0": 0.1117
+    },
+    {
+      "id": "pi-gal-hull-cannon-s",
+      "size": [
+        32,
+        64
+      ],
+      "sha256": "f8b98592fb2c062784e3a74dc4a66ec51deb878c3cb52359c124fb756e1402cd",
+      "pv": 0,
+      "av": 0,
+      "black": 0,
+      "dark0": 0.2172
+    },
+    {
+      "id": "pi-gal-hull-chain-s",
+      "size": [
+        32,
+        48
+      ],
+      "sha256": "491d154348d78efa99a26826a832063d44afd702bbb13db5fa1c264807c90793",
+      "pv": 0,
+      "av": 0,
+      "black": 0,
+      "dark0": 0.1058
+    }
+  ]
+}

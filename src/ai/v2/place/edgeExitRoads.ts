@@ -57,11 +57,15 @@ function corners(cells: readonly { x: number; y: number }[]): { x: number; y: nu
   return out;
 }
 
+const INDOOR_ROAD_SKIP_NAME = /실내|내부|방$|객실|2층|1층|3층|지하|객잔|식당|주점|술집|카페|편의점|사무실|도서관|교실|무도회장|오두막|선실|내당|병동|서점|동아리|매장|점포|가게|집\s*안|숙소|호텔|여관/u;
+
 export function roadToEdgeExits(run: BuildRun, mapId: string): string[] {
   const notes: string[] = [];
   const project0 = run.ctx.project;
   const map0 = project0.maps[mapId];
   if (!map0) return notes;
+  // 실내 맵(climate.mode === "indoor" 또는 실내 이름 방)에는 절대 야외 흙길·풀길을 깔지 않는다(rom1-11 무림 객잔 2층 회귀).
+  if (map0.climate?.mode === "indoor" || INDOOR_ROAD_SKIP_NAME.test(map0.name ?? "")) return notes;
   if (!roadMaterial(project0, map0)) return notes;
   const w = map0.width, h = map0.height;
   const gates = (map0.events ?? []).filter((e) => (e.x === 0 || e.y === 0 || e.x === w - 1 || e.y === h - 1) && leavesMap(e.pages ?? e.commands, mapId));

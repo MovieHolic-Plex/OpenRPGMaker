@@ -103,6 +103,7 @@ export function placeVerbs(c: VerbContext) {
       if (!r.map || !built.includes(r.map.id)) continue;
       const wk = worldKind(world, r.place.kind);
       bgmHints[r.map.id] = { kind: r.place.kind, indoor: wk?.indoor === true, danger: wk?.danger === true };
+      // 오너 결정(2026-11-04 · 2026-12-07): 실내는 야외와 같은 1× 자연 배율로 가운데 배치한다 — 자동 cameraZoom=2 과대 확대 금지.
     }
     const bgms = built.length ? await assignStoreBgmToNewMaps(env, built, { hints: bgmHints, task: String(task ?? "") }) : [];
     // 조사·퍼즐 단계가 있는 장소마다 거기 그려진 물건 이름 — 모델이 build_blueprint_path 의 steps[].on 으로 고르고 대사를 그 그림에 맞춘다.
@@ -470,15 +471,8 @@ export function placeVerbs(c: VerbContext) {
       }
       const beforeRelaid = relaidMap ? run.ctx.project : undefined;
       let result = builder.build(run, spec);
-      // 소형·세로형 실내 맵(가로 ≤22 또는 세로 ≤13 이고 26×24 이하)은 make_place 완료 즉시 cameraZoom=2 를 채워 검은 여백을 막는다(중·대형 실내는 1× 유지).
+      // 오너 결정(2026-11-04 · 2026-12-07): make_place 실내 맵은 1× 자연 배율 유지(자동 cameraZoom=2 과대 확대 금지).
       if (result.ok) {
-        const globalZoom = typeof run.ctx.project.system.cameraZoom === "number" && run.ctx.project.system.cameraZoom > 0 ? run.ctx.project.system.cameraZoom : 1;
-        for (const builtId of result.mapIds) {
-          const builtMap = run.ctx.project.maps[builtId];
-          if (globalZoom < 2 && builtMap && !(typeof builtMap.cameraZoom === "number" && builtMap.cameraZoom > 0) && (builtMap.width <= 22 || builtMap.height <= 13) && builtMap.width <= 26 && builtMap.height <= 24) {
-            builtMap.cameraZoom = 2;
-          }
-        }
         // 사용자가 명시 요청한 말풍선(balloon) 설정을 첫 맵 완성 시점에 즉시 반영해 조기 중단 시에도 box 폴백을 막는다.
         fillDialogueContainer(run.ctx.project, String(task ?? ""));
       }
