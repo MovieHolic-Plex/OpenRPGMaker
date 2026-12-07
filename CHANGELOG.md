@@ -6,6 +6,17 @@
 
 <!-- releases -->
 
+## 0.544.1 — 2026-12-07
+
+<details>
+<summary>개발</summary>
+
+### 기타
+
+- **modern-city** — soften figure-ground contrast across all 16 road autotiles (#5783) (`c8904ff`)
+
+</details>
+
 ## 0.544.0 — 2026-12-07
 
 ### 주요 변경
