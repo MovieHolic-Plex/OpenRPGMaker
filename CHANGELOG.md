@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.546.0 — 2026-12-07
+
+### 주요 변경
+
+- **object-gen-v2** — add terrain pack engine, calmness gate, harness stage, and skill reference (#5785) (`73d5b1a`)
+
+### 기능
+
+- **object-gen-v2** — add terrain pack engine, calmness gate, harness stage, and skill reference (#5785) (`73d5b1a`)
+
 ## 0.545.0 — 2026-12-07
 
 ### 주요 변경
