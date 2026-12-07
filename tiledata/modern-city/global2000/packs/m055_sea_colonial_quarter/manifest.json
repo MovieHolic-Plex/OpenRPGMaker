@@ -4,7 +4,7 @@
   "region": "sea",
   "title": "동남아 식민지 양식·아케이드 20종",
   "count": 20,
-  "uniqueTilesInPack": 175,
+  "uniqueTilesInPack": 198,
   "buildings": [
     {
       "id": "m055_saigon_central_post",
@@ -17,12 +17,12 @@
       "style": "sea-colonial-saigon",
       "interior": "post_office",
       "width": 14,
-      "height": 10,
-      "tier": "large",
+      "height": 11,
+      "tier": "xlarge",
       "doorEvents": [
         {
           "x": 6,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -33,8 +33,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:civic",
         "pack:m055_sea_colonial_quarter",
         "country:sea",
@@ -51,7 +49,9 @@
         "saigon",
         "post-office",
         "colonial",
-        "yellow-stucco"
+        "yellow-stucco",
+        "tier:xlarge",
+        "xlarge"
       ],
       "stamps": [
         {
@@ -150,6 +150,17 @@
           "x": 4,
           "y": 9,
           "w": 6,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 10,
+          "w": 6,
           "left": "sea_wall_yellow_gf_l",
           "mids": [
             "sea_wall_yellow_gf_m"
@@ -240,6 +251,17 @@
           "x": 0,
           "y": 9,
           "w": 4,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 4,
           "left": "sea_wall_yellow_gf_l",
           "mids": [
             "sea_wall_yellow_gf_m"
@@ -329,6 +351,17 @@
           "macro": "wall_span",
           "x": 10,
           "y": 9,
+          "w": 4,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 10,
           "w": 4,
           "left": "sea_wall_yellow_gf_l",
           "mids": [
@@ -397,34 +430,35 @@
           "y": 8
         },
         {
-          "part": "sea_win_arched",
+          "part": "sea_win_arched_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "sea_win_arched",
+          "part": "sea_win_arched_gf2",
           "x": 3,
           "y": 9
         },
         {
-          "part": "m055_door_colonial_arcade_2x1",
+          "part": "m055_door_colonial_arcade_2x2",
           "x": 6,
           "y": 9
         },
         {
-          "part": "sea_win_arched",
+          "part": "sea_win_arched_gf2",
           "x": 10,
           "y": 9
         },
         {
-          "part": "sea_win_arched",
+          "part": "sea_win_arched_gf2",
           "x": 12,
           "y": 9
         }
       ],
-      "dualCells": 28,
+      "dualCells": 34,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m055_sea_colonial_quarter/assembled/m055_saigon_central_post.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m055_sea_colonial_quarter/assembled/m055_saigon_central_post.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m055_singapore_grand_hotel",
@@ -437,24 +471,24 @@
       "style": "sea-colonial-singapore",
       "interior": "grand_hotel",
       "width": 14,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -465,8 +499,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:hotel",
         "pack:m055_sea_colonial_quarter",
         "country:sea",
@@ -483,7 +515,9 @@
         "singapore",
         "raffles",
         "colonial-hotel",
-        "white"
+        "white",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -609,6 +643,17 @@
           "x": 4,
           "y": 10,
           "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 11,
+          "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -711,6 +756,17 @@
           "x": 0,
           "y": 10,
           "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -812,6 +868,17 @@
           "macro": "wall_span",
           "x": 10,
           "y": 10,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 11,
           "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -865,24 +932,25 @@
           "y": 8
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 2,
           "y": 10
         },
         {
-          "part": "m055_door_colonial_arcade_2x1",
+          "part": "m055_door_colonial_arcade_2x2",
           "x": 6,
           "y": 10
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 10,
           "y": 10
         }
       ],
-      "dualCells": 24,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m055_sea_colonial_quarter/assembled/m055_singapore_grand_hotel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m055_sea_colonial_quarter/assembled/m055_singapore_grand_hotel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m055_manila_intramuros_arcade",
@@ -895,12 +963,12 @@
       "style": "sea-colonial-manila",
       "interior": "house",
       "width": 9,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -911,8 +979,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m055_sea_colonial_quarter",
         "country:sea",
@@ -929,7 +995,9 @@
         "manila",
         "intramuros",
         "arcade",
-        "bahay-na-bato"
+        "bahay-na-bato",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1019,6 +1087,17 @@
           "x": 0,
           "y": 7,
           "w": 9,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
           "left": "sea_wall_conc_gf_l",
           "mids": [
             "sea_wall_conc_gf_m"
@@ -1041,29 +1120,30 @@
           "y": 4
         },
         {
-          "part": "sea_win_arched",
+          "part": "sea_win_arched_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "m055_door_colonial_arcade_2x1",
+          "part": "m055_door_colonial_arcade_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "sea_win_arched",
+          "part": "sea_win_arched_gf2",
           "x": 6,
           "y": 7
         },
         {
-          "part": "sea_win_arched",
+          "part": "sea_win_arched_gf2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 10,
+      "dualCells": 15,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m055_sea_colonial_quarter/assembled/m055_manila_intramuros_arcade.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m055_sea_colonial_quarter/assembled/m055_manila_intramuros_arcade.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m055_colonial_opera_house",
@@ -1076,18 +1156,18 @@
       "style": "sea-colonial-saigon",
       "interior": "theater",
       "width": 12,
-      "height": 11,
-      "tier": "medium",
+      "height": 12,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -1098,8 +1178,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cultural",
         "pack:m055_sea_colonial_quarter",
         "country:sea",
@@ -1116,7 +1194,9 @@
         "opera-house",
         "theater",
         "colonial",
-        "cultural"
+        "cultural",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1227,6 +1307,17 @@
           "x": 2,
           "y": 10,
           "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 11,
+          "w": 8,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -1332,6 +1423,17 @@
           "x": 0,
           "y": 10,
           "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 2,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -1436,6 +1538,17 @@
           "macro": "wall_span",
           "x": 10,
           "y": 10,
+          "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 11,
           "w": 2,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -1504,39 +1617,40 @@
           "y": 9
         },
         {
-          "part": "sea_win_arched",
+          "part": "sea_win_arched_gf2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "m055_door_colonial_arcade_2x1",
+          "part": "m055_door_colonial_arcade_2x2",
           "x": 3,
           "y": 10
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 5,
           "y": 10
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 6,
           "y": 10
         },
         {
-          "part": "m055_door_colonial_arcade_2x1",
+          "part": "m055_door_colonial_arcade_2x2",
           "x": 7,
           "y": 10
         },
         {
-          "part": "sea_win_arched",
+          "part": "sea_win_arched_gf2",
           "x": 10,
           "y": 10
         }
       ],
-      "dualCells": 30,
+      "dualCells": 38,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m055_sea_colonial_quarter/assembled/m055_colonial_opera_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m055_sea_colonial_quarter/assembled/m055_colonial_opera_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m055_tropical_fine_arts_museum",
@@ -1549,12 +1663,12 @@
       "style": "sea-colonial-saigon",
       "interior": "museum",
       "width": 12,
-      "height": 10,
+      "height": 11,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -1565,8 +1679,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:cultural",
         "pack:m055_sea_colonial_quarter",
         "country:sea",
@@ -1583,7 +1695,9 @@
         "museum",
         "fine-arts",
         "gallery",
-        "colonial"
+        "colonial",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1682,6 +1796,17 @@
           "x": 4,
           "y": 9,
           "w": 4,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 10,
+          "w": 4,
           "left": "sea_wall_yellow_gf_l",
           "mids": [
             "sea_wall_yellow_gf_m"
@@ -1787,6 +1912,17 @@
           "x": 0,
           "y": 9,
           "w": 4,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 4,
           "left": "sea_wall_yellow_gf_l",
           "mids": [
             "sea_wall_yellow_gf_m"
@@ -1891,6 +2027,17 @@
           "macro": "wall_span",
           "x": 8,
           "y": 9,
+          "w": 4,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 10,
           "w": 4,
           "left": "sea_wall_yellow_gf_l",
           "mids": [
@@ -1949,34 +2096,35 @@
           "y": 8
         },
         {
-          "part": "sea_win_arched",
+          "part": "sea_win_arched_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "sea_win_arched",
+          "part": "sea_win_arched_gf2",
           "x": 3,
           "y": 9
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "sea_win_arched",
+          "part": "sea_win_arched_gf2",
           "x": 8,
           "y": 9
         },
         {
-          "part": "sea_win_arched",
+          "part": "sea_win_arched_gf2",
           "x": 10,
           "y": 9
         }
       ],
-      "dualCells": 24,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m055_sea_colonial_quarter/assembled/m055_tropical_fine_arts_museum.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m055_sea_colonial_quarter/assembled/m055_tropical_fine_arts_museum.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m055_heritage_colonial_bank",
@@ -1989,12 +2137,12 @@
       "style": "sea-colonial-yangon",
       "interior": "bank",
       "width": 11,
-      "height": 10,
+      "height": 11,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -2005,8 +2153,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m055_sea_colonial_quarter",
         "country:sea",
@@ -2024,7 +2170,9 @@
         "bank",
         "heritage",
         "colonial",
-        "sandstone"
+        "sandstone",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2123,6 +2271,17 @@
           "x": 0,
           "y": 9,
           "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -2225,6 +2384,17 @@
           "x": 4,
           "y": 9,
           "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 10,
+          "w": 7,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -2292,24 +2462,25 @@
           "y": 8
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 8,
           "y": 9
         }
       ],
-      "dualCells": 27,
+      "dualCells": 33,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m055_sea_colonial_quarter/assembled/m055_heritage_colonial_bank.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m055_sea_colonial_quarter/assembled/m055_heritage_colonial_bank.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m055_governors_residence",
@@ -2322,12 +2493,12 @@
       "style": "sea-colonial-singapore",
       "interior": "mansion",
       "width": 14,
-      "height": 10,
-      "tier": "large",
+      "height": 11,
+      "tier": "xlarge",
       "doorEvents": [
         {
           "x": 6,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -2338,8 +2509,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:civic",
         "pack:m055_sea_colonial_quarter",
         "country:sea",
@@ -2357,7 +2526,9 @@
         "governor",
         "residence",
         "mansion",
-        "veranda"
+        "veranda",
+        "tier:xlarge",
+        "xlarge"
       ],
       "stamps": [
         {
@@ -2471,6 +2642,17 @@
           "x": 3,
           "y": 9,
           "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 10,
+          "w": 8,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -2561,6 +2743,17 @@
           "x": 0,
           "y": 9,
           "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 3,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -2650,6 +2843,17 @@
           "macro": "wall_span",
           "x": 11,
           "y": 9,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 10,
           "w": 3,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -2713,34 +2917,35 @@
           "y": 8
         },
         {
-          "part": "sea_win_arched",
+          "part": "sea_win_arched_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "sea_win_arched",
+          "part": "sea_win_arched_gf2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "m055_door_colonial_arcade_2x1",
+          "part": "m055_door_colonial_arcade_2x2",
           "x": 6,
           "y": 9
         },
         {
-          "part": "sea_win_arched",
+          "part": "sea_win_arched_gf2",
           "x": 9,
           "y": 9
         },
         {
-          "part": "sea_win_arched",
+          "part": "sea_win_arched_gf2",
           "x": 12,
           "y": 9
         }
       ],
-      "dualCells": 22,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m055_sea_colonial_quarter/assembled/m055_governors_residence.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m055_sea_colonial_quarter/assembled/m055_governors_residence.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m055_indochina_corner_brasserie",
@@ -2753,12 +2958,12 @@
       "style": "sea-colonial-saigon",
       "interior": "cafe",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2769,8 +2974,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cafe",
         "pack:m055_sea_colonial_quarter",
         "country:sea",
@@ -2787,7 +2990,9 @@
         "brasserie",
         "cafe",
         "indochina",
-        "bistro"
+        "bistro",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2865,6 +3070,17 @@
           "x": 0,
           "y": 6,
           "w": 5,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
           "left": "sea_wall_yellow_gf_l",
           "mids": [
             "sea_wall_yellow_gf_m"
@@ -2931,6 +3147,17 @@
           "x": 5,
           "y": 6,
           "w": 3,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 3,
           "left": "sea_wall_pink_gf_l",
           "mids": [
             "sea_wall_pink_gf_m"
@@ -2973,24 +3200,25 @@
           "y": 5
         },
         {
-          "part": "sea_win_casement_lit",
+          "part": "sea_win_casement_lit_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "m055_door_colonial_arcade_2x1",
+          "part": "m055_door_colonial_arcade_2x2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 5,
           "y": 6
         }
       ],
-      "dualCells": 16,
+      "dualCells": 21,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m055_sea_colonial_quarter/assembled/m055_indochina_corner_brasserie.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m055_sea_colonial_quarter/assembled/m055_indochina_corner_brasserie.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m055_colonial_municipal_library",
@@ -3003,12 +3231,12 @@
       "style": "sea-colonial-saigon",
       "interior": "library",
       "width": 10,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -3019,8 +3247,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:civic",
         "pack:m055_sea_colonial_quarter",
         "country:sea",
@@ -3036,7 +3262,9 @@
         "library",
         "municipal",
         "colonial",
-        "civic"
+        "civic",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3138,6 +3366,17 @@
           "x": 0,
           "y": 8,
           "w": 10,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 10,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -3185,34 +3424,35 @@
           "y": 7
         },
         {
-          "part": "sea_win_casement_lit",
+          "part": "sea_win_casement_lit_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "sea_win_casement_lit",
+          "part": "sea_win_casement_lit_gf2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "sea_door_teak_2x1",
+          "part": "sea_door_teak_2x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "sea_win_casement_lit",
+          "part": "sea_win_casement_lit_gf2",
           "x": 7,
           "y": 8
         },
         {
-          "part": "sea_win_casement_lit",
+          "part": "sea_win_casement_lit_gf2",
           "x": 8,
           "y": 8
         }
       ],
-      "dualCells": 18,
+      "dualCells": 24,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m055_sea_colonial_quarter/assembled/m055_colonial_municipal_library.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m055_sea_colonial_quarter/assembled/m055_colonial_municipal_library.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m055_heritage_railway_station",
@@ -3225,24 +3465,24 @@
       "style": "sea-colonial-yangon",
       "interior": "station",
       "width": 14,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -3253,8 +3493,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:transit",
         "pack:m055_sea_colonial_quarter",
         "country:sea",
@@ -3271,7 +3509,9 @@
         "railway",
         "station",
         "heritage",
-        "transit"
+        "transit",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3358,6 +3598,17 @@
           "x": 5,
           "y": 8,
           "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 9,
+          "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -3439,6 +3690,17 @@
           "x": 0,
           "y": 8,
           "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 5,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -3519,6 +3781,17 @@
           "macro": "wall_span",
           "x": 9,
           "y": 8,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 9,
           "w": 5,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -3572,24 +3845,25 @@
           "y": 7
         },
         {
-          "part": "m055_door_colonial_arcade_2x1",
+          "part": "m055_door_colonial_arcade_2x2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 6,
           "y": 8
         },
         {
-          "part": "m055_door_colonial_arcade_2x1",
+          "part": "m055_door_colonial_arcade_2x2",
           "x": 10,
           "y": 8
         }
       ],
-      "dualCells": 22,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m055_sea_colonial_quarter/assembled/m055_heritage_railway_station.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m055_sea_colonial_quarter/assembled/m055_heritage_railway_station.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m055_colonial_courthouse_veranda",
@@ -3602,12 +3876,12 @@
       "style": "sea-colonial-yangon",
       "interior": "courthouse",
       "width": 12,
-      "height": 10,
+      "height": 11,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -3618,8 +3892,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:civic",
         "pack:m055_sea_colonial_quarter",
         "country:sea",
@@ -3636,7 +3908,9 @@
         "courthouse",
         "court",
         "yangon",
-        "colonial"
+        "colonial",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3735,6 +4009,17 @@
           "x": 2,
           "y": 9,
           "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 10,
+          "w": 8,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -3828,6 +4113,17 @@
           "x": 0,
           "y": 9,
           "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 2,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -3920,6 +4216,17 @@
           "macro": "wall_span",
           "x": 10,
           "y": 9,
+          "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 10,
           "w": 2,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -3988,34 +4295,35 @@
           "y": 8
         },
         {
-          "part": "sea_win_arched",
+          "part": "sea_win_arched_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "sea_win_arched",
+          "part": "sea_win_arched_gf2",
           "x": 3,
           "y": 9
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "sea_win_arched",
+          "part": "sea_win_arched_gf2",
           "x": 8,
           "y": 9
         },
         {
-          "part": "sea_win_arched",
+          "part": "sea_win_arched_gf2",
           "x": 10,
           "y": 9
         }
       ],
-      "dualCells": 28,
+      "dualCells": 34,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m055_sea_colonial_quarter/assembled/m055_colonial_courthouse_veranda.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m055_sea_colonial_quarter/assembled/m055_colonial_courthouse_veranda.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m055_botanical_conservatory",
@@ -4028,12 +4336,12 @@
       "style": "sea-colonial-singapore",
       "interior": "conservatory",
       "width": 10,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -4044,8 +4352,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:cultural",
         "pack:m055_sea_colonial_quarter",
         "country:sea",
@@ -4062,7 +4368,9 @@
         "botanical",
         "conservatory",
         "greenhouse",
-        "glasshouse"
+        "glasshouse",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4149,6 +4457,17 @@
           "x": 3,
           "y": 8,
           "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 9,
+          "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -4227,6 +4546,17 @@
           "x": 0,
           "y": 8,
           "w": 3,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 3,
           "left": "sea_wall_teal_gf_l",
           "mids": [
             "sea_wall_teal_gf_m"
@@ -4305,6 +4635,17 @@
           "x": 7,
           "y": 8,
           "w": 3,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 9,
+          "w": 3,
           "left": "sea_wall_teal_gf_l",
           "mids": [
             "sea_wall_teal_gf_m"
@@ -4364,22 +4705,23 @@
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 1,
-          "y": 8
+          "y": 9
         },
         {
-          "part": "sea_door_glass_2x1",
+          "part": "sea_door_glass_2x2",
           "x": 4,
           "y": 8
         },
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 8,
-          "y": 8
+          "y": 9
         }
       ],
-      "dualCells": 18,
+      "dualCells": 20,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m055_sea_colonial_quarter/assembled/m055_botanical_conservatory.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m055_sea_colonial_quarter/assembled/m055_botanical_conservatory.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m055_colonial_customs_house",
@@ -4392,18 +4734,18 @@
       "style": "sea-colonial-saigon",
       "interior": "customs_house",
       "width": 11,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -4414,8 +4756,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m055_sea_colonial_quarter",
         "country:sea",
@@ -4433,7 +4773,9 @@
         "customs",
         "port",
         "colonial",
-        "trade"
+        "trade",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4532,6 +4874,17 @@
           "x": 0,
           "y": 9,
           "w": 11,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 11,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -4604,24 +4957,25 @@
           "y": 8
         },
         {
-          "part": "m055_door_colonial_arcade_2x1",
+          "part": "m055_door_colonial_arcade_2x2",
           "x": 2,
           "y": 9
         },
         {
-          "part": "sea_win_arched",
+          "part": "sea_win_arched_gf2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 7,
           "y": 9
         }
       ],
-      "dualCells": 26,
+      "dualCells": 31,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m055_sea_colonial_quarter/assembled/m055_colonial_customs_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m055_sea_colonial_quarter/assembled/m055_colonial_customs_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m055_riverside_colonial_club",
@@ -4634,18 +4988,18 @@
       "style": "sea-colonial-singapore",
       "interior": "club",
       "width": 12,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -4656,8 +5010,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cultural",
         "pack:m055_sea_colonial_quarter",
         "country:sea",
@@ -4674,7 +5026,9 @@
         "club",
         "riverside",
         "pavilion",
-        "colonial"
+        "colonial",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4776,6 +5130,17 @@
           "x": 0,
           "y": 8,
           "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 12,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -4813,24 +5178,25 @@
           "y": 7
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "m055_door_colonial_arcade_2x1",
+          "part": "m055_door_colonial_arcade_2x2",
           "x": 8,
           "y": 8
         }
       ],
-      "dualCells": 18,
+      "dualCells": 24,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m055_sea_colonial_quarter/assembled/m055_riverside_colonial_club.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m055_sea_colonial_quarter/assembled/m055_riverside_colonial_club.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m055_heritage_bookstore_print",
@@ -4843,12 +5209,12 @@
       "style": "sea-colonial-manila",
       "interior": "bookstore",
       "width": 7,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -4859,8 +5225,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m055_sea_colonial_quarter",
         "country:sea",
@@ -4877,7 +5241,9 @@
         "bookstore",
         "print-house",
         "shophouse",
-        "colonial"
+        "colonial",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4967,6 +5333,17 @@
           "x": 0,
           "y": 7,
           "w": 7,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
           "left": "sea_wall_teal_gf_l",
           "mids": [
             "sea_wall_teal_gf_m"
@@ -4999,19 +5376,20 @@
           "y": 6
         },
         {
-          "part": "sea_door_teak_2x1",
+          "part": "sea_door_teak_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 4,
           "y": 7
         }
       ],
-      "dualCells": 12,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m055_sea_colonial_quarter/assembled/m055_heritage_bookstore_print.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m055_sea_colonial_quarter/assembled/m055_heritage_bookstore_print.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m055_colonial_telegraph_office",
@@ -5024,12 +5402,12 @@
       "style": "sea-colonial-yangon",
       "interior": "office",
       "width": 8,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -5040,8 +5418,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:civic",
         "pack:m055_sea_colonial_quarter",
         "country:sea",
@@ -5058,7 +5434,9 @@
         "telegraph",
         "office",
         "communications",
-        "colonial"
+        "colonial",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -5145,6 +5523,17 @@
           "x": 0,
           "y": 8,
           "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 8,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -5197,24 +5586,25 @@
           "y": 7
         },
         {
-          "part": "sea_win_arched",
+          "part": "sea_win_arched_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "m055_door_colonial_arcade_2x1",
+          "part": "m055_door_colonial_arcade_2x2",
           "x": 3,
           "y": 8
         },
         {
-          "part": "sea_win_arched",
+          "part": "sea_win_arched_gf2",
           "x": 6,
           "y": 8
         }
       ],
-      "dualCells": 18,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m055_sea_colonial_quarter/assembled/m055_colonial_telegraph_office.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m055_sea_colonial_quarter/assembled/m055_colonial_telegraph_office.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m055_louvered_twin_wing_academy",
@@ -5227,12 +5617,12 @@
       "style": "sea-colonial-saigon",
       "interior": "school",
       "width": 12,
-      "height": 10,
+      "height": 11,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -5243,8 +5633,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:education",
         "pack:m055_sea_colonial_quarter",
         "country:sea",
@@ -5262,7 +5650,9 @@
         "academy",
         "lycee",
         "school",
-        "twin-wing"
+        "twin-wing",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -5375,6 +5765,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 4,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 4,
           "left": "sea_wall_yellow_gf_l",
           "mids": [
@@ -5492,6 +5893,17 @@
           "macro": "wall_span",
           "x": 8,
           "y": 9,
+          "w": 4,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 10,
           "w": 4,
           "left": "sea_wall_yellow_gf_l",
           "mids": [
@@ -5583,6 +5995,17 @@
           "x": 4,
           "y": 9,
           "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 10,
+          "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -5635,34 +6058,35 @@
           "y": 8
         },
         {
-          "part": "sea_win_louver",
+          "part": "sea_win_louver_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "sea_win_louver",
+          "part": "sea_win_louver_gf2",
           "x": 2,
           "y": 9
         },
         {
-          "part": "m055_door_colonial_arcade_2x1",
+          "part": "m055_door_colonial_arcade_2x2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "sea_win_louver",
+          "part": "sea_win_louver_gf2",
           "x": 9,
           "y": 9
         },
         {
-          "part": "sea_win_louver",
+          "part": "sea_win_louver_gf2",
           "x": 10,
           "y": 9
         }
       ],
-      "dualCells": 22,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m055_sea_colonial_quarter/assembled/m055_louvered_twin_wing_academy.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m055_sea_colonial_quarter/assembled/m055_louvered_twin_wing_academy.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m055_historic_corner_apothecary",
@@ -5675,12 +6099,12 @@
       "style": "sea-colonial-saigon",
       "interior": "pharmacy",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -5691,8 +6115,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:medical",
         "pack:m055_sea_colonial_quarter",
         "country:sea",
@@ -5709,7 +6131,9 @@
         "apothecary",
         "pharmacy",
         "corner",
-        "colonial"
+        "colonial",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5775,6 +6199,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "sea_wall_pink_gf_l",
           "mids": [
             "sea_wall_pink_gf_m"
@@ -5797,19 +6232,20 @@
           "y": 4
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "sea_win_casement_lit",
+          "part": "sea_win_casement_lit_gf2",
           "x": 4,
           "y": 5
         }
       ],
-      "dualCells": 8,
+      "dualCells": 11,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m055_sea_colonial_quarter/assembled/m055_historic_corner_apothecary.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m055_sea_colonial_quarter/assembled/m055_historic_corner_apothecary.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m055_grand_colonial_town_hall",
@@ -5822,24 +6258,24 @@
       "style": "sea-colonial-saigon",
       "interior": "town_hall",
       "width": 14,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -5850,8 +6286,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m055_sea_colonial_quarter",
         "country:sea",
@@ -5868,7 +6302,9 @@
         "town-hall",
         "city-hall",
         "hotel-de-ville",
-        "colonial"
+        "colonial",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5979,6 +6415,17 @@
           "x": 5,
           "y": 10,
           "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 11,
+          "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -6084,6 +6531,17 @@
           "x": 0,
           "y": 10,
           "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 5,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -6188,6 +6646,17 @@
           "macro": "wall_span",
           "x": 9,
           "y": 10,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 11,
           "w": 5,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -6251,24 +6720,25 @@
           "y": 8
         },
         {
-          "part": "m055_door_colonial_arcade_2x1",
+          "part": "m055_door_colonial_arcade_2x2",
           "x": 2,
           "y": 10
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 6,
           "y": 10
         },
         {
-          "part": "m055_door_colonial_arcade_2x1",
+          "part": "m055_door_colonial_arcade_2x2",
           "x": 10,
           "y": 10
         }
       ],
-      "dualCells": 26,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m055_sea_colonial_quarter/assembled/m055_grand_colonial_town_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m055_sea_colonial_quarter/assembled/m055_grand_colonial_town_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m055_flagship_colonial_palace_hotel",
@@ -6281,24 +6751,24 @@
       "style": "sea-colonial-singapore",
       "interior": "palace_hotel",
       "width": 15,
-      "height": 12,
+      "height": 13,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -6309,8 +6779,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:hotel",
         "pack:m055_sea_colonial_quarter",
         "country:sea",
@@ -6328,7 +6796,9 @@
         "palace-hotel",
         "flagship",
         "landmark",
-        "colonial"
+        "colonial",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -6451,6 +6921,17 @@
           "x": 5,
           "y": 11,
           "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 12,
+          "w": 5,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -6553,6 +7034,17 @@
           "x": 0,
           "y": 11,
           "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 5,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -6654,6 +7146,17 @@
           "macro": "wall_span",
           "x": 10,
           "y": 11,
+          "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 12,
           "w": 5,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -6757,24 +7260,25 @@
           "y": 10
         },
         {
-          "part": "m055_door_colonial_arcade_2x1",
+          "part": "m055_door_colonial_arcade_2x2",
           "x": 2,
           "y": 11
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 6,
           "y": 11
         },
         {
-          "part": "m055_door_colonial_arcade_2x1",
+          "part": "m055_door_colonial_arcade_2x2",
           "x": 11,
           "y": 11
         }
       ],
-      "dualCells": 44,
+      "dualCells": 50,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m055_sea_colonial_quarter/assembled/m055_flagship_colonial_palace_hotel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m055_sea_colonial_quarter/assembled/m055_flagship_colonial_palace_hotel.png",
+      "tallGroundFloor": true
     }
   ]
 }

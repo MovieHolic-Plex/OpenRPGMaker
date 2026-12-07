@@ -4,7 +4,7 @@
   "region": "global",
   "title": "글로벌 실내 스타디움·아레나·수영장·식물원 온실·방송타워·랜드마크 복합관 20종",
   "count": 20,
-  "uniqueTilesInPack": 162,
+  "uniqueTilesInPack": 189,
   "buildings": [
     {
       "id": "m100_grand_geodesic_dome_stadium",
@@ -17,24 +17,24 @@
       "style": "gl-geodesic-stadium",
       "interior": "stadium_bowl",
       "width": 16,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 10,
+          "y": 11,
           "w": 3,
           "h": 1
         },
         {
           "x": 12,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -45,8 +45,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:stadium",
         "pack:m100_gl_stadiums_landmarks",
         "country:global",
@@ -69,7 +67,9 @@
         "retractable-dome",
         "geodesic",
         "floodlight",
-        "arena"
+        "arena",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -180,6 +180,17 @@
           "x": 2,
           "y": 10,
           "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 11,
+          "w": 12,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -258,6 +269,17 @@
           "x": 0,
           "y": 10,
           "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 2,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -335,6 +357,17 @@
           "macro": "wall_span",
           "x": 14,
           "y": 10,
+          "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 14,
+          "y": 11,
           "w": 2,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -408,39 +441,40 @@
           "y": 9
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 2,
           "y": 10
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 4,
           "y": 10
         },
         {
-          "part": "m100_door_arena_gate_3x1",
+          "part": "m100_door_arena_gate_3x2",
           "x": 6,
           "y": 10
         },
         {
-          "part": "gl_win_ribbon",
+          "part": "gl_win_ribbon_gf2",
           "x": 9,
           "y": 10
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 10,
           "y": 10
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 12,
           "y": 10
         }
       ],
-      "dualCells": 39,
+      "dualCells": 50,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m100_gl_stadiums_landmarks/assembled/m100_grand_geodesic_dome_stadium.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m100_gl_stadiums_landmarks/assembled/m100_grand_geodesic_dome_stadium.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m100_olympic_aquatic_center",
@@ -453,24 +487,24 @@
       "style": "gl-aquatic-wave",
       "interior": "aquatic_center",
       "width": 15,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 9,
+          "y": 10,
           "w": 3,
           "h": 1
         },
         {
           "x": 11,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -481,8 +515,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:stadium",
         "pack:m100_gl_stadiums_landmarks",
         "country:global",
@@ -505,7 +537,9 @@
         "olympic",
         "natatorium",
         "wave-roof",
-        "sports"
+        "sports",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -604,6 +638,17 @@
           "x": 2,
           "y": 9,
           "w": 11,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 10,
+          "w": 11,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -685,6 +730,17 @@
           "x": 0,
           "y": 9,
           "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 2,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -765,6 +821,17 @@
           "macro": "wall_span",
           "x": 13,
           "y": 9,
+          "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 13,
+          "y": 10,
           "w": 2,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -828,34 +895,35 @@
           "y": 8
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 2,
           "y": 9
         },
         {
-          "part": "gl_win_ribbon",
+          "part": "gl_win_ribbon_gf2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "m100_door_arena_gate_3x1",
+          "part": "m100_door_arena_gate_3x2",
           "x": 6,
           "y": 9
         },
         {
-          "part": "gl_win_ribbon",
+          "part": "gl_win_ribbon_gf2",
           "x": 9,
           "y": 9
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 11,
           "y": 9
         }
       ],
-      "dualCells": 34,
+      "dualCells": 42,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m100_gl_stadiums_landmarks/assembled/m100_olympic_aquatic_center.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m100_gl_stadiums_landmarks/assembled/m100_olympic_aquatic_center.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m100_metro_basketball_arena",
@@ -868,24 +936,24 @@
       "style": "gl-indoor-arena",
       "interior": "indoor_arena",
       "width": 14,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 9,
+          "y": 10,
           "w": 3,
           "h": 1
         },
         {
           "x": 11,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -896,8 +964,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:stadium",
         "pack:m100_gl_stadiums_landmarks",
         "country:global",
@@ -919,7 +985,9 @@
         "랜드마크",
         "basketball",
         "concert-arena",
-        "indoor-sports"
+        "indoor-sports",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1018,6 +1086,17 @@
           "x": 3,
           "y": 9,
           "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 10,
+          "w": 8,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -1096,6 +1175,17 @@
           "x": 0,
           "y": 9,
           "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 3,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -1173,6 +1263,17 @@
           "macro": "wall_span",
           "x": 11,
           "y": 9,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 10,
           "w": 3,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -1251,39 +1352,40 @@
           "y": 8
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "gl_win_ribbon",
+          "part": "gl_win_ribbon_gf2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "m100_door_arena_gate_3x1",
+          "part": "m100_door_arena_gate_3x2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "gl_win_ribbon",
+          "part": "gl_win_ribbon_gf2",
           "x": 8,
           "y": 9
         },
         {
-          "part": "gl_win_ribbon",
+          "part": "gl_win_ribbon_gf2",
           "x": 9,
           "y": 9
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 11,
           "y": 9
         }
       ],
-      "dualCells": 33,
+      "dualCells": 42,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m100_gl_stadiums_landmarks/assembled/m100_metro_basketball_arena.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m100_gl_stadiums_landmarks/assembled/m100_metro_basketball_arena.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m100_esports_cyber_arena",
@@ -1296,24 +1398,24 @@
       "style": "gl-cyber-arena",
       "interior": "esports_arena",
       "width": 12,
-      "height": 9,
-      "tier": "small",
+      "height": 10,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 0,
-          "y": 8,
+          "y": 9,
           "w": 1,
           "h": 1
         },
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 3,
           "h": 1
         },
         {
           "x": 8,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -1324,8 +1426,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:stadium",
         "pack:m100_gl_stadiums_landmarks",
         "country:global",
@@ -1348,7 +1448,9 @@
         "esports-arena",
         "cyber-dome",
         "broadcast",
-        "gaming"
+        "gaming",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1434,6 +1536,17 @@
           "macro": "wall_span",
           "x": 2,
           "y": 8,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 9,
           "w": 8,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
@@ -1513,6 +1626,17 @@
           "x": 0,
           "y": 8,
           "w": 2,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 2,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
             "gl_wall_industrial_gf_m"
@@ -1591,6 +1715,17 @@
           "x": 10,
           "y": 8,
           "w": 2,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 9,
+          "w": 2,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
             "gl_wall_industrial_gf_m"
@@ -1648,29 +1783,30 @@
           "y": 7
         },
         {
-          "part": "gl_door_apt_1x1",
+          "part": "gl_door_apt_1x2",
           "x": 0,
           "y": 8
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "m100_door_arena_gate_3x1",
+          "part": "m100_door_arena_gate_3x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 8,
           "y": 8
         }
       ],
-      "dualCells": 25,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m100_gl_stadiums_landmarks/assembled/m100_esports_cyber_arena.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m100_gl_stadiums_landmarks/assembled/m100_esports_cyber_arena.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m100_botanical_glass_conservatory",
@@ -1683,24 +1819,24 @@
       "style": "gl-botanical-glass",
       "interior": "botanical_conservatory",
       "width": 15,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 12,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -1711,8 +1847,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:landmark",
         "pack:m100_gl_stadiums_landmarks",
         "country:global",
@@ -1735,7 +1869,9 @@
         "glasshouse",
         "palm-house",
         "arboretum",
-        "park"
+        "park",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1834,6 +1970,17 @@
           "x": 4,
           "y": 9,
           "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 10,
+          "w": 7,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -1912,6 +2059,17 @@
           "x": 0,
           "y": 9,
           "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -1989,6 +2147,17 @@
           "macro": "wall_span",
           "x": 11,
           "y": 9,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 10,
           "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -2062,34 +2231,35 @@
           "y": 8
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 6,
           "y": 9
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 9,
           "y": 9
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 12,
           "y": 9
         }
       ],
-      "dualCells": 34,
+      "dualCells": 44,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m100_gl_stadiums_landmarks/assembled/m100_botanical_glass_conservatory.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m100_gl_stadiums_landmarks/assembled/m100_botanical_glass_conservatory.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m100_tropical_biodome_garden",
@@ -2102,12 +2272,12 @@
       "style": "gl-oasis-biodome",
       "interior": "biodome",
       "width": 11,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -2118,8 +2288,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:landmark",
         "pack:m100_gl_stadiums_landmarks",
         "country:global",
@@ -2141,7 +2309,9 @@
         "오아시스",
         "tropical-conservatory",
         "eco-dome",
-        "glass-vault"
+        "glass-vault",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2228,6 +2398,17 @@
           "x": 2,
           "y": 8,
           "w": 7,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 9,
+          "w": 7,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -2297,6 +2478,17 @@
           "x": 0,
           "y": 8,
           "w": 2,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 2,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -2365,6 +2557,17 @@
           "macro": "wall_span",
           "x": 9,
           "y": 8,
+          "w": 2,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 9,
           "w": 2,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -2418,24 +2621,25 @@
           "y": 7
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 8,
           "y": 8
         }
       ],
-      "dualCells": 18,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m100_gl_stadiums_landmarks/assembled/m100_tropical_biodome_garden.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m100_gl_stadiums_landmarks/assembled/m100_tropical_biodome_garden.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m100_sky_broadcast_telecom_tower",
@@ -2448,12 +2652,12 @@
       "style": "gl-broadcast-tower",
       "interior": "observation_tower",
       "width": 10,
-      "height": 14,
-      "tier": "large",
+      "height": 15,
+      "tier": "xlarge",
       "doorEvents": [
         {
           "x": 4,
-          "y": 13,
+          "y": 14,
           "w": 2,
           "h": 1
         }
@@ -2464,8 +2668,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:landmark",
         "pack:m100_gl_stadiums_landmarks",
         "country:global",
@@ -2487,7 +2689,9 @@
         "랜드마크",
         "skyline-tower",
         "spire",
-        "tv-tower"
+        "tv-tower",
+        "tier:xlarge",
+        "xlarge"
       ],
       "stamps": [
         {
@@ -2537,6 +2741,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 13,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 14,
           "w": 10,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -2687,6 +2902,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 13,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 14,
           "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -2755,24 +2981,25 @@
           "y": 11
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 1,
           "y": 13
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 4,
           "y": 13
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 7,
           "y": 13
         }
       ],
-      "dualCells": 22,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m100_gl_stadiums_landmarks/assembled/m100_sky_broadcast_telecom_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m100_gl_stadiums_landmarks/assembled/m100_sky_broadcast_telecom_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m100_twin_spire_media_center",
@@ -2785,24 +3012,24 @@
       "style": "gl-media-complex",
       "interior": "broadcast_studio",
       "width": 14,
-      "height": 13,
+      "height": 14,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 12,
+          "y": 13,
           "w": 3,
           "h": 1
         },
         {
           "x": 10,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         }
@@ -2813,8 +3040,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:landmark",
         "pack:m100_gl_stadiums_landmarks",
         "country:global",
@@ -2836,7 +3061,9 @@
         "복합관",
         "twin-tower",
         "telecom",
-        "studio"
+        "studio",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2899,6 +3126,17 @@
           "x": 0,
           "y": 12,
           "w": 14,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
+          "w": 14,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -2989,6 +3227,17 @@
           "x": 5,
           "y": 12,
           "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 13,
+          "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -3127,6 +3376,17 @@
           "x": 1,
           "y": 12,
           "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 13,
+          "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -3264,6 +3524,17 @@
           "macro": "wall_span",
           "x": 9,
           "y": 12,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 13,
           "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -3367,24 +3638,25 @@
           "y": 10
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 2,
           "y": 12
         },
         {
-          "part": "m100_door_arena_gate_3x1",
+          "part": "m100_door_arena_gate_3x2",
           "x": 5,
           "y": 12
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 10,
           "y": 12
         }
       ],
-      "dualCells": 32,
+      "dualCells": 38,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m100_gl_stadiums_landmarks/assembled/m100_twin_spire_media_center.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m100_gl_stadiums_landmarks/assembled/m100_twin_spire_media_center.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m100_oceanic_grand_aquarium",
@@ -3397,18 +3669,18 @@
       "style": "gl-ocean-aquarium",
       "interior": "aquarium",
       "width": 14,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 3,
           "h": 1
         }
@@ -3419,8 +3691,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:landmark",
         "pack:m100_gl_stadiums_landmarks",
         "country:global",
@@ -3442,7 +3712,9 @@
         "랜드마크",
         "wave-roof",
         "waterfront",
-        "exhibition"
+        "exhibition",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3529,6 +3801,17 @@
           "x": 3,
           "y": 8,
           "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 9,
+          "w": 8,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -3610,6 +3893,17 @@
           "x": 0,
           "y": 8,
           "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 3,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -3690,6 +3984,17 @@
           "macro": "wall_span",
           "x": 11,
           "y": 8,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 9,
           "w": 3,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -3748,34 +4053,35 @@
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "gl_win_ribbon",
+          "part": "gl_win_ribbon_gf2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "m100_door_arena_gate_3x1",
+          "part": "m100_door_arena_gate_3x2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "gl_win_ribbon",
+          "part": "gl_win_ribbon_gf2",
           "x": 9,
           "y": 8
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 11,
           "y": 8
         }
       ],
-      "dualCells": 29,
+      "dualCells": 37,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m100_gl_stadiums_landmarks/assembled/m100_oceanic_grand_aquarium.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m100_gl_stadiums_landmarks/assembled/m100_oceanic_grand_aquarium.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m100_world_expo_grand_pavilion",
@@ -3788,24 +4094,24 @@
       "style": "gl-world-expo",
       "interior": "expo_hall",
       "width": 16,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 10,
+          "y": 11,
           "w": 3,
           "h": 1
         },
         {
           "x": 13,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -3816,8 +4122,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:landmark",
         "pack:m100_gl_stadiums_landmarks",
         "country:global",
@@ -3840,7 +4144,9 @@
         "복합관",
         "world-fair",
         "dome",
-        "civic-complex"
+        "civic-complex",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3951,6 +4257,17 @@
           "x": 5,
           "y": 10,
           "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 11,
+          "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -4029,6 +4346,17 @@
           "x": 0,
           "y": 10,
           "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 5,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -4106,6 +4434,17 @@
           "macro": "wall_span",
           "x": 11,
           "y": 10,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 11,
           "w": 5,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -4174,44 +4513,45 @@
           "y": 9
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "gl_win_ribbon",
+          "part": "gl_win_ribbon_gf2",
           "x": 4,
           "y": 10
         },
         {
-          "part": "gl_win_ribbon",
+          "part": "gl_win_ribbon_gf2",
           "x": 5,
           "y": 10
         },
         {
-          "part": "m100_door_arena_gate_3x1",
+          "part": "m100_door_arena_gate_3x2",
           "x": 6,
           "y": 10
         },
         {
-          "part": "gl_win_ribbon",
+          "part": "gl_win_ribbon_gf2",
           "x": 9,
           "y": 10
         },
         {
-          "part": "gl_win_ribbon",
+          "part": "gl_win_ribbon_gf2",
           "x": 11,
           "y": 10
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 13,
           "y": 10
         }
       ],
-      "dualCells": 40,
+      "dualCells": 50,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m100_gl_stadiums_landmarks/assembled/m100_world_expo_grand_pavilion.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m100_gl_stadiums_landmarks/assembled/m100_world_expo_grand_pavilion.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m100_indoor_velodrome_arena",
@@ -4224,18 +4564,18 @@
       "style": "gl-velodrome",
       "interior": "velodrome",
       "width": 13,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 3,
           "h": 1
         },
         {
           "x": 9,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -4246,8 +4586,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:stadium",
         "pack:m100_gl_stadiums_landmarks",
         "country:global",
@@ -4269,7 +4607,9 @@
         "스타디움",
         "cycling-arena",
         "track-cycling",
-        "sports-hall"
+        "sports-hall",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4356,6 +4696,17 @@
           "x": 2,
           "y": 8,
           "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 9,
+          "w": 9,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -4425,6 +4776,17 @@
           "x": 0,
           "y": 8,
           "w": 2,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 2,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
             "gl_wall_industrial_gf_m"
@@ -4493,6 +4855,17 @@
           "macro": "wall_span",
           "x": 11,
           "y": 8,
+          "w": 2,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 9,
           "w": 2,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
@@ -4561,24 +4934,25 @@
           "y": 6
         },
         {
-          "part": "gl_win_factory_2x1",
+          "part": "gl_win_factory_2x1_gf2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "m100_door_arena_gate_3x1",
+          "part": "m100_door_arena_gate_3x2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 9,
           "y": 8
         }
       ],
-      "dualCells": 27,
+      "dualCells": 33,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m100_gl_stadiums_landmarks/assembled/m100_indoor_velodrome_arena.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m100_gl_stadiums_landmarks/assembled/m100_indoor_velodrome_arena.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m100_ice_hockey_skating_palace",
@@ -4591,18 +4965,18 @@
       "style": "gl-ice-arena",
       "interior": "ice_rink",
       "width": 13,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 9,
+          "y": 10,
           "w": 3,
           "h": 1
         }
@@ -4613,8 +4987,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:stadium",
         "pack:m100_gl_stadiums_landmarks",
         "country:global",
@@ -4636,7 +5008,9 @@
         "실내아레나",
         "skating-palace",
         "hockey-arena",
-        "winter-sports"
+        "winter-sports",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4735,6 +5109,17 @@
           "x": 2,
           "y": 9,
           "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 10,
+          "w": 9,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -4816,6 +5201,17 @@
           "x": 0,
           "y": 9,
           "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 2,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -4896,6 +5292,17 @@
           "macro": "wall_span",
           "x": 11,
           "y": 9,
+          "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 10,
           "w": 2,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -4964,24 +5371,25 @@
           "y": 8
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 2,
           "y": 9
         },
         {
-          "part": "m100_door_arena_gate_3x1",
+          "part": "m100_door_arena_gate_3x2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 9,
           "y": 9
         }
       ],
-      "dualCells": 27,
+      "dualCells": 33,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m100_gl_stadiums_landmarks/assembled/m100_ice_hockey_skating_palace.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m100_gl_stadiums_landmarks/assembled/m100_ice_hockey_skating_palace.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m100_harbor_observation_needle",
@@ -4994,12 +5402,12 @@
       "style": "gl-observation-needle",
       "interior": "skydeck_tower",
       "width": 8,
-      "height": 14,
+      "height": 15,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 13,
+          "y": 14,
           "w": 2,
           "h": 1
         }
@@ -5010,8 +5418,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:landmark",
         "pack:m100_gl_stadiums_landmarks",
         "country:global",
@@ -5033,7 +5439,9 @@
         "랜드마크",
         "needle-tower",
         "waterfront",
-        "spire"
+        "spire",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -5071,6 +5479,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 13,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 14,
           "w": 8,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -5161,6 +5580,17 @@
           "macro": "wall_span",
           "x": 1,
           "y": 13,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 14,
           "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -5311,6 +5741,17 @@
           "macro": "wall_span",
           "x": 2,
           "y": 13,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 14,
           "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -5379,24 +5820,25 @@
           "y": 12
         },
         {
-          "part": "gl_win_ribbon",
+          "part": "gl_win_ribbon_gf2",
           "x": 1,
           "y": 13
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 3,
           "y": 13
         },
         {
-          "part": "gl_win_ribbon",
+          "part": "gl_win_ribbon_gf2",
           "x": 6,
           "y": 13
         }
       ],
-      "dualCells": 20,
+      "dualCells": 24,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m100_gl_stadiums_landmarks/assembled/m100_harbor_observation_needle.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m100_gl_stadiums_landmarks/assembled/m100_harbor_observation_needle.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m100_planetarium_science_dome",
@@ -5409,18 +5851,18 @@
       "style": "gl-planetarium",
       "interior": "planetarium",
       "width": 12,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -5431,8 +5873,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:landmark",
         "pack:m100_gl_stadiums_landmarks",
         "country:global",
@@ -5454,7 +5894,9 @@
         "돔과학관",
         "astronomy",
         "dome",
-        "civic-landmark"
+        "civic-landmark",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5552,6 +5994,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 7,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -5630,6 +6083,17 @@
           "macro": "wall_span",
           "x": 7,
           "y": 9,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 10,
           "w": 5,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -5703,29 +6167,30 @@
           "y": 8
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 2,
           "y": 9
         },
         {
-          "part": "gl_win_ribbon",
+          "part": "gl_win_ribbon_gf2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 8,
           "y": 9
         },
         {
-          "part": "gl_win_ribbon",
+          "part": "gl_win_ribbon_gf2",
           "x": 10,
           "y": 9
         }
       ],
-      "dualCells": 32,
+      "dualCells": 38,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m100_gl_stadiums_landmarks/assembled/m100_planetarium_science_dome.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m100_gl_stadiums_landmarks/assembled/m100_planetarium_science_dome.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m100_regional_indoor_natatorium",
@@ -5738,12 +6203,12 @@
       "style": "gl-civic-pool",
       "interior": "swimming_pool",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 3,
           "h": 1
         }
@@ -5754,8 +6219,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:stadium",
         "pack:m100_gl_stadiums_landmarks",
         "country:global",
@@ -5777,7 +6240,9 @@
         "수영장",
         "aquatic-center",
         "diving",
-        "community-sports"
+        "community-sports",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -5852,6 +6317,17 @@
           "x": 0,
           "y": 7,
           "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -5899,24 +6375,25 @@
           "y": 6
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "m100_door_arena_gate_3x1",
+          "part": "m100_door_arena_gate_3x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 25,
+      "dualCells": 31,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m100_gl_stadiums_landmarks/assembled/m100_regional_indoor_natatorium.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m100_gl_stadiums_landmarks/assembled/m100_regional_indoor_natatorium.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m100_urban_winter_garden_glasshouse",
@@ -5929,12 +6406,12 @@
       "style": "gl-winter-garden",
       "interior": "winter_garden",
       "width": 9,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -5945,8 +6422,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:landmark",
         "pack:m100_gl_stadiums_landmarks",
         "country:global",
@@ -5968,7 +6443,9 @@
         "온실카페",
         "conservatory",
         "glasshouse",
-        "atrium"
+        "atrium",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -6043,6 +6520,17 @@
           "x": 2,
           "y": 7,
           "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 8,
+          "w": 5,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -6112,6 +6600,17 @@
           "x": 0,
           "y": 7,
           "w": 2,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 2,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -6180,6 +6679,17 @@
           "macro": "wall_span",
           "x": 7,
           "y": 7,
+          "w": 2,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 8,
           "w": 2,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -6218,24 +6728,25 @@
           "y": 6
         },
         {
-          "part": "gl_win_casement_lit",
+          "part": "gl_win_casement_lit_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "gl_win_casement_lit",
+          "part": "gl_win_casement_lit_gf2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 15,
+      "dualCells": 19,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m100_gl_stadiums_landmarks/assembled/m100_urban_winter_garden_glasshouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m100_gl_stadiums_landmarks/assembled/m100_urban_winter_garden_glasshouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m100_multipurpose_civic_coliseum",
@@ -6248,24 +6759,24 @@
       "style": "gl-civic-coliseum",
       "interior": "coliseum",
       "width": 15,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 10,
+          "y": 11,
           "w": 3,
           "h": 1
         },
         {
           "x": 12,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -6276,8 +6787,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:stadium",
         "pack:m100_gl_stadiums_landmarks",
         "country:global",
@@ -6299,7 +6808,9 @@
         "스타디움",
         "arena",
         "amphitheater",
-        "civic-hall"
+        "civic-hall",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -6410,6 +6921,17 @@
           "x": 3,
           "y": 10,
           "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 11,
+          "w": 9,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -6503,6 +7025,17 @@
           "x": 0,
           "y": 10,
           "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 3,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -6595,6 +7128,17 @@
           "macro": "wall_span",
           "x": 12,
           "y": 10,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 12,
+          "y": 11,
           "w": 3,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -6683,34 +7227,35 @@
           "y": 8
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 4,
           "y": 10
         },
         {
-          "part": "m100_door_arena_gate_3x1",
+          "part": "m100_door_arena_gate_3x2",
           "x": 6,
           "y": 10
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 10,
           "y": 10
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 12,
           "y": 10
         }
       ],
-      "dualCells": 32,
+      "dualCells": 40,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m100_gl_stadiums_landmarks/assembled/m100_multipurpose_civic_coliseum.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m100_gl_stadiums_landmarks/assembled/m100_multipurpose_civic_coliseum.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m100_national_gymnastics_hall",
@@ -6723,12 +7268,12 @@
       "style": "gl-gymnastics-hall",
       "interior": "gymnasium",
       "width": 11,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 3,
           "h": 1
         }
@@ -6739,8 +7284,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:stadium",
         "pack:m100_gl_stadiums_landmarks",
         "country:global",
@@ -6762,7 +7305,9 @@
         "스타디움",
         "gymnastics",
         "indoor-arena",
-        "athletic-center"
+        "athletic-center",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -6837,6 +7382,17 @@
           "x": 3,
           "y": 7,
           "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
+          "w": 5,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -6906,6 +7462,17 @@
           "x": 0,
           "y": 7,
           "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 3,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -6974,6 +7541,17 @@
           "macro": "wall_span",
           "x": 8,
           "y": 7,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
           "w": 3,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -7027,24 +7605,25 @@
           "y": 6
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "m100_door_arena_gate_3x1",
+          "part": "m100_door_arena_gate_3x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 8,
           "y": 7
         }
       ],
-      "dualCells": 22,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m100_gl_stadiums_landmarks/assembled/m100_national_gymnastics_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m100_gl_stadiums_landmarks/assembled/m100_national_gymnastics_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m100_radio_metro_relay_tower",
@@ -7057,12 +7636,12 @@
       "style": "gl-relay-tower",
       "interior": "broadcast_tower",
       "width": 7,
-      "height": 12,
+      "height": 13,
       "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -7073,8 +7652,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:landmark",
         "pack:m100_gl_stadiums_landmarks",
         "country:global",
@@ -7096,7 +7673,9 @@
         "통신타워",
         "telecom-tower",
         "observation-pod",
-        "spire"
+        "spire",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -7146,6 +7725,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 11,
+          "w": 7,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
           "w": 7,
           "left": "gl_wall_panelka_gf_l",
           "mids": [
@@ -7273,6 +7863,17 @@
           "x": 1,
           "y": 11,
           "w": 5,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 12,
+          "w": 5,
           "left": "gl_wall_panelka_gf_l",
           "mids": [
             "gl_wall_panelka_gf_m"
@@ -7325,24 +7926,25 @@
           "y": 10
         },
         {
-          "part": "gl_win_casement",
+          "part": "gl_win_casement_gf2",
           "x": 0,
           "y": 11
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 2,
           "y": 11
         },
         {
-          "part": "gl_win_casement",
+          "part": "gl_win_casement_gf2",
           "x": 6,
           "y": 11
         }
       ],
-      "dualCells": 17,
+      "dualCells": 21,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m100_gl_stadiums_landmarks/assembled/m100_radio_metro_relay_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m100_gl_stadiums_landmarks/assembled/m100_radio_metro_relay_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m100_international_landmark_complex",
@@ -7355,24 +7957,24 @@
       "style": "gl-mega-landmark",
       "interior": "landmark_complex",
       "width": 16,
-      "height": 13,
-      "tier": "medium",
+      "height": 14,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 1,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 12,
+          "y": 13,
           "w": 3,
           "h": 1
         },
         {
           "x": 13,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         }
@@ -7383,8 +7985,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:landmark",
         "pack:m100_gl_stadiums_landmarks",
         "country:global",
@@ -7407,7 +8007,9 @@
         "dome-stadium",
         "conservatory",
         "broadcast-tower",
-        "mega-complex"
+        "mega-complex",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -7541,6 +8143,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 12,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
           "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -7656,6 +8269,17 @@
           "x": 4,
           "y": 12,
           "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 13,
+          "w": 8,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -7745,6 +8369,17 @@
           "macro": "wall_span",
           "x": 12,
           "y": 12,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 12,
+          "y": 13,
           "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -7843,44 +8478,45 @@
           "y": 11
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 12
         },
         {
-          "part": "gl_win_ribbon",
+          "part": "gl_win_ribbon_gf2",
           "x": 4,
           "y": 12
         },
         {
-          "part": "gl_win_ribbon",
+          "part": "gl_win_ribbon_gf2",
           "x": 5,
           "y": 12
         },
         {
-          "part": "m100_door_arena_gate_3x1",
+          "part": "m100_door_arena_gate_3x2",
           "x": 6,
           "y": 12
         },
         {
-          "part": "gl_win_ribbon",
+          "part": "gl_win_ribbon_gf2",
           "x": 9,
           "y": 12
         },
         {
-          "part": "gl_win_ribbon",
+          "part": "gl_win_ribbon_gf2",
           "x": 10,
           "y": 12
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 13,
           "y": 12
         }
       ],
-      "dualCells": 44,
+      "dualCells": 54,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m100_gl_stadiums_landmarks/assembled/m100_international_landmark_complex.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m100_gl_stadiums_landmarks/assembled/m100_international_landmark_complex.png",
+      "tallGroundFloor": true
     }
   ]
 }

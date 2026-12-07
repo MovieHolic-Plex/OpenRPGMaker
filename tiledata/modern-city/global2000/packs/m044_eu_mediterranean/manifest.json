@@ -4,7 +4,7 @@
   "region": "eu",
   "title": "유럽 지중해 빌라·광장 카페 20종",
   "count": 20,
-  "uniqueTilesInPack": 128,
+  "uniqueTilesInPack": 147,
   "buildings": [
     {
       "id": "m044_tuscan_ochre_villa",
@@ -17,12 +17,12 @@
       "style": "eu-med-tuscan",
       "interior": "house",
       "width": 9,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -33,8 +33,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m044_eu_mediterranean",
         "country:eu",
@@ -51,7 +49,9 @@
         "이탈리아",
         "토스카나",
         "빌라",
-        "지중해"
+        "지중해",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -121,6 +121,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 6,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 6,
           "left": "eu_wall_ochre_gf_l",
           "mids": [
@@ -203,6 +214,17 @@
           "x": 6,
           "y": 6,
           "w": 3,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 3,
           "left": "eu_wall_ochre_gf_l",
           "mids": [
             "eu_wall_ochre_gf_m"
@@ -247,32 +269,33 @@
         {
           "part": "m044_prop_lemon_pot_1x2",
           "x": 0,
-          "y": 5
+          "y": 6
         },
         {
           "part": "m044_prop_lemon_pot_1x2",
           "x": 8,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 7,
           "y": 6
         }
       ],
-      "dualCells": 17,
+      "dualCells": 21,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m044_eu_mediterranean/assembled/m044_tuscan_ochre_villa.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m044_eu_mediterranean/assembled/m044_tuscan_ochre_villa.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m044_roman_trattoria",
@@ -285,12 +308,12 @@
       "style": "eu-med-roman",
       "interior": "restaurant",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -301,8 +324,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m044_eu_mediterranean",
         "country:eu",
@@ -319,7 +340,9 @@
         "로마",
         "트라토리아",
         "와인바",
-        "식당"
+        "식당",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -401,6 +424,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 6,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 6,
           "left": "eu_wall_ochre_gf_l",
           "mids": [
@@ -456,6 +490,17 @@
           "x": 6,
           "y": 6,
           "w": 2,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 2,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
             "eu_wall_haussmann_gf_m"
@@ -510,27 +555,28 @@
         {
           "part": "m044_prop_lemon_pot_1x2",
           "x": 0,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "eu_door_pub_2x1",
+          "part": "eu_door_pub_2x2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 20,
+      "dualCells": 25,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m044_eu_mediterranean/assembled/m044_roman_trattoria.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m044_eu_mediterranean/assembled/m044_roman_trattoria.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m044_italian_gelateria",
@@ -543,12 +589,12 @@
       "style": "eu-med-italian",
       "interior": "cafe",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -559,8 +605,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m044_eu_mediterranean",
         "country:eu",
@@ -577,7 +621,9 @@
         "이탈리아",
         "젤라테리아",
         "젤라또",
-        "카페"
+        "카페",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -648,6 +694,17 @@
           "x": 0,
           "y": 5,
           "w": 7,
+          "left": "eu_wall_med_l",
+          "mids": [
+            "eu_wall_med_mA"
+          ],
+          "right": "eu_wall_med_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
           "left": "eu_wall_med_gf_l",
           "mids": [
             "eu_wall_med_gf_m"
@@ -690,19 +747,20 @@
           "y": 4
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 4,
           "y": 5
         }
       ],
-      "dualCells": 15,
+      "dualCells": 19,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m044_eu_mediterranean/assembled/m044_italian_gelateria.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m044_eu_mediterranean/assembled/m044_italian_gelateria.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m044_spanish_tapas_tavern",
@@ -715,12 +773,12 @@
       "style": "eu-med-spanish",
       "interior": "tavern",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -731,8 +789,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m044_eu_mediterranean",
         "country:eu",
@@ -749,7 +805,9 @@
         "스페인",
         "타파스",
         "타번",
-        "주점"
+        "주점",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -825,6 +883,17 @@
           "x": 0,
           "y": 5,
           "w": 8,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
           "left": "eu_wall_victorian_gf_l",
           "mids": [
             "eu_wall_victorian_gf_m"
@@ -877,24 +946,25 @@
           "y": 4
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "eu_door_pub_2x1",
+          "part": "eu_door_pub_2x2",
           "x": 3,
           "y": 5
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 5,
           "y": 5
         }
       ],
-      "dualCells": 20,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m044_eu_mediterranean/assembled/m044_spanish_tapas_tavern.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m044_eu_mediterranean/assembled/m044_spanish_tapas_tavern.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m044_barcelona_modernist_apt",
@@ -907,12 +977,12 @@
       "style": "eu-med-catalan",
       "interior": "apartment",
       "width": 10,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -923,8 +993,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m044_eu_mediterranean",
         "country:eu",
@@ -940,7 +1008,9 @@
         "apartment",
         "바르셀로나",
         "모더니즘",
-        "아파트"
+        "아파트",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1044,6 +1114,17 @@
           "x": 2,
           "y": 8,
           "w": 6,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 9,
+          "w": 6,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
             "eu_wall_haussmann_gf_m"
@@ -1134,6 +1215,17 @@
           "x": 0,
           "y": 8,
           "w": 2,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 2,
           "left": "eu_wall_ochre_gf_l",
           "mids": [
             "eu_wall_ochre_gf_m"
@@ -1224,6 +1316,17 @@
           "x": 8,
           "y": 8,
           "w": 2,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 9,
+          "w": 2,
           "left": "eu_wall_ochre_gf_l",
           "mids": [
             "eu_wall_ochre_gf_m"
@@ -1308,32 +1411,33 @@
         {
           "part": "m044_prop_lemon_pot_1x2",
           "x": 0,
-          "y": 7
+          "y": 8
         },
         {
           "part": "m044_prop_lemon_pot_1x2",
           "x": 9,
-          "y": 7
+          "y": 8
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 7,
           "y": 8
         }
       ],
-      "dualCells": 34,
+      "dualCells": 40,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m044_eu_mediterranean/assembled/m044_barcelona_modernist_apt.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m044_eu_mediterranean/assembled/m044_barcelona_modernist_apt.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m044_greek_whitewashed_house",
@@ -1346,12 +1450,12 @@
       "style": "eu-med-greek",
       "interior": "house",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         }
@@ -1362,8 +1466,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m044_eu_mediterranean",
         "country:eu",
@@ -1379,7 +1481,9 @@
         "house",
         "그리스",
         "에게해",
-        "주택"
+        "주택",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1447,6 +1551,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -1481,22 +1596,23 @@
         {
           "part": "m044_prop_lemon_pot_1x2",
           "x": 0,
-          "y": 4
+          "y": 5
         },
         {
-          "part": "eu_door_med_1x1",
+          "part": "eu_door_med_1x2",
           "x": 2,
           "y": 5
         },
         {
-          "part": "eu_win_shutter",
+          "part": "eu_win_shutter_gf2",
           "x": 4,
           "y": 5
         }
       ],
-      "dualCells": 14,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m044_eu_mediterranean/assembled/m044_greek_whitewashed_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m044_eu_mediterranean/assembled/m044_greek_whitewashed_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m044_santorini_boutique_hotel",
@@ -1509,12 +1625,12 @@
       "style": "eu-med-santorini",
       "interior": "hotel",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -1525,8 +1641,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m044_eu_mediterranean",
         "country:eu",
@@ -1542,7 +1656,9 @@
         "aegean",
         "산토리니",
         "부티크호텔",
-        "테라스"
+        "테라스",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1633,6 +1749,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 3,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -1728,6 +1855,17 @@
           "macro": "wall_span",
           "x": 7,
           "y": 7,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 8,
           "w": 3,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -1800,6 +1938,17 @@
           "x": 3,
           "y": 7,
           "w": 4,
+          "left": "eu_wall_med_l",
+          "mids": [
+            "eu_wall_med_mA"
+          ],
+          "right": "eu_wall_med_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
+          "w": 4,
           "left": "eu_wall_med_gf_l",
           "mids": [
             "eu_wall_med_gf_m"
@@ -1854,32 +2003,33 @@
         {
           "part": "m044_prop_lemon_pot_1x2",
           "x": 0,
-          "y": 6
+          "y": 7
         },
         {
           "part": "m044_prop_lemon_pot_1x2",
           "x": 9,
-          "y": 6
+          "y": 7
         },
         {
-          "part": "eu_win_shutter",
+          "part": "eu_win_shutter_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "eu_win_shutter",
+          "part": "eu_win_shutter_gf2",
           "x": 8,
           "y": 7
         }
       ],
-      "dualCells": 26,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m044_eu_mediterranean/assembled/m044_santorini_boutique_hotel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m044_eu_mediterranean/assembled/m044_santorini_boutique_hotel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m044_lisbon_azulejo_townhouse",
@@ -1892,12 +2042,12 @@
       "style": "eu-med-lisbon",
       "interior": "apartment",
       "width": 7,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1
         }
@@ -1908,8 +2058,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m044_eu_mediterranean",
         "country:eu",
@@ -1925,7 +2073,9 @@
         "tiles",
         "리스본",
         "아줄레주",
-        "타운하우스"
+        "타운하우스",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2020,6 +2170,17 @@
           "x": 0,
           "y": 7,
           "w": 7,
+          "left": "eu_wall_med_l",
+          "mids": [
+            "eu_wall_med_mA"
+          ],
+          "right": "eu_wall_med_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
           "left": "eu_wall_med_gf_l",
           "mids": [
             "eu_wall_med_gf_m"
@@ -2062,24 +2223,25 @@
           "y": 6
         },
         {
-          "part": "eu_door_med_1x1",
+          "part": "eu_door_med_1x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 5,
           "y": 7
         }
       ],
-      "dualCells": 17,
+      "dualCells": 21,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m044_eu_mediterranean/assembled/m044_lisbon_azulejo_townhouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m044_eu_mediterranean/assembled/m044_lisbon_azulejo_townhouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m044_sicilian_lemon_home",
@@ -2092,12 +2254,12 @@
       "style": "eu-med-sicilian",
       "interior": "house",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -2108,8 +2270,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m044_eu_mediterranean",
         "country:eu",
@@ -2126,7 +2286,9 @@
         "시칠리아",
         "레몬",
         "중정",
-        "주택"
+        "주택",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2192,6 +2354,17 @@
           "x": 0,
           "y": 5,
           "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -2261,6 +2434,17 @@
           "x": 5,
           "y": 5,
           "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 3,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -2320,6 +2504,17 @@
           "x": 3,
           "y": 5,
           "w": 2,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 2,
           "left": "eu_wall_ochre_gf_l",
           "mids": [
             "eu_wall_ochre_gf_m"
@@ -2349,42 +2544,43 @@
         {
           "part": "m044_prop_lemon_pot_1x2",
           "x": 0,
-          "y": 4
+          "y": 5
         },
         {
           "part": "m044_prop_lemon_pot_1x2",
           "x": 2,
-          "y": 4
+          "y": 5
         },
         {
           "part": "m044_prop_lemon_pot_1x2",
           "x": 5,
-          "y": 4
+          "y": 5
         },
         {
           "part": "m044_prop_lemon_pot_1x2",
           "x": 7,
-          "y": 4
+          "y": 5
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 3,
           "y": 5
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 6,
           "y": 5
         }
       ],
-      "dualCells": 16,
+      "dualCells": 20,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m044_eu_mediterranean/assembled/m044_sicilian_lemon_home.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m044_eu_mediterranean/assembled/m044_sicilian_lemon_home.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m044_neapolitan_pizzeria",
@@ -2397,12 +2593,12 @@
       "style": "eu-med-naples",
       "interior": "restaurant",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2413,8 +2609,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m044_eu_mediterranean",
         "country:eu",
@@ -2431,7 +2625,9 @@
         "나폴리",
         "피제리아",
         "화덕피자",
-        "식당"
+        "식당",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2524,6 +2720,17 @@
           "x": 0,
           "y": 6,
           "w": 8,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
           "left": "eu_wall_victorian_gf_l",
           "mids": [
             "eu_wall_victorian_gf_m"
@@ -2586,24 +2793,25 @@
           "y": 5
         },
         {
-          "part": "eu_door_pub_2x1",
+          "part": "eu_door_pub_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 22,
+      "dualCells": 27,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m044_eu_mediterranean/assembled/m044_neapolitan_pizzeria.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m044_eu_mediterranean/assembled/m044_neapolitan_pizzeria.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m044_venetian_canal_palazzo",
@@ -2616,12 +2824,12 @@
       "style": "eu-med-venetian",
       "interior": "mansion",
       "width": 10,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -2632,8 +2840,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m044_eu_mediterranean",
         "country:eu",
@@ -2650,7 +2856,9 @@
         "베네치아",
         "팔라초",
         "운하",
-        "저택"
+        "저택",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2767,6 +2975,17 @@
           "x": 0,
           "y": 8,
           "w": 10,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 10,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
             "eu_wall_haussmann_gf_m"
@@ -2836,32 +3055,33 @@
         {
           "part": "m044_prop_lemon_pot_1x2",
           "x": 0,
-          "y": 7
+          "y": 8
         },
         {
           "part": "m044_prop_lemon_pot_1x2",
           "x": 9,
-          "y": 7
+          "y": 8
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 7,
           "y": 8
         }
       ],
-      "dualCells": 28,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m044_eu_mediterranean/assembled/m044_venetian_canal_palazzo.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m044_eu_mediterranean/assembled/m044_venetian_canal_palazzo.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m044_andalusian_patio_house",
@@ -2874,12 +3094,12 @@
       "style": "eu-med-andalusian",
       "interior": "house",
       "width": 9,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2890,8 +3110,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m044_eu_mediterranean",
         "country:eu",
@@ -2908,7 +3126,9 @@
         "moorish",
         "안달루시아",
         "파티오",
-        "주택"
+        "주택",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2990,6 +3210,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 6,
+          "left": "eu_wall_med_l",
+          "mids": [
+            "eu_wall_med_mA"
+          ],
+          "right": "eu_wall_med_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 6,
           "left": "eu_wall_med_gf_l",
           "mids": [
@@ -3050,6 +3281,17 @@
           "x": 6,
           "y": 6,
           "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 3,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -3094,32 +3336,33 @@
         {
           "part": "m044_prop_lemon_pot_1x2",
           "x": 0,
-          "y": 5
+          "y": 6
         },
         {
           "part": "m044_prop_lemon_pot_1x2",
           "x": 8,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 7,
           "y": 6
         }
       ],
-      "dualCells": 18,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m044_eu_mediterranean/assembled/m044_andalusian_patio_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m044_eu_mediterranean/assembled/m044_andalusian_patio_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m044_med_olive_deli",
@@ -3132,12 +3375,12 @@
       "style": "eu-med-deli",
       "interior": "shop",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         }
@@ -3148,8 +3391,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m044_eu_mediterranean",
         "country:eu",
@@ -3165,7 +3406,9 @@
         "market",
         "올리브오일",
         "델리",
-        "식료품점"
+        "식료품점",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3236,6 +3479,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -3270,27 +3524,28 @@
         {
           "part": "m044_prop_lemon_pot_1x2",
           "x": 0,
-          "y": 4
+          "y": 5
         },
         {
           "part": "m044_prop_lemon_pot_1x2",
           "x": 5,
-          "y": 4
+          "y": 5
         },
         {
-          "part": "eu_door_med_1x1",
+          "part": "eu_door_med_1x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 3,
           "y": 5
         }
       ],
-      "dualCells": 16,
+      "dualCells": 19,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m044_eu_mediterranean/assembled/m044_med_olive_deli.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m044_eu_mediterranean/assembled/m044_med_olive_deli.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m044_coastal_seafood_osteria",
@@ -3303,12 +3558,12 @@
       "style": "eu-med-coastal",
       "interior": "restaurant",
       "width": 9,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -3319,8 +3574,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m044_eu_mediterranean",
         "country:eu",
@@ -3336,7 +3589,9 @@
         "amalfi",
         "해산물",
         "오스테리아",
-        "식당"
+        "식당",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3407,6 +3662,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -3466,6 +3732,17 @@
           "x": 6,
           "y": 5,
           "w": 3,
+          "left": "eu_wall_med_l",
+          "mids": [
+            "eu_wall_med_mA"
+          ],
+          "right": "eu_wall_med_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 3,
           "left": "eu_wall_med_gf_l",
           "mids": [
             "eu_wall_med_gf_m"
@@ -3510,27 +3787,28 @@
         {
           "part": "m044_prop_lemon_pot_1x2",
           "x": 0,
-          "y": 4
+          "y": 5
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 3,
           "y": 5
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 6,
           "y": 5
         }
       ],
-      "dualCells": 21,
+      "dualCells": 27,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m044_eu_mediterranean/assembled/m044_coastal_seafood_osteria.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m044_eu_mediterranean/assembled/m044_coastal_seafood_osteria.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m044_hilltop_stone_cottage",
@@ -3543,12 +3821,12 @@
       "style": "eu-med-hilltop",
       "interior": "house",
       "width": 5,
-      "height": 5,
+      "height": 6,
       "tier": "small",
       "doorEvents": [
         {
           "x": 2,
-          "y": 4,
+          "y": 5,
           "w": 1,
           "h": 1
         }
@@ -3559,8 +3837,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m044_eu_mediterranean",
         "country:eu",
@@ -3576,7 +3852,9 @@
         "provence",
         "언덕",
         "코티지",
-        "석조주택"
+        "석조주택",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -3635,6 +3913,17 @@
           "x": 0,
           "y": 4,
           "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -3664,22 +3953,23 @@
         {
           "part": "m044_prop_lemon_pot_1x2",
           "x": 0,
-          "y": 3
+          "y": 4
         },
         {
-          "part": "eu_door_med_1x1",
+          "part": "eu_door_med_1x2",
           "x": 2,
           "y": 4
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 3,
           "y": 4
         }
       ],
-      "dualCells": 9,
+      "dualCells": 11,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m044_eu_mediterranean/assembled/m044_hilltop_stone_cottage.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m044_eu_mediterranean/assembled/m044_hilltop_stone_cottage.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m044_piazza_espresso_bar",
@@ -3692,12 +3982,12 @@
       "style": "eu-med-piazza",
       "interior": "cafe",
       "width": 6,
-      "height": 5,
+      "height": 6,
       "tier": "small",
       "doorEvents": [
         {
           "x": 2,
-          "y": 4,
+          "y": 5,
           "w": 2,
           "h": 1
         }
@@ -3708,8 +3998,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m044_eu_mediterranean",
         "country:eu",
@@ -3726,7 +4014,9 @@
         "cafe",
         "광장",
         "에스프레소바",
-        "카페"
+        "카페",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -3782,6 +4072,17 @@
           "x": 0,
           "y": 4,
           "w": 6,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
             "eu_wall_haussmann_gf_m"
@@ -3816,32 +4117,33 @@
         {
           "part": "m044_prop_lemon_pot_1x2",
           "x": 0,
-          "y": 3
+          "y": 4
         },
         {
           "part": "m044_prop_lemon_pot_1x2",
           "x": 5,
-          "y": 3
+          "y": 4
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 1,
           "y": 4
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 2,
           "y": 4
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 4,
           "y": 4
         }
       ],
-      "dualCells": 18,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m044_eu_mediterranean/assembled/m044_piazza_espresso_bar.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m044_eu_mediterranean/assembled/m044_piazza_espresso_bar.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m044_ceramics_studio",
@@ -3854,12 +4156,12 @@
       "style": "eu-med-artisan",
       "interior": "shop",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         }
@@ -3870,8 +4172,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m044_eu_mediterranean",
         "country:eu",
@@ -3888,7 +4188,9 @@
         "studio",
         "도자기",
         "공방",
-        "아틀리에"
+        "아틀리에",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3959,6 +4261,17 @@
           "x": 0,
           "y": 5,
           "w": 7,
+          "left": "eu_wall_med_l",
+          "mids": [
+            "eu_wall_med_mA"
+          ],
+          "right": "eu_wall_med_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
           "left": "eu_wall_med_gf_l",
           "mids": [
             "eu_wall_med_gf_m"
@@ -3998,22 +4311,23 @@
         {
           "part": "m044_prop_lemon_pot_1x2",
           "x": 0,
-          "y": 4
+          "y": 5
         },
         {
-          "part": "eu_door_med_1x1",
+          "part": "eu_door_med_1x2",
           "x": 2,
           "y": 5
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 4,
           "y": 5
         }
       ],
-      "dualCells": 17,
+      "dualCells": 20,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m044_eu_mediterranean/assembled/m044_ceramics_studio.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m044_eu_mediterranean/assembled/m044_ceramics_studio.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m044_terracotta_apt_block",
@@ -4026,18 +4340,18 @@
       "style": "eu-med-residential",
       "interior": "apartment",
       "width": 10,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -4048,8 +4362,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m044_eu_mediterranean",
         "country:eu",
@@ -4066,7 +4378,9 @@
         "block",
         "테라코타",
         "아파트",
-        "연립주택"
+        "연립주택",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4172,6 +4486,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 5,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 5,
           "left": "eu_wall_ochre_gf_l",
           "mids": [
@@ -4271,6 +4596,17 @@
           "x": 5,
           "y": 8,
           "w": 5,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 9,
+          "w": 5,
           "left": "eu_wall_victorian_gf_l",
           "mids": [
             "eu_wall_victorian_gf_m"
@@ -4318,7 +4654,7 @@
           "y": 7
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 2,
           "y": 8
         },
@@ -4353,19 +4689,20 @@
           "y": 7
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 6,
           "y": 8
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 8,
           "y": 8
         }
       ],
-      "dualCells": 23,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m044_eu_mediterranean/assembled/m044_terracotta_apt_block.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m044_eu_mediterranean/assembled/m044_terracotta_apt_block.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m044_rooftop_terrace_hotel",
@@ -4378,18 +4715,18 @@
       "style": "eu-med-hotel",
       "interior": "hotel",
       "width": 11,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -4400,8 +4737,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m044_eu_mediterranean",
         "country:eu",
@@ -4417,7 +4752,9 @@
         "resort",
         "루프탑호텔",
         "테라스",
-        "리조트"
+        "리조트",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4678,6 +5015,17 @@
           "x": 0,
           "y": 8,
           "w": 11,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 11,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
             "eu_wall_haussmann_gf_m"
@@ -4757,42 +5105,43 @@
         {
           "part": "m044_prop_lemon_pot_1x2",
           "x": 0,
-          "y": 7
+          "y": 8
         },
         {
           "part": "m044_prop_lemon_pot_1x2",
           "x": 10,
-          "y": 7
+          "y": 8
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 3,
           "y": 8
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 6,
           "y": 8
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 8,
           "y": 8
         }
       ],
-      "dualCells": 37,
+      "dualCells": 46,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m044_eu_mediterranean/assembled/m044_rooftop_terrace_hotel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m044_eu_mediterranean/assembled/m044_rooftop_terrace_hotel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m044_grand_piazza_palazzo",
@@ -4805,18 +5154,18 @@
       "style": "eu-med-palazzo",
       "interior": "palace",
       "width": 12,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -4827,8 +5176,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cultural",
         "pack:m044_eu_mediterranean",
         "country:eu",
@@ -4845,7 +5192,9 @@
         "civic",
         "피아짜",
         "팔라초",
-        "랜드마크"
+        "랜드마크",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5111,6 +5460,17 @@
           "x": 0,
           "y": 9,
           "w": 12,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 12,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
             "eu_wall_haussmann_gf_m"
@@ -5195,47 +5555,48 @@
         {
           "part": "m044_prop_lemon_pot_1x2",
           "x": 0,
-          "y": 8
+          "y": 9
         },
         {
           "part": "m044_prop_lemon_pot_1x2",
           "x": 11,
-          "y": 8
+          "y": 9
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 3,
           "y": 9
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 6,
           "y": 9
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 7,
           "y": 9
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 9,
           "y": 9
         }
       ],
-      "dualCells": 42,
+      "dualCells": 52,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m044_eu_mediterranean/assembled/m044_grand_piazza_palazzo.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m044_eu_mediterranean/assembled/m044_grand_piazza_palazzo.png",
+      "tallGroundFloor": true
     }
   ]
 }

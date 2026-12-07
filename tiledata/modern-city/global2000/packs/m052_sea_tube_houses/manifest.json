@@ -4,7 +4,7 @@
   "region": "sea",
   "title": "동남아 하노이·호치민 튜브하우스 20종",
   "count": 20,
-  "uniqueTilesInPack": 145,
+  "uniqueTilesInPack": 159,
   "buildings": [
     {
       "id": "m052_01_hanoi_concrete_tube",
@@ -17,12 +17,12 @@
       "style": "hanoi_tube_house",
       "interior": "house",
       "width": 4,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -33,8 +33,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m052_sea_tube_houses",
         "country:sea",
@@ -51,7 +49,9 @@
         "vietnam",
         "tube-house",
         "nha-ong",
-        "narrow"
+        "narrow",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -174,6 +174,17 @@
           "x": 0,
           "y": 10,
           "w": 4,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 4,
           "left": "sea_wall_conc_gf_l",
           "mids": [
             "sea_wall_conc_gf_m"
@@ -231,14 +242,15 @@
           "y": 9
         },
         {
-          "part": "sea_door_shutter_2x1",
+          "part": "sea_door_shutter_2x2",
           "x": 1,
           "y": 10
         }
       ],
-      "dualCells": 13,
+      "dualCells": 15,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_01_hanoi_concrete_tube.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_01_hanoi_concrete_tube.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m052_02_pho_noodle_tube",
@@ -251,12 +263,12 @@
       "style": "hanoi_pho_shop",
       "interior": "restaurant",
       "width": 5,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -267,8 +279,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:dining",
         "pack:m052_sea_tube_houses",
         "country:sea",
@@ -285,7 +295,9 @@
         "pho",
         "noodle",
         "vietnam",
-        "street-food"
+        "street-food",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -387,6 +399,17 @@
           "x": 0,
           "y": 8,
           "w": 5,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 5,
           "left": "sea_wall_yellow_gf_l",
           "mids": [
             "sea_wall_yellow_gf_m"
@@ -439,19 +462,20 @@
           "y": 7
         },
         {
-          "part": "m052_door_scooter_bay_2x1",
+          "part": "m052_door_scooter_bay_2x2",
           "x": 1,
           "y": 8
         },
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 3,
-          "y": 8
+          "y": 9
         }
       ],
-      "dualCells": 15,
+      "dualCells": 17,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_02_pho_noodle_tube.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_02_pho_noodle_tube.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m052_03_banhmi_egg_coffee",
@@ -464,12 +488,12 @@
       "style": "hanoi_cafe_tube",
       "interior": "cafe",
       "width": 5,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -480,8 +504,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:dining",
         "pack:m052_sea_tube_houses",
         "country:sea",
@@ -497,7 +519,9 @@
         "banh-mi",
         "egg-coffee",
         "cafe",
-        "vietnam"
+        "vietnam",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -587,6 +611,17 @@
           "x": 0,
           "y": 7,
           "w": 5,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
           "left": "sea_wall_teal_gf_l",
           "mids": [
             "sea_wall_teal_gf_m"
@@ -639,19 +674,20 @@
           "y": 6
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 1,
           "y": 7
         },
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 3,
-          "y": 7
+          "y": 8
         }
       ],
-      "dualCells": 15,
+      "dualCells": 17,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_03_banhmi_egg_coffee.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_03_banhmi_egg_coffee.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m052_04_scooter_repair_tube",
@@ -664,18 +700,18 @@
       "style": "sea_workshop_tube",
       "interior": "workshop",
       "width": 5,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 1,
           "h": 1
         }
@@ -686,8 +722,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m052_sea_tube_houses",
         "country:sea",
@@ -703,7 +737,9 @@
         "scooter",
         "motorbike",
         "repair",
-        "workshop"
+        "workshop",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -778,6 +814,17 @@
           "x": 0,
           "y": 6,
           "w": 5,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
           "left": "sea_wall_conc_gf_l",
           "mids": [
             "sea_wall_conc_gf_m"
@@ -830,19 +877,20 @@
           "y": 5
         },
         {
-          "part": "m052_door_scooter_bay_2x1",
+          "part": "m052_door_scooter_bay_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "sea_door_wood_1x1",
+          "part": "sea_door_wood_1x2",
           "x": 3,
           "y": 6
         }
       ],
-      "dualCells": 14,
+      "dualCells": 17,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_04_scooter_repair_tube.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_04_scooter_repair_tube.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m052_05_saigon_breeze_modernist",
@@ -855,12 +903,12 @@
       "style": "saigon_modernist",
       "interior": "modern_house",
       "width": 6,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -871,8 +919,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m052_sea_tube_houses",
         "country:sea",
@@ -888,7 +934,9 @@
         "saigon",
         "hcmc",
         "breeze-block",
-        "modernist"
+        "modernist",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -999,6 +1047,17 @@
           "x": 0,
           "y": 9,
           "w": 6,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 6,
           "left": "sea_wall_conc_gf_l",
           "mids": [
             "sea_wall_conc_gf_m"
@@ -1071,19 +1130,20 @@
           "y": 7
         },
         {
-          "part": "sea_door_glass_2x1",
+          "part": "sea_door_glass_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 3,
           "y": 9
         }
       ],
-      "dualCells": 20,
+      "dualCells": 24,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_05_saigon_breeze_modernist.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_05_saigon_breeze_modernist.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m052_06_pastel_yellow_4f",
@@ -1096,12 +1156,12 @@
       "style": "hanoi_colonial_tube",
       "interior": "house",
       "width": 4,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -1112,8 +1172,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m052_sea_tube_houses",
         "country:sea",
@@ -1129,7 +1187,9 @@
         "pastel-yellow",
         "hanoi",
         "residence",
-        "narrow"
+        "narrow",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1243,6 +1303,17 @@
           "x": 0,
           "y": 9,
           "w": 4,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 4,
           "left": "sea_wall_yellow_gf_l",
           "mids": [
             "sea_wall_yellow_gf_m"
@@ -1285,14 +1356,15 @@
           "y": 8
         },
         {
-          "part": "sea_door_teak_2x1",
+          "part": "sea_door_teak_2x2",
           "x": 1,
           "y": 9
         }
       ],
-      "dualCells": 10,
+      "dualCells": 12,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_06_pastel_yellow_4f.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_06_pastel_yellow_4f.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m052_07_rooftop_garden_tube",
@@ -1305,12 +1377,12 @@
       "style": "tropical_green_tube",
       "interior": "modern_house",
       "width": 6,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -1321,8 +1393,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m052_sea_tube_houses",
         "country:sea",
@@ -1337,7 +1407,9 @@
         "방콕",
         "rooftop-garden",
         "terrace",
-        "eco-house"
+        "eco-house",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1399,6 +1471,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 6,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 6,
           "left": "sea_wall_teak_gf_l",
           "mids": [
@@ -1512,19 +1595,20 @@
           "y": 7
         },
         {
-          "part": "sea_door_teak_2x1",
+          "part": "sea_door_teak_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 3,
           "y": 8
         }
       ],
-      "dualCells": 15,
+      "dualCells": 19,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_07_rooftop_garden_tube.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_07_rooftop_garden_tube.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m052_08_corner_alley_mart",
@@ -1537,18 +1621,18 @@
       "style": "sea_corner_mart",
       "interior": "convenience_store",
       "width": 6,
-      "height": 8,
+      "height": 9,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -1559,8 +1643,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m052_sea_tube_houses",
         "country:sea",
@@ -1576,7 +1658,9 @@
         "convenience",
         "alley-mart",
         "corner-shop",
-        "tap-hoa"
+        "tap-hoa",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -1663,6 +1747,17 @@
           "x": 0,
           "y": 7,
           "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -1740,19 +1835,20 @@
           "y": 6
         },
         {
-          "part": "sea_door_glass_2x1",
+          "part": "sea_door_glass_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "sea_door_shutter_2x1",
+          "part": "sea_door_shutter_2x2",
           "x": 3,
           "y": 7
         }
       ],
-      "dualCells": 22,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_08_corner_alley_mart.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_08_corner_alley_mart.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m052_09_aodai_tailor_boutique",
@@ -1765,12 +1861,12 @@
       "style": "vietnam_boutique_tube",
       "interior": "boutique",
       "width": 5,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -1781,8 +1877,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m052_sea_tube_houses",
         "country:sea",
@@ -1798,7 +1892,9 @@
         "ao-dai",
         "tailor",
         "boutique",
-        "silk"
+        "silk",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1900,6 +1996,17 @@
           "x": 0,
           "y": 8,
           "w": 5,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 5,
           "left": "sea_wall_pink_gf_l",
           "mids": [
             "sea_wall_pink_gf_m"
@@ -1952,19 +2059,20 @@
           "y": 7
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 1,
           "y": 8
         },
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 3,
-          "y": 8
+          "y": 9
         }
       ],
-      "dualCells": 15,
+      "dualCells": 17,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_09_aodai_tailor_boutique.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_09_aodai_tailor_boutique.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m052_10_print_photocopy_shop",
@@ -1977,18 +2085,18 @@
       "style": "sea_print_shop",
       "interior": "shop",
       "width": 5,
-      "height": 8,
+      "height": 9,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1
         }
@@ -1999,8 +2107,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m052_sea_tube_houses",
         "country:sea",
@@ -2016,7 +2122,9 @@
         "printing",
         "photocopy",
         "copy-shop",
-        "street-shop"
+        "street-shop",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2103,6 +2211,17 @@
           "x": 0,
           "y": 7,
           "w": 5,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
           "left": "sea_wall_conc_gf_l",
           "mids": [
             "sea_wall_conc_gf_m"
@@ -2170,19 +2289,20 @@
           "y": 6
         },
         {
-          "part": "sea_door_shutter_2x1",
+          "part": "sea_door_shutter_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "gl_door_apt_1x1",
+          "part": "gl_door_apt_1x2",
           "x": 3,
           "y": 7
         }
       ],
-      "dualCells": 19,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_10_print_photocopy_shop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_10_print_photocopy_shop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m052_11_blue_tin_3f_home",
@@ -2195,12 +2315,12 @@
       "style": "sea_tin_roof_home",
       "interior": "house",
       "width": 4,
-      "height": 8,
+      "height": 9,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -2211,8 +2331,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m052_sea_tube_houses",
         "country:sea",
@@ -2227,7 +2345,9 @@
         "베트남",
         "blue-tin-roof",
         "corrugated",
-        "3f-home"
+        "3f-home",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2317,6 +2437,17 @@
           "x": 0,
           "y": 7,
           "w": 4,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
           "left": "sea_wall_teal_gf_l",
           "mids": [
             "sea_wall_teal_gf_m"
@@ -2354,14 +2485,15 @@
           "y": 6
         },
         {
-          "part": "sea_door_shutter_2x1",
+          "part": "sea_door_shutter_2x2",
           "x": 1,
           "y": 7
         }
       ],
-      "dualCells": 9,
+      "dualCells": 11,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_11_blue_tin_3f_home.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_11_blue_tin_3f_home.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m052_12_hcmc_glass_townhouse",
@@ -2374,12 +2506,12 @@
       "style": "hcmc_modern_townhouse",
       "interior": "modern_house",
       "width": 5,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -2390,8 +2522,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m052_sea_tube_houses",
         "country:sea",
@@ -2407,7 +2537,9 @@
         "hcmc",
         "glass-balcony",
         "townhouse",
-        "modern"
+        "modern",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2530,6 +2662,17 @@
           "x": 0,
           "y": 10,
           "w": 5,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 5,
           "left": "sea_wall_teak_gf_l",
           "mids": [
             "sea_wall_teak_gf_m"
@@ -2577,19 +2720,20 @@
           "y": 7
         },
         {
-          "part": "sea_door_glass_2x1",
+          "part": "sea_door_glass_2x2",
           "x": 1,
           "y": 10
         },
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 3,
-          "y": 10
+          "y": 11
         }
       ],
-      "dualCells": 17,
+      "dualCells": 19,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_12_hcmc_glass_townhouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_12_hcmc_glass_townhouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m052_13_phone_repair_tube",
@@ -2602,18 +2746,18 @@
       "style": "sea_tech_tube",
       "interior": "electronics_shop",
       "width": 5,
-      "height": 9,
+      "height": 10,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 3,
-          "y": 8,
+          "y": 9,
           "w": 1,
           "h": 1
         }
@@ -2624,8 +2768,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m052_sea_tube_houses",
         "country:sea",
@@ -2640,7 +2782,9 @@
         "하노이",
         "electronics",
         "phone-repair",
-        "mobile-shop"
+        "mobile-shop",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2739,6 +2883,17 @@
           "x": 0,
           "y": 8,
           "w": 5,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 5,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
             "gl_wall_industrial_gf_m"
@@ -2806,19 +2961,20 @@
           "y": 7
         },
         {
-          "part": "sea_door_glass_2x1",
+          "part": "sea_door_glass_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "sea_door_wood_1x1",
+          "part": "sea_door_wood_1x2",
           "x": 3,
           "y": 8
         }
       ],
-      "dualCells": 18,
+      "dualCells": 21,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_13_phone_repair_tube.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_13_phone_repair_tube.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m052_14_buncha_eatery_tube",
@@ -2831,12 +2987,12 @@
       "style": "hanoi_eatery_tube",
       "interior": "restaurant",
       "width": 6,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2847,8 +3003,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:dining",
         "pack:m052_sea_tube_houses",
         "country:sea",
@@ -2864,7 +3018,9 @@
         "bun-cha",
         "street-food",
         "eatery",
-        "hanoi"
+        "hanoi",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2942,6 +3098,17 @@
           "x": 0,
           "y": 6,
           "w": 6,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
           "left": "sea_wall_yellow_gf_l",
           "mids": [
             "sea_wall_yellow_gf_m"
@@ -2984,19 +3151,20 @@
           "y": 5
         },
         {
-          "part": "m052_door_scooter_bay_2x1",
+          "part": "m052_door_scooter_bay_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 3,
           "y": 6
         }
       ],
-      "dualCells": 14,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_14_buncha_eatery_tube.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_14_buncha_eatery_tube.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m052_15_narrow_boutique_hostel",
@@ -3009,12 +3177,12 @@
       "style": "sea_boutique_hostel",
       "interior": "hotel",
       "width": 6,
-      "height": 11,
-      "tier": "medium",
+      "height": 12,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -3025,8 +3193,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:hospitality",
         "pack:m052_sea_tube_houses",
         "country:sea",
@@ -3041,7 +3207,9 @@
         "방콕",
         "hostel",
         "boutique-hotel",
-        "backpacker"
+        "backpacker",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3164,6 +3332,17 @@
           "x": 0,
           "y": 10,
           "w": 6,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 6,
           "left": "sea_wall_teak_gf_l",
           "mids": [
             "sea_wall_teak_gf_m"
@@ -3251,19 +3430,20 @@
           "y": 9
         },
         {
-          "part": "sea_door_teak_2x1",
+          "part": "sea_door_teak_2x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 3,
           "y": 10
         }
       ],
-      "dualCells": 28,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_15_narrow_boutique_hostel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_15_narrow_boutique_hostel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m052_16_barber_salon_tube",
@@ -3276,12 +3456,12 @@
       "style": "sea_salon_tube",
       "interior": "salon",
       "width": 4,
-      "height": 9,
-      "tier": "small",
+      "height": 10,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -3292,8 +3472,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m052_sea_tube_houses",
         "country:sea",
@@ -3309,7 +3487,9 @@
         "barber",
         "salon",
         "hair-salon",
-        "narrow"
+        "narrow",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3408,6 +3588,17 @@
           "x": 0,
           "y": 8,
           "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -3450,14 +3641,15 @@
           "y": 7
         },
         {
-          "part": "sea_door_glass_2x1",
+          "part": "sea_door_glass_2x2",
           "x": 1,
           "y": 8
         }
       ],
-      "dualCells": 12,
+      "dualCells": 14,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_16_barber_salon_tube.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_16_barber_salon_tube.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m052_17_herbal_tea_juice_shop",
@@ -3470,12 +3662,12 @@
       "style": "sea_juice_shop",
       "interior": "cafe",
       "width": 5,
-      "height": 7,
-      "tier": "small",
+      "height": 8,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3486,8 +3678,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:dining",
         "pack:m052_sea_tube_houses",
         "country:sea",
@@ -3502,7 +3692,9 @@
         "herbal-tea",
         "fruit-juice",
         "smoothie",
-        "nuoc-mia"
+        "nuoc-mia",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3580,6 +3772,17 @@
           "x": 0,
           "y": 6,
           "w": 5,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
           "left": "sea_wall_yellow_gf_l",
           "mids": [
             "sea_wall_yellow_gf_m"
@@ -3612,19 +3815,20 @@
           "y": 5
         },
         {
-          "part": "m052_door_scooter_bay_2x1",
+          "part": "m052_door_scooter_bay_2x2",
           "x": 1,
           "y": 6
         },
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 3,
-          "y": 6
+          "y": 7
         }
       ],
-      "dualCells": 10,
+      "dualCells": 12,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_17_herbal_tea_juice_shop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_17_herbal_tea_juice_shop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m052_18_twin_tube_house_row",
@@ -3637,18 +3841,18 @@
       "style": "sea_twin_tube_row",
       "interior": "shophouse",
       "width": 8,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -3659,8 +3863,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m052_sea_tube_houses",
         "country:sea",
@@ -3675,7 +3877,9 @@
         "주상복합",
         "twin-tube-house",
         "rowhouse",
-        "nha-ong"
+        "nha-ong",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3789,6 +3993,17 @@
           "x": 0,
           "y": 9,
           "w": 4,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 4,
           "left": "sea_wall_yellow_gf_l",
           "mids": [
             "sea_wall_yellow_gf_m"
@@ -3879,6 +4094,17 @@
           "x": 4,
           "y": 9,
           "w": 4,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 10,
+          "w": 4,
           "left": "sea_wall_teal_gf_l",
           "mids": [
             "sea_wall_teal_gf_m"
@@ -3946,19 +4172,20 @@
           "y": 8
         },
         {
-          "part": "m052_door_scooter_bay_2x1",
+          "part": "m052_door_scooter_bay_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "sea_door_shutter_2x1",
+          "part": "sea_door_shutter_2x2",
           "x": 5,
           "y": 9
         }
       ],
-      "dualCells": 20,
+      "dualCells": 24,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_18_twin_tube_house_row.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_18_twin_tube_house_row.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m052_19_retro_saigon_tiled",
@@ -3971,12 +4198,12 @@
       "style": "saigon_retro_tube",
       "interior": "apartment",
       "width": 6,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -3987,8 +4214,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m052_sea_tube_houses",
         "country:sea",
@@ -4004,7 +4229,9 @@
         "retro",
         "saigon",
         "vintage-tiled",
-        "narrow-building"
+        "narrow-building",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4103,6 +4330,17 @@
           "x": 0,
           "y": 8,
           "w": 6,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 6,
           "left": "sea_wall_conc_gf_l",
           "mids": [
             "sea_wall_conc_gf_m"
@@ -4185,19 +4423,20 @@
           "y": 4
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 3,
           "y": 8
         }
       ],
-      "dualCells": 22,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_19_retro_saigon_tiled.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_19_retro_saigon_tiled.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m052_20_corner_5f_tube_tower",
@@ -4210,18 +4449,18 @@
       "style": "sea_urban_tube_tower",
       "interior": "commercial_tower",
       "width": 9,
-      "height": 12,
+      "height": 13,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -4232,8 +4471,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m052_sea_tube_houses",
         "country:sea",
@@ -4250,7 +4487,9 @@
         "corner-tower",
         "5f-tube",
         "urban",
-        "mixed-use"
+        "mixed-use",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4324,6 +4563,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 11,
+          "w": 9,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
           "w": 9,
           "left": "sea_wall_conc_gf_l",
           "mids": [
@@ -4556,24 +4806,25 @@
           "y": 10
         },
         {
-          "part": "sea_door_glass_2x1",
+          "part": "sea_door_glass_2x2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 3,
           "y": 11
         },
         {
-          "part": "m052_door_scooter_bay_2x1",
+          "part": "m052_door_scooter_bay_2x2",
           "x": 6,
           "y": 11
         }
       ],
-      "dualCells": 46,
+      "dualCells": 52,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_20_corner_5f_tube_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m052_sea_tube_houses/assembled/m052_20_corner_5f_tube_tower.png",
+      "tallGroundFloor": true
     }
   ]
 }

@@ -4,7 +4,7 @@
   "region": "eu",
   "title": "유럽 암스테르담 운하 박공주택 20종",
   "count": 20,
-  "uniqueTilesInPack": 214,
+  "uniqueTilesInPack": 234,
   "buildings": [
     {
       "id": "m043_01_narrow_brick_house",
@@ -17,12 +17,12 @@
       "style": "eu_amsterdam_canal",
       "interior": "townhouse",
       "width": 5,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 8,
+          "y": 9,
           "w": 1,
           "h": 1,
           "label": "운하 주택 현관"
@@ -34,8 +34,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m043_eu_amsterdam_canal",
         "country:eu",
@@ -52,7 +50,9 @@
         "amsterdam",
         "canal-house",
         "stepped-gable",
-        "narrow"
+        "narrow",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -153,6 +153,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 5,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 5,
           "left": "eu_wall_victorian_gf_l",
           "mids": [
@@ -256,24 +267,25 @@
           "y": 7
         },
         {
-          "part": "m043_win_dutch_tall_1x1",
+          "part": "m043_win_dutch_tall_1x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "eu_door_med_1x1",
+          "part": "eu_door_med_1x2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 3,
           "y": 8
         }
       ],
-      "dualCells": 23,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_01_narrow_brick_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_01_narrow_brick_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m043_02_twin_stepped_townhouses",
@@ -286,19 +298,19 @@
       "style": "eu_amsterdam_canal",
       "interior": "townhouse",
       "width": 10,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 8,
+          "y": 9,
           "w": 1,
           "h": 1,
           "label": "좌측 운하 주택 현관"
         },
         {
           "x": 7,
-          "y": 8,
+          "y": 9,
           "w": 1,
           "h": 1,
           "label": "우측 운하 주택 현관"
@@ -310,8 +322,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m043_eu_amsterdam_canal",
         "country:eu",
@@ -327,7 +337,9 @@
         "타운하우스",
         "twin-gable",
         "amsterdam",
-        "townhouse"
+        "townhouse",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -429,6 +441,17 @@
           "x": 0,
           "y": 8,
           "w": 5,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 5,
           "left": "eu_wall_victorian_gf_l",
           "mids": [
             "eu_wall_victorian_gf_m"
@@ -521,6 +544,17 @@
           "macro": "wall_span",
           "x": 5,
           "y": 8,
+          "w": 5,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 9,
           "w": 5,
           "left": "eu_wall_ochre_gf_l",
           "mids": [
@@ -684,39 +718,40 @@
           "y": 7
         },
         {
-          "part": "m043_win_dutch_tall_1x1",
+          "part": "m043_win_dutch_tall_1x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "eu_door_med_1x1",
+          "part": "eu_door_med_1x2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 3,
           "y": 8
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 6,
           "y": 8
         },
         {
-          "part": "gl_door_apt_1x1",
+          "part": "gl_door_apt_1x2",
           "x": 7,
           "y": 8
         },
         {
-          "part": "m043_win_dutch_tall_1x1",
+          "part": "m043_win_dutch_tall_1x1_gf2",
           "x": 8,
           "y": 8
         }
       ],
-      "dualCells": 39,
+      "dualCells": 45,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_02_twin_stepped_townhouses.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_02_twin_stepped_townhouses.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m043_03_brown_cafe_pub",
@@ -729,12 +764,12 @@
       "style": "eu_amsterdam_canal",
       "interior": "pub",
       "width": 7,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1,
           "label": "브라운카페 펍 입구"
@@ -746,8 +781,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m043_eu_amsterdam_canal",
         "country:eu",
@@ -764,7 +797,9 @@
         "brown-cafe",
         "pub",
         "bruin-cafe",
-        "amsterdam"
+        "amsterdam",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -853,6 +888,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 7,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 7,
           "left": "eu_wall_victorian_gf_l",
           "mids": [
@@ -956,19 +1002,20 @@
           "y": 6
         },
         {
-          "part": "eu_door_pub_2x1",
+          "part": "eu_door_pub_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 4,
           "y": 7
         }
       ],
-      "dualCells": 25,
+      "dualCells": 29,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_03_brown_cafe_pub.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_03_brown_cafe_pub.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m043_04_cheese_bakery_shop",
@@ -981,12 +1028,12 @@
       "style": "eu_amsterdam_canal",
       "interior": "bakery",
       "width": 6,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1,
           "label": "치즈·베이커리 입구"
@@ -998,8 +1045,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m043_eu_amsterdam_canal",
         "country:eu",
@@ -1016,7 +1061,9 @@
         "cheese-shop",
         "bakery",
         "dutch",
-        "gouda"
+        "gouda",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1106,6 +1153,17 @@
           "x": 0,
           "y": 7,
           "w": 6,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
           "left": "eu_wall_ochre_gf_l",
           "mids": [
             "eu_wall_ochre_gf_m"
@@ -1188,19 +1246,20 @@
           "y": 6
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "eu_door_med_1x1",
+          "part": "eu_door_med_1x2",
           "x": 4,
           "y": 7
         }
       ],
-      "dualCells": 20,
+      "dualCells": 23,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_04_cheese_bakery_shop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_04_cheese_bakery_shop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m043_05_canal_art_gallery",
@@ -1213,12 +1272,12 @@
       "style": "eu_amsterdam_canal",
       "interior": "gallery",
       "width": 7,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1,
           "label": "아트 갤러리 출입구"
@@ -1230,8 +1289,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cultural",
         "pack:m043_eu_amsterdam_canal",
         "country:eu",
@@ -1248,7 +1305,9 @@
         "art-gallery",
         "canal",
         "museum",
-        "culture"
+        "culture",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1349,6 +1408,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 7,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 7,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -1457,19 +1527,20 @@
           "y": 7
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 4,
           "y": 8
         }
       ],
-      "dualCells": 28,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_05_canal_art_gallery.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_05_canal_art_gallery.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m043_06_bicycle_rental_shop",
@@ -1482,12 +1553,12 @@
       "style": "eu_amsterdam_canal",
       "interior": "shop",
       "width": 6,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1,
           "label": "자전거 대여점 출입구"
@@ -1499,8 +1570,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m043_eu_amsterdam_canal",
         "country:eu",
@@ -1516,7 +1585,9 @@
         "bicycle-rental",
         "bike-shop",
         "fiets",
-        "amsterdam"
+        "amsterdam",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1594,6 +1665,17 @@
           "x": 0,
           "y": 6,
           "w": 6,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
           "left": "eu_wall_victorian_gf_l",
           "mids": [
             "eu_wall_victorian_gf_m"
@@ -1661,19 +1743,20 @@
           "y": 5
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 3,
           "y": 6
         }
       ],
-      "dualCells": 19,
+      "dualCells": 23,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_06_bicycle_rental_shop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_06_bicycle_rental_shop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m043_07_flower_bulb_boutique",
@@ -1686,12 +1769,12 @@
       "style": "eu_amsterdam_canal",
       "interior": "shop",
       "width": 7,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1,
           "label": "플라워 부티크 입구"
@@ -1703,8 +1786,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m043_eu_amsterdam_canal",
         "country:eu",
@@ -1721,7 +1802,9 @@
         "flower-shop",
         "tulip",
         "greenhouse",
-        "bloemenmarkt"
+        "bloemenmarkt",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1795,6 +1878,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 7,
+          "left": "eu_wall_med_l",
+          "mids": [
+            "eu_wall_med_mA"
+          ],
+          "right": "eu_wall_med_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 7,
           "left": "eu_wall_med_gf_l",
           "mids": [
@@ -1878,19 +1972,20 @@
           "y": 5
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 4,
           "y": 6
         }
       ],
-      "dualCells": 28,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_07_flower_bulb_boutique.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_07_flower_bulb_boutique.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m043_08_bruges_merchant_house",
@@ -1903,12 +1998,12 @@
       "style": "eu_bruges_flemish",
       "interior": "townhouse",
       "width": 7,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1,
           "label": "상인 저택 대문"
@@ -1920,8 +2015,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m043_eu_amsterdam_canal",
         "country:eu",
@@ -1938,7 +2031,9 @@
         "bruges",
         "merchant-house",
         "flemish",
-        "red-roof"
+        "red-roof",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2039,6 +2134,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 7,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 7,
           "left": "eu_wall_victorian_gf_l",
           "mids": [
@@ -2142,24 +2248,25 @@
           "y": 7
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 5,
           "y": 8
         }
       ],
-      "dualCells": 25,
+      "dualCells": 29,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_08_bruges_merchant_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_08_bruges_merchant_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m043_09_canal_boutique_hotel",
@@ -2172,12 +2279,12 @@
       "style": "eu_amsterdam_canal",
       "interior": "hotel",
       "width": 9,
-      "height": 10,
+      "height": 11,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1,
           "label": "부티크 호텔 로비"
@@ -2189,8 +2296,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:hospitality",
         "pack:m043_eu_amsterdam_canal",
         "country:eu",
@@ -2206,7 +2311,9 @@
         "호텔",
         "boutique-hotel",
         "canal-hotel",
-        "amsterdam"
+        "amsterdam",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2319,6 +2426,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 9,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 9,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -2462,24 +2580,25 @@
           "y": 8
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 3,
           "y": 9
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 6,
           "y": 9
         }
       ],
-      "dualCells": 37,
+      "dualCells": 43,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_09_canal_boutique_hotel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_09_canal_boutique_hotel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m043_10_antique_map_bookshop",
@@ -2492,12 +2611,12 @@
       "style": "eu_amsterdam_canal",
       "interior": "bookshop",
       "width": 6,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1,
           "label": "고서점 출입구"
@@ -2509,8 +2628,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m043_eu_amsterdam_canal",
         "country:eu",
@@ -2527,7 +2644,9 @@
         "bookshop",
         "antique-maps",
         "antiquariaat",
-        "canal"
+        "canal",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2617,6 +2736,17 @@
           "x": 0,
           "y": 7,
           "w": 6,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
           "left": "eu_wall_nordic_gf_l",
           "mids": [
             "eu_wall_nordic_gf_m"
@@ -2699,19 +2829,20 @@
           "y": 6
         },
         {
-          "part": "eu_door_pub_2x1",
+          "part": "eu_door_pub_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 3,
           "y": 7
         }
       ],
-      "dualCells": 22,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_10_antique_map_bookshop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_10_antique_map_bookshop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m043_11_antwerp_guild_office",
@@ -2724,12 +2855,12 @@
       "style": "eu_bruges_flemish",
       "interior": "office",
       "width": 8,
-      "height": 10,
+      "height": 11,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1,
           "label": "길드 오피스 정문"
@@ -2741,8 +2872,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:office",
         "pack:m043_eu_amsterdam_canal",
         "country:eu",
@@ -2759,7 +2888,9 @@
         "antwerp",
         "guild-house",
         "office",
-        "flemish"
+        "flemish",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2872,6 +3003,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 8,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 8,
           "left": "eu_wall_victorian_gf_l",
           "mids": [
@@ -3010,24 +3152,25 @@
           "y": 8
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 3,
           "y": 9
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 6,
           "y": 9
         }
       ],
-      "dualCells": 37,
+      "dualCells": 41,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_11_antwerp_guild_office.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_11_antwerp_guild_office.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m043_12_three_gable_canal_row",
@@ -3040,26 +3183,26 @@
       "style": "eu_amsterdam_canal",
       "interior": "townhouse",
       "width": 11,
-      "height": 9,
+      "height": 10,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 1,
           "h": 1,
           "label": "좌측 운하 주택 현관"
         },
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 1,
           "h": 1,
           "label": "중앙 운하 주택 현관"
         },
         {
           "x": 9,
-          "y": 8,
+          "y": 9,
           "w": 1,
           "h": 1,
           "label": "우측 운하 주택 현관"
@@ -3071,8 +3214,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m043_eu_amsterdam_canal",
         "country:eu",
@@ -3089,7 +3230,9 @@
         "canal-row",
         "three-gable",
         "rowhouse",
-        "amsterdam"
+        "amsterdam",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -3178,6 +3321,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 4,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 4,
           "left": "eu_wall_victorian_gf_l",
           "mids": [
@@ -3284,6 +3438,17 @@
           "x": 4,
           "y": 8,
           "w": 3,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
+          "w": 3,
           "left": "eu_wall_ochre_gf_l",
           "mids": [
             "eu_wall_ochre_gf_m"
@@ -3376,6 +3541,17 @@
           "macro": "wall_span",
           "x": 7,
           "y": 8,
+          "w": 4,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 9,
           "w": 4,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -3539,34 +3715,35 @@
           "y": 7
         },
         {
-          "part": "eu_door_med_1x1",
+          "part": "eu_door_med_1x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "m043_win_dutch_tall_1x1",
+          "part": "m043_win_dutch_tall_1x1_gf2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "gl_door_apt_1x1",
+          "part": "gl_door_apt_1x2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "m043_win_dutch_tall_1x1",
+          "part": "m043_win_dutch_tall_1x1_gf2",
           "x": 8,
           "y": 8
         },
         {
-          "part": "eu_door_med_1x1",
+          "part": "eu_door_med_1x2",
           "x": 9,
           "y": 8
         }
       ],
-      "dualCells": 33,
+      "dualCells": 38,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_12_three_gable_canal_row.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_12_three_gable_canal_row.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m043_13_pancake_waffle_house",
@@ -3579,12 +3756,12 @@
       "style": "eu_amsterdam_canal",
       "interior": "cafe",
       "width": 6,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1,
           "label": "팬케이크 하우스 입구"
@@ -3596,8 +3773,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m043_eu_amsterdam_canal",
         "country:eu",
@@ -3614,7 +3789,9 @@
         "pancake-house",
         "waffle",
         "cafe",
-        "pannenkoek"
+        "pannenkoek",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3692,6 +3869,17 @@
           "x": 0,
           "y": 6,
           "w": 6,
+          "left": "eu_wall_med_l",
+          "mids": [
+            "eu_wall_med_mA"
+          ],
+          "right": "eu_wall_med_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
           "left": "eu_wall_med_gf_l",
           "mids": [
             "eu_wall_med_gf_m"
@@ -3764,19 +3952,20 @@
           "y": 5
         },
         {
-          "part": "eu_door_pub_2x1",
+          "part": "eu_door_pub_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 3,
           "y": 6
         }
       ],
-      "dualCells": 20,
+      "dualCells": 24,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_13_pancake_waffle_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_13_pancake_waffle_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m043_14_craft_beer_cellar_pub",
@@ -3789,12 +3978,12 @@
       "style": "eu_bruges_flemish",
       "interior": "pub",
       "width": 7,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1,
           "label": "맥주 셀러 펍 입구"
@@ -3806,8 +3995,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m043_eu_amsterdam_canal",
         "country:eu",
@@ -3824,7 +4011,9 @@
         "craft-beer",
         "brewery",
         "cellar-pub",
-        "bruges"
+        "bruges",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3913,6 +4102,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 7,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
@@ -4016,24 +4216,25 @@
           "y": 6
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "eu_door_pub_2x1",
+          "part": "eu_door_pub_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 4,
           "y": 7
         }
       ],
-      "dualCells": 25,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_14_craft_beer_cellar_pub.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_14_craft_beer_cellar_pub.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m043_15_modern_glass_annex",
@@ -4046,19 +4247,19 @@
       "style": "eu_amsterdam_modern",
       "interior": "loft",
       "width": 9,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 8,
+          "y": 9,
           "w": 1,
           "h": 1,
           "label": "구관 운하 현관"
         },
         {
           "x": 6,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1,
           "label": "유리 별관 입구"
@@ -4070,8 +4271,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:mixed",
         "pack:m043_eu_amsterdam_canal",
         "country:eu",
@@ -4087,7 +4286,9 @@
         "운하로프트",
         "glass-annex",
         "modern-canal",
-        "contemporary"
+        "contemporary",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4189,6 +4390,17 @@
           "x": 0,
           "y": 8,
           "w": 5,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 5,
           "left": "eu_wall_victorian_gf_l",
           "mids": [
             "eu_wall_victorian_gf_m"
@@ -4278,6 +4490,17 @@
           "macro": "wall_span",
           "x": 5,
           "y": 8,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 9,
           "w": 4,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
@@ -4421,29 +4644,30 @@
           "y": 7
         },
         {
-          "part": "m043_win_dutch_tall_1x1",
+          "part": "m043_win_dutch_tall_1x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "eu_door_med_1x1",
+          "part": "eu_door_med_1x2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 3,
           "y": 8
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 6,
           "y": 8
         }
       ],
-      "dualCells": 34,
+      "dualCells": 39,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_15_modern_glass_annex.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_15_modern_glass_annex.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m043_16_corner_canal_pharmacy",
@@ -4456,12 +4680,12 @@
       "style": "eu_amsterdam_canal",
       "interior": "pharmacy",
       "width": 7,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1,
           "label": "운하 약국 입구"
@@ -4473,8 +4697,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:medical",
         "pack:m043_eu_amsterdam_canal",
         "country:eu",
@@ -4491,7 +4713,9 @@
         "pharmacy",
         "apotheek",
         "corner",
-        "medical"
+        "medical",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4580,6 +4804,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 7,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 7,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -4673,19 +4908,20 @@
           "y": 6
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 4,
           "y": 7
         }
       ],
-      "dualCells": 23,
+      "dualCells": 27,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_16_corner_canal_pharmacy.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_16_corner_canal_pharmacy.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m043_17_maritime_museum_house",
@@ -4698,12 +4934,12 @@
       "style": "eu_amsterdam_canal",
       "interior": "museum",
       "width": 10,
-      "height": 10,
+      "height": 11,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1,
           "label": "해양 박물관 정문"
@@ -4715,8 +4951,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:cultural",
         "pack:m043_eu_amsterdam_canal",
         "country:eu",
@@ -4733,7 +4967,9 @@
         "maritime-museum",
         "museum",
         "voc",
-        "amsterdam"
+        "amsterdam",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4846,6 +5082,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 10,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 10,
           "left": "eu_wall_victorian_gf_l",
           "mids": [
@@ -5014,24 +5261,25 @@
           "y": 8
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 7,
           "y": 9
         }
       ],
-      "dualCells": 38,
+      "dualCells": 44,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_17_maritime_museum_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_17_maritime_museum_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m043_18_rooftop_terrace_loft",
@@ -5044,12 +5292,12 @@
       "style": "eu_amsterdam_modern",
       "interior": "loft",
       "width": 8,
-      "height": 8,
-      "tier": "medium",
+      "height": 9,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1,
           "label": "운하 로프트 현관"
@@ -5061,8 +5309,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m043_eu_amsterdam_canal",
         "country:eu",
@@ -5078,7 +5324,9 @@
         "암스테르담",
         "rooftop-terrace",
         "canal-loft",
-        "warehouse-loft"
+        "warehouse-loft",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -5152,6 +5400,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 8,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 8,
           "left": "eu_wall_ochre_gf_l",
           "mids": [
@@ -5255,24 +5514,25 @@
           "y": 6
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 5,
           "y": 7
         }
       ],
-      "dualCells": 31,
+      "dualCells": 37,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_18_rooftop_terrace_loft.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_18_rooftop_terrace_loft.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m043_19_designer_studio_gable",
@@ -5285,12 +5545,12 @@
       "style": "eu_amsterdam_modern",
       "interior": "studio",
       "width": 5,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1,
           "label": "스튜디오 출입구"
@@ -5302,8 +5562,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:office",
         "pack:m043_eu_amsterdam_canal",
         "country:eu",
@@ -5319,7 +5577,9 @@
         "암스테르담",
         "designer-studio",
         "atelier",
-        "gable-house"
+        "gable-house",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5409,6 +5669,17 @@
           "x": 0,
           "y": 7,
           "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -5491,19 +5762,20 @@
           "y": 6
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "m043_win_dutch_tall_1x1",
+          "part": "m043_win_dutch_tall_1x1_gf2",
           "x": 3,
           "y": 7
         }
       ],
-      "dualCells": 19,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_19_designer_studio_gable.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_19_designer_studio_gable.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m043_20_herengracht_mansion",
@@ -5516,12 +5788,12 @@
       "style": "eu_amsterdam_canal",
       "interior": "mansion",
       "width": 12,
-      "height": 11,
+      "height": 12,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1,
           "label": "대운하 저택 정문"
@@ -5533,8 +5805,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m043_eu_amsterdam_canal",
         "country:eu",
@@ -5551,7 +5821,9 @@
         "herengracht",
         "canal-mansion",
         "patrician",
-        "landmark"
+        "landmark",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -5676,6 +5948,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 12,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 12,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -5919,34 +6202,35 @@
           "y": 9
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 3,
           "y": 10
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 5,
           "y": 10
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 8,
           "y": 10
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 9,
           "y": 10
         }
       ],
-      "dualCells": 64,
+      "dualCells": 72,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_20_herengracht_mansion.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m043_eu_amsterdam_canal/assembled/m043_20_herengracht_mansion.png",
+      "tallGroundFloor": true
     }
   ]
 }

@@ -4,7 +4,7 @@
   "region": "af",
   "title": "아프리카 현대 도시 아파트·공동주택 20종",
   "count": 20,
-  "uniqueTilesInPack": 163,
+  "uniqueTilesInPack": 187,
   "buildings": [
     {
       "id": "m077_nairobi_jojo_4f_apt",
@@ -17,18 +17,18 @@
       "style": "af",
       "interior": "apartment",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1
         }
@@ -39,8 +39,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m077_af_urban_apartments",
         "country:af",
@@ -56,7 +54,9 @@
         "nairobi",
         "kenya",
         "jojo-tank",
-        "apartment"
+        "apartment",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -142,6 +142,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 10,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 10,
           "left": "af_wall_conc_gf_l",
           "mids": [
@@ -270,29 +281,30 @@
           "y": 6
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "af_win_louver",
+          "part": "af_win_louver_gf2",
           "x": 7,
           "y": 7
         },
         {
-          "part": "gl_door_apt_1x1",
+          "part": "gl_door_apt_1x2",
           "x": 8,
           "y": 7
         }
       ],
-      "dualCells": 42,
+      "dualCells": 48,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m077_af_urban_apartments/assembled/m077_nairobi_jojo_4f_apt.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m077_af_urban_apartments/assembled/m077_nairobi_jojo_4f_apt.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m077_lagos_painted_balc_block",
@@ -305,18 +317,18 @@
       "style": "af",
       "interior": "apartment",
       "width": 11,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -327,8 +339,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m077_af_urban_apartments",
         "country:af",
@@ -343,7 +353,9 @@
         "lagos",
         "nigeria",
         "painted-balcony",
-        "apartment"
+        "apartment",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -441,6 +453,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 11,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 11,
           "left": "af_wall_conc_gf_l",
           "mids": [
@@ -594,24 +617,25 @@
           "y": 7
         },
         {
-          "part": "af_door_shutter_2x1",
+          "part": "af_door_shutter_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 8,
           "y": 8
         }
       ],
-      "dualCells": 52,
+      "dualCells": 58,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m077_af_urban_apartments/assembled/m077_lagos_painted_balc_block.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m077_af_urban_apartments/assembled/m077_lagos_painted_balc_block.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m077_casablanca_white_ochre_flat",
@@ -624,12 +648,12 @@
       "style": "af",
       "interior": "apartment",
       "width": 10,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -640,8 +664,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m077_af_urban_apartments",
         "country:af",
@@ -656,7 +678,9 @@
         "casablanca",
         "morocco",
         "maghreb",
-        "flat"
+        "flat",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -754,6 +778,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 10,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 10,
           "left": "af_wall_adobe_gf_l",
           "mids": [
@@ -912,34 +947,35 @@
           "y": 7
         },
         {
-          "part": "af_win_arch_maghreb",
+          "part": "af_win_arch_maghreb_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "af_win_louver",
+          "part": "af_win_louver_gf2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "af_door_carved_2x1",
+          "part": "af_door_carved_2x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "af_win_louver",
+          "part": "af_win_louver_gf2",
           "x": 7,
           "y": 8
         },
         {
-          "part": "af_win_arch_maghreb",
+          "part": "af_win_arch_maghreb_gf2",
           "x": 8,
           "y": 8
         }
       ],
-      "dualCells": 45,
+      "dualCells": 51,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m077_af_urban_apartments/assembled/m077_casablanca_white_ochre_flat.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m077_af_urban_apartments/assembled/m077_casablanca_white_ochre_flat.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m077_addis_midrise_condo",
@@ -952,18 +988,18 @@
       "style": "af",
       "interior": "apartment",
       "width": 12,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -974,8 +1010,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m077_af_urban_apartments",
         "country:af",
@@ -989,7 +1023,9 @@
         "중층아파트",
         "addis-ababa",
         "ethiopia",
-        "condominium"
+        "condominium",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1143,6 +1179,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 12,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 12,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -1361,24 +1408,25 @@
           "y": 8
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 2,
           "y": 9
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 8,
           "y": 9
         }
       ],
-      "dualCells": 62,
+      "dualCells": 68,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m077_af_urban_apartments/assembled/m077_addis_midrise_condo.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m077_af_urban_apartments/assembled/m077_addis_midrise_condo.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m077_dakar_pastel_corner_apt",
@@ -1391,18 +1439,18 @@
       "style": "af",
       "interior": "apartment",
       "width": 9,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 1,
           "h": 1
         }
@@ -1413,8 +1461,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m077_af_urban_apartments",
         "country:af",
@@ -1429,7 +1475,9 @@
         "dakar",
         "senegal",
         "pastel",
-        "corner-apartment"
+        "corner-apartment",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1595,6 +1643,17 @@
           "x": 0,
           "y": 8,
           "w": 9,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 9,
           "left": "af_wall_adobe_gf_l",
           "mids": [
             "af_wall_adobe_gf_m"
@@ -1697,24 +1756,25 @@
           "y": 7
         },
         {
-          "part": "af_door_shutter_2x1",
+          "part": "af_door_shutter_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "af_door_arch_1x1",
+          "part": "af_door_arch_1x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 6,
           "y": 8
         }
       ],
-      "dualCells": 31,
+      "dualCells": 36,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m077_af_urban_apartments/assembled/m077_dakar_pastel_corner_apt.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m077_af_urban_apartments/assembled/m077_dakar_pastel_corner_apt.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m077_breeze_block_shaded_apt",
@@ -1727,12 +1787,12 @@
       "style": "af",
       "interior": "apartment",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -1743,8 +1803,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m077_af_urban_apartments",
         "country:af",
@@ -1758,7 +1816,9 @@
         "차양아파트",
         "breeze-block",
         "claustra",
-        "tropical-modern"
+        "tropical-modern",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1844,6 +1904,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 10,
+          "left": "af_wall_adobe_l",
+          "mids": [
+            "af_wall_adobe_mA"
+          ],
+          "right": "af_wall_adobe_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 10,
           "left": "af_wall_adobe_gf_l",
           "mids": [
@@ -1967,34 +2038,35 @@
           "y": 6
         },
         {
-          "part": "af_win_breeze",
+          "part": "af_win_breeze_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "af_win_louver",
+          "part": "af_win_louver_gf2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "af_door_carved_2x1",
+          "part": "af_door_carved_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "af_win_louver",
+          "part": "af_win_louver_gf2",
           "x": 7,
           "y": 7
         },
         {
-          "part": "af_win_breeze",
+          "part": "af_win_breeze_gf2",
           "x": 8,
           "y": 7
         }
       ],
-      "dualCells": 40,
+      "dualCells": 46,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m077_af_urban_apartments/assembled/m077_breeze_block_shaded_apt.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m077_af_urban_apartments/assembled/m077_breeze_block_shaded_apt.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m077_mixed_use_shop_block",
@@ -2007,24 +2079,24 @@
       "style": "af",
       "interior": "apartment",
       "width": 12,
-      "height": 9,
-      "tier": "small",
+      "height": 10,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 8,
+          "y": 9,
           "w": 1,
           "h": 1
         },
         {
           "x": 9,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -2035,8 +2107,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:mixed",
         "pack:m077_af_urban_apartments",
         "country:af",
@@ -2050,7 +2120,9 @@
         "도심블록",
         "mixed-use",
         "shop-under-flats",
-        "concrete"
+        "concrete",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2148,6 +2220,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 12,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 12,
           "left": "af_wall_conc_gf_l",
           "mids": [
@@ -2326,34 +2409,35 @@
           "y": 7
         },
         {
-          "part": "af_door_shutter_2x1",
+          "part": "af_door_shutter_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 3,
           "y": 8
         },
         {
-          "part": "gl_door_apt_1x1",
+          "part": "gl_door_apt_1x2",
           "x": 6,
           "y": 8
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 7,
           "y": 8
         },
         {
-          "part": "af_door_shutter_2x1",
+          "part": "af_door_shutter_2x2",
           "x": 9,
           "y": 8
         }
       ],
-      "dualCells": 63,
+      "dualCells": 72,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m077_af_urban_apartments/assembled/m077_mixed_use_shop_block.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m077_af_urban_apartments/assembled/m077_mixed_use_shop_block.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m077_solar_courtyard_flat",
@@ -2366,24 +2450,24 @@
       "style": "af",
       "interior": "apartment",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1
         },
         {
           "x": 5,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1
         }
@@ -2394,8 +2478,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m077_af_urban_apartments",
         "country:af",
@@ -2409,7 +2491,9 @@
         "에코주택",
         "solar",
         "courtyard",
-        "eco-flat"
+        "eco-flat",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2515,6 +2599,17 @@
           "x": 0,
           "y": 7,
           "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -2586,6 +2681,17 @@
           "x": 8,
           "y": 7,
           "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
+          "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -2651,6 +2757,17 @@
           "macro": "wall_span",
           "x": 4,
           "y": 7,
+          "w": 4,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
           "w": 4,
           "left": "af_wall_white_gf_l",
           "mids": [
@@ -2739,34 +2856,35 @@
           "y": 5
         },
         {
-          "part": "af_door_arch_1x1",
+          "part": "af_door_arch_1x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "af_win_louver",
+          "part": "af_win_louver_gf2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "af_win_louver",
+          "part": "af_win_louver_gf2",
           "x": 9,
           "y": 7
         },
         {
-          "part": "af_door_arch_1x1",
+          "part": "af_door_arch_1x2",
           "x": 10,
           "y": 7
         }
       ],
-      "dualCells": 38,
+      "dualCells": 44,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m077_af_urban_apartments/assembled/m077_solar_courtyard_flat.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m077_af_urban_apartments/assembled/m077_solar_courtyard_flat.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m077_twin_wing_housing_slab",
@@ -2779,18 +2897,18 @@
       "style": "af",
       "interior": "apartment",
       "width": 13,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -2801,8 +2919,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m077_af_urban_apartments",
         "country:af",
@@ -2816,7 +2932,9 @@
         "계단실코어",
         "twin-wing",
         "housing-slab",
-        "apartment"
+        "apartment",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3109,6 +3227,17 @@
           "x": 0,
           "y": 9,
           "w": 13,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 13,
           "left": "af_wall_conc_gf_l",
           "mids": [
             "af_wall_conc_gf_m"
@@ -3296,24 +3425,25 @@
           "y": 8
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 10,
           "y": 9
         }
       ],
-      "dualCells": 58,
+      "dualCells": 64,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m077_af_urban_apartments/assembled/m077_twin_wing_housing_slab.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m077_af_urban_apartments/assembled/m077_twin_wing_housing_slab.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m077_gated_compound_residence",
@@ -3326,12 +3456,12 @@
       "style": "af",
       "interior": "apartment",
       "width": 11,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -3342,8 +3472,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m077_af_urban_apartments",
         "country:af",
@@ -3357,7 +3485,9 @@
         "샌튼",
         "gated-compound",
         "residence",
-        "terracotta-roof"
+        "terracotta-roof",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3446,6 +3576,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 11,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 11,
           "left": "af_wall_conc_gf_l",
           "mids": [
@@ -3559,34 +3700,35 @@
           "y": 6
         },
         {
-          "part": "af_win_louver",
+          "part": "af_win_louver_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "af_win_casement_lit",
+          "part": "af_win_casement_lit_gf2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "af_win_casement_lit",
+          "part": "af_win_casement_lit_gf2",
           "x": 8,
           "y": 7
         },
         {
-          "part": "af_win_louver",
+          "part": "af_win_louver_gf2",
           "x": 9,
           "y": 7
         }
       ],
-      "dualCells": 36,
+      "dualCells": 42,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m077_af_urban_apartments/assembled/m077_gated_compound_residence.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m077_af_urban_apartments/assembled/m077_gated_compound_residence.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m077_terraced_hillside_pastel",
@@ -3599,18 +3741,18 @@
       "style": "af",
       "interior": "apartment",
       "width": 12,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 1,
           "h": 1
         },
         {
           "x": 5,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -3621,8 +3763,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m077_af_urban_apartments",
         "country:af",
@@ -3637,7 +3777,9 @@
         "알제",
         "terraced",
         "hillside",
-        "pastel"
+        "pastel",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3786,6 +3928,17 @@
           "x": 0,
           "y": 9,
           "w": 12,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 12,
           "left": "af_wall_white_gf_l",
           "mids": [
             "af_wall_white_gf_m"
@@ -3913,24 +4066,25 @@
           "y": 8
         },
         {
-          "part": "af_door_arch_1x1",
+          "part": "af_door_arch_1x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 9,
           "y": 9
         }
       ],
-      "dualCells": 42,
+      "dualCells": 47,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m077_af_urban_apartments/assembled/m077_terraced_hillside_pastel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m077_af_urban_apartments/assembled/m077_terraced_hillside_pastel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m077_rooftop_sat_5f_block",
@@ -3943,18 +4097,18 @@
       "style": "af",
       "interior": "apartment",
       "width": 10,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 4,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -3965,8 +4119,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m077_af_urban_apartments",
         "country:af",
@@ -3980,7 +4132,9 @@
         "고밀도",
         "satellite-dish",
         "5f-block",
-        "urban-apartment"
+        "urban-apartment",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4102,6 +4256,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 10,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 10,
           "left": "af_wall_conc_gf_l",
           "mids": [
@@ -4315,24 +4480,25 @@
           "y": 9
         },
         {
-          "part": "af_door_shutter_2x1",
+          "part": "af_door_shutter_2x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 4,
           "y": 10
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 7,
           "y": 10
         }
       ],
-      "dualCells": 60,
+      "dualCells": 66,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m077_af_urban_apartments/assembled/m077_rooftop_sat_5f_block.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m077_af_urban_apartments/assembled/m077_rooftop_sat_5f_block.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m077_kigali_brick_eco_apt",
@@ -4345,12 +4511,12 @@
       "style": "af",
       "interior": "apartment",
       "width": 10,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -4361,8 +4527,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m077_af_urban_apartments",
         "country:af",
@@ -4378,7 +4542,9 @@
         "kigali",
         "rwanda",
         "brick",
-        "eco-apartment"
+        "eco-apartment",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4476,6 +4642,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 10,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 10,
           "left": "af_wall_conc_gf_l",
           "mids": [
@@ -4619,34 +4796,35 @@
           "y": 7
         },
         {
-          "part": "af_win_breeze",
+          "part": "af_win_breeze_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "af_win_louver",
+          "part": "af_win_louver_gf2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "af_win_louver",
+          "part": "af_win_louver_gf2",
           "x": 7,
           "y": 8
         },
         {
-          "part": "af_win_breeze",
+          "part": "af_win_breeze_gf2",
           "x": 8,
           "y": 8
         }
       ],
-      "dualCells": 47,
+      "dualCells": 53,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m077_af_urban_apartments/assembled/m077_kigali_brick_eco_apt.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m077_af_urban_apartments/assembled/m077_kigali_brick_eco_apt.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m077_accra_yellow_studio_flat",
@@ -4659,12 +4837,12 @@
       "style": "af",
       "interior": "apartment",
       "width": 7,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -4675,8 +4853,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m077_af_urban_apartments",
         "country:af",
@@ -4691,7 +4867,9 @@
         "accra",
         "ghana",
         "studio-flat",
-        "yellow-accent"
+        "yellow-accent",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4777,6 +4955,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 7,
+          "left": "af_wall_bokaap_orange_l",
+          "mids": [
+            "af_wall_bokaap_orange_mA"
+          ],
+          "right": "af_wall_bokaap_orange_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 7,
           "left": "af_wall_bokaap_orange_gf_l",
           "mids": [
@@ -4865,19 +5054,20 @@
           "y": 5
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 4,
           "y": 7
         }
       ],
-      "dualCells": 27,
+      "dualCells": 31,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m077_af_urban_apartments/assembled/m077_accra_yellow_studio_flat.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m077_af_urban_apartments/assembled/m077_accra_yellow_studio_flat.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m077_coastal_ocean_breeze_condo",
@@ -4890,12 +5080,12 @@
       "style": "af",
       "interior": "apartment",
       "width": 8,
-      "height": 11,
+      "height": 12,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -4906,8 +5096,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m077_af_urban_apartments",
         "country:af",
@@ -4921,7 +5109,9 @@
         "다르에스살람",
         "coastal",
         "ocean-breeze",
-        "condo-tower"
+        "condo-tower",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -5043,6 +5233,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 8,
+          "left": "af_wall_bokaap_teal_l",
+          "mids": [
+            "af_wall_bokaap_teal_mA"
+          ],
+          "right": "af_wall_bokaap_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 8,
           "left": "af_wall_bokaap_teal_gf_l",
           "mids": [
@@ -5226,24 +5427,25 @@
           "y": 9
         },
         {
-          "part": "af_win_louver",
+          "part": "af_win_louver_gf2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 3,
           "y": 10
         },
         {
-          "part": "af_win_louver",
+          "part": "af_win_louver_gf2",
           "x": 6,
           "y": 10
         }
       ],
-      "dualCells": 58,
+      "dualCells": 62,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m077_af_urban_apartments/assembled/m077_coastal_ocean_breeze_condo.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m077_af_urban_apartments/assembled/m077_coastal_ocean_breeze_condo.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m077_compact_3f_duplex_block",
@@ -5256,18 +5458,18 @@
       "style": "af",
       "interior": "apartment",
       "width": 6,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         },
         {
           "x": 4,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         }
@@ -5278,8 +5480,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m077_af_urban_apartments",
         "country:af",
@@ -5293,7 +5493,9 @@
         "근린주거",
         "compact",
         "3f-duplex",
-        "neighborhood"
+        "neighborhood",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -5359,6 +5561,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -5416,29 +5629,30 @@
           "y": 4
         },
         {
-          "part": "gl_door_apt_1x1",
+          "part": "gl_door_apt_1x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "af_win_casement_lit",
+          "part": "af_win_casement_lit_gf2",
           "x": 2,
           "y": 5
         },
         {
-          "part": "af_win_casement",
+          "part": "af_win_casement_gf2",
           "x": 3,
           "y": 5
         },
         {
-          "part": "gl_door_apt_1x1",
+          "part": "gl_door_apt_1x2",
           "x": 4,
           "y": 5
         }
       ],
-      "dualCells": 16,
+      "dualCells": 20,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m077_af_urban_apartments/assembled/m077_compact_3f_duplex_block.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m077_af_urban_apartments/assembled/m077_compact_3f_duplex_block.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m077_timber_louver_residence",
@@ -5451,12 +5665,12 @@
       "style": "af",
       "interior": "apartment",
       "width": 9,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -5467,8 +5681,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m077_af_urban_apartments",
         "country:af",
@@ -5481,7 +5693,9 @@
         "모던레지던스",
         "친환경주거",
         "timber-louver",
-        "modern-residence"
+        "modern-residence",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -5579,6 +5793,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 9,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 9,
           "left": "af_wall_conc_gf_l",
           "mids": [
@@ -5697,24 +5922,25 @@
           "y": 7
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 6,
           "y": 8
         }
       ],
-      "dualCells": 41,
+      "dualCells": 47,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m077_af_urban_apartments/assembled/m077_timber_louver_residence.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m077_af_urban_apartments/assembled/m077_timber_louver_residence.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m077_corner_pharmacy_flats",
@@ -5727,18 +5953,18 @@
       "style": "af",
       "interior": "pharmacy",
       "width": 10,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 8,
+          "y": 9,
           "w": 1,
           "h": 1
         }
@@ -5749,8 +5975,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:mixed",
         "pack:m077_af_urban_apartments",
         "country:af",
@@ -5765,7 +5989,9 @@
         "pharmacy",
         "pharmacie",
         "corner-block",
-        "mixed-use"
+        "mixed-use",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5863,6 +6089,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 10,
+          "left": "af_wall_white_l",
+          "mids": [
+            "af_wall_white_mA"
+          ],
+          "right": "af_wall_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 10,
           "left": "af_wall_white_gf_l",
           "mids": [
@@ -6006,29 +6243,30 @@
           "y": 7
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "af_win_louver",
+          "part": "af_win_louver_gf2",
           "x": 7,
           "y": 8
         },
         {
-          "part": "gl_door_apt_1x1",
+          "part": "gl_door_apt_1x2",
           "x": 8,
           "y": 8
         }
       ],
-      "dualCells": 46,
+      "dualCells": 52,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m077_af_urban_apartments/assembled/m077_corner_pharmacy_flats.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m077_af_urban_apartments/assembled/m077_corner_pharmacy_flats.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m077_highrise_residential_tower",
@@ -6041,12 +6279,12 @@
       "style": "af",
       "interior": "apartment",
       "width": 9,
-      "height": 12,
+      "height": 13,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -6057,8 +6295,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m077_af_urban_apartments",
         "country:af",
@@ -6072,7 +6308,9 @@
         "빅토리아아일랜드",
         "high-rise",
         "residential-tower",
-        "glass-condo"
+        "glass-condo",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -6206,6 +6444,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 11,
+          "w": 9,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
           "w": 9,
           "left": "af_wall_conc_gf_l",
           "mids": [
@@ -6414,24 +6663,25 @@
           "y": 10
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 3,
           "y": 11
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 6,
           "y": 11
         }
       ],
-      "dualCells": 63,
+      "dualCells": 69,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m077_af_urban_apartments/assembled/m077_highrise_residential_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m077_af_urban_apartments/assembled/m077_highrise_residential_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m077_flagship_african_residence",
@@ -6444,24 +6694,24 @@
       "style": "af",
       "interior": "apartment",
       "width": 13,
-      "height": 12,
+      "height": 13,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -6472,8 +6722,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m077_af_urban_apartments",
         "country:af",
@@ -6487,7 +6735,9 @@
         "대형레지던스",
         "flagship",
         "landmark",
-        "african-residence"
+        "african-residence",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -6732,6 +6982,17 @@
           "x": 0,
           "y": 11,
           "w": 13,
+          "left": "af_wall_conc_l",
+          "mids": [
+            "af_wall_conc_mA"
+          ],
+          "right": "af_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 13,
           "left": "af_wall_conc_gf_l",
           "mids": [
             "af_wall_conc_gf_m"
@@ -6964,34 +7225,35 @@
           "y": 10
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 3,
           "y": 11
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 5,
           "y": 11
         },
         {
-          "part": "af_win_shop_2x1",
+          "part": "af_win_shop_2x1_gf2",
           "x": 8,
           "y": 11
         },
         {
-          "part": "af_door_glass_2x1",
+          "part": "af_door_glass_2x2",
           "x": 10,
           "y": 11
         }
       ],
-      "dualCells": 76,
+      "dualCells": 86,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m077_af_urban_apartments/assembled/m077_flagship_african_residence.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m077_af_urban_apartments/assembled/m077_flagship_african_residence.png",
+      "tallGroundFloor": true
     }
   ]
 }

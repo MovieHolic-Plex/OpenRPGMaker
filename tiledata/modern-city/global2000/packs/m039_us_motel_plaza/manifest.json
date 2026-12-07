@@ -4,7 +4,7 @@
   "region": "us",
   "title": "미국 쇼핑플라자·극장·마트 20종",
   "count": 20,
-  "uniqueTilesInPack": 214,
+  "uniqueTilesInPack": 247,
   "buildings": [
     {
       "id": "m039_classic_cinema",
@@ -17,12 +17,12 @@
       "style": "us-artdeco",
       "interior": "cinema",
       "width": 9,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -33,8 +33,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m039_us_motel_plaza",
         "country:us",
@@ -51,7 +49,9 @@
         "entertainment",
         "영화관",
         "극장",
-        "시네마"
+        "시네마",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -125,6 +125,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 2,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 2,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
@@ -203,6 +214,17 @@
           "macro": "wall_span",
           "x": 7,
           "y": 7,
+          "w": 2,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 8,
           "w": 2,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
@@ -297,6 +319,17 @@
           "x": 2,
           "y": 7,
           "w": 5,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 8,
+          "w": 5,
           "left": "us_wall_artdeco_gf_l",
           "mids": [
             "us_wall_artdeco_gf_m"
@@ -344,34 +377,35 @@
           "y": 6
         },
         {
-          "part": "us_win_sash_lit",
+          "part": "us_win_sash_lit_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "us_win_sash_lit",
+          "part": "us_win_sash_lit_gf2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "m039_door_cinema_ticket_2x1",
+          "part": "m039_door_cinema_ticket_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "m039_win_mall_display_2x1",
+          "part": "m039_win_mall_display_2x1_gf2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "us_win_sash_lit",
+          "part": "us_win_sash_lit_gf2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 24,
+      "dualCells": 31,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m039_us_motel_plaza/assembled/m039_classic_cinema.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m039_us_motel_plaza/assembled/m039_classic_cinema.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m039_bigbox_supermarket",
@@ -384,18 +418,18 @@
       "style": "us-suburban",
       "interior": "supermarket",
       "width": 13,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 5,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -406,8 +440,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m039_us_motel_plaza",
         "country:us",
@@ -423,7 +455,9 @@
         "bigbox",
         "슈퍼마켓",
         "대형마트",
-        "식료품점"
+        "식료품점",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -490,6 +524,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 4,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
@@ -561,6 +606,17 @@
           "macro": "wall_span",
           "x": 9,
           "y": 6,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 7,
           "w": 4,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
@@ -650,6 +706,17 @@
           "x": 4,
           "y": 6,
           "w": 5,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 5,
           "left": "us_wall_artdeco_gf_l",
           "mids": [
             "us_wall_artdeco_gf_m"
@@ -697,34 +764,35 @@
           "y": 5
         },
         {
-          "part": "m039_win_mall_display_2x1",
+          "part": "m039_win_mall_display_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "us_win_sash_lit",
+          "part": "us_win_sash_lit_gf2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "m039_door_supermarket_glass_2x1",
+          "part": "m039_door_supermarket_glass_2x2",
           "x": 5,
           "y": 6
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 7,
           "y": 6
         },
         {
-          "part": "m039_door_supermarket_glass_2x1",
+          "part": "m039_door_supermarket_glass_2x2",
           "x": 10,
           "y": 6
         }
       ],
-      "dualCells": 29,
+      "dualCells": 38,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m039_us_motel_plaza/assembled/m039_bigbox_supermarket.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m039_us_motel_plaza/assembled/m039_bigbox_supermarket.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m039_stripmall_3bay",
@@ -737,24 +805,24 @@
       "style": "us-suburban",
       "interior": "shop",
       "width": 14,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -765,8 +833,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m039_us_motel_plaza",
         "country:us",
@@ -782,7 +848,9 @@
         "shopping",
         "스트립몰",
         "쇼핑플라자",
-        "상가"
+        "상가",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -835,6 +903,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 5,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
           "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -892,6 +971,17 @@
           "macro": "wall_span",
           "x": 10,
           "y": 5,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 6,
           "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -968,6 +1058,17 @@
           "macro": "wall_span",
           "x": 4,
           "y": 5,
+          "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
           "w": 6,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -1011,34 +1112,35 @@
           "y": 4
         },
         {
-          "part": "us_door_diner_2x1",
+          "part": "us_door_diner_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "us_win_sash_lit",
+          "part": "us_win_sash_lit_gf2",
           "x": 3,
           "y": 5
         },
         {
-          "part": "m039_door_supermarket_glass_2x1",
+          "part": "m039_door_supermarket_glass_2x2",
           "x": 5,
           "y": 5
         },
         {
-          "part": "m039_win_mall_display_2x1",
+          "part": "m039_win_mall_display_2x1_gf2",
           "x": 7,
           "y": 5
         },
         {
-          "part": "us_door_lobby_2x1",
+          "part": "us_door_lobby_2x2",
           "x": 11,
           "y": 5
         }
       ],
-      "dualCells": 27,
+      "dualCells": 36,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m039_us_motel_plaza/assembled/m039_stripmall_3bay.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m039_us_motel_plaza/assembled/m039_stripmall_3bay.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m039_corner_drugstore",
@@ -1051,12 +1153,12 @@
       "style": "us-suburban",
       "interior": "pharmacy",
       "width": 9,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -1067,8 +1169,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m039_us_motel_plaza",
         "country:us",
@@ -1084,7 +1184,9 @@
         "corner",
         "드러그스토어",
         "약국",
-        "드라이브스루"
+        "드라이브스루",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1156,6 +1258,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 5,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
           "w": 7,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
@@ -1211,6 +1324,17 @@
           "x": 7,
           "y": 5,
           "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 2,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -1238,24 +1362,25 @@
           "y": 4
         },
         {
-          "part": "m039_door_supermarket_glass_2x1",
+          "part": "m039_door_supermarket_glass_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "m039_win_mall_display_2x1",
+          "part": "m039_win_mall_display_2x1_gf2",
           "x": 4,
           "y": 5
         },
         {
-          "part": "us_win_garage_2x1",
+          "part": "us_win_garage_2x1_gf2",
           "x": 7,
           "y": 5
         }
       ],
-      "dualCells": 17,
+      "dualCells": 23,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m039_us_motel_plaza/assembled/m039_corner_drugstore.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m039_us_motel_plaza/assembled/m039_corner_drugstore.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m039_fitness_gym_club",
@@ -1268,12 +1393,12 @@
       "style": "us-modern",
       "interior": "gym",
       "width": 10,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1284,8 +1409,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m039_us_motel_plaza",
         "country:us",
@@ -1301,7 +1424,9 @@
         "health",
         "피트니스",
         "헬스장",
-        "스포츠클럽"
+        "스포츠클럽",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1391,6 +1516,17 @@
           "x": 0,
           "y": 6,
           "w": 10,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
             "gl_wall_industrial_gf_m"
@@ -1458,24 +1594,25 @@
           "y": 5
         },
         {
-          "part": "m039_win_mall_display_2x1",
+          "part": "m039_win_mall_display_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "m039_door_supermarket_glass_2x1",
+          "part": "m039_door_supermarket_glass_2x2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "m039_win_mall_display_2x1",
+          "part": "m039_win_mall_display_2x1_gf2",
           "x": 7,
           "y": 6
         }
       ],
-      "dualCells": 29,
+      "dualCells": 35,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m039_us_motel_plaza/assembled/m039_fitness_gym_club.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m039_us_motel_plaza/assembled/m039_fitness_gym_club.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m039_boutique_hotel_2f",
@@ -1488,12 +1625,12 @@
       "style": "us-suburban",
       "interior": "hotel",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -1504,8 +1641,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m039_us_motel_plaza",
         "country:us",
@@ -1522,7 +1657,9 @@
         "호텔",
         "모텔",
         "부티크호텔",
-        "숙박"
+        "숙박",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1617,6 +1754,17 @@
           "x": 0,
           "y": 7,
           "w": 10,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
             "us_wall_brownstone_gf_m"
@@ -1689,24 +1837,25 @@
           "y": 6
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "us_door_lobby_2x1",
+          "part": "us_door_lobby_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 25,
+      "dualCells": 31,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m039_us_motel_plaza/assembled/m039_boutique_hotel_2f.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m039_us_motel_plaza/assembled/m039_boutique_hotel_2f.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m039_hardware_garden",
@@ -1719,24 +1868,24 @@
       "style": "us-industrial",
       "interior": "shop",
       "width": 12,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1747,8 +1896,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m039_us_motel_plaza",
         "country:us",
@@ -1764,7 +1911,9 @@
         "homeimprovement",
         "철물점",
         "하드웨어",
-        "가든센터"
+        "가든센터",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -1854,6 +2003,17 @@
           "x": 0,
           "y": 6,
           "w": 8,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
             "gl_wall_industrial_gf_m"
@@ -1923,6 +2083,17 @@
           "x": 8,
           "y": 6,
           "w": 4,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 7,
+          "w": 4,
           "left": "us_wall_glass_gf_l",
           "mids": [
             "us_wall_glass_gf_m"
@@ -1965,29 +2136,30 @@
           "y": 5
         },
         {
-          "part": "m039_door_supermarket_glass_2x1",
+          "part": "m039_door_supermarket_glass_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "us_door_warehouse_2x1",
+          "part": "us_door_warehouse_2x2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "us_win_sash",
+          "part": "us_win_sash_gf2",
           "x": 6,
           "y": 6
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 9,
           "y": 6
         }
       ],
-      "dualCells": 24,
+      "dualCells": 31,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m039_us_motel_plaza/assembled/m039_hardware_garden.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m039_us_motel_plaza/assembled/m039_hardware_garden.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m039_electronics_superstore",
@@ -2000,12 +2172,12 @@
       "style": "us-modern",
       "interior": "shop",
       "width": 11,
-      "height": 7,
+      "height": 8,
       "tier": "large",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2016,8 +2188,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m039_us_motel_plaza",
         "country:us",
@@ -2033,7 +2203,9 @@
         "appliance",
         "전자상가",
         "가전매장",
-        "일렉트로닉스"
+        "일렉트로닉스",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2118,6 +2290,17 @@
           "x": 0,
           "y": 6,
           "w": 4,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
           "left": "us_wall_glass_gf_l",
           "mids": [
             "us_wall_glass_gf_m"
@@ -2194,6 +2377,17 @@
           "x": 4,
           "y": 6,
           "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 7,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -2231,29 +2425,30 @@
           "y": 5
         },
         {
-          "part": "m039_door_supermarket_glass_2x1",
+          "part": "m039_door_supermarket_glass_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "m039_win_mall_display_2x1",
+          "part": "m039_win_mall_display_2x1_gf2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "m039_win_mall_display_2x1",
+          "part": "m039_win_mall_display_2x1_gf2",
           "x": 6,
           "y": 6
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 8,
           "y": 6
         }
       ],
-      "dualCells": 24,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m039_us_motel_plaza/assembled/m039_electronics_superstore.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m039_us_motel_plaza/assembled/m039_electronics_superstore.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m039_family_steakhouse",
@@ -2266,12 +2461,12 @@
       "style": "us-roadhouse",
       "interior": "restaurant",
       "width": 8,
-      "height": 5,
+      "height": 6,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 4,
+          "y": 5,
           "w": 2,
           "h": 1
         }
@@ -2282,8 +2477,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m039_us_motel_plaza",
         "country:us",
@@ -2299,7 +2492,9 @@
         "dining",
         "스테이크하우스",
         "패밀리레스토랑",
-        "그릴"
+        "그릴",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2358,6 +2553,17 @@
           "x": 0,
           "y": 4,
           "w": 8,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
             "us_wall_brownstone_gf_m"
@@ -2390,24 +2596,25 @@
           "y": 3
         },
         {
-          "part": "us_win_bay_2x1",
+          "part": "us_win_bay_2x1_gf2",
           "x": 1,
           "y": 4
         },
         {
-          "part": "us_door_diner_2x1",
+          "part": "us_door_diner_2x2",
           "x": 3,
           "y": 4
         },
         {
-          "part": "us_win_bay_2x1",
+          "part": "us_win_bay_2x1_gf2",
           "x": 5,
           "y": 4
         }
       ],
-      "dualCells": 14,
+      "dualCells": 20,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m039_us_motel_plaza/assembled/m039_family_steakhouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m039_us_motel_plaza/assembled/m039_family_steakhouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m039_sports_bar_plaza",
@@ -2420,12 +2627,12 @@
       "style": "us-urban",
       "interior": "tavern",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2436,8 +2643,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m039_us_motel_plaza",
         "country:us",
@@ -2454,7 +2659,9 @@
         "plaza",
         "스포츠바",
         "펍",
-        "호프"
+        "호프",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2539,6 +2746,17 @@
           "x": 0,
           "y": 6,
           "w": 8,
+          "left": "us_wall_diner_l",
+          "mids": [
+            "us_wall_diner_mA"
+          ],
+          "right": "us_wall_diner_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
           "left": "us_wall_diner_gf_l",
           "mids": [
             "us_wall_diner_gf_m"
@@ -2581,24 +2799,25 @@
           "y": 5
         },
         {
-          "part": "us_door_diner_2x1",
+          "part": "us_door_diner_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "m039_win_mall_display_2x1",
+          "part": "m039_win_mall_display_2x1_gf2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "us_win_sash_lit",
+          "part": "us_win_sash_lit_gf2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 18,
+      "dualCells": 23,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m039_us_motel_plaza/assembled/m039_sports_bar_plaza.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m039_us_motel_plaza/assembled/m039_sports_bar_plaza.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m039_bookstore_cafe",
@@ -2611,18 +2830,18 @@
       "style": "us-classic",
       "interior": "bookstore",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -2633,8 +2852,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m039_us_motel_plaza",
         "country:us",
@@ -2650,7 +2867,9 @@
         "library",
         "서점",
         "북카페",
-        "대형서점"
+        "대형서점",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2740,6 +2959,17 @@
           "x": 0,
           "y": 7,
           "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
             "us_wall_brownstone_gf_m"
@@ -2823,6 +3053,17 @@
           "x": 7,
           "y": 7,
           "w": 3,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 8,
+          "w": 3,
           "left": "us_wall_artdeco_gf_l",
           "mids": [
             "us_wall_artdeco_gf_m"
@@ -2885,24 +3126,25 @@
           "y": 6
         },
         {
-          "part": "m039_win_mall_display_2x1",
+          "part": "m039_win_mall_display_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "us_door_lobby_2x1",
+          "part": "us_door_lobby_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "us_door_diner_2x1",
+          "part": "us_door_diner_2x2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 24,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m039_us_motel_plaza/assembled/m039_bookstore_cafe.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m039_us_motel_plaza/assembled/m039_bookstore_cafe.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m039_self_storage",
@@ -2915,24 +3157,24 @@
       "style": "us-industrial",
       "interior": "warehouse",
       "width": 9,
-      "height": 8,
+      "height": 9,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1
         },
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -2943,8 +3185,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:industrial",
         "pack:m039_us_motel_plaza",
         "country:us",
@@ -2960,7 +3200,9 @@
         "lockers",
         "셀프스토리지",
         "보관창고",
-        "물류"
+        "물류",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -3062,6 +3304,17 @@
           "x": 0,
           "y": 7,
           "w": 9,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
             "gl_wall_industrial_gf_m"
@@ -3119,24 +3372,25 @@
           "y": 5
         },
         {
-          "part": "gl_door_apt_1x1",
+          "part": "gl_door_apt_1x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "us_door_warehouse_2x1",
+          "part": "us_door_warehouse_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "us_door_warehouse_2x1",
+          "part": "us_door_warehouse_2x2",
           "x": 6,
           "y": 7
         }
       ],
-      "dualCells": 23,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m039_us_motel_plaza/assembled/m039_self_storage.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m039_us_motel_plaza/assembled/m039_self_storage.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m039_arcade_lasertag",
@@ -3149,12 +3403,12 @@
       "style": "us-neon",
       "interior": "arcade",
       "width": 10,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3165,8 +3419,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m039_us_motel_plaza",
         "country:us",
@@ -3182,7 +3434,9 @@
         "gamecenter",
         "아케이드",
         "오락실",
-        "레이저태그"
+        "레이저태그",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3272,6 +3526,17 @@
           "x": 0,
           "y": 6,
           "w": 10,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
           "left": "us_wall_suburb_blue_gf_l",
           "mids": [
             "us_wall_suburb_blue_gf_m"
@@ -3319,24 +3584,25 @@
           "y": 5
         },
         {
-          "part": "m039_win_mall_display_2x1",
+          "part": "m039_win_mall_display_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "m039_door_cinema_ticket_2x1",
+          "part": "m039_door_cinema_ticket_2x2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 7,
           "y": 6
         }
       ],
-      "dualCells": 27,
+      "dualCells": 33,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m039_us_motel_plaza/assembled/m039_arcade_lasertag.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m039_us_motel_plaza/assembled/m039_arcade_lasertag.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m039_suburban_bank",
@@ -3349,12 +3615,12 @@
       "style": "us-suburban",
       "interior": "bank",
       "width": 9,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -3365,8 +3631,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m039_us_motel_plaza",
         "country:us",
@@ -3382,7 +3646,9 @@
         "canopy",
         "은행",
         "지점",
-        "금융"
+        "금융",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3448,6 +3714,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -3507,6 +3784,17 @@
           "x": 6,
           "y": 5,
           "w": 3,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 3,
           "left": "us_wall_artdeco_gf_l",
           "mids": [
             "us_wall_artdeco_gf_m"
@@ -3539,29 +3827,30 @@
           "y": 4
         },
         {
-          "part": "us_win_sash",
+          "part": "us_win_sash_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 2,
           "y": 5
         },
         {
-          "part": "us_win_sash",
+          "part": "us_win_sash_gf2",
           "x": 4,
           "y": 5
         },
         {
-          "part": "us_win_garage_2x1",
+          "part": "us_win_garage_2x1_gf2",
           "x": 6,
           "y": 5
         }
       ],
-      "dualCells": 15,
+      "dualCells": 21,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m039_us_motel_plaza/assembled/m039_suburban_bank.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m039_us_motel_plaza/assembled/m039_suburban_bank.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m039_pet_superstore",
@@ -3574,12 +3863,12 @@
       "style": "us-suburban",
       "interior": "shop",
       "width": 9,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -3590,8 +3879,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m039_us_motel_plaza",
         "country:us",
@@ -3607,7 +3894,9 @@
         "grooming",
         "펫샵",
         "반려동물",
-        "애견용품"
+        "애견용품",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3673,6 +3962,17 @@
           "x": 0,
           "y": 5,
           "w": 9,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -3710,24 +4010,25 @@
           "y": 4
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "m039_door_supermarket_glass_2x1",
+          "part": "m039_door_supermarket_glass_2x2",
           "x": 3,
           "y": 5
         },
         {
-          "part": "m039_win_mall_display_2x1",
+          "part": "m039_win_mall_display_2x1_gf2",
           "x": 6,
           "y": 5
         }
       ],
-      "dualCells": 17,
+      "dualCells": 23,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m039_us_motel_plaza/assembled/m039_pet_superstore.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m039_us_motel_plaza/assembled/m039_pet_superstore.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m039_furniture_outlet",
@@ -3740,18 +4041,18 @@
       "style": "us-suburban",
       "interior": "shop",
       "width": 12,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3762,8 +4063,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m039_us_motel_plaza",
         "country:us",
@@ -3779,7 +4078,9 @@
         "showroom",
         "가구점",
         "홈굿즈",
-        "아울렛"
+        "아울렛",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3874,6 +4175,17 @@
           "x": 0,
           "y": 6,
           "w": 12,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -3916,29 +4228,30 @@
           "y": 5
         },
         {
-          "part": "m039_win_mall_display_2x1",
+          "part": "m039_win_mall_display_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "m039_door_supermarket_glass_2x1",
+          "part": "m039_door_supermarket_glass_2x2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "m039_win_mall_display_2x1",
+          "part": "m039_win_mall_display_2x1_gf2",
           "x": 7,
           "y": 6
         },
         {
-          "part": "us_door_warehouse_2x1",
+          "part": "us_door_warehouse_2x2",
           "x": 9,
           "y": 6
         }
       ],
-      "dualCells": 29,
+      "dualCells": 37,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m039_us_motel_plaza/assembled/m039_furniture_outlet.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m039_us_motel_plaza/assembled/m039_furniture_outlet.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m039_music_emporium",
@@ -3951,12 +4264,12 @@
       "style": "us-classic",
       "interior": "shop",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -3967,8 +4280,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m039_us_motel_plaza",
         "country:us",
@@ -3984,7 +4295,9 @@
         "record",
         "악기점",
         "뮤직샵",
-        "음반매장"
+        "음반매장",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4057,6 +4370,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
             "us_wall_brownstone_gf_m"
@@ -4089,19 +4413,20 @@
           "y": 4
         },
         {
-          "part": "us_door_lobby_2x1",
+          "part": "us_door_lobby_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "m039_win_mall_display_2x1",
+          "part": "m039_win_mall_display_2x1_gf2",
           "x": 3,
           "y": 5
         }
       ],
-      "dualCells": 17,
+      "dualCells": 21,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m039_us_motel_plaza/assembled/m039_music_emporium.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m039_us_motel_plaza/assembled/m039_music_emporium.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m039_outpatient_medical",
@@ -4114,12 +4439,12 @@
       "style": "us-modern",
       "interior": "hospital",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -4130,8 +4455,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:civic",
         "pack:m039_us_motel_plaza",
         "country:us",
@@ -4148,7 +4471,9 @@
         "plaza",
         "병원",
         "클리닉",
-        "메디컬플라자"
+        "메디컬플라자",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4255,6 +4580,17 @@
           "x": 0,
           "y": 7,
           "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 12,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -4325,6 +4661,17 @@
           "macro": "wall_span",
           "x": 4,
           "y": 7,
+          "w": 4,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
           "w": 4,
           "left": "us_wall_glass_gf_l",
           "mids": [
@@ -4423,24 +4770,25 @@
           "y": 6
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 9,
           "y": 7
         }
       ],
-      "dualCells": 37,
+      "dualCells": 43,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m039_us_motel_plaza/assembled/m039_outpatient_medical.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m039_us_motel_plaza/assembled/m039_outpatient_medical.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m039_convention_hotel",
@@ -4453,18 +4801,18 @@
       "style": "us-artdeco",
       "interior": "hotel",
       "width": 13,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -4475,8 +4823,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m039_us_motel_plaza",
         "country:us",
@@ -4492,7 +4838,9 @@
         "resort",
         "컨벤션호텔",
         "대형호텔",
-        "비즈니스호텔"
+        "비즈니스호텔",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4583,6 +4931,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 3,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 3,
           "left": "us_wall_glass_gf_l",
           "mids": [
@@ -4678,6 +5037,17 @@
           "macro": "wall_span",
           "x": 10,
           "y": 9,
+          "w": 3,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 10,
           "w": 3,
           "left": "us_wall_glass_gf_l",
           "mids": [
@@ -4796,6 +5166,17 @@
           "x": 3,
           "y": 9,
           "w": 7,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 10,
+          "w": 7,
           "left": "us_wall_artdeco_gf_l",
           "mids": [
             "us_wall_artdeco_gf_m"
@@ -4898,29 +5279,30 @@
           "y": 8
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "us_door_lobby_2x1",
+          "part": "us_door_lobby_2x2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "us_door_lobby_2x1",
+          "part": "us_door_lobby_2x2",
           "x": 7,
           "y": 9
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 10,
           "y": 9
         }
       ],
-      "dualCells": 43,
+      "dualCells": 51,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m039_us_motel_plaza/assembled/m039_convention_hotel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m039_us_motel_plaza/assembled/m039_convention_hotel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m039_flagship_shopping_mall",
@@ -4933,30 +5315,30 @@
       "style": "us-modern",
       "interior": "mall",
       "width": 15,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 12,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -4967,8 +5349,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m039_us_motel_plaza",
         "country:us",
@@ -4985,7 +5365,9 @@
         "department-store",
         "쇼핑몰",
         "복합쇼핑몰",
-        "백화점"
+        "백화점",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5093,6 +5475,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 4,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 4,
           "left": "us_wall_artdeco_gf_l",
           "mids": [
@@ -5205,6 +5598,17 @@
           "macro": "wall_span",
           "x": 11,
           "y": 10,
+          "w": 4,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 11,
           "w": 4,
           "left": "us_wall_artdeco_gf_l",
           "mids": [
@@ -5355,6 +5759,17 @@
           "x": 4,
           "y": 10,
           "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 11,
+          "w": 7,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -5467,39 +5882,40 @@
           "y": 9
         },
         {
-          "part": "us_door_lobby_2x1",
+          "part": "us_door_lobby_2x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "us_win_sash_lit",
+          "part": "us_win_sash_lit_gf2",
           "x": 3,
           "y": 10
         },
         {
-          "part": "m039_door_supermarket_glass_2x1",
+          "part": "m039_door_supermarket_glass_2x2",
           "x": 5,
           "y": 10
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 8,
           "y": 10
         },
         {
-          "part": "us_win_sash_lit",
+          "part": "us_win_sash_lit_gf2",
           "x": 11,
           "y": 10
         },
         {
-          "part": "m039_door_cinema_ticket_2x1",
+          "part": "m039_door_cinema_ticket_2x2",
           "x": 12,
           "y": 10
         }
       ],
-      "dualCells": 58,
+      "dualCells": 68,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m039_us_motel_plaza/assembled/m039_flagship_shopping_mall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m039_us_motel_plaza/assembled/m039_flagship_shopping_mall.png",
+      "tallGroundFloor": true
     }
   ]
 }

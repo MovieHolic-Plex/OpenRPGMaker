@@ -4,7 +4,7 @@
   "region": "us",
   "title": "미국 벽돌 창고·양조장·로프트 20종",
   "count": 20,
-  "uniqueTilesInPack": 217,
+  "uniqueTilesInPack": 242,
   "buildings": [
     {
       "id": "m038_brooklyn_craft_brewery",
@@ -17,18 +17,18 @@
       "style": "us-brooklyn-warehouse",
       "interior": "brewery",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -39,8 +39,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:industrial",
         "pack:m038_us_warehouse_loft",
         "country:us",
@@ -59,7 +57,9 @@
         "craft-brewery",
         "brewery",
         "brick",
-        "warehouse"
+        "warehouse",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -134,6 +134,17 @@
           "x": 0,
           "y": 7,
           "w": 8,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
             "us_wall_brownstone_gf_m"
@@ -200,6 +211,17 @@
           "x": 8,
           "y": 7,
           "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
+          "w": 4,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
             "us_wall_brownstone_gf_m"
@@ -257,24 +279,25 @@
           "y": 6
         },
         {
-          "part": "us_door_lobby_2x1",
+          "part": "us_door_lobby_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "m038_door_loading_bay_2x1",
+          "part": "m038_door_loading_bay_2x2",
           "x": 8,
           "y": 7
         }
       ],
-      "dualCells": 29,
+      "dualCells": 31,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_brooklyn_craft_brewery.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_brooklyn_craft_brewery.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m038_coffee_roastery_hall",
@@ -287,12 +310,12 @@
       "style": "us-brooklyn-warehouse",
       "interior": "roastery",
       "width": 10,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -303,8 +326,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cafe",
         "pack:m038_us_warehouse_loft",
         "country:us",
@@ -323,7 +344,9 @@
         "roastery",
         "warehouse",
         "cafe",
-        "brick"
+        "brick",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -401,6 +424,17 @@
           "x": 0,
           "y": 6,
           "w": 6,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
             "us_wall_brownstone_gf_m"
@@ -467,6 +501,17 @@
           "x": 6,
           "y": 6,
           "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 4,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
             "us_wall_brownstone_gf_m"
@@ -519,24 +564,25 @@
           "y": 5
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "us_door_warehouse_2x1",
+          "part": "us_door_warehouse_2x2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 7,
           "y": 6
         }
       ],
-      "dualCells": 23,
+      "dualCells": 29,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_coffee_roastery_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_coffee_roastery_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m038_skylight_artist_loft",
@@ -549,12 +595,12 @@
       "style": "us-soho-loft",
       "interior": "loft",
       "width": 9,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -565,8 +611,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m038_us_warehouse_loft",
         "country:us",
@@ -585,7 +629,9 @@
         "artist-loft",
         "skylight",
         "soho",
-        "studio"
+        "studio",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -672,6 +718,17 @@
           "x": 0,
           "y": 8,
           "w": 9,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 9,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
             "us_wall_brownstone_gf_m"
@@ -729,24 +786,25 @@
           "y": 7
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "us_door_lobby_2x1",
+          "part": "us_door_lobby_2x2",
           "x": 3,
           "y": 8
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 6,
           "y": 8
         }
       ],
-      "dualCells": 27,
+      "dualCells": 33,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_skylight_artist_loft.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_skylight_artist_loft.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m038_dockside_freight_shed",
@@ -759,24 +817,24 @@
       "style": "us-harbor-industrial",
       "interior": "warehouse",
       "width": 13,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -787,8 +845,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:industrial",
         "pack:m038_us_warehouse_loft",
         "country:us",
@@ -807,7 +863,9 @@
         "cargo",
         "freight-shed",
         "harbor",
-        "warehouse"
+        "warehouse",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -873,6 +931,17 @@
           "x": 0,
           "y": 5,
           "w": 13,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 13,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
             "gl_wall_industrial_gf_m"
@@ -920,24 +989,25 @@
           "y": 4
         },
         {
-          "part": "m038_door_loading_bay_2x1",
+          "part": "m038_door_loading_bay_2x2",
           "x": 2,
           "y": 5
         },
         {
-          "part": "us_door_warehouse_2x1",
+          "part": "us_door_warehouse_2x2",
           "x": 6,
           "y": 5
         },
         {
-          "part": "m038_door_loading_bay_2x1",
+          "part": "m038_door_loading_bay_2x2",
           "x": 9,
           "y": 5
         }
       ],
-      "dualCells": 22,
+      "dualCells": 20,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_dockside_freight_shed.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_dockside_freight_shed.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m038_steel_logistics_warehouse",
@@ -950,24 +1020,24 @@
       "style": "us-modern-industrial",
       "interior": "warehouse",
       "width": 14,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -978,8 +1048,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:industrial",
         "pack:m038_us_warehouse_loft",
         "country:us",
@@ -997,7 +1065,9 @@
         "logistics",
         "steel-warehouse",
         "distribution",
-        "freight"
+        "freight",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -1059,6 +1129,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 10,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 10,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
@@ -1126,6 +1207,17 @@
           "x": 10,
           "y": 6,
           "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 7,
+          "w": 4,
           "left": "gl_wall_panelka_gf_l",
           "mids": [
             "gl_wall_panelka_gf_m"
@@ -1188,24 +1280,25 @@
           "y": 5
         },
         {
-          "part": "m038_door_loading_bay_2x1",
+          "part": "m038_door_loading_bay_2x2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 6,
           "y": 6
         },
         {
-          "part": "us_door_lobby_2x1",
+          "part": "us_door_lobby_2x2",
           "x": 11,
           "y": 6
         }
       ],
-      "dualCells": 26,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_steel_logistics_warehouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_steel_logistics_warehouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m038_textile_factory_offices",
@@ -1218,12 +1311,12 @@
       "style": "us-brooklyn-warehouse",
       "interior": "office",
       "width": 12,
-      "height": 10,
+      "height": 11,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -1234,8 +1327,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:office",
         "pack:m038_us_warehouse_loft",
         "country:us",
@@ -1253,7 +1344,9 @@
         "textile-factory",
         "adaptive-reuse",
         "office",
-        "loft"
+        "loft",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1352,6 +1445,17 @@
           "x": 0,
           "y": 9,
           "w": 12,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 12,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
             "us_wall_brownstone_gf_m"
@@ -1439,24 +1543,25 @@
           "y": 8
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "us_door_lobby_2x1",
+          "part": "us_door_lobby_2x2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 8,
           "y": 9
         }
       ],
-      "dualCells": 38,
+      "dualCells": 44,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_textile_factory_offices.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_textile_factory_offices.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m038_vintage_print_shop_loft",
@@ -1469,12 +1574,12 @@
       "style": "us-brooklyn-warehouse",
       "interior": "workshop",
       "width": 6,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1485,8 +1590,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m038_us_warehouse_loft",
         "country:us",
@@ -1505,7 +1608,9 @@
         "letterpress",
         "loft",
         "brick",
-        "workshop"
+        "workshop",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1580,6 +1685,17 @@
           "x": 0,
           "y": 6,
           "w": 6,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
             "us_wall_brownstone_gf_m"
@@ -1622,24 +1738,25 @@
           "y": 5
         },
         {
-          "part": "us_win_sash_lit",
+          "part": "us_win_sash_lit_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "us_door_warehouse_2x1",
+          "part": "us_door_warehouse_2x2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "us_win_sash_lit",
+          "part": "us_win_sash_lit_gf2",
           "x": 4,
           "y": 6
         }
       ],
-      "dualCells": 15,
+      "dualCells": 19,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_vintage_print_shop_loft.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_vintage_print_shop_loft.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m038_film_recording_studio",
@@ -1652,18 +1769,18 @@
       "style": "us-modern-industrial",
       "interior": "studio",
       "width": 11,
-      "height": 7,
-      "tier": "small",
+      "height": 8,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1674,8 +1791,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:entertainment",
         "pack:m038_us_warehouse_loft",
         "country:us",
@@ -1692,7 +1807,9 @@
         "촬영장",
         "film-studio",
         "recording-studio",
-        "soundstage"
+        "soundstage",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1754,6 +1871,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 7,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
@@ -1821,6 +1949,17 @@
           "x": 7,
           "y": 6,
           "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 4,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
             "us_wall_brownstone_gf_m"
@@ -1873,24 +2012,25 @@
           "y": 5
         },
         {
-          "part": "m038_door_loading_bay_2x1",
+          "part": "m038_door_loading_bay_2x2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "gl_win_factory_2x1",
+          "part": "gl_win_factory_2x1_gf2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "us_door_lobby_2x1",
+          "part": "us_door_lobby_2x2",
           "x": 8,
           "y": 6
         }
       ],
-      "dualCells": 20,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_film_recording_studio.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_film_recording_studio.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m038_food_hall_warehouse",
@@ -1903,18 +2043,18 @@
       "style": "us-brooklyn-warehouse",
       "interior": "market",
       "width": 13,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -1925,8 +2065,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m038_us_warehouse_loft",
         "country:us",
@@ -1944,7 +2082,9 @@
         "food-hall",
         "market",
         "chelsea-market",
-        "brick"
+        "brick",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2034,6 +2174,17 @@
           "x": 3,
           "y": 7,
           "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
+          "w": 7,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
             "us_wall_brownstone_gf_m"
@@ -2100,6 +2251,17 @@
           "x": 0,
           "y": 7,
           "w": 3,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 3,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
             "us_wall_brownstone_gf_m"
@@ -2165,6 +2327,17 @@
           "macro": "wall_span",
           "x": 10,
           "y": 7,
+          "w": 3,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 8,
           "w": 3,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
@@ -2233,29 +2406,30 @@
           "y": 6
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "us_door_lobby_2x1",
+          "part": "us_door_lobby_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "us_door_lobby_2x1",
+          "part": "us_door_lobby_2x2",
           "x": 7,
           "y": 7
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 10,
           "y": 7
         }
       ],
-      "dualCells": 29,
+      "dualCells": 37,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_food_hall_warehouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_food_hall_warehouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m038_metalworking_fab_shop",
@@ -2268,18 +2442,18 @@
       "style": "us-harbor-industrial",
       "interior": "workshop",
       "width": 8,
-      "height": 5,
+      "height": 6,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 4,
+          "y": 5,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 4,
+          "y": 5,
           "w": 1,
           "h": 1
         }
@@ -2290,8 +2464,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:industrial",
         "pack:m038_us_warehouse_loft",
         "country:us",
@@ -2310,7 +2482,9 @@
         "fabrication",
         "welding",
         "shop",
-        "industrial"
+        "industrial",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2364,6 +2538,17 @@
           "x": 0,
           "y": 4,
           "w": 8,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
             "gl_wall_industrial_gf_m"
@@ -2396,24 +2581,25 @@
           "y": 2
         },
         {
-          "part": "m038_door_loading_bay_2x1",
+          "part": "m038_door_loading_bay_2x2",
           "x": 1,
           "y": 4
         },
         {
-          "part": "us_win_garage_2x1",
+          "part": "us_win_garage_2x1_gf2",
           "x": 3,
           "y": 4
         },
         {
-          "part": "us_door_porch_1x1",
+          "part": "us_door_porch_1x2",
           "x": 6,
           "y": 4
         }
       ],
-      "dualCells": 9,
+      "dualCells": 10,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_metalworking_fab_shop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_metalworking_fab_shop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m038_cold_storage_depot",
@@ -2426,18 +2612,18 @@
       "style": "us-harbor-industrial",
       "interior": "warehouse",
       "width": 11,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -2448,8 +2634,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:industrial",
         "pack:m038_us_warehouse_loft",
         "country:us",
@@ -2467,7 +2651,9 @@
         "cold-storage",
         "harbor",
         "depot",
-        "refrigerated"
+        "refrigerated",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2554,6 +2740,17 @@
           "x": 0,
           "y": 8,
           "w": 11,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 11,
           "left": "us_wall_artdeco_gf_l",
           "mids": [
             "us_wall_artdeco_gf_m"
@@ -2606,24 +2803,25 @@
           "y": 6
         },
         {
-          "part": "m038_door_loading_bay_2x1",
+          "part": "m038_door_loading_bay_2x2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "us_win_sash",
+          "part": "us_win_sash_gf2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "m038_door_loading_bay_2x1",
+          "part": "m038_door_loading_bay_2x2",
           "x": 7,
           "y": 8
         }
       ],
-      "dualCells": 23,
+      "dualCells": 20,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_cold_storage_depot.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_cold_storage_depot.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m038_railway_freight_house",
@@ -2636,24 +2834,24 @@
       "style": "us-historic-rail",
       "interior": "warehouse",
       "width": 13,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -2664,8 +2862,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:transit",
         "pack:m038_us_warehouse_loft",
         "country:us",
@@ -2683,7 +2879,9 @@
         "railway",
         "freight-house",
         "rail-depot",
-        "brick"
+        "brick",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2749,6 +2947,17 @@
           "x": 0,
           "y": 5,
           "w": 13,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 13,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
             "us_wall_brownstone_gf_m"
@@ -2796,24 +3005,25 @@
           "y": 4
         },
         {
-          "part": "us_door_warehouse_2x1",
+          "part": "us_door_warehouse_2x2",
           "x": 2,
           "y": 5
         },
         {
-          "part": "m038_door_loading_bay_2x1",
+          "part": "m038_door_loading_bay_2x2",
           "x": 6,
           "y": 5
         },
         {
-          "part": "us_door_warehouse_2x1",
+          "part": "us_door_warehouse_2x2",
           "x": 10,
           "y": 5
         }
       ],
-      "dualCells": 21,
+      "dualCells": 23,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_railway_freight_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_railway_freight_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m038_auto_custom_garage",
@@ -2826,18 +3036,18 @@
       "style": "us-retro-industrial",
       "interior": "garage",
       "width": 10,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -2848,8 +3058,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m038_us_warehouse_loft",
         "country:us",
@@ -2867,7 +3075,9 @@
         "auto-shop",
         "custom-garage",
         "mechanic",
-        "retro"
+        "retro",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2930,6 +3140,17 @@
           "x": 0,
           "y": 5,
           "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
             "us_wall_brownstone_gf_m"
@@ -2996,6 +3217,17 @@
           "x": 7,
           "y": 5,
           "w": 3,
+          "left": "us_wall_diner_l",
+          "mids": [
+            "us_wall_diner_mA"
+          ],
+          "right": "us_wall_diner_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 3,
           "left": "us_wall_diner_gf_l",
           "mids": [
             "us_wall_diner_gf_m"
@@ -3033,24 +3265,25 @@
           "y": 4
         },
         {
-          "part": "m038_door_loading_bay_2x1",
+          "part": "m038_door_loading_bay_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "us_win_garage_2x1",
+          "part": "us_win_garage_2x1_gf2",
           "x": 4,
           "y": 5
         },
         {
-          "part": "us_door_diner_2x1",
+          "part": "us_door_diner_2x2",
           "x": 7,
           "y": 5
         }
       ],
-      "dualCells": 15,
+      "dualCells": 17,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_auto_custom_garage.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_auto_custom_garage.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m038_climbing_gym_warehouse",
@@ -3063,12 +3296,12 @@
       "style": "us-brooklyn-warehouse",
       "interior": "gym",
       "width": 10,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -3079,8 +3312,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:sports",
         "pack:m038_us_warehouse_loft",
         "country:us",
@@ -3098,7 +3329,9 @@
         "climbing-gym",
         "bouldering",
         "warehouse",
-        "sports"
+        "sports",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3200,6 +3433,17 @@
           "x": 0,
           "y": 8,
           "w": 7,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 7,
           "left": "us_wall_glass_gf_l",
           "mids": [
             "us_wall_glass_gf_m"
@@ -3290,6 +3534,17 @@
           "x": 7,
           "y": 8,
           "w": 3,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 9,
+          "w": 3,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
             "us_wall_brownstone_gf_m"
@@ -3342,24 +3597,25 @@
           "y": 7
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "us_door_lobby_2x1",
+          "part": "us_door_lobby_2x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 7,
           "y": 8
         }
       ],
-      "dualCells": 22,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_climbing_gym_warehouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_climbing_gym_warehouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m038_antique_furniture_loft",
@@ -3372,12 +3628,12 @@
       "style": "us-soho-loft",
       "interior": "showroom",
       "width": 8,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -3388,8 +3644,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m038_us_warehouse_loft",
         "country:us",
@@ -3407,7 +3661,9 @@
         "antique-furniture",
         "showroom",
         "soho",
-        "loft"
+        "loft",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3493,6 +3749,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 8,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 8,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
@@ -3551,24 +3818,25 @@
           "y": 7
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "us_door_stoop_2x1",
+          "part": "us_door_stoop_2x2",
           "x": 3,
           "y": 8
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 5,
           "y": 8
         }
       ],
-      "dualCells": 27,
+      "dualCells": 33,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_antique_furniture_loft.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_antique_furniture_loft.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m038_brick_bottling_plant",
@@ -3581,18 +3849,18 @@
       "style": "us-brooklyn-warehouse",
       "interior": "factory",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -3603,8 +3871,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:industrial",
         "pack:m038_us_warehouse_loft",
         "country:us",
@@ -3621,7 +3887,9 @@
         "산업유산",
         "bottling-plant",
         "soda-works",
-        "brick-factory"
+        "brick-factory",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3695,6 +3963,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 8,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 8,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
@@ -3762,6 +4041,17 @@
           "x": 8,
           "y": 7,
           "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
+          "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -3814,24 +4104,25 @@
           "y": 5
         },
         {
-          "part": "us_door_warehouse_2x1",
+          "part": "us_door_warehouse_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "gl_win_factory_2x1",
+          "part": "gl_win_factory_2x1_gf2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "m038_door_loading_bay_2x1",
+          "part": "m038_door_loading_bay_2x2",
           "x": 9,
           "y": 7
         }
       ],
-      "dualCells": 24,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_brick_bottling_plant.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_brick_bottling_plant.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m038_lumber_supply_hall",
@@ -3844,18 +4135,18 @@
       "style": "us-historic-rail",
       "interior": "warehouse",
       "width": 11,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -3866,8 +4157,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m038_us_warehouse_loft",
         "country:us",
@@ -3885,7 +4174,9 @@
         "lumber-yard",
         "building-supply",
         "timber-hall",
-        "hardware"
+        "hardware",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -3951,6 +4242,17 @@
           "x": 0,
           "y": 5,
           "w": 11,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 11,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
             "us_wall_brownstone_gf_m"
@@ -3993,24 +4295,25 @@
           "y": 4
         },
         {
-          "part": "m038_door_loading_bay_2x1",
+          "part": "m038_door_loading_bay_2x2",
           "x": 2,
           "y": 5
         },
         {
-          "part": "us_win_garage_2x1",
+          "part": "us_win_garage_2x1_gf2",
           "x": 4,
           "y": 5
         },
         {
-          "part": "us_door_warehouse_2x1",
+          "part": "us_door_warehouse_2x2",
           "x": 7,
           "y": 5
         }
       ],
-      "dualCells": 19,
+      "dualCells": 21,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_lumber_supply_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_lumber_supply_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m038_tech_incubator_factory",
@@ -4023,12 +4326,12 @@
       "style": "us-modern-loft",
       "interior": "office",
       "width": 12,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 8,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -4039,8 +4342,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:office",
         "pack:m038_us_warehouse_loft",
         "country:us",
@@ -4058,7 +4359,9 @@
         "tech-incubator",
         "startup-hub",
         "coworking",
-        "loft"
+        "loft",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4144,6 +4447,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 7,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
@@ -4235,6 +4549,17 @@
           "x": 7,
           "y": 8,
           "w": 5,
+          "left": "us_wall_glass_l",
+          "mids": [
+            "us_wall_glass_mA"
+          ],
+          "right": "us_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 9,
+          "w": 5,
           "left": "us_wall_glass_gf_l",
           "mids": [
             "us_wall_glass_gf_m"
@@ -4307,24 +4632,25 @@
           "y": 6
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 8,
           "y": 8
         }
       ],
-      "dualCells": 29,
+      "dualCells": 35,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_tech_incubator_factory.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_tech_incubator_factory.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m038_hydroponic_greenhouse_loft",
@@ -4337,12 +4663,12 @@
       "style": "us-brooklyn-warehouse",
       "interior": "greenhouse",
       "width": 9,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -4353,8 +4679,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:industrial",
         "pack:m038_us_warehouse_loft",
         "country:us",
@@ -4372,7 +4696,9 @@
         "hydroponic",
         "urban-farm",
         "greenhouse",
-        "loft"
+        "loft",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4446,6 +4772,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 9,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 9,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
@@ -4534,24 +4871,25 @@
           "y": 6
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "us_door_warehouse_2x1",
+          "part": "us_door_warehouse_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 6,
           "y": 7
         }
       ],
-      "dualCells": 33,
+      "dualCells": 39,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_hydroponic_greenhouse_loft.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_hydroponic_greenhouse_loft.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m038_grand_pier_warehouse",
@@ -4564,24 +4902,24 @@
       "style": "us-harbor-landmark",
       "interior": "pier_hall",
       "width": 15,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 12,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -4592,8 +4930,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:landmark",
         "pack:m038_us_warehouse_loft",
         "country:us",
@@ -4612,7 +4948,9 @@
         "waterfront",
         "pier-warehouse",
         "landmark",
-        "red-hook"
+        "red-hook",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4738,6 +5076,17 @@
           "x": 4,
           "y": 10,
           "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 11,
+          "w": 7,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
             "us_wall_brownstone_gf_m"
@@ -4828,6 +5177,17 @@
           "x": 0,
           "y": 10,
           "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 4,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
             "us_wall_brownstone_gf_m"
@@ -4917,6 +5277,17 @@
           "macro": "wall_span",
           "x": 11,
           "y": 10,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 11,
           "w": 4,
           "left": "us_wall_brownstone_gf_l",
           "mids": [
@@ -5020,34 +5391,35 @@
           "y": 9
         },
         {
-          "part": "m038_door_loading_bay_2x1",
+          "part": "m038_door_loading_bay_2x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 4,
           "y": 10
         },
         {
-          "part": "us_door_lobby_2x1",
+          "part": "us_door_lobby_2x2",
           "x": 6,
           "y": 10
         },
         {
-          "part": "us_win_shop_2x1",
+          "part": "us_win_shop_2x1_gf2",
           "x": 9,
           "y": 10
         },
         {
-          "part": "m038_door_loading_bay_2x1",
+          "part": "m038_door_loading_bay_2x2",
           "x": 12,
           "y": 10
         }
       ],
-      "dualCells": 47,
+      "dualCells": 49,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_grand_pier_warehouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m038_us_warehouse_loft/assembled/m038_grand_pier_warehouse.png",
+      "tallGroundFloor": true
     }
   ]
 }

@@ -4,7 +4,7 @@
   "region": "cn",
   "title": "중국 현대 소구 아파트·주택단지 20종",
   "count": 20,
-  "uniqueTilesInPack": 211,
+  "uniqueTilesInPack": 231,
   "buildings": [
     {
       "id": "m024_xiaoqu_slab_1990s",
@@ -17,18 +17,18 @@
       "style": "cn",
       "interior": "apartment",
       "width": 13,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 8,
+          "y": 9,
           "w": 1,
           "h": 1
         },
         {
           "x": 10,
-          "y": 8,
+          "y": 9,
           "w": 1,
           "h": 1
         }
@@ -39,8 +39,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m024_cn_xiaoqu_towers",
         "country:cn",
@@ -58,7 +56,9 @@
         "xiaoqu",
         "slab",
         "solar-heater",
-        "1990s"
+        "1990s",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -156,6 +156,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 13,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 13,
           "left": "cn_wall_xiaoqu_gf_l",
           "mids": [
@@ -349,39 +360,40 @@
           "y": 7
         },
         {
-          "part": "cn_win_casement",
+          "part": "cn_win_casement_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "cn_door_apt_1x1",
+          "part": "cn_door_apt_1x2",
           "x": 3,
           "y": 8
         },
         {
           "part": "m024_prop_parcel_locker_2x1",
           "x": 5,
-          "y": 8
+          "y": 9
         },
         {
-          "part": "cn_win_casement_lit",
+          "part": "cn_win_casement_lit_gf2",
           "x": 8,
           "y": 8
         },
         {
-          "part": "cn_door_apt_1x1",
+          "part": "cn_door_apt_1x2",
           "x": 10,
           "y": 8
         },
         {
-          "part": "cn_win_casement",
+          "part": "cn_win_casement_gf2",
           "x": 11,
           "y": 8
         }
       ],
-      "dualCells": 63,
+      "dualCells": 68,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m024_cn_xiaoqu_towers/assembled/m024_xiaoqu_slab_1990s.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m024_cn_xiaoqu_towers/assembled/m024_xiaoqu_slab_1990s.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m024_modern_highrise_tower",
@@ -394,12 +406,12 @@
       "style": "cn",
       "interior": "apartment",
       "width": 9,
-      "height": 13,
+      "height": 14,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         }
@@ -410,8 +422,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m024_cn_xiaoqu_towers",
         "country:cn",
@@ -428,7 +438,9 @@
         "xiaoqu",
         "highrise",
         "tower",
-        "residential"
+        "residential",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -562,6 +574,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 12,
+          "w": 9,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
           "w": 9,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
@@ -740,24 +763,25 @@
           "y": 11
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 1,
           "y": 12
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 4,
           "y": 12
         },
         {
           "part": "m024_prop_parcel_locker_2x1",
           "x": 6,
-          "y": 12
+          "y": 13
         }
       ],
-      "dualCells": 57,
+      "dualCells": 61,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m024_cn_xiaoqu_towers/assembled/m024_modern_highrise_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m024_cn_xiaoqu_towers/assembled/m024_modern_highrise_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m024_twin_wing_xiaoqu",
@@ -770,18 +794,18 @@
       "style": "cn",
       "interior": "apartment",
       "width": 14,
-      "height": 11,
+      "height": 12,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 10,
+          "y": 11,
           "w": 1,
           "h": 1
         },
         {
           "x": 10,
-          "y": 10,
+          "y": 11,
           "w": 1,
           "h": 1
         }
@@ -792,8 +816,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m024_cn_xiaoqu_towers",
         "country:cn",
@@ -809,7 +831,9 @@
         "주택단지",
         "xiaoqu",
         "twin-wing",
-        "apartment"
+        "apartment",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -951,6 +975,17 @@
           "x": 0,
           "y": 10,
           "w": 5,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 5,
           "left": "cn_wall_xiaoqu_gf_l",
           "mids": [
             "cn_wall_xiaoqu_gf_m"
@@ -1057,6 +1092,17 @@
           "macro": "wall_span",
           "x": 9,
           "y": 10,
+          "w": 5,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 11,
           "w": 5,
           "left": "cn_wall_xiaoqu_gf_l",
           "mids": [
@@ -1171,6 +1217,17 @@
           "macro": "wall_span",
           "x": 5,
           "y": 10,
+          "w": 4,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 11,
           "w": 4,
           "left": "cn_wall_tonglau_gf_l",
           "mids": [
@@ -1419,34 +1476,35 @@
           "y": 9
         },
         {
-          "part": "cn_win_casement",
+          "part": "cn_win_casement_gf2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "cn_door_apt_1x1",
+          "part": "cn_door_apt_1x2",
           "x": 3,
           "y": 10
         },
         {
           "part": "m024_prop_parcel_locker_2x1",
           "x": 6,
-          "y": 10
+          "y": 11
         },
         {
-          "part": "cn_door_apt_1x1",
+          "part": "cn_door_apt_1x2",
           "x": 10,
           "y": 10
         },
         {
-          "part": "cn_win_casement",
+          "part": "cn_win_casement_gf2",
           "x": 12,
           "y": 10
         }
       ],
-      "dualCells": 70,
+      "dualCells": 74,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m024_cn_xiaoqu_towers/assembled/m024_twin_wing_xiaoqu.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m024_cn_xiaoqu_towers/assembled/m024_twin_wing_xiaoqu.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m024_podium_shop_tower",
@@ -1459,24 +1517,24 @@
       "style": "cn",
       "interior": "apartment",
       "width": 12,
-      "height": 12,
+      "height": 13,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 11,
+          "y": 12,
           "w": 1,
           "h": 1
         },
         {
           "x": 9,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -1487,8 +1545,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:mixed",
         "pack:m024_cn_xiaoqu_towers",
         "country:cn",
@@ -1505,7 +1561,9 @@
         "xiaoqu",
         "podium",
         "shop-residential",
-        "mixed-use"
+        "mixed-use",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1677,6 +1735,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 11,
+          "w": 12,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
           "w": 12,
           "left": "cn_wall_xiaoqu_gf_l",
           "mids": [
@@ -1855,29 +1924,30 @@
           "y": 10
         },
         {
-          "part": "cn_door_shop_2x1",
+          "part": "cn_door_shop_2x2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 4,
           "y": 11
         },
         {
-          "part": "cn_door_apt_1x1",
+          "part": "cn_door_apt_1x2",
           "x": 7,
           "y": 11
         },
         {
-          "part": "cn_door_shutter_2x1",
+          "part": "cn_door_shutter_2x2",
           "x": 9,
           "y": 11
         }
       ],
-      "dualCells": 59,
+      "dualCells": 66,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m024_cn_xiaoqu_towers/assembled/m024_podium_shop_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m024_cn_xiaoqu_towers/assembled/m024_podium_shop_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m024_danwei_brick_walkup",
@@ -1890,18 +1960,18 @@
       "style": "cn",
       "interior": "apartment",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1
         },
         {
           "x": 8,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1
         }
@@ -1912,8 +1982,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m024_cn_xiaoqu_towers",
         "country:cn",
@@ -1931,7 +1999,9 @@
         "danwei",
         "red-brick",
         "walkup",
-        "retro"
+        "retro",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2020,6 +2090,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 12,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 12,
           "left": "cn_wall_shikumen_gf_l",
           "mids": [
@@ -2188,39 +2269,40 @@
           "y": 6
         },
         {
-          "part": "cn_win_casement",
+          "part": "cn_win_casement_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "cn_door_apt_1x1",
+          "part": "cn_door_apt_1x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "cn_win_casement",
+          "part": "cn_win_casement_gf2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "cn_win_casement",
+          "part": "cn_win_casement_gf2",
           "x": 6,
           "y": 7
         },
         {
-          "part": "cn_door_apt_1x1",
+          "part": "cn_door_apt_1x2",
           "x": 8,
           "y": 7
         },
         {
-          "part": "cn_win_casement",
+          "part": "cn_win_casement_gf2",
           "x": 10,
           "y": 7
         }
       ],
-      "dualCells": 38,
+      "dualCells": 44,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m024_cn_xiaoqu_towers/assembled/m024_danwei_brick_walkup.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m024_cn_xiaoqu_towers/assembled/m024_danwei_brick_walkup.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m024_southern_pastel_apt",
@@ -2233,18 +2315,18 @@
       "style": "cn",
       "interior": "apartment",
       "width": 10,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 9,
+          "y": 10,
           "w": 1,
           "h": 1
         },
         {
           "x": 4,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -2255,8 +2337,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m024_cn_xiaoqu_towers",
         "country:cn",
@@ -2274,7 +2354,9 @@
         "southern-china",
         "pastel",
         "apartment",
-        "xiaoqu"
+        "xiaoqu",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2385,6 +2467,17 @@
           "x": 0,
           "y": 9,
           "w": 10,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 10,
           "left": "cn_wall_tonglau_gf_l",
           "mids": [
             "cn_wall_tonglau_gf_m"
@@ -2422,12 +2515,12 @@
           "y": 8
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 0,
           "y": 9
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 9,
           "y": 9
         },
@@ -2582,24 +2675,25 @@
           "y": 8
         },
         {
-          "part": "cn_door_apt_1x1",
+          "part": "cn_door_apt_1x2",
           "x": 2,
           "y": 9
         },
         {
-          "part": "cn_door_shop_2x1",
+          "part": "cn_door_shop_2x2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 7,
           "y": 9
         }
       ],
-      "dualCells": 56,
+      "dualCells": 63,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m024_cn_xiaoqu_towers/assembled/m024_southern_pastel_apt.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m024_cn_xiaoqu_towers/assembled/m024_southern_pastel_apt.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m024_enclosed_balc_highrise",
@@ -2612,12 +2706,12 @@
       "style": "cn",
       "interior": "apartment",
       "width": 10,
-      "height": 13,
+      "height": 14,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         }
@@ -2628,8 +2722,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m024_cn_xiaoqu_towers",
         "country:cn",
@@ -2646,7 +2738,9 @@
         "enclosed-balcony",
         "highrise",
         "urban",
-        "xiaoqu"
+        "xiaoqu",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2780,6 +2874,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 12,
+          "w": 10,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
           "w": 10,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
@@ -2960,22 +3065,23 @@
         {
           "part": "m024_prop_parcel_locker_2x1",
           "x": 1,
-          "y": 12
+          "y": 13
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 4,
           "y": 12
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 7,
           "y": 12
         }
       ],
-      "dualCells": 72,
+      "dualCells": 76,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m024_cn_xiaoqu_towers/assembled/m024_enclosed_balc_highrise.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m024_cn_xiaoqu_towers/assembled/m024_enclosed_balc_highrise.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m024_garden_roof_condo",
@@ -2988,18 +3094,18 @@
       "style": "cn",
       "interior": "apartment",
       "width": 11,
-      "height": 12,
+      "height": 13,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 11,
+          "y": 12,
           "w": 1,
           "h": 1
         }
@@ -3010,8 +3116,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m024_cn_xiaoqu_towers",
         "country:cn",
@@ -3029,7 +3133,9 @@
         "luxury",
         "garden-roof",
         "condo",
-        "xiaoqu"
+        "xiaoqu",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3151,6 +3257,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 11,
+          "w": 11,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
           "w": 11,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
@@ -3374,29 +3491,30 @@
           "y": 10
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 4,
           "y": 11
         },
         {
-          "part": "cn_door_apt_1x1",
+          "part": "cn_door_apt_1x2",
           "x": 6,
           "y": 11
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 8,
           "y": 11
         }
       ],
-      "dualCells": 71,
+      "dualCells": 78,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m024_cn_xiaoqu_towers/assembled/m024_garden_roof_condo.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m024_cn_xiaoqu_towers/assembled/m024_garden_roof_condo.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m024_xiaoqu_main_gatehouse",
@@ -3409,18 +3527,18 @@
       "style": "cn",
       "interior": "guardhouse",
       "width": 11,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 4,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         }
@@ -3431,8 +3549,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:civic",
         "pack:m024_cn_xiaoqu_towers",
         "country:cn",
@@ -3449,7 +3565,9 @@
         "xiaoqu",
         "gatehouse",
         "guard-lodge",
-        "entrance"
+        "entrance",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -3515,6 +3633,17 @@
           "x": 0,
           "y": 5,
           "w": 11,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 11,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
             "cn_wall_hutong_gf_m"
@@ -3564,27 +3693,28 @@
         {
           "part": "m024_prop_parcel_locker_2x1",
           "x": 1,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "cn_door_crimson_2x1",
+          "part": "cn_door_crimson_2x2",
           "x": 4,
           "y": 5
         },
         {
-          "part": "cn_door_apt_1x1",
+          "part": "cn_door_apt_1x2",
           "x": 6,
           "y": 5
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 8,
           "y": 5
         }
       ],
-      "dualCells": 19,
+      "dualCells": 24,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m024_cn_xiaoqu_towers/assembled/m024_xiaoqu_main_gatehouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m024_cn_xiaoqu_towers/assembled/m024_xiaoqu_main_gatehouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m024_community_clubhouse",
@@ -3597,18 +3727,18 @@
       "style": "cn",
       "interior": "clubhouse",
       "width": 11,
-      "height": 7,
-      "tier": "small",
+      "height": 8,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 6,
+          "y": 7,
           "w": 1,
           "h": 1
         }
@@ -3619,8 +3749,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:civic",
         "pack:m024_cn_xiaoqu_towers",
         "country:cn",
@@ -3637,7 +3765,9 @@
         "clubhouse",
         "community",
         "activity-center",
-        "xiaoqu"
+        "xiaoqu",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3715,6 +3845,17 @@
           "x": 0,
           "y": 6,
           "w": 11,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 11,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
             "cn_wall_hutong_gf_m"
@@ -3792,29 +3933,30 @@
           "y": 5
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "cn_door_apt_1x1",
+          "part": "cn_door_apt_1x2",
           "x": 6,
           "y": 6
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 8,
           "y": 6
         }
       ],
-      "dualCells": 25,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m024_cn_xiaoqu_towers/assembled/m024_community_clubhouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m024_cn_xiaoqu_towers/assembled/m024_community_clubhouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m024_compound_parcel_hub",
@@ -3827,18 +3969,18 @@
       "style": "cn",
       "interior": "shop",
       "width": 9,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -3849,8 +3991,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m024_cn_xiaoqu_towers",
         "country:cn",
@@ -3867,7 +4007,9 @@
         "parcel-hub",
         "convenience",
         "locker",
-        "xiaoqu"
+        "xiaoqu",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -3929,6 +4071,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 5,
+          "w": 9,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
           "w": 9,
           "left": "cn_wall_xiaoqu_gf_l",
           "mids": [
@@ -3992,24 +4145,25 @@
           "y": 4
         },
         {
-          "part": "cn_door_shop_2x1",
+          "part": "cn_door_shop_2x2",
           "x": 1,
           "y": 5
         },
         {
           "part": "m024_prop_parcel_locker_2x1",
           "x": 4,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "cn_door_shutter_2x1",
+          "part": "cn_door_shutter_2x2",
           "x": 6,
           "y": 5
         }
       ],
-      "dualCells": 22,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m024_cn_xiaoqu_towers/assembled/m024_compound_parcel_hub.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m024_cn_xiaoqu_towers/assembled/m024_compound_parcel_hub.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m024_xiaoqu_kindergarten",
@@ -4022,12 +4176,12 @@
       "style": "cn",
       "interior": "school",
       "width": 11,
-      "height": 7,
+      "height": 8,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -4038,8 +4192,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:education",
         "pack:m024_cn_xiaoqu_towers",
         "country:cn",
@@ -4056,7 +4208,9 @@
         "kindergarten",
         "school",
         "xiaoqu",
-        "education"
+        "education",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4134,6 +4288,17 @@
           "x": 0,
           "y": 6,
           "w": 11,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 11,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -4206,24 +4371,25 @@
           "y": 4
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 8,
           "y": 6
         }
       ],
-      "dualCells": 24,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m024_cn_xiaoqu_towers/assembled/m024_xiaoqu_kindergarten.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m024_cn_xiaoqu_towers/assembled/m024_xiaoqu_kindergarten.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m024_stepped_terrace_block",
@@ -4236,18 +4402,18 @@
       "style": "cn",
       "interior": "apartment",
       "width": 13,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 9,
+          "y": 10,
           "w": 1,
           "h": 1
         }
@@ -4258,8 +4424,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m024_cn_xiaoqu_towers",
         "country:cn",
@@ -4275,7 +4439,9 @@
         "소구",
         "stepped-terrace",
         "garden",
-        "xiaoqu"
+        "xiaoqu",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4520,6 +4686,17 @@
           "x": 0,
           "y": 9,
           "w": 13,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 13,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
             "cn_wall_hutong_gf_m"
@@ -4662,34 +4839,35 @@
           "y": 8
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 4,
           "y": 9
         },
         {
           "part": "m024_prop_parcel_locker_2x1",
           "x": 7,
-          "y": 9
+          "y": 10
         },
         {
-          "part": "cn_door_apt_1x1",
+          "part": "cn_door_apt_1x2",
           "x": 10,
           "y": 9
         },
         {
-          "part": "cn_win_casement_lit",
+          "part": "cn_win_casement_lit_gf2",
           "x": 11,
           "y": 9
         }
       ],
-      "dualCells": 49,
+      "dualCells": 55,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m024_cn_xiaoqu_towers/assembled/m024_stepped_terrace_block.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m024_cn_xiaoqu_towers/assembled/m024_stepped_terrace_block.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m024_glass_balcony_apt",
@@ -4702,12 +4880,12 @@
       "style": "cn",
       "interior": "apartment",
       "width": 10,
-      "height": 12,
+      "height": 13,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -4718,8 +4896,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m024_cn_xiaoqu_towers",
         "country:cn",
@@ -4736,7 +4912,9 @@
         "glass-balcony",
         "modern",
         "curtain-wall",
-        "xiaoqu"
+        "xiaoqu",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4858,6 +5036,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 11,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
           "w": 10,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -5051,24 +5240,25 @@
           "y": 10
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 4,
           "y": 11
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 7,
           "y": 11
         }
       ],
-      "dualCells": 60,
+      "dualCells": 66,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m024_cn_xiaoqu_towers/assembled/m024_glass_balcony_apt.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m024_cn_xiaoqu_towers/assembled/m024_glass_balcony_apt.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m024_riverside_highrise",
@@ -5081,12 +5271,12 @@
       "style": "cn",
       "interior": "apartment",
       "width": 11,
-      "height": 13,
-      "tier": "large",
+      "height": 14,
+      "tier": "xlarge",
       "doorEvents": [
         {
           "x": 4,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         }
@@ -5097,8 +5287,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m024_cn_xiaoqu_towers",
         "country:cn",
@@ -5115,7 +5303,9 @@
         "헬기장",
         "riverside",
         "highrise",
-        "residence"
+        "residence",
+        "tier:xlarge",
+        "xlarge"
       ],
       "stamps": [
         {
@@ -5249,6 +5439,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 12,
+          "w": 11,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
           "w": 11,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -5647,24 +5848,25 @@
           "y": 11
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 1,
           "y": 12
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 4,
           "y": 12
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 8,
           "y": 12
         }
       ],
-      "dualCells": 91,
+      "dualCells": 97,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m024_cn_xiaoqu_towers/assembled/m024_riverside_highrise.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m024_cn_xiaoqu_towers/assembled/m024_riverside_highrise.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m024_compact_studio_tower",
@@ -5677,12 +5879,12 @@
       "style": "cn",
       "interior": "officetel",
       "width": 6,
-      "height": 11,
-      "tier": "medium",
+      "height": 12,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -5693,8 +5895,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m024_cn_xiaoqu_towers",
         "country:cn",
@@ -5712,7 +5912,9 @@
         "studio",
         "compact",
         "loft",
-        "apartment"
+        "apartment",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -5834,6 +6036,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 6,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 6,
           "left": "cn_wall_xiaoqu_gf_l",
           "mids": [
@@ -6007,19 +6220,20 @@
           "y": 9
         },
         {
-          "part": "cn_door_shop_2x1",
+          "part": "cn_door_shop_2x2",
           "x": 1,
           "y": 10
         },
         {
           "part": "m024_prop_parcel_locker_2x1",
           "x": 3,
-          "y": 10
+          "y": 11
         }
       ],
-      "dualCells": 39,
+      "dualCells": 41,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m024_cn_xiaoqu_towers/assembled/m024_compact_studio_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m024_cn_xiaoqu_towers/assembled/m024_compact_studio_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m024_courtyard_xiaoqu",
@@ -6032,24 +6246,24 @@
       "style": "cn",
       "interior": "apartment",
       "width": 14,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 8,
+          "y": 9,
           "w": 1,
           "h": 1
         },
         {
           "x": 6,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 8,
+          "y": 9,
           "w": 1,
           "h": 1
         }
@@ -6060,8 +6274,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m024_cn_xiaoqu_towers",
         "country:cn",
@@ -6078,7 +6290,9 @@
         "정원아파트",
         "courtyard",
         "xiaoqu",
-        "neo-chinese"
+        "neo-chinese",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -6214,6 +6428,17 @@
           "x": 0,
           "y": 8,
           "w": 5,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 5,
           "left": "cn_wall_shikumen_gf_l",
           "mids": [
             "cn_wall_shikumen_gf_m"
@@ -6284,6 +6509,17 @@
           "macro": "wall_span",
           "x": 9,
           "y": 8,
+          "w": 5,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 9,
           "w": 5,
           "left": "cn_wall_shikumen_gf_l",
           "mids": [
@@ -6374,6 +6610,17 @@
           "macro": "wall_span",
           "x": 5,
           "y": 8,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 9,
           "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -6522,24 +6769,25 @@
           "y": 7
         },
         {
-          "part": "cn_door_apt_1x1",
+          "part": "cn_door_apt_1x2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "cn_door_shikumen_2x1",
+          "part": "cn_door_shikumen_2x2",
           "x": 6,
           "y": 8
         },
         {
-          "part": "cn_door_apt_1x1",
+          "part": "cn_door_apt_1x2",
           "x": 11,
           "y": 8
         }
       ],
-      "dualCells": 44,
+      "dualCells": 48,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m024_cn_xiaoqu_towers/assembled/m024_courtyard_xiaoqu.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m024_cn_xiaoqu_towers/assembled/m024_courtyard_xiaoqu.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m024_solar_eco_newtown",
@@ -6552,12 +6800,12 @@
       "style": "cn",
       "interior": "apartment",
       "width": 12,
-      "height": 10,
+      "height": 11,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -6568,8 +6816,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m024_cn_xiaoqu_towers",
         "country:cn",
@@ -6587,7 +6833,9 @@
         "solar",
         "eco",
         "new-town",
-        "xiaoqu"
+        "xiaoqu",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -6685,6 +6933,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 12,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -6880,22 +7139,23 @@
         {
           "part": "m024_prop_parcel_locker_2x1",
           "x": 1,
-          "y": 9
+          "y": 10
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 9,
           "y": 9
         }
       ],
-      "dualCells": 68,
+      "dualCells": 72,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m024_cn_xiaoqu_towers/assembled/m024_solar_eco_newtown.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m024_cn_xiaoqu_towers/assembled/m024_solar_eco_newtown.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m024_neo_cn_luxury_tower",
@@ -6908,12 +7168,12 @@
       "style": "cn",
       "interior": "apartment",
       "width": 10,
-      "height": 13,
+      "height": 14,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         }
@@ -6924,8 +7184,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m024_cn_xiaoqu_towers",
         "country:cn",
@@ -6943,7 +7201,9 @@
         "neo-chinese",
         "luxury",
         "tower",
-        "xiaoqu"
+        "xiaoqu",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -7077,6 +7337,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 12,
+          "w": 10,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
           "w": 10,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
@@ -7285,24 +7556,25 @@
           "y": 10
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 1,
           "y": 12
         },
         {
-          "part": "cn_door_crimson_2x1",
+          "part": "cn_door_crimson_2x2",
           "x": 4,
           "y": 12
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 7,
           "y": 12
         }
       ],
-      "dualCells": 68,
+      "dualCells": 74,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m024_cn_xiaoqu_towers/assembled/m024_neo_cn_luxury_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m024_cn_xiaoqu_towers/assembled/m024_neo_cn_luxury_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m024_grand_xiaoqu_landmark",
@@ -7315,24 +7587,24 @@
       "style": "cn",
       "interior": "apartment",
       "width": 14,
-      "height": 13,
+      "height": 14,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         }
@@ -7343,8 +7615,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m024_cn_xiaoqu_towers",
         "country:cn",
@@ -7362,7 +7632,9 @@
         "landmark",
         "grand-tower",
         "xiaoqu",
-        "flagship"
+        "flagship",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -7678,6 +7950,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 12,
+          "w": 14,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
           "w": 14,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
@@ -7976,34 +8259,35 @@
           "y": 11
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 12
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 3,
           "y": 12
         },
         {
-          "part": "cn_door_crimson_2x1",
+          "part": "cn_door_crimson_2x2",
           "x": 6,
           "y": 12
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 9,
           "y": 12
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 11,
           "y": 12
         }
       ],
-      "dualCells": 90,
+      "dualCells": 100,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m024_cn_xiaoqu_towers/assembled/m024_grand_xiaoqu_landmark.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m024_cn_xiaoqu_towers/assembled/m024_grand_xiaoqu_landmark.png",
+      "tallGroundFloor": true
     }
   ]
 }

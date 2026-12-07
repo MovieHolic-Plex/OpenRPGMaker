@@ -4,7 +4,7 @@
   "region": "eu",
   "title": "유럽 현대 오피스·백화점·타워 20종",
   "count": 20,
-  "uniqueTilesInPack": 188,
+  "uniqueTilesInPack": 206,
   "buildings": [
     {
       "id": "m050_frankfurt_banking_tower",
@@ -17,12 +17,12 @@
       "style": "eu",
       "interior": "office",
       "width": 11,
-      "height": 14,
+      "height": 15,
       "tier": "xlarge",
       "doorEvents": [
         {
           "x": 4,
-          "y": 13,
+          "y": 14,
           "w": 3,
           "h": 1
         }
@@ -33,8 +33,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:xlarge",
-        "xlarge",
         "cat:office",
         "pack:m050_eu_modern_office",
         "country:eu",
@@ -52,7 +50,9 @@
         "banking",
         "tower",
         "glass",
-        "finance"
+        "finance",
+        "tier:xlarge",
+        "xlarge"
       ],
       "stamps": [
         {
@@ -151,16 +151,27 @@
           "x": 0,
           "y": 12,
           "w": 11,
-          "left": "gl_wall_civic_white_gf_l",
+          "left": "gl_wall_civic_white_l",
           "mids": [
-            "gl_wall_civic_white_gf_m"
+            "gl_wall_civic_white_mA"
           ],
-          "right": "gl_wall_civic_white_gf_r"
+          "right": "gl_wall_civic_white_r"
         },
         {
           "macro": "wall_span",
           "x": 0,
           "y": 13,
+          "w": 11,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 14,
           "w": 11,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -429,17 +440,17 @@
           "y": 12
         },
         {
-          "part": "m050_door_euro_revolving_3x1",
+          "part": "m050_door_euro_revolving_3x2",
           "x": 4,
           "y": 13
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 13
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 8,
           "y": 13
         },
@@ -479,9 +490,10 @@
           "y": 4
         }
       ],
-      "dualCells": 84,
+      "dualCells": 90,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m050_eu_modern_office/assembled/m050_frankfurt_banking_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m050_eu_modern_office/assembled/m050_frankfurt_banking_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m050_london_canary_office",
@@ -494,12 +506,12 @@
       "style": "eu",
       "interior": "office",
       "width": 10,
-      "height": 13,
+      "height": 14,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 12,
+          "y": 13,
           "w": 3,
           "h": 1
         }
@@ -510,8 +522,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:office",
         "pack:m050_eu_modern_office",
         "country:eu",
@@ -529,7 +539,9 @@
         "canary-wharf",
         "financial",
         "steel",
-        "office"
+        "office",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -652,16 +664,27 @@
           "x": 0,
           "y": 11,
           "w": 10,
-          "left": "eu_wall_haussmann_gf_l",
+          "left": "eu_wall_haussmann_l",
           "mids": [
-            "eu_wall_haussmann_gf_m"
+            "eu_wall_haussmann_mA"
           ],
-          "right": "eu_wall_haussmann_gf_r"
+          "right": "eu_wall_haussmann_r"
         },
         {
           "macro": "wall_span",
           "x": 0,
           "y": 12,
+          "w": 10,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
           "w": 10,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -845,17 +868,17 @@
           "y": 11
         },
         {
-          "part": "m050_door_euro_revolving_3x1",
+          "part": "m050_door_euro_revolving_3x2",
           "x": 3,
           "y": 12
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 12
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 7,
           "y": 12
         },
@@ -900,9 +923,10 @@
           "y": 1
         }
       ],
-      "dualCells": 74,
+      "dualCells": 80,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m050_eu_modern_office/assembled/m050_london_canary_office.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m050_eu_modern_office/assembled/m050_london_canary_office.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m050_ladefense_corporate_cube",
@@ -915,12 +939,12 @@
       "style": "eu",
       "interior": "office",
       "width": 12,
-      "height": 11,
+      "height": 12,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -931,8 +955,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:office",
         "pack:m050_eu_modern_office",
         "country:eu",
@@ -950,7 +972,9 @@
         "la-defense",
         "corporate",
         "cube",
-        "hq"
+        "hq",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1061,6 +1085,17 @@
           "x": 0,
           "y": 10,
           "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 12,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -1280,7 +1315,7 @@
           "y": 8
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 5,
           "y": 10
         },
@@ -1290,12 +1325,12 @@
           "y": 9
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 2,
           "y": 10
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 8,
           "y": 10
         },
@@ -1330,9 +1365,10 @@
           "y": 0
         }
       ],
-      "dualCells": 69,
+      "dualCells": 75,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m050_eu_modern_office/assembled/m050_ladefense_corporate_cube.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m050_eu_modern_office/assembled/m050_ladefense_corporate_cube.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m050_eu_luxury_dept_store",
@@ -1345,12 +1381,12 @@
       "style": "eu",
       "interior": "shop",
       "width": 13,
-      "height": 11,
-      "tier": "large",
+      "height": 12,
+      "tier": "xlarge",
       "doorEvents": [
         {
           "x": 5,
-          "y": 10,
+          "y": 11,
           "w": 3,
           "h": 1
         }
@@ -1361,8 +1397,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m050_eu_modern_office",
         "country:eu",
@@ -1380,7 +1414,9 @@
         "luxury",
         "mall",
         "shopping",
-        "haussmann"
+        "haussmann",
+        "tier:xlarge",
+        "xlarge"
       ],
       "stamps": [
         {
@@ -1494,16 +1530,27 @@
           "x": 0,
           "y": 9,
           "w": 13,
-          "left": "eu_wall_haussmann_gf_l",
+          "left": "eu_wall_haussmann_l",
           "mids": [
-            "eu_wall_haussmann_gf_m"
+            "eu_wall_haussmann_mA"
           ],
-          "right": "eu_wall_haussmann_gf_r"
+          "right": "eu_wall_haussmann_r"
         },
         {
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 13,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 13,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -1697,27 +1744,27 @@
           "y": 9
         },
         {
-          "part": "m050_door_euro_revolving_3x1",
+          "part": "m050_door_euro_revolving_3x2",
           "x": 5,
           "y": 10
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 3,
           "y": 10
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 8,
           "y": 10
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 10,
           "y": 10
         },
@@ -1732,9 +1779,10 @@
           "y": 9
         }
       ],
-      "dualCells": 56,
+      "dualCells": 66,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m050_eu_modern_office/assembled/m050_eu_luxury_dept_store.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m050_eu_modern_office/assembled/m050_eu_luxury_dept_store.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m050_eu_5star_hotel",
@@ -1747,12 +1795,12 @@
       "style": "eu",
       "interior": "hotel",
       "width": 11,
-      "height": 12,
+      "height": 13,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 11,
+          "y": 12,
           "w": 3,
           "h": 1
         }
@@ -1763,8 +1811,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:hotel",
         "pack:m050_eu_modern_office",
         "country:eu",
@@ -1780,7 +1826,9 @@
         "hotel",
         "5-star",
         "business-hotel",
-        "luxury"
+        "luxury",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1807,16 +1855,27 @@
           "x": 0,
           "y": 10,
           "w": 11,
-          "left": "eu_wall_haussmann_gf_l",
+          "left": "eu_wall_haussmann_l",
           "mids": [
-            "eu_wall_haussmann_gf_m"
+            "eu_wall_haussmann_mA"
           ],
-          "right": "eu_wall_haussmann_gf_r"
+          "right": "eu_wall_haussmann_r"
         },
         {
           "macro": "wall_span",
           "x": 0,
           "y": 11,
+          "w": 11,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
           "w": 11,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -2083,17 +2142,17 @@
           "y": 10
         },
         {
-          "part": "m050_door_euro_revolving_3x1",
+          "part": "m050_door_euro_revolving_3x2",
           "x": 4,
           "y": 11
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 8,
           "y": 11
         },
@@ -2143,9 +2202,10 @@
           "y": 0
         }
       ],
-      "dualCells": 66,
+      "dualCells": 72,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m050_eu_modern_office/assembled/m050_eu_5star_hotel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m050_eu_modern_office/assembled/m050_eu_5star_hotel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m050_heritage_glass_renovation",
@@ -2158,12 +2218,12 @@
       "style": "eu",
       "interior": "office",
       "width": 10,
-      "height": 12,
+      "height": 13,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -2174,8 +2234,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:office",
         "pack:m050_eu_modern_office",
         "country:eu",
@@ -2192,7 +2250,9 @@
         "heritage",
         "renovation",
         "adaptive-reuse",
-        "office"
+        "office",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2303,16 +2363,27 @@
           "x": 0,
           "y": 10,
           "w": 10,
-          "left": "eu_wall_haussmann_gf_l",
+          "left": "eu_wall_haussmann_l",
           "mids": [
-            "eu_wall_haussmann_gf_m"
+            "eu_wall_haussmann_mA"
           ],
-          "right": "eu_wall_haussmann_gf_r"
+          "right": "eu_wall_haussmann_r"
         },
         {
           "macro": "wall_span",
           "x": 0,
           "y": 11,
+          "w": 10,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
           "w": 10,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -2486,7 +2557,7 @@
           "y": 8
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 4,
           "y": 11
         },
@@ -2496,12 +2567,12 @@
           "y": 10
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 7,
           "y": 11
         },
@@ -2521,9 +2592,10 @@
           "y": 1
         }
       ],
-      "dualCells": 56,
+      "dualCells": 62,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m050_eu_modern_office/assembled/m050_heritage_glass_renovation.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m050_eu_modern_office/assembled/m050_heritage_glass_renovation.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m050_milan_fashion_flagship",
@@ -2536,12 +2608,12 @@
       "style": "eu",
       "interior": "shop",
       "width": 9,
-      "height": 11,
+      "height": 12,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 10,
+          "y": 11,
           "w": 3,
           "h": 1
         }
@@ -2552,8 +2624,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m050_eu_modern_office",
         "country:eu",
@@ -2571,7 +2641,9 @@
         "fashion",
         "flagship",
         "boutique",
-        "luxury"
+        "luxury",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2670,16 +2742,27 @@
           "x": 0,
           "y": 9,
           "w": 9,
-          "left": "eu_wall_haussmann_gf_l",
+          "left": "eu_wall_haussmann_l",
           "mids": [
-            "eu_wall_haussmann_gf_m"
+            "eu_wall_haussmann_mA"
           ],
-          "right": "eu_wall_haussmann_gf_r"
+          "right": "eu_wall_haussmann_r"
         },
         {
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 9,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 9,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -2783,17 +2866,17 @@
           "y": 9
         },
         {
-          "part": "m050_door_euro_revolving_3x1",
+          "part": "m050_door_euro_revolving_3x2",
           "x": 3,
           "y": 10
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 6,
           "y": 10
         },
@@ -2838,9 +2921,10 @@
           "y": 0
         }
       ],
-      "dualCells": 37,
+      "dualCells": 43,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m050_eu_modern_office/assembled/m050_milan_fashion_flagship.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m050_eu_modern_office/assembled/m050_milan_fashion_flagship.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m050_eu_tech_hub_midrise",
@@ -2853,12 +2937,12 @@
       "style": "eu",
       "interior": "office",
       "width": 11,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -2869,8 +2953,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:office",
         "pack:m050_eu_modern_office",
         "country:eu",
@@ -2888,7 +2970,9 @@
         "tech-hub",
         "glass",
         "midrise",
-        "office"
+        "office",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2974,6 +3058,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 11,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 11,
           "left": "eu_wall_nordic_gf_l",
           "mids": [
@@ -3162,7 +3257,7 @@
           "y": 6
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 4,
           "y": 8
         },
@@ -3172,12 +3267,12 @@
           "y": 7
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 7,
           "y": 8
         },
@@ -3217,9 +3312,10 @@
           "y": 1
         }
       ],
-      "dualCells": 57,
+      "dualCells": 63,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m050_eu_modern_office/assembled/m050_eu_tech_hub_midrise.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m050_eu_modern_office/assembled/m050_eu_tech_hub_midrise.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m050_rooftop_garden_office",
@@ -3232,12 +3328,12 @@
       "style": "eu",
       "interior": "office",
       "width": 11,
-      "height": 10,
+      "height": 11,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -3248,8 +3344,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:office",
         "pack:m050_eu_modern_office",
         "country:eu",
@@ -3266,7 +3360,9 @@
         "rooftop-garden",
         "green-office",
         "eco",
-        "biophilic"
+        "biophilic",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3328,6 +3424,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 11,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 11,
           "left": "eu_wall_nordic_gf_l",
           "mids": [
@@ -3476,7 +3583,7 @@
           "y": 7
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 4,
           "y": 9
         },
@@ -3486,12 +3593,12 @@
           "y": 8
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 7,
           "y": 9
         },
@@ -3536,9 +3643,10 @@
           "y": 4
         }
       ],
-      "dualCells": 45,
+      "dualCells": 51,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m050_eu_modern_office/assembled/m050_rooftop_garden_office.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m050_eu_modern_office/assembled/m050_rooftop_garden_office.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m050_eu_urban_res_tower",
@@ -3551,18 +3659,18 @@
       "style": "eu",
       "interior": "apartment",
       "width": 8,
-      "height": 13,
+      "height": 14,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 12,
+          "y": 13,
           "w": 1,
           "h": 1
         },
         {
           "x": 4,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         }
@@ -3573,8 +3681,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m050_eu_modern_office",
         "country:eu",
@@ -3591,7 +3697,9 @@
         "residential",
         "tower",
         "apartment",
-        "urban"
+        "urban",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3714,16 +3822,27 @@
           "x": 0,
           "y": 11,
           "w": 8,
-          "left": "eu_wall_victorian_gf_l",
+          "left": "eu_wall_victorian_l",
           "mids": [
-            "eu_wall_victorian_gf_m"
+            "eu_wall_victorian_mA"
           ],
-          "right": "eu_wall_victorian_gf_r"
+          "right": "eu_wall_victorian_r"
         },
         {
           "macro": "wall_span",
           "x": 0,
           "y": 12,
+          "w": 8,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
           "w": 8,
           "left": "eu_wall_victorian_gf_l",
           "mids": [
@@ -3932,12 +4051,12 @@
           "y": 10
         },
         {
-          "part": "gl_door_apt_1x1",
+          "part": "gl_door_apt_1x2",
           "x": 1,
           "y": 12
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 4,
           "y": 12
         },
@@ -3947,12 +4066,12 @@
           "y": 11
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 2,
           "y": 12
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 6,
           "y": 12
         },
@@ -3972,9 +4091,10 @@
           "y": 1
         }
       ],
-      "dualCells": 61,
+      "dualCells": 66,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m050_eu_modern_office/assembled/m050_eu_urban_res_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m050_eu_modern_office/assembled/m050_eu_urban_res_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m050_eu_media_newsroom_hq",
@@ -3987,18 +4107,18 @@
       "style": "eu",
       "interior": "office",
       "width": 12,
-      "height": 11,
-      "tier": "medium",
+      "height": 12,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -4009,8 +4129,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:office",
         "pack:m050_eu_modern_office",
         "country:eu",
@@ -4028,7 +4146,9 @@
         "newsroom",
         "broadcast",
         "hq",
-        "press"
+        "press",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4199,16 +4319,27 @@
           "x": 0,
           "y": 9,
           "w": 12,
-          "left": "gl_wall_civic_white_gf_l",
+          "left": "gl_wall_civic_white_l",
           "mids": [
-            "gl_wall_civic_white_gf_m"
+            "gl_wall_civic_white_mA"
           ],
-          "right": "gl_wall_civic_white_gf_r"
+          "right": "gl_wall_civic_white_r"
         },
         {
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 12,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -4362,12 +4493,12 @@
           "y": 8
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 2,
           "y": 10
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 8,
           "y": 10
         },
@@ -4382,7 +4513,7 @@
           "y": 9
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 5,
           "y": 10
         },
@@ -4422,9 +4553,10 @@
           "y": 1
         }
       ],
-      "dualCells": 66,
+      "dualCells": 72,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m050_eu_modern_office/assembled/m050_eu_media_newsroom_hq.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m050_eu_modern_office/assembled/m050_eu_media_newsroom_hq.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m050_eu_glass_galleria",
@@ -4437,24 +4569,24 @@
       "style": "eu",
       "interior": "shop",
       "width": 14,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -4465,8 +4597,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m050_eu_modern_office",
         "country:eu",
@@ -4484,7 +4614,9 @@
         "shopping",
         "mall",
         "atrium",
-        "glass"
+        "glass",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4559,16 +4691,27 @@
           "x": 0,
           "y": 7,
           "w": 14,
-          "left": "eu_wall_haussmann_gf_l",
+          "left": "eu_wall_haussmann_l",
           "mids": [
-            "eu_wall_haussmann_gf_m"
+            "eu_wall_haussmann_mA"
           ],
-          "right": "eu_wall_haussmann_gf_r"
+          "right": "eu_wall_haussmann_r"
         },
         {
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 14,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 14,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -4775,27 +4918,27 @@
           "y": 6
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 6,
           "y": 8
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 10,
           "y": 8
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 8,
           "y": 8
         },
@@ -4815,9 +4958,10 @@
           "y": 7
         }
       ],
-      "dualCells": 62,
+      "dualCells": 72,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m050_eu_modern_office/assembled/m050_eu_glass_galleria.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m050_eu_modern_office/assembled/m050_eu_glass_galleria.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m050_timber_glass_hybrid_office",
@@ -4830,12 +4974,12 @@
       "style": "eu",
       "interior": "office",
       "width": 10,
-      "height": 10,
+      "height": 11,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -4846,8 +4990,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:office",
         "pack:m050_eu_modern_office",
         "country:eu",
@@ -4865,7 +5007,9 @@
         "hybrid",
         "glass",
         "nordic",
-        "office"
+        "office",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4964,6 +5108,17 @@
           "x": 0,
           "y": 9,
           "w": 10,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 10,
           "left": "eu_wall_nordic_gf_l",
           "mids": [
             "eu_wall_nordic_gf_m"
@@ -5046,7 +5201,7 @@
           "y": 7
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 4,
           "y": 9
         },
@@ -5056,12 +5211,12 @@
           "y": 8
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 7,
           "y": 9
         },
@@ -5096,9 +5251,10 @@
           "y": 1
         }
       ],
-      "dualCells": 48,
+      "dualCells": 54,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m050_eu_modern_office/assembled/m050_timber_glass_hybrid_office.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m050_eu_modern_office/assembled/m050_timber_glass_hybrid_office.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m050_eu_boutique_design_hotel",
@@ -5111,12 +5267,12 @@
       "style": "eu",
       "interior": "hotel",
       "width": 7,
-      "height": 10,
-      "tier": "medium",
+      "height": 11,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 9,
+          "y": 10,
           "w": 3,
           "h": 1
         }
@@ -5127,8 +5283,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:hotel",
         "pack:m050_eu_modern_office",
         "country:eu",
@@ -5144,7 +5298,9 @@
         "boutique",
         "design-hotel",
         "hotel",
-        "urban"
+        "urban",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -5246,16 +5402,27 @@
           "x": 0,
           "y": 8,
           "w": 7,
-          "left": "eu_wall_haussmann_gf_l",
+          "left": "eu_wall_haussmann_l",
           "mids": [
-            "eu_wall_haussmann_gf_m"
+            "eu_wall_haussmann_mA"
           ],
-          "right": "eu_wall_haussmann_gf_r"
+          "right": "eu_wall_haussmann_r"
         },
         {
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 7,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 7,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -5344,24 +5511,25 @@
           "y": 8
         },
         {
-          "part": "m050_door_euro_revolving_3x1",
+          "part": "m050_door_euro_revolving_3x2",
           "x": 2,
           "y": 9
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 5,
           "y": 9
         }
       ],
-      "dualCells": 27,
+      "dualCells": 31,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m050_eu_modern_office/assembled/m050_eu_boutique_design_hotel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m050_eu_modern_office/assembled/m050_eu_boutique_design_hotel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m050_eu_central_bank_hall",
@@ -5374,24 +5542,24 @@
       "style": "eu",
       "interior": "office",
       "width": 14,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -5402,8 +5570,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m050_eu_modern_office",
         "country:eu",
@@ -5421,7 +5587,9 @@
         "bank",
         "ecb",
         "civic",
-        "neoclassical"
+        "neoclassical",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5484,16 +5652,27 @@
           "x": 0,
           "y": 9,
           "w": 14,
-          "left": "eu_wall_haussmann_gf_l",
+          "left": "eu_wall_haussmann_l",
           "mids": [
-            "eu_wall_haussmann_gf_m"
+            "eu_wall_haussmann_mA"
           ],
-          "right": "eu_wall_haussmann_gf_r"
+          "right": "eu_wall_haussmann_r"
         },
         {
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 14,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 14,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -5757,7 +5936,7 @@
           "y": 7
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 6,
           "y": 10
         },
@@ -5767,22 +5946,22 @@
           "y": 9
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 2,
           "y": 10
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 10,
           "y": 10
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 4,
           "y": 10
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 8,
           "y": 10
         },
@@ -5812,9 +5991,10 @@
           "y": 4
         }
       ],
-      "dualCells": 68,
+      "dualCells": 78,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m050_eu_modern_office/assembled/m050_eu_central_bank_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m050_eu_modern_office/assembled/m050_eu_central_bank_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m050_eu_convention_pavilion",
@@ -5827,24 +6007,24 @@
       "style": "eu",
       "interior": "shop",
       "width": 15,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 7,
+          "y": 8,
           "w": 3,
           "h": 1
         },
         {
           "x": 11,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -5855,8 +6035,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m050_eu_modern_office",
         "country:eu",
@@ -5874,7 +6052,9 @@
         "trade-fair",
         "expo",
         "messe",
-        "pavilion"
+        "pavilion",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5948,6 +6128,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 15,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 15,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -6094,17 +6285,17 @@
           "y": 6
         },
         {
-          "part": "m050_door_euro_revolving_3x1",
+          "part": "m050_door_euro_revolving_3x2",
           "x": 6,
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 11,
           "y": 7
         },
@@ -6119,12 +6310,12 @@
           "y": 6
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 9,
           "y": 7
         },
@@ -6154,9 +6345,10 @@
           "y": 1
         }
       ],
-      "dualCells": 57,
+      "dualCells": 67,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m050_eu_modern_office/assembled/m050_eu_convention_pavilion.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m050_eu_modern_office/assembled/m050_eu_convention_pavilion.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m050_eu_coworking_loft",
@@ -6169,12 +6361,12 @@
       "style": "eu",
       "interior": "office",
       "width": 9,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -6185,8 +6377,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:office",
         "pack:m050_eu_modern_office",
         "country:eu",
@@ -6204,7 +6394,9 @@
         "coworking",
         "loft",
         "brick",
-        "creative"
+        "creative",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -6291,6 +6483,17 @@
           "x": 0,
           "y": 8,
           "w": 9,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 9,
           "left": "eu_wall_victorian_gf_l",
           "mids": [
             "eu_wall_victorian_gf_m"
@@ -6368,7 +6571,7 @@
           "y": 5
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 2,
           "y": 8
         },
@@ -6378,7 +6581,7 @@
           "y": 7
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 5,
           "y": 8
         },
@@ -6413,9 +6616,10 @@
           "y": 1
         }
       ],
-      "dualCells": 37,
+      "dualCells": 41,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m050_eu_modern_office/assembled/m050_eu_coworking_loft.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m050_eu_modern_office/assembled/m050_eu_coworking_loft.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m050_docklands_glass_apt",
@@ -6428,12 +6632,12 @@
       "style": "eu",
       "interior": "apartment",
       "width": 10,
-      "height": 11,
+      "height": 12,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -6444,8 +6648,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m050_eu_modern_office",
         "country:eu",
@@ -6463,7 +6665,9 @@
         "waterfront",
         "apartment",
         "hafencity",
-        "glass"
+        "glass",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -6526,16 +6730,27 @@
           "x": 0,
           "y": 9,
           "w": 10,
-          "left": "eu_wall_victorian_gf_l",
+          "left": "eu_wall_victorian_l",
           "mids": [
-            "eu_wall_victorian_gf_m"
+            "eu_wall_victorian_mA"
           ],
-          "right": "eu_wall_victorian_gf_r"
+          "right": "eu_wall_victorian_r"
         },
         {
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 10,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 10,
           "left": "eu_wall_victorian_gf_l",
           "mids": [
@@ -6684,7 +6899,7 @@
           "y": 8
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 4,
           "y": 10
         },
@@ -6694,12 +6909,12 @@
           "y": 9
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 7,
           "y": 10
         },
@@ -6729,9 +6944,10 @@
           "y": 4
         }
       ],
-      "dualCells": 41,
+      "dualCells": 47,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m050_eu_modern_office/assembled/m050_docklands_glass_apt.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m050_eu_modern_office/assembled/m050_docklands_glass_apt.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m050_eu_twin_wing_campus",
@@ -6744,24 +6960,24 @@
       "style": "eu",
       "interior": "office",
       "width": 15,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 9,
+          "y": 10,
           "w": 3,
           "h": 1
         },
         {
           "x": 12,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -6772,8 +6988,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:office",
         "pack:m050_eu_modern_office",
         "country:eu",
@@ -6791,7 +7005,9 @@
         "corporate",
         "campus",
         "hq",
-        "office"
+        "office",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -6853,6 +7069,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 15,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 15,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
@@ -6956,6 +7183,17 @@
           "x": 0,
           "y": 9,
           "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 5,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -7057,6 +7295,17 @@
           "macro": "wall_span",
           "x": 10,
           "y": 9,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 10,
           "w": 5,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -7200,17 +7449,17 @@
           "y": 8
         },
         {
-          "part": "m050_door_euro_revolving_3x1",
+          "part": "m050_door_euro_revolving_3x2",
           "x": 6,
           "y": 9
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 12,
           "y": 9
         },
@@ -7250,9 +7499,10 @@
           "y": 0
         }
       ],
-      "dualCells": 63,
+      "dualCells": 69,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m050_eu_modern_office/assembled/m050_eu_twin_wing_campus.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m050_eu_modern_office/assembled/m050_eu_twin_wing_campus.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m050_eu_cbd_flagship_tower",
@@ -7265,24 +7515,24 @@
       "style": "eu",
       "interior": "office",
       "width": 13,
-      "height": 14,
+      "height": 15,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 13,
+          "y": 14,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 13,
+          "y": 14,
           "w": 3,
           "h": 1
         },
         {
           "x": 10,
-          "y": 13,
+          "y": 14,
           "w": 2,
           "h": 1
         }
@@ -7293,8 +7543,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:landmark",
         "pack:m050_eu_modern_office",
         "country:eu",
@@ -7313,7 +7561,9 @@
         "landmark",
         "cbd",
         "flagship",
-        "skyscraper"
+        "skyscraper",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -7352,16 +7602,27 @@
           "x": 0,
           "y": 12,
           "w": 13,
-          "left": "eu_wall_haussmann_gf_l",
+          "left": "eu_wall_haussmann_l",
           "mids": [
-            "eu_wall_haussmann_gf_m"
+            "eu_wall_haussmann_mA"
           ],
-          "right": "eu_wall_haussmann_gf_r"
+          "right": "eu_wall_haussmann_r"
         },
         {
           "macro": "wall_span",
           "x": 0,
           "y": 13,
+          "w": 13,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 14,
           "w": 13,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -7699,27 +7960,27 @@
           "y": 12
         },
         {
-          "part": "m050_door_euro_revolving_3x1",
+          "part": "m050_door_euro_revolving_3x2",
           "x": 5,
           "y": 13
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 1,
           "y": 13
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 10,
           "y": 13
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 3,
           "y": 13
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 8,
           "y": 13
         },
@@ -7769,9 +8030,10 @@
           "y": 9
         }
       ],
-      "dualCells": 80,
+      "dualCells": 90,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m050_eu_modern_office/assembled/m050_eu_cbd_flagship_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m050_eu_modern_office/assembled/m050_eu_cbd_flagship_tower.png",
+      "tallGroundFloor": true
     }
   ]
 }

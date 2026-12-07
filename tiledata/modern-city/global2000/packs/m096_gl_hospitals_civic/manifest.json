@@ -4,7 +4,7 @@
   "region": "global",
   "title": "글로벌 대형 종합병원·응급센터·법원·시청·경찰서·소방서·우체국·대사관 20종",
   "count": 20,
-  "uniqueTilesInPack": 147,
+  "uniqueTilesInPack": 162,
   "buildings": [
     {
       "id": "m096_metro_general_hospital",
@@ -17,24 +17,24 @@
       "style": "gl-modern-hospital",
       "interior": "general_hospital",
       "width": 16,
-      "height": 12,
+      "height": 13,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 13,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -45,8 +45,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:hospital",
         "pack:m096_gl_hospitals_civic",
         "country:global",
@@ -68,7 +66,9 @@
         "general-hospital",
         "medical-center",
         "helipad",
-        "emergency"
+        "emergency",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -191,6 +191,17 @@
           "x": 4,
           "y": 11,
           "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 12,
+          "w": 8,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -293,6 +304,17 @@
           "x": 0,
           "y": 11,
           "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -382,6 +404,17 @@
           "macro": "wall_span",
           "x": 12,
           "y": 11,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 12,
+          "y": 12,
           "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -500,34 +533,35 @@
           "y": 10
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 4,
           "y": 11
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 7,
           "y": 11
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 10,
           "y": 11
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 13,
           "y": 11
         }
       ],
-      "dualCells": 49,
+      "dualCells": 59,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m096_gl_hospitals_civic/assembled/m096_metro_general_hospital.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m096_gl_hospitals_civic/assembled/m096_metro_general_hospital.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m096_level1_trauma_er_center",
@@ -540,24 +574,24 @@
       "style": "gl-trauma-er",
       "interior": "emergency_room",
       "width": 13,
-      "height": 9,
-      "tier": "small",
+      "height": 10,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -568,8 +602,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:hospital",
         "pack:m096_gl_hospitals_civic",
         "country:global",
@@ -591,7 +623,9 @@
         "emergency-room",
         "er",
         "medevac",
-        "hospital"
+        "hospital",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -690,6 +724,17 @@
           "x": 0,
           "y": 8,
           "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 9,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -755,6 +800,17 @@
           "macro": "wall_span",
           "x": 9,
           "y": 8,
+          "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 9,
           "w": 4,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
@@ -858,34 +914,35 @@
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "gl_win_casement_lit",
+          "part": "gl_win_casement_lit_gf2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 6,
           "y": 8
         },
         {
-          "part": "gl_win_casement_lit",
+          "part": "gl_win_casement_lit_gf2",
           "x": 8,
           "y": 8
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 10,
           "y": 8
         }
       ],
-      "dualCells": 43,
+      "dualCells": 51,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m096_gl_hospitals_civic/assembled/m096_level1_trauma_er_center.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m096_gl_hospitals_civic/assembled/m096_level1_trauma_er_center.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m096_medical_research_tower",
@@ -898,12 +955,12 @@
       "style": "gl-glass-medical-tower",
       "interior": "medical_center",
       "width": 10,
-      "height": 13,
+      "height": 14,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         }
@@ -914,8 +971,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:hospital",
         "pack:m096_gl_hospitals_civic",
         "country:global",
@@ -936,7 +991,9 @@
         "research-hospital",
         "clinical-tower",
         "helipad",
-        "hospital"
+        "hospital",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1083,6 +1140,17 @@
           "x": 2,
           "y": 12,
           "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 13,
+          "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -1161,6 +1229,17 @@
           "x": 0,
           "y": 12,
           "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
+          "w": 2,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -1238,6 +1317,17 @@
           "macro": "wall_span",
           "x": 8,
           "y": 12,
+          "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 13,
           "w": 2,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -1301,24 +1391,25 @@
           "y": 11
         },
         {
-          "part": "gl_win_casement_lit",
+          "part": "gl_win_casement_lit_gf2",
           "x": 1,
           "y": 12
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 4,
           "y": 12
         },
         {
-          "part": "gl_win_casement_lit",
+          "part": "gl_win_casement_lit_gf2",
           "x": 8,
           "y": 12
         }
       ],
-      "dualCells": 22,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m096_gl_hospitals_civic/assembled/m096_medical_research_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m096_gl_hospitals_civic/assembled/m096_medical_research_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m096_ambulance_ems_station",
@@ -1331,18 +1422,18 @@
       "style": "gl-ems-depot",
       "interior": "ems_station",
       "width": 9,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -1353,8 +1444,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:hospital",
         "pack:m096_gl_hospitals_civic",
         "country:global",
@@ -1375,7 +1464,9 @@
         "ambulance-station",
         "paramedic",
         "emergency",
-        "dispatch"
+        "dispatch",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -1437,6 +1528,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 5,
+          "w": 9,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
           "w": 9,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
@@ -1500,19 +1602,20 @@
           "y": 4
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 5,
           "y": 5
         }
       ],
-      "dualCells": 20,
+      "dualCells": 24,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m096_gl_hospitals_civic/assembled/m096_ambulance_ems_station.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m096_gl_hospitals_civic/assembled/m096_ambulance_ems_station.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m096_rehab_maternity_clinic",
@@ -1525,12 +1628,12 @@
       "style": "gl-warm-clinic",
       "interior": "clinic",
       "width": 11,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -1541,8 +1644,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:hospital",
         "pack:m096_gl_hospitals_civic",
         "country:global",
@@ -1562,7 +1663,9 @@
         "clinic",
         "rehabilitation",
         "specialty-hospital",
-        "healthcare"
+        "healthcare",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1649,6 +1752,17 @@
           "x": 3,
           "y": 7,
           "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
+          "w": 5,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -1718,6 +1832,17 @@
           "x": 0,
           "y": 7,
           "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 3,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -1787,6 +1912,17 @@
           "x": 8,
           "y": 7,
           "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
+          "w": 3,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -1839,24 +1975,25 @@
           "y": 6
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 8,
           "y": 7
         }
       ],
-      "dualCells": 18,
+      "dualCells": 24,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m096_gl_hospitals_civic/assembled/m096_rehab_maternity_clinic.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m096_gl_hospitals_civic/assembled/m096_rehab_maternity_clinic.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m096_supreme_courthouse",
@@ -1869,24 +2006,24 @@
       "style": "gl-neoclassical-courthouse",
       "interior": "courthouse",
       "width": 16,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 13,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -1897,8 +2034,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m096_gl_hospitals_civic",
         "country:global",
@@ -1920,7 +2055,9 @@
         "courthouse",
         "justice",
         "neoclassical",
-        "pediment"
+        "pediment",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2031,6 +2168,17 @@
           "x": 4,
           "y": 10,
           "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 11,
+          "w": 8,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -2136,6 +2284,17 @@
           "x": 0,
           "y": 10,
           "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -2240,6 +2399,17 @@
           "macro": "wall_span",
           "x": 12,
           "y": 10,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 12,
+          "y": 11,
           "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -2353,34 +2523,35 @@
           "y": 8
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 5,
           "y": 10
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 7,
           "y": 10
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 10,
           "y": 10
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 13,
           "y": 10
         }
       ],
-      "dualCells": 37,
+      "dualCells": 45,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m096_gl_hospitals_civic/assembled/m096_supreme_courthouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m096_gl_hospitals_civic/assembled/m096_supreme_courthouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m096_district_courthouse",
@@ -2393,18 +2564,18 @@
       "style": "gl-classical-civic",
       "interior": "courthouse",
       "width": 12,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 8,
+          "y": 9,
           "w": 1,
           "h": 1
         }
@@ -2415,8 +2586,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m096_gl_hospitals_civic",
         "country:global",
@@ -2437,7 +2606,9 @@
         "courthouse",
         "registry",
         "justice",
-        "pediment"
+        "pediment",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2536,6 +2707,17 @@
           "x": 0,
           "y": 8,
           "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 12,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -2618,29 +2800,30 @@
           "y": 6
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "gl_win_casement_lit",
+          "part": "gl_win_casement_lit_gf2",
           "x": 8,
           "y": 8
         },
         {
-          "part": "gl_door_apt_1x1",
+          "part": "gl_door_apt_1x2",
           "x": 10,
           "y": 8
         }
       ],
-      "dualCells": 26,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m096_gl_hospitals_civic/assembled/m096_district_courthouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m096_gl_hospitals_civic/assembled/m096_district_courthouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m096_modern_justice_center",
@@ -2653,12 +2836,12 @@
       "style": "gl-modern-justice",
       "interior": "courthouse",
       "width": 11,
-      "height": 11,
+      "height": 12,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -2669,8 +2852,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:civic",
         "pack:m096_gl_hospitals_civic",
         "country:global",
@@ -2690,7 +2871,9 @@
         "justice-center",
         "prosecutor",
         "courthouse",
-        "modern-civic"
+        "modern-civic",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2813,6 +2996,17 @@
           "x": 2,
           "y": 10,
           "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 11,
+          "w": 7,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -2903,6 +3097,17 @@
           "x": 0,
           "y": 10,
           "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 2,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -2992,6 +3197,17 @@
           "macro": "wall_span",
           "x": 9,
           "y": 10,
+          "w": 2,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 11,
           "w": 2,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -3050,24 +3266,25 @@
           "y": 9
         },
         {
-          "part": "gl_win_casement_lit",
+          "part": "gl_win_casement_lit_gf2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 4,
           "y": 10
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 7,
           "y": 10
         }
       ],
-      "dualCells": 19,
+      "dualCells": 24,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m096_gl_hospitals_civic/assembled/m096_modern_justice_center.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m096_gl_hospitals_civic/assembled/m096_modern_justice_center.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m096_grand_city_hall",
@@ -3080,24 +3297,24 @@
       "style": "gl-grand-city-hall",
       "interior": "city_hall",
       "width": 16,
-      "height": 12,
+      "height": 13,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 12,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -3108,8 +3325,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m096_gl_hospitals_civic",
         "country:global",
@@ -3131,7 +3346,9 @@
         "municipal",
         "council-chamber",
         "clock-cupola",
-        "government"
+        "government",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3254,6 +3471,17 @@
           "x": 5,
           "y": 11,
           "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 12,
+          "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -3371,6 +3599,17 @@
           "x": 2,
           "y": 11,
           "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 12,
+          "w": 3,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -3487,6 +3726,17 @@
           "macro": "wall_span",
           "x": 11,
           "y": 11,
+          "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 12,
           "w": 3,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -3577,6 +3827,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 11,
+          "w": 2,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
           "w": 2,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -3667,6 +3928,17 @@
           "macro": "wall_span",
           "x": 14,
           "y": 11,
+          "w": 2,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 14,
+          "y": 12,
           "w": 2,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -3780,34 +4052,35 @@
           "y": 9
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 2,
           "y": 11
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 5,
           "y": 11
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 7,
           "y": 11
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 10,
           "y": 11
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 12,
           "y": 11
         }
       ],
-      "dualCells": 35,
+      "dualCells": 43,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m096_gl_hospitals_civic/assembled/m096_grand_city_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m096_gl_hospitals_civic/assembled/m096_grand_city_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m096_modern_civic_plaza_hall",
@@ -3820,18 +4093,18 @@
       "style": "gl-modern-city-hall",
       "interior": "city_hall",
       "width": 14,
-      "height": 10,
-      "tier": "medium",
+      "height": 11,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -3842,8 +4115,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m096_gl_hospitals_civic",
         "country:global",
@@ -3863,7 +4134,9 @@
         "modern-city-hall",
         "civic-plaza",
         "assembly-hall",
-        "municipal"
+        "municipal",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3974,6 +4247,17 @@
           "x": 0,
           "y": 9,
           "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 8,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -4063,6 +4347,17 @@
           "macro": "wall_span",
           "x": 8,
           "y": 9,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 10,
           "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -4141,24 +4436,25 @@
           "y": 8
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 2,
           "y": 9
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 10,
           "y": 9
         }
       ],
-      "dualCells": 30,
+      "dualCells": 36,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m096_gl_hospitals_civic/assembled/m096_modern_civic_plaza_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m096_gl_hospitals_civic/assembled/m096_modern_civic_plaza_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m096_district_ward_office",
@@ -4171,12 +4467,12 @@
       "style": "gl-ward-office",
       "interior": "ward_office",
       "width": 9,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -4187,8 +4483,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:civic",
         "pack:m096_gl_hospitals_civic",
         "country:global",
@@ -4208,7 +4502,9 @@
         "ward-office",
         "district-hall",
         "municipal-office",
-        "public-service"
+        "public-service",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4295,6 +4591,17 @@
           "x": 0,
           "y": 7,
           "w": 9,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
           "left": "gl_wall_panelka_gf_l",
           "mids": [
             "gl_wall_panelka_gf_m"
@@ -4367,24 +4674,25 @@
           "y": 6
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 6,
           "y": 7
         }
       ],
-      "dualCells": 23,
+      "dualCells": 29,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m096_gl_hospitals_civic/assembled/m096_district_ward_office.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m096_gl_hospitals_civic/assembled/m096_district_ward_office.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m096_metro_police_hq",
@@ -4397,24 +4705,24 @@
       "style": "gl-police-hq",
       "interior": "police_hq",
       "width": 14,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -4425,8 +4733,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m096_gl_hospitals_civic",
         "country:global",
@@ -4447,7 +4753,9 @@
         "police-headquarters",
         "law-enforcement",
         "precinct",
-        "security"
+        "security",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4570,6 +4878,17 @@
           "x": 3,
           "y": 10,
           "w": 8,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 11,
+          "w": 8,
           "left": "gl_wall_panelka_gf_l",
           "mids": [
             "gl_wall_panelka_gf_m"
@@ -4660,6 +4979,17 @@
           "x": 0,
           "y": 10,
           "w": 3,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 3,
           "left": "gl_wall_panelka_gf_l",
           "mids": [
             "gl_wall_panelka_gf_m"
@@ -4749,6 +5079,17 @@
           "macro": "wall_span",
           "x": 11,
           "y": 10,
+          "w": 3,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 11,
           "w": 3,
           "left": "gl_wall_panelka_gf_l",
           "mids": [
@@ -4887,34 +5228,35 @@
           "y": 9
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "gl_win_casement_lit",
+          "part": "gl_win_casement_lit_gf2",
           "x": 4,
           "y": 10
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 6,
           "y": 10
         },
         {
-          "part": "gl_win_casement_lit",
+          "part": "gl_win_casement_lit_gf2",
           "x": 9,
           "y": 10
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 11,
           "y": 10
         }
       ],
-      "dualCells": 43,
+      "dualCells": 51,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m096_gl_hospitals_civic/assembled/m096_metro_police_hq.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m096_gl_hospitals_civic/assembled/m096_metro_police_hq.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m096_district_police_precinct",
@@ -4927,12 +5269,12 @@
       "style": "gl-police-precinct",
       "interior": "police_station",
       "width": 9,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -4943,8 +5285,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m096_gl_hospitals_civic",
         "country:global",
@@ -4963,7 +5303,9 @@
         "police-station",
         "precinct",
         "law-enforcement",
-        "patrol"
+        "patrol",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -5038,6 +5380,17 @@
           "x": 0,
           "y": 6,
           "w": 9,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
           "left": "gl_wall_panelka_gf_l",
           "mids": [
             "gl_wall_panelka_gf_m"
@@ -5090,24 +5443,25 @@
           "y": 5
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 17,
+      "dualCells": 23,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m096_gl_hospitals_civic/assembled/m096_district_police_precinct.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m096_gl_hospitals_civic/assembled/m096_district_police_precinct.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m096_coastal_police_box",
@@ -5120,12 +5474,12 @@
       "style": "gl-police-post",
       "interior": "police_box",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -5136,8 +5490,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:civic",
         "pack:m096_gl_hospitals_civic",
         "country:global",
@@ -5156,7 +5508,9 @@
         "police-box",
         "police-post",
         "sub-station",
-        "patrol"
+        "patrol",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5219,6 +5573,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -5256,24 +5621,25 @@
           "y": 4
         },
         {
-          "part": "gl_win_casement_lit",
+          "part": "gl_win_casement_lit_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 2,
           "y": 5
         },
         {
-          "part": "gl_win_casement_lit",
+          "part": "gl_win_casement_lit_gf2",
           "x": 4,
           "y": 5
         }
       ],
-      "dualCells": 12,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m096_gl_hospitals_civic/assembled/m096_coastal_police_box.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m096_gl_hospitals_civic/assembled/m096_coastal_police_box.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m096_central_fire_station",
@@ -5286,30 +5652,30 @@
       "style": "gl-fire-hq",
       "interior": "fire_station",
       "width": 13,
-      "height": 9,
+      "height": 10,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 8,
+          "y": 9,
           "w": 1,
           "h": 1
         }
@@ -5320,8 +5686,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:civic",
         "pack:m096_gl_hospitals_civic",
         "country:global",
@@ -5342,7 +5706,9 @@
         "firehouse",
         "rescue-hq",
         "hose-tower",
-        "emergency"
+        "emergency",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -5440,6 +5806,17 @@
           "macro": "wall_span",
           "x": 9,
           "y": 8,
+          "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 9,
           "w": 4,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
@@ -5518,6 +5895,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 9,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 9,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
@@ -5596,34 +5984,35 @@
           "y": 7
         },
         {
-          "part": "m096_door_fire_bay_2x1",
+          "part": "m096_door_fire_bay_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "m096_door_fire_bay_2x1",
+          "part": "m096_door_fire_bay_2x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "m096_door_fire_bay_2x1",
+          "part": "m096_door_fire_bay_2x2",
           "x": 7,
           "y": 8
         },
         {
-          "part": "gl_door_apt_1x1",
+          "part": "gl_door_apt_1x2",
           "x": 10,
           "y": 8
         },
         {
-          "part": "gl_win_casement_lit",
+          "part": "gl_win_casement_lit_gf2",
           "x": 11,
           "y": 8
         }
       ],
-      "dualCells": 24,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m096_gl_hospitals_civic/assembled/m096_central_fire_station.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m096_gl_hospitals_civic/assembled/m096_central_fire_station.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m096_neighborhood_firehouse",
@@ -5636,24 +6025,24 @@
       "style": "gl-classic-firehouse",
       "interior": "fire_station",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 6,
+          "y": 7,
           "w": 1,
           "h": 1
         }
@@ -5664,8 +6053,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:civic",
         "pack:m096_gl_hospitals_civic",
         "country:global",
@@ -5684,7 +6071,9 @@
         "firehouse",
         "fire-station",
         "rescue",
-        "engine-bay"
+        "engine-bay",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -5762,6 +6151,17 @@
           "x": 0,
           "y": 6,
           "w": 8,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
             "gl_wall_industrial_gf_m"
@@ -5799,24 +6199,25 @@
           "y": 5
         },
         {
-          "part": "m096_door_fire_bay_2x1",
+          "part": "m096_door_fire_bay_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "m096_door_fire_bay_2x1",
+          "part": "m096_door_fire_bay_2x2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "gl_door_apt_1x1",
+          "part": "gl_door_apt_1x2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 10,
+      "dualCells": 11,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m096_gl_hospitals_civic/assembled/m096_neighborhood_firehouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m096_gl_hospitals_civic/assembled/m096_neighborhood_firehouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m096_central_post_office",
@@ -5829,18 +6230,18 @@
       "style": "gl-heritage-post-office",
       "interior": "post_office",
       "width": 13,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -5851,8 +6252,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m096_gl_hospitals_civic",
         "country:global",
@@ -5873,7 +6272,9 @@
         "central-post",
         "postal-service",
         "mail",
-        "cupola"
+        "cupola",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5972,6 +6373,17 @@
           "x": 4,
           "y": 8,
           "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
+          "w": 5,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -6053,6 +6465,17 @@
           "x": 0,
           "y": 8,
           "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -6133,6 +6556,17 @@
           "macro": "wall_span",
           "x": 9,
           "y": 8,
+          "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 9,
           "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -6196,24 +6630,25 @@
           "y": 7
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 10,
           "y": 8
         }
       ],
-      "dualCells": 25,
+      "dualCells": 31,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m096_gl_hospitals_civic/assembled/m096_central_post_office.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m096_gl_hospitals_civic/assembled/m096_central_post_office.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m096_modern_postal_hub",
@@ -6226,18 +6661,18 @@
       "style": "gl-modern-post",
       "interior": "post_office",
       "width": 10,
-      "height": 7,
-      "tier": "small",
+      "height": 8,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -6248,8 +6683,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:civic",
         "pack:m096_gl_hospitals_civic",
         "country:global",
@@ -6269,7 +6702,9 @@
         "post-office",
         "postal-hub",
         "parcel-sorting",
-        "mail-depot"
+        "mail-depot",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -6343,6 +6778,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -6413,6 +6859,17 @@
           "x": 6,
           "y": 6,
           "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 4,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
             "gl_wall_industrial_gf_m"
@@ -6460,24 +6917,25 @@
           "y": 5
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 7,
           "y": 6
         }
       ],
-      "dualCells": 19,
+      "dualCells": 25,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m096_gl_hospitals_civic/assembled/m096_modern_postal_hub.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m096_gl_hospitals_civic/assembled/m096_modern_postal_hub.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m096_diplomatic_embassy",
@@ -6490,18 +6948,18 @@
       "style": "gl-diplomatic-embassy",
       "interior": "embassy",
       "width": 12,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 5,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 9,
+          "y": 10,
           "w": 1,
           "h": 1
         }
@@ -6512,8 +6970,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m096_gl_hospitals_civic",
         "country:global",
@@ -6534,7 +6990,9 @@
         "consulate",
         "diplomatic",
         "chancery",
-        "flag-cupola"
+        "flag-cupola",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -6645,6 +7103,17 @@
           "x": 3,
           "y": 9,
           "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 10,
+          "w": 6,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -6738,6 +7207,17 @@
           "x": 0,
           "y": 9,
           "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 3,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -6831,6 +7311,17 @@
           "x": 9,
           "y": 9,
           "w": 3,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 10,
+          "w": 3,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -6898,24 +7389,25 @@
           "y": 7
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "gl_door_apt_1x1",
+          "part": "gl_door_apt_1x2",
           "x": 10,
           "y": 9
         }
       ],
-      "dualCells": 23,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m096_gl_hospitals_civic/assembled/m096_diplomatic_embassy.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m096_gl_hospitals_civic/assembled/m096_diplomatic_embassy.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m096_public_welfare_center",
@@ -6928,18 +7420,18 @@
       "style": "gl-welfare-center",
       "interior": "welfare_center",
       "width": 11,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1
         }
@@ -6950,8 +7442,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m096_gl_hospitals_civic",
         "country:global",
@@ -6971,7 +7461,9 @@
         "welfare-center",
         "public-health",
         "community-center",
-        "social-services"
+        "social-services",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -7058,6 +7550,17 @@
           "x": 0,
           "y": 7,
           "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -7127,6 +7630,17 @@
           "x": 7,
           "y": 7,
           "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 8,
+          "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -7189,29 +7703,30 @@
           "y": 6
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "gl_door_apt_1x1",
+          "part": "gl_door_apt_1x2",
           "x": 8,
           "y": 7
         },
         {
-          "part": "gl_win_casement_lit",
+          "part": "gl_win_casement_lit_gf2",
           "x": 9,
           "y": 7
         }
       ],
-      "dualCells": 21,
+      "dualCells": 27,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m096_gl_hospitals_civic/assembled/m096_public_welfare_center.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m096_gl_hospitals_civic/assembled/m096_public_welfare_center.png",
+      "tallGroundFloor": true
     }
   ]
 }

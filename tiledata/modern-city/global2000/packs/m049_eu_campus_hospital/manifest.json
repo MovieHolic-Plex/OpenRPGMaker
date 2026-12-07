@@ -4,7 +4,7 @@
   "region": "eu",
   "title": "유럽 대학·병원·교회·문화시설 20종",
   "count": 20,
-  "uniqueTilesInPack": 216,
+  "uniqueTilesInPack": 238,
   "buildings": [
     {
       "id": "m049_01_eu_uni_quad_wing",
@@ -17,26 +17,26 @@
       "style": "eu",
       "interior": "university",
       "width": 14,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 6,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1,
           "label": "대학 본관 중앙 아치 정문"
         },
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 1,
           "h": 1,
           "label": "서측 강의동 출입구"
         },
         {
           "x": 12,
-          "y": 8,
+          "y": 9,
           "w": 1,
           "h": 1,
           "label": "동측 학부동 출입구"
@@ -48,8 +48,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m049_eu_campus_hospital",
         "country:eu",
@@ -67,7 +65,9 @@
         "quadrangle",
         "campus",
         "stone",
-        "historic"
+        "historic",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -156,6 +156,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 14,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 14,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -258,6 +269,17 @@
           "macro": "wall_span",
           "x": 5,
           "y": 8,
+          "w": 4,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 9,
           "w": 4,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -431,37 +453,37 @@
           "y": 7
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 6,
           "y": 8
         },
         {
-          "part": "eu_door_med_1x1",
+          "part": "eu_door_med_1x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "eu_door_med_1x1",
+          "part": "eu_door_med_1x2",
           "x": 12,
           "y": 8
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 3,
           "y": 8
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 9,
           "y": 8
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 10,
           "y": 8
         },
@@ -481,9 +503,10 @@
           "y": 2
         }
       ],
-      "dualCells": 48,
+      "dualCells": 56,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m049_eu_campus_hospital/assembled/m049_01_eu_uni_quad_wing.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m049_eu_campus_hospital/assembled/m049_01_eu_uni_quad_wing.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m049_02_eu_science_research_hall",
@@ -496,19 +519,19 @@
       "style": "eu",
       "interior": "university",
       "width": 14,
-      "height": 10,
-      "tier": "medium",
+      "height": 11,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 10,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1,
           "label": "과학연구동 유리 아트리움 정문"
         },
         {
           "x": 3,
-          "y": 9,
+          "y": 10,
           "w": 1,
           "h": 1,
           "label": "실험실 연구동 출입구"
@@ -520,8 +543,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m049_eu_campus_hospital",
         "country:eu",
@@ -539,7 +560,9 @@
         "research",
         "lab",
         "university",
-        "modern"
+        "modern",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -637,6 +660,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 9,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 9,
           "left": "eu_wall_nordic_gf_l",
           "mids": [
@@ -751,6 +785,17 @@
           "macro": "wall_span",
           "x": 8,
           "y": 9,
+          "w": 6,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 10,
           "w": 6,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
@@ -889,12 +934,12 @@
           "y": 7
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 5,
           "y": 9
         },
@@ -904,12 +949,12 @@
           "y": 8
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 10,
           "y": 9
         },
         {
-          "part": "gl_door_apt_1x1",
+          "part": "gl_door_apt_1x2",
           "x": 3,
           "y": 9
         },
@@ -939,9 +984,10 @@
           "y": 0
         }
       ],
-      "dualCells": 46,
+      "dualCells": 53,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m049_eu_campus_hospital/assembled/m049_02_eu_science_research_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m049_eu_campus_hospital/assembled/m049_02_eu_science_research_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m049_03_eu_collegiate_library",
@@ -954,26 +1000,26 @@
       "style": "eu",
       "interior": "library",
       "width": 14,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 6,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1,
           "label": "중앙 도서관 정문"
         },
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1,
           "label": "서편 고문서 열람실 입구"
         },
         {
           "x": 11,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1,
           "label": "동편 자료실 입구"
@@ -985,8 +1031,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m049_eu_campus_hospital",
         "country:eu",
@@ -1003,7 +1047,9 @@
         "library",
         "collegiate",
         "university",
-        "campus"
+        "campus",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1089,6 +1135,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 14,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 14,
           "left": "eu_wall_ochre_gf_l",
           "mids": [
@@ -1191,6 +1248,17 @@
           "macro": "wall_span",
           "x": 4,
           "y": 8,
+          "w": 6,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
           "w": 6,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -1304,27 +1372,27 @@
           "y": 7
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 6,
           "y": 8
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 11,
           "y": 8
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 9,
           "y": 8
         },
@@ -1344,9 +1412,10 @@
           "y": 1
         }
       ],
-      "dualCells": 38,
+      "dualCells": 46,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m049_eu_campus_hospital/assembled/m049_03_eu_collegiate_library.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m049_eu_campus_hospital/assembled/m049_03_eu_collegiate_library.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m049_04_eu_brick_student_dorm",
@@ -1359,19 +1428,19 @@
       "style": "eu",
       "interior": "apartment",
       "width": 12,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 5,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1,
           "label": "기숙사 중앙 현관"
         },
         {
           "x": 10,
-          "y": 9,
+          "y": 10,
           "w": 1,
           "h": 1,
           "label": "동측 계단실 출입구"
@@ -1383,8 +1452,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m049_eu_campus_hospital",
         "country:eu",
@@ -1401,7 +1468,9 @@
         "residence-hall",
         "brick",
         "university",
-        "campus"
+        "campus",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1514,6 +1583,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 12,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 12,
           "left": "eu_wall_victorian_gf_l",
           "mids": [
@@ -1717,17 +1797,17 @@
           "y": 7
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 3,
           "y": 9
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 8,
           "y": 9
         },
@@ -1737,12 +1817,12 @@
           "y": 8
         },
         {
-          "part": "eu_door_pub_2x1",
+          "part": "eu_door_pub_2x2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "eu_door_med_1x1",
+          "part": "eu_door_med_1x2",
           "x": 10,
           "y": 9
         },
@@ -1767,9 +1847,10 @@
           "y": 1
         }
       ],
-      "dualCells": 53,
+      "dualCells": 61,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m049_eu_campus_hospital/assembled/m049_04_eu_brick_student_dorm.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m049_eu_campus_hospital/assembled/m049_04_eu_brick_student_dorm.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m049_05_eu_gymnasium_lycee",
@@ -1782,26 +1863,26 @@
       "style": "eu",
       "interior": "school",
       "width": 14,
-      "height": 8,
-      "tier": "small",
+      "height": 9,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 6,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1,
           "label": "김나지움 중앙 현관"
         },
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1,
           "label": "서편 교실동 출입구"
         },
         {
           "x": 12,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1,
           "label": "동편 강당동 출입구"
@@ -1813,8 +1894,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:civic",
         "pack:m049_eu_campus_hospital",
         "country:eu",
@@ -1831,7 +1910,9 @@
         "gymnasium",
         "lycee",
         "high-school",
-        "school"
+        "school",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1908,6 +1989,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 14,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 14,
           "left": "eu_wall_ochre_gf_l",
           "mids": [
@@ -1998,6 +2090,17 @@
           "macro": "wall_span",
           "x": 5,
           "y": 7,
+          "w": 4,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
           "w": 4,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -2151,37 +2254,37 @@
           "y": 6
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 6,
           "y": 7
         },
         {
-          "part": "eu_door_med_1x1",
+          "part": "eu_door_med_1x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "eu_door_med_1x1",
+          "part": "eu_door_med_1x2",
           "x": 12,
           "y": 7
         },
         {
-          "part": "eu_win_casement",
+          "part": "eu_win_casement_gf2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "eu_win_casement",
+          "part": "eu_win_casement_gf2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "eu_win_casement",
+          "part": "eu_win_casement_gf2",
           "x": 9,
           "y": 7
         },
         {
-          "part": "eu_win_casement",
+          "part": "eu_win_casement_gf2",
           "x": 10,
           "y": 7
         },
@@ -2201,9 +2304,10 @@
           "y": 1
         }
       ],
-      "dualCells": 42,
+      "dualCells": 50,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m049_eu_campus_hospital/assembled/m049_05_eu_gymnasium_lycee.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m049_eu_campus_hospital/assembled/m049_05_eu_gymnasium_lycee.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m049_06_eu_stone_primary_school",
@@ -2216,19 +2320,19 @@
       "style": "eu",
       "interior": "school",
       "width": 10,
-      "height": 7,
-      "tier": "small",
+      "height": 8,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1,
           "label": "초등학교 정문"
         },
         {
           "x": 8,
-          "y": 6,
+          "y": 7,
           "w": 1,
           "h": 1,
           "label": "운동장 쪽문"
@@ -2240,8 +2344,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:civic",
         "pack:m049_eu_campus_hospital",
         "country:eu",
@@ -2257,7 +2359,9 @@
         "primary-school",
         "elementary",
         "school",
-        "neighborhood"
+        "neighborhood",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2335,6 +2439,17 @@
           "x": 0,
           "y": 6,
           "w": 10,
+          "left": "eu_wall_med_l",
+          "mids": [
+            "eu_wall_med_mA"
+          ],
+          "right": "eu_wall_med_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
           "left": "eu_wall_med_gf_l",
           "mids": [
             "eu_wall_med_gf_m"
@@ -2407,17 +2522,17 @@
           "y": 5
         },
         {
-          "part": "eu_door_pub_2x1",
+          "part": "eu_door_pub_2x2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "eu_door_med_1x1",
+          "part": "eu_door_med_1x2",
           "x": 8,
           "y": 6
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
@@ -2447,9 +2562,10 @@
           "y": 1
         }
       ],
-      "dualCells": 25,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m049_eu_campus_hospital/assembled/m049_06_eu_stone_primary_school.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m049_eu_campus_hospital/assembled/m049_06_eu_stone_primary_school.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m049_07_eu_metro_univ_hospital",
@@ -2462,26 +2578,26 @@
       "style": "eu",
       "interior": "hospital",
       "width": 15,
-      "height": 13,
+      "height": 14,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 6,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1,
           "label": "대학병원 메인 로비"
         },
         {
           "x": 1,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1,
           "label": "권역응급센터 구급차 베이"
         },
         {
           "x": 12,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1,
           "label": "외래진료동 출입구"
@@ -2493,8 +2609,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m049_eu_campus_hospital",
         "country:eu",
@@ -2511,7 +2625,9 @@
         "hospital",
         "university-hospital",
         "helipad",
-        "medical"
+        "medical",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2597,6 +2713,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 12,
+          "w": 15,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
           "w": 15,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -2736,6 +2863,17 @@
           "x": 2,
           "y": 12,
           "w": 11,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 13,
+          "w": 11,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -2854,6 +2992,17 @@
           "macro": "wall_span",
           "x": 5,
           "y": 12,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 13,
           "w": 5,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
@@ -3127,27 +3276,27 @@
           "y": 11
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 1,
           "y": 12
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 6,
           "y": 12
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 12,
           "y": 12
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 4,
           "y": 12
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 9,
           "y": 12
         },
@@ -3177,9 +3326,10 @@
           "y": 5
         }
       ],
-      "dualCells": 86,
+      "dualCells": 96,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m049_eu_campus_hospital/assembled/m049_07_eu_metro_univ_hospital.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m049_eu_campus_hospital/assembled/m049_07_eu_metro_univ_hospital.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m049_08_eu_historic_redcross_clinic",
@@ -3192,26 +3342,26 @@
       "style": "eu",
       "interior": "hospital",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "small",
       "doorEvents": [
         {
           "x": 5,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1,
           "label": "적십자 병원 정문"
         },
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1,
           "label": "서편 진료실 출입구"
         },
         {
           "x": 10,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1,
           "label": "동편 응급실 출입구"
@@ -3223,8 +3373,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:civic",
         "pack:m049_eu_campus_hospital",
         "country:eu",
@@ -3241,7 +3389,9 @@
         "red-cross",
         "clinic",
         "hospital",
-        "historic"
+        "historic",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -3318,6 +3468,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 12,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 12,
           "left": "eu_wall_victorian_gf_l",
           "mids": [
@@ -3408,6 +3569,17 @@
           "macro": "wall_span",
           "x": 4,
           "y": 7,
+          "w": 4,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
           "w": 4,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -3516,37 +3688,37 @@
           "y": 6
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "eu_door_med_1x1",
+          "part": "eu_door_med_1x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "eu_door_med_1x1",
+          "part": "eu_door_med_1x2",
           "x": 10,
           "y": 7
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 8,
           "y": 7
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 9,
           "y": 7
         },
@@ -3566,9 +3738,10 @@
           "y": 2
         }
       ],
-      "dualCells": 36,
+      "dualCells": 44,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m049_eu_campus_hospital/assembled/m049_08_eu_historic_redcross_clinic.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m049_eu_campus_hospital/assembled/m049_08_eu_historic_redcross_clinic.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m049_09_eu_corner_apotheke",
@@ -3581,12 +3754,12 @@
       "style": "eu",
       "interior": "pharmacy",
       "width": 7,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1,
           "label": "아포테케 약국 출입구"
@@ -3598,8 +3771,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m049_eu_campus_hospital",
         "country:eu",
@@ -3616,7 +3787,9 @@
         "pharmacy",
         "pharmacie",
         "clinic",
-        "corner"
+        "corner",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3694,6 +3867,17 @@
           "x": 0,
           "y": 6,
           "w": 7,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
           "left": "eu_wall_ochre_gf_l",
           "mids": [
             "eu_wall_ochre_gf_m"
@@ -3751,12 +3935,12 @@
           "y": 5
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "eu_door_pub_2x1",
+          "part": "eu_door_pub_2x2",
           "x": 4,
           "y": 6
         },
@@ -3766,9 +3950,10 @@
           "y": 1
         }
       ],
-      "dualCells": 17,
+      "dualCells": 21,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m049_eu_campus_hospital/assembled/m049_09_eu_corner_apotheke.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m049_eu_campus_hospital/assembled/m049_09_eu_corner_apotheke.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m049_10_eu_parish_stone_church",
@@ -3781,19 +3966,19 @@
       "style": "eu",
       "interior": "church",
       "width": 10,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1,
           "label": "성당 중앙 대문"
         },
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 1,
           "h": 1,
           "label": "측면 예배당 출입구"
@@ -3805,8 +3990,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m049_eu_campus_hospital",
         "country:eu",
@@ -3824,7 +4007,9 @@
         "church",
         "bell-gable",
         "stone",
-        "chapel"
+        "chapel",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3926,6 +4111,17 @@
           "x": 0,
           "y": 10,
           "w": 10,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 10,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
             "eu_wall_haussmann_gf_m"
@@ -4052,6 +4248,17 @@
           "x": 3,
           "y": 10,
           "w": 4,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 11,
+          "w": 4,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
             "eu_wall_haussmann_gf_m"
@@ -4129,17 +4336,17 @@
           "y": 8
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 4,
           "y": 10
         },
         {
-          "part": "eu_door_med_1x1",
+          "part": "eu_door_med_1x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "eu_win_arched",
+          "part": "eu_win_arched_gf2",
           "x": 8,
           "y": 10
         },
@@ -4149,9 +4356,10 @@
           "y": 0
         }
       ],
-      "dualCells": 22,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m049_eu_campus_hospital/assembled/m049_10_eu_parish_stone_church.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m049_eu_campus_hospital/assembled/m049_10_eu_parish_stone_church.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m049_11_eu_minimalist_concrete_church",
@@ -4164,19 +4372,19 @@
       "style": "eu",
       "interior": "church",
       "width": 9,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 5,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1,
           "label": "성당 유리 현관"
         },
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 1,
           "h": 1,
           "label": "종탑 사제관 출입구"
@@ -4188,8 +4396,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m049_eu_campus_hospital",
         "country:eu",
@@ -4206,7 +4412,9 @@
         "modern-church",
         "minimalist",
         "concrete",
-        "church"
+        "church",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4280,6 +4488,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 9,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -4395,6 +4614,17 @@
           "x": 0,
           "y": 9,
           "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 4,
           "left": "gl_wall_panelka_gf_l",
           "mids": [
             "gl_wall_panelka_gf_m"
@@ -4452,12 +4682,12 @@
           "y": 7
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "gl_door_apt_1x1",
+          "part": "gl_door_apt_1x2",
           "x": 1,
           "y": 9
         },
@@ -4472,9 +4702,10 @@
           "y": 3
         }
       ],
-      "dualCells": 19,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m049_eu_campus_hospital/assembled/m049_11_eu_minimalist_concrete_church.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m049_eu_campus_hospital/assembled/m049_11_eu_minimalist_concrete_church.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m049_12_eu_contemporary_art_gallery",
@@ -4487,19 +4718,19 @@
       "style": "eu",
       "interior": "museum",
       "width": 13,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 9,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1,
           "label": "현대미술관 유리 아트리움 정문"
         },
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1,
           "label": "조각 전시관 출입구"
@@ -4511,8 +4742,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m049_eu_campus_hospital",
         "country:eu",
@@ -4529,7 +4758,9 @@
         "art-gallery",
         "sculpture",
         "museum",
-        "kunsthalle"
+        "kunsthalle",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4603,6 +4834,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 8,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -4694,6 +4936,17 @@
           "x": 7,
           "y": 7,
           "w": 6,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 8,
+          "w": 6,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
             "gl_wall_glass_dubai_gf_m"
@@ -4756,17 +5009,17 @@
           "y": 6
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 9,
           "y": 7
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 4,
           "y": 7
         },
@@ -4786,9 +5039,10 @@
           "y": 0
         }
       ],
-      "dualCells": 28,
+      "dualCells": 34,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m049_eu_campus_hospital/assembled/m049_12_eu_contemporary_art_gallery.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m049_eu_campus_hospital/assembled/m049_12_eu_contemporary_art_gallery.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m049_13_eu_historic_cinema_theater",
@@ -4801,19 +5055,19 @@
       "style": "eu",
       "interior": "theater",
       "width": 11,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1,
           "label": "극장 중앙 로비 정문"
         },
         {
           "x": 6,
-          "y": 8,
+          "y": 9,
           "w": 1,
           "h": 1,
           "label": "매표소·소극장 입구"
@@ -4825,8 +5079,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m049_eu_campus_hospital",
         "country:eu",
@@ -4843,7 +5095,9 @@
         "cinema",
         "theater",
         "playhouse",
-        "historic"
+        "historic",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4932,6 +5186,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 11,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 11,
           "left": "eu_wall_victorian_gf_l",
           "mids": [
@@ -5035,6 +5300,17 @@
           "x": 3,
           "y": 8,
           "w": 5,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 9,
+          "w": 5,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
             "eu_wall_haussmann_gf_m"
@@ -5117,22 +5393,22 @@
           "y": 7
         },
         {
-          "part": "eu_door_pub_2x1",
+          "part": "eu_door_pub_2x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "eu_door_med_1x1",
+          "part": "eu_door_med_1x2",
           "x": 6,
           "y": 8
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 8,
           "y": 8
         },
@@ -5152,9 +5428,10 @@
           "y": 1
         }
       ],
-      "dualCells": 28,
+      "dualCells": 35,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m049_eu_campus_hospital/assembled/m049_13_eu_historic_cinema_theater.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m049_eu_campus_hospital/assembled/m049_13_eu_historic_cinema_theater.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m049_14_eu_botanical_conservatory",
@@ -5167,26 +5444,26 @@
       "style": "eu",
       "interior": "conservatory",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "small",
       "doorEvents": [
         {
           "x": 5,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1,
           "label": "중앙 유리온실 정문"
         },
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1,
           "label": "서편 열대식물관 입구"
         },
         {
           "x": 10,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1,
           "label": "동편 정원 출입구"
@@ -5198,8 +5475,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:civic",
         "pack:m049_eu_campus_hospital",
         "country:eu",
@@ -5215,7 +5490,9 @@
         "botanical",
         "conservatory",
         "glasshouse",
-        "greenhouse"
+        "greenhouse",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -5289,6 +5566,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 12,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 12,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
@@ -5380,6 +5668,17 @@
           "x": 4,
           "y": 7,
           "w": 4,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 4,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
             "eu_wall_haussmann_gf_m"
@@ -5447,17 +5746,17 @@
           "y": 6
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "eu_door_med_1x1",
+          "part": "eu_door_med_1x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "eu_door_med_1x1",
+          "part": "eu_door_med_1x2",
           "x": 10,
           "y": 7
         },
@@ -5477,9 +5776,10 @@
           "y": 1
         }
       ],
-      "dualCells": 28,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m049_eu_campus_hospital/assembled/m049_14_eu_botanical_conservatory.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m049_eu_campus_hospital/assembled/m049_14_eu_botanical_conservatory.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m049_15_eu_civic_planetarium",
@@ -5492,19 +5792,19 @@
       "style": "eu",
       "interior": "museum",
       "width": 10,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1,
           "label": "플라네타륨 중앙 출입구"
         },
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 1,
           "h": 1,
           "label": "천문관측소 출입구"
@@ -5516,8 +5816,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m049_eu_campus_hospital",
         "country:eu",
@@ -5533,7 +5831,9 @@
         "planetarium",
         "observatory",
         "astronomy",
-        "civic"
+        "civic",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5607,6 +5907,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 10,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 10,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -5710,6 +6021,17 @@
           "x": 3,
           "y": 8,
           "w": 4,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 9,
+          "w": 4,
           "left": "eu_wall_nordic_gf_l",
           "mids": [
             "eu_wall_nordic_gf_m"
@@ -5782,17 +6104,17 @@
           "y": 7
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "eu_door_med_1x1",
+          "part": "eu_door_med_1x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 7,
           "y": 8
         },
@@ -5812,9 +6134,10 @@
           "y": 2
         }
       ],
-      "dualCells": 25,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m049_eu_campus_hospital/assembled/m049_15_eu_civic_planetarium.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m049_eu_campus_hospital/assembled/m049_15_eu_civic_planetarium.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m049_16_eu_music_dance_academy",
@@ -5827,19 +6150,19 @@
       "style": "eu",
       "interior": "school",
       "width": 11,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1,
           "label": "음악·무용원 정문"
         },
         {
           "x": 9,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1,
           "label": "연습실 출입구"
@@ -5851,8 +6174,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m049_eu_campus_hospital",
         "country:eu",
@@ -5869,7 +6190,9 @@
         "music",
         "dance",
         "academy",
-        "conservatory"
+        "conservatory",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5958,6 +6281,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 11,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 11,
           "left": "eu_wall_ochre_gf_l",
           "mids": [
@@ -6066,17 +6400,17 @@
           "y": 6
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "eu_door_med_1x1",
+          "part": "eu_door_med_1x2",
           "x": 9,
           "y": 7
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
@@ -6101,9 +6435,10 @@
           "y": 1
         }
       ],
-      "dualCells": 31,
+      "dualCells": 36,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m049_eu_campus_hospital/assembled/m049_16_eu_music_dance_academy.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m049_eu_campus_hospital/assembled/m049_16_eu_music_dance_academy.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m049_17_eu_dental_clinic",
@@ -6116,12 +6451,12 @@
       "style": "eu",
       "interior": "clinic",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1,
           "label": "치과 클리닉 출입구"
@@ -6133,8 +6468,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m049_eu_campus_hospital",
         "country:eu",
@@ -6151,7 +6484,9 @@
         "clinic",
         "dentist",
         "medical",
-        "neighborhood"
+        "neighborhood",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -6214,6 +6549,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "eu_wall_nordic_gf_l",
           "mids": [
             "eu_wall_nordic_gf_m"
@@ -6256,12 +6602,12 @@
           "y": 4
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 3,
           "y": 5
         },
         {
-          "part": "eu_win_casement_lit",
+          "part": "eu_win_casement_lit_gf2",
           "x": 1,
           "y": 5
         },
@@ -6276,9 +6622,10 @@
           "y": 0
         }
       ],
-      "dualCells": 15,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m049_eu_campus_hospital/assembled/m049_17_eu_dental_clinic.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m049_eu_campus_hospital/assembled/m049_17_eu_dental_clinic.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m049_18_eu_medical_research_inst",
@@ -6291,19 +6638,19 @@
       "style": "eu",
       "interior": "hospital",
       "width": 13,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 5,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1,
           "label": "의학연구소 메인 로비"
         },
         {
           "x": 10,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1,
           "label": "연구장비 반입구"
@@ -6315,8 +6662,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m049_eu_campus_hospital",
         "country:eu",
@@ -6333,7 +6678,9 @@
         "medical-research",
         "institute",
         "biotech",
-        "lab"
+        "lab",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -6431,6 +6778,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 13,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 13,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -6706,17 +7064,17 @@
           "y": 8
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "eu_door_glass_2x1",
+          "part": "eu_door_glass_2x2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 10,
           "y": 9
         },
@@ -6741,9 +7099,10 @@
           "y": 0
         }
       ],
-      "dualCells": 58,
+      "dualCells": 64,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m049_eu_campus_hospital/assembled/m049_18_eu_medical_research_inst.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m049_eu_campus_hospital/assembled/m049_18_eu_medical_research_inst.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m049_19_eu_sports_rowing_club",
@@ -6756,19 +7115,19 @@
       "style": "eu",
       "interior": "gym",
       "width": 12,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 5,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1,
           "label": "조정 클럽하우스 정문"
         },
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1,
           "label": "보트하우스 격납고 출입구"
@@ -6780,8 +7139,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m049_eu_campus_hospital",
         "country:eu",
@@ -6798,7 +7155,9 @@
         "sports-club",
         "boathouse",
         "gym",
-        "athletic"
+        "athletic",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -6876,6 +7235,17 @@
           "x": 0,
           "y": 6,
           "w": 12,
+          "left": "eu_wall_nordic_l",
+          "mids": [
+            "eu_wall_nordic_mA"
+          ],
+          "right": "eu_wall_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
           "left": "eu_wall_nordic_gf_l",
           "mids": [
             "eu_wall_nordic_gf_m"
@@ -6948,17 +7318,17 @@
           "y": 5
         },
         {
-          "part": "eu_door_pub_2x1",
+          "part": "eu_door_pub_2x2",
           "x": 5,
           "y": 6
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "eu_win_shop_2x1",
+          "part": "eu_win_shop_2x1_gf2",
           "x": 9,
           "y": 6
         },
@@ -6988,9 +7358,10 @@
           "y": 1
         }
       ],
-      "dualCells": 28,
+      "dualCells": 34,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m049_eu_campus_hospital/assembled/m049_19_eu_sports_rowing_club.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m049_eu_campus_hospital/assembled/m049_19_eu_sports_rowing_club.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m049_20_eu_univ_senate_hall",
@@ -7003,26 +7374,26 @@
       "style": "eu",
       "interior": "university",
       "width": 14,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 6,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1,
           "label": "대학평의원회 중앙 대문"
         },
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1,
           "label": "서편 대강당 출입구"
         },
         {
           "x": 11,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1,
           "label": "동편 총장실·의전동 출입구"
@@ -7034,8 +7405,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m049_eu_campus_hospital",
         "country:eu",
@@ -7053,7 +7422,9 @@
         "university",
         "auditorium",
         "beaux-arts",
-        "grand"
+        "grand",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -7154,6 +7525,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 14,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 14,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -7280,6 +7662,17 @@
           "macro": "wall_span",
           "x": 4,
           "y": 10,
+          "w": 6,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 11,
           "w": 6,
           "left": "eu_wall_haussmann_gf_l",
           "mids": [
@@ -7463,17 +7856,17 @@
           "y": 9
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 6,
           "y": 10
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "eu_door_haussmann_2x1",
+          "part": "eu_door_haussmann_2x2",
           "x": 11,
           "y": 10
         },
@@ -7503,9 +7896,10 @@
           "y": 3
         }
       ],
-      "dualCells": 48,
+      "dualCells": 54,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m049_eu_campus_hospital/assembled/m049_20_eu_univ_senate_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m049_eu_campus_hospital/assembled/m049_20_eu_univ_senate_hall.png",
+      "tallGroundFloor": true
     }
   ]
 }

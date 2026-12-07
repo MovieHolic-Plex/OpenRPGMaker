@@ -562,18 +562,146 @@ def make_door_overlay(
     door_ramp: str,
     *,
     width_tiles: int = 1,
+    height_tiles: int = 1,
     style: str = "glass_auto",  # "glass_auto" | "wood_panel" | "shutter" | "sliding_jp" | "arched_portal" | "steel_apt"
     canopy_ramp: str | None = None,
 ) -> Image.Image:
-    """Create a 1x1 (16x16) or 2x1 (32x16) flush ground-floor entrance door overlay."""
+    """Create a 1x1/2x1 (16px) or 1x2/2x2/3x2/4x2 (32px, RPG-character-scale) flush entrance door overlay."""
     w = width_tiles * 16
-    im = Image.new("RGBA", (w, 16), TRANSPARENT)
+    h = height_tiles * 16
+    im = Image.new("RGBA", (w, h), TRANSPARENT)
     fr = ramp(frame_ramp)
     dr = ramp(door_ramp)
     cr = ramp(canopy_ramp) if canopy_ramp else fr
-    f_out, f_mid, f_hi = fr[0], fr[len(fr) // 2], fr[-1]
+    f_out, f_lo, f_mid, f_hi = fr[0], fr[min(len(fr) - 1, 1)], fr[len(fr) // 2], fr[-1]
     d_out, d_lo, d_mid, d_hi = dr[0], dr[min(len(dr) - 1, 1)], dr[len(dr) // 2], dr[-1]
     gl = ramp("glass")
+
+    if height_tiles >= 2:
+        x0, x1 = 2, w - 2
+        # Top architectural lintel / slim cornice overhang (y=0..3)
+        _fill(im, x0 - 1, 0, x1 + 1, 1, cr[0])
+        _fill(im, x0 - 1, 1, x1 + 1, 3, cr[min(len(cr) - 1, len(cr) // 2 + 1)])
+        _fill(im, x0 - 1, 3, x1 + 1, 4, cr[0])
+        # Full-height recessed stone/metal door jamb (y=4..30)
+        _fill(im, x0, 4, x1, h - 1, f_out)
+        _fill(im, x0 + 1, 4, x1 - 1, h - 2, f_mid)
+        # Grounded stone threshold step (y=30..31)
+        _fill(im, x0 - 1, h - 2, x1 + 1, h - 1, f_hi)
+        _fill(im, x0 - 1, h - 1, x1 + 1, h, f_out)
+
+        ix0, ix1 = x0 + 2, x1 - 2
+        mid = w // 2
+        # Transom bar divides upper fanlight/transom (y=5..9) from tall 20px RPG door leaves (y=11..29)
+        if style == "glass_auto":
+            # Illuminated upper transom glass (y=5..9)
+            _fill(im, ix0, 5, ix1, 9, gl[2])
+            _fill(im, ix0, 5, ix1, 6, gl[1])
+            for k in range(3):
+                if ix0 + 1 + k < ix1:
+                    _set(im, ix0 + 1 + k, 8 - k, gl[5])
+                if width_tiles >= 2 and mid + 2 + k < ix1:
+                    _set(im, mid + 2 + k, 8 - k, gl[5])
+            # Transom bar (y=9..11)
+            _fill(im, ix0, 9, ix1, 10, f_out)
+            _fill(im, ix0, 10, ix1, 11, f_hi)
+            # Tall glass automatic sliding doors (y=11..29 = 19px tall leaf, total opening 25px!)
+            _fill(im, ix0, 11, ix1, h - 2, gl[2])
+            _fill(im, ix0, 11, ix1, 13, gl[1])
+            # Bottom kickplate strip on glass door (y=26..29)
+            _fill(im, ix0, h - 5, ix1, h - 2, f_lo)
+            _fill(im, ix0, h - 5, ix1, h - 4, f_hi)
+            if width_tiles >= 2:
+                _fill(im, mid - 1, 5, mid + 1, h - 2, f_mid)
+                _fill(im, mid, 11, mid + 1, h - 2, f_out)
+                # Twin vertical brushed-metal pull bars (y=17..23)
+                _fill(im, mid - 3, 17, mid - 2, 23, f_hi)
+                _fill(im, mid + 2, 17, mid + 3, 23, f_hi)
+            else:
+                _fill(im, ix1 - 3, 18, ix1 - 2, 23, f_hi)
+            # Crisp 45-degree specular glass shine across tall panes
+            for k in range(8):
+                if ix0 + 2 + k < (mid - 2 if width_tiles >= 2 else ix1 - 1):
+                    _set(im, ix0 + 2 + k, 22 - k, gl[5])
+                if width_tiles >= 2 and mid + 2 + k < ix1 - 1:
+                    _set(im, mid + 2 + k, 22 - k, gl[5])
+        elif style == "sliding_jp":
+            # Upper kumiko wood lattice transom (y=5..9)
+            _fill(im, ix0, 5, ix1, 9, d_lo)
+            for gx in range(ix0 + 1, ix1 - 1, 3):
+                _fill(im, gx, 6, min(gx + 2, ix1 - 1), 8, rc("cream", 4))
+            _fill(im, ix0, 9, ix1, 10, d_out)
+            _fill(im, ix0, 10, ix1, 11, d_hi)
+            # Tall sliding timber shoji doors (y=11..29)
+            _fill(im, ix0, 11, ix1, h - 2, d_mid)
+            for gx in range(ix0 + 1, ix1 - 1, 4):
+                _fill(im, gx, 12, min(gx + 3, ix1 - 1), 23, rc("cream", 5))
+                _fill(im, gx, 15, min(gx + 3, ix1 - 1), 16, d_lo)
+                _fill(im, gx, 19, min(gx + 3, ix1 - 1), 20, d_lo)
+            # Lower solid cedar kick panel (y=24..29)
+            _fill(im, ix0, 24, ix1, h - 2, d_lo)
+            _fill(im, ix0, 24, ix1, 25, d_hi)
+            if width_tiles >= 2:
+                _fill(im, mid - 1, 11, mid + 1, h - 2, d_out)
+                _set(im, mid - 2, 20, d_out)
+                _set(im, mid + 1, 20, d_out)
+            else:
+                _set(im, ix1 - 2, 20, d_out)
+        elif style == "shutter":
+            # Deep top roll-up shutter drum housing (y=4..8)
+            _fill(im, ix0, 4, ix1, 8, f_lo)
+            _fill(im, ix0, 5, ix1, 6, f_hi)
+            _fill(im, ix0, 8, ix1, 9, f_out)
+            # Tall corrugated rolling shutter slats (y=9..29)
+            _fill(im, ix0, 9, ix1, h - 2, d_mid)
+            for y in range(10, h - 3, 2):
+                _fill(im, ix0, y, ix1, y + 1, d_lo)
+            _fill(im, ix0, h - 4, ix1, h - 2, d_hi)
+            _fill(im, mid - 2, h - 4, mid + 2, h - 3, d_out)
+        elif style == "arched_portal":
+            # Grand arched tympanum / stone fanlight (y=4..10)
+            _fill(im, ix0, 4, ix1, 10, f_lo)
+            _fill(im, ix0 + 2, 5, ix1 - 2, 10, gl[2])
+            _fill(im, ix0 + 4, 4, ix1 - 4, 6, gl[3])
+            _fill(im, mid, 4, mid + 1, 10, f_hi)
+            _fill(im, ix0, 10, ix1, 11, f_out)
+            _fill(im, ix0, 11, ix1, 12, f_hi)
+            # Tall carved double/single portal doors (y=12..29)
+            _fill(im, ix0, 12, ix1, h - 2, d_mid)
+            if width_tiles >= 2:
+                _fill(im, mid - 1, 12, mid + 1, h - 2, d_out)
+                for px0, px1 in ((ix0 + 1, mid - 2), (mid + 2, ix1 - 1)):
+                    if px1 - px0 >= 3:
+                        _fill(im, px0, 14, px1, 20, d_hi)
+                        _fill(im, px0 + 1, 15, px1 - 1, 19, d_lo)
+                        _fill(im, px0, 22, px1, 28, d_lo)
+                _set(im, mid - 2, 21, rc("yellow", 5))
+                _set(im, mid + 1, 21, rc("yellow", 5))
+            else:
+                _fill(im, ix0 + 1, 14, ix1 - 1, 20, d_hi)
+                _fill(im, ix0 + 1, 22, ix1 - 1, 28, d_lo)
+                _set(im, ix1 - 2, 21, rc("yellow", 5))
+        else:  # wood_panel / steel_apt
+            # Transom light above residential door (y=5..9)
+            _fill(im, ix0, 5, ix1, 9, gl[3] if style == "wood_panel" else gl[2])
+            _fill(im, ix0, 5, ix1, 6, gl[1])
+            _fill(im, ix0, 9, ix1, 10, f_out)
+            _fill(im, ix0, 10, ix1, 11, f_hi)
+            # Tall paneled wood/steel entrance door (y=11..29)
+            _fill(im, ix0, 11, ix1, h - 2, d_mid)
+            if width_tiles >= 2:
+                _fill(im, mid - 1, 11, mid + 1, h - 2, d_out)
+                for px0, px1 in ((ix0 + 1, mid - 2), (mid + 2, ix1 - 1)):
+                    if px1 - px0 >= 3:
+                        _fill(im, px0, 13, px1, 19, d_hi if style == "wood_panel" else gl[3])
+                        _fill(im, px0, 21, px1, 28, d_lo)
+                _set(im, mid - 2, 20, rc("yellow", 5))
+                _set(im, mid + 1, 20, rc("yellow", 5))
+            else:
+                _fill(im, ix0 + 1, 13, ix1 - 1, 19, d_hi if style == "wood_panel" else gl[3])
+                _fill(im, ix0 + 1, 21, ix1 - 1, 28, d_lo)
+                _set(im, ix1 - 2, 20, rc("yellow", 5))
+        return im
 
     x0, x1 = 2, w - 2
     # Outer recessed jamb

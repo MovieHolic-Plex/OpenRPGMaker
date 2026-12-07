@@ -4,7 +4,7 @@
   "region": "cn",
   "title": "중국 관공서·고속철역·문화궁전 20종",
   "count": 20,
-  "uniqueTilesInPack": 209,
+  "uniqueTilesInPack": 236,
   "buildings": [
     {
       "id": "m027_cn_gaotie_terminal",
@@ -17,30 +17,30 @@
       "style": "cn_modern_transit",
       "interior": "station",
       "width": 15,
-      "height": 10,
-      "tier": "small",
+      "height": 11,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 12,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -51,8 +51,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:transit",
         "pack:m027_cn_civic_palace",
         "country:cn",
@@ -70,7 +68,9 @@
         "gaotie",
         "crh",
         "high-speed-rail",
-        "train-station"
+        "train-station",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -144,6 +144,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 15,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 15,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -262,6 +273,17 @@
           "x": 3,
           "y": 9,
           "w": 9,
+          "left": "cn_wall_glass_l",
+          "mids": [
+            "cn_wall_glass_mA"
+          ],
+          "right": "cn_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 10,
+          "w": 9,
           "left": "cn_wall_glass_gf_l",
           "mids": [
             "cn_wall_glass_gf_m"
@@ -469,29 +491,30 @@
           "y": 8
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 8,
           "y": 9
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 12,
           "y": 9
         }
       ],
-      "dualCells": 58,
+      "dualCells": 66,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m027_cn_civic_palace/assembled/m027_cn_gaotie_terminal.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m027_cn_civic_palace/assembled/m027_cn_gaotie_terminal.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m027_cn_heritage_train_station",
@@ -504,30 +527,30 @@
       "style": "cn_heritage_rail",
       "interior": "station",
       "width": 13,
-      "height": 9,
+      "height": 10,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -538,8 +561,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:transit",
         "pack:m027_cn_civic_palace",
         "country:cn",
@@ -555,7 +576,9 @@
         "기차역",
         "heritage-station",
         "train-station",
-        "brick-station"
+        "brick-station",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -632,6 +655,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 13,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 13,
           "left": "cn_wall_shikumen_gf_l",
           "mids": [
@@ -738,6 +772,17 @@
           "x": 3,
           "y": 8,
           "w": 7,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 9,
+          "w": 7,
           "left": "cn_wall_shikumen_gf_l",
           "mids": [
             "cn_wall_shikumen_gf_m"
@@ -875,34 +920,35 @@
           "y": 7
         },
         {
-          "part": "cn_door_shikumen_2x1",
+          "part": "cn_door_shikumen_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "m027_door_palace_colonnade_2x1",
+          "part": "m027_door_palace_colonnade_2x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "cn_win_arched",
+          "part": "cn_win_arched_gf2",
           "x": 6,
           "y": 8
         },
         {
-          "part": "m027_door_palace_colonnade_2x1",
+          "part": "m027_door_palace_colonnade_2x2",
           "x": 7,
           "y": 8
         },
         {
-          "part": "cn_door_shikumen_2x1",
+          "part": "cn_door_shikumen_2x2",
           "x": 10,
           "y": 8
         }
       ],
-      "dualCells": 41,
+      "dualCells": 50,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m027_cn_civic_palace/assembled/m027_cn_heritage_train_station.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m027_cn_civic_palace/assembled/m027_cn_heritage_train_station.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m027_cn_metro_pavilion",
@@ -915,12 +961,12 @@
       "style": "cn_modern_transit",
       "interior": "station",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -931,8 +977,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:transit",
         "pack:m027_cn_civic_palace",
         "country:cn",
@@ -948,7 +992,9 @@
         "메트로",
         "metro",
         "subway",
-        "exit-pavilion"
+        "exit-pavilion",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1011,6 +1057,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "cn_wall_glass_l",
+          "mids": [
+            "cn_wall_glass_mA"
+          ],
+          "right": "cn_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "cn_wall_glass_gf_l",
           "mids": [
             "cn_wall_glass_gf_m"
@@ -1058,24 +1115,25 @@
           "y": 4
         },
         {
-          "part": "cn_win_casement_lit",
+          "part": "cn_win_casement_lit_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 2,
           "y": 5
         },
         {
-          "part": "cn_win_casement_lit",
+          "part": "cn_win_casement_lit_gf2",
           "x": 4,
           "y": 5
         }
       ],
-      "dualCells": 15,
+      "dualCells": 19,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m027_cn_civic_palace/assembled/m027_cn_metro_pavilion.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m027_cn_civic_palace/assembled/m027_cn_metro_pavilion.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m027_cn_municipal_hall",
@@ -1088,24 +1146,24 @@
       "style": "cn_civic",
       "interior": "office",
       "width": 14,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -1116,8 +1174,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m027_cn_civic_palace",
         "country:cn",
@@ -1133,7 +1189,9 @@
         "행정청사",
         "municipal-hall",
         "city-hall",
-        "government"
+        "government",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1219,6 +1277,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 14,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 14,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -1333,6 +1402,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 10,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 11,
           "w": 8,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -1606,34 +1686,35 @@
           "y": 9
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 4,
           "y": 10
         },
         {
-          "part": "m027_door_palace_colonnade_2x1",
+          "part": "m027_door_palace_colonnade_2x2",
           "x": 6,
           "y": 10
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 8,
           "y": 10
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 11,
           "y": 10
         }
       ],
-      "dualCells": 70,
+      "dualCells": 80,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m027_cn_civic_palace/assembled/m027_cn_municipal_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m027_cn_civic_palace/assembled/m027_cn_municipal_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m027_cn_grand_theater",
@@ -1646,24 +1727,24 @@
       "style": "cn_cultural_palace",
       "interior": "hall",
       "width": 16,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -1674,8 +1755,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cultural",
         "pack:m027_cn_civic_palace",
         "country:cn",
@@ -1691,7 +1770,9 @@
         "공연장",
         "grand-theater",
         "opera",
-        "performing-arts"
+        "performing-arts",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1777,6 +1858,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 16,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 16,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -1891,6 +1983,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 10,
+          "w": 10,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 11,
           "w": 10,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
@@ -2169,34 +2272,35 @@
           "y": 9
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "m027_door_palace_colonnade_2x1",
+          "part": "m027_door_palace_colonnade_2x2",
           "x": 4,
           "y": 10
         },
         {
-          "part": "m027_door_palace_colonnade_2x1",
+          "part": "m027_door_palace_colonnade_2x2",
           "x": 7,
           "y": 10
         },
         {
-          "part": "m027_door_palace_colonnade_2x1",
+          "part": "m027_door_palace_colonnade_2x2",
           "x": 10,
           "y": 10
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 13,
           "y": 10
         }
       ],
-      "dualCells": 80,
+      "dualCells": 90,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m027_cn_civic_palace/assembled/m027_cn_grand_theater.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m027_cn_civic_palace/assembled/m027_cn_grand_theater.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m027_cn_history_museum",
@@ -2209,24 +2313,24 @@
       "style": "cn_imperial_civic",
       "interior": "museum",
       "width": 14,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -2237,8 +2341,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cultural",
         "pack:m027_cn_civic_palace",
         "country:cn",
@@ -2254,7 +2356,9 @@
         "유리기와",
         "history-museum",
         "national-museum",
-        "cultural"
+        "cultural",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2331,6 +2435,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 14,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 14,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -2448,6 +2563,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 9,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 10,
           "w": 8,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -2601,34 +2727,35 @@
           "y": 8
         },
         {
-          "part": "cn_door_crimson_2x1",
+          "part": "cn_door_crimson_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "m027_door_palace_colonnade_2x1",
+          "part": "m027_door_palace_colonnade_2x2",
           "x": 6,
           "y": 9
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 9,
           "y": 9
         },
         {
-          "part": "cn_door_crimson_2x1",
+          "part": "cn_door_crimson_2x2",
           "x": 11,
           "y": 9
         }
       ],
-      "dualCells": 42,
+      "dualCells": 50,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m027_cn_civic_palace/assembled/m027_cn_history_museum.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m027_cn_civic_palace/assembled/m027_cn_history_museum.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m027_cn_contemporary_art_museum",
@@ -2641,18 +2768,18 @@
       "style": "cn_modern_cultural",
       "interior": "museum",
       "width": 12,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -2663,8 +2790,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cultural",
         "pack:m027_cn_civic_palace",
         "country:cn",
@@ -2680,7 +2805,9 @@
         "갤러리",
         "art-museum",
         "contemporary-art",
-        "gallery"
+        "gallery",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2742,6 +2869,17 @@
           "macro": "wall_span",
           "x": 6,
           "y": 8,
+          "w": 6,
+          "left": "cn_wall_glass_l",
+          "mids": [
+            "cn_wall_glass_mA"
+          ],
+          "right": "cn_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 9,
           "w": 6,
           "left": "cn_wall_glass_gf_l",
           "mids": [
@@ -2844,6 +2982,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 7,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -2977,29 +3126,30 @@
           "y": 7
         },
         {
-          "part": "cn_win_casement_lit",
+          "part": "cn_win_casement_lit_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "cn_win_casement_lit",
+          "part": "cn_win_casement_lit_gf2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 8,
           "y": 8
         }
       ],
-      "dualCells": 39,
+      "dualCells": 45,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m027_cn_civic_palace/assembled/m027_cn_contemporary_art_museum.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m027_cn_civic_palace/assembled/m027_cn_contemporary_art_museum.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m027_cn_science_dome",
@@ -3012,12 +3162,12 @@
       "style": "cn_futuristic_civic",
       "interior": "museum",
       "width": 14,
-      "height": 10,
-      "tier": "large",
+      "height": 11,
+      "tier": "xlarge",
       "doorEvents": [
         {
           "x": 6,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -3028,8 +3178,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:cultural",
         "pack:m027_cn_civic_palace",
         "country:cn",
@@ -3045,7 +3193,9 @@
         "돔",
         "science-center",
         "planetarium",
-        "dome"
+        "dome",
+        "tier:xlarge",
+        "xlarge"
       ],
       "stamps": [
         {
@@ -3107,6 +3257,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 14,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 14,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
@@ -3209,6 +3370,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 9,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 10,
           "w": 8,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
@@ -3422,34 +3594,35 @@
           "y": 8
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "gl_win_ribbon",
+          "part": "gl_win_ribbon_gf2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 6,
           "y": 9
         },
         {
-          "part": "gl_win_ribbon",
+          "part": "gl_win_ribbon_gf2",
           "x": 9,
           "y": 9
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 11,
           "y": 9
         }
       ],
-      "dualCells": 58,
+      "dualCells": 66,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m027_cn_civic_palace/assembled/m027_cn_science_dome.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m027_cn_civic_palace/assembled/m027_cn_science_dome.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m027_cn_public_library",
@@ -3462,12 +3635,12 @@
       "style": "cn_civic",
       "interior": "library",
       "width": 12,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -3478,8 +3651,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:civic",
         "pack:m027_cn_civic_palace",
         "country:cn",
@@ -3495,7 +3666,9 @@
         "열람실",
         "library",
         "public-library",
-        "civic"
+        "civic",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3569,6 +3742,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 12,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 12,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -3674,6 +3858,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 8,
+          "w": 6,
+          "left": "cn_wall_glass_l",
+          "mids": [
+            "cn_wall_glass_mA"
+          ],
+          "right": "cn_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 9,
           "w": 6,
           "left": "cn_wall_glass_gf_l",
           "mids": [
@@ -3832,24 +4027,25 @@
           "y": 7
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "m027_door_palace_colonnade_2x1",
+          "part": "m027_door_palace_colonnade_2x2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 9,
           "y": 8
         }
       ],
-      "dualCells": 40,
+      "dualCells": 46,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m027_cn_civic_palace/assembled/m027_cn_public_library.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m027_cn_civic_palace/assembled/m027_cn_public_library.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m027_cn_exhibition_palace",
@@ -3862,24 +4058,24 @@
       "style": "cn_modern_landmark",
       "interior": "hall",
       "width": 16,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 13,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -3890,8 +4086,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m027_cn_civic_palace",
         "country:cn",
@@ -3907,7 +4101,9 @@
         "전시궁전",
         "exhibition",
         "convention-center",
-        "expo"
+        "expo",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3981,6 +4177,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 16,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 16,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -4098,6 +4305,17 @@
           "macro": "wall_span",
           "x": 4,
           "y": 9,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 10,
           "w": 8,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
@@ -4306,34 +4524,35 @@
           "y": 8
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "m027_door_palace_colonnade_2x1",
+          "part": "m027_door_palace_colonnade_2x2",
           "x": 7,
           "y": 9
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 9,
           "y": 9
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 13,
           "y": 9
         }
       ],
-      "dualCells": 58,
+      "dualCells": 68,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m027_cn_civic_palace/assembled/m027_cn_exhibition_palace.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m027_cn_civic_palace/assembled/m027_cn_exhibition_palace.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m027_cn_post_telecom",
@@ -4346,12 +4565,12 @@
       "style": "cn_heritage_civic",
       "interior": "office",
       "width": 10,
-      "height": 11,
+      "height": 12,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -4362,8 +4581,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:civic",
         "pack:m027_cn_civic_palace",
         "country:cn",
@@ -4379,7 +4596,9 @@
         "우정국",
         "post-office",
         "telecom",
-        "civic"
+        "civic",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4453,6 +4672,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 10,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 10,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -4567,6 +4797,17 @@
           "macro": "wall_span",
           "x": 2,
           "y": 10,
+          "w": 6,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 11,
           "w": 6,
           "left": "cn_wall_xiaoqu_gf_l",
           "mids": [
@@ -4705,34 +4946,35 @@
           "y": 9
         },
         {
-          "part": "cn_win_casement_lit",
+          "part": "cn_win_casement_lit_gf2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "cn_win_casement_lit",
+          "part": "cn_win_casement_lit_gf2",
           "x": 3,
           "y": 10
         },
         {
-          "part": "cn_win_casement_lit",
+          "part": "cn_win_casement_lit_gf2",
           "x": 6,
           "y": 10
         },
         {
-          "part": "cn_win_casement_lit",
+          "part": "cn_win_casement_lit_gf2",
           "x": 8,
           "y": 10
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 4,
           "y": 10
         }
       ],
-      "dualCells": 37,
+      "dualCells": 43,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m027_cn_civic_palace/assembled/m027_cn_post_telecom.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m027_cn_civic_palace/assembled/m027_cn_post_telecom.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m027_cn_district_courthouse",
@@ -4745,12 +4987,12 @@
       "style": "cn_civic",
       "interior": "office",
       "width": 12,
-      "height": 10,
+      "height": 11,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -4761,8 +5003,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:civic",
         "pack:m027_cn_civic_palace",
         "country:cn",
@@ -4778,7 +5018,9 @@
         "관공서",
         "courthouse",
         "court",
-        "justice"
+        "justice",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4864,6 +5106,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 12,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -4978,6 +5231,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 9,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 10,
           "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -5181,34 +5445,35 @@
           "y": 8
         },
         {
-          "part": "gl_win_casement",
+          "part": "gl_win_casement_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "gl_win_casement",
+          "part": "gl_win_casement_gf2",
           "x": 2,
           "y": 9
         },
         {
-          "part": "m027_door_palace_colonnade_2x1",
+          "part": "m027_door_palace_colonnade_2x2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "gl_win_casement",
+          "part": "gl_win_casement_gf2",
           "x": 9,
           "y": 9
         },
         {
-          "part": "gl_win_casement",
+          "part": "gl_win_casement_gf2",
           "x": 10,
           "y": 9
         }
       ],
-      "dualCells": 48,
+      "dualCells": 54,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m027_cn_civic_palace/assembled/m027_cn_district_courthouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m027_cn_civic_palace/assembled/m027_cn_district_courthouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m027_cn_city_planning_museum",
@@ -5221,12 +5486,12 @@
       "style": "cn_modern_cultural",
       "interior": "museum",
       "width": 10,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -5237,8 +5502,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:cultural",
         "pack:m027_cn_civic_palace",
         "country:cn",
@@ -5254,7 +5517,9 @@
         "상하이전시관",
         "city-planning",
         "urban-museum",
-        "exhibition"
+        "exhibition",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -5328,6 +5593,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 10,
+          "left": "cn_wall_glass_l",
+          "mids": [
+            "cn_wall_glass_mA"
+          ],
+          "right": "cn_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 10,
           "left": "cn_wall_glass_gf_l",
           "mids": [
@@ -5430,6 +5706,17 @@
           "macro": "wall_span",
           "x": 2,
           "y": 8,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 9,
           "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -5563,24 +5850,25 @@
           "y": 7
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 7,
           "y": 8
         }
       ],
-      "dualCells": 36,
+      "dualCells": 42,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m027_cn_civic_palace/assembled/m027_cn_city_planning_museum.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m027_cn_civic_palace/assembled/m027_cn_city_planning_museum.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m027_cn_ferry_cruise_terminal",
@@ -5593,18 +5881,18 @@
       "style": "cn_modern_transit",
       "interior": "station",
       "width": 14,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -5615,8 +5903,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:transit",
         "pack:m027_cn_civic_palace",
         "country:cn",
@@ -5632,7 +5918,9 @@
         "선착장",
         "ferry-terminal",
         "river-cruise",
-        "pier"
+        "pier",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5694,6 +5982,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 14,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 14,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -5787,6 +6086,17 @@
           "macro": "wall_span",
           "x": 2,
           "y": 7,
+          "w": 10,
+          "left": "cn_wall_glass_l",
+          "mids": [
+            "cn_wall_glass_mA"
+          ],
+          "right": "cn_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 8,
           "w": 10,
           "left": "cn_wall_glass_gf_l",
           "mids": [
@@ -5940,34 +6250,35 @@
           "y": 6
         },
         {
-          "part": "cn_win_casement_lit",
+          "part": "cn_win_casement_lit_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 6,
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 9,
           "y": 7
         },
         {
-          "part": "cn_win_casement_lit",
+          "part": "cn_win_casement_lit_gf2",
           "x": 12,
           "y": 7
         }
       ],
-      "dualCells": 41,
+      "dualCells": 49,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m027_cn_civic_palace/assembled/m027_cn_ferry_cruise_terminal.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m027_cn_civic_palace/assembled/m027_cn_ferry_cruise_terminal.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m027_cn_bus_terminal",
@@ -5980,24 +6291,24 @@
       "style": "cn_modern_transit",
       "interior": "station",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "small",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -6008,8 +6319,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:transit",
         "pack:m027_cn_civic_palace",
         "country:cn",
@@ -6025,7 +6334,9 @@
         "객운역",
         "bus-terminal",
         "coach-station",
-        "transit"
+        "transit",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -6087,6 +6398,17 @@
           "macro": "wall_span",
           "x": 7,
           "y": 7,
+          "w": 5,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 8,
           "w": 5,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
@@ -6177,6 +6499,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 8,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 8,
           "left": "cn_wall_xiaoqu_gf_l",
           "mids": [
@@ -6295,29 +6628,30 @@
           "y": 6
         },
         {
-          "part": "cn_win_casement_lit",
+          "part": "cn_win_casement_lit_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 9,
           "y": 7
         }
       ],
-      "dualCells": 37,
+      "dualCells": 44,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m027_cn_civic_palace/assembled/m027_cn_bus_terminal.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m027_cn_civic_palace/assembled/m027_cn_bus_terminal.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m027_cn_cultural_palace",
@@ -6330,24 +6664,24 @@
       "style": "cn_imperial_civic",
       "interior": "hall",
       "width": 14,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -6358,8 +6692,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cultural",
         "pack:m027_cn_civic_palace",
         "country:cn",
@@ -6375,7 +6707,9 @@
         "문화회관",
         "cultural-palace",
         "glazed-roof",
-        "palace"
+        "palace",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -6452,6 +6786,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 14,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 14,
           "left": "cn_wall_tonglau_gf_l",
           "mids": [
@@ -6582,6 +6927,17 @@
           "x": 4,
           "y": 10,
           "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 11,
+          "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -6739,24 +7095,25 @@
           "y": 9
         },
         {
-          "part": "cn_door_crimson_2x1",
+          "part": "cn_door_crimson_2x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "m027_door_palace_colonnade_2x1",
+          "part": "m027_door_palace_colonnade_2x2",
           "x": 6,
           "y": 10
         },
         {
-          "part": "cn_door_crimson_2x1",
+          "part": "cn_door_crimson_2x2",
           "x": 11,
           "y": 10
         }
       ],
-      "dualCells": 40,
+      "dualCells": 46,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m027_cn_civic_palace/assembled/m027_cn_cultural_palace.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m027_cn_civic_palace/assembled/m027_cn_cultural_palace.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m027_cn_sports_arena",
@@ -6769,24 +7126,24 @@
       "style": "cn_modern_landmark",
       "interior": "hall",
       "width": 14,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -6797,8 +7154,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m027_cn_civic_palace",
         "country:cn",
@@ -6814,7 +7169,9 @@
         "스포츠센터",
         "sports-arena",
         "gymnasium",
-        "stadium"
+        "stadium",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -6888,6 +7245,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 14,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 14,
           "left": "gl_wall_panelka_gf_l",
           "mids": [
@@ -6993,6 +7361,17 @@
           "macro": "wall_span",
           "x": 2,
           "y": 8,
+          "w": 10,
+          "left": "cn_wall_glass_l",
+          "mids": [
+            "cn_wall_glass_mA"
+          ],
+          "right": "cn_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 9,
           "w": 10,
           "left": "cn_wall_glass_gf_l",
           "mids": [
@@ -7141,34 +7520,35 @@
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 6,
           "y": 8
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 8,
           "y": 8
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 10,
           "y": 8
         }
       ],
-      "dualCells": 44,
+      "dualCells": 54,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m027_cn_civic_palace/assembled/m027_cn_sports_arena.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m027_cn_civic_palace/assembled/m027_cn_sports_arena.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m027_cn_tv_broadcast_center",
@@ -7181,12 +7561,12 @@
       "style": "cn_modern_landmark",
       "interior": "office",
       "width": 10,
-      "height": 13,
+      "height": 14,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         }
@@ -7197,8 +7577,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:civic",
         "pack:m027_cn_civic_palace",
         "country:cn",
@@ -7214,7 +7592,9 @@
         "송신탑",
         "broadcast-center",
         "tv-tower",
-        "media"
+        "media",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -7276,6 +7656,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 12,
+          "w": 10,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
           "w": 10,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
@@ -7414,6 +7805,17 @@
           "macro": "wall_span",
           "x": 2,
           "y": 12,
+          "w": 6,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 13,
           "w": 6,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
@@ -7592,24 +7994,25 @@
           "y": 11
         },
         {
-          "part": "cn_win_casement",
+          "part": "cn_win_casement_gf2",
           "x": 1,
           "y": 12
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 4,
           "y": 12
         },
         {
-          "part": "cn_win_casement",
+          "part": "cn_win_casement_gf2",
           "x": 8,
           "y": 12
         }
       ],
-      "dualCells": 45,
+      "dualCells": 49,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m027_cn_civic_palace/assembled/m027_cn_tv_broadcast_center.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m027_cn_civic_palace/assembled/m027_cn_tv_broadcast_center.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m027_cn_customs_center",
@@ -7622,24 +8025,24 @@
       "style": "cn_heritage_civic",
       "interior": "office",
       "width": 12,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -7650,8 +8053,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m027_cn_civic_palace",
         "country:cn",
@@ -7667,7 +8068,9 @@
         "와이탄",
         "customs-house",
         "customs-center",
-        "civic"
+        "civic",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -7741,6 +8144,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 12,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 12,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -7855,6 +8269,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 10,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 11,
           "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -8068,24 +8493,25 @@
           "y": 9
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "m027_door_palace_colonnade_2x1",
+          "part": "m027_door_palace_colonnade_2x2",
           "x": 5,
           "y": 10
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 9,
           "y": 10
         }
       ],
-      "dualCells": 53,
+      "dualCells": 59,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m027_cn_civic_palace/assembled/m027_cn_customs_center.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m027_cn_civic_palace/assembled/m027_cn_customs_center.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m027_cn_civic_square_hall",
@@ -8098,24 +8524,24 @@
       "style": "cn_imperial_civic",
       "interior": "hall",
       "width": 16,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 13,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -8126,8 +8552,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m027_cn_civic_palace",
         "country:cn",
@@ -8143,7 +8567,9 @@
         "광장홀",
         "civic-square",
         "great-hall",
-        "landmark"
+        "landmark",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -8229,6 +8655,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 16,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 16,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -8343,6 +8780,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 10,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 11,
           "w": 10,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -8656,34 +9104,35 @@
           "y": 9
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 4,
           "y": 10
         },
         {
-          "part": "m027_door_palace_colonnade_2x1",
+          "part": "m027_door_palace_colonnade_2x2",
           "x": 7,
           "y": 10
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 10,
           "y": 10
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 13,
           "y": 10
         }
       ],
-      "dualCells": 84,
+      "dualCells": 94,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m027_cn_civic_palace/assembled/m027_cn_civic_square_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m027_cn_civic_palace/assembled/m027_cn_civic_square_hall.png",
+      "tallGroundFloor": true
     }
   ]
 }

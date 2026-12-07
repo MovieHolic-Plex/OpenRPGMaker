@@ -4,7 +4,7 @@
   "region": "global",
   "title": "두바이·도하·아부다비 은빛/청록 유리 초고층 마천루·럭셔리 호텔·대형몰 20종",
   "count": 20,
-  "uniqueTilesInPack": 126,
+  "uniqueTilesInPack": 143,
   "buildings": [
     {
       "id": "m093_burj_tapered_supertall",
@@ -17,24 +17,24 @@
       "style": "dubai-supertall",
       "interior": "skyscraper_lobby",
       "width": 12,
-      "height": 14,
+      "height": 15,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 13,
+          "y": 14,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 13,
+          "y": 14,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 13,
+          "y": 14,
           "w": 2,
           "h": 1
         }
@@ -45,8 +45,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:office",
         "pack:m093_gl_dubai_supertalls",
         "country:global",
@@ -72,7 +70,9 @@
         "skyscraper",
         "silver-glass",
         "turquoise",
-        "office"
+        "office",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -122,6 +122,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 13,
+          "w": 12,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 14,
           "w": 12,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
@@ -236,6 +247,17 @@
           "macro": "wall_span",
           "x": 2,
           "y": 13,
+          "w": 8,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 14,
           "w": 8,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
@@ -399,6 +421,17 @@
           "x": 4,
           "y": 13,
           "w": 4,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 14,
+          "w": 4,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
             "gl_wall_glass_dubai_gf_m"
@@ -486,24 +519,25 @@
           "y": 11
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 13
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 5,
           "y": 13
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 9,
           "y": 13
         }
       ],
-      "dualCells": 28,
+      "dualCells": 34,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_burj_tapered_supertall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_burj_tapered_supertall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m093_arabian_sail_luxury_hotel",
@@ -516,12 +550,12 @@
       "style": "dubai-sail-hotel",
       "interior": "luxury_hotel",
       "width": 11,
-      "height": 14,
+      "height": 15,
       "tier": "xlarge",
       "doorEvents": [
         {
           "x": 4,
-          "y": 13,
+          "y": 14,
           "w": 3,
           "h": 1
         }
@@ -532,8 +566,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:xlarge",
-        "xlarge",
         "cat:hotel",
         "pack:m093_gl_dubai_supertalls",
         "country:global",
@@ -557,7 +589,9 @@
         "luxury-hotel",
         "skypool",
         "seven-star",
-        "waterfront"
+        "waterfront",
+        "tier:xlarge",
+        "xlarge"
       ],
       "stamps": [
         {
@@ -758,6 +792,17 @@
           "x": 0,
           "y": 13,
           "w": 11,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 14,
+          "w": 11,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -795,24 +840,25 @@
           "y": 11
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 1,
           "y": 13
         },
         {
-          "part": "m093_door_hotel_portico_3x1",
+          "part": "m093_door_hotel_portico_3x2",
           "x": 4,
           "y": 13
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 8,
           "y": 13
         }
       ],
-      "dualCells": 32,
+      "dualCells": 38,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_arabian_sail_luxury_hotel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_arabian_sail_luxury_hotel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m093_dubai_grand_megamall",
@@ -825,24 +871,24 @@
       "style": "dubai-megamall",
       "interior": "shopping_mall",
       "width": 15,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 9,
+          "y": 10,
           "w": 3,
           "h": 1
         },
         {
           "x": 12,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -853,8 +899,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m093_gl_dubai_supertalls",
         "country:global",
@@ -877,7 +921,9 @@
         "shopping-mall",
         "atrium",
         "luxury-retail",
-        "commercial"
+        "commercial",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -952,6 +998,17 @@
           "x": 0,
           "y": 9,
           "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -1029,6 +1086,17 @@
           "macro": "wall_span",
           "x": 11,
           "y": 9,
+          "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 10,
           "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -1132,6 +1200,17 @@
           "x": 4,
           "y": 9,
           "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 10,
+          "w": 7,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
             "gl_wall_glass_dubai_gf_m"
@@ -1204,34 +1283,35 @@
           "y": 8
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "gl_win_ribbon",
+          "part": "gl_win_ribbon_gf2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "m093_door_hotel_portico_3x1",
+          "part": "m093_door_hotel_portico_3x2",
           "x": 6,
           "y": 9
         },
         {
-          "part": "gl_win_ribbon",
+          "part": "gl_win_ribbon_gf2",
           "x": 10,
           "y": 9
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 12,
           "y": 9
         }
       ],
-      "dualCells": 36,
+      "dualCells": 44,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_dubai_grand_megamall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_dubai_grand_megamall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m093_difc_financial_gate_tower",
@@ -1244,24 +1324,24 @@
       "style": "dubai-financial-gate",
       "interior": "financial_center",
       "width": 13,
-      "height": 13,
+      "height": 14,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 12,
+          "y": 13,
           "w": 3,
           "h": 1
         },
         {
           "x": 10,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         }
@@ -1272,8 +1352,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:office",
         "pack:m093_gl_dubai_supertalls",
         "country:global",
@@ -1297,7 +1375,9 @@
         "financial-center",
         "gate-tower",
         "corporate",
-        "office"
+        "office",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1444,6 +1524,17 @@
           "x": 0,
           "y": 12,
           "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
+          "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -1527,6 +1618,17 @@
           "x": 9,
           "y": 12,
           "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 13,
+          "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -1609,6 +1711,17 @@
           "macro": "wall_span",
           "x": 4,
           "y": 12,
+          "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 13,
           "w": 5,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
@@ -1727,24 +1840,25 @@
           "y": 9
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 1,
           "y": 12
         },
         {
-          "part": "m093_door_hotel_portico_3x1",
+          "part": "m093_door_hotel_portico_3x2",
           "x": 5,
           "y": 12
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 10,
           "y": 12
         }
       ],
-      "dualCells": 45,
+      "dualCells": 51,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_difc_financial_gate_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_difc_financial_gate_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m093_doha_westbay_diagrid_tower",
@@ -1757,12 +1871,12 @@
       "style": "doha-diagrid-tower",
       "interior": "skyscraper_lobby",
       "width": 9,
-      "height": 14,
+      "height": 15,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 13,
+          "y": 14,
           "w": 3,
           "h": 1
         }
@@ -1773,8 +1887,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:office",
         "pack:m093_gl_dubai_supertalls",
         "country:global",
@@ -1800,7 +1912,9 @@
         "diagrid",
         "supertall",
         "skyscraper",
-        "office"
+        "office",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1954,6 +2068,17 @@
           "x": 0,
           "y": 13,
           "w": 9,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 14,
+          "w": 9,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
             "gl_wall_glass_dubai_gf_m"
@@ -2036,24 +2161,25 @@
           "y": 12
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 1,
           "y": 13
         },
         {
-          "part": "m093_door_hotel_portico_3x1",
+          "part": "m093_door_hotel_portico_3x2",
           "x": 3,
           "y": 13
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 6,
           "y": 13
         }
       ],
-      "dualCells": 31,
+      "dualCells": 37,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_doha_westbay_diagrid_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_doha_westbay_diagrid_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m093_palm_skypool_resort_hotel",
@@ -2066,24 +2192,24 @@
       "style": "dubai-resort-hotel",
       "interior": "luxury_hotel",
       "width": 14,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 10,
+          "y": 11,
           "w": 3,
           "h": 1
         },
         {
           "x": 11,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -2094,8 +2220,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:hotel",
         "pack:m093_gl_dubai_supertalls",
         "country:global",
@@ -2119,7 +2243,9 @@
         "resort-hotel",
         "infinity-pool",
         "skypool",
-        "luxury-hotel"
+        "luxury-hotel",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2242,6 +2368,17 @@
           "x": 0,
           "y": 10,
           "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -2368,6 +2505,17 @@
           "x": 10,
           "y": 10,
           "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 11,
+          "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -2457,6 +2605,17 @@
           "macro": "wall_span",
           "x": 4,
           "y": 10,
+          "w": 6,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 11,
           "w": 6,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
@@ -2550,24 +2709,25 @@
           "y": 7
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "m093_door_hotel_portico_3x1",
+          "part": "m093_door_hotel_portico_3x2",
           "x": 5,
           "y": 10
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 11,
           "y": 10
         }
       ],
-      "dualCells": 33,
+      "dualCells": 39,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_palm_skypool_resort_hotel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_palm_skypool_resort_hotel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m093_abu_dhabi_etihad_twin_towers",
@@ -2580,24 +2740,24 @@
       "style": "abudhabi-twin-supertalls",
       "interior": "skyscraper_lobby",
       "width": 13,
-      "height": 14,
+      "height": 15,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 13,
+          "y": 14,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 13,
+          "y": 14,
           "w": 3,
           "h": 1
         },
         {
           "x": 10,
-          "y": 13,
+          "y": 14,
           "w": 2,
           "h": 1
         }
@@ -2608,8 +2768,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:office",
         "pack:m093_gl_dubai_supertalls",
         "country:global",
@@ -2633,7 +2791,9 @@
         "twin-towers",
         "supertall",
         "glass-tower",
-        "office"
+        "office",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2925,6 +3085,17 @@
           "x": 0,
           "y": 13,
           "w": 13,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 14,
+          "w": 13,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -2962,24 +3133,25 @@
           "y": 11
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 13
         },
         {
-          "part": "m093_door_hotel_portico_3x1",
+          "part": "m093_door_hotel_portico_3x2",
           "x": 5,
           "y": 13
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 10,
           "y": 13
         }
       ],
-      "dualCells": 38,
+      "dualCells": 44,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_abu_dhabi_etihad_twin_towers.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_abu_dhabi_etihad_twin_towers.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m093_marina_waterfront_residence",
@@ -2992,12 +3164,12 @@
       "style": "dubai-marina-residence",
       "interior": "luxury_apartment",
       "width": 9,
-      "height": 13,
+      "height": 14,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 12,
+          "y": 13,
           "w": 3,
           "h": 1
         }
@@ -3008,8 +3180,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m093_gl_dubai_supertalls",
         "country:global",
@@ -3033,7 +3203,9 @@
         "residence",
         "luxury-condo",
         "residential",
-        "tower"
+        "tower",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3247,6 +3419,17 @@
           "x": 0,
           "y": 12,
           "w": 9,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
+          "w": 9,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
             "gl_wall_glass_dubai_gf_m"
@@ -3264,24 +3447,25 @@
           "y": 9
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 1,
           "y": 12
         },
         {
-          "part": "m093_door_hotel_portico_3x1",
+          "part": "m093_door_hotel_portico_3x2",
           "x": 3,
           "y": 12
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 6,
           "y": 12
         }
       ],
-      "dualCells": 25,
+      "dualCells": 31,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_marina_waterfront_residence.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_marina_waterfront_residence.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m093_lusail_crescent_luxury_hotel",
@@ -3294,24 +3478,24 @@
       "style": "doha-lusail-hotel",
       "interior": "luxury_hotel",
       "width": 14,
-      "height": 12,
+      "height": 13,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 11,
+          "y": 12,
           "w": 3,
           "h": 1
         },
         {
           "x": 11,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -3322,8 +3506,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:hotel",
         "pack:m093_gl_dubai_supertalls",
         "country:global",
@@ -3348,7 +3530,9 @@
         "qatar",
         "crescent-hotel",
         "luxury-hotel",
-        "waterfront"
+        "waterfront",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3483,6 +3667,17 @@
           "x": 0,
           "y": 11,
           "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 5,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
             "gl_wall_glass_dubai_gf_m"
@@ -3621,6 +3816,17 @@
           "x": 9,
           "y": 11,
           "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 12,
+          "w": 5,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
             "gl_wall_glass_dubai_gf_m"
@@ -3711,6 +3917,17 @@
           "x": 5,
           "y": 11,
           "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 12,
+          "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -3788,24 +4005,25 @@
           "y": 9
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "m093_door_hotel_portico_3x1",
+          "part": "m093_door_hotel_portico_3x2",
           "x": 5,
           "y": 11
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 11,
           "y": 11
         }
       ],
-      "dualCells": 38,
+      "dualCells": 44,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_lusail_crescent_luxury_hotel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_lusail_crescent_luxury_hotel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m093_gulf_helipad_executive_tower",
@@ -3818,24 +4036,24 @@
       "style": "dubai-helipad-tower",
       "interior": "corporate_hq",
       "width": 10,
-      "height": 14,
+      "height": 15,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 13,
+          "y": 14,
           "w": 2,
           "h": 1
         },
         {
           "x": 4,
-          "y": 13,
+          "y": 14,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 13,
+          "y": 14,
           "w": 2,
           "h": 1
         }
@@ -3846,8 +4064,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:office",
         "pack:m093_gl_dubai_supertalls",
         "country:global",
@@ -3871,7 +4087,9 @@
         "executive-tower",
         "corporate-hq",
         "supertall",
-        "office"
+        "office",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4068,6 +4286,17 @@
           "x": 0,
           "y": 13,
           "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 14,
+          "w": 10,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -4110,24 +4339,25 @@
           "y": 12
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 13
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 4,
           "y": 13
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 7,
           "y": 13
         }
       ],
-      "dualCells": 37,
+      "dualCells": 43,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_gulf_helipad_executive_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_gulf_helipad_executive_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m093_desert_oasis_luxury_galleria",
@@ -4140,24 +4370,24 @@
       "style": "abudhabi-galleria-mall",
       "interior": "shopping_mall",
       "width": 13,
-      "height": 8,
+      "height": 9,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 7,
+          "y": 8,
           "w": 3,
           "h": 1
         },
         {
           "x": 10,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -4168,8 +4398,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m093_gl_dubai_supertalls",
         "country:global",
@@ -4193,7 +4421,9 @@
         "megamall",
         "desert-oasis",
         "luxury-mall",
-        "dome"
+        "dome",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -4255,6 +4485,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 13,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 13,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -4346,6 +4587,17 @@
           "x": 4,
           "y": 7,
           "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 5,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
             "gl_wall_glass_dubai_gf_m"
@@ -4408,24 +4660,25 @@
           "y": 6
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "m093_door_hotel_portico_3x1",
+          "part": "m093_door_hotel_portico_3x2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "gl_door_souq_2x1",
+          "part": "gl_door_souq_2x2",
           "x": 10,
           "y": 7
         }
       ],
-      "dualCells": 26,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_desert_oasis_luxury_galleria.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_desert_oasis_luxury_galleria.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m093_sheikh_zayed_emerald_tower",
@@ -4438,12 +4691,12 @@
       "style": "dubai-pencil-supertall",
       "interior": "skyscraper_lobby",
       "width": 7,
-      "height": 14,
+      "height": 15,
       "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 13,
+          "y": 14,
           "w": 3,
           "h": 1
         }
@@ -4454,8 +4707,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:office",
         "pack:m093_gl_dubai_supertalls",
         "country:global",
@@ -4479,7 +4730,9 @@
         "slender-tower",
         "supertall",
         "turquoise-glass",
-        "office"
+        "office",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4638,6 +4891,17 @@
           "x": 0,
           "y": 13,
           "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 14,
+          "w": 7,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
             "gl_wall_glass_dubai_gf_m"
@@ -4715,14 +4979,15 @@
           "y": 11
         },
         {
-          "part": "m093_door_hotel_portico_3x1",
+          "part": "m093_door_hotel_portico_3x2",
           "x": 2,
           "y": 13
         }
       ],
-      "dualCells": 25,
+      "dualCells": 27,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_sheikh_zayed_emerald_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_sheikh_zayed_emerald_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m093_doha_pearl_marina_condo",
@@ -4735,18 +5000,18 @@
       "style": "doha-pearl-condo",
       "interior": "luxury_apartment",
       "width": 11,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -4757,8 +5022,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m093_gl_dubai_supertalls",
         "country:global",
@@ -4783,7 +5046,9 @@
         "qatar",
         "marina-condo",
         "waterfront",
-        "residential"
+        "residential",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4881,6 +5146,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 11,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 11,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -5007,29 +5283,30 @@
           "y": 9
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 4,
           "y": 10
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 6,
           "y": 10
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 8,
           "y": 10
         }
       ],
-      "dualCells": 27,
+      "dualCells": 34,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_doha_pearl_marina_condo.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_doha_pearl_marina_condo.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m093_abu_dhabi_sovereign_wealth_hq",
@@ -5042,24 +5319,24 @@
       "style": "abudhabi-sovereign-hq",
       "interior": "corporate_hq",
       "width": 12,
-      "height": 13,
+      "height": 14,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         }
@@ -5070,8 +5347,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:office",
         "pack:m093_gl_dubai_supertalls",
         "country:global",
@@ -5095,7 +5370,9 @@
         "financial-hq",
         "supertall",
         "silver-glass",
-        "office"
+        "office",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5299,6 +5576,17 @@
           "x": 0,
           "y": 12,
           "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
+          "w": 12,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -5336,24 +5624,25 @@
           "y": 10
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 1,
           "y": 12
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 5,
           "y": 12
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 9,
           "y": 12
         }
       ],
-      "dualCells": 35,
+      "dualCells": 41,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_abu_dhabi_sovereign_wealth_hq.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_abu_dhabi_sovereign_wealth_hq.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m093_dubai_creek_observation_tower",
@@ -5366,12 +5655,12 @@
       "style": "dubai-observation-tower",
       "interior": "observation_deck",
       "width": 9,
-      "height": 14,
+      "height": 15,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 13,
+          "y": 14,
           "w": 3,
           "h": 1
         }
@@ -5382,8 +5671,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:landmark",
         "pack:m093_gl_dubai_supertalls",
         "country:global",
@@ -5407,7 +5694,9 @@
         "skytower",
         "landmark",
         "supertall",
-        "spire"
+        "spire",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -5445,6 +5734,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 13,
+          "w": 9,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 14,
           "w": 9,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -5664,24 +5964,25 @@
           "y": 12
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 1,
           "y": 13
         },
         {
-          "part": "m093_door_hotel_portico_3x1",
+          "part": "m093_door_hotel_portico_3x2",
           "x": 3,
           "y": 13
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 7,
           "y": 13
         }
       ],
-      "dualCells": 23,
+      "dualCells": 27,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_dubai_creek_observation_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_dubai_creek_observation_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m093_gulf_fashion_avenue_mall",
@@ -5694,24 +5995,24 @@
       "style": "dubai-fashion-mall",
       "interior": "shopping_mall",
       "width": 15,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 8,
+          "y": 9,
           "w": 3,
           "h": 1
         },
         {
           "x": 12,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -5722,8 +6023,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m093_gl_dubai_supertalls",
         "country:global",
@@ -5747,7 +6046,9 @@
         "megamall",
         "luxury-boutique",
         "commercial",
-        "mall"
+        "mall",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5821,6 +6122,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 15,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 15,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -5927,6 +6239,17 @@
           "x": 4,
           "y": 8,
           "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
+          "w": 7,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
             "gl_wall_glass_dubai_gf_m"
@@ -5984,34 +6307,35 @@
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "m093_door_hotel_portico_3x1",
+          "part": "m093_door_hotel_portico_3x2",
           "x": 6,
           "y": 8
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 9,
           "y": 8
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 12,
           "y": 8
         }
       ],
-      "dualCells": 31,
+      "dualCells": 41,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_gulf_fashion_avenue_mall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_gulf_fashion_avenue_mall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m093_doha_corniche_boutique_hotel",
@@ -6024,12 +6348,12 @@
       "style": "doha-boutique-hotel",
       "interior": "luxury_hotel",
       "width": 8,
-      "height": 11,
+      "height": 12,
       "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 10,
+          "y": 11,
           "w": 3,
           "h": 1
         }
@@ -6040,8 +6364,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:hotel",
         "pack:m093_gl_dubai_supertalls",
         "country:global",
@@ -6066,7 +6388,9 @@
         "qatar",
         "boutique-hotel",
         "luxury-hotel",
-        "skypool"
+        "skypool",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -6189,6 +6513,17 @@
           "x": 0,
           "y": 10,
           "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 8,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -6246,24 +6581,25 @@
           "y": 8
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "m093_door_hotel_portico_3x1",
+          "part": "m093_door_hotel_portico_3x2",
           "x": 2,
           "y": 10
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 6,
           "y": 10
         }
       ],
-      "dualCells": 20,
+      "dualCells": 24,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_doha_corniche_boutique_hotel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_doha_corniche_boutique_hotel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m093_dubai_tech_hub_glass_campus",
@@ -6276,18 +6612,18 @@
       "style": "dubai-tech-campus",
       "interior": "tech_office",
       "width": 12,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -6298,8 +6634,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:office",
         "pack:m093_gl_dubai_supertalls",
         "country:global",
@@ -6322,7 +6656,9 @@
         "innovation-campus",
         "glass-office",
         "smart-city",
-        "office"
+        "office",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -6433,6 +6769,17 @@
           "x": 0,
           "y": 9,
           "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 7,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
             "gl_wall_glass_dubai_gf_m"
@@ -6523,6 +6870,17 @@
           "x": 7,
           "y": 9,
           "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 10,
+          "w": 5,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -6585,24 +6943,25 @@
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 2,
           "y": 9
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 8,
           "y": 9
         }
       ],
-      "dualCells": 27,
+      "dualCells": 33,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_dubai_tech_hub_glass_campus.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_dubai_tech_hub_glass_campus.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m093_arabian_gold_plaza_hotel",
@@ -6615,24 +6974,24 @@
       "style": "abudhabi-royal-hotel",
       "interior": "luxury_hotel",
       "width": 10,
-      "height": 12,
+      "height": 13,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 4,
-          "y": 11,
+          "y": 12,
           "w": 3,
           "h": 1
         },
         {
           "x": 7,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -6643,8 +7002,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:hotel",
         "pack:m093_gl_dubai_supertalls",
         "country:global",
@@ -6667,7 +7024,9 @@
         "royal-hotel",
         "suite-hotel",
         "turquoise-dome",
-        "luxury-hotel"
+        "luxury-hotel",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -6765,6 +7124,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 11,
+          "w": 10,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
           "w": 10,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
@@ -6890,24 +7260,25 @@
           "y": 8
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "m093_door_hotel_portico_3x1",
+          "part": "m093_door_hotel_portico_3x2",
           "x": 4,
           "y": 11
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 7,
           "y": 11
         }
       ],
-      "dualCells": 22,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_arabian_gold_plaza_hotel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_arabian_gold_plaza_hotel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m093_gulf_skybridge_residences",
@@ -6920,24 +7291,24 @@
       "style": "dubai-skybridge-residences",
       "interior": "luxury_apartment",
       "width": 14,
-      "height": 13,
+      "height": 14,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 12,
+          "y": 13,
           "w": 3,
           "h": 1
         },
         {
           "x": 11,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         }
@@ -6948,8 +7319,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m093_gl_dubai_supertalls",
         "country:global",
@@ -6973,7 +7342,9 @@
         "twin-residences",
         "infinity-pool",
         "supertall",
-        "residential"
+        "residential",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -7120,6 +7491,17 @@
           "x": 0,
           "y": 12,
           "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
+          "w": 5,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
             "gl_wall_glass_dubai_gf_m"
@@ -7270,6 +7652,17 @@
           "x": 9,
           "y": 12,
           "w": 5,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 13,
+          "w": 5,
           "left": "gl_wall_glass_dubai_gf_l",
           "mids": [
             "gl_wall_glass_dubai_gf_m"
@@ -7367,6 +7760,17 @@
           "x": 5,
           "y": 12,
           "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 13,
+          "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -7434,24 +7838,25 @@
           "y": 10
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 12
         },
         {
-          "part": "m093_door_hotel_portico_3x1",
+          "part": "m093_door_hotel_portico_3x2",
           "x": 5,
           "y": 12
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 11,
           "y": 12
         }
       ],
-      "dualCells": 34,
+      "dualCells": 40,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_gulf_skybridge_residences.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m093_gl_dubai_supertalls/assembled/m093_gulf_skybridge_residences.png",
+      "tallGroundFloor": true
     }
   ]
 }

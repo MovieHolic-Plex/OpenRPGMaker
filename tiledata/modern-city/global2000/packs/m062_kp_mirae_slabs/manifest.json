@@ -4,7 +4,7 @@
   "region": "kp",
   "title": "북한 평양 광복·창전 아파트 블록 20종",
   "count": 20,
-  "uniqueTilesInPack": 123,
+  "uniqueTilesInPack": 136,
   "buildings": [
     {
       "id": "m062_kwangbok_brutalist_slab",
@@ -17,18 +17,18 @@
       "style": "kp",
       "interior": "apartment",
       "width": 14,
-      "height": 10,
-      "tier": "medium",
+      "height": 11,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -39,8 +39,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m062_kp_mirae_slabs",
         "country:kp",
@@ -58,7 +56,9 @@
         "brutalist",
         "concrete",
         "slab",
-        "apartment"
+        "apartment",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -156,6 +156,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 14,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 14,
           "left": "kp_wall_panel_gf_l",
           "mids": [
@@ -574,39 +585,40 @@
           "y": 8
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 3,
           "y": 9
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 6,
           "y": 9
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 7,
           "y": 9
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 9,
           "y": 9
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 12,
           "y": 9
         }
       ],
-      "dualCells": 106,
+      "dualCells": 114,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m062_kp_mirae_slabs/assembled/m062_kwangbok_brutalist_slab.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m062_kp_mirae_slabs/assembled/m062_kwangbok_brutalist_slab.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m062_sym_recessed_balc_block",
@@ -619,12 +631,12 @@
       "style": "kp",
       "interior": "apartment",
       "width": 12,
-      "height": 10,
+      "height": 11,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -635,8 +647,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m062_kp_mirae_slabs",
         "country:kp",
@@ -653,7 +663,9 @@
         "symmetrical",
         "recessed-balcony",
         "loggia",
-        "slab"
+        "slab",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -751,6 +763,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 12,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 12,
           "left": "kp_wall_panel_gf_l",
           "mids": [
@@ -1079,44 +1102,45 @@
           "y": 8
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 2,
           "y": 9
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 3,
           "y": 9
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 8,
           "y": 9
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 9,
           "y": 9
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 10,
           "y": 9
         }
       ],
-      "dualCells": 76,
+      "dualCells": 84,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m062_kp_mirae_slabs/assembled/m062_sym_recessed_balc_block.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m062_kp_mirae_slabs/assembled/m062_sym_recessed_balc_block.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m062_teal_mosaic_slab",
@@ -1129,18 +1153,18 @@
       "style": "kp",
       "interior": "apartment",
       "width": 13,
-      "height": 11,
-      "tier": "medium",
+      "height": 12,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -1151,8 +1175,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m062_kp_mirae_slabs",
         "country:kp",
@@ -1170,7 +1192,9 @@
         "mosaic",
         "ceramic",
         "apartment",
-        "slab"
+        "slab",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1280,6 +1304,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 13,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 13,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -1628,34 +1663,35 @@
           "y": 9
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 2,
           "y": 10
         },
         {
-          "part": "m062_porch_plinth_arcade_3x1",
+          "part": "m062_porch_plinth_arcade_3x2",
           "x": 5,
           "y": 10
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 9,
           "y": 10
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 11,
           "y": 10
         }
       ],
-      "dualCells": 87,
+      "dualCells": 93,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m062_kp_mirae_slabs/assembled/m062_teal_mosaic_slab.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m062_kp_mirae_slabs/assembled/m062_teal_mosaic_slab.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m062_state_shop_podium_block",
@@ -1668,18 +1704,18 @@
       "style": "kp",
       "interior": "shop",
       "width": 13,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -1690,8 +1726,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m062_kp_mirae_slabs",
         "country:kp",
@@ -1708,7 +1742,9 @@
         "state-shop",
         "podium",
         "mixed-use",
-        "concrete"
+        "concrete",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1857,6 +1893,17 @@
           "x": 0,
           "y": 9,
           "w": 13,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 13,
           "left": "kp_wall_cream_gf_l",
           "mids": [
             "kp_wall_cream_gf_m"
@@ -2114,39 +2161,30 @@
           "y": 8
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "kp_awning_teal_2x1",
-          "x": 1,
-          "y": 9
-        },
-        {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 7,
           "y": 9
         },
         {
-          "part": "kp_win_shop_2x1",
-          "x": 10,
-          "y": 9
-        },
-        {
-          "part": "kp_awning_teal_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 10,
           "y": 9
         }
       ],
-      "dualCells": 61,
+      "dualCells": 69,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m062_kp_mirae_slabs/assembled/m062_state_shop_podium_block.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m062_kp_mirae_slabs/assembled/m062_state_shop_podium_block.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m062_stepped_terrace_residence",
@@ -2159,12 +2197,12 @@
       "style": "kp",
       "interior": "apartment",
       "width": 14,
-      "height": 12,
+      "height": 13,
       "tier": "xlarge",
       "doorEvents": [
         {
           "x": 6,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -2175,8 +2213,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:xlarge",
-        "xlarge",
         "cat:residential",
         "pack:m062_kp_mirae_slabs",
         "country:kp",
@@ -2193,7 +2229,9 @@
         "stepped",
         "terrace",
         "brutalist",
-        "ziggurat"
+        "ziggurat",
+        "tier:xlarge",
+        "xlarge"
       ],
       "stamps": [
         {
@@ -2404,6 +2442,17 @@
           "x": 0,
           "y": 11,
           "w": 14,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 14,
           "left": "kp_wall_cream_gf_l",
           "mids": [
             "kp_wall_cream_gf_m"
@@ -2821,24 +2870,25 @@
           "y": 10
         },
         {
-          "part": "m062_porch_plinth_arcade_3x1",
+          "part": "m062_porch_plinth_arcade_3x2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 6,
           "y": 11
         },
         {
-          "part": "m062_porch_plinth_arcade_3x1",
+          "part": "m062_porch_plinth_arcade_3x2",
           "x": 10,
           "y": 11
         }
       ],
-      "dualCells": 85,
+      "dualCells": 87,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m062_kp_mirae_slabs/assembled/m062_stepped_terrace_residence.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m062_kp_mirae_slabs/assembled/m062_stepped_terrace_residence.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m062_twin_core_monumental",
@@ -2851,18 +2901,18 @@
       "style": "kp",
       "interior": "apartment",
       "width": 15,
-      "height": 11,
+      "height": 12,
       "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -2873,8 +2923,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m062_kp_mirae_slabs",
         "country:kp",
@@ -2890,7 +2938,9 @@
         "석재기단",
         "twin-core",
         "monumental",
-        "slab"
+        "slab",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3000,6 +3050,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 15,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 15,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -3398,34 +3459,35 @@
           "y": 9
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 2,
           "y": 10
         },
         {
-          "part": "m062_porch_plinth_arcade_3x1",
+          "part": "m062_porch_plinth_arcade_3x2",
           "x": 6,
           "y": 10
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 11,
           "y": 10
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 13,
           "y": 10
         }
       ],
-      "dualCells": 108,
+      "dualCells": 114,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m062_kp_mirae_slabs/assembled/m062_twin_core_monumental.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m062_kp_mirae_slabs/assembled/m062_twin_core_monumental.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m062_cream_precast_8f",
@@ -3438,12 +3500,12 @@
       "style": "kp",
       "interior": "apartment",
       "width": 10,
-      "height": 11,
+      "height": 12,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -3454,8 +3516,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m062_kp_mirae_slabs",
         "country:kp",
@@ -3471,7 +3531,9 @@
         "cream",
         "precast",
         "8f",
-        "residential"
+        "residential",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3593,6 +3655,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 10,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 10,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -3936,34 +4009,35 @@
           "y": 9
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 2,
           "y": 10
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 4,
           "y": 10
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 7,
           "y": 10
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 8,
           "y": 10
         }
       ],
-      "dualCells": 76,
+      "dualCells": 82,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m062_kp_mirae_slabs/assembled/m062_cream_precast_8f.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m062_kp_mirae_slabs/assembled/m062_cream_precast_8f.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m062_corner_bay_brutalist",
@@ -3976,18 +4050,18 @@
       "style": "kp",
       "interior": "apartment",
       "width": 11,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -3998,8 +4072,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m062_kp_mirae_slabs",
         "country:kp",
@@ -4015,7 +4087,9 @@
         "아파트",
         "corner-bay",
         "brutalist",
-        "housing"
+        "housing",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4126,6 +4200,17 @@
           "x": 0,
           "y": 9,
           "w": 5,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 5,
           "left": "kp_wall_panel_gf_l",
           "mids": [
             "kp_wall_panel_gf_m"
@@ -4215,6 +4300,17 @@
           "macro": "wall_span",
           "x": 5,
           "y": 9,
+          "w": 6,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 10,
           "w": 6,
           "left": "kp_wall_panel_gf_l",
           "mids": [
@@ -4473,24 +4569,25 @@
           "y": 8
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 6,
           "y": 9
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 7,
           "y": 9
         }
       ],
-      "dualCells": 62,
+      "dualCells": 67,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m062_kp_mirae_slabs/assembled/m062_corner_bay_brutalist.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m062_kp_mirae_slabs/assembled/m062_corner_bay_brutalist.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m062_narrow_concrete_walkup",
@@ -4503,12 +4600,12 @@
       "style": "kp",
       "interior": "apartment",
       "width": 6,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -4519,8 +4616,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m062_kp_mirae_slabs",
         "country:kp",
@@ -4537,7 +4632,9 @@
         "narrow",
         "walkup",
         "concrete",
-        "flat"
+        "flat",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4623,6 +4720,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 6,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 6,
           "left": "kp_wall_panel_gf_l",
           "mids": [
@@ -4746,24 +4854,25 @@
           "y": 6
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 4,
           "y": 7
         }
       ],
-      "dualCells": 27,
+      "dualCells": 31,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m062_kp_mirae_slabs/assembled/m062_narrow_concrete_walkup.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m062_kp_mirae_slabs/assembled/m062_narrow_concrete_walkup.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m062_changjon_coral_apt",
@@ -4776,12 +4885,12 @@
       "style": "kp",
       "interior": "apartment",
       "width": 10,
-      "height": 12,
+      "height": 13,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -4792,8 +4901,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m062_kp_mirae_slabs",
         "country:kp",
@@ -4810,7 +4917,9 @@
         "changjon",
         "coral",
         "pastel",
-        "apartment"
+        "apartment",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4932,6 +5041,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 11,
+          "w": 10,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
           "w": 10,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -5290,24 +5410,25 @@
           "y": 10
         },
         {
-          "part": "m062_porch_plinth_arcade_3x1",
+          "part": "m062_porch_plinth_arcade_3x2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 4,
           "y": 11
         },
         {
-          "part": "m062_porch_plinth_arcade_3x1",
+          "part": "m062_porch_plinth_arcade_3x2",
           "x": 6,
           "y": 11
         }
       ],
-      "dualCells": 82,
+      "dualCells": 84,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m062_kp_mirae_slabs/assembled/m062_changjon_coral_apt.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m062_kp_mirae_slabs/assembled/m062_changjon_coral_apt.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m062_sym_courtyard_block",
@@ -5320,18 +5441,18 @@
       "style": "kp",
       "interior": "apartment",
       "width": 15,
-      "height": 9,
-      "tier": "medium",
+      "height": 10,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 12,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -5342,8 +5463,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m062_kp_mirae_slabs",
         "country:kp",
@@ -5360,7 +5479,9 @@
         "courtyard",
         "symmetrical",
         "wide",
-        "block"
+        "block",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -5478,6 +5599,17 @@
           "x": 0,
           "y": 8,
           "w": 4,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
           "left": "kp_wall_panel_gf_l",
           "mids": [
             "kp_wall_panel_gf_m"
@@ -5560,6 +5692,17 @@
           "macro": "wall_span",
           "x": 11,
           "y": 8,
+          "w": 4,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 9,
           "w": 4,
           "left": "kp_wall_panel_gf_l",
           "mids": [
@@ -5650,6 +5793,17 @@
           "macro": "wall_span",
           "x": 4,
           "y": 8,
+          "w": 7,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
           "w": 7,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -5898,34 +6052,35 @@
           "y": 7
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "m062_porch_plinth_arcade_3x1",
+          "part": "m062_porch_plinth_arcade_3x2",
           "x": 6,
           "y": 8
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 10,
           "y": 8
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 12,
           "y": 8
         }
       ],
-      "dualCells": 61,
+      "dualCells": 67,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m062_kp_mirae_slabs/assembled/m062_sym_courtyard_block.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m062_kp_mirae_slabs/assembled/m062_sym_courtyard_block.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m062_brutalist_fin_tower",
@@ -5938,12 +6093,12 @@
       "style": "kp",
       "interior": "apartment",
       "width": 8,
-      "height": 13,
+      "height": 14,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         }
@@ -5954,8 +6109,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m062_kp_mirae_slabs",
         "country:kp",
@@ -5971,7 +6124,9 @@
         "창전거리",
         "vertical-fin",
         "brutalist",
-        "tower"
+        "tower",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -6106,6 +6261,17 @@
           "x": 0,
           "y": 12,
           "w": 8,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
+          "w": 8,
           "left": "kp_wall_cream_gf_l",
           "mids": [
             "kp_wall_cream_gf_m"
@@ -6418,24 +6584,25 @@
           "y": 11
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 1,
           "y": 12
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 3,
           "y": 12
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 6,
           "y": 12
         }
       ],
-      "dualCells": 80,
+      "dualCells": 84,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m062_kp_mirae_slabs/assembled/m062_brutalist_fin_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m062_kp_mirae_slabs/assembled/m062_brutalist_fin_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m062_rooftop_archway_block",
@@ -6448,12 +6615,12 @@
       "style": "kp",
       "interior": "apartment",
       "width": 12,
-      "height": 11,
+      "height": 12,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -6464,8 +6631,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m062_kp_mirae_slabs",
         "country:kp",
@@ -6481,7 +6646,9 @@
         "광복거리",
         "rooftop-archway",
         "arch",
-        "apartment"
+        "apartment",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -6591,6 +6758,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 12,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 12,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -6934,24 +7112,25 @@
           "y": 9
         },
         {
-          "part": "m062_porch_plinth_arcade_3x1",
+          "part": "m062_porch_plinth_arcade_3x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 5,
           "y": 10
         },
         {
-          "part": "m062_porch_plinth_arcade_3x1",
+          "part": "m062_porch_plinth_arcade_3x2",
           "x": 8,
           "y": 10
         }
       ],
-      "dualCells": 78,
+      "dualCells": 80,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m062_kp_mirae_slabs/assembled/m062_rooftop_archway_block.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m062_kp_mirae_slabs/assembled/m062_rooftop_archway_block.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m062_conc_green_tile_hybrid",
@@ -6964,12 +7143,12 @@
       "style": "kp",
       "interior": "apartment",
       "width": 11,
-      "height": 10,
+      "height": 11,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -6980,8 +7159,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m062_kp_mirae_slabs",
         "country:kp",
@@ -6997,7 +7174,9 @@
         "green-tile",
         "hybrid",
         "concrete",
-        "residence"
+        "residence",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -7110,6 +7289,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 11,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 11,
           "left": "kp_wall_panel_gf_l",
           "mids": [
@@ -7378,24 +7568,25 @@
           "y": 8
         },
         {
-          "part": "m062_porch_plinth_arcade_3x1",
+          "part": "m062_porch_plinth_arcade_3x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "m062_porch_plinth_arcade_3x1",
+          "part": "m062_porch_plinth_arcade_3x2",
           "x": 7,
           "y": 9
         }
       ],
-      "dualCells": 56,
+      "dualCells": 58,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m062_kp_mirae_slabs/assembled/m062_conc_green_tile_hybrid.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m062_kp_mirae_slabs/assembled/m062_conc_green_tile_hybrid.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m062_compact_workers_flat",
@@ -7408,12 +7599,12 @@
       "style": "kp",
       "interior": "apartment",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -7424,8 +7615,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m062_kp_mirae_slabs",
         "country:kp",
@@ -7441,7 +7630,9 @@
         "컴팩트",
         "compact",
         "mid-rise",
-        "workers-flat"
+        "workers-flat",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -7503,6 +7694,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 5,
+          "w": 8,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
           "w": 8,
           "left": "kp_wall_panel_gf_l",
           "mids": [
@@ -7616,24 +7818,25 @@
           "y": 4
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 3,
           "y": 5
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 6,
           "y": 5
         }
       ],
-      "dualCells": 25,
+      "dualCells": 29,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m062_kp_mirae_slabs/assembled/m062_compact_workers_flat.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m062_kp_mirae_slabs/assembled/m062_compact_workers_flat.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m062_double_wing_sym_slab",
@@ -7646,18 +7849,18 @@
       "style": "kp",
       "interior": "apartment",
       "width": 14,
-      "height": 10,
-      "tier": "medium",
+      "height": 11,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -7668,8 +7871,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m062_kp_mirae_slabs",
         "country:kp",
@@ -7685,7 +7886,9 @@
         "아파트",
         "double-wing",
         "symmetrical",
-        "slab"
+        "slab",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -7795,6 +7998,17 @@
           "macro": "wall_span",
           "x": 5,
           "y": 9,
+          "w": 4,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 10,
           "w": 4,
           "left": "kp_wall_mint_gf_l",
           "mids": [
@@ -7917,6 +8131,17 @@
           "x": 0,
           "y": 9,
           "w": 5,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 5,
           "left": "kp_wall_panel_gf_l",
           "mids": [
             "kp_wall_panel_gf_m"
@@ -7999,6 +8224,17 @@
           "macro": "wall_span",
           "x": 9,
           "y": 9,
+          "w": 5,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 10,
           "w": 5,
           "left": "kp_wall_panel_gf_l",
           "mids": [
@@ -8267,29 +8503,30 @@
           "y": 8
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 2,
           "y": 9
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 6,
           "y": 9
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 7,
           "y": 9
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 10,
           "y": 9
         }
       ],
-      "dualCells": 64,
+      "dualCells": 70,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m062_kp_mirae_slabs/assembled/m062_double_wing_sym_slab.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m062_kp_mirae_slabs/assembled/m062_double_wing_sym_slab.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m062_stone_plinth_monumental",
@@ -8302,12 +8539,12 @@
       "style": "kp",
       "interior": "apartment",
       "width": 12,
-      "height": 11,
+      "height": 12,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -8318,8 +8555,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m062_kp_mirae_slabs",
         "country:kp",
@@ -8334,7 +8569,9 @@
         "아케이드",
         "stone-plinth",
         "monumental",
-        "colonnade"
+        "colonnade",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -8444,6 +8681,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 12,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 12,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -8797,24 +9045,25 @@
           "y": 9
         },
         {
-          "part": "m062_porch_plinth_arcade_3x1",
+          "part": "m062_porch_plinth_arcade_3x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 5,
           "y": 10
         },
         {
-          "part": "m062_porch_plinth_arcade_3x1",
+          "part": "m062_porch_plinth_arcade_3x2",
           "x": 8,
           "y": 10
         }
       ],
-      "dualCells": 82,
+      "dualCells": 84,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m062_kp_mirae_slabs/assembled/m062_stone_plinth_monumental.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m062_kp_mirae_slabs/assembled/m062_stone_plinth_monumental.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m062_solar_retrofit_slab",
@@ -8827,12 +9076,12 @@
       "style": "kp",
       "interior": "apartment",
       "width": 11,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -8843,8 +9092,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m062_kp_mirae_slabs",
         "country:kp",
@@ -8860,7 +9107,9 @@
         "solar",
         "retrofitted",
         "slab",
-        "apartment"
+        "apartment",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -8946,6 +9195,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 11,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 11,
           "left": "kp_wall_panel_gf_l",
           "mids": [
@@ -9214,34 +9474,35 @@
           "y": 7
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 7,
           "y": 8
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 9,
           "y": 8
         }
       ],
-      "dualCells": 63,
+      "dualCells": 69,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m062_kp_mirae_slabs/assembled/m062_solar_retrofit_slab.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m062_kp_mirae_slabs/assembled/m062_solar_retrofit_slab.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m062_corner_shop_flat_block",
@@ -9254,18 +9515,18 @@
       "style": "kp",
       "interior": "shop",
       "width": 9,
-      "height": 8,
-      "tier": "small",
+      "height": 9,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -9276,8 +9537,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m062_kp_mirae_slabs",
         "country:kp",
@@ -9292,7 +9551,9 @@
         "콘크리트",
         "corner-shop",
         "mixed-use",
-        "concrete"
+        "concrete",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -9378,6 +9639,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 9,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 9,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -9566,29 +9838,25 @@
           "y": 6
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "kp_awning_red_2x1",
-          "x": 3,
-          "y": 7
-        },
-        {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 6,
           "y": 7
         }
       ],
-      "dualCells": 43,
+      "dualCells": 49,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m062_kp_mirae_slabs/assembled/m062_corner_shop_flat_block.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m062_kp_mirae_slabs/assembled/m062_corner_shop_flat_block.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m062_kwangbok_flagship_megaslab",
@@ -9601,18 +9869,18 @@
       "style": "kp",
       "interior": "apartment",
       "width": 15,
-      "height": 13,
+      "height": 14,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         }
@@ -9623,8 +9891,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m062_kp_mirae_slabs",
         "country:kp",
@@ -9642,7 +9908,9 @@
         "flagship",
         "kwangbok",
         "mega-slab",
-        "landmark"
+        "landmark",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -9958,6 +10226,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 12,
+          "w": 15,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
           "w": 15,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -10366,34 +10645,35 @@
           "y": 11
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 1,
           "y": 12
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 3,
           "y": 12
         },
         {
-          "part": "m062_porch_plinth_arcade_3x1",
+          "part": "m062_porch_plinth_arcade_3x2",
           "x": 6,
           "y": 12
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 10,
           "y": 12
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 13,
           "y": 12
         }
       ],
-      "dualCells": 111,
+      "dualCells": 117,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m062_kp_mirae_slabs/assembled/m062_kwangbok_flagship_megaslab.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m062_kp_mirae_slabs/assembled/m062_kwangbok_flagship_megaslab.png",
+      "tallGroundFloor": true
     }
   ]
 }

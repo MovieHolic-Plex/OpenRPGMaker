@@ -4,7 +4,7 @@
   "region": "latam",
   "title": "카리브해 카르타헤나·하바나·산후안 파스텔 식민지 아케이드·호텔·바 20종",
   "count": 20,
-  "uniqueTilesInPack": 128,
+  "uniqueTilesInPack": 144,
   "buildings": [
     {
       "id": "m085_cartagena_arcade_mansion",
@@ -17,24 +17,24 @@
       "style": "caribbean-colonial-mansion",
       "interior": "mansion",
       "width": 12,
-      "height": 9,
-      "tier": "small",
+      "height": 10,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -45,8 +45,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m085_latam_caribbean_pastel",
         "country:latam",
@@ -72,7 +70,9 @@
         "mansion",
         "arcade",
         "ochre",
-        "balcony"
+        "balcony",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -314,6 +314,17 @@
           "x": 0,
           "y": 8,
           "w": 12,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 12,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -366,24 +377,25 @@
           "y": 7
         },
         {
-          "part": "m085_door_colonnade_2x1",
+          "part": "m085_door_colonnade_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "m085_door_colonnade_2x1",
+          "part": "m085_door_colonnade_2x2",
           "x": 9,
           "y": 8
         }
       ],
-      "dualCells": 18,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m085_latam_caribbean_pastel/assembled/m085_cartagena_arcade_mansion.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m085_latam_caribbean_pastel/assembled/m085_cartagena_arcade_mansion.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m085_havana_plaza_boutique_hotel",
@@ -396,24 +408,24 @@
       "style": "havana-neoclassical-hotel",
       "interior": "boutique_hotel",
       "width": 12,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -424,8 +436,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:hotel",
         "pack:m085_latam_caribbean_pastel",
         "country:latam",
@@ -452,7 +462,9 @@
         "hotel",
         "coral",
         "pergola",
-        "arcade"
+        "arcade",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -551,6 +563,17 @@
           "x": 0,
           "y": 9,
           "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 12,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -623,24 +646,25 @@
           "y": 8
         },
         {
-          "part": "m085_door_colonnade_2x1",
+          "part": "m085_door_colonnade_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "m085_door_louvered_2x1",
+          "part": "m085_door_louvered_2x2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "m085_door_colonnade_2x1",
+          "part": "m085_door_colonnade_2x2",
           "x": 9,
           "y": 9
         }
       ],
-      "dualCells": 28,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m085_latam_caribbean_pastel/assembled/m085_havana_plaza_boutique_hotel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m085_latam_caribbean_pastel/assembled/m085_havana_plaza_boutique_hotel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m085_sanjuan_turquoise_townhouse",
@@ -653,12 +677,12 @@
       "style": "sanjuan-pastel-townhouse",
       "interior": "townhouse",
       "width": 6,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -669,8 +693,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m085_latam_caribbean_pastel",
         "country:latam",
@@ -695,7 +717,9 @@
         "san-juan",
         "turquoise",
         "townhouse",
-        "residential"
+        "residential",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -781,6 +805,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 6,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 6,
           "left": "la_wall_teal_gf_l",
           "mids": [
@@ -814,14 +849,15 @@
           "y": 6
         },
         {
-          "part": "m085_door_louvered_2x1",
+          "part": "m085_door_louvered_2x2",
           "x": 2,
           "y": 7
         }
       ],
-      "dualCells": 10,
+      "dualCells": 12,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m085_latam_caribbean_pastel/assembled/m085_sanjuan_turquoise_townhouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m085_latam_caribbean_pastel/assembled/m085_sanjuan_turquoise_townhouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m085_havana_salsa_rum_bar",
@@ -834,18 +870,18 @@
       "style": "caribbean-rum-bar",
       "interior": "rum_bar",
       "width": 9,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -856,8 +892,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:bar",
         "pack:m085_latam_caribbean_pastel",
         "country:latam",
@@ -883,7 +917,9 @@
         "salsa-bar",
         "rum-bar",
         "cantina",
-        "nightlife"
+        "nightlife",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -957,6 +993,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 5,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 5,
           "left": "la_wall_pink_gf_l",
           "mids": [
@@ -1027,6 +1074,17 @@
           "x": 5,
           "y": 6,
           "w": 4,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 4,
           "left": "la_wall_teal_gf_l",
           "mids": [
             "la_wall_teal_gf_m"
@@ -1064,24 +1122,25 @@
           "y": 5
         },
         {
-          "part": "la_door_cantina_2x1",
+          "part": "la_door_cantina_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "la_win_casement_lit",
+          "part": "la_win_casement_lit_gf2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "m085_door_louvered_2x1",
+          "part": "m085_door_louvered_2x2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 17,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m085_latam_caribbean_pastel/assembled/m085_havana_salsa_rum_bar.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m085_latam_caribbean_pastel/assembled/m085_havana_salsa_rum_bar.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m085_cartagena_bougainvillea_inn",
@@ -1094,12 +1153,12 @@
       "style": "cartagena-courtyard-inn",
       "interior": "guesthouse",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -1110,8 +1169,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:hotel",
         "pack:m085_latam_caribbean_pastel",
         "country:latam",
@@ -1137,7 +1194,9 @@
         "courtyard",
         "guesthouse",
         "posada",
-        "bougainvillea"
+        "bougainvillea",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1226,6 +1285,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 3,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 3,
           "left": "la_wall_yellow_gf_l",
           "mids": [
@@ -1320,6 +1390,17 @@
           "x": 7,
           "y": 7,
           "w": 3,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 8,
+          "w": 3,
           "left": "la_wall_pink_gf_l",
           "mids": [
             "la_wall_pink_gf_m"
@@ -1398,6 +1479,17 @@
           "x": 3,
           "y": 7,
           "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
+          "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -1435,24 +1527,25 @@
           "y": 5
         },
         {
-          "part": "m085_win_mediopunto_1x1",
+          "part": "m085_win_mediopunto_1x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "m085_door_colonnade_2x1",
+          "part": "m085_door_colonnade_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "m085_win_mediopunto_1x1",
+          "part": "m085_win_mediopunto_1x1_gf2",
           "x": 8,
           "y": 7
         }
       ],
       "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m085_latam_caribbean_pastel/assembled/m085_cartagena_bougainvillea_inn.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m085_latam_caribbean_pastel/assembled/m085_cartagena_bougainvillea_inn.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m085_havana_cigar_atelier",
@@ -1465,12 +1558,12 @@
       "style": "havana-craft-shop",
       "interior": "cigar_shop",
       "width": 7,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1481,8 +1574,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m085_latam_caribbean_pastel",
         "country:latam",
@@ -1508,7 +1599,9 @@
         "cigar-shop",
         "atelier",
         "craft-shop",
-        "tobacco"
+        "tobacco",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1583,6 +1676,17 @@
           "x": 0,
           "y": 6,
           "w": 7,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -1625,19 +1729,20 @@
           "y": 5
         },
         {
-          "part": "m085_door_louvered_2x1",
+          "part": "m085_door_louvered_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 4,
           "y": 6
         }
       ],
-      "dualCells": 14,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m085_latam_caribbean_pastel/assembled/m085_havana_cigar_atelier.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m085_latam_caribbean_pastel/assembled/m085_havana_cigar_atelier.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m085_sanjuan_coral_corner_cafe",
@@ -1650,18 +1755,18 @@
       "style": "sanjuan-pastel-cafe",
       "interior": "cafe",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 6,
+          "y": 7,
           "w": 1,
           "h": 1
         }
@@ -1672,8 +1777,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:cafe",
         "pack:m085_latam_caribbean_pastel",
         "country:latam",
@@ -1699,7 +1802,9 @@
         "cafe",
         "coffeehouse",
         "coral",
-        "corner"
+        "corner",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -1777,6 +1882,17 @@
           "x": 0,
           "y": 6,
           "w": 5,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
           "left": "la_wall_pink_gf_l",
           "mids": [
             "la_wall_pink_gf_m"
@@ -1831,6 +1947,17 @@
           "x": 5,
           "y": 6,
           "w": 3,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 3,
           "left": "la_wall_yellow_gf_l",
           "mids": [
             "la_wall_yellow_gf_m"
@@ -1863,24 +1990,25 @@
           "y": 4
         },
         {
-          "part": "m085_door_louvered_2x1",
+          "part": "m085_door_louvered_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "la_door_house_1x1",
+          "part": "la_door_house_1x2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 11,
+      "dualCells": 15,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m085_latam_caribbean_pastel/assembled/m085_sanjuan_coral_corner_cafe.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m085_latam_caribbean_pastel/assembled/m085_sanjuan_coral_corner_cafe.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m085_cartagena_emerald_craft_shop",
@@ -1893,12 +2021,12 @@
       "style": "cartagena-craft-arcade",
       "interior": "craft_shop",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -1909,8 +2037,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m085_latam_caribbean_pastel",
         "country:latam",
@@ -1936,7 +2062,9 @@
         "emerald",
         "craft-shop",
         "arcade",
-        "turquoise"
+        "turquoise",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2002,6 +2130,17 @@
           "x": 0,
           "y": 5,
           "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -2029,24 +2168,25 @@
           "y": 4
         },
         {
-          "part": "m085_door_colonnade_2x1",
+          "part": "m085_door_colonnade_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 3,
           "y": 5
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 5,
           "y": 5
         }
       ],
-      "dualCells": 11,
+      "dualCells": 12,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m085_latam_caribbean_pastel/assembled/m085_cartagena_emerald_craft_shop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m085_latam_caribbean_pastel/assembled/m085_cartagena_emerald_craft_shop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m085_havana_malecon_casa_particular",
@@ -2059,12 +2199,12 @@
       "style": "havana-malecon-casa",
       "interior": "guesthouse",
       "width": 9,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -2075,8 +2215,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:hotel",
         "pack:m085_latam_caribbean_pastel",
         "country:latam",
@@ -2101,7 +2239,9 @@
         "malecon",
         "casa-particular",
         "guesthouse",
-        "balustrade"
+        "balustrade",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2200,6 +2340,17 @@
           "x": 0,
           "y": 8,
           "w": 9,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 9,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -2257,29 +2408,30 @@
           "y": 5
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 3,
           "y": 8
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 6,
           "y": 8
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 7,
           "y": 8
         }
       ],
-      "dualCells": 18,
+      "dualCells": 23,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m085_latam_caribbean_pastel/assembled/m085_havana_malecon_casa_particular.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m085_latam_caribbean_pastel/assembled/m085_havana_malecon_casa_particular.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m085_cartagena_portal_dulces_arcade",
@@ -2292,24 +2444,24 @@
       "style": "cartagena-colonial-arcade",
       "interior": "arcade_shops",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -2320,8 +2472,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m085_latam_caribbean_pastel",
         "country:latam",
@@ -2347,7 +2497,9 @@
         "portal-dulces",
         "arcade",
         "sweets",
-        "colonnade"
+        "colonnade",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2437,6 +2589,17 @@
           "x": 0,
           "y": 7,
           "w": 12,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 12,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -2474,24 +2637,25 @@
           "y": 6
         },
         {
-          "part": "m085_door_colonnade_2x1",
+          "part": "m085_door_colonnade_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "m085_door_colonnade_2x1",
+          "part": "m085_door_colonnade_2x2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "m085_door_colonnade_2x1",
+          "part": "m085_door_colonnade_2x2",
           "x": 9,
           "y": 7
         }
       ],
-      "dualCells": 18,
+      "dualCells": 12,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m085_latam_caribbean_pastel/assembled/m085_cartagena_portal_dulces_arcade.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m085_latam_caribbean_pastel/assembled/m085_cartagena_portal_dulces_arcade.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m085_sanjuan_narrow_ochre_rowhouse",
@@ -2504,12 +2668,12 @@
       "style": "sanjuan-pastel-townhouse",
       "interior": "rowhouse",
       "width": 5,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1
         }
@@ -2520,8 +2684,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m085_latam_caribbean_pastel",
         "country:latam",
@@ -2545,7 +2707,9 @@
         "san-juan",
         "rowhouse",
         "ochre",
-        "narrow"
+        "narrow",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2632,6 +2796,17 @@
           "x": 0,
           "y": 7,
           "w": 5,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
           "left": "la_wall_yellow_gf_l",
           "mids": [
             "la_wall_yellow_gf_m"
@@ -2669,19 +2844,20 @@
           "y": 6
         },
         {
-          "part": "la_door_house_1x1",
+          "part": "la_door_house_1x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 3,
           "y": 7
         }
       ],
-      "dualCells": 10,
+      "dualCells": 12,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m085_latam_caribbean_pastel/assembled/m085_sanjuan_narrow_ochre_rowhouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m085_latam_caribbean_pastel/assembled/m085_sanjuan_narrow_ochre_rowhouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m085_havana_neoclassical_rum_museum",
@@ -2694,24 +2870,24 @@
       "style": "havana-neoclassical-civic",
       "interior": "rum_house",
       "width": 12,
-      "height": 9,
-      "tier": "small",
+      "height": 10,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -2722,8 +2898,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:cultural",
         "pack:m085_latam_caribbean_pastel",
         "country:latam",
@@ -2750,7 +2924,9 @@
         "neoclassical",
         "bar",
         "museum",
-        "dome"
+        "dome",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2849,6 +3025,17 @@
           "x": 4,
           "y": 8,
           "w": 4,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
+          "w": 4,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -2927,6 +3114,17 @@
           "x": 0,
           "y": 8,
           "w": 4,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
           "left": "la_wall_teal_gf_l",
           "mids": [
             "la_wall_teal_gf_m"
@@ -3005,6 +3203,17 @@
           "x": 8,
           "y": 8,
           "w": 4,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 9,
+          "w": 4,
           "left": "la_wall_teal_gf_l",
           "mids": [
             "la_wall_teal_gf_m"
@@ -3067,24 +3276,25 @@
           "y": 7
         },
         {
-          "part": "m085_door_louvered_2x1",
+          "part": "m085_door_louvered_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "m085_door_colonnade_2x1",
+          "part": "m085_door_colonnade_2x2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "la_door_cantina_2x1",
+          "part": "la_door_cantina_2x2",
           "x": 9,
           "y": 8
         }
       ],
-      "dualCells": 24,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m085_latam_caribbean_pastel/assembled/m085_havana_neoclassical_rum_museum.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m085_latam_caribbean_pastel/assembled/m085_havana_neoclassical_rum_museum.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m085_getsemani_mural_hostel",
@@ -3097,12 +3307,12 @@
       "style": "cartagena-bohemian-hostel",
       "interior": "hostel",
       "width": 9,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -3113,8 +3323,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:hotel",
         "pack:m085_latam_caribbean_pastel",
         "country:latam",
@@ -3140,7 +3348,9 @@
         "getsemani",
         "hostel",
         "rooftop",
-        "pergola"
+        "pergola",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3227,6 +3437,17 @@
           "x": 0,
           "y": 7,
           "w": 5,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
           "left": "la_wall_pink_gf_l",
           "mids": [
             "la_wall_pink_gf_m"
@@ -3305,6 +3526,17 @@
           "x": 5,
           "y": 7,
           "w": 4,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 4,
           "left": "la_wall_teal_gf_l",
           "mids": [
             "la_wall_teal_gf_m"
@@ -3352,19 +3584,20 @@
           "y": 6
         },
         {
-          "part": "m085_door_louvered_2x1",
+          "part": "m085_door_louvered_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 6,
           "y": 7
         }
       ],
-      "dualCells": 20,
+      "dualCells": 24,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m085_latam_caribbean_pastel/assembled/m085_getsemani_mural_hostel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m085_latam_caribbean_pastel/assembled/m085_getsemani_mural_hostel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m085_caribbean_mojito_tavern",
@@ -3377,12 +3610,12 @@
       "style": "caribbean-rum-bar",
       "interior": "jazz_bar",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -3393,8 +3626,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:bar",
         "pack:m085_latam_caribbean_pastel",
         "country:latam",
@@ -3420,7 +3651,9 @@
         "mojito",
         "jazz-bar",
         "tavern",
-        "rum-bar"
+        "rum-bar",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3486,6 +3719,17 @@
           "x": 0,
           "y": 5,
           "w": 7,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
           "left": "la_wall_teal_gf_l",
           "mids": [
             "la_wall_teal_gf_m"
@@ -3518,19 +3762,20 @@
           "y": 4
         },
         {
-          "part": "la_door_cantina_2x1",
+          "part": "la_door_cantina_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 4,
           "y": 5
         }
       ],
-      "dualCells": 12,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m085_latam_caribbean_pastel/assembled/m085_caribbean_mojito_tavern.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m085_latam_caribbean_pastel/assembled/m085_caribbean_mojito_tavern.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m085_sanjuan_roastery_bakery",
@@ -3543,12 +3788,12 @@
       "style": "sanjuan-pastel-cafe",
       "interior": "bakery",
       "width": 6,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3559,8 +3804,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cafe",
         "pack:m085_latam_caribbean_pastel",
         "country:latam",
@@ -3586,7 +3829,9 @@
         "san-juan",
         "roastery",
         "bakery",
-        "cafe"
+        "cafe",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3664,6 +3909,17 @@
           "x": 0,
           "y": 6,
           "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -3686,19 +3942,20 @@
           "y": 5
         },
         {
-          "part": "m085_door_louvered_2x1",
+          "part": "m085_door_louvered_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 3,
           "y": 6
         }
       ],
-      "dualCells": 10,
+      "dualCells": 14,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m085_latam_caribbean_pastel/assembled/m085_sanjuan_roastery_bakery.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m085_latam_caribbean_pastel/assembled/m085_sanjuan_roastery_bakery.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m085_havana_vintage_bookshop",
@@ -3711,12 +3968,12 @@
       "style": "havana-craft-shop",
       "interior": "bookstore",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -3727,8 +3984,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m085_latam_caribbean_pastel",
         "country:latam",
@@ -3754,7 +4009,9 @@
         "bookshop",
         "vinyl",
         "vintage",
-        "shop"
+        "shop",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3820,6 +4077,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "la_wall_yellow_gf_l",
           "mids": [
             "la_wall_yellow_gf_m"
@@ -3847,19 +4115,20 @@
           "y": 4
         },
         {
-          "part": "m085_door_louvered_2x1",
+          "part": "m085_door_louvered_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "la_win_shop_2x1",
+          "part": "la_win_shop_2x1_gf2",
           "x": 3,
           "y": 5
         }
       ],
-      "dualCells": 10,
+      "dualCells": 14,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m085_latam_caribbean_pastel/assembled/m085_havana_vintage_bookshop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m085_latam_caribbean_pastel/assembled/m085_havana_vintage_bookshop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m085_cartagena_convent_courtyard_hotel",
@@ -3872,24 +4141,24 @@
       "style": "cartagena-convent-hotel",
       "interior": "grand_hotel",
       "width": 12,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -3900,8 +4169,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:hotel",
         "pack:m085_latam_caribbean_pastel",
         "country:latam",
@@ -3927,7 +4194,9 @@
         "convent-hotel",
         "grand-hotel",
         "courtyard",
-        "bell-gable"
+        "bell-gable",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4154,6 +4423,17 @@
           "x": 0,
           "y": 9,
           "w": 12,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 12,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -4201,24 +4481,25 @@
           "y": 7
         },
         {
-          "part": "m085_door_colonnade_2x1",
+          "part": "m085_door_colonnade_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "m085_door_colonnade_2x1",
+          "part": "m085_door_colonnade_2x2",
           "x": 9,
           "y": 9
         }
       ],
-      "dualCells": 20,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m085_latam_caribbean_pastel/assembled/m085_cartagena_convent_courtyard_hotel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m085_latam_caribbean_pastel/assembled/m085_cartagena_convent_courtyard_hotel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m085_havana_habana_vieja_gallery",
@@ -4231,12 +4512,12 @@
       "style": "havana-neoclassical-gallery",
       "interior": "art_gallery",
       "width": 8,
-      "height": 8,
-      "tier": "medium",
+      "height": 9,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -4247,8 +4528,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cultural",
         "pack:m085_latam_caribbean_pastel",
         "country:latam",
@@ -4274,7 +4553,9 @@
         "habana-vieja",
         "art-gallery",
         "stained-glass",
-        "medio-punto"
+        "medio-punto",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4361,6 +4642,17 @@
           "x": 0,
           "y": 7,
           "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -4418,24 +4710,25 @@
           "y": 5
         },
         {
-          "part": "m085_win_mediopunto_1x1",
+          "part": "m085_win_mediopunto_1x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "m085_door_colonnade_2x1",
+          "part": "m085_door_colonnade_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "m085_win_mediopunto_1x1",
+          "part": "m085_win_mediopunto_1x1_gf2",
           "x": 6,
           "y": 7
         }
       ],
       "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m085_latam_caribbean_pastel/assembled/m085_havana_habana_vieja_gallery.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m085_latam_caribbean_pastel/assembled/m085_havana_habana_vieja_gallery.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m085_sanjuan_rum_craft_kiosk",
@@ -4448,12 +4741,12 @@
       "style": "sanjuan-pastel-kiosk",
       "interior": "craft_kiosk",
       "width": 5,
-      "height": 5,
+      "height": 6,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 4,
+          "y": 5,
           "w": 2,
           "h": 1
         }
@@ -4464,8 +4757,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m085_latam_caribbean_pastel",
         "country:latam",
@@ -4490,7 +4781,9 @@
         "san-juan",
         "kiosk",
         "rum",
-        "craft"
+        "craft",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -4544,6 +4837,17 @@
           "x": 0,
           "y": 4,
           "w": 5,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
           "left": "la_wall_pink_gf_l",
           "mids": [
             "la_wall_pink_gf_m"
@@ -4566,19 +4870,20 @@
           "y": 3
         },
         {
-          "part": "m085_door_louvered_2x1",
+          "part": "m085_door_louvered_2x2",
           "x": 1,
           "y": 4
         },
         {
-          "part": "la_win_casement_lit",
+          "part": "la_win_casement_lit_gf2",
           "x": 3,
           "y": 4
         }
       ],
-      "dualCells": 7,
+      "dualCells": 10,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m085_latam_caribbean_pastel/assembled/m085_sanjuan_rum_craft_kiosk.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m085_latam_caribbean_pastel/assembled/m085_sanjuan_rum_craft_kiosk.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m085_cartagena_patio_palace_bar",
@@ -4591,24 +4896,24 @@
       "style": "caribbean-colonial-lounge",
       "interior": "cocktail_palace",
       "width": 11,
-      "height": 9,
+      "height": 10,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -4619,8 +4924,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:bar",
         "pack:m085_latam_caribbean_pastel",
         "country:latam",
@@ -4645,7 +4948,9 @@
         "cocktail-palace",
         "rooftop-bar",
         "pergola",
-        "arcade"
+        "arcade",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -4732,6 +5037,17 @@
           "x": 3,
           "y": 8,
           "w": 5,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 9,
+          "w": 5,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -4813,6 +5129,17 @@
           "x": 0,
           "y": 8,
           "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 3,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -4893,6 +5220,17 @@
           "macro": "wall_span",
           "x": 8,
           "y": 8,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 9,
           "w": 3,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -4946,29 +5284,30 @@
           "y": 7
         },
         {
-          "part": "la_door_cantina_2x1",
+          "part": "la_door_cantina_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "m085_door_colonnade_2x1",
+          "part": "m085_door_colonnade_2x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 6,
           "y": 8
         },
         {
-          "part": "m085_door_louvered_2x1",
+          "part": "m085_door_louvered_2x2",
           "x": 8,
           "y": 8
         }
       ],
-      "dualCells": 23,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m085_latam_caribbean_pastel/assembled/m085_cartagena_patio_palace_bar.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m085_latam_caribbean_pastel/assembled/m085_cartagena_patio_palace_bar.png",
+      "tallGroundFloor": true
     }
   ]
 }

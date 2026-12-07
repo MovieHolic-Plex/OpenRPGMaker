@@ -4,7 +4,7 @@
   "region": "jp",
   "title": "일본 교외 주택·목조 아파토 20종",
   "count": 20,
-  "uniqueTilesInPack": 154,
+  "uniqueTilesInPack": 169,
   "buildings": [
     {
       "id": "m004_01_wood_apato_balcony",
@@ -17,18 +17,18 @@
       "style": "jp_suburban",
       "interior": "apartment",
       "width": 9,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         },
         {
           "x": 6,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         }
@@ -39,8 +39,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m004_jp_suburban_apart",
         "country:jp",
@@ -57,7 +55,9 @@
         "교외",
         "apato",
         "wooden-apartment",
-        "balcony"
+        "balcony",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -123,6 +123,17 @@
           "x": 0,
           "y": 5,
           "w": 9,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
           "left": "jp_wall_stucco_gf_l",
           "mids": [
             "jp_wall_stucco_gf_m"
@@ -150,44 +161,45 @@
           "y": 3
         },
         {
-          "part": "jp_win_casement",
+          "part": "jp_win_casement_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "jp_door_apt_1x1",
+          "part": "jp_door_apt_1x2",
           "x": 2,
           "y": 5
         },
         {
           "part": "m004_prop_mailbox_1x1",
           "x": 3,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "jp_win_casement_lit",
+          "part": "jp_win_casement_lit_gf2",
           "x": 5,
           "y": 5
         },
         {
-          "part": "jp_door_apt_1x1",
+          "part": "jp_door_apt_1x2",
           "x": 6,
           "y": 5
         },
         {
           "part": "m004_prop_ac_pipes_1x1",
           "x": 7,
-          "y": 5
+          "y": 6
         },
         {
           "part": "m004_prop_apato_stair_1x2",
           "x": 8,
-          "y": 4
+          "y": 5
         }
       ],
-      "dualCells": 14,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m004_jp_suburban_apart/assembled/m004_01_wood_apato_balcony.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m004_jp_suburban_apart/assembled/m004_01_wood_apato_balcony.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m004_02_stucco_detached_house",
@@ -200,12 +212,12 @@
       "style": "jp_suburban",
       "interior": "house",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         }
@@ -216,8 +228,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m004_jp_suburban_apart",
         "country:jp",
@@ -232,7 +242,9 @@
         "스터코",
         "detached-house",
         "suburban",
-        "stucco"
+        "stucco",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -298,6 +310,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "jp_wall_stucco_gf_l",
           "mids": [
             "jp_wall_stucco_gf_m"
@@ -322,27 +345,28 @@
         {
           "part": "m004_prop_mailbox_1x1",
           "x": 1,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "m004_door_genkan_1x1",
+          "part": "m004_door_genkan_1x2",
           "x": 2,
           "y": 5
         },
         {
-          "part": "jp_win_casement",
+          "part": "jp_win_casement_gf2",
           "x": 3,
           "y": 5
         },
         {
           "part": "m004_prop_ac_pipes_1x1",
           "x": 4,
-          "y": 5
+          "y": 6
         }
       ],
-      "dualCells": 8,
+      "dualCells": 10,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m004_jp_suburban_apart/assembled/m004_02_stucco_detached_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m004_jp_suburban_apart/assembled/m004_02_stucco_detached_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m004_03_compact_garage_house",
@@ -355,12 +379,12 @@
       "style": "jp_suburban",
       "interior": "house",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         }
@@ -371,8 +395,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m004_jp_suburban_apart",
         "country:jp",
@@ -386,7 +408,9 @@
         "빌트인차고",
         "단독주택",
         "garage-house",
-        "suburban"
+        "suburban",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -452,6 +476,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "jp_wall_tile_gf_l",
           "mids": [
             "jp_wall_tile_gf_m"
@@ -469,24 +504,25 @@
           "y": 3
         },
         {
-          "part": "m004_door_garage_2x1",
+          "part": "m004_door_garage_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "m004_door_genkan_1x1",
+          "part": "m004_door_genkan_1x2",
           "x": 4,
           "y": 5
         },
         {
           "part": "m004_prop_ac_pipes_1x1",
           "x": 5,
-          "y": 5
+          "y": 6
         }
       ],
-      "dualCells": 7,
+      "dualCells": 10,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m004_jp_suburban_apart/assembled/m004_03_compact_garage_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m004_jp_suburban_apart/assembled/m004_03_compact_garage_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m004_04_solar_eco_home",
@@ -499,12 +535,12 @@
       "style": "jp_suburban",
       "interior": "house",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         }
@@ -515,8 +551,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m004_jp_suburban_apart",
         "country:jp",
@@ -530,7 +564,9 @@
         "에코주택",
         "친환경주택",
         "solar-home",
-        "eco-house"
+        "eco-house",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -596,6 +632,17 @@
           "x": 0,
           "y": 5,
           "w": 7,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
           "left": "jp_wall_stucco_gf_l",
           "mids": [
             "jp_wall_stucco_gf_m"
@@ -628,34 +675,35 @@
           "y": 3
         },
         {
-          "part": "jp_win_casement",
+          "part": "jp_win_casement_gf2",
           "x": 1,
           "y": 5
         },
         {
           "part": "m004_prop_mailbox_1x1",
           "x": 2,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "m004_door_genkan_1x1",
+          "part": "m004_door_genkan_1x2",
           "x": 3,
           "y": 5
         },
         {
-          "part": "jp_win_casement_lit",
+          "part": "jp_win_casement_lit_gf2",
           "x": 4,
           "y": 5
         },
         {
           "part": "m004_prop_ac_pipes_1x1",
           "x": 5,
-          "y": 5
+          "y": 6
         }
       ],
-      "dualCells": 13,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m004_jp_suburban_apart/assembled/m004_04_solar_eco_home.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m004_jp_suburban_apart/assembled/m004_04_solar_eco_home.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m004_05_boxy_minimalist_house",
@@ -668,12 +716,12 @@
       "style": "jp_suburban",
       "interior": "house",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         }
@@ -684,8 +732,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m004_jp_suburban_apart",
         "country:jp",
@@ -699,7 +745,9 @@
         "박스주택",
         "모던주택",
         "minimalist-house",
-        "box-house"
+        "box-house",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -750,6 +798,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -782,24 +841,25 @@
           "y": 3
         },
         {
-          "part": "m004_door_genkan_1x1",
+          "part": "m004_door_genkan_1x2",
           "x": 1,
           "y": 5
         },
         {
           "part": "m004_prop_mailbox_1x1",
           "x": 2,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "m004_door_garage_2x1",
+          "part": "m004_door_garage_2x2",
           "x": 3,
           "y": 5
         }
       ],
-      "dualCells": 10,
+      "dualCells": 13,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m004_jp_suburban_apart/assembled/m004_05_boxy_minimalist_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m004_jp_suburban_apart/assembled/m004_05_boxy_minimalist_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m004_06_blue_kawara_family",
@@ -812,12 +872,12 @@
       "style": "jp_suburban",
       "interior": "house",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         }
@@ -828,8 +888,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m004_jp_suburban_apart",
         "country:jp",
@@ -843,7 +901,9 @@
         "쇼와주택",
         "가족주택",
         "blue-kawara",
-        "showa-house"
+        "showa-house",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -909,6 +969,17 @@
           "x": 0,
           "y": 5,
           "w": 7,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
           "left": "jp_wall_stucco_gf_l",
           "mids": [
             "jp_wall_stucco_gf_m"
@@ -936,34 +1007,35 @@
           "y": 3
         },
         {
-          "part": "jp_win_lattice",
+          "part": "jp_win_lattice_gf2",
           "x": 1,
           "y": 5
         },
         {
           "part": "m004_prop_mailbox_1x1",
           "x": 2,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "jp_door_sliding_1x1",
+          "part": "jp_door_sliding_1x2",
           "x": 3,
           "y": 5
         },
         {
-          "part": "jp_win_shoji",
+          "part": "jp_win_shoji_gf2",
           "x": 4,
           "y": 5
         },
         {
-          "part": "jp_win_lattice",
+          "part": "jp_win_lattice_gf2",
           "x": 5,
           "y": 5
         }
       ],
-      "dualCells": 10,
+      "dualCells": 14,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m004_jp_suburban_apart/assembled/m004_06_blue_kawara_family.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m004_jp_suburban_apart/assembled/m004_06_blue_kawara_family.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m004_07_corner_suburban_res",
@@ -976,12 +1048,12 @@
       "style": "jp_suburban",
       "interior": "house",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 1,
           "h": 1
         }
@@ -992,8 +1064,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m004_jp_suburban_apart",
         "country:jp",
@@ -1007,7 +1077,9 @@
         "교외저택",
         "단독주택",
         "corner-residence",
-        "suburban-villa"
+        "suburban-villa",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1085,6 +1157,17 @@
           "x": 0,
           "y": 6,
           "w": 5,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
           "left": "jp_wall_stucco_gf_l",
           "mids": [
             "jp_wall_stucco_gf_m"
@@ -1142,6 +1225,17 @@
           "x": 5,
           "y": 6,
           "w": 3,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 3,
           "left": "jp_wall_stucco_gf_l",
           "mids": [
             "jp_wall_stucco_gf_m"
@@ -1166,15 +1260,15 @@
         {
           "part": "m004_prop_mailbox_1x1",
           "x": 1,
-          "y": 6
+          "y": 7
         },
         {
-          "part": "m004_door_genkan_1x1",
+          "part": "m004_door_genkan_1x2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "jp_win_casement",
+          "part": "jp_win_casement_gf2",
           "x": 3,
           "y": 6
         },
@@ -1184,14 +1278,15 @@
           "y": 4
         },
         {
-          "part": "m004_door_garage_2x1",
+          "part": "m004_door_garage_2x2",
           "x": 5,
           "y": 6
         }
       ],
-      "dualCells": 10,
+      "dualCells": 14,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m004_jp_suburban_apart/assembled/m004_07_corner_suburban_res.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m004_jp_suburban_apart/assembled/m004_07_corner_suburban_res.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m004_08_narrow_pencil_house",
@@ -1204,12 +1299,12 @@
       "style": "jp_suburban",
       "interior": "house",
       "width": 5,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1
         }
@@ -1220,8 +1315,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m004_jp_suburban_apart",
         "country:jp",
@@ -1235,7 +1328,9 @@
         "펜슬하우스",
         "3층주택",
         "pencil-house",
-        "narrow-home"
+        "narrow-home",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1310,6 +1405,17 @@
           "x": 0,
           "y": 7,
           "w": 5,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
           "left": "jp_wall_tile_gf_l",
           "mids": [
             "jp_wall_tile_gf_m"
@@ -1347,24 +1453,25 @@
           "y": 5
         },
         {
-          "part": "m004_door_genkan_1x1",
+          "part": "m004_door_genkan_1x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "m004_door_garage_2x1",
+          "part": "m004_door_garage_2x2",
           "x": 2,
           "y": 7
         },
         {
           "part": "m004_prop_ac_pipes_1x1",
           "x": 4,
-          "y": 7
+          "y": 8
         }
       ],
-      "dualCells": 11,
+      "dualCells": 14,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m004_jp_suburban_apart/assembled/m004_08_narrow_pencil_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m004_jp_suburban_apart/assembled/m004_08_narrow_pencil_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m004_09_steel_stair_corpo",
@@ -1377,18 +1484,18 @@
       "style": "jp_suburban",
       "interior": "apartment",
       "width": 10,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         },
         {
           "x": 6,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         }
@@ -1399,8 +1506,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m004_jp_suburban_apart",
         "country:jp",
@@ -1415,7 +1520,9 @@
         "철제계단",
         "임대아파트",
         "corpo",
-        "steel-stair-apartment"
+        "steel-stair-apartment",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -1466,6 +1573,17 @@
           "x": 0,
           "y": 5,
           "w": 10,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
           "left": "gl_wall_panelka_gf_l",
           "mids": [
             "gl_wall_panelka_gf_m"
@@ -1510,47 +1628,48 @@
         {
           "part": "jp_prop_vending_1x1",
           "x": 0,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "jp_door_apt_1x1",
+          "part": "jp_door_apt_1x2",
           "x": 2,
           "y": 5
         },
         {
-          "part": "jp_win_casement",
+          "part": "jp_win_casement_gf2",
           "x": 3,
           "y": 5
         },
         {
           "part": "m004_prop_mailbox_1x1",
           "x": 4,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "jp_door_apt_1x1",
+          "part": "jp_door_apt_1x2",
           "x": 6,
           "y": 5
         },
         {
-          "part": "jp_win_casement_lit",
+          "part": "jp_win_casement_lit_gf2",
           "x": 7,
           "y": 5
         },
         {
           "part": "m004_prop_ac_pipes_1x1",
           "x": 8,
-          "y": 5
+          "y": 6
         },
         {
           "part": "m004_prop_apato_stair_1x2",
           "x": 9,
-          "y": 4
+          "y": 5
         }
       ],
-      "dualCells": 18,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m004_jp_suburban_apart/assembled/m004_09_steel_stair_corpo.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m004_jp_suburban_apart/assembled/m004_09_steel_stair_corpo.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m004_10_duplex_rental_villa",
@@ -1563,18 +1682,18 @@
       "style": "jp_suburban",
       "interior": "house",
       "width": 8,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         },
         {
           "x": 5,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         }
@@ -1585,8 +1704,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m004_jp_suburban_apart",
         "country:jp",
@@ -1600,7 +1717,9 @@
         "연립주택",
         "임대빌라",
         "duplex",
-        "rental-villa"
+        "rental-villa",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -1666,6 +1785,17 @@
           "x": 0,
           "y": 5,
           "w": 8,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
           "left": "jp_wall_stucco_gf_l",
           "mids": [
             "jp_wall_stucco_gf_m"
@@ -1688,39 +1818,40 @@
           "y": 3
         },
         {
-          "part": "jp_win_casement_lit",
+          "part": "jp_win_casement_lit_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "m004_door_genkan_1x1",
+          "part": "m004_door_genkan_1x2",
           "x": 2,
           "y": 5
         },
         {
           "part": "m004_prop_mailbox_1x1",
           "x": 3,
-          "y": 5
+          "y": 6
         },
         {
           "part": "m004_prop_ac_pipes_1x1",
           "x": 4,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "m004_door_genkan_1x1",
+          "part": "m004_door_genkan_1x2",
           "x": 5,
           "y": 5
         },
         {
-          "part": "jp_win_casement",
+          "part": "jp_win_casement_gf2",
           "x": 6,
           "y": 5
         }
       ],
-      "dualCells": 12,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m004_jp_suburban_apart/assembled/m004_10_duplex_rental_villa.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m004_jp_suburban_apart/assembled/m004_10_duplex_rental_villa.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m004_11_garden_terrace_home",
@@ -1733,12 +1864,12 @@
       "style": "jp_suburban",
       "interior": "house",
       "width": 7,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 1,
           "h": 1
         }
@@ -1749,8 +1880,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m004_jp_suburban_apart",
         "country:jp",
@@ -1764,7 +1893,9 @@
         "테라스하우스",
         "정원주택",
         "garden-terrace",
-        "rooftop-garden"
+        "rooftop-garden",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1827,6 +1958,17 @@
           "x": 0,
           "y": 6,
           "w": 7,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
           "left": "jp_wall_stucco_gf_l",
           "mids": [
             "jp_wall_stucco_gf_m"
@@ -1859,14 +2001,14 @@
           "y": 3
         },
         {
-          "part": "m004_door_genkan_1x1",
+          "part": "m004_door_genkan_1x2",
           "x": 1,
           "y": 6
         },
         {
           "part": "m004_prop_mailbox_1x1",
           "x": 2,
-          "y": 6
+          "y": 7
         },
         {
           "part": "jp_awning_green_2x1",
@@ -1874,14 +2016,15 @@
           "y": 5
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 4,
           "y": 6
         }
       ],
-      "dualCells": 14,
+      "dualCells": 17,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m004_jp_suburban_apart/assembled/m004_11_garden_terrace_home.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m004_jp_suburban_apart/assembled/m004_11_garden_terrace_home.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m004_12_lplan_suburban_house",
@@ -1894,12 +2037,12 @@
       "style": "jp_suburban",
       "interior": "house",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 1,
           "h": 1
         }
@@ -1910,8 +2053,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m004_jp_suburban_apart",
         "country:jp",
@@ -1925,7 +2066,9 @@
         "교외주택",
         "정원주택",
         "l-plan",
-        "suburban-house"
+        "suburban-house",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2003,6 +2146,17 @@
           "x": 0,
           "y": 6,
           "w": 5,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
           "left": "jp_wall_machiya_gf_l",
           "mids": [
             "jp_wall_machiya_gf_m"
@@ -2060,6 +2214,17 @@
           "x": 5,
           "y": 6,
           "w": 3,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 3,
           "left": "jp_wall_machiya_gf_l",
           "mids": [
             "jp_wall_machiya_gf_m"
@@ -2084,15 +2249,15 @@
         {
           "part": "m004_prop_mailbox_1x1",
           "x": 1,
-          "y": 6
+          "y": 7
         },
         {
-          "part": "m004_door_genkan_1x1",
+          "part": "m004_door_genkan_1x2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "jp_win_lattice",
+          "part": "jp_win_lattice_gf2",
           "x": 3,
           "y": 6
         },
@@ -2102,24 +2267,25 @@
           "y": 4
         },
         {
-          "part": "jp_win_lattice",
+          "part": "jp_win_lattice_gf2",
           "x": 5,
           "y": 6
         },
         {
-          "part": "jp_win_shoji",
+          "part": "jp_win_shoji_gf2",
           "x": 6,
           "y": 6
         },
         {
           "part": "m004_prop_ac_pipes_1x1",
           "x": 7,
-          "y": 6
+          "y": 7
         }
       ],
-      "dualCells": 11,
+      "dualCells": 15,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m004_jp_suburban_apart/assembled/m004_12_lplan_suburban_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m004_jp_suburban_apart/assembled/m004_12_lplan_suburban_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m004_13_studio_loft_house",
@@ -2132,12 +2298,12 @@
       "style": "jp_suburban",
       "interior": "house",
       "width": 6,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 1,
           "h": 1
         }
@@ -2148,8 +2314,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m004_jp_suburban_apart",
         "country:jp",
@@ -2163,7 +2327,9 @@
         "스튜디오주택",
         "아틀리에",
         "studio-loft",
-        "atelier-home"
+        "atelier-home",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2241,6 +2407,17 @@
           "x": 0,
           "y": 6,
           "w": 6,
+          "left": "jp_wall_brick_l",
+          "mids": [
+            "jp_wall_brick_mA"
+          ],
+          "right": "jp_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
           "left": "jp_wall_brick_gf_l",
           "mids": [
             "jp_wall_brick_gf_m"
@@ -2273,14 +2450,14 @@
           "y": 3
         },
         {
-          "part": "m004_door_genkan_1x1",
+          "part": "m004_door_genkan_1x2",
           "x": 1,
           "y": 6
         },
         {
           "part": "m004_prop_mailbox_1x1",
           "x": 2,
-          "y": 6
+          "y": 7
         },
         {
           "part": "jp_awning_navy_2x1",
@@ -2288,14 +2465,15 @@
           "y": 5
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 3,
           "y": 6
         }
       ],
-      "dualCells": 12,
+      "dualCells": 15,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m004_jp_suburban_apart/assembled/m004_13_studio_loft_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m004_jp_suburban_apart/assembled/m004_13_studio_loft_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m004_14_commuter_rowhouse",
@@ -2308,24 +2486,24 @@
       "style": "jp_suburban",
       "interior": "house",
       "width": 9,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         },
         {
           "x": 4,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         },
         {
           "x": 7,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         }
@@ -2336,8 +2514,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m004_jp_suburban_apart",
         "country:jp",
@@ -2351,7 +2527,9 @@
         "연립주택",
         "통근주택",
         "rowhouse",
-        "townhouse"
+        "townhouse",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2417,6 +2595,17 @@
           "x": 0,
           "y": 5,
           "w": 9,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
           "left": "jp_wall_tile_gf_l",
           "mids": [
             "jp_wall_tile_gf_m"
@@ -2459,49 +2648,50 @@
           "y": 3
         },
         {
-          "part": "m004_door_genkan_1x1",
+          "part": "m004_door_genkan_1x2",
           "x": 1,
           "y": 5
         },
         {
           "part": "m004_prop_mailbox_1x1",
           "x": 2,
-          "y": 5
+          "y": 6
         },
         {
           "part": "m004_prop_ac_pipes_1x1",
           "x": 3,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "m004_door_genkan_1x1",
+          "part": "m004_door_genkan_1x2",
           "x": 4,
           "y": 5
         },
         {
           "part": "m004_prop_mailbox_1x1",
           "x": 5,
-          "y": 5
+          "y": 6
         },
         {
           "part": "m004_prop_ac_pipes_1x1",
           "x": 6,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "m004_door_genkan_1x1",
+          "part": "m004_door_genkan_1x2",
           "x": 7,
           "y": 5
         },
         {
           "part": "m004_prop_mailbox_1x1",
           "x": 8,
-          "y": 5
+          "y": 6
         }
       ],
-      "dualCells": 15,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m004_jp_suburban_apart/assembled/m004_14_commuter_rowhouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m004_jp_suburban_apart/assembled/m004_14_commuter_rowhouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m004_15_brick_accent_home",
@@ -2514,12 +2704,12 @@
       "style": "jp_suburban",
       "interior": "house",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         }
@@ -2530,8 +2720,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m004_jp_suburban_apart",
         "country:jp",
@@ -2545,7 +2733,9 @@
         "양풍주택",
         "교외주택",
         "brick-accent",
-        "yofu-house"
+        "yofu-house",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2611,6 +2801,17 @@
           "x": 0,
           "y": 5,
           "w": 7,
+          "left": "jp_wall_brick_l",
+          "mids": [
+            "jp_wall_brick_mA"
+          ],
+          "right": "jp_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
           "left": "jp_wall_brick_gf_l",
           "mids": [
             "jp_wall_brick_gf_m"
@@ -2640,10 +2841,10 @@
         {
           "part": "m004_prop_mailbox_1x1",
           "x": 1,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "m004_door_genkan_1x1",
+          "part": "m004_door_genkan_1x2",
           "x": 2,
           "y": 5
         },
@@ -2653,19 +2854,20 @@
           "y": 4
         },
         {
-          "part": "jp_win_casement_lit",
+          "part": "jp_win_casement_lit_gf2",
           "x": 4,
           "y": 5
         },
         {
-          "part": "jp_win_casement",
+          "part": "jp_win_casement_gf2",
           "x": 5,
           "y": 5
         }
       ],
-      "dualCells": 11,
+      "dualCells": 14,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m004_jp_suburban_apart/assembled/m004_15_brick_accent_home.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m004_jp_suburban_apart/assembled/m004_15_brick_accent_home.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m004_16_tiled_corner_cottage",
@@ -2678,12 +2880,12 @@
       "style": "jp_suburban",
       "interior": "house",
       "width": 6,
-      "height": 5,
+      "height": 6,
       "tier": "small",
       "doorEvents": [
         {
           "x": 2,
-          "y": 4,
+          "y": 5,
           "w": 1,
           "h": 1
         }
@@ -2694,8 +2896,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m004_jp_suburban_apart",
         "country:jp",
@@ -2709,7 +2909,9 @@
         "소형주택",
         "단층주택",
         "cottage",
-        "compact-house"
+        "compact-house",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2763,6 +2965,17 @@
           "x": 0,
           "y": 4,
           "w": 6,
+          "left": "jp_wall_brick_l",
+          "mids": [
+            "jp_wall_brick_mA"
+          ],
+          "right": "jp_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
           "left": "jp_wall_brick_gf_l",
           "mids": [
             "jp_wall_brick_gf_m"
@@ -2787,27 +3000,28 @@
         {
           "part": "m004_prop_mailbox_1x1",
           "x": 1,
-          "y": 4
+          "y": 5
         },
         {
-          "part": "jp_door_sliding_1x1",
+          "part": "jp_door_sliding_1x2",
           "x": 2,
           "y": 4
         },
         {
-          "part": "jp_win_casement_lit",
+          "part": "jp_win_casement_lit_gf2",
           "x": 3,
           "y": 4
         },
         {
           "part": "m004_prop_ac_pipes_1x1",
           "x": 4,
-          "y": 4
+          "y": 5
         }
       ],
-      "dualCells": 7,
+      "dualCells": 9,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m004_jp_suburban_apart/assembled/m004_16_tiled_corner_cottage.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m004_jp_suburban_apart/assembled/m004_16_tiled_corner_cottage.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m004_17_hillside_stepped_home",
@@ -2820,12 +3034,12 @@
       "style": "jp_suburban",
       "interior": "house",
       "width": 8,
-      "height": 8,
-      "tier": "medium",
+      "height": 9,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1
         }
@@ -2836,8 +3050,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m004_jp_suburban_apart",
         "country:jp",
@@ -2851,7 +3063,9 @@
         "단차주택",
         "스텝하우스",
         "hillside-home",
-        "stepped-house"
+        "stepped-house",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2926,6 +3140,17 @@
           "x": 0,
           "y": 7,
           "w": 5,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
           "left": "jp_wall_tile_gf_l",
           "mids": [
             "jp_wall_tile_gf_m"
@@ -2980,6 +3205,17 @@
           "x": 5,
           "y": 7,
           "w": 3,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 3,
           "left": "jp_wall_tile_gf_l",
           "mids": [
             "jp_wall_tile_gf_m"
@@ -3022,29 +3258,30 @@
           "y": 5
         },
         {
-          "part": "m004_door_garage_2x1",
+          "part": "m004_door_garage_2x2",
           "x": 1,
           "y": 7
         },
         {
           "part": "m004_prop_ac_pipes_1x1",
           "x": 3,
-          "y": 7
+          "y": 8
         },
         {
-          "part": "m004_door_genkan_1x1",
+          "part": "m004_door_genkan_1x2",
           "x": 5,
           "y": 7
         },
         {
           "part": "m004_prop_mailbox_1x1",
           "x": 6,
-          "y": 7
+          "y": 8
         }
       ],
-      "dualCells": 14,
+      "dualCells": 17,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m004_jp_suburban_apart/assembled/m004_17_hillside_stepped_home.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m004_jp_suburban_apart/assembled/m004_17_hillside_stepped_home.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m004_18_cedar_trim_residence",
@@ -3057,12 +3294,12 @@
       "style": "jp_suburban",
       "interior": "house",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         }
@@ -3073,8 +3310,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m004_jp_suburban_apart",
         "country:jp",
@@ -3088,7 +3323,9 @@
         "삼나무",
         "모던주택",
         "cedar-trim",
-        "modern-jp-house"
+        "modern-jp-house",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3154,6 +3391,17 @@
           "x": 0,
           "y": 5,
           "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -3183,27 +3431,28 @@
         {
           "part": "m004_prop_mailbox_1x1",
           "x": 1,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "m004_door_genkan_1x1",
+          "part": "m004_door_genkan_1x2",
           "x": 2,
           "y": 5
         },
         {
-          "part": "jp_win_shop_2x1",
+          "part": "jp_win_shop_2x1_gf2",
           "x": 4,
           "y": 5
         },
         {
           "part": "m004_prop_ac_pipes_1x1",
           "x": 6,
-          "y": 5
+          "y": 6
         }
       ],
-      "dualCells": 11,
+      "dualCells": 14,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m004_jp_suburban_apart/assembled/m004_18_cedar_trim_residence.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m004_jp_suburban_apart/assembled/m004_18_cedar_trim_residence.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m004_19_narrow_3f_family",
@@ -3216,12 +3465,12 @@
       "style": "jp_suburban",
       "interior": "house",
       "width": 5,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 8,
+          "y": 9,
           "w": 1,
           "h": 1
         }
@@ -3232,8 +3481,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m004_jp_suburban_apart",
         "country:jp",
@@ -3247,7 +3494,9 @@
         "협소가족주택",
         "도시주택",
         "3f-family-home",
-        "narrow-3f"
+        "narrow-3f",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3349,6 +3598,17 @@
           "x": 0,
           "y": 8,
           "w": 5,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 5,
           "left": "jp_wall_stucco_gf_l",
           "mids": [
             "jp_wall_stucco_gf_m"
@@ -3386,24 +3646,25 @@
           "y": 6
         },
         {
-          "part": "m004_door_garage_2x1",
+          "part": "m004_door_garage_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "m004_door_genkan_1x1",
+          "part": "m004_door_genkan_1x2",
           "x": 3,
           "y": 8
         },
         {
           "part": "m004_prop_mailbox_1x1",
           "x": 4,
-          "y": 8
+          "y": 9
         }
       ],
-      "dualCells": 11,
+      "dualCells": 14,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m004_jp_suburban_apart/assembled/m004_19_narrow_3f_family.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m004_jp_suburban_apart/assembled/m004_19_narrow_3f_family.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m004_20_suburban_4unit_flat",
@@ -3416,18 +3677,18 @@
       "style": "jp_suburban",
       "interior": "apartment",
       "width": 10,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         },
         {
           "x": 7,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         }
@@ -3438,8 +3699,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m004_jp_suburban_apart",
         "country:jp",
@@ -3453,7 +3712,9 @@
         "연립아파토",
         "교외아파트",
         "4-unit-flat",
-        "suburban-apato"
+        "suburban-apato",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -3519,6 +3780,17 @@
           "x": 0,
           "y": 5,
           "w": 10,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
           "left": "jp_wall_tile_gf_l",
           "mids": [
             "jp_wall_tile_gf_m"
@@ -3568,57 +3840,58 @@
         {
           "part": "m004_prop_ac_pipes_1x1",
           "x": 0,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "jp_win_casement",
+          "part": "jp_win_casement_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "jp_door_apt_1x1",
+          "part": "jp_door_apt_1x2",
           "x": 2,
           "y": 5
         },
         {
-          "part": "jp_win_casement_lit",
+          "part": "jp_win_casement_lit_gf2",
           "x": 3,
           "y": 5
         },
         {
           "part": "m004_prop_apato_stair_1x2",
           "x": 4,
-          "y": 4
+          "y": 5
         },
         {
           "part": "m004_prop_mailbox_1x1",
           "x": 5,
-          "y": 5
+          "y": 6
         },
         {
-          "part": "jp_win_casement",
+          "part": "jp_win_casement_gf2",
           "x": 6,
           "y": 5
         },
         {
-          "part": "jp_door_apt_1x1",
+          "part": "jp_door_apt_1x2",
           "x": 7,
           "y": 5
         },
         {
-          "part": "jp_win_casement_lit",
+          "part": "jp_win_casement_lit_gf2",
           "x": 8,
           "y": 5
         },
         {
           "part": "m004_prop_ac_pipes_1x1",
           "x": 9,
-          "y": 5
+          "y": 6
         }
       ],
-      "dualCells": 21,
+      "dualCells": 27,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m004_jp_suburban_apart/assembled/m004_20_suburban_4unit_flat.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m004_jp_suburban_apart/assembled/m004_20_suburban_4unit_flat.png",
+      "tallGroundFloor": true
     }
   ]
 }

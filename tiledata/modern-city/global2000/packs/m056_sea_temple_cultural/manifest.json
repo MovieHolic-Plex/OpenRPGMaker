@@ -4,7 +4,7 @@
   "region": "sea",
   "title": "동남아 사원·전통 문화관 20종",
   "count": 20,
-  "uniqueTilesInPack": 204,
+  "uniqueTilesInPack": 228,
   "buildings": [
     {
       "id": "m056_bangkok_wat_sanctuary",
@@ -17,12 +17,12 @@
       "style": "sea",
       "interior": "temple",
       "width": 12,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -33,8 +33,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:culture",
         "pack:m056_sea_temple_cultural",
         "country:sea",
@@ -51,7 +49,9 @@
         "wat",
         "golden-spire",
         "sanctuary",
-        "thai-temple"
+        "thai-temple",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -116,6 +116,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 12,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 12,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -252,34 +263,35 @@
           "y": 6
         },
         {
-          "part": "m056_door_wat_portal_2x1",
+          "part": "m056_door_wat_portal_2x2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "m056_win_gilded_gable_1x1",
+          "part": "m056_win_gilded_gable_1x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "m056_win_gilded_gable_1x1",
+          "part": "m056_win_gilded_gable_1x1_gf2",
           "x": 3,
           "y": 8
         },
         {
-          "part": "m056_win_gilded_gable_1x1",
+          "part": "m056_win_gilded_gable_1x1_gf2",
           "x": 8,
           "y": 8
         },
         {
-          "part": "m056_win_gilded_gable_1x1",
+          "part": "m056_win_gilded_gable_1x1_gf2",
           "x": 10,
           "y": 8
         }
       ],
-      "dualCells": 22,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m056_sea_temple_cultural/assembled/m056_bangkok_wat_sanctuary.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m056_sea_temple_cultural/assembled/m056_bangkok_wat_sanctuary.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m056_chiangmai_lanna_temple",
@@ -292,12 +304,12 @@
       "style": "sea",
       "interior": "temple",
       "width": 10,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -308,8 +320,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:culture",
         "pack:m056_sea_temple_cultural",
         "country:sea",
@@ -325,7 +335,9 @@
         "chiang-mai",
         "lanna",
         "tiered-roof",
-        "viharn"
+        "viharn",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -378,6 +390,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 10,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 10,
           "left": "sea_wall_yellow_gf_l",
           "mids": [
@@ -531,24 +554,25 @@
           "y": 7
         },
         {
-          "part": "m056_door_wat_portal_2x1",
+          "part": "m056_door_wat_portal_2x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "m056_win_gilded_gable_1x1",
+          "part": "m056_win_gilded_gable_1x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "m056_win_gilded_gable_1x1",
+          "part": "m056_win_gilded_gable_1x1_gf2",
           "x": 8,
           "y": 8
         }
       ],
-      "dualCells": 18,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m056_sea_temple_cultural/assembled/m056_chiangmai_lanna_temple.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m056_sea_temple_cultural/assembled/m056_chiangmai_lanna_temple.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m056_urban_meditation_center",
@@ -561,12 +585,12 @@
       "style": "sea",
       "interior": "temple",
       "width": 9,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -577,8 +601,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:culture",
         "pack:m056_sea_temple_cultural",
         "country:sea",
@@ -594,7 +616,9 @@
         "meditation-center",
         "buddhist",
         "dharma",
-        "garden-roof"
+        "garden-roof",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -656,6 +680,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 9,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 9,
           "left": "sea_wall_conc_gf_l",
           "mids": [
@@ -757,29 +792,30 @@
           "y": 6
         },
         {
-          "part": "sea_door_teak_2x1",
+          "part": "sea_door_teak_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "sea_win_breeze",
+          "part": "sea_win_breeze_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "sea_win_breeze",
+          "part": "sea_win_breeze_gf2",
           "x": 6,
           "y": 7
         },
         {
-          "part": "sea_win_breeze",
+          "part": "sea_win_breeze_gf2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 19,
+      "dualCells": 24,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m056_sea_temple_cultural/assembled/m056_urban_meditation_center.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m056_sea_temple_cultural/assembled/m056_urban_meditation_center.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m056_balinese_sandstone_pavilion",
@@ -792,12 +828,12 @@
       "style": "sea",
       "interior": "temple",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -808,8 +844,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:culture",
         "pack:m056_sea_temple_cultural",
         "country:sea",
@@ -826,7 +860,9 @@
         "balinese",
         "pura",
         "sandstone",
-        "paduraksa"
+        "paduraksa",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -879,6 +915,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 10,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 10,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -995,24 +1042,25 @@
           "y": 6
         },
         {
-          "part": "m056_door_bali_gate_2x1",
+          "part": "m056_door_bali_gate_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "sea_win_arched",
+          "part": "sea_win_arched_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "sea_win_arched",
+          "part": "sea_win_arched_gf2",
           "x": 8,
           "y": 7
         }
       ],
-      "dualCells": 18,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m056_sea_temple_cultural/assembled/m056_balinese_sandstone_pavilion.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m056_sea_temple_cultural/assembled/m056_balinese_sandstone_pavilion.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m056_khmer_cultural_museum",
@@ -1025,12 +1073,12 @@
       "style": "sea",
       "interior": "museum",
       "width": 12,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -1041,8 +1089,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:culture",
         "pack:m056_sea_temple_cultural",
         "country:sea",
@@ -1058,7 +1104,9 @@
         "khmer",
         "cambodia",
         "museum",
-        "terracotta"
+        "terracotta",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1123,6 +1171,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 12,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 12,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -1264,34 +1323,35 @@
           "y": 7
         },
         {
-          "part": "m056_door_bali_gate_2x1",
+          "part": "m056_door_bali_gate_2x2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "sea_win_arched",
+          "part": "sea_win_arched_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "sea_win_arched",
+          "part": "sea_win_arched_gf2",
           "x": 3,
           "y": 8
         },
         {
-          "part": "sea_win_arched",
+          "part": "sea_win_arched_gf2",
           "x": 8,
           "y": 8
         },
         {
-          "part": "sea_win_arched",
+          "part": "sea_win_arched_gf2",
           "x": 10,
           "y": 8
         }
       ],
-      "dualCells": 24,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m056_sea_temple_cultural/assembled/m056_khmer_cultural_museum.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m056_sea_temple_cultural/assembled/m056_khmer_cultural_museum.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m056_malay_arch_gallery",
@@ -1304,12 +1364,12 @@
       "style": "sea",
       "interior": "gallery",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -1320,8 +1380,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:culture",
         "pack:m056_sea_temple_cultural",
         "country:sea",
@@ -1338,7 +1396,9 @@
         "islamic-arch",
         "gallery",
         "dome",
-        "mashrabiya"
+        "mashrabiya",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1400,6 +1460,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 10,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -1514,34 +1585,35 @@
           "y": 6
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 7,
           "y": 7
         },
         {
-          "part": "gl_win_arched",
+          "part": "gl_win_arched_gf2",
           "x": 8,
           "y": 7
         }
       ],
-      "dualCells": 22,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m056_sea_temple_cultural/assembled/m056_malay_arch_gallery.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m056_sea_temple_cultural/assembled/m056_malay_arch_gallery.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m056_shadow_puppet_theater",
@@ -1554,12 +1626,12 @@
       "style": "sea",
       "interior": "theater",
       "width": 10,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1570,8 +1642,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:culture",
         "pack:m056_sea_temple_cultural",
         "country:sea",
@@ -1587,7 +1657,9 @@
         "shadow-puppet",
         "wayang",
         "theater",
-        "joglo"
+        "joglo",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1640,6 +1712,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 10,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 10,
           "left": "sea_wall_yellow_gf_l",
           "mids": [
@@ -1732,34 +1815,35 @@
           "y": 5
         },
         {
-          "part": "sea_door_teak_2x1",
+          "part": "sea_door_teak_2x2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "sea_win_casement_lit",
+          "part": "sea_win_casement_lit_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "sea_win_casement_lit",
+          "part": "sea_win_casement_lit_gf2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "sea_win_casement_lit",
+          "part": "sea_win_casement_lit_gf2",
           "x": 7,
           "y": 6
         },
         {
-          "part": "sea_win_casement_lit",
+          "part": "sea_win_casement_lit_gf2",
           "x": 8,
           "y": 6
         }
       ],
-      "dualCells": 18,
+      "dualCells": 24,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m056_sea_temple_cultural/assembled/m056_shadow_puppet_theater.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m056_sea_temple_cultural/assembled/m056_shadow_puppet_theater.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m056_batik_silk_museum",
@@ -1772,12 +1856,12 @@
       "style": "sea",
       "interior": "museum",
       "width": 10,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1788,8 +1872,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:culture",
         "pack:m056_sea_temple_cultural",
         "country:sea",
@@ -1805,7 +1887,9 @@
         "batik",
         "silk-weaving",
         "textile-museum",
-        "peranakan"
+        "peranakan",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1867,6 +1951,17 @@
           "macro": "wall_span",
           "x": 5,
           "y": 6,
+          "w": 5,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
           "w": 5,
           "left": "sea_wall_teal_gf_l",
           "mids": [
@@ -1954,6 +2049,17 @@
           "x": 0,
           "y": 6,
           "w": 6,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
           "left": "sea_wall_pink_gf_l",
           "mids": [
             "sea_wall_pink_gf_m"
@@ -2001,24 +2107,25 @@
           "y": 5
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 6,
           "y": 6
         },
         {
-          "part": "sea_win_arched",
+          "part": "sea_win_arched_gf2",
           "x": 8,
           "y": 6
         }
       ],
-      "dualCells": 18,
+      "dualCells": 23,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m056_sea_temple_cultural/assembled/m056_batik_silk_museum.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m056_sea_temple_cultural/assembled/m056_batik_silk_museum.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m056_tropical_dance_auditorium",
@@ -2031,18 +2138,18 @@
       "style": "sea",
       "interior": "theater",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -2053,8 +2160,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:culture",
         "pack:m056_sea_temple_cultural",
         "country:sea",
@@ -2070,7 +2175,9 @@
         "dance-auditorium",
         "gamelan",
         "music-hall",
-        "performing-arts"
+        "performing-arts",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2135,6 +2242,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 12,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 12,
           "left": "sea_wall_teak_gf_l",
           "mids": [
@@ -2254,29 +2372,30 @@
           "y": 6
         },
         {
-          "part": "m056_door_wat_portal_2x1",
+          "part": "m056_door_wat_portal_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "sea_door_teak_2x1",
+          "part": "sea_door_teak_2x2",
           "x": 7,
           "y": 7
         },
         {
-          "part": "sea_win_casement_lit",
+          "part": "sea_win_casement_lit_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "sea_win_casement_lit",
+          "part": "sea_win_casement_lit_gf2",
           "x": 10,
           "y": 7
         }
       ],
-      "dualCells": 22,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m056_sea_temple_cultural/assembled/m056_tropical_dance_auditorium.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m056_sea_temple_cultural/assembled/m056_tropical_dance_auditorium.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m056_wooden_stilt_heritage_hall",
@@ -2289,12 +2408,12 @@
       "style": "sea",
       "interior": "hall",
       "width": 8,
-      "height": 8,
-      "tier": "medium",
+      "height": 9,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -2305,8 +2424,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:culture",
         "pack:m056_sea_temple_cultural",
         "country:sea",
@@ -2322,7 +2439,9 @@
         "stilt-house",
         "rumah-panggung",
         "teak",
-        "heritage-hall"
+        "heritage-hall",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2417,6 +2536,17 @@
           "x": 0,
           "y": 7,
           "w": 8,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
           "left": "sea_wall_conc_gf_l",
           "mids": [
             "sea_wall_conc_gf_m"
@@ -2464,24 +2594,25 @@
           "y": 6
         },
         {
-          "part": "sea_door_teak_2x1",
+          "part": "sea_door_teak_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "sea_win_breeze",
+          "part": "sea_win_breeze_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "sea_win_breeze",
+          "part": "sea_win_breeze_gf2",
           "x": 6,
           "y": 7
         }
       ],
-      "dualCells": 14,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m056_sea_temple_cultural/assembled/m056_wooden_stilt_heritage_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m056_sea_temple_cultural/assembled/m056_wooden_stilt_heritage_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m056_lacquerware_craft_guild",
@@ -2494,12 +2625,12 @@
       "style": "sea",
       "interior": "craft_shop",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2510,8 +2641,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m056_sea_temple_cultural",
         "country:sea",
@@ -2527,7 +2656,9 @@
         "lacquerware",
         "craft-guild",
         "artisan",
-        "workshop"
+        "workshop",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2605,6 +2736,17 @@
           "x": 0,
           "y": 6,
           "w": 8,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
           "left": "sea_wall_teak_gf_l",
           "mids": [
             "sea_wall_teak_gf_m"
@@ -2647,24 +2789,25 @@
           "y": 5
         },
         {
-          "part": "sea_door_teak_2x1",
+          "part": "sea_door_teak_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "sea_win_casement_lit",
+          "part": "sea_win_casement_lit_gf2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 15,
+      "dualCells": 20,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m056_sea_temple_cultural/assembled/m056_lacquerware_craft_guild.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m056_sea_temple_cultural/assembled/m056_lacquerware_craft_guild.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m056_incense_offering_shophall",
@@ -2677,12 +2820,12 @@
       "style": "sea",
       "interior": "shop",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         }
@@ -2693,8 +2836,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m056_sea_temple_cultural",
         "country:sea",
@@ -2710,7 +2851,9 @@
         "incense",
         "offering-shop",
         "temple-street",
-        "shophouse"
+        "shophouse",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2776,6 +2919,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "sea_wall_yellow_gf_l",
           "mids": [
             "sea_wall_yellow_gf_m"
@@ -2803,19 +2957,20 @@
           "y": 4
         },
         {
-          "part": "sea_door_wood_1x1",
+          "part": "sea_door_wood_1x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 3,
           "y": 5
         }
       ],
-      "dualCells": 9,
+      "dualCells": 12,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m056_sea_temple_cultural/assembled/m056_incense_offering_shophall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m056_sea_temple_cultural/assembled/m056_incense_offering_shophall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m056_gilded_pagoda_library",
@@ -2828,12 +2983,12 @@
       "style": "sea",
       "interior": "library",
       "width": 8,
-      "height": 10,
+      "height": 11,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -2844,8 +2999,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:culture",
         "pack:m056_sea_temple_cultural",
         "country:sea",
@@ -2861,7 +3014,9 @@
         "pagoda",
         "ho-trai",
         "scripture-library",
-        "tower"
+        "tower",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2902,6 +3057,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 8,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -3039,24 +3205,25 @@
           "y": 8
         },
         {
-          "part": "m056_door_wat_portal_2x1",
+          "part": "m056_door_wat_portal_2x2",
           "x": 3,
           "y": 9
         },
         {
-          "part": "sea_win_arched",
+          "part": "sea_win_arched_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "sea_win_arched",
+          "part": "sea_win_arched_gf2",
           "x": 6,
           "y": 9
         }
       ],
-      "dualCells": 18,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m056_sea_temple_cultural/assembled/m056_gilded_pagoda_library.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m056_sea_temple_cultural/assembled/m056_gilded_pagoda_library.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m056_modern_gold_cultural_center",
@@ -3069,18 +3236,18 @@
       "style": "sea",
       "interior": "museum",
       "width": 12,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -3091,8 +3258,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:culture",
         "pack:m056_sea_temple_cultural",
         "country:sea",
@@ -3107,7 +3272,9 @@
         "방콕",
         "modern-cultural-center",
         "concrete-gold",
-        "art-center"
+        "art-center",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3169,6 +3336,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 12,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 12,
           "left": "sea_wall_conc_gf_l",
           "mids": [
@@ -3307,24 +3485,25 @@
           "y": 7
         },
         {
-          "part": "sea_door_glass_2x1",
+          "part": "sea_door_glass_2x2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 8,
           "y": 8
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 5,
           "y": 8
         }
       ],
-      "dualCells": 28,
+      "dualCells": 34,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m056_sea_temple_cultural/assembled/m056_modern_gold_cultural_center.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m056_sea_temple_cultural/assembled/m056_modern_gold_cultural_center.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m056_spice_botanical_museum",
@@ -3337,12 +3516,12 @@
       "style": "sea",
       "interior": "museum",
       "width": 11,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -3353,8 +3532,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:culture",
         "pack:m056_sea_temple_cultural",
         "country:sea",
@@ -3370,7 +3547,9 @@
         "spice-museum",
         "botanical-museum",
         "tropical-garden",
-        "conservatory"
+        "conservatory",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3432,6 +3611,17 @@
           "macro": "wall_span",
           "x": 5,
           "y": 7,
+          "w": 6,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
           "w": 6,
           "left": "sea_wall_teal_gf_l",
           "mids": [
@@ -3541,6 +3731,17 @@
           "x": 0,
           "y": 7,
           "w": 6,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
           "left": "sea_wall_yellow_gf_l",
           "mids": [
             "sea_wall_yellow_gf_m"
@@ -3598,24 +3799,25 @@
           "y": 6
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 6,
           "y": 7
         },
         {
-          "part": "sea_win_arched",
+          "part": "sea_win_arched_gf2",
           "x": 9,
           "y": 7
         }
       ],
-      "dualCells": 21,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m056_sea_temple_cultural/assembled/m056_spice_botanical_museum.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m056_sea_temple_cultural/assembled/m056_spice_botanical_museum.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m056_community_festival_hall",
@@ -3628,12 +3830,12 @@
       "style": "sea",
       "interior": "hall",
       "width": 12,
-      "height": 7,
+      "height": 8,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3644,8 +3846,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:civic",
         "pack:m056_sea_temple_cultural",
         "country:sea",
@@ -3660,7 +3860,9 @@
         "청색지붕",
         "festival-hall",
         "community-center",
-        "balai-raya"
+        "balai-raya",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3743,6 +3945,17 @@
           "x": 0,
           "y": 6,
           "w": 12,
+          "left": "sea_wall_teal_l",
+          "mids": [
+            "sea_wall_teal_mA"
+          ],
+          "right": "sea_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
           "left": "sea_wall_teal_gf_l",
           "mids": [
             "sea_wall_teal_gf_m"
@@ -3795,34 +4008,35 @@
           "y": 5
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 5,
           "y": 6
         },
         {
-          "part": "sea_win_casement_lit",
+          "part": "sea_win_casement_lit_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "sea_win_casement_lit",
+          "part": "sea_win_casement_lit_gf2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "sea_win_casement_lit",
+          "part": "sea_win_casement_lit_gf2",
           "x": 9,
           "y": 6
         },
         {
-          "part": "sea_win_casement_lit",
+          "part": "sea_win_casement_lit_gf2",
           "x": 10,
           "y": 6
         }
       ],
-      "dualCells": 20,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m056_sea_temple_cultural/assembled/m056_community_festival_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m056_sea_temple_cultural/assembled/m056_community_festival_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m056_riverside_ceremonial_pavilion",
@@ -3835,12 +4049,12 @@
       "style": "sea",
       "interior": "pavilion",
       "width": 8,
-      "height": 8,
-      "tier": "medium",
+      "height": 9,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -3851,8 +4065,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:culture",
         "pack:m056_sea_temple_cultural",
         "country:sea",
@@ -3868,7 +4080,9 @@
         "riverside-pavilion",
         "sala",
         "ceremonial",
-        "waterfront"
+        "waterfront",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3921,6 +4135,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 8,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -4027,24 +4252,25 @@
           "y": 6
         },
         {
-          "part": "m056_door_wat_portal_2x1",
+          "part": "m056_door_wat_portal_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "sea_win_arched",
+          "part": "sea_win_arched_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "sea_win_arched",
+          "part": "sea_win_arched_gf2",
           "x": 6,
           "y": 7
         }
       ],
-      "dualCells": 14,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m056_sea_temple_cultural/assembled/m056_riverside_ceremonial_pavilion.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m056_sea_temple_cultural/assembled/m056_riverside_ceremonial_pavilion.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m056_artisan_woodcarving_studio",
@@ -4057,12 +4283,12 @@
       "style": "sea",
       "interior": "workshop",
       "width": 7,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -4073,8 +4299,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m056_sea_temple_cultural",
         "country:sea",
@@ -4090,7 +4314,9 @@
         "woodcarving",
         "artisan-studio",
         "ubud",
-        "teak-craft"
+        "teak-craft",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4143,6 +4369,17 @@
           "macro": "wall_span",
           "x": 4,
           "y": 6,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
           "w": 3,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -4225,6 +4462,17 @@
           "x": 0,
           "y": 6,
           "w": 4,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
           "left": "sea_wall_teak_gf_l",
           "mids": [
             "sea_wall_teak_gf_m"
@@ -4257,19 +4505,20 @@
           "y": 5
         },
         {
-          "part": "m056_door_bali_gate_2x1",
+          "part": "m056_door_bali_gate_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 4,
           "y": 6
         }
       ],
-      "dualCells": 12,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m056_sea_temple_cultural/assembled/m056_artisan_woodcarving_studio.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m056_sea_temple_cultural/assembled/m056_artisan_woodcarving_studio.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m056_heritage_courtyard_shrine",
@@ -4282,12 +4531,12 @@
       "style": "sea",
       "interior": "shrine",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -4298,8 +4547,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:culture",
         "pack:m056_sea_temple_cultural",
         "country:sea",
@@ -4314,7 +4561,9 @@
         "전통신당",
         "courtyard-shrine",
         "guardian-shrine",
-        "san-phra-phum"
+        "san-phra-phum",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4397,6 +4646,17 @@
           "x": 0,
           "y": 6,
           "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -4429,24 +4689,25 @@
           "y": 5
         },
         {
-          "part": "m056_door_wat_portal_2x1",
+          "part": "m056_door_wat_portal_2x2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "sea_win_arched",
+          "part": "sea_win_arched_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "sea_win_arched",
+          "part": "sea_win_arched_gf2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 12,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m056_sea_temple_cultural/assembled/m056_heritage_courtyard_shrine.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m056_sea_temple_cultural/assembled/m056_heritage_courtyard_shrine.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m056_grand_gilded_wat_complex",
@@ -4459,18 +4720,18 @@
       "style": "sea",
       "interior": "temple_complex",
       "width": 14,
-      "height": 12,
+      "height": 13,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -4481,8 +4742,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:culture",
         "pack:m056_sea_temple_cultural",
         "country:sea",
@@ -4498,7 +4757,9 @@
         "grand-wat",
         "wat-phra-kaew",
         "temple-complex",
-        "landmark"
+        "landmark",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4560,6 +4821,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 11,
+          "w": 14,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
           "w": 14,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -4812,39 +5084,40 @@
           "y": 10
         },
         {
-          "part": "m056_door_wat_portal_2x1",
+          "part": "m056_door_wat_portal_2x2",
           "x": 4,
           "y": 11
         },
         {
-          "part": "m056_door_bali_gate_2x1",
+          "part": "m056_door_bali_gate_2x2",
           "x": 8,
           "y": 11
         },
         {
-          "part": "m056_win_gilded_gable_1x1",
+          "part": "m056_win_gilded_gable_1x1_gf2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "m056_win_gilded_gable_1x1",
+          "part": "m056_win_gilded_gable_1x1_gf2",
           "x": 2,
           "y": 11
         },
         {
-          "part": "m056_win_gilded_gable_1x1",
+          "part": "m056_win_gilded_gable_1x1_gf2",
           "x": 11,
           "y": 11
         },
         {
-          "part": "m056_win_gilded_gable_1x1",
+          "part": "m056_win_gilded_gable_1x1_gf2",
           "x": 12,
           "y": 11
         }
       ],
-      "dualCells": 48,
+      "dualCells": 56,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m056_sea_temple_cultural/assembled/m056_grand_gilded_wat_complex.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m056_sea_temple_cultural/assembled/m056_grand_gilded_wat_complex.png",
+      "tallGroundFloor": true
     }
   ]
 }

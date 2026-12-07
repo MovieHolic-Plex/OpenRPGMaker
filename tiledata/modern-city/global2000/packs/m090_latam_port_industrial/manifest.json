@@ -4,7 +4,7 @@
   "region": "latam",
   "title": "발파라이소·산토스·파나마 항만 창고·커피/설탕 가공공장·버스 터미널·정비소 20종",
   "count": 20,
-  "uniqueTilesInPack": 178,
+  "uniqueTilesInPack": 199,
   "buildings": [
     {
       "id": "m090_valparaiso_port_warehouse",
@@ -17,24 +17,24 @@
       "style": "latam-port-warehouse",
       "interior": "warehouse",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -45,8 +45,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:industrial",
         "pack:m090_latam_port_industrial",
         "country:latam",
@@ -63,7 +61,9 @@
         "port-warehouse",
         "cargo-shed",
         "corrugated-tin",
-        "industrial"
+        "industrial",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -153,6 +153,17 @@
           "x": 0,
           "y": 7,
           "w": 8,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
             "gl_wall_industrial_gf_m"
@@ -231,6 +242,17 @@
           "x": 8,
           "y": 7,
           "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
+          "w": 4,
           "left": "la_wall_yellow_gf_l",
           "mids": [
             "la_wall_yellow_gf_m"
@@ -273,24 +295,25 @@
           "y": 6
         },
         {
-          "part": "m090_door_crane_roller_2x1",
+          "part": "m090_door_crane_roller_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "m090_door_crane_roller_2x1",
+          "part": "m090_door_crane_roller_2x2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "la_door_glass_2x1",
+          "part": "la_door_glass_2x2",
           "x": 9,
           "y": 7
         }
       ],
-      "dualCells": 17,
+      "dualCells": 15,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_valparaiso_port_warehouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_valparaiso_port_warehouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m090_santos_coffee_export_mill",
@@ -303,24 +326,24 @@
       "style": "latam-coffee-mill",
       "interior": "factory",
       "width": 14,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -331,8 +354,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:industrial",
         "pack:m090_latam_port_industrial",
         "country:latam",
@@ -351,7 +372,9 @@
         "coffee-roastery",
         "export-plant",
         "brazil",
-        "industrial"
+        "industrial",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -450,6 +473,17 @@
           "x": 4,
           "y": 9,
           "w": 6,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 10,
+          "w": 6,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -543,6 +577,17 @@
           "x": 0,
           "y": 9,
           "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 4,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -635,6 +680,17 @@
           "macro": "wall_span",
           "x": 10,
           "y": 9,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 10,
           "w": 4,
           "left": "la_wall_yellow_gf_l",
           "mids": [
@@ -703,24 +759,25 @@
           "y": 8
         },
         {
-          "part": "m090_door_crane_roller_2x1",
+          "part": "m090_door_crane_roller_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 6,
           "y": 9
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 11,
           "y": 9
         }
       ],
-      "dualCells": 28,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_santos_coffee_export_mill.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_santos_coffee_export_mill.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m090_panama_canal_customs_house",
@@ -733,24 +790,24 @@
       "style": "latam-canal-customs",
       "interior": "customs_office",
       "width": 13,
-      "height": 9,
-      "tier": "small",
+      "height": 10,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -761,8 +818,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:civic",
         "pack:m090_latam_port_industrial",
         "country:latam",
@@ -780,7 +835,9 @@
         "customs-house",
         "aduana",
         "port-authority",
-        "civic"
+        "civic",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -879,6 +936,17 @@
           "x": 4,
           "y": 8,
           "w": 5,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
+          "w": 5,
           "left": "la_wall_modern_gf_l",
           "mids": [
             "la_wall_modern_gf_m"
@@ -960,6 +1028,17 @@
           "x": 0,
           "y": 8,
           "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
           "left": "la_wall_yellow_gf_l",
           "mids": [
             "la_wall_yellow_gf_m"
@@ -1041,6 +1120,17 @@
           "x": 9,
           "y": 8,
           "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 9,
+          "w": 4,
           "left": "la_wall_yellow_gf_l",
           "mids": [
             "la_wall_yellow_gf_m"
@@ -1118,24 +1208,25 @@
           "y": 7
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 10,
           "y": 8
         }
       ],
-      "dualCells": 24,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_panama_canal_customs_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_panama_canal_customs_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m090_callao_cold_storage_depot",
@@ -1148,24 +1239,24 @@
       "style": "latam-cold-storage",
       "interior": "cold_storage",
       "width": 11,
-      "height": 8,
+      "height": 9,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -1176,8 +1267,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:industrial",
         "pack:m090_latam_port_industrial",
         "country:latam",
@@ -1196,7 +1285,9 @@
         "refrigerated-depot",
         "peru",
         "port",
-        "industrial"
+        "industrial",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -1271,6 +1362,17 @@
           "x": 0,
           "y": 7,
           "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
             "gl_wall_industrial_gf_m"
@@ -1337,6 +1439,17 @@
           "x": 7,
           "y": 7,
           "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 8,
+          "w": 4,
           "left": "la_wall_yellow_gf_l",
           "mids": [
             "la_wall_yellow_gf_m"
@@ -1389,24 +1502,25 @@
           "y": 6
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "m090_door_crane_roller_2x1",
+          "part": "m090_door_crane_roller_2x2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "la_door_glass_2x1",
+          "part": "la_door_glass_2x2",
           "x": 8,
           "y": 7
         }
       ],
-      "dualCells": 21,
+      "dualCells": 23,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_callao_cold_storage_depot.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_callao_cold_storage_depot.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m090_valparaiso_ascensor_station",
@@ -1419,18 +1533,18 @@
       "style": "latam-valparaiso-ascensor",
       "interior": "station",
       "width": 8,
-      "height": 9,
-      "tier": "small",
+      "height": 10,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 8,
+          "y": 9,
           "w": 1,
           "h": 1
         }
@@ -1441,8 +1555,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:transit",
         "pack:m090_latam_port_industrial",
         "country:latam",
@@ -1462,7 +1574,9 @@
         "cable-car",
         "station",
         "chile",
-        "transit"
+        "transit",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1561,6 +1675,17 @@
           "x": 0,
           "y": 8,
           "w": 5,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 5,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -1630,6 +1755,17 @@
           "x": 5,
           "y": 8,
           "w": 3,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 9,
+          "w": 3,
           "left": "la_wall_yellow_gf_l",
           "mids": [
             "la_wall_yellow_gf_m"
@@ -1677,19 +1813,20 @@
           "y": 7
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "la_door_house_1x1",
+          "part": "la_door_house_1x2",
           "x": 6,
           "y": 8
         }
       ],
-      "dualCells": 15,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_valparaiso_ascensor_station.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_valparaiso_ascensor_station.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m090_santos_rodoviaria_bus_terminal",
@@ -1702,24 +1839,24 @@
       "style": "latam-rodoviaria-modern",
       "interior": "bus_terminal",
       "width": 14,
-      "height": 8,
-      "tier": "small",
+      "height": 9,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -1730,8 +1867,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:transit",
         "pack:m090_latam_port_industrial",
         "country:latam",
@@ -1750,7 +1885,9 @@
         "bus-terminal",
         "intercity-bus",
         "brazil",
-        "transit"
+        "transit",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1837,6 +1974,17 @@
           "x": 4,
           "y": 7,
           "w": 6,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 6,
           "left": "la_wall_modern_gf_l",
           "mids": [
             "la_wall_modern_gf_m"
@@ -1914,6 +2062,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 4,
           "left": "la_wall_yellow_gf_l",
           "mids": [
@@ -1993,6 +2152,17 @@
           "x": 10,
           "y": 7,
           "w": 4,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 8,
+          "w": 4,
           "left": "la_wall_teal_gf_l",
           "mids": [
             "la_wall_teal_gf_m"
@@ -2060,24 +2230,25 @@
           "y": 6
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 6,
           "y": 7
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 11,
           "y": 7
         }
       ],
-      "dualCells": 27,
+      "dualCells": 33,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_santos_rodoviaria_bus_terminal.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_santos_rodoviaria_bus_terminal.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m090_colonial_sugar_ingenio_mill",
@@ -2090,24 +2261,24 @@
       "style": "latam-sugar-ingenio",
       "interior": "sugar_mill",
       "width": 13,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -2118,8 +2289,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:industrial",
         "pack:m090_latam_port_industrial",
         "country:latam",
@@ -2137,7 +2306,9 @@
         "ingenio",
         "sugar-refinery",
         "smokestack",
-        "industrial"
+        "industrial",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2235,6 +2406,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 5,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 5,
           "left": "la_wall_brick_gf_l",
           "mids": [
@@ -2329,6 +2511,17 @@
           "x": 5,
           "y": 9,
           "w": 8,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 10,
+          "w": 8,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -2386,24 +2579,25 @@
           "y": 8
         },
         {
-          "part": "m090_door_crane_roller_2x1",
+          "part": "m090_door_crane_roller_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 10,
           "y": 9
         }
       ],
-      "dualCells": 21,
+      "dualCells": 23,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_colonial_sugar_ingenio_mill.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_colonial_sugar_ingenio_mill.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m090_cacao_drying_processing_plant",
@@ -2416,18 +2610,18 @@
       "style": "latam-agro-mill",
       "interior": "factory",
       "width": 11,
-      "height": 7,
-      "tier": "small",
+      "height": 8,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2438,8 +2632,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:industrial",
         "pack:m090_latam_port_industrial",
         "country:latam",
@@ -2456,7 +2648,9 @@
         "cocoa-plant",
         "guayaquil",
         "agro-industrial",
-        "factory"
+        "factory",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2531,6 +2725,17 @@
           "x": 0,
           "y": 6,
           "w": 5,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -2600,6 +2805,17 @@
           "x": 5,
           "y": 6,
           "w": 6,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 6,
           "left": "la_wall_yellow_gf_l",
           "mids": [
             "la_wall_yellow_gf_m"
@@ -2637,19 +2853,20 @@
           "y": 5
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "la_door_shutter_2x1",
+          "part": "la_door_shutter_2x2",
           "x": 7,
           "y": 6
         }
       ],
-      "dualCells": 16,
+      "dualCells": 20,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_cacao_drying_processing_plant.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_cacao_drying_processing_plant.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m090_panama_maritime_chandlery",
@@ -2662,18 +2879,18 @@
       "style": "latam-port-shop",
       "interior": "shop",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2684,8 +2901,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m090_latam_port_industrial",
         "country:latam",
@@ -2702,7 +2917,9 @@
         "marine-supply",
         "balboa",
         "panama",
-        "harbor-shop"
+        "harbor-shop",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2780,6 +2997,17 @@
           "x": 0,
           "y": 6,
           "w": 8,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
           "left": "la_wall_modern_gf_l",
           "mids": [
             "la_wall_modern_gf_m"
@@ -2812,19 +3040,20 @@
           "y": 5
         },
         {
-          "part": "m090_door_crane_roller_2x1",
+          "part": "m090_door_crane_roller_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "la_door_glass_2x1",
+          "part": "la_door_glass_2x2",
           "x": 5,
           "y": 6
         }
       ],
       "dualCells": 11,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_panama_maritime_chandlery.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_panama_maritime_chandlery.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m090_heavy_truck_diesel_garage",
@@ -2837,24 +3066,24 @@
       "style": "latam-truck-garage",
       "interior": "garage",
       "width": 10,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -2865,8 +3094,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:service",
         "pack:m090_latam_port_industrial",
         "country:latam",
@@ -2882,7 +3109,9 @@
         "truck-garage",
         "diesel-repair",
         "auto-service",
-        "workshop"
+        "workshop",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2957,6 +3186,17 @@
           "x": 0,
           "y": 6,
           "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
             "gl_wall_industrial_gf_m"
@@ -3023,6 +3263,17 @@
           "x": 7,
           "y": 6,
           "w": 3,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 3,
           "left": "la_wall_yellow_gf_l",
           "mids": [
             "la_wall_yellow_gf_m"
@@ -3065,24 +3316,25 @@
           "y": 5
         },
         {
-          "part": "m090_door_crane_roller_2x1",
+          "part": "m090_door_crane_roller_2x2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "m090_door_crane_roller_2x1",
+          "part": "m090_door_crane_roller_2x2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "la_door_shutter_2x1",
+          "part": "la_door_shutter_2x2",
           "x": 7,
           "y": 6
         }
       ],
-      "dualCells": 17,
+      "dualCells": 15,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_heavy_truck_diesel_garage.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_heavy_truck_diesel_garage.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m090_valparaiso_taller_mecanico",
@@ -3095,18 +3347,18 @@
       "style": "latam-auto-repair",
       "interior": "garage",
       "width": 7,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 5,
+          "y": 6,
           "w": 1,
           "h": 1
         }
@@ -3117,8 +3369,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:service",
         "pack:m090_latam_port_industrial",
         "country:latam",
@@ -3135,7 +3385,9 @@
         "auto-repair",
         "garage",
         "valparaiso",
-        "service"
+        "service",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -3201,6 +3453,17 @@
           "x": 0,
           "y": 5,
           "w": 7,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -3223,24 +3486,25 @@
           "y": 4
         },
         {
-          "part": "m090_door_crane_roller_2x1",
+          "part": "m090_door_crane_roller_2x2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "la_win_casement",
+          "part": "la_win_casement_gf2",
           "x": 4,
           "y": 5
         },
         {
-          "part": "la_door_house_1x1",
+          "part": "la_door_house_1x2",
           "x": 5,
           "y": 5
         }
       ],
       "dualCells": 9,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_valparaiso_taller_mecanico.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_valparaiso_taller_mecanico.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m090_colon_freezone_bonded_depot",
@@ -3253,24 +3517,24 @@
       "style": "latam-freezone-logistics",
       "interior": "logistics_center",
       "width": 12,
-      "height": 9,
-      "tier": "small",
+      "height": 10,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -3281,8 +3545,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:industrial",
         "pack:m090_latam_port_industrial",
         "country:latam",
@@ -3299,7 +3561,9 @@
         "free-trade-zone",
         "bonded-warehouse",
         "logistics",
-        "panama"
+        "panama",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3397,6 +3661,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 5,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 5,
           "left": "la_wall_modern_gf_l",
           "mids": [
@@ -3479,6 +3754,17 @@
           "x": 5,
           "y": 8,
           "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 9,
+          "w": 7,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
             "gl_wall_industrial_gf_m"
@@ -3521,24 +3807,25 @@
           "y": 7
         },
         {
-          "part": "la_door_glass_2x1",
+          "part": "la_door_glass_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 9,
           "y": 8
         }
       ],
-      "dualCells": 19,
+      "dualCells": 25,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_colon_freezone_bonded_depot.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_colon_freezone_bonded_depot.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m090_regional_colectivo_bus_depot",
@@ -3551,18 +3838,18 @@
       "style": "latam-colectivo-depot",
       "interior": "bus_terminal",
       "width": 10,
-      "height": 6,
+      "height": 7,
       "tier": "small",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -3573,8 +3860,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:transit",
         "pack:m090_latam_port_industrial",
         "country:latam",
@@ -3591,7 +3876,9 @@
         "minibus",
         "bus-depot",
         "station",
-        "transit"
+        "transit",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -3654,6 +3941,17 @@
           "x": 0,
           "y": 5,
           "w": 10,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
           "left": "la_wall_yellow_gf_l",
           "mids": [
             "la_wall_yellow_gf_m"
@@ -3701,19 +3999,20 @@
           "y": 4
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 2,
           "y": 5
         },
         {
-          "part": "la_door_shutter_2x1",
+          "part": "la_door_shutter_2x2",
           "x": 6,
           "y": 5
         }
       ],
-      "dualCells": 18,
+      "dualCells": 22,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_regional_colectivo_bus_depot.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_regional_colectivo_bus_depot.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m090_harbor_pilot_captaincy",
@@ -3726,12 +4025,12 @@
       "style": "latam-harbor-watch",
       "interior": "port_office",
       "width": 7,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -3742,8 +4041,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m090_latam_port_industrial",
         "country:latam",
@@ -3760,7 +4057,9 @@
         "port-captaincy",
         "watchtower",
         "maritime",
-        "civic"
+        "civic",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3847,6 +4146,17 @@
           "x": 0,
           "y": 7,
           "w": 7,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
           "left": "la_wall_teal_gf_l",
           "mids": [
             "la_wall_teal_gf_m"
@@ -3899,24 +4209,25 @@
           "y": 6
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "la_win_arched",
+          "part": "la_win_arched_gf2",
           "x": 5,
           "y": 7
         }
       ],
-      "dualCells": 16,
+      "dualCells": 20,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_harbor_pilot_captaincy.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_harbor_pilot_captaincy.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m090_santos_coffee_silo_roastery",
@@ -3929,18 +4240,18 @@
       "style": "latam-coffee-silo",
       "interior": "factory",
       "width": 9,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 8,
+          "y": 9,
           "w": 1,
           "h": 1
         }
@@ -3951,8 +4262,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:industrial",
         "pack:m090_latam_port_industrial",
         "country:latam",
@@ -3969,7 +4278,9 @@
         "roastery",
         "santos",
         "agro-mill",
-        "industrial"
+        "industrial",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4056,6 +4367,17 @@
           "x": 0,
           "y": 8,
           "w": 5,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 5,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
             "gl_wall_industrial_gf_m"
@@ -4134,6 +4456,17 @@
           "x": 5,
           "y": 8,
           "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 9,
+          "w": 4,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -4181,19 +4514,20 @@
           "y": 7
         },
         {
-          "part": "m090_door_crane_roller_2x1",
+          "part": "m090_door_crane_roller_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "la_door_house_1x1",
+          "part": "la_door_house_1x2",
           "x": 6,
           "y": 8
         }
       ],
-      "dualCells": 18,
+      "dualCells": 17,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_santos_coffee_silo_roastery.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_santos_coffee_silo_roastery.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m090_port_shipyard_foundry",
@@ -4206,24 +4540,24 @@
       "style": "latam-shipyard-foundry",
       "interior": "foundry",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -4234,8 +4568,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:industrial",
         "pack:m090_latam_port_industrial",
         "country:latam",
@@ -4252,7 +4584,9 @@
         "marine-foundry",
         "metalworks",
         "callao",
-        "industrial"
+        "industrial",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -4342,6 +4676,17 @@
           "x": 0,
           "y": 7,
           "w": 8,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
             "gl_wall_industrial_gf_m"
@@ -4420,6 +4765,17 @@
           "x": 8,
           "y": 7,
           "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
+          "w": 4,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -4457,24 +4813,25 @@
           "y": 4
         },
         {
-          "part": "m090_door_crane_roller_2x1",
+          "part": "m090_door_crane_roller_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "m090_door_crane_roller_2x1",
+          "part": "m090_door_crane_roller_2x2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 9,
           "y": 7
         }
       ],
-      "dualCells": 15,
+      "dualCells": 13,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_port_shipyard_foundry.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_port_shipyard_foundry.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m090_rum_molasses_distillery",
@@ -4487,18 +4844,18 @@
       "style": "latam-distillery",
       "interior": "distillery",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -4509,8 +4866,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:industrial",
         "pack:m090_latam_port_industrial",
         "country:latam",
@@ -4527,7 +4882,9 @@
         "molasses",
         "sugarcane",
         "caribbean",
-        "industrial"
+        "industrial",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4605,6 +4962,17 @@
           "x": 0,
           "y": 7,
           "w": 6,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -4695,6 +5063,17 @@
           "x": 6,
           "y": 7,
           "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 8,
+          "w": 4,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -4742,19 +5121,20 @@
           "y": 6
         },
         {
-          "part": "la_door_colonial_2x1",
+          "part": "la_door_colonial_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 6,
           "y": 7
         }
       ],
-      "dualCells": 14,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_rum_molasses_distillery.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_rum_molasses_distillery.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m090_valparaiso_hill_cable_workshop",
@@ -4767,12 +5147,12 @@
       "style": "latam-cable-winch",
       "interior": "workshop",
       "width": 6,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -4783,8 +5163,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:transit",
         "pack:m090_latam_port_industrial",
         "country:latam",
@@ -4801,7 +5179,9 @@
         "cable-car",
         "ascensor",
         "valparaiso",
-        "transit"
+        "transit",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4876,6 +5256,17 @@
           "x": 0,
           "y": 6,
           "w": 6,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
           "left": "la_wall_brick_gf_l",
           "mids": [
             "la_wall_brick_gf_m"
@@ -4903,14 +5294,15 @@
           "y": 5
         },
         {
-          "part": "la_door_shutter_2x1",
+          "part": "la_door_shutter_2x2",
           "x": 2,
           "y": 6
         }
       ],
-      "dualCells": 10,
+      "dualCells": 12,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_valparaiso_hill_cable_workshop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_valparaiso_hill_cable_workshop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m090_port_tire_welding_shop",
@@ -4923,12 +5315,12 @@
       "style": "latam-dock-garage",
       "interior": "garage",
       "width": 5,
-      "height": 5,
+      "height": 6,
       "tier": "small",
       "doorEvents": [
         {
           "x": 1,
-          "y": 4,
+          "y": 5,
           "w": 2,
           "h": 1
         }
@@ -4939,8 +5331,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:service",
         "pack:m090_latam_port_industrial",
         "country:latam",
@@ -4956,7 +5346,9 @@
         "tire-shop",
         "welding-bay",
         "dockside-garage",
-        "service"
+        "service",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -5010,6 +5402,17 @@
           "x": 0,
           "y": 4,
           "w": 5,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
           "left": "la_wall_yellow_gf_l",
           "mids": [
             "la_wall_yellow_gf_m"
@@ -5022,19 +5425,20 @@
           "y": 3
         },
         {
-          "part": "m090_door_crane_roller_2x1",
+          "part": "m090_door_crane_roller_2x2",
           "x": 1,
           "y": 4
         },
         {
-          "part": "la_win_casement_lit",
+          "part": "la_win_casement_lit_gf2",
           "x": 3,
           "y": 4
         }
       ],
-      "dualCells": 5,
+      "dualCells": 4,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_port_tire_welding_shop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_port_tire_welding_shop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m090_panama_freight_forwarding_hub",
@@ -5047,24 +5451,24 @@
       "style": "latam-intermodal-hub",
       "interior": "freight_terminal",
       "width": 13,
-      "height": 9,
-      "tier": "small",
+      "height": 10,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -5075,8 +5479,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:industrial",
         "pack:m090_latam_port_industrial",
         "country:latam",
@@ -5093,7 +5495,9 @@
         "intermodal",
         "freight-terminal",
         "container-port",
-        "logistics"
+        "logistics",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5192,6 +5596,17 @@
           "x": 4,
           "y": 8,
           "w": 5,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
+          "w": 5,
           "left": "la_wall_modern_gf_l",
           "mids": [
             "la_wall_modern_gf_m"
@@ -5273,6 +5688,17 @@
           "x": 0,
           "y": 8,
           "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
           "left": "gl_wall_industrial_gf_l",
           "mids": [
             "gl_wall_industrial_gf_m"
@@ -5351,6 +5777,17 @@
           "x": 9,
           "y": 8,
           "w": 4,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 9,
+          "w": 4,
           "left": "la_wall_teal_gf_l",
           "mids": [
             "la_wall_teal_gf_m"
@@ -5408,24 +5845,25 @@
           "y": 7
         },
         {
-          "part": "m090_door_crane_roller_2x1",
+          "part": "m090_door_crane_roller_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 10,
           "y": 8
         }
       ],
-      "dualCells": 23,
+      "dualCells": 25,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_panama_freight_forwarding_hub.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m090_latam_port_industrial/assembled/m090_panama_freight_forwarding_hub.png",
+      "tallGroundFloor": true
     }
   ]
 }

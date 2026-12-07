@@ -4,7 +4,7 @@
   "region": "kp",
   "title": "북한 학교·대학·병원·체육관 20종",
   "count": 20,
-  "uniqueTilesInPack": 199,
+  "uniqueTilesInPack": 219,
   "buildings": [
     {
       "id": "m068_01_kp_pastel_middle_school",
@@ -17,26 +17,26 @@
       "style": "kp",
       "interior": "school",
       "width": 14,
-      "height": 8,
-      "tier": "small",
+      "height": 9,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 6,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1,
           "label": "중·고등학교 중앙 정문"
         },
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1,
           "label": "서측 교실동 출입구"
         },
         {
           "x": 12,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1,
           "label": "동측 교실동 출입구"
@@ -48,8 +48,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:civic",
         "pack:m068_kp_schools_hospitals",
         "country:kp",
@@ -66,7 +64,9 @@
         "school",
         "middle-school",
         "high-school",
-        "pastel"
+        "pastel",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -140,6 +140,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 14,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 14,
           "left": "kp_wall_mint_gf_l",
           "mids": [
@@ -230,6 +241,17 @@
           "macro": "wall_span",
           "x": 5,
           "y": 7,
+          "w": 4,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
           "w": 4,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -378,37 +400,37 @@
           "y": 6
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 6,
           "y": 7
         },
         {
-          "part": "kp_door_rural_1x1",
+          "part": "kp_door_rural_1x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "kp_door_rural_1x1",
+          "part": "kp_door_rural_1x2",
           "x": 12,
           "y": 7
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 9,
           "y": 7
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 10,
           "y": 7
         },
@@ -428,9 +450,10 @@
           "y": 1
         }
       ],
-      "dualCells": 46,
+      "dualCells": 54,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m068_kp_schools_hospitals/assembled/m068_01_kp_pastel_middle_school.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m068_kp_schools_hospitals/assembled/m068_01_kp_pastel_middle_school.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m068_02_kp_univ_science_tower",
@@ -443,26 +466,26 @@
       "style": "kp",
       "interior": "university",
       "width": 10,
-      "height": 13,
+      "height": 14,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1,
           "label": "이공계 과학타워 중앙 정문"
         },
         {
           "x": 1,
-          "y": 12,
+          "y": 13,
           "w": 1,
           "h": 1,
           "label": "서측 공학실험동 출입구"
         },
         {
           "x": 8,
-          "y": 12,
+          "y": 13,
           "w": 1,
           "h": 1,
           "label": "동측 연구동 출입구"
@@ -474,8 +497,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m068_kp_schools_hospitals",
         "country:kp",
@@ -492,7 +513,9 @@
         "university",
         "science",
         "engineering",
-        "tower"
+        "tower",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -578,6 +601,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 12,
+          "w": 10,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
           "w": 10,
           "left": "kp_wall_mint_gf_l",
           "mids": [
@@ -729,6 +763,17 @@
           "x": 2,
           "y": 12,
           "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 13,
+          "w": 6,
           "left": "kp_wall_cream_gf_l",
           "mids": [
             "kp_wall_cream_gf_m"
@@ -916,17 +961,17 @@
           "y": 11
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 4,
           "y": 12
         },
         {
-          "part": "gl_door_apt_1x1",
+          "part": "gl_door_apt_1x2",
           "x": 1,
           "y": 12
         },
         {
-          "part": "gl_door_apt_1x1",
+          "part": "gl_door_apt_1x2",
           "x": 8,
           "y": 12
         },
@@ -956,9 +1001,10 @@
           "y": 5
         }
       ],
-      "dualCells": 48,
+      "dualCells": 52,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m068_kp_schools_hospitals/assembled/m068_02_kp_univ_science_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m068_kp_schools_hospitals/assembled/m068_02_kp_univ_science_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m068_03_kp_univ_humanities_hall",
@@ -971,26 +1017,26 @@
       "style": "kp",
       "interior": "university",
       "width": 14,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 6,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1,
           "label": "인문관 중앙 열주 정문"
         },
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1,
           "label": "서편 어문학부 출입구"
         },
         {
           "x": 11,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1,
           "label": "동편 사학부 출입구"
@@ -1002,8 +1048,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m068_kp_schools_hospitals",
         "country:kp",
@@ -1020,7 +1064,9 @@
         "university",
         "humanities",
         "stone",
-        "neoclassical"
+        "neoclassical",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1109,6 +1155,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 14,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 14,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -1211,6 +1268,17 @@
           "macro": "wall_span",
           "x": 5,
           "y": 8,
+          "w": 4,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 9,
           "w": 4,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -1359,27 +1427,27 @@
           "y": 7
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 6,
           "y": 8
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 11,
           "y": 8
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 9,
           "y": 8
         },
@@ -1399,9 +1467,10 @@
           "y": 2
         }
       ],
-      "dualCells": 44,
+      "dualCells": 52,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m068_kp_schools_hospitals/assembled/m068_03_kp_univ_humanities_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m068_kp_schools_hospitals/assembled/m068_03_kp_univ_humanities_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m068_04_kp_univ_central_library",
@@ -1414,26 +1483,26 @@
       "style": "kp",
       "interior": "library",
       "width": 16,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 7,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1,
           "label": "중앙도서관 대현관"
         },
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1,
           "label": "서편 열람실 입구"
         },
         {
           "x": 13,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1,
           "label": "동편 장서각 입구"
@@ -1445,8 +1514,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m068_kp_schools_hospitals",
         "country:kp",
@@ -1462,7 +1529,9 @@
         "열람실",
         "library",
         "university",
-        "study-hall"
+        "study-hall",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1551,6 +1620,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 16,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 16,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -1668,6 +1748,17 @@
           "macro": "wall_span",
           "x": 4,
           "y": 9,
+          "w": 8,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 10,
           "w": 8,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -1856,27 +1947,27 @@
           "y": 8
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 7,
           "y": 9
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 13,
           "y": 9
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 10,
           "y": 9
         },
@@ -1896,9 +1987,10 @@
           "y": 3
         }
       ],
-      "dualCells": 52,
+      "dualCells": 60,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m068_kp_schools_hospitals/assembled/m068_04_kp_univ_central_library.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m068_kp_schools_hospitals/assembled/m068_04_kp_univ_central_library.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m068_05_kp_student_dorm_slab",
@@ -1911,26 +2003,26 @@
       "style": "kp",
       "interior": "apartment",
       "width": 12,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 5,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1,
           "label": "기숙사 중앙 현관"
         },
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1,
           "label": "1호 계단실 출입구"
         },
         {
           "x": 9,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1,
           "label": "2호 계단실 출입구"
@@ -1942,8 +2034,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m068_kp_schools_hospitals",
         "country:kp",
@@ -1960,7 +2050,9 @@
         "dormitory",
         "student-housing",
         "slab",
-        "pastel"
+        "pastel",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2082,6 +2174,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 12,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 12,
           "left": "kp_wall_coral_gf_l",
           "mids": [
@@ -2395,37 +2498,37 @@
           "y": 9
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 5,
           "y": 10
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 9,
           "y": 10
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 3,
           "y": 10
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 4,
           "y": 10
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 7,
           "y": 10
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 8,
           "y": 10
         },
@@ -2455,9 +2558,10 @@
           "y": 0
         }
       ],
-      "dualCells": 82,
+      "dualCells": 92,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m068_kp_schools_hospitals/assembled/m068_05_kp_student_dorm_slab.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m068_kp_schools_hospitals/assembled/m068_05_kp_student_dorm_slab.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m068_06_kp_kindergarten_nursery",
@@ -2470,19 +2574,19 @@
       "style": "kp",
       "interior": "school",
       "width": 9,
-      "height": 7,
+      "height": 8,
       "tier": "small",
       "doorEvents": [
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1,
           "label": "유치원 중앙 현관"
         },
         {
           "x": 7,
-          "y": 6,
+          "y": 7,
           "w": 1,
           "h": 1,
           "label": "탁아소 보조 출입구"
@@ -2494,8 +2598,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:civic",
         "pack:m068_kp_schools_hospitals",
         "country:kp",
@@ -2512,7 +2614,9 @@
         "kindergarten",
         "nursery",
         "daycare",
-        "pastel"
+        "pastel",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -2590,6 +2694,17 @@
           "x": 0,
           "y": 6,
           "w": 9,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
           "left": "kp_wall_mint_gf_l",
           "mids": [
             "kp_wall_mint_gf_m"
@@ -2647,17 +2762,17 @@
           "y": 5
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 4,
           "y": 6
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "kp_door_rural_1x1",
+          "part": "kp_door_rural_1x2",
           "x": 7,
           "y": 6
         },
@@ -2672,9 +2787,10 @@
           "y": 1
         }
       ],
-      "dualCells": 20,
+      "dualCells": 25,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m068_kp_schools_hospitals/assembled/m068_06_kp_kindergarten_nursery.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m068_kp_schools_hospitals/assembled/m068_06_kp_kindergarten_nursery.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m068_07_kp_foreign_lang_college",
@@ -2687,19 +2803,19 @@
       "style": "kp",
       "interior": "university",
       "width": 12,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1,
           "label": "외국어대학 본관 정문"
         },
         {
           "x": 8,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1,
           "label": "어학실습관 출입구"
@@ -2711,8 +2827,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m068_kp_schools_hospitals",
         "country:kp",
@@ -2728,7 +2842,9 @@
         "foreign-languages",
         "college",
         "university",
-        "academic"
+        "academic",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2814,6 +2930,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 8,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -2916,6 +3043,17 @@
           "macro": "wall_span",
           "x": 7,
           "y": 8,
+          "w": 5,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 9,
           "w": 5,
           "left": "kp_wall_mint_gf_l",
           "mids": [
@@ -3064,17 +3202,17 @@
           "y": 7
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 3,
           "y": 8
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 8,
           "y": 8
         },
@@ -3099,9 +3237,10 @@
           "y": 1
         }
       ],
-      "dualCells": 43,
+      "dualCells": 49,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m068_kp_schools_hospitals/assembled/m068_07_kp_foreign_lang_college.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m068_kp_schools_hospitals/assembled/m068_07_kp_foreign_lang_college.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m068_08_kp_medical_univ_annex",
@@ -3114,19 +3253,19 @@
       "style": "kp",
       "interior": "university",
       "width": 11,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1,
           "label": "의과대학 별관 정문"
         },
         {
           "x": 9,
-          "y": 8,
+          "y": 9,
           "w": 1,
           "h": 1,
           "label": "임상실험실 출입구"
@@ -3138,8 +3277,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m068_kp_schools_hospitals",
         "country:kp",
@@ -3156,7 +3293,9 @@
         "medical-university",
         "annex",
         "clinical",
-        "lab"
+        "lab",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3254,6 +3393,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 11,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 11,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -3427,22 +3577,22 @@
           "y": 7
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "gl_door_apt_1x1",
+          "part": "gl_door_apt_1x2",
           "x": 9,
           "y": 8
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 7,
           "y": 8
         },
@@ -3467,9 +3617,10 @@
           "y": 0
         }
       ],
-      "dualCells": 52,
+      "dualCells": 58,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m068_kp_schools_hospitals/assembled/m068_08_kp_medical_univ_annex.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m068_kp_schools_hospitals/assembled/m068_08_kp_medical_univ_annex.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m068_09_kp_general_peoples_hospital",
@@ -3482,26 +3633,26 @@
       "style": "kp",
       "interior": "hospital",
       "width": 16,
-      "height": 11,
+      "height": 12,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 7,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1,
           "label": "종합병원 중앙 로비"
         },
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1,
           "label": "응급실 구급차 반입구"
         },
         {
           "x": 13,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1,
           "label": "외래진료동 출입구"
@@ -3513,8 +3664,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m068_kp_schools_hospitals",
         "country:kp",
@@ -3531,7 +3680,9 @@
         "hospital",
         "helipad",
         "general-hospital",
-        "emergency"
+        "emergency",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3629,6 +3780,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 16,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 16,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -3744,6 +3906,17 @@
           "x": 5,
           "y": 10,
           "w": 6,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 11,
+          "w": 6,
           "left": "kp_wall_mint_gf_l",
           "mids": [
             "kp_wall_mint_gf_m"
@@ -4021,27 +4194,27 @@
           "y": 9
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 7,
           "y": 10
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 13,
           "y": 10
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 4,
           "y": 10
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 11,
           "y": 10
         },
@@ -4071,9 +4244,10 @@
           "y": 2
         }
       ],
-      "dualCells": 79,
+      "dualCells": 87,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m068_kp_schools_hospitals/assembled/m068_09_kp_general_peoples_hospital.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m068_kp_schools_hospitals/assembled/m068_09_kp_general_peoples_hospital.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m068_10_kp_maternity_pediatric_hosp",
@@ -4086,26 +4260,26 @@
       "style": "kp",
       "interior": "hospital",
       "width": 14,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 6,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1,
           "label": "산원 중앙 정문"
         },
         {
           "x": 1,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1,
           "label": "소아과 외래 출입구"
         },
         {
           "x": 11,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1,
           "label": "입원병동 출입구"
@@ -4117,8 +4291,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m068_kp_schools_hospitals",
         "country:kp",
@@ -4135,7 +4307,9 @@
         "maternity",
         "pediatric",
         "hospital",
-        "pastel"
+        "pastel",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4233,6 +4407,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 14,
+          "left": "kp_wall_coral_l",
+          "mids": [
+            "kp_wall_coral_mA"
+          ],
+          "right": "kp_wall_coral_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 14,
           "left": "kp_wall_coral_gf_l",
           "mids": [
@@ -4347,6 +4532,17 @@
           "macro": "wall_span",
           "x": 4,
           "y": 9,
+          "w": 6,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 10,
           "w": 6,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -4570,17 +4766,17 @@
           "y": 8
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 6,
           "y": 9
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "kp_door_apt_2x1",
+          "part": "kp_door_apt_2x2",
           "x": 11,
           "y": 9
         },
@@ -4610,9 +4806,10 @@
           "y": 1
         }
       ],
-      "dualCells": 58,
+      "dualCells": 64,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m068_kp_schools_hospitals/assembled/m068_10_kp_maternity_pediatric_hosp.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m068_kp_schools_hospitals/assembled/m068_10_kp_maternity_pediatric_hosp.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m068_11_kp_koryo_medicine_clinic",
@@ -4625,19 +4822,19 @@
       "style": "kp",
       "interior": "clinic",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1,
           "label": "고려의학 진료소 정문"
         },
         {
           "x": 8,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1,
           "label": "약재실 출입구"
@@ -4649,8 +4846,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m068_kp_schools_hospitals",
         "country:kp",
@@ -4667,7 +4862,9 @@
         "koryo-medicine",
         "clinic",
         "herbal",
-        "traditional"
+        "traditional",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4757,6 +4954,17 @@
           "x": 0,
           "y": 7,
           "w": 10,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
           "left": "kp_wall_cream_gf_l",
           "mids": [
             "kp_wall_cream_gf_m"
@@ -4834,17 +5042,17 @@
           "y": 6
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "kp_door_rural_1x1",
+          "part": "kp_door_rural_1x2",
           "x": 8,
           "y": 7
         },
@@ -4859,9 +5067,10 @@
           "y": 1
         }
       ],
-      "dualCells": 23,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m068_kp_schools_hospitals/assembled/m068_11_kp_koryo_medicine_clinic.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m068_kp_schools_hospitals/assembled/m068_11_kp_koryo_medicine_clinic.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m068_12_kp_county_public_clinic",
@@ -4874,12 +5083,12 @@
       "style": "kp",
       "interior": "clinic",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1,
           "label": "군 진료소 현관"
@@ -4891,8 +5100,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:civic",
         "pack:m068_kp_schools_hospitals",
         "country:kp",
@@ -4909,7 +5116,9 @@
         "county-clinic",
         "public-clinic",
         "health-center",
-        "rural"
+        "rural",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4975,6 +5184,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "kp_wall_rural_l",
+          "mids": [
+            "kp_wall_rural_mA"
+          ],
+          "right": "kp_wall_rural_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "kp_wall_rural_gf_l",
           "mids": [
             "kp_wall_rural_gf_m"
@@ -5007,17 +5227,17 @@
           "y": 4
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 2,
           "y": 5
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "kp_win_casement",
+          "part": "kp_win_casement_gf2",
           "x": 4,
           "y": 5
         },
@@ -5027,9 +5247,10 @@
           "y": 1
         }
       ],
-      "dualCells": 11,
+      "dualCells": 15,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m068_kp_schools_hospitals/assembled/m068_12_kp_county_public_clinic.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m068_kp_schools_hospitals/assembled/m068_12_kp_county_public_clinic.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m068_13_kp_dental_eye_institute",
@@ -5042,12 +5263,12 @@
       "style": "kp",
       "interior": "hospital",
       "width": 10,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1,
           "label": "구강·안과 전문병원 정문"
@@ -5059,8 +5280,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:civic",
         "pack:m068_kp_schools_hospitals",
         "country:kp",
@@ -5077,7 +5296,9 @@
         "dental",
         "eye-institute",
         "ophthalmology",
-        "clinic"
+        "clinic",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -5175,6 +5396,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 10,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 10,
           "left": "kp_wall_mint_gf_l",
           "mids": [
@@ -5313,17 +5545,17 @@
           "y": 7
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 7,
           "y": 8
         },
@@ -5343,9 +5575,10 @@
           "y": 0
         }
       ],
-      "dualCells": 41,
+      "dualCells": 47,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m068_kp_schools_hospitals/assembled/m068_13_kp_dental_eye_institute.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m068_kp_schools_hospitals/assembled/m068_13_kp_dental_eye_institute.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m068_14_kp_ice_skating_rink",
@@ -5358,26 +5591,26 @@
       "style": "kp",
       "interior": "gym",
       "width": 14,
-      "height": 8,
-      "tier": "small",
+      "height": 9,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 6,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1,
           "label": "빙상관 중앙 로비"
         },
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1,
           "label": "서편 관중석 출입구"
         },
         {
           "x": 11,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1,
           "label": "동편 선수 출입구"
@@ -5389,8 +5622,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:civic",
         "pack:m068_kp_schools_hospitals",
         "country:kp",
@@ -5407,7 +5638,9 @@
         "ice-rink",
         "skating",
         "arena",
-        "sports"
+        "sports",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5469,6 +5702,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 14,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 14,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -5559,6 +5803,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 7,
+          "w": 8,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
           "w": 8,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -5652,27 +5907,27 @@
           "y": 6
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 6,
           "y": 7
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 11,
           "y": 7
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 9,
           "y": 7
         },
@@ -5702,9 +5957,10 @@
           "y": 2
         }
       ],
-      "dualCells": 40,
+      "dualCells": 48,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m068_kp_schools_hospitals/assembled/m068_14_kp_ice_skating_rink.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m068_kp_schools_hospitals/assembled/m068_14_kp_ice_skating_rink.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m068_15_kp_municipal_gymnasium",
@@ -5717,26 +5973,26 @@
       "style": "kp",
       "interior": "gym",
       "width": 14,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 6,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1,
           "label": "실내체육관 중앙 정문"
         },
         {
           "x": 2,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1,
           "label": "서편 관중 출입구"
         },
         {
           "x": 10,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1,
           "label": "동편 관중 출입구"
@@ -5748,8 +6004,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m068_kp_schools_hospitals",
         "country:kp",
@@ -5765,7 +6019,9 @@
         "gymnasium",
         "indoor-arena",
         "sports-hall",
-        "municipal"
+        "municipal",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -5863,6 +6119,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 14,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 14,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -5991,17 +6258,17 @@
           "y": 7
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 6,
           "y": 8
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 10,
           "y": 8
         },
@@ -6021,9 +6288,10 @@
           "y": 0
         }
       ],
-      "dualCells": 50,
+      "dualCells": 56,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m068_kp_schools_hospitals/assembled/m068_15_kp_municipal_gymnasium.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m068_kp_schools_hospitals/assembled/m068_15_kp_municipal_gymnasium.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m068_16_kp_tabletennis_wrestling_hall",
@@ -6036,19 +6304,19 @@
       "style": "kp",
       "interior": "gym",
       "width": 11,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1,
           "label": "탁구·레슬링관 정문"
         },
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1,
           "label": "장비 반입 출입구"
@@ -6060,8 +6328,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m068_kp_schools_hospitals",
         "country:kp",
@@ -6078,7 +6344,9 @@
         "table-tennis",
         "wrestling",
         "sports-hall",
-        "gym"
+        "gym",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -6164,6 +6432,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 11,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 11,
           "left": "kp_wall_panel_gf_l",
           "mids": [
@@ -6262,17 +6541,17 @@
           "y": 6
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "kp_win_shop_2x1",
+          "part": "kp_win_shop_2x1_gf2",
           "x": 8,
           "y": 7
         },
@@ -6292,9 +6571,10 @@
           "y": 0
         }
       ],
-      "dualCells": 37,
+      "dualCells": 43,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m068_kp_schools_hospitals/assembled/m068_16_kp_tabletennis_wrestling_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m068_kp_schools_hospitals/assembled/m068_16_kp_tabletennis_wrestling_hall.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m068_17_kp_indoor_swimming_complex",
@@ -6307,26 +6587,26 @@
       "style": "kp",
       "interior": "gym",
       "width": 15,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 6,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1,
           "label": "실내수영관 중앙 정문"
         },
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1,
           "label": "서편 수영장 출입구"
         },
         {
           "x": 11,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1,
           "label": "동편 다이빙풀 출입구"
@@ -6338,8 +6618,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m068_kp_schools_hospitals",
         "country:kp",
@@ -6356,7 +6634,9 @@
         "swimming",
         "natatorium",
         "pool",
-        "aquatic"
+        "aquatic",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -6442,6 +6722,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 15,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 15,
           "left": "kp_wall_mint_gf_l",
           "mids": [
@@ -6545,27 +6836,27 @@
           "y": 6
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 6,
           "y": 7
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 11,
           "y": 7
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 9,
           "y": 7
         },
@@ -6595,9 +6886,10 @@
           "y": 0
         }
       ],
-      "dualCells": 44,
+      "dualCells": 52,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m068_kp_schools_hospitals/assembled/m068_17_kp_indoor_swimming_complex.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m068_kp_schools_hospitals/assembled/m068_17_kp_indoor_swimming_complex.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m068_18_kp_agricultural_college",
@@ -6610,26 +6902,26 @@
       "style": "kp",
       "interior": "university",
       "width": 12,
-      "height": 8,
+      "height": 9,
       "tier": "small",
       "doorEvents": [
         {
           "x": 5,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1,
           "label": "농업대학 본관 정문"
         },
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1,
           "label": "서편 농학실험실 출입구"
         },
         {
           "x": 10,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1,
           "label": "동편 식물표본실 출입구"
@@ -6641,8 +6933,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:civic",
         "pack:m068_kp_schools_hospitals",
         "country:kp",
@@ -6658,7 +6948,9 @@
         "연구관",
         "agricultural-college",
         "agronomy",
-        "university"
+        "university",
+        "tier:small",
+        "small"
       ],
       "stamps": [
         {
@@ -6747,6 +7039,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 7,
+          "w": 12,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
           "w": 12,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -6875,27 +7178,27 @@
           "y": 6
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "kp_door_rural_1x1",
+          "part": "kp_door_rural_1x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "kp_door_rural_1x1",
+          "part": "kp_door_rural_1x2",
           "x": 10,
           "y": 7
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 8,
           "y": 7
         },
@@ -6915,9 +7218,10 @@
           "y": 1
         }
       ],
-      "dualCells": 38,
+      "dualCells": 44,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m068_kp_schools_hospitals/assembled/m068_18_kp_agricultural_college.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m068_kp_schools_hospitals/assembled/m068_18_kp_agricultural_college.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m068_19_kp_academy_of_sciences_lab",
@@ -6930,19 +7234,19 @@
       "style": "kp",
       "interior": "university",
       "width": 13,
-      "height": 11,
-      "tier": "medium",
+      "height": 12,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 8,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1,
           "label": "과학원 연구동 정문"
         },
         {
           "x": 2,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1,
           "label": "연구장비 반입구"
@@ -6954,8 +7258,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m068_kp_schools_hospitals",
         "country:kp",
@@ -6971,7 +7273,9 @@
         "클린룸",
         "academy-of-sciences",
         "research-lab",
-        "science"
+        "science",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -7069,6 +7373,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 13,
+          "left": "kp_wall_panel_l",
+          "mids": [
+            "kp_wall_panel_mA"
+          ],
+          "right": "kp_wall_panel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 13,
           "left": "kp_wall_panel_gf_l",
           "mids": [
@@ -7195,6 +7510,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 6,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -7363,22 +7689,22 @@
           "y": 9
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 8,
           "y": 10
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 2,
           "y": 10
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 6,
           "y": 10
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 11,
           "y": 10
         },
@@ -7408,9 +7734,10 @@
           "y": 2
         }
       ],
-      "dualCells": 55,
+      "dualCells": 61,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m068_kp_schools_hospitals/assembled/m068_19_kp_academy_of_sciences_lab.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m068_kp_schools_hospitals/assembled/m068_19_kp_academy_of_sciences_lab.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m068_20_kp_national_medical_center",
@@ -7423,26 +7750,26 @@
       "style": "kp",
       "interior": "hospital",
       "width": 16,
-      "height": 13,
-      "tier": "medium",
+      "height": 14,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 7,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1,
           "label": "중앙종합의료원 대현관"
         },
         {
           "x": 1,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1,
           "label": "권역 응급의료센터 구급반입구"
         },
         {
           "x": 13,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1,
           "label": "외래·약국동 출입구"
@@ -7454,8 +7781,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m068_kp_schools_hospitals",
         "country:kp",
@@ -7473,7 +7798,9 @@
         "national-medical-center",
         "flagship",
         "hospital",
-        "helipad"
+        "helipad",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -7571,6 +7898,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 12,
+          "w": 16,
+          "left": "kp_wall_cream_l",
+          "mids": [
+            "kp_wall_cream_mA"
+          ],
+          "right": "kp_wall_cream_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
           "w": 16,
           "left": "kp_wall_cream_gf_l",
           "mids": [
@@ -7709,6 +8047,17 @@
           "macro": "wall_span",
           "x": 3,
           "y": 12,
+          "w": 10,
+          "left": "kp_wall_mint_l",
+          "mids": [
+            "kp_wall_mint_mA"
+          ],
+          "right": "kp_wall_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 13,
           "w": 10,
           "left": "kp_wall_mint_gf_l",
           "mids": [
@@ -8057,37 +8406,37 @@
           "y": 11
         },
         {
-          "part": "kp_door_colonnade_2x1",
+          "part": "kp_door_colonnade_2x2",
           "x": 7,
           "y": 12
         },
         {
-          "part": "gl_door_loading_2x1",
+          "part": "gl_door_loading_2x2",
           "x": 1,
           "y": 12
         },
         {
-          "part": "kp_door_shop_2x1",
+          "part": "kp_door_shop_2x2",
           "x": 13,
           "y": 12
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 4,
           "y": 12
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 5,
           "y": 12
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 10,
           "y": 12
         },
         {
-          "part": "kp_win_casement_lit",
+          "part": "kp_win_casement_lit_gf2",
           "x": 11,
           "y": 12
         },
@@ -8122,9 +8471,10 @@
           "y": 4
         }
       ],
-      "dualCells": 102,
+      "dualCells": 112,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m068_kp_schools_hospitals/assembled/m068_20_kp_national_medical_center.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m068_kp_schools_hospitals/assembled/m068_20_kp_national_medical_center.png",
+      "tallGroundFloor": true
     }
   ]
 }

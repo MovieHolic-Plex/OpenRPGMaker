@@ -4,7 +4,7 @@
   "region": "sea",
   "title": "동남아 열대 콘도·수직정원 아파트 20종",
   "count": 20,
-  "uniqueTilesInPack": 201,
+  "uniqueTilesInPack": 223,
   "buildings": [
     {
       "id": "m057_sg_pastel_hdb_slab",
@@ -17,24 +17,24 @@
       "style": "sea",
       "interior": "apartment",
       "width": 13,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 9,
+          "y": 10,
           "w": 1,
           "h": 1
         },
         {
           "x": 10,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -45,8 +45,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m057_sea_condo_towers",
         "country:sea",
@@ -63,7 +61,9 @@
         "hdb",
         "slab",
         "pastel",
-        "apartment"
+        "apartment",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -174,6 +174,17 @@
           "x": 0,
           "y": 9,
           "w": 13,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 13,
           "left": "sea_wall_conc_gf_l",
           "mids": [
             "sea_wall_conc_gf_m"
@@ -223,12 +234,12 @@
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 0,
-          "y": 9
+          "y": 10
         },
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 12,
-          "y": 9
+          "y": 10
         },
         {
           "part": "sea_win_louver",
@@ -401,29 +412,30 @@
           "y": 8
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 2,
           "y": 9
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "gl_door_apt_1x1",
+          "part": "gl_door_apt_1x2",
           "x": 8,
           "y": 9
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 10,
           "y": 9
         }
       ],
-      "dualCells": 70,
+      "dualCells": 77,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m057_sea_condo_towers/assembled/m057_sg_pastel_hdb_slab.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m057_sea_condo_towers/assembled/m057_sg_pastel_hdb_slab.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m057_vertical_garden_condo",
@@ -436,12 +448,12 @@
       "style": "sea",
       "interior": "apartment",
       "width": 9,
-      "height": 13,
+      "height": 14,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         }
@@ -452,8 +464,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m057_sea_condo_towers",
         "country:sea",
@@ -468,7 +478,9 @@
         "vertical-garden",
         "green-facade",
         "eco-condo",
-        "singapore"
+        "singapore",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -602,6 +614,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 12,
+          "w": 9,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
           "w": 9,
           "left": "sea_wall_conc_gf_l",
           "mids": [
@@ -785,29 +808,30 @@
           "y": 11
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 1,
           "y": 12
         },
         {
-          "part": "sea_door_glass_2x1",
+          "part": "sea_door_glass_2x2",
           "x": 4,
           "y": 12
         },
         {
-          "part": "sea_win_louver",
+          "part": "sea_win_louver_gf2",
           "x": 7,
           "y": 12
         },
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 8,
-          "y": 12
+          "y": 13
         }
       ],
-      "dualCells": 59,
+      "dualCells": 64,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m057_sea_condo_towers/assembled/m057_vertical_garden_condo.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m057_sea_condo_towers/assembled/m057_vertical_garden_condo.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m057_bkk_rooftop_pool_condo",
@@ -820,18 +844,18 @@
       "style": "sea",
       "interior": "apartment",
       "width": 11,
-      "height": 13,
-      "tier": "medium",
+      "height": 14,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         }
@@ -842,8 +866,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m057_sea_condo_towers",
         "country:sea",
@@ -859,7 +881,9 @@
         "bangkok",
         "rooftop-pool",
         "luxury",
-        "condo"
+        "condo",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -993,6 +1017,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 12,
+          "w": 11,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
           "w": 11,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -1301,29 +1336,30 @@
           "y": 11
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 1,
           "y": 12
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 4,
           "y": 12
         },
         {
-          "part": "sea_door_glass_2x1",
+          "part": "sea_door_glass_2x2",
           "x": 7,
           "y": 12
         },
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 9,
-          "y": 12
+          "y": 13
         }
       ],
-      "dualCells": 77,
+      "dualCells": 83,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m057_sea_condo_towers/assembled/m057_bkk_rooftop_pool_condo.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m057_sea_condo_towers/assembled/m057_bkk_rooftop_pool_condo.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m057_breeze_block_modernist",
@@ -1336,18 +1372,18 @@
       "style": "sea",
       "interior": "apartment",
       "width": 10,
-      "height": 9,
+      "height": 10,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 8,
+          "y": 9,
           "w": 1,
           "h": 1
         },
         {
           "x": 4,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -1358,8 +1394,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m057_sea_condo_towers",
         "country:sea",
@@ -1373,7 +1407,9 @@
         "열대아파트",
         "breeze-block",
         "modernist",
-        "apartment"
+        "apartment",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1472,6 +1508,17 @@
           "x": 0,
           "y": 8,
           "w": 10,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 10,
           "left": "sea_wall_conc_gf_l",
           "mids": [
             "sea_wall_conc_gf_m"
@@ -1501,12 +1548,12 @@
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 0,
-          "y": 8
+          "y": 9
         },
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 9,
-          "y": 8
+          "y": 9
         },
         {
           "part": "sea_win_louver",
@@ -1629,24 +1676,25 @@
           "y": 7
         },
         {
-          "part": "sea_door_wood_1x1",
+          "part": "sea_door_wood_1x2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "sea_door_teak_2x1",
+          "part": "sea_door_teak_2x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 7,
           "y": 8
         }
       ],
-      "dualCells": 48,
+      "dualCells": 53,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m057_sea_condo_towers/assembled/m057_breeze_block_modernist.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m057_sea_condo_towers/assembled/m057_breeze_block_modernist.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m057_twin_wing_sky_garden",
@@ -1659,18 +1707,18 @@
       "style": "sea",
       "interior": "apartment",
       "width": 14,
-      "height": 12,
+      "height": 13,
       "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -1681,8 +1729,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m057_sea_condo_towers",
         "country:sea",
@@ -1697,7 +1743,9 @@
         "twin-wing",
         "sky-garden",
         "residence",
-        "condo"
+        "condo",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2062,6 +2110,17 @@
           "x": 0,
           "y": 11,
           "w": 14,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
+          "w": 14,
           "left": "sea_wall_conc_gf_l",
           "mids": [
             "sea_wall_conc_gf_m"
@@ -2334,24 +2393,25 @@
           "y": 9
         },
         {
-          "part": "sea_door_glass_2x1",
+          "part": "sea_door_glass_2x2",
           "x": 2,
           "y": 11
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 6,
           "y": 11
         },
         {
-          "part": "sea_door_glass_2x1",
+          "part": "sea_door_glass_2x2",
           "x": 10,
           "y": 11
         }
       ],
-      "dualCells": 80,
+      "dualCells": 86,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m057_sea_condo_towers/assembled/m057_twin_wing_sky_garden.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m057_sea_condo_towers/assembled/m057_twin_wing_sky_garden.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m057_hdb_hawker_podium",
@@ -2364,24 +2424,24 @@
       "style": "sea",
       "interior": "apartment",
       "width": 12,
-      "height": 12,
+      "height": 13,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 11,
+          "y": 12,
           "w": 1,
           "h": 1
         },
         {
           "x": 9,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -2392,8 +2452,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:mixed",
         "pack:m057_sea_condo_towers",
         "country:sea",
@@ -2409,7 +2467,9 @@
         "hawker",
         "podium",
         "hdb",
-        "mixed-use"
+        "mixed-use",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2581,6 +2641,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 11,
+          "w": 12,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
           "w": 12,
           "left": "sea_wall_conc_gf_l",
           "mids": [
@@ -2759,29 +2830,30 @@
           "y": 9
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 4,
           "y": 11
         },
         {
-          "part": "gl_door_apt_1x1",
+          "part": "gl_door_apt_1x2",
           "x": 7,
           "y": 11
         },
         {
-          "part": "sea_door_shutter_2x1",
+          "part": "sea_door_shutter_2x2",
           "x": 9,
           "y": 11
         }
       ],
-      "dualCells": 58,
+      "dualCells": 65,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m057_sea_condo_towers/assembled/m057_hdb_hawker_podium.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m057_sea_condo_towers/assembled/m057_hdb_hawker_podium.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m057_terraced_eco_condo",
@@ -2794,18 +2866,18 @@
       "style": "sea",
       "interior": "apartment",
       "width": 13,
-      "height": 11,
-      "tier": "medium",
+      "height": 12,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -2816,8 +2888,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m057_sea_condo_towers",
         "country:sea",
@@ -2831,7 +2901,9 @@
         "옥상정원",
         "terraced",
         "stepped",
-        "eco-condo"
+        "eco-condo",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2991,6 +3063,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 10,
+          "w": 13,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
           "w": 13,
           "left": "sea_wall_teak_gf_l",
           "mids": [
@@ -3154,24 +3237,25 @@
           "y": 9
         },
         {
-          "part": "sea_door_teak_2x1",
+          "part": "sea_door_teak_2x2",
           "x": 2,
           "y": 10
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 5,
           "y": 10
         },
         {
-          "part": "sea_door_glass_2x1",
+          "part": "sea_door_glass_2x2",
           "x": 9,
           "y": 10
         }
       ],
-      "dualCells": 58,
+      "dualCells": 64,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m057_sea_condo_towers/assembled/m057_terraced_eco_condo.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m057_sea_condo_towers/assembled/m057_terraced_eco_condo.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m057_jakarta_courtyard_apt",
@@ -3184,24 +3268,24 @@
       "style": "sea",
       "interior": "apartment",
       "width": 12,
-      "height": 9,
-      "tier": "small",
+      "height": 10,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 1,
           "h": 1
         },
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         },
         {
           "x": 10,
-          "y": 8,
+          "y": 9,
           "w": 1,
           "h": 1
         }
@@ -3212,8 +3296,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:residential",
         "pack:m057_sea_condo_towers",
         "country:sea",
@@ -3228,7 +3310,9 @@
         "jakarta",
         "courtyard",
         "mid-rise",
-        "apartment"
+        "apartment",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3352,6 +3436,17 @@
           "x": 0,
           "y": 8,
           "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -3435,6 +3530,17 @@
           "x": 8,
           "y": 8,
           "w": 4,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 9,
+          "w": 4,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -3512,6 +3618,17 @@
           "macro": "wall_span",
           "x": 4,
           "y": 8,
+          "w": 4,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
           "w": 4,
           "left": "sea_wall_conc_gf_l",
           "mids": [
@@ -3670,24 +3787,25 @@
           "y": 6
         },
         {
-          "part": "sea_door_wood_1x1",
+          "part": "sea_door_wood_1x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "sea_door_teak_2x1",
+          "part": "sea_door_teak_2x2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "sea_door_wood_1x1",
+          "part": "sea_door_wood_1x2",
           "x": 10,
           "y": 8
         }
       ],
-      "dualCells": 38,
+      "dualCells": 42,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m057_sea_condo_towers/assembled/m057_jakarta_courtyard_apt.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m057_sea_condo_towers/assembled/m057_jakarta_courtyard_apt.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m057_manila_makati_tower",
@@ -3700,12 +3818,12 @@
       "style": "sea",
       "interior": "apartment",
       "width": 9,
-      "height": 14,
+      "height": 15,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 13,
+          "y": 14,
           "w": 2,
           "h": 1
         }
@@ -3716,8 +3834,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m057_sea_condo_towers",
         "country:sea",
@@ -3734,7 +3850,9 @@
         "makati",
         "balcony",
         "highrise",
-        "tower"
+        "tower",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3880,6 +3998,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 13,
+          "w": 9,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 14,
           "w": 9,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -4103,29 +4232,30 @@
           "y": 12
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 1,
           "y": 13
         },
         {
-          "part": "gl_door_civic_2x1",
+          "part": "gl_door_civic_2x2",
           "x": 4,
           "y": 13
         },
         {
-          "part": "gl_win_casement_lit",
+          "part": "gl_win_casement_lit_gf2",
           "x": 7,
           "y": 13
         },
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 8,
-          "y": 13
+          "y": 14
         }
       ],
-      "dualCells": 66,
+      "dualCells": 71,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m057_sea_condo_towers/assembled/m057_manila_makati_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m057_sea_condo_towers/assembled/m057_manila_makati_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m057_compact_studio_tower",
@@ -4138,12 +4268,12 @@
       "style": "sea",
       "interior": "apartment",
       "width": 6,
-      "height": 11,
-      "tier": "medium",
+      "height": 12,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 1,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -4154,8 +4284,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m057_sea_condo_towers",
         "country:sea",
@@ -4169,7 +4297,9 @@
         "도심형",
         "compact",
         "studio",
-        "tower"
+        "tower",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4292,6 +4422,17 @@
           "x": 0,
           "y": 10,
           "w": 6,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 6,
           "left": "sea_wall_conc_gf_l",
           "mids": [
             "sea_wall_conc_gf_m"
@@ -4321,7 +4462,7 @@
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 4,
-          "y": 10
+          "y": 11
         },
         {
           "part": "m057_win_sky_planter_2x1",
@@ -4404,14 +4545,15 @@
           "y": 9
         },
         {
-          "part": "sea_door_glass_2x1",
+          "part": "sea_door_glass_2x2",
           "x": 1,
           "y": 10
         }
       ],
-      "dualCells": 30,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m057_sea_condo_towers/assembled/m057_compact_studio_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m057_sea_condo_towers/assembled/m057_compact_studio_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m057_riverside_teak_condo",
@@ -4424,12 +4566,12 @@
       "style": "sea",
       "interior": "apartment",
       "width": 11,
-      "height": 10,
+      "height": 11,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -4440,8 +4582,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m057_sea_condo_towers",
         "country:sea",
@@ -4456,7 +4596,9 @@
         "riverside",
         "teak",
         "concrete",
-        "condo"
+        "condo",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4566,6 +4708,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 11,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 11,
           "left": "sea_wall_conc_gf_l",
           "mids": [
@@ -4769,24 +4922,25 @@
           "y": 8
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "sea_door_teak_2x1",
+          "part": "sea_door_teak_2x2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 8,
           "y": 9
         }
       ],
-      "dualCells": 61,
+      "dualCells": 67,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m057_sea_condo_towers/assembled/m057_riverside_teak_condo.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m057_sea_condo_towers/assembled/m057_riverside_teak_condo.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m057_pastel_coral_flat",
@@ -4799,18 +4953,18 @@
       "style": "sea",
       "interior": "apartment",
       "width": 11,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 7,
+          "y": 8,
           "w": 1,
           "h": 1
         },
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -4821,8 +4975,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m057_sea_condo_towers",
         "country:sea",
@@ -4837,7 +4989,9 @@
         "pastel",
         "coral",
         "flat",
-        "apartment"
+        "apartment",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4927,6 +5081,17 @@
           "x": 0,
           "y": 7,
           "w": 11,
+          "left": "sea_wall_pink_l",
+          "mids": [
+            "sea_wall_pink_mA"
+          ],
+          "right": "sea_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 11,
           "left": "sea_wall_pink_gf_l",
           "mids": [
             "sea_wall_pink_gf_m"
@@ -4946,12 +5111,12 @@
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 0,
-          "y": 7
+          "y": 8
         },
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 10,
-          "y": 7
+          "y": 8
         },
         {
           "part": "sea_win_arched",
@@ -5054,24 +5219,25 @@
           "y": 6
         },
         {
-          "part": "sea_door_wood_1x1",
+          "part": "sea_door_wood_1x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 36,
+      "dualCells": 41,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m057_sea_condo_towers/assembled/m057_pastel_coral_flat.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m057_sea_condo_towers/assembled/m057_pastel_coral_flat.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m057_solar_green_tower",
@@ -5084,12 +5250,12 @@
       "style": "sea",
       "interior": "apartment",
       "width": 10,
-      "height": 12,
+      "height": 13,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -5100,8 +5266,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m057_sea_condo_towers",
         "country:sea",
@@ -5116,7 +5280,9 @@
         "solar-roof",
         "green",
         "eco-tower",
-        "singapore"
+        "singapore",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -5238,6 +5404,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 11,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
           "w": 10,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -5446,24 +5623,25 @@
           "y": 10
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "sea_door_glass_2x1",
+          "part": "sea_door_glass_2x2",
           "x": 4,
           "y": 11
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 7,
           "y": 11
         }
       ],
-      "dualCells": 63,
+      "dualCells": 69,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m057_sea_condo_towers/assembled/m057_solar_green_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m057_sea_condo_towers/assembled/m057_solar_green_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m057_penthouse_glass_condo",
@@ -5476,12 +5654,12 @@
       "style": "sea",
       "interior": "apartment",
       "width": 10,
-      "height": 14,
-      "tier": "large",
+      "height": 15,
+      "tier": "xlarge",
       "doorEvents": [
         {
           "x": 4,
-          "y": 13,
+          "y": 14,
           "w": 2,
           "h": 1
         }
@@ -5492,8 +5670,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m057_sea_condo_towers",
         "country:sea",
@@ -5509,7 +5685,9 @@
         "glass",
         "luxury",
         "condo",
-        "highrise"
+        "highrise",
+        "tier:xlarge",
+        "xlarge"
       ],
       "stamps": [
         {
@@ -5705,6 +5883,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 13,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 14,
           "w": 10,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
@@ -6058,24 +6247,25 @@
           "y": 12
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 1,
           "y": 13
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 4,
           "y": 13
         },
         {
-          "part": "gl_win_shop_2x1",
+          "part": "gl_win_shop_2x1_gf2",
           "x": 7,
           "y": 13
         }
       ],
-      "dualCells": 82,
+      "dualCells": 88,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m057_sea_condo_towers/assembled/m057_penthouse_glass_condo.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m057_sea_condo_towers/assembled/m057_penthouse_glass_condo.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m057_stepped_planter_tower",
@@ -6088,18 +6278,18 @@
       "style": "sea",
       "interior": "apartment",
       "width": 11,
-      "height": 13,
-      "tier": "medium",
+      "height": 14,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 1,
-          "y": 12,
+          "y": 13,
           "w": 1,
           "h": 1
         },
         {
           "x": 4,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         }
@@ -6110,8 +6300,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m057_sea_condo_towers",
         "country:sea",
@@ -6125,7 +6313,9 @@
         "열대콘도",
         "stepped-planter",
         "biophilic",
-        "tower"
+        "tower",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -6290,6 +6480,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 12,
+          "w": 11,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
           "w": 11,
           "left": "sea_wall_conc_gf_l",
           "mids": [
@@ -6513,24 +6714,25 @@
           "y": 11
         },
         {
-          "part": "sea_door_wood_1x1",
+          "part": "sea_door_wood_1x2",
           "x": 1,
           "y": 12
         },
         {
-          "part": "sea_door_glass_2x1",
+          "part": "sea_door_glass_2x2",
           "x": 4,
           "y": 12
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 8,
           "y": 12
         }
       ],
-      "dualCells": 76,
+      "dualCells": 81,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m057_sea_condo_towers/assembled/m057_stepped_planter_tower.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m057_sea_condo_towers/assembled/m057_stepped_planter_tower.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m057_serviced_residence_condo",
@@ -6543,24 +6745,24 @@
       "style": "sea",
       "interior": "hotel",
       "width": 12,
-      "height": 12,
+      "height": 13,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 5,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 11,
+          "y": 12,
           "w": 2,
           "h": 1
         }
@@ -6571,8 +6773,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:hospitality",
         "pack:m057_sea_condo_towers",
         "country:sea",
@@ -6587,7 +6787,9 @@
         "쿠알라룸푸르",
         "serviced-residence",
         "hotel-condo",
-        "rooftop-pool"
+        "rooftop-pool",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -6709,6 +6911,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 11,
+          "w": 12,
+          "left": "sea_wall_teak_l",
+          "mids": [
+            "sea_wall_teak_mA"
+          ],
+          "right": "sea_wall_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 12,
           "w": 12,
           "left": "sea_wall_teak_gf_l",
           "mids": [
@@ -6992,24 +7205,25 @@
           "y": 9
         },
         {
-          "part": "sea_door_glass_2x1",
+          "part": "sea_door_glass_2x2",
           "x": 1,
           "y": 11
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 5,
           "y": 11
         },
         {
-          "part": "sea_door_glass_2x1",
+          "part": "sea_door_glass_2x2",
           "x": 9,
           "y": 11
         }
       ],
-      "dualCells": 81,
+      "dualCells": 87,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m057_sea_condo_towers/assembled/m057_serviced_residence_condo.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m057_sea_condo_towers/assembled/m057_serviced_residence_condo.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m057_canal_side_apartment",
@@ -7022,18 +7236,18 @@
       "style": "sea",
       "interior": "apartment",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -7044,8 +7258,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m057_sea_condo_towers",
         "country:sea",
@@ -7060,7 +7272,9 @@
         "canal-side",
         "khlong",
         "modern",
-        "apartment"
+        "apartment",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -7150,6 +7364,17 @@
           "x": 0,
           "y": 7,
           "w": 10,
+          "left": "sea_wall_yellow_l",
+          "mids": [
+            "sea_wall_yellow_mA"
+          ],
+          "right": "sea_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
           "left": "sea_wall_yellow_gf_l",
           "mids": [
             "sea_wall_yellow_gf_m"
@@ -7164,12 +7389,12 @@
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 0,
-          "y": 7
+          "y": 8
         },
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 9,
-          "y": 7
+          "y": 8
         },
         {
           "part": "m057_win_breeze_screen_2x1",
@@ -7267,19 +7492,20 @@
           "y": 6
         },
         {
-          "part": "sea_door_teak_2x1",
+          "part": "sea_door_teak_2x2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "sea_door_fivefoot_2x1",
+          "part": "sea_door_fivefoot_2x2",
           "x": 6,
           "y": 7
         }
       ],
-      "dualCells": 33,
+      "dualCells": 37,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m057_sea_condo_towers/assembled/m057_canal_side_apartment.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m057_sea_condo_towers/assembled/m057_canal_side_apartment.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m057_narrow_urban_residence",
@@ -7292,12 +7518,12 @@
       "style": "sea",
       "interior": "apartment",
       "width": 6,
-      "height": 13,
+      "height": 14,
       "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 12,
+          "y": 13,
           "w": 2,
           "h": 1
         }
@@ -7308,8 +7534,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m057_sea_condo_towers",
         "country:sea",
@@ -7324,7 +7548,9 @@
         "narrow",
         "urban",
         "infill",
-        "residence"
+        "residence",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -7471,6 +7697,17 @@
           "x": 0,
           "y": 12,
           "w": 6,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
+          "w": 6,
           "left": "sea_wall_conc_gf_l",
           "mids": [
             "sea_wall_conc_gf_m"
@@ -7573,24 +7810,25 @@
           "y": 10
         },
         {
-          "part": "sea_door_glass_2x1",
+          "part": "sea_door_glass_2x2",
           "x": 2,
           "y": 12
         },
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 1,
-          "y": 12
+          "y": 13
         },
         {
           "part": "sea_prop_palm_planter_1x1",
           "x": 4,
-          "y": 12
+          "y": 13
         }
       ],
-      "dualCells": 33,
+      "dualCells": 35,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m057_sea_condo_towers/assembled/m057_narrow_urban_residence.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m057_sea_condo_towers/assembled/m057_narrow_urban_residence.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m057_twin_core_residential",
@@ -7603,18 +7841,18 @@
       "style": "sea",
       "interior": "apartment",
       "width": 14,
-      "height": 10,
-      "tier": "medium",
+      "height": 11,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 9,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -7625,8 +7863,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m057_sea_condo_towers",
         "country:sea",
@@ -7641,7 +7877,9 @@
         "twin-core",
         "residential",
         "block",
-        "hdb"
+        "hdb",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -7751,6 +7989,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 14,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 14,
           "left": "sea_wall_conc_gf_l",
           "mids": [
@@ -7974,34 +8223,35 @@
           "y": 8
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "sea_door_glass_2x1",
+          "part": "sea_door_glass_2x2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 6,
           "y": 9
         },
         {
-          "part": "sea_door_glass_2x1",
+          "part": "sea_door_glass_2x2",
           "x": 9,
           "y": 9
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 11,
           "y": 9
         }
       ],
-      "dualCells": 76,
+      "dualCells": 86,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m057_sea_condo_towers/assembled/m057_twin_core_residential.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m057_sea_condo_towers/assembled/m057_twin_core_residential.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m057_sky_forest_landmark",
@@ -8014,24 +8264,24 @@
       "style": "sea",
       "interior": "apartment",
       "width": 14,
-      "height": 14,
+      "height": 15,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 1,
-          "y": 13,
+          "y": 14,
           "w": 2,
           "h": 1
         },
         {
           "x": 6,
-          "y": 13,
+          "y": 14,
           "w": 2,
           "h": 1
         },
         {
           "x": 11,
-          "y": 13,
+          "y": 14,
           "w": 2,
           "h": 1
         }
@@ -8042,8 +8292,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m057_sea_condo_towers",
         "country:sea",
@@ -8059,7 +8307,9 @@
         "flagship",
         "sky-forest",
         "landmark",
-        "condo"
+        "condo",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -8363,6 +8613,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 13,
+          "w": 14,
+          "left": "sea_wall_conc_l",
+          "mids": [
+            "sea_wall_conc_mA"
+          ],
+          "right": "sea_wall_conc_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 14,
           "w": 14,
           "left": "sea_wall_conc_gf_l",
           "mids": [
@@ -8696,34 +8957,35 @@
           "y": 12
         },
         {
-          "part": "sea_door_glass_2x1",
+          "part": "sea_door_glass_2x2",
           "x": 1,
           "y": 13
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 3,
           "y": 13
         },
         {
-          "part": "gl_door_terminal_2x1",
+          "part": "gl_door_terminal_2x2",
           "x": 6,
           "y": 13
         },
         {
-          "part": "sea_win_shop_2x1",
+          "part": "sea_win_shop_2x1_gf2",
           "x": 9,
           "y": 13
         },
         {
-          "part": "sea_door_glass_2x1",
+          "part": "sea_door_glass_2x2",
           "x": 11,
           "y": 13
         }
       ],
-      "dualCells": 98,
+      "dualCells": 108,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m057_sea_condo_towers/assembled/m057_sky_forest_landmark.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m057_sea_condo_towers/assembled/m057_sky_forest_landmark.png",
+      "tallGroundFloor": true
     }
   ]
 }

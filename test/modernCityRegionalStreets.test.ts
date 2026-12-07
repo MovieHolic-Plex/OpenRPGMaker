@@ -61,6 +61,24 @@ describe("modernCityRegions resolver", () => {
 });
 
 describe("compose_modern_city_street regional catalog mode", () => {
+  it("ships all 2,000 global modern kits with 2-tile tall ground floors (6..15 tiles tall)", () => {
+    const g2000 = (ts.structureKits ?? []).filter((k) => k.id.startsWith("mc-bgen-g2000-"));
+    expect(g2000).toHaveLength(2000);
+    for (const k of g2000) {
+      expect(k.height, k.id).toBeGreaterThanOrEqual(6);
+      expect(k.height, k.id).toBeLessThanOrEqual(15);
+      const ents = (k.parts ?? []).filter((p) => p.kind === "entrance");
+      expect(ents.length, k.id).toBeGreaterThan(0);
+      for (const e of ents) {
+        // Upper half of the 2-tile tall entrance at row h-2 must carry non-empty tile art
+        const rowAbove = k.rows[k.height - 2];
+        expect(rowAbove, k.id).toBeDefined();
+        const hasUpperDoor = (rowAbove!.upperTiles?.[e.dx] ?? -1) >= 0 || (rowAbove!.tiles?.[e.dx] ?? -1) >= 0;
+        expect(hasUpperDoor, `${k.id} missing 2-tile door art at (${e.dx},${k.height - 2})`).toBe(true);
+      }
+    }
+  });
+
   it("composes reachable, deduplicated regional streets for all 10 global regions", () => {
     for (const reg of MODERN_CITY_REGIONS) {
       const mapId = `reg_${reg.id}`;

@@ -4,7 +4,7 @@
   "region": "cn",
   "title": "중국 상하이 스쿠먼·와이탄 20종",
   "count": 20,
-  "uniqueTilesInPack": 200,
+  "uniqueTilesInPack": 221,
   "buildings": [
     {
       "id": "m022_shikumen_rowhouse",
@@ -17,12 +17,12 @@
       "style": "cn-shikumen",
       "interior": "house",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -33,8 +33,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m022_cn_shikumen_bund",
         "country:cn",
@@ -52,7 +50,9 @@
         "shikumen",
         "shanghai",
         "rowhouse",
-        "brick"
+        "brick",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -129,6 +129,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 8,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 8,
           "left": "cn_wall_shikumen_gf_l",
           "mids": [
@@ -152,24 +163,25 @@
           "y": 5
         },
         {
-          "part": "cn_win_lattice",
+          "part": "cn_win_lattice_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "cn_door_shikumen_2x1",
+          "part": "cn_door_shikumen_2x2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "cn_win_lattice",
+          "part": "cn_win_lattice_gf2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 10,
+      "dualCells": 14,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m022_cn_shikumen_bund/assembled/m022_shikumen_rowhouse.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m022_cn_shikumen_bund/assembled/m022_shikumen_rowhouse.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m022_xintiandi_cafe",
@@ -182,12 +194,12 @@
       "style": "cn-shikumen",
       "interior": "cafe",
       "width": 9,
-      "height": 7,
-      "tier": "medium",
+      "height": 8,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -198,8 +210,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cafe",
         "pack:m022_cn_shikumen_bund",
         "country:cn",
@@ -216,7 +226,9 @@
         "xintiandi",
         "shikumen",
         "cafe",
-        "terrace"
+        "terrace",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -293,6 +305,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 6,
+          "w": 6,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
           "w": 6,
           "left": "cn_wall_shikumen_gf_l",
           "mids": [
@@ -360,6 +383,17 @@
           "x": 6,
           "y": 6,
           "w": 3,
+          "left": "cn_wall_glass_l",
+          "mids": [
+            "cn_wall_glass_mA"
+          ],
+          "right": "cn_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 3,
           "left": "cn_wall_glass_gf_l",
           "mids": [
             "cn_wall_glass_gf_m"
@@ -397,24 +431,25 @@
           "y": 5
         },
         {
-          "part": "cn_win_casement_lit",
+          "part": "cn_win_casement_lit_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "cn_door_shikumen_2x1",
+          "part": "cn_door_shikumen_2x2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 6,
           "y": 6
         }
       ],
-      "dualCells": 14,
+      "dualCells": 19,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m022_cn_shikumen_bund/assembled/m022_xintiandi_cafe.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m022_cn_shikumen_bund/assembled/m022_xintiandi_cafe.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m022_bund_granite_bank",
@@ -427,12 +462,12 @@
       "style": "cn-bund",
       "interior": "bank",
       "width": 12,
-      "height": 10,
+      "height": 11,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -443,8 +478,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:civic",
         "pack:m022_cn_shikumen_bund",
         "country:cn",
@@ -461,7 +494,9 @@
         "bund",
         "bank",
         "neoclassical",
-        "granite"
+        "granite",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -559,6 +594,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 12,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 12,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -647,44 +693,45 @@
           "y": 8
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 1,
           "y": 9
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 2,
           "y": 9
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 4,
           "y": 9
         },
         {
-          "part": "m022_door_bund_arch_2x1",
+          "part": "m022_door_bund_arch_2x2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 7,
           "y": 9
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 8,
           "y": 9
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 10,
           "y": 9
         }
       ],
-      "dualCells": 32,
+      "dualCells": 42,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m022_cn_shikumen_bund/assembled/m022_bund_granite_bank.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m022_cn_shikumen_bund/assembled/m022_bund_granite_bank.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m022_artdeco_apartment",
@@ -697,12 +744,12 @@
       "style": "cn-artdeco",
       "interior": "apartment",
       "width": 10,
-      "height": 11,
+      "height": 12,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -713,8 +760,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m022_cn_shikumen_bund",
         "country:cn",
@@ -731,7 +776,9 @@
         "art-deco",
         "apartment",
         "shanghai",
-        "mansion"
+        "mansion",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1000,6 +1047,17 @@
           "x": 0,
           "y": 10,
           "w": 10,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 10,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -1097,24 +1155,25 @@
           "y": 9
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "m022_door_bund_arch_2x1",
+          "part": "m022_door_bund_arch_2x2",
           "x": 4,
           "y": 10
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 7,
           "y": 10
         }
       ],
-      "dualCells": 26,
+      "dualCells": 32,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m022_cn_shikumen_bund/assembled/m022_artdeco_apartment.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m022_cn_shikumen_bund/assembled/m022_artdeco_apartment.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m022_french_concession_villa",
@@ -1127,12 +1186,12 @@
       "style": "cn-concession",
       "interior": "villa",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -1143,8 +1202,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m022_cn_shikumen_bund",
         "country:cn",
@@ -1161,7 +1218,9 @@
         "양옥",
         "french-concession",
         "villa",
-        "garden"
+        "garden",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1251,6 +1310,17 @@
           "x": 0,
           "y": 7,
           "w": 7,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
           "left": "cn_wall_tonglau_gf_l",
           "mids": [
             "cn_wall_tonglau_gf_m"
@@ -1329,6 +1399,17 @@
           "x": 7,
           "y": 7,
           "w": 3,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 8,
+          "w": 3,
           "left": "cn_wall_tonglau_gf_l",
           "mids": [
             "cn_wall_tonglau_gf_m"
@@ -1376,24 +1457,25 @@
           "y": 6
         },
         {
-          "part": "cn_win_casement_lit",
+          "part": "cn_win_casement_lit_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "m022_door_bund_arch_2x1",
+          "part": "m022_door_bund_arch_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 16,
+      "dualCells": 21,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m022_cn_shikumen_bund/assembled/m022_french_concession_villa.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m022_cn_shikumen_bund/assembled/m022_french_concession_villa.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m022_jazz_club_corner",
@@ -1406,12 +1488,12 @@
       "style": "cn-shikumen",
       "interior": "club",
       "width": 8,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -1422,8 +1504,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:entertainment",
         "pack:m022_cn_shikumen_bund",
         "country:cn",
@@ -1441,7 +1521,9 @@
         "jazz-club",
         "shanghai",
         "brick",
-        "retro"
+        "retro",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -1528,6 +1610,17 @@
           "x": 0,
           "y": 8,
           "w": 8,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 8,
           "left": "cn_wall_shikumen_gf_l",
           "mids": [
             "cn_wall_shikumen_gf_m"
@@ -1585,24 +1678,25 @@
           "y": 7
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "m022_door_bund_arch_2x1",
+          "part": "m022_door_bund_arch_2x2",
           "x": 3,
           "y": 8
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 5,
           "y": 8
         }
       ],
-      "dualCells": 22,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m022_cn_shikumen_bund/assembled/m022_jazz_club_corner.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m022_cn_shikumen_bund/assembled/m022_jazz_club_corner.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m022_luxury_boutique_shikumen",
@@ -1615,12 +1709,12 @@
       "style": "cn-shikumen",
       "interior": "boutique",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1631,8 +1725,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:commercial",
         "pack:m022_cn_shikumen_bund",
         "country:cn",
@@ -1650,7 +1742,9 @@
         "luxury",
         "boutique",
         "shikumen",
-        "flagship"
+        "flagship",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1728,6 +1822,17 @@
           "x": 0,
           "y": 6,
           "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -1750,24 +1855,25 @@
           "y": 5
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "cn_door_shikumen_2x1",
+          "part": "cn_door_shikumen_2x2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 5,
           "y": 6
         }
       ],
-      "dualCells": 12,
+      "dualCells": 18,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m022_cn_shikumen_bund/assembled/m022_luxury_boutique_shikumen.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m022_cn_shikumen_bund/assembled/m022_luxury_boutique_shikumen.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m022_tailor_qipao_shop",
@@ -1780,12 +1886,12 @@
       "style": "cn-shikumen",
       "interior": "shop",
       "width": 6,
-      "height": 6,
-      "tier": "small",
+      "height": 7,
+      "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 5,
+          "y": 6,
           "w": 2,
           "h": 1
         }
@@ -1796,8 +1902,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:small",
-        "small",
         "cat:commercial",
         "pack:m022_cn_shikumen_bund",
         "country:cn",
@@ -1814,7 +1918,9 @@
         "tailor",
         "qipao",
         "bespoke",
-        "shop"
+        "shop",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -1880,6 +1986,17 @@
           "x": 0,
           "y": 5,
           "w": 6,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
           "left": "cn_wall_shikumen_gf_l",
           "mids": [
             "cn_wall_shikumen_gf_m"
@@ -1907,24 +2024,25 @@
           "y": 4
         },
         {
-          "part": "cn_win_casement_lit",
+          "part": "cn_win_casement_lit_gf2",
           "x": 1,
           "y": 5
         },
         {
-          "part": "cn_door_shikumen_2x1",
+          "part": "cn_door_shikumen_2x2",
           "x": 2,
           "y": 5
         },
         {
-          "part": "cn_win_casement_lit",
+          "part": "cn_win_casement_lit_gf2",
           "x": 4,
           "y": 5
         }
       ],
-      "dualCells": 10,
+      "dualCells": 14,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m022_cn_shikumen_bund/assembled/m022_tailor_qipao_shop.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m022_cn_shikumen_bund/assembled/m022_tailor_qipao_shop.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m022_bakery_patisserie",
@@ -1937,12 +2055,12 @@
       "style": "cn-concession",
       "interior": "bakery",
       "width": 7,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 4,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -1953,8 +2071,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cafe",
         "pack:m022_cn_shikumen_bund",
         "country:cn",
@@ -1972,7 +2088,9 @@
         "bakery",
         "patisserie",
         "cafe",
-        "shanghai"
+        "shanghai",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -2050,6 +2168,17 @@
           "x": 0,
           "y": 6,
           "w": 7,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
           "left": "cn_wall_tonglau_gf_l",
           "mids": [
             "cn_wall_tonglau_gf_m"
@@ -2077,19 +2206,20 @@
           "y": 5
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "cn_door_shop_2x1",
+          "part": "cn_door_shop_2x2",
           "x": 4,
           "y": 6
         }
       ],
-      "dualCells": 12,
+      "dualCells": 16,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m022_cn_shikumen_bund/assembled/m022_bakery_patisserie.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m022_cn_shikumen_bund/assembled/m022_bakery_patisserie.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m022_gallery_loft_shikumen",
@@ -2102,12 +2232,12 @@
       "style": "cn-shikumen",
       "interior": "gallery",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -2118,8 +2248,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:cultural",
         "pack:m022_cn_shikumen_bund",
         "country:cn",
@@ -2137,7 +2265,9 @@
         "gallery",
         "loft",
         "art",
-        "shikumen"
+        "shikumen",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2212,6 +2342,17 @@
           "x": 0,
           "y": 7,
           "w": 10,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
           "left": "cn_wall_shikumen_gf_l",
           "mids": [
             "cn_wall_shikumen_gf_m"
@@ -2259,24 +2400,25 @@
           "y": 6
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "cn_door_shikumen_2x1",
+          "part": "cn_door_shikumen_2x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 7,
           "y": 7
         }
       ],
-      "dualCells": 22,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m022_cn_shikumen_bund/assembled/m022_gallery_loft_shikumen.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m022_cn_shikumen_bund/assembled/m022_gallery_loft_shikumen.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m022_heritage_post_office",
@@ -2289,12 +2431,12 @@
       "style": "cn-bund",
       "interior": "post_office",
       "width": 12,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -2305,8 +2447,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:civic",
         "pack:m022_cn_shikumen_bund",
         "country:cn",
@@ -2324,7 +2464,9 @@
         "post-office",
         "heritage",
         "bund",
-        "civic"
+        "civic",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2410,6 +2552,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 8,
+          "w": 12,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
           "w": 12,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -2498,44 +2651,45 @@
           "y": 7
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "m022_door_bund_arch_2x1",
+          "part": "m022_door_bund_arch_2x2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 7,
           "y": 8
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 8,
           "y": 8
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 10,
           "y": 8
         }
       ],
-      "dualCells": 32,
+      "dualCells": 42,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m022_cn_shikumen_bund/assembled/m022_heritage_post_office.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m022_cn_shikumen_bund/assembled/m022_heritage_post_office.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m022_bund_riverfront_hotel",
@@ -2548,12 +2702,12 @@
       "style": "cn-bund",
       "interior": "hotel",
       "width": 12,
-      "height": 11,
+      "height": 12,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -2564,8 +2718,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:hospitality",
         "pack:m022_cn_shikumen_bund",
         "country:cn",
@@ -2583,7 +2735,9 @@
         "bund",
         "hotel",
         "grand-hotel",
-        "art-deco"
+        "art-deco",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -2694,6 +2848,17 @@
           "x": 3,
           "y": 10,
           "w": 6,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 11,
+          "w": 6,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -2799,6 +2964,17 @@
           "x": 0,
           "y": 10,
           "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 3,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -2903,6 +3079,17 @@
           "macro": "wall_span",
           "x": 9,
           "y": 10,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 11,
           "w": 3,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -3001,34 +3188,35 @@
           "y": 9
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 3,
           "y": 10
         },
         {
-          "part": "m022_door_bund_arch_2x1",
+          "part": "m022_door_bund_arch_2x2",
           "x": 5,
           "y": 10
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 8,
           "y": 10
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 9,
           "y": 10
         }
       ],
-      "dualCells": 30,
+      "dualCells": 38,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m022_cn_shikumen_bund/assembled/m022_bund_riverfront_hotel.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m022_cn_shikumen_bund/assembled/m022_bund_riverfront_hotel.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m022_twin_portal_shikumen",
@@ -3041,18 +3229,18 @@
       "style": "cn-shikumen",
       "interior": "house",
       "width": 12,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -3063,8 +3251,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:residential",
         "pack:m022_cn_shikumen_bund",
         "country:cn",
@@ -3082,7 +3268,9 @@
         "shikumen",
         "lilong",
         "twin-portal",
-        "lane"
+        "lane",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3160,6 +3348,17 @@
           "x": 0,
           "y": 6,
           "w": 5,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
           "left": "cn_wall_shikumen_gf_l",
           "mids": [
             "cn_wall_shikumen_gf_m"
@@ -3225,6 +3424,17 @@
           "macro": "wall_span",
           "x": 5,
           "y": 6,
+          "w": 2,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
           "w": 2,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -3307,6 +3517,17 @@
           "x": 7,
           "y": 6,
           "w": 5,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 5,
           "left": "cn_wall_shikumen_gf_l",
           "mids": [
             "cn_wall_shikumen_gf_m"
@@ -3349,39 +3570,40 @@
           "y": 5
         },
         {
-          "part": "cn_win_lattice",
+          "part": "cn_win_lattice_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "cn_door_shikumen_2x1",
+          "part": "cn_door_shikumen_2x2",
           "x": 2,
           "y": 6
         },
         {
-          "part": "cn_win_lattice",
+          "part": "cn_win_lattice_gf2",
           "x": 5,
           "y": 6
         },
         {
-          "part": "cn_win_lattice",
+          "part": "cn_win_lattice_gf2",
           "x": 6,
           "y": 6
         },
         {
-          "part": "cn_door_shikumen_2x1",
+          "part": "cn_door_shikumen_2x2",
           "x": 8,
           "y": 6
         },
         {
-          "part": "cn_win_lattice",
+          "part": "cn_win_lattice_gf2",
           "x": 10,
           "y": 6
         }
       ],
-      "dualCells": 20,
+      "dualCells": 28,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m022_cn_shikumen_bund/assembled/m022_twin_portal_shikumen.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m022_cn_shikumen_bund/assembled/m022_twin_portal_shikumen.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m022_vintage_cinema",
@@ -3394,18 +3616,18 @@
       "style": "cn-artdeco",
       "interior": "cinema",
       "width": 12,
-      "height": 10,
+      "height": 11,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 2,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 9,
+          "y": 10,
           "w": 2,
           "h": 1
         }
@@ -3416,8 +3638,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:entertainment",
         "pack:m022_cn_shikumen_bund",
         "country:cn",
@@ -3435,7 +3655,9 @@
         "cinema",
         "theater",
         "vintage",
-        "art-deco"
+        "art-deco",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -3533,6 +3755,17 @@
           "macro": "wall_span",
           "x": 0,
           "y": 9,
+          "w": 12,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
           "w": 12,
           "left": "cn_wall_shikumen_gf_l",
           "mids": [
@@ -3616,24 +3849,25 @@
           "y": 8
         },
         {
-          "part": "m022_door_bund_arch_2x1",
+          "part": "m022_door_bund_arch_2x2",
           "x": 2,
           "y": 9
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 5,
           "y": 9
         },
         {
-          "part": "m022_door_bund_arch_2x1",
+          "part": "m022_door_bund_arch_2x2",
           "x": 8,
           "y": 9
         }
       ],
-      "dualCells": 31,
+      "dualCells": 37,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m022_cn_shikumen_bund/assembled/m022_vintage_cinema.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m022_cn_shikumen_bund/assembled/m022_vintage_cinema.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m022_rooftop_shikumen_bistro",
@@ -3646,12 +3880,12 @@
       "style": "cn-shikumen",
       "interior": "bistro",
       "width": 9,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -3662,8 +3896,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:restaurant",
         "pack:m022_cn_shikumen_bund",
         "country:cn",
@@ -3681,7 +3913,9 @@
         "신톈디",
         "rooftop-garden",
         "bistro",
-        "shikumen"
+        "shikumen",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3756,6 +3990,17 @@
           "x": 0,
           "y": 7,
           "w": 9,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
           "left": "cn_wall_shikumen_gf_l",
           "mids": [
             "cn_wall_shikumen_gf_m"
@@ -3808,24 +4053,25 @@
           "y": 6
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "cn_door_shikumen_2x1",
+          "part": "cn_door_shikumen_2x2",
           "x": 3,
           "y": 7
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 6,
           "y": 7
         }
       ],
-      "dualCells": 23,
+      "dualCells": 29,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m022_cn_shikumen_bund/assembled/m022_rooftop_shikumen_bistro.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m022_cn_shikumen_bund/assembled/m022_rooftop_shikumen_bistro.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m022_colonial_customs_house",
@@ -3838,18 +4084,18 @@
       "style": "cn-bund",
       "interior": "government",
       "width": 13,
-      "height": 11,
-      "tier": "medium",
+      "height": 12,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 4,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 7,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -3860,8 +4106,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:civic",
         "pack:m022_cn_shikumen_bund",
         "country:cn",
@@ -3879,7 +4123,9 @@
         "랜드마크",
         "customs-house",
         "clocktower",
-        "bund"
+        "bund",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -3990,6 +4236,17 @@
           "x": 3,
           "y": 10,
           "w": 7,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 11,
+          "w": 7,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -4092,6 +4349,17 @@
           "x": 0,
           "y": 10,
           "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 3,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -4193,6 +4461,17 @@
           "macro": "wall_span",
           "x": 10,
           "y": 10,
+          "w": 3,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 11,
           "w": 3,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
@@ -4286,44 +4565,45 @@
           "y": 9
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "cn_win_casement_lit",
+          "part": "cn_win_casement_lit_gf2",
           "x": 2,
           "y": 10
         },
         {
-          "part": "m022_door_bund_arch_2x1",
+          "part": "m022_door_bund_arch_2x2",
           "x": 4,
           "y": 10
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 6,
           "y": 10
         },
         {
-          "part": "m022_door_bund_arch_2x1",
+          "part": "m022_door_bund_arch_2x2",
           "x": 7,
           "y": 10
         },
         {
-          "part": "cn_win_casement_lit",
+          "part": "cn_win_casement_lit_gf2",
           "x": 10,
           "y": 10
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 11,
           "y": 10
         }
       ],
-      "dualCells": 32,
+      "dualCells": 41,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m022_cn_shikumen_bund/assembled/m022_colonial_customs_house.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m022_cn_shikumen_bund/assembled/m022_colonial_customs_house.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m022_bookshop_tea_lounge",
@@ -4336,12 +4616,12 @@
       "style": "cn-shikumen",
       "interior": "bookshop",
       "width": 8,
-      "height": 7,
+      "height": 8,
       "tier": "medium",
       "doorEvents": [
         {
           "x": 3,
-          "y": 6,
+          "y": 7,
           "w": 2,
           "h": 1
         }
@@ -4352,8 +4632,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cultural",
         "pack:m022_cn_shikumen_bund",
         "country:cn",
@@ -4371,7 +4649,9 @@
         "bookshop",
         "tea-lounge",
         "culture",
-        "shanghai"
+        "shanghai",
+        "tier:medium",
+        "medium"
       ],
       "stamps": [
         {
@@ -4449,6 +4729,17 @@
           "x": 0,
           "y": 6,
           "w": 8,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
           "left": "cn_wall_hutong_gf_l",
           "mids": [
             "cn_wall_hutong_gf_m"
@@ -4491,24 +4782,25 @@
           "y": 5
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 1,
           "y": 6
         },
         {
-          "part": "cn_door_crimson_2x1",
+          "part": "cn_door_crimson_2x2",
           "x": 3,
           "y": 6
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 5,
           "y": 6
         }
       ],
-      "dualCells": 18,
+      "dualCells": 24,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m022_cn_shikumen_bund/assembled/m022_bookshop_tea_lounge.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m022_cn_shikumen_bund/assembled/m022_bookshop_tea_lounge.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m022_watchmaker_arcade",
@@ -4521,12 +4813,12 @@
       "style": "cn-bund",
       "interior": "shop",
       "width": 10,
-      "height": 8,
+      "height": 9,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 7,
+          "y": 8,
           "w": 2,
           "h": 1
         }
@@ -4537,8 +4829,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:commercial",
         "pack:m022_cn_shikumen_bund",
         "country:cn",
@@ -4555,7 +4845,9 @@
         "상가",
         "watchmaker",
         "arcade",
-        "commercial"
+        "commercial",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4645,6 +4937,17 @@
           "x": 0,
           "y": 7,
           "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -4692,34 +4995,35 @@
           "y": 6
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 1,
           "y": 7
         },
         {
-          "part": "cn_win_shop_2x1",
+          "part": "cn_win_shop_2x1_gf2",
           "x": 2,
           "y": 7
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 4,
           "y": 7
         },
         {
-          "part": "m022_door_bund_arch_2x1",
+          "part": "m022_door_bund_arch_2x2",
           "x": 5,
           "y": 7
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 8,
           "y": 7
         }
       ],
-      "dualCells": 19,
+      "dualCells": 26,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m022_cn_shikumen_bund/assembled/m022_watchmaker_arcade.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m022_cn_shikumen_bund/assembled/m022_watchmaker_arcade.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m022_grand_shanghai_mansion",
@@ -4732,12 +5036,12 @@
       "style": "cn-concession",
       "interior": "mansion",
       "width": 12,
-      "height": 9,
+      "height": 10,
       "tier": "large",
       "doorEvents": [
         {
           "x": 5,
-          "y": 8,
+          "y": 9,
           "w": 2,
           "h": 1
         }
@@ -4748,8 +5052,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:large",
-        "large",
         "cat:residential",
         "pack:m022_cn_shikumen_bund",
         "country:cn",
@@ -4766,7 +5068,9 @@
         "grand-mansion",
         "estate",
         "shanghai",
-        "villa"
+        "villa",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -4978,6 +5282,17 @@
           "x": 0,
           "y": 8,
           "w": 12,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 12,
           "left": "gl_wall_sandstone_gf_l",
           "mids": [
             "gl_wall_sandstone_gf_m"
@@ -5025,44 +5340,45 @@
           "y": 5
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 1,
           "y": 8
         },
         {
-          "part": "m022_win_shikumen_bay_2x1",
+          "part": "m022_win_shikumen_bay_2x1_gf2",
           "x": 2,
           "y": 8
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 4,
           "y": 8
         },
         {
-          "part": "m022_door_bund_arch_2x1",
+          "part": "m022_door_bund_arch_2x2",
           "x": 5,
           "y": 8
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 7,
           "y": 8
         },
         {
-          "part": "m022_win_shikumen_bay_2x1",
+          "part": "m022_win_shikumen_bay_2x1_gf2",
           "x": 8,
           "y": 8
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 10,
           "y": 8
         }
       ],
-      "dualCells": 20,
+      "dualCells": 30,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m022_cn_shikumen_bund/assembled/m022_grand_shanghai_mansion.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m022_cn_shikumen_bund/assembled/m022_grand_shanghai_mansion.png",
+      "tallGroundFloor": true
     },
     {
       "id": "m022_bund_landmark_hall",
@@ -5075,18 +5391,18 @@
       "style": "cn-bund",
       "interior": "landmark_hall",
       "width": 13,
-      "height": 11,
-      "tier": "medium",
+      "height": 12,
+      "tier": "large",
       "doorEvents": [
         {
           "x": 3,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         },
         {
           "x": 8,
-          "y": 10,
+          "y": 11,
           "w": 2,
           "h": 1
         }
@@ -5097,8 +5413,6 @@
         "global-modern-2000",
         "layered-2l",
         "building",
-        "tier:medium",
-        "medium",
         "cat:cultural",
         "pack:m022_cn_shikumen_bund",
         "country:cn",
@@ -5116,7 +5430,9 @@
         "bund",
         "landmark",
         "rotunda",
-        "hall"
+        "hall",
+        "tier:large",
+        "large"
       ],
       "stamps": [
         {
@@ -5227,6 +5543,17 @@
           "x": 0,
           "y": 10,
           "w": 13,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 13,
           "left": "gl_wall_civic_white_gf_l",
           "mids": [
             "gl_wall_civic_white_gf_m"
@@ -5329,44 +5656,45 @@
           "y": 8
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 1,
           "y": 10
         },
         {
-          "part": "m022_door_bund_arch_2x1",
+          "part": "m022_door_bund_arch_2x2",
           "x": 3,
           "y": 10
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 5,
           "y": 10
         },
         {
-          "part": "cn_win_arched",
+          "part": "cn_win_arched_gf2",
           "x": 6,
           "y": 10
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 7,
           "y": 10
         },
         {
-          "part": "m022_door_bund_arch_2x1",
+          "part": "m022_door_bund_arch_2x2",
           "x": 8,
           "y": 10
         },
         {
-          "part": "cn_prop_arcade_col_1x1",
+          "part": "cn_prop_arcade_col_1x2",
           "x": 11,
           "y": 10
         }
       ],
-      "dualCells": 36,
+      "dualCells": 45,
       "pixelDiff": 0,
-      "assembledPng": "tiledata/modern-city/global2000/packs/m022_cn_shikumen_bund/assembled/m022_bund_landmark_hall.png"
+      "assembledPng": "tiledata/modern-city/global2000/packs/m022_cn_shikumen_bund/assembled/m022_bund_landmark_hall.png",
+      "tallGroundFloor": true
     }
   ]
 }
