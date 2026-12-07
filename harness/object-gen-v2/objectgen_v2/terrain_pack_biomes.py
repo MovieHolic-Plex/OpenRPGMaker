@@ -73,7 +73,7 @@ BIOME_PACK_SPECS: list[dict[str, Any]] = [
         "name": "해변 백사장 모래 (8방 오토타일)",
         "en": "Warm Coastal Beach Sand",
         "category": "outdoor",
-        "outerKind": "grass_lawn",
+        "outerKind": "desert_sand",
         "edgeStyle": "organic_verge",
         "tags": ["modern-city", "biome", "ground", "해변", "백사장", "모래사장", "모래", "beach-sand", "sand"],
         "keywords": ["백사장", "해변모래", "모래사장", "해안모래", "beach-sand", "coastal-sand"],
@@ -134,7 +134,7 @@ BIOME_PACK_SPECS: list[dict[str, Any]] = [
         "name": "실내 대리석 로비 바닥 (8방 오토타일)",
         "en": "Polished Marble Lobby Floor",
         "category": "indoor",
-        "outerKind": "weathered_earth",
+        "outerKind": "tech_deck",
         "edgeStyle": "indoor_trim",
         "tags": ["modern-city", "biome", "indoor", "floor", "대리석", "로비", "신전바닥", "궁전바닥", "marble", "marble-floor"],
         "keywords": ["대리석", "대리석바닥", "로비바닥", "호텔로비", "marble", "marble-floor", "lobby-floor"],
@@ -146,7 +146,7 @@ BIOME_PACK_SPECS: list[dict[str, Any]] = [
         "name": "실내 클래식 체크 타일 바닥 (8방 오토타일)",
         "en": "Classic Muted Checker Tile Floor",
         "category": "indoor",
-        "outerKind": "weathered_earth",
+        "outerKind": "tech_deck",
         "edgeStyle": "indoor_trim",
         "tags": ["modern-city", "biome", "indoor", "floor", "체크타일", "카페바닥", "식당바닥", "다이너", "checker-tile", "diner-floor"],
         "keywords": ["체크타일", "체크바닥", "카페바닥", "식당바닥", "checker-tile", "checkerboard", "diner-floor"],
@@ -158,7 +158,7 @@ BIOME_PACK_SPECS: list[dict[str, Any]] = [
         "name": "실내 호텔·궁전 레드카펫 (8방 오토타일)",
         "en": "Plush Crimson Carpet Floor",
         "category": "indoor",
-        "outerKind": "dark_overgrown",
+        "outerKind": "tech_deck",
         "edgeStyle": "carpet_gold_trim",
         "tags": ["modern-city", "biome", "indoor", "floor", "카펫", "레드카펫", "융단", "궁전", "호텔", "red-carpet", "carpet"],
         "keywords": ["레드카펫", "카펫", "융단", "붉은카펫", "red-carpet", "crimson-carpet", "carpet"],
@@ -170,7 +170,7 @@ BIOME_PACK_SPECS: list[dict[str, Any]] = [
         "name": "실내 공장·창고 콘크리트 바닥 (8방 오토타일)",
         "en": "Industrial Factory Concrete Floor",
         "category": "indoor",
-        "outerKind": "weathered_earth",
+        "outerKind": "tech_deck",
         "edgeStyle": "indoor_trim",
         "tags": ["modern-city", "biome", "indoor", "floor", "공장바닥", "창고바닥", "에폭시", "콘크리트바닥", "factory-concrete", "warehouse"],
         "keywords": ["공장바닥", "창고바닥", "지하주차장", "에폭시바닥", "factory-concrete", "warehouse-floor", "industrial-floor"],
@@ -206,9 +206,9 @@ def _make_biome_tex(slug: str, variant: int = 0) -> np.ndarray:
         for y in range(T):
             for x in range(T):
                 v = h2(x, y, s + 7)
-                if v < 26:
+                if v < 16:
                     set_px(arr, x, y, hi)
-                elif v > 236:
+                elif v > 244:
                     set_px(arr, x, y, sh)
         if variant == 2:
             set_px(arr, 6, 7, rc("moss", 3))
@@ -310,9 +310,9 @@ def _make_biome_tex(slug: str, variant: int = 0) -> np.ndarray:
         arr[:, :] = base
         for y in range(T):
             for x in range(T):
-                if y == 0 or x == 0:
+                if (y == 0 and x % 2 == 0) or (x == 0 and y % 2 == 0):
                     set_px(arr, x, y, grout)
-                elif (x + y * 2) % 11 == 0 and h2(x, y, s + 61) < 120:
+                elif (x + y * 2) % 13 == 0 and h2(x, y, s + 61) < 90:
                     set_px(arr, x, y, vein)
         return arr
 

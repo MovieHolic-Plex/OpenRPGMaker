@@ -718,9 +718,10 @@ export function composeModernCityStreet(spec: MCStreetSpec, pal: MCPalette): MCS
   }
   // 한국 거리 단서: 보도 점자 블록 줄(가로 도로 남·북 보도 안쪽 줄)·가로수 보호판·버스 쉘터·자전거 거치대·세로 입간판.
   if (district.korean || regionDef?.id === "kr") koreanStreetCues(b, r, hz, vt, busStops);
+  const wantTraffic = spec.traffic ?? !(conditionDef?.defaultNoTraffic ?? false);
   // 상태(condition)에 어울리는 Pack F 거리 소품(폐차·검문소·눈더미·네온간판·수레·우물 등)을 보도·공원·차도 갓길에 자동 배치한다.
   if (conditionDef) {
-    applyConditionStreetProps(b, conditionDef, hz, vt, parkBlock, r);
+    applyConditionStreetProps(b, conditionDef, hz, vt, parkBlock, wantTraffic, r);
   }
   // 시작 칸: 마지막 가로 도로 남쪽 보도(또는 그 아래 띠) 가운데에서 가장 가까운 걸을 칸
   const sy = Math.min(H - 1, (hz.length ? hz[hz.length - 1]! + 10 : H - 2));
@@ -738,7 +739,6 @@ export function composeModernCityStreet(spec: MCStreetSpec, pal: MCPalette): MCS
     ...vt.map((xx): RoadBand => ({ axis: "ns", edge: xx + 3, width: 6, from: 0, to: H - 1, edgeToEdge: true })),
   ];
   const rotatedMix = DEFAULT_MODERN_CAR_MIX.map((_, i) => DEFAULT_MODERN_CAR_MIX[(i + Math.abs(seed)) % DEFAULT_MODERN_CAR_MIX.length]!);
-  const wantTraffic = spec.traffic ?? !(conditionDef?.defaultNoTraffic ?? false);
   const transit = {
     routes: !wantTraffic ? [] : autoTrafficRoutes(roadBands, { width: W, height: H }, {
       vehicles: rotatedMix,
@@ -849,6 +849,7 @@ function applyConditionStreetProps(
   hz: readonly number[],
   vt: readonly number[],
   parkBlock: { readonly x0: number; readonly y0: number; readonly x1: number; readonly y1: number } | null,
+  wantTraffic: boolean,
   r: () => number,
 ) {
   const pool = conditionPropsForRoadSlug(cond.slug).filter((p) => Boolean(b.pal.kit(p.kitId)));
@@ -865,9 +866,9 @@ function applyConditionStreetProps(
 
   let placed = 0;
 
-  // 1) 차도 갓길 대형 소품(폐차·검문소·방호벽·수레) — 차량 통행이 꺼진 상태이거나 damaged 방호벽일 때만
+  // 1) 차도 갓길 대형 소품(폐차·검문소·방호벽·수레) — 실제 차량 통행이 꺼져 있거나 damaged 방호벽일 때만
   const roadProps = pool.filter((p) => p.placement === "road");
-  if (roadProps.length && (cond.defaultNoTraffic || cond.slug === "damaged")) {
+  if (roadProps.length && (!wantTraffic || cond.slug === "damaged")) {
     const targetRoad = cond.slug === "damaged" ? 2 : Math.max(3, hz.length * 2 + vt.length);
     for (let tries = 0, got = 0; tries < 60 && got < targetRoad; tries++) {
       const def = pick(r, roadProps);

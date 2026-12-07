@@ -208,7 +208,8 @@ describe("modern_city object-gen-v2 terrain expansion packs A-D", () => {
     for (const cond of ["zombieland", "badlands", "snow", "wet-neon"] as const) {
       const out = composeModernCityStreet({ width: 60, height: 48, seed: 7, condition: cond }, pal);
       const validIds = new Set(conditionPropsForRoadSlug(cond).map((p) => p.kitId));
-      const condPlacements = out.placements.filter((p) => validIds.has(p.kitId as `mc-prop-cond-${string}`));
+      expect(out.placements, `placements missing for condition=${cond}`).toBeDefined();
+      const condPlacements = (out.placements ?? []).filter((p) => validIds.has(p.kitId as `mc-prop-cond-${string}`));
       expect(condPlacements.length, `expected Pack F props placed for condition=${cond}`).toBeGreaterThanOrEqual(4);
     }
   });
