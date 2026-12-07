@@ -49,3 +49,12 @@ RPG 맵에서 캐릭터(`24×32`)·NPC·기물이 바닥에 묻히지 않으려�
 - **`pack-d-tracks`** (6종 · 4방 16-마스크): 현대선로·녹슨폐선로·광산레일·배수로·SF배관·목재관개수로
 - **`pack-e-biomes`** (12종 · 8방 47-블롭): 야외 6종(가을낙엽·숲이끼·논밭·해변모래·화산재·설원잔디) + 실내 6종(원목마루·다다미·대리석·체크타일·레드카펫·공장바닥)
 - **`pack-f-props`** (40종 · 조건별 거리 오버레이 기물 키트): 아포칼립스·좀비·배드랜드·겨울·야간네온·중세 거리 소품 및 `compose_modern_city_street({ condition })` 연동
+
+## `modern_city` 가산 베이킹 (핀 무결성 `pinDiffs=0`)
+
+```bash
+# Packs A–D 또는 E–F 가산 베이킹 (2048px GPU 밴드 분할 로더 자동 대응)
+PYTHONPATH=harness/object-gen-v2 python3 -m objectgen_v2.bake_modern_city_terrain_packs --packs all
+```
+- 핀 잠금 파일: `tiledata/modern-city/bgen-pins/pins-terrain-packs-{a-d,e-f}.json`
+- 런타임 카탈로그·해석기: `src/project/modernCityTerrainPacks.ts` · 거리 구성기 연동: `src/project/modernCityStreetComposer.ts`

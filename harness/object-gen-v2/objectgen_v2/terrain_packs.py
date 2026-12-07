@@ -1579,12 +1579,14 @@ def _ensure_builtin_packs_registered() -> None:
     if _BUILTIN_PACKS_REGISTERED:
         return
     _BUILTIN_PACKS_REGISTERED = True
+    from .terrain_pack_biomes import PACK_E_BIOMES
     from .terrain_pack_cliffs import PACK_C_CLIFFS
     from .terrain_pack_fences import PACK_B_FENCES
+    from .terrain_pack_props import PACK_F_PROPS
     from .terrain_pack_tracks import PACK_D_TRACKS
     from .terrain_pack_water import PACK_A_WATER
 
-    for pack in (PACK_A_WATER, PACK_B_FENCES, PACK_C_CLIFFS, PACK_D_TRACKS):
+    for pack in (PACK_A_WATER, PACK_B_FENCES, PACK_C_CLIFFS, PACK_D_TRACKS, PACK_E_BIOMES, PACK_F_PROPS):
         register_terrain_pack(pack)
 
 
