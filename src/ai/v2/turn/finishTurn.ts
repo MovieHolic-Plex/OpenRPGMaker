@@ -14,6 +14,7 @@ import { directV2Turn, fastApplyTurn } from "./fastApply";
 import type { turnRecheck } from "./recheck";
 import { artGapsIn } from "@/project/artGap";
 import { emitV2Flow } from "./flowLog";
+import { fillDialogueContainer } from "../story/shipLookDefaults";
 
 /** finishTurn = 실행기가 끝난 뒤 한 번 — 기계 확인을 마지막으로 재고 최종 보고(v2.todo.final)와 요약(v2.summary)을 낸다. */
 export function turnFinish(turn: TurnContext & Pick<ReturnType<typeof turnRecheck>, "refreshChecks" | "stamp">) {
@@ -23,6 +24,7 @@ export function turnFinish(turn: TurnContext & Pick<ReturnType<typeof turnRechec
     let reportBranch = "draft_as_is";
     try {
       const env = state.liveEnv;
+      if (env) fillDialogueContainer(env.ctx.project, String(turn.request.task ?? ""));
       const fastRegionNoTodo = fastApplyTurn(turn.request.task, turn.request.project) && !store.items.length;
       const directNoTodo = directV2Turn(turn.request.project, turn.request.task) && !store.items.length;
       if (env && store.items.length) refreshChecks(env, true);

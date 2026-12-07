@@ -38,6 +38,7 @@ import { authorWorldMap } from "@/project/authorWorldMap";
 import { OPP_SIDE, repairCap, HAND_LAYOUT_ROOM_TAG, text, renderMap, recordWrite, adoptInterior, applyPatch, dropPatchFill, withSetupDefaults, placeVariety } from "../support";
 import { PAST_DESIGN_NOTE, composedRefusal, layoutPatchRefusal, noDesignRefusal, notRelaidRefusal } from "../placeMemory";
 import { runTodoItemCheck } from "../../judge/todoChecks";
+import { fillDialogueContainer } from "../../story/shipLookDefaults";
 import { COVERABLE } from "../../loop/builderCover";
 import { linkWorldRoom } from "../worldRoomLink";
 import { recordArtGaps } from "@/project/artGap";
@@ -180,7 +181,7 @@ export function placeVerbs(c: VerbContext) {
         // 그 세계의 실내 종류를 화풍으로 적어 온 호출(world:<세계>:<방>)도 여기서 짓는다 — 종전 길은 방을 짓기만 하고 집 문에 잇지 않았다.
         const styled = parseWorldStyle(asked?.style);
         const joseonOutdoor = asked?.style?.trim().toLowerCase() === "joseon" && (asked.type === "village" || asked.type === "street");
-        const skipWorldHijack = hasVillageCanvas(asked) || joseonOutdoor || (Boolean(env.contextEpoch) && Boolean(wantsOutdoorCanvas(asked, env.ctx.project, env.ctx.currentMapId)));
+        const skipWorldHijack = layoutGiven(asked?.layout) || hasVillageCanvas(asked) || joseonOutdoor || (Boolean(env.contextEpoch) && Boolean(wantsOutdoorCanvas(asked, env.ctx.project, env.ctx.currentMapId)));
         const lived = !skipWorldHijack && asked?.name && !env.ctx.project.gameBlueprint && !String(asked.style ?? "").startsWith("pool:") ? pickWorld(env.ctx.project, undefined, "") : undefined;
         const world = !styled || (styled.kind.indoor && styled.world === lived) ? lived : undefined;
         // 그 세계의 종류로 이미 선 장소에 손 도트 칸 배치나 다른 종류가 또 오면 다시 짓지 않는다(계열 거절 · 한 번에 짓는 맵) — 선 맵을 돌려주고 쓰지 않았다고 알린다.
@@ -447,8 +448,40 @@ export function placeVerbs(c: VerbContext) {
       // 칸 배치 고치기 횟수(두 번까지): 거절마다 센다. 다 쓰면 빌더가 여전히 걸리는 기물만 빼고 깐다.
       const layoutTries = hasLayout(spec) ? session.layoutRejects.get(spec.name) ?? 0 : 0;
       if (hasLayout(spec)) spec = { ...spec, hints: { ...(spec.hints ?? {}), layoutRepairsLeft: 2 - layoutTries } };
+      // 같은 프로젝트 안의 다른 방과 똑같은 크기·외벽 실루엣을 복붙해 찍는 것을 1회 차단해 맵 다양성을 보장한다.
+      if (hasLayout(spec) && !relaidMap && spec.layout && typeof spec.layout === "object") {
+        const lay = spec.layout as { map?: { w?: number; h?: number }; outer_wall?: { path?: unknown } };
+        const sig = lay.map && lay.outer_wall?.path ? JSON.stringify([lay.map.w, lay.map.h, lay.outer_wall.path]) : "";
+        if (sig) {
+          const dupEntry = [...session.places.entries()].find(([mid, rec]) => {
+            if (mid === spec.mapId || samePlace(rec.spec.name, spec.name)) return false;
+            const prev = rec.spec.layout as { map?: { w?: number; h?: number }; outer_wall?: { path?: unknown } } | undefined;
+            return prev?.map && prev?.outer_wall?.path && JSON.stringify([prev.map.w, prev.map.h, prev.outer_wall.path]) === sig;
+          });
+          const dupTries = session.layoutRejects.get(`dup:${spec.name}`) ?? 0;
+          if (dupEntry && dupTries < 1) {
+            session.layoutRejects.set(`dup:${spec.name}`, dupTries + 1);
+            return text({
+              ok: false,
+              summary: `Rejected: the room silhouette (${lay.map!.w}×${lay.map!.h} outer_wall) for "${spec.name}" is identical to existing room "${dupEntry[1].spec.name}". Design a genuinely different room shape, dimensions, entrance orientation, and furniture arrangement so the two maps do not look copy-pasted.`,
+            });
+          }
+        }
+      }
       const beforeRelaid = relaidMap ? run.ctx.project : undefined;
       let result = builder.build(run, spec);
+      // 소형·세로형 실내 맵(가로 ≤22 또는 세로 ≤13 이고 26×24 이하)은 make_place 완료 즉시 cameraZoom=2 를 채워 검은 여백을 막는다(중·대형 실내는 1× 유지).
+      if (result.ok) {
+        const globalZoom = typeof run.ctx.project.system.cameraZoom === "number" && run.ctx.project.system.cameraZoom > 0 ? run.ctx.project.system.cameraZoom : 1;
+        for (const builtId of result.mapIds) {
+          const builtMap = run.ctx.project.maps[builtId];
+          if (globalZoom < 2 && builtMap && !(typeof builtMap.cameraZoom === "number" && builtMap.cameraZoom > 0) && (builtMap.width <= 22 || builtMap.height <= 13) && builtMap.width <= 26 && builtMap.height <= 24) {
+            builtMap.cameraZoom = 2;
+          }
+        }
+        // 사용자가 명시 요청한 말풍선(balloon) 설정을 첫 맵 완성 시점에 즉시 반영해 조기 중단 시에도 box 폴백을 막는다.
+        fillDialogueContainer(run.ctx.project, String(task ?? ""));
+      }
       if (result.ok && relaidMap && beforeRelaid && result.mapIds[0] !== relaidMap) {
         run.ctx.project = beforeRelaid;
         run.takeConstructionLogs();

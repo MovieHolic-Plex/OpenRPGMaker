@@ -2986,6 +2986,7 @@ function runHeadlessBattle(
       switches: state.session.switches,
       variables: state.session.variables,
       inventory: state.session.inventory,
+      gold: state.session.gold,
       selfSwitches: state.session.selfSwitches,
       battleResult: state.session.battleResult,
       gameTime: state.session.gameTime,

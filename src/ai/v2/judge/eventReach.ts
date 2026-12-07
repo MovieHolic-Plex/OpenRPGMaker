@@ -47,11 +47,29 @@ function stepsAsideAfterWin(ev: GameEvent): boolean {
   return pages.some((p) => !pageBlocks(p) && ((p.conditions ?? []) as { kind?: string; switchId?: string; value?: unknown }[]).some((c) => c.kind === "switch" && c.value !== false && !!c.switchId && won.has(c.switchId)));
 }
 
-/** 길을 막는 이벤트인가 — 어느 페이지든 같은 높이·겹침 금지거나 접촉 발동이면 막는 것으로 본다(보수적으로). 이기면 비켜서는 적은 막지 않는 것으로 센다. */
+/**
+ * 조건(스위치·자기스위치·아이템)이 열리면 비켜서는 문지기·장애물인가(또는 자기 지우기로 사라지는가).
+ * r8-04 실측: 다리 위 문지기가 sw_0004 로 비켜서는데도 정적 도달성이 문지기를 영구 벽으로 보아 강 건너 영주를 엉뚱한 강둑으로 옮겼다.
+ */
+function stepsAsideWhenUnlocked(ev: GameEvent): boolean {
+  const pages = ev.pages ?? [];
+  const hasUnlockablePassPage = pages.some((p) => !pageBlocks(p) && ((p.conditions ?? []).length > 0));
+  if (hasUnlockablePassPage) return true;
+  const hasErase = (node: unknown): boolean => {
+    if (Array.isArray(node)) return node.some(hasErase);
+    if (!node || typeof node !== "object") return false;
+    const r = node as Record<string, unknown>;
+    if (r.kind === "eraseEvent") return true;
+    return Object.values(r).some((v) => v && typeof v === "object" && hasErase(v));
+  };
+  return pages.some((p) => hasErase(p.commands));
+}
+
+/** 길을 막는 이벤트인가 — 어느 페이지든 같은 높이·겹침 금지거나 접촉 발동이면 막는 것으로 본다(보수적으로). 조건으로 비켜서는 문지기·적은 막지 않는 것으로 센다. */
 export function eventBlocks(ev: GameEvent): boolean {
   const pages = ev.pages ?? [];
   if (!pages.length) return false;
-  return pages.some(pageBlocks) && !stepsAsideAfterWin(ev);
+  return pages.some(pageBlocks) && !stepsAsideAfterWin(ev) && !stepsAsideWhenUnlocked(ev);
 }
 
 /**

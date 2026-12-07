@@ -1558,6 +1558,30 @@ const upsertEvent: ToolDefinition = {
         adjusted = true;
       }
     }
+    // 새로 만든 action 조사 이벤트가 그림 없이(투명/빈 graphic) 맨바닥에 놓이면 플레이어가 찾을 수 없다 — nearSparkle(+빈 바닥이면 상시 glow)을 자동 부여하고 안내한다.
+    if (!existing && Array.isArray(event.pages) && event.pages.length > 0) {
+      let sparkled = false;
+      const onWalkableFloor = inMapBounds(map, event.x, event.y) && isPassable(draft, map, event.x, event.y);
+      for (const pg of event.pages) {
+        const tk = pg.trigger?.kind;
+        if (tk !== "action") continue;
+        const cmds = pg.commands ?? [];
+        if (cmds.length === 0) continue;
+        const body = JSON.stringify(cmds);
+        if (body.includes('"kind":"transfer"')) continue;
+        const g = (pg.graphic ?? {}) as { transparent?: boolean; sprite?: unknown; appearanceId?: unknown; tileId?: number };
+        // runtimeEventState.ts 는 graphic.sprite / appearanceId 만 그린다(graphic.tileId 는 런타임에서 그려지지 않는다).
+        const hasVisibleGraphic = g.transparent !== true && Boolean(g.sprite || g.appearanceId);
+        if (!hasVisibleGraphic && !pg.nearSparkle && !pg.glow) {
+          pg.nearSparkle = { radius: 2 };
+          if (onWalkableFloor) pg.glow = { color: "#ffd875", radius: 1 };
+          sparkled = true;
+        }
+      }
+      if (sparkled) {
+        warnings.push(`이벤트 '${event.name || event.id}'에 런타임에 그려지는 sprite/appearanceId가 없어(참고: graphic.tileId는 런타임에서 표시되지 않음) ${onWalkableFloor ? "상시 빛무리(glow)와 " : ""}nearSparkle(radius:2)을 자동 부여했습니다. 표지판·소품은 맵에 타일/소품을 직접 찍거나 graphic.sprite를 지정하세요.`);
+      }
+    }
     // 기존 투명 조사 지점(그림 없는 action 페이지뿐)이나 통행 불가 칸(가구·벽·문 타일) 위의 새 이벤트는 타일이 그림이다.
     const tileHotspot = existing
       ? (existing.pages ?? []).some((page) => page.trigger?.kind === "action") && !(existing.pages ?? []).some((page) => page.graphic?.sprite !== undefined)

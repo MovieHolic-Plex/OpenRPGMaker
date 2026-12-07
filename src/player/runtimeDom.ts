@@ -658,9 +658,30 @@ export class RuntimeDomOverlay {
         slot.container.append(img);
         slot.img = img;
       }
+      const fitOversizedPicture = (): void => {
+        const img = slot.img;
+        const host = this.host();
+        if (!img || !host) return;
+        const hostW = host.clientWidth || 0;
+        const hostH = host.clientHeight || 0;
+        const natW = img.naturalWidth || 0;
+        const natH = img.naturalHeight || 0;
+        if (hostW <= 0 || hostH <= 0 || natW <= 0 || natH <= 0) return;
+        // 고해상도 생성 CG(예: 1672×941)가 480×270 무대에 3.5배 확대되어 잘리는 현상을 막는다.
+        if (natW > hostW * 1.15 || natH > hostH * 1.15) {
+          const ratio = Math.min(hostW / natW, hostH / natH);
+          img.style.width = `${Math.max(1, Math.round(natW * ratio))}px`;
+          img.style.height = `${Math.max(1, Math.round(natH * ratio))}px`;
+        } else {
+          img.style.width = "";
+          img.style.height = "";
+        }
+      };
+      slot.img.onload = fitOversizedPicture;
       if (slot.resourceId !== picture.resourceId) {
         slot.img.src = url;
       }
+      if (slot.img.complete && slot.img.naturalWidth > 0) fitOversizedPicture();
       slot.container.dataset.render = "image";
     } else {
       slot.img?.remove();

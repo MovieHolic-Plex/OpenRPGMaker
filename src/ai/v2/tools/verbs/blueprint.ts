@@ -10,7 +10,7 @@ import { isEscapeBlueprint } from "../../request/scope";
 import { repairWorldPlaces, worldById, worldPlaceProblems } from "../../place/world";
 import { BUILD_BLUEPRINT_PATH_SCHEMA } from "../../story/blueprintPath";
 import { keepStepText, pathTextProblems } from "../../story/blueprintPathText";
-import { applyBlueprintHud, fillPartyLooks } from "../../story/shipLookDefaults";
+import { applyBlueprintHud, fillDialogueContainer, fillPartyLooks } from "../../story/shipLookDefaults";
 import { blueprintMapFor, type PathStepText } from "../../story/blueprintPathNames";
 import { WORLD_BOUNCES, text } from "../support";
 import { recordStageWrites } from "../../shared/stageWrites";
@@ -124,6 +124,8 @@ export function blueprintVerbs(c: VerbContext) {
         assembled.push("대화 방식 balloon");
       } else if (raw.dialogueContainer === "box") {
         delete env.ctx.project.system.dialogueContainer;
+      } else {
+        assembled.push(...fillDialogueContainer(env.ctx.project, String(task ?? "")));
       }
       const lookNotes = parsed.blueprint.look ? applyUiLook(env.ctx.project, parsed.blueprint.look, { skipHud: !env.ctx.project.system.fieldHud }) : [];
       if (lookNotes.length) assembled.push(`UI look ${parsed.blueprint.look}`);

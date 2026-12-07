@@ -68,7 +68,7 @@ function unknownKindHint(kind: string): string {
     return { k, score: shared * 10 - editDistance(norm, kl) };
   }).sort((a, b) => b.score - a.score).slice(0, 3).map((e) => e.k);
   if (foreign) return ` — this engine's equivalent is ${foreign}`;
-  return ` — did you mean: ${scored.join(", ")}? (full list and shapes: event_command_assist)`;
+  return ` — did you mean: ${scored.join(", ")}? (check the command schema for exact kind and field names)`;
 }
 function editDistance(a: string, b: string): number {
   const row = Array.from({ length: b.length + 1 }, (_, j) => j);

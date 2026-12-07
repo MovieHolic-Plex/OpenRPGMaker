@@ -2171,6 +2171,13 @@ function drawStage(ctx: CanvasRenderingContext2D, sx: number, sy: number, snappi
         const frame = l.walk ? walkFrame(l, at) : Math.floor(sample('frame', sheet.loop ? automatic % sheet.count : Math.min(sheet.count - 1, automatic)));
         crop = { x: frame % sheet.columns * sheet.frameWidth, y: Math.floor(frame / sheet.columns) * sheet.frameHeight, width: sheet.frameWidth, height: sheet.frameHeight };
       }
+      if (crop && !l.sheet && openingMapViewMapId(l.resourceId!) && (crop.x < 0 || crop.y < 0 || crop.x + crop.width > image.naturalWidth || crop.y + crop.height > image.naturalHeight)) {
+        const cw = Math.min(Math.max(1, crop.width), image.naturalWidth);
+        const ch = Math.min(Math.max(1, crop.height), image.naturalHeight);
+        const cx = Math.max(0, Math.min(crop.x, image.naturalWidth - cw));
+        const cy = Math.max(0, Math.min(crop.y, image.naturalHeight - ch));
+        crop = { x: cx, y: cy, width: cw, height: ch };
+      }
       const source = crop ?? { x: 0, y: 0, width: image.naturalWidth, height: image.naturalHeight };
       if (crop && (crop.x + crop.width > image.naturalWidth || crop.y + crop.height > image.naturalHeight)) throw Error(`그림 ${l.resourceId}의 crop/프레임이 원본 경계를 넘습니다.`);
       // tint: recolour the opaque pixels in a scratch canvas (alpha kept), then draw that instead of the source.

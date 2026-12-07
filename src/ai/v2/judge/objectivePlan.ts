@@ -208,7 +208,8 @@ function planObjectiveText(project: Project, input: { readonly text: string; rea
       for (const page of event.pages) if (["auto", "parallel"].includes(String((page.trigger as { kind?: string }).kind))) swap((page.commands as RawCommand[]) ?? []);
       if (replaced > 0) return { ok: true, summary: `시작 목표 「${text}」 — ${map.name ?? map.id} 의 ${owner.name ?? owner.id} 에 있던 시작 목표를 바꿨다`, events: [...stripped.filter((s) => s.event.id !== owner.id), { mapId: map.id, event }] };
     }
-    const hostPage = (event: GameEvent) => (event.pages ?? []).findIndex((page) => (page.trigger as { kind?: string }).kind === "auto" && (page.conditions ?? []).length === 0 && runsOnce(event, page));
+    const startsActive = (page: { conditions?: unknown }) => ((page.conditions as { value?: unknown }[] | undefined) ?? []).every((c) => c.value === false);
+    const hostPage = (event: GameEvent) => (event.pages ?? []).findIndex((page) => (page.trigger as { kind?: string }).kind === "auto" && startsActive(page) && runsOnce(event, page));
     const host = (map.events ?? []).find((event) => hostPage(event) >= 0);
     if (host) {
       const event = (stripped.find((s) => s.event.id === host.id)?.event ?? structuredClone(host)) as unknown as Record<string, unknown> & { pages: Record<string, unknown>[] };

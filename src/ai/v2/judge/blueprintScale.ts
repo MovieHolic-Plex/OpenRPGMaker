@@ -27,8 +27,17 @@ export const mvpGame = (project: Project): boolean => project.gameBlueprint?.sca
  */
 export { MVP_REACHED_SWITCH };
 
-/** 엔딩을 요구하는 검사를 건너뛸 게임인가 — MVP 청사진, 또는 MVP 끝 스위치를 든 몬스터 첫 판. */
-export const endsAtMvp = (project: Project): boolean => mvpGame(project) || (project.switches ?? []).some((s) => s.id === MVP_REACHED_SWITCH);
+/** 사용자가 요청 원문에서 엔딩·결말을 명시적으로 요구했나 — «엔딩 없이» 는 제외. */
+export function requestAsksForEnding(project: Project, extraTask = ""): boolean {
+  const req = `${project.gameBlueprint?.request ?? ""}\n${extraTask}`.trim();
+  if (!req) return false;
+  if (/(?:엔딩\s*없이|결말\s*없이|no\s+ending)/iu.test(req)) return false;
+  return /(?:엔딩|결말|ending|끝나는\s*흐름|완료되는\s*구성)/iu.test(req);
+}
+
+/** 엔딩을 요구하는 검사를 건너뛸 게임인가 — MVP 청사진, 또는 MVP 끝 스위치를 든 몬스터 첫 판. 단, 사용자가 엔딩을 명시적으로 요구했으면 건너뛰지 않는다. */
+export const endsAtMvp = (project: Project, extraTask = ""): boolean => !requestAsksForEnding(project, extraTask)
+  && (mvpGame(project) || (project.switches ?? []).some((s) => s.id === MVP_REACHED_SWITCH));
 
 /**
  * 작은 게임의 세는 맵 하한 — 청사진이 말한 서로 다른 장소 수(단계의 장소와 장소 목록), 1 이상 full 이하. 작은 게임이 아니면 full.

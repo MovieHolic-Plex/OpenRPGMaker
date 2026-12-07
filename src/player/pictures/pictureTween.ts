@@ -97,7 +97,7 @@ export function pictureTransformsEqual(a: PictureTransform, b: PictureTransform)
 // 픽처 번호로 z-order 를 유도한다. RM2K3 는 번호가 클수록 위에 그려진다.
 // pictureId 끝의 숫자(pic1, picture_10 등)를 추출; 없으면 0.
 export function pictureZIndex(pictureId: string): number {
-  const match = pictureId.match(/(\d+)\s*$/);
+  const match = String(pictureId ?? "").match(/(\d+)\s*$/);
   if (!match) return 0;
   const parsed = Number(match[1]);
   return Number.isFinite(parsed) ? parsed : 0;

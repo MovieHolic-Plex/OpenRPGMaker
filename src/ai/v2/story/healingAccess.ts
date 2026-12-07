@@ -404,10 +404,20 @@ export function ensureSupplyShop(run: BuildRun): string[] {
     return res.ok ? [`${room.name ?? room.id} (${cell.x},${cell.y}) 가게 주인(${goods.join("·")})`] : [];
   }
   if (!serviceNeeds(project, "built").supply) return [];
+  // 이미 상점(shop)이나 직접 만든 장비/물품 구매 이벤트(changeGold "-=")·장비 보급 이벤트(changeEquipment)가 있으면 미요청 떠돌이 상인을 중복 세우지 않는다.
+  if (allCommands(project).some((r) => r.cmd.kind === "shop" || r.cmd.kind === "changeEquipment" || (r.cmd.kind === "changeGold" && r.cmd.op === "-="))) return [];
   const map = project.maps[project.startMapId];
   if (!map || map.events.some((e) => e.id === SUPPLY_SHOP_ID)) return [];
   const goods = supplyGoods(project);
   if (!goods.length) return [];
+  const isModernMap = /(?:modern|jp_city|hunter|city|station|office|cafe|school|hospital|bunker|sf|서울|현대|도시|헌터|편의점|학교|병원|연구실|로비|지하철)/iu.test(
+    `${map.tilesetId ?? ""} ${map.name ?? ""} ${project.meta.title ?? ""}`,
+  );
+  const shopName = isModernMap ? "보급 담당관" : SUPPLY_SHOP_NAME;
+  const shopLooks = isModernMap ? "현대 정장 남성" : "중년 남성 주민";
+  const shopLine = isModernMap
+    ? "출발하기 전에 응급약부터 챙겨 두세요. 현장에서는 회복 수단이 생명입니다."
+    : "먼 길 떠나기 전에 약부터 챙기게. 다치면 돌아올 길도 멀다네.";
   // 상인은 길을 막는 사람이다(회복의 샘과 달리 밟고 지나갈 수 없다) — 세웠을 때 걸어 닿는 칸이 그 칸 하나만 줄어드는 자리만 쓴다.
   // 왜(2026-10-29 vm3 flash jrpg 재생): 이웃 셋이 트인 (5,3) 이 시작 주머니의 유일한 목이었다 — 세우자 닿는 칸 734 → 22, 동굴 문까지 자동 플레이가 끊겼다.
   // 닿는 칸은 시작 자리 하나에서 센다 — 여러 입구에서 세면(reachWithout) 목 너머가 다른 입구로 닿아 보여 목을 못 잡는다.
@@ -430,12 +440,12 @@ export function ensureSupplyShop(run: BuildRun): string[] {
   const cell = springCell(project, map, (c) => reachFrom(`${c.x},${c.y}`) >= base - 1);
   if (!cell) return [];
   const res = run.call("place_npc", {
-    mapId: map.id, x: cell.x, y: cell.y, name: SUPPLY_SHOP_NAME, id: SUPPLY_SHOP_ID, movement: "fixed",
-    graphic: keeperGraphic(project, map, "상인", "중년 남성 주민"),
+    mapId: map.id, x: cell.x, y: cell.y, name: shopName, id: SUPPLY_SHOP_ID, movement: "fixed",
+    graphic: keeperGraphic(project, map, isModernMap ? "보급 담당관" : "상인", shopLooks),
     // 싸움터가 어디인지(동굴·설원·정거장) 이 단계는 모른다 — 대사에 장소 이름을 넣지 않는다.
-    pages: [{ name: `${SUPPLY_SHOP_NAME} · 기본`, lines: ["먼 길 떠나기 전에 약부터 챙기게. 다치면 돌아올 길도 멀다네."], commands: [{ kind: "shop", shopType: "normal", itemIds: goods, allowSell: true }] }],
+    pages: [{ name: `${shopName} · 기본`, lines: [shopLine], commands: [{ kind: "shop", shopType: "normal", itemIds: goods, allowSell: true }] }],
   });
-  return res.ok ? [`${map.name ?? map.id} (${cell.x},${cell.y}) ${SUPPLY_SHOP_NAME}(${goods.join("·")})`] : [];
+  return res.ok ? [`${map.name ?? map.id} (${cell.x},${cell.y}) ${shopName}(${goods.join("·")})`] : [];
 }
 
 /**
@@ -458,7 +468,8 @@ export function ensureStartingGold(run: BuildRun): string[] {
   const potions = priced.filter((i) => heals.has(i.id)).map((i) => i.price ?? 0).sort((a, b) => a - b);
   const prices = potions.length ? potions : priced.filter((i) => i.type === "medicine").map((i) => i.price ?? 0).sort((a, b) => a - b);
   const had = project.session.gold ?? 0, cheapest = prices[0];
-  if (cheapest === undefined || had >= cheapest) return [];
+  // 저자가 시작 골드를 명시(>0, 예: 1렙 짠내 용사의 5G)했으면 덮어쓰지 않는다 — 0G 일 때만 기본 회복약 값을 채운다.
+  if (cheapest === undefined || had > 0) return [];
   const want = Math.max(cheapest, Math.min(300, Math.max(100, Math.ceil((cheapest * 2) / 10) * 10)));
   run.ctx.project = { ...project, session: { ...project.session, gold: want } };
   return [`시작 돈 ${had}G → ${want}G (첫 상점의 가장 싼 ${potions.length ? "회복약" : "약"} ${cheapest}G 둘 값)`];

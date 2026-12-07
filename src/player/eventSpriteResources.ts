@@ -165,6 +165,7 @@ export function resolveEventSpriteTexture(
 
   const uploadedKind = project.assets.uploaded[spriteId]?.kind;
   if (uploadedKind === "monster") return { texture: spriteId, frame: "__BASE", fitSize: 32, monster: true };
+  if (uploadedKind === "icon") return { texture: spriteId, frame: "__BASE", fitSize: 16 };
   if (uploadedKind === "charset") return { texture: spriteId, frame, charset: true };
   if (isSpriteLikeUpload(uploadedKind)) return { texture: spriteId, frame };
   const giant = findGiantBossCharsetAsset(spriteId) ?? findGiantAirshipCharsetAsset(spriteId);

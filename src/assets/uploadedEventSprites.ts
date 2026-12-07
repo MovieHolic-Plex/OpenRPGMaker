@@ -5,10 +5,13 @@ import { uploadedAssetUrl } from '@/project/persistence/assetAccessors';
 import { ensureSceneImageTexture } from '@/player/playSceneImageTexture';
 import { withInlineAsset } from './inlineAssetStore';
 
+const isLoadableUploadedEventSprite = (asset: Project["assets"]["uploaded"][string] | undefined): boolean =>
+  Boolean(asset && (uploadedSpriteGeometry(asset) || asset.kind === "icon"));
+
 export function loadUploadedEventSprites(scene:{readonly load:Pick<Phaser.Loader.LoaderPlugin,'image'>},project?:Project, referenced?:ReadonlySet<string>):void {
   for(const asset of Object.values(project?.assets.uploaded??{})){
     const url=uploadedAssetUrl(asset);
-    if(url&&uploadedSpriteGeometry(asset)&&(!referenced||referenced.has(asset.id)))scene.load.image(asset.id,withInlineAsset(url));
+    if(url&&isLoadableUploadedEventSprite(asset)&&(!referenced||referenced.has(asset.id)))scene.load.image(asset.id,withInlineAsset(url));
   }
 }
 export function registerUploadedEventSpriteFrames(scene:Phaser.Scene,project?:Project):void {
@@ -28,7 +31,7 @@ export function ensureUploadedEventSpriteTextures(scene:Phaser.Scene,project:Pro
   registerUploadedEventSpriteFrames(scene,project);
   const loading=pending.get(scene)??new Set<string>();pending.set(scene,loading);
   for(const asset of Object.values(project.assets.uploaded)){
-    if(!uploadedSpriteGeometry(asset)||scene.textures.exists(asset.id)||loading.has(asset.id))continue;
+    if(!isLoadableUploadedEventSprite(asset)||scene.textures.exists(asset.id)||loading.has(asset.id))continue;
     const url=uploadedAssetUrl(asset);if(!url)continue;
     loading.add(asset.id);
     void ensureSceneImageTexture(scene,asset.id,withInlineAsset(url)).then(key=>{

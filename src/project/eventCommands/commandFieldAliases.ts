@@ -495,16 +495,34 @@ export function canonicalizeCommandFieldAlias(raw: unknown): string | undefined 
     }
     return "shop.stock 의 itemId 로 itemIds 를 채웠습니다(stock 의 계절·가격은 그대로).";
   }
-  if (command.kind === "text" && typeof command.body !== "string") {
-    // 대사 본문을 `text` 로 쓴 사례(2026-09-24 갤러리 호러: `{kind:"text",text:"엄마: …"}` 가 한 이벤트에 여섯 줄)
-    // — 「대사는 string body가 필요합니다」로 upsert_event 4건이 통째로 반려됐다. 문장 명령의 본문 칸은 body 하나라
-    // body 가 없고 별칭 하나에만 문자열이 있으면 옮긴다.
-    const aliases = TEXT_BODY_ALIASES.filter(key => typeof command[key] === "string");
-    if (aliases.length !== 1) return undefined;
-    const alias = aliases[0]!;
-    command.body = command[alias];
-    delete command[alias];
-    return `text.${alias} 를 body 로 옮겼습니다(문장 명령의 본문 칸은 body).`;
+  if (command.kind === "text") {
+    const textFixes: string[] = [];
+    if (typeof command.body !== "string") {
+      // 대사 본문을 `text` 로 쓴 사례 — body 가 없고 별칭 하나에만 문자열이 있으면 옮긴다.
+      const aliases = TEXT_BODY_ALIASES.filter(key => typeof command[key] === "string");
+      if (aliases.length === 1) {
+        const alias = aliases[0]!;
+        command.body = command[alias];
+        delete command[alias];
+        textFixes.push(`text.${alias} 를 body 로 옮겼습니다(문장 명령의 본문 칸은 body).`);
+      }
+    } else if (typeof command.text === "string") {
+      delete command.text;
+      textFixes.push("text 의 중복 text 필드를 정리했습니다(정본은 body).");
+    }
+    // 말풍선/화자 앵커 별칭(speakerEventId·target·actor·eventId)을 정본 speakerActor 로 옮긴다.
+    const SPEAKER_ACTOR_ALIASES = ["speakerEventId", "target", "actor", "eventId"] as const;
+    for (const alias of SPEAKER_ACTOR_ALIASES) {
+      if (typeof command[alias] === "string" && (command[alias] as string).trim()) {
+        if (typeof command.speakerActor !== "string" || !command.speakerActor.trim()) {
+          const val = (command[alias] as string).trim();
+          command.speakerActor = val === "player" ? "@player" : val;
+          textFixes.push(`text.${alias} 를 speakerActor:${JSON.stringify(command.speakerActor)} 로 옮겼습니다.`);
+        }
+        delete command[alias];
+      }
+    }
+    if (textFixes.length > 0) return textFixes.join(" ");
   }
   let optionsFix: string | undefined;
   let promptFix: string | undefined;
@@ -559,19 +577,107 @@ export function canonicalizeCommandFieldAlias(raw: unknown): string | undefined 
     if (amountFix) return amountFix;
   }
   if (typeof command.kind === "string" && AMOUNT_OP_KINDS.has(command.kind) && typeof command.op !== "string") {
-    const resolved = direction(command.action);
+    const opAliasKey = command.action !== undefined ? "action" : command.operation !== undefined ? "operation" : undefined;
+    const resolved = opAliasKey ? direction(command[opAliasKey]) : undefined;
     if (!resolved) {
       // op 없이 부호 있는 양만 준 사례(같은 판: `{kind:"changeGold",amount:-25}` → 「op가 문자열이 아닙니다」). 부호가 방향이다.
-      if (command.action === undefined && typeof command.amount === "number" && command.amount !== 0) {
+      if (opAliasKey === undefined && typeof command.amount === "number" && command.amount !== 0) {
         command.op = command.amount < 0 ? "-=" : "+=";
         command.amount = Math.abs(command.amount);
         return `${command.kind} 의 부호 있는 amount 를 op:"${command.op}" amount:${command.amount} 로 고쳤습니다.`;
       }
       return undefined;
     }
-    delete command.action;
+    delete command[opAliasKey!];
     command.op = resolved === "add" ? "+=" : "-=";
-    return `${command.kind} action 을 op:"${command.op}" 로 고쳤습니다.`;
+    return `${command.kind} ${opAliasKey} 을 op:"${command.op}" 로 고쳤습니다.`;
+  }
+  if (typeof command.kind === "string" && AMOUNT_OP_KINDS.has(command.kind)) {
+    const cleaned: string[] = [];
+    if (command.operation !== undefined) { delete command.operation; cleaned.push("operation"); }
+    if (command.delta !== undefined && command.amount !== undefined) { delete command.delta; cleaned.push("delta"); }
+    if (cleaned.length > 0) return `${command.kind} 의 중복 ${cleaned.join("·")} 필드를 정리했습니다.`;
+  }
+  if (command.kind === "showEmote") {
+    const fixes: string[] = [];
+    // showEmote.target 정규화: "player" | { eventId: string } — 문자열 이벤트 ID·"self"·"@player"·누락을 정본으로 변환.
+    const rawTarget = command.target;
+    if (rawTarget === undefined || rawTarget === null) {
+      command.target = { eventId: "" };
+      fixes.push("target→{eventId:\"\"}");
+    } else if (typeof rawTarget === "string") {
+      const trimmed = rawTarget.trim();
+      if (/^@?(?:player|hero|주인공)$/iu.test(trimmed)) {
+        if (trimmed !== "player") { command.target = "player"; fixes.push(`target:${trimmed}→"player"`); }
+      } else if (/^@?(?:self|this|현재)$/iu.test(trimmed) || !trimmed) {
+        command.target = { eventId: "" };
+        fixes.push(`target:${trimmed || "empty"}→{eventId:""}`);
+      } else {
+        command.target = { eventId: trimmed };
+        fixes.push(`target:${trimmed}→{eventId:${JSON.stringify(trimmed)}}`);
+      }
+    } else if (isRecordValue(rawTarget) && typeof rawTarget.eventId !== "string") {
+      const id = typeof rawTarget.id === "string" ? rawTarget.id.trim() : typeof rawTarget.target === "string" ? rawTarget.target.trim() : "";
+      if (/^@?(?:player|hero)$/iu.test(id)) { command.target = "player"; fixes.push("target.id→\"player\""); }
+      else { command.target = { eventId: id }; fixes.push(`target→{eventId:${JSON.stringify(id)}}`); }
+    }
+    if (typeof command.emote === "string") {
+      const em = command.emote.trim().toLowerCase();
+      const EMOTE_ALIASES: Record<string, string> = {
+        "!": "exclamation", exclaim: "exclamation", surprise: "exclamation", shock: "exclamation",
+        "?": "question", confused: "question",
+        "...": "silence", dots: "silence", ellipsis: "silence",
+        angry: "anger", mad: "anger",
+        happy: "note", music: "note", smile: "note",
+        love: "heart",
+        sweatdrop: "sweat", nervous: "sweat",
+      };
+      if (em in EMOTE_ALIASES) {
+        command.emote = EMOTE_ALIASES[em];
+        fixes.push(`emote:${em}→${command.emote}`);
+      }
+    }
+    if (command.durationMs === undefined && typeof command.ms === "number" && Number.isFinite(command.ms)) {
+      command.durationMs = Math.max(100, Math.round(command.ms));
+      fixes.push("ms→durationMs");
+    }
+    if (command.durationMs === undefined && typeof command.frames === "number" && Number.isFinite(command.frames)) {
+      command.durationMs = Math.max(100, Math.round(command.frames * (1000 / 60)));
+      fixes.push("frames→durationMs");
+    }
+    for (const stray of ["ms", "frames", "wait"] as const) {
+      if (stray in command) { delete command[stray]; if (!fixes.some(f => f.startsWith(`${stray}→`))) fixes.push(`strip ${stray}`); }
+    }
+    if (fixes.length > 0) return `showEmote 필드 정리(${fixes.join(", ")}).`;
+  }
+  if (command.kind === "impactFrame") {
+    const fixes: string[] = [];
+    if (command.flashColor === undefined && typeof command.color === "string" && command.color.trim()) {
+      command.flashColor = command.color.trim();
+      fixes.push("color→flashColor");
+    }
+    if ("color" in command) delete command.color;
+    if (command.durationMs === undefined && typeof command.ms === "number" && Number.isFinite(command.ms)) {
+      command.durationMs = Math.max(100, Math.round(command.ms));
+      fixes.push("ms→durationMs");
+    }
+    if ("ms" in command) delete command.ms;
+    if (fixes.length > 0) return `impactFrame 필드 정리(${fixes.join(", ")}).`;
+  }
+  if (command.kind === "changeEquipment") {
+    if (command.equipmentId === undefined && typeof command.itemId === "string" && command.itemId.trim()) {
+      command.equipmentId = command.itemId.trim();
+      delete command.itemId;
+      return "changeEquipment.itemId 를 equipmentId 로 옮겼습니다.";
+    }
+    if ("itemId" in command && command.equipmentId !== undefined) {
+      delete command.itemId;
+      return "changeEquipment 의 중복 itemId 필드를 정리했습니다.";
+    }
+  }
+  if (command.kind === "setLighting" && "sources" in command) {
+    delete command.sources;
+    return "setLighting 의 미지원 sources 필드를 정리했습니다(맵 광원은 set_map_lighting 사용).";
   }
   return undefined;
 }

@@ -150,7 +150,7 @@ async function waitSettle(mark, startedAt, graceMs = 20000) {
     const value = await page.evaluate(m => ({
       events: (window.__capEvents ?? []).slice(m),
       busy: Boolean(window.__oprnAiBridge?.status().turnBusy),
-      activeWorkers: [...document.querySelectorAll('[data-testid="ai-lead-worker-card"]')].filter(n => n.dataset.state === 'queued' || n.dataset.state === 'running').length,
+      activeWorkers: [...document.querySelectorAll('[data-testid="ai-lead-worker-card"]')].filter(n => n.dataset.state === 'waiting' || n.dataset.state === 'queued' || n.dataset.state === 'running').length,
     }), mark).catch(() => null);
     if (value) {
       const streams = streamCounts(value.events);
@@ -163,7 +163,7 @@ async function waitSettle(mark, startedAt, graceMs = 20000) {
       if (await open() && working) {
         // A pending question card holds the turn. Give the operator the decision.
         await sleep(5000);
-        const stillWorking = await page.evaluate(() => Boolean(window.__oprnAiBridge?.status().turnBusy) || [...document.querySelectorAll('[data-testid="ai-lead-worker-card"]')].some(n => n.dataset.state === 'queued' || n.dataset.state === 'running')).catch(() => true);
+        const stillWorking = await page.evaluate(() => Boolean(window.__oprnAiBridge?.status().turnBusy) || [...document.querySelectorAll('[data-testid="ai-lead-worker-card"]')].some(n => n.dataset.state === 'waiting' || n.dataset.state === 'queued' || n.dataset.state === 'running')).catch(() => true);
         if (await open() && stillWorking) return 'awaiting-answer';
       }
       writeState({ phase: 'turn', elapsedMs: Date.now() - startedAt, events: value.events.length, activeWorkers: value.activeWorkers,
@@ -263,7 +263,9 @@ try {
     const socketsAtSettle = sampleSockets();
     if (outcome === 'timeout') {
       await page.evaluate(() => window.__oprnAiBridge?.abort()).catch(() => {});
-      await page.waitForFunction(() => !window.__oprnAiBridge?.status().turnBusy, null, { timeout: 60000 }).catch(() => {});
+      await page.waitForFunction(() => !window.__oprnAiBridge?.status().turnBusy
+        && ![...document.querySelectorAll('[data-testid="ai-lead-worker-card"]')].some(n => n.dataset.state === 'waiting' || n.dataset.state === 'queued' || n.dataset.state === 'running'),
+        null, { timeout: 60000 }).catch(() => {});
     }
     const events = await page.evaluate(m => (window.__capEvents ?? []).slice(m), mark);
     const pending = [...await cards(), ...await cards(INFO_SELECTOR)];
