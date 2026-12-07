@@ -8,7 +8,7 @@ import { setLayerTileAt } from "@/project/mapLayers";
 import { clearTileStack } from "@/project/mapOverlayTiles";
 import { addMapLocation, COMPOSED_LAYOUT_TAG } from "@/project/mapNamedLocations";
 import { extractTreeNode, insertTreeNode } from "@/project/mapTree";
-import { composeModernCityStreet, MC_BUILDING_TYPES, MODERN_CITY_STREET_MAX, MODERN_CITY_STREET_MIN, modernCityPaletteFromTileset } from "@/project/modernCityStreetComposer";
+import { composeModernCityStreet, MC_BUILDING_TYPES, MODERN_CITY_REGIONS, MODERN_CITY_STREET_MAX, MODERN_CITY_STREET_MIN, modernCityPaletteFromTileset, resolveModernCityRegion } from "@/project/modernCityStreetComposer";
 import { KR_DISTRICT_KINDS } from "@/project/modernCityDistrictKinds";
 import { activeKitLook } from "@/project/kitLook";
 import type { GameEvent, GameMap, MapId, Project } from "@/project/types";
@@ -36,6 +36,7 @@ function reachable(project: Project, map: GameMap, from: Cell): Set<number> {
 }
 
 const DISTRICT_TAG = "kr-district:";
+const REGION_TAG = "mc-region:";
 /** 이 게임의 다른 거리 맵이 이미 쓴 한국 지구 종류 — 한 게임의 거리들은 서로 다른 종류가 되게 고르기에서 뺀다. */
 function usedDistrictKinds(project: Project, exceptMapId: string): string[] {
   const out = new Set<string>();
@@ -65,19 +66,21 @@ export const COMPOSE_MODERN_CITY_STREET_TOOL: ToolDefinition = {
   mode: "write",
   domains: ["tile", "map"],
   fillsCurrentMapId: true,
-  description: "도쿄풍 도시 칩셋(modern_city) 거리 맵 한 장을 통째로 짠다(구성기 — 씨앗마다 다른 블록). "
+  description: "현대 도시 칩셋(modern_city) 거리 맵 한 장을 통째로 짠다(구성기 — 씨앗마다 다른 블록). "
+    + "기본은 도쿄풍 거리, district 를 주면 한국 지구, region 을 주면 전 세계 10권역 2,000종 모듈 건축 카탈로그(jp 일본·kr 한국·cn 중화권·us 북미·eu 유럽·sea 동남아·kp 평양·af 아프리카·latam 중남미·global 메가/랜드마크)로 권역 특화 거리를 짓는다. "
     + "가로 도로 1~3줄·세로 도로 1~2줄(6칸 차도 + 노란 중앙선 + 연석 + 보도 2줄), 만나는 곳은 횡단보도·정지선이 있는 교차로, 가로 도로마다 북쪽 띠에 건물 키트를 문이 남쪽 보도로 향하게 세우고(편의점·사무 빌딩·병원·카페·은행·아파트·호텔…), "
-    + "블록 하나는 공원(분수·벤치·나무), 보도에는 가로수·가로등·버스 정류장·소화전·신호등, 차도에는 정차한 차. 맵은 40×30 이상(권장 60×48), 도로·건물 수는 크기가 정한다. "
-    + "shops 로 꼭 넣을 건물(편의점·카페·은행·병원·사무실·호텔·아파트·창고… 또는 키트 종류 conv·cafe·bank)을 준다. 결과 data.buildings[] 의 문 칸·program(그 건물에 맞는 실내 방 구성)을 "
+    + "블록 하나는 공원(분수·벤치·나무), 보도에는 가로수·가로등·버스 정류장·소화전·신호등, 차도에는 주행 차량 노선. 맵은 40×30 이상(권장 60×48), 도로·건물 수는 크기가 정한다. "
+    + "shops 로 꼭 넣을 건물(편의점·카페·은행·병원·사무실·호텔·아파트·창고… 또는 region 지정 시 라멘·한옥·성당·야시장 같은 권역 낱말)을 준다. 결과 data.buildings[] 의 문 칸·program(그 건물에 맞는 실내 방 구성)을 "
     + "build_hand_interior_room({tileset:\"modern_city\", layout:{program}}) 과 link_modern_city_interior 에 쓴다. 시작 칸에서 모든 문 접근칸에 닿는지 엔진 통행으로 확인하고, 안 되면 맵을 바꾸지 않는다. 손댄 맵은 replace:true 여야 다시 깐다(이벤트는 남는다).",
   parameters: {
     type: "object",
     properties: {
       mapId: { type: "string", description: "대상 맵 id(생략하면 지금 보는 맵). 칩셋이 modern_city 여야 한다" },
       seed: { type: "integer", minimum: 0, description: "배치 씨앗(생략 0) — 바꾸면 도로 위치·건물·소품·차가 달라진다" },
-      shops: { type: "array", items: { type: "string" }, description: "꼭 넣을 건물(편의점·카페·은행·병원·사무실·호텔·아파트·창고·이자카야·빵집…)" },
+      region: { type: "string", description: `전 세계 10권역 2,000종 모듈 건축 카탈로그 권역 id 또는 도시/국가 별칭: ${MODERN_CITY_REGIONS.map((d) => `${d.id}(${d.ko})`).join(" · ")}. 지정하면 해당 권역 건물로 거리를 구성한다.` },
+      shops: { type: "array", items: { type: "string" }, description: "꼭 넣을 건물(편의점·카페·은행·병원·사무실·호텔·아파트·창고·이자카야·빵집…; region 지정 시 권역 특화 건물 키워드도 가능)" },
       replace: { type: "boolean", description: "이미 칠한 맵을 지우고 다시 깐다" },
-      landmark: { type: "string", description: "가장 넓은 블록 가운데 먼저 세울 랜드마크 건물(예: 오피스 타워 → tower10, 대형 오피스 → office-wide, 호텔·백화점). 결과 buildings[0]. 높이 13칸 타워는 띠가 13줄 이상이어야 서므로 맵 높이 50 이상 권장" },
+      landmark: { type: "string", description: "가장 넓은 블록 가운데 먼저 세울 랜드마크 건물(예: 오피스 타워 → tower10, 대형 오피스 → office-wide, 호텔·백화점; region 지정 시 권역 랜드마크 키워드). 결과 buildings[0]. 높이 13~14칸 타워는 맵 높이 50 이상 권장" },
       subwayExits: { type: "integer", minimum: 1, maximum: 4, description: "지하철 출구 수(기본 1). 2 이상이면 출구마다 번호 표지(1·2·3…)를 세우고 data.subwayExits[{n, stair, step}] 를 준다 — stair 칸에 이동 이벤트, step 이 나오는 칸" },
       district: { type: "string", description: `Korean district kind. "auto" picks one by game and seed; or name one: ${KR_DISTRICT_KINDS.map((k) => k.id).join(" · ")}. Builds a road hierarchy (one boulevard at most, 2-cell side streets, alleys), wall-to-wall building rows and used lots instead of the Tokyo grid.` },
       korean: { type: "boolean", description: "한국 거리 단서: 보도 점자 블록 줄·가로수 보호판·버스 쉘터·자전거 거치대·가게 옆 한글 세로 입간판(지어낸 이름)" },
@@ -85,7 +88,7 @@ export const COMPOSE_MODERN_CITY_STREET_TOOL: ToolDefinition = {
     },
     additionalProperties: false,
   },
-  invalidArgsExample: { seed: 3, shops: ["편의점", "카페", "병원"] },
+  invalidArgsExample: { seed: 3, region: "kr", shops: ["편의점", "카페", "병원"] },
   run(draft: Project, args): ToolExecResult {
     const mapId = typeof args.mapId === "string" && args.mapId.trim() ? args.mapId.trim() : "";
     if (!mapId) throw new ToolError("mapId 가 없고 지금 보는 맵도 없다 — modern_city 맵 id 를 준다", { code: "map-not-found" });
@@ -96,20 +99,27 @@ export const COMPOSE_MODERN_CITY_STREET_TOOL: ToolDefinition = {
     if (map.width > MODERN_CITY_STREET_MAX.w || map.height > MODERN_CITY_STREET_MAX.h) throw new ToolError(`맵이 크다(${map.width}×${map.height}) — ${MODERN_CITY_STREET_MAX.w}×${MODERN_CITY_STREET_MAX.h} 이하`, { code: "map-too-large", mapId });
     if (!isUntouched(map) && args.replace !== true) throw new ToolError("이미 칠한 맵이다 — 지우고 다시 깔려면 replace:true 를 준다(이벤트는 남는다)", { code: "map-not-blank", mapId });
     const seed = typeof args.seed === "number" && Number.isInteger(args.seed) ? args.seed : 0;
+    const rawRegion = typeof args.region === "string" && args.region.trim() ? args.region.trim() : "";
+    const resolvedRegion = rawRegion ? resolveModernCityRegion(rawRegion) : undefined;
+    if (rawRegion && !resolvedRegion) {
+      throw new ToolError(`권역 '${rawRegion}' 은(는) 지원하지 않는다 — ${MODERN_CITY_REGIONS.map((d) => `${d.id}(${d.ko})`).join(" · ")} 중 하나를 준다`, { code: "invalid-args" });
+    }
     const shops: string[] = [];
     for (const w of Array.isArray(args.shops) ? args.shops : []) {
       if (typeof w !== "string" || !w.trim()) continue;
       const t = shopType(w);
-      if (!t) throw new ToolError(`'${w}' 에 맞는 건물이 없다 — 편의점·카페·은행·병원·사무실·호텔·백화점·아파트·주택·창고·이자카야·빵집·우체국·경찰서·소방서·주차 건물 중에서 고른다`, { code: "invalid-args" });
-      shops.push(t);
+      if (t) { shops.push(t); continue; }
+      if (resolvedRegion) { shops.push(w.trim()); continue; }
+      throw new ToolError(`'${w}' 에 맞는 건물이 없다 — 편의점·카페·은행·병원·사무실·호텔·백화점·아파트·주택·창고·이자카야·빵집·우체국·경찰서·소방서·주차 건물 중에서 고른다`, { code: "invalid-args" });
     }
     const pal = modernCityPaletteFromTileset(tileset!);
     let r;
-    const landmark = typeof args.landmark === "string" && args.landmark.trim() ? shopType(args.landmark) : null;
-    if (typeof args.landmark === "string" && args.landmark.trim() && !landmark) throw new ToolError(`랜드마크 '${args.landmark}' 에 맞는 건물이 없다 — tower10·office-wide·hotel·dept 같은 종류나 「오피스 타워」를 준다`, { code: "invalid-args" });
+    const rawLandmark = typeof args.landmark === "string" && args.landmark.trim() ? args.landmark.trim() : "";
+    const landmark = rawLandmark ? (shopType(rawLandmark) ?? (resolvedRegion ? rawLandmark : null)) : null;
+    if (rawLandmark && !landmark) throw new ToolError(`랜드마크 '${args.landmark}' 에 맞는 건물이 없다 — tower10·office-wide·hotel·dept 같은 종류나 「오피스 타워」를 준다`, { code: "invalid-args" });
     const district = { ...(landmark ? { landmark } : {}), ...(typeof args.subwayExits === "number" ? { subwayExits: args.subwayExits } : {}), ...(args.korean === true ? { korean: true } : {}),
       ...(typeof args.district === "string" && args.district.trim() ? { kind: args.district.trim(), key: activeKitLook(), used: usedDistrictKinds(draft, mapId) } : {}) };
-    try { r = composeModernCityStreet({ width: map.width, height: map.height, seed, shops, district, ...(args.traffic === false ? { traffic: false } : {}) }, pal); }
+    try { r = composeModernCityStreet({ width: map.width, height: map.height, seed, ...(resolvedRegion ? { region: resolvedRegion.id } : {}), shops, district, ...(args.traffic === false ? { traffic: false } : {}) }, pal); }
     catch (e) { throw new ToolError(`거리를 짜지 못했다 — ${(e as Error).message}`, { code: "compose-failed", mapId }); }
     const next: Project = { ...draft, maps: { ...draft.maps, [mapId]: structuredClone(map) } };
     const target = next.maps[mapId]!;
@@ -138,7 +148,7 @@ export const COMPOSE_MODERN_CITY_STREET_TOOL: ToolDefinition = {
         note: `문 (${door.x},${door.y})${d.doors.length > 1 ? ` 외 ${d.doors.length - 1}칸` : ""} · 접근칸 (${d.access[0]!.x},${d.access[0]!.y})${d.program ? ` — 실내는 build_hand_interior_room({tileset:"modern_city", layout:{program:"${d.program}"}}) 로 지어 link_modern_city_interior 로 잇는다` : " — 실내 예제 없음"}`,
         // composed-layout: 도로·보도·교차로는 용도로 비운 칸이다 — 배치 품질 권고(layoutQuality.ts)가 이 맵을 「빈 실내」로 보고
         // build_hand_interior_room replace:true 를 시켜 거리를 로비로 덮었다(2026-10-14 실조수 gpt-6.1-sol). 이름표가 있으면 그 권고에서 빠진다.
-        tags: ["modern-city-building", COMPOSED_LAYOUT_TAG, d.kind, d.kit, ...(r.district ? [`${DISTRICT_TAG}${r.district.id}`] : [])] });
+        tags: ["modern-city-building", COMPOSED_LAYOUT_TAG, d.kind, d.kit, ...(r.district ? [`${DISTRICT_TAG}${r.district.id}`] : []), ...(r.region ? [`${REGION_TAG}${r.region.id}`] : [])] });
     }
     if (r.transit.routes.length) target.transit = r.transit;
     else delete target.transit;
@@ -147,13 +157,18 @@ export const COMPOSE_MODERN_CITY_STREET_TOOL: ToolDefinition = {
     // 시작 위치: 이 맵이 시작 맵인데 시작 칸이 건물에 덮였거나, 시작 맵이 빈 기본 맵이면 거리 시작 칸으로(2026-10-14 실조수 argon:
     // 시작 칸 (10,8) 이 건물 밑이 되어 커밋이 무결성 오류로 거부됐다 → 모델이 set_start_position 후 다시 불렀다).
     const startNote = claimStartIfBlank(draft, mapId, r.start).note;
+    const header = r.region
+      ? `${r.region.ko}(${r.region.en}) 현대 거리를 `
+      : r.district
+        ? `Korean city street, district ${r.district.id} (${r.district.en}) — `
+        : "도쿄풍 거리를 ";
     return {
-      summary: `${r.district ? `Korean city street, district ${r.district.id} (${r.district.en}) — ` : "도쿄풍 거리를 "}${map.width}×${map.height} 맵(${mapId})에 짰다(seed ${seed}) — 가로 도로 ${r.roads.horizontal.length}·세로 도로 ${r.roads.vertical.length}, 건물 ${r.buildings.length}채, 소품 ${r.props.length}개, 주행·회전 차량 노선 ${r.transit.routes.length}개${r.park ? `, 공원 (${r.park.x},${r.park.y}) ${r.park.w}×${r.park.h}` : ""}, 시작 칸 (${r.start.x},${r.start.y}) 에서 모든 문 접근칸에 닿음(엔진 통행). `
+      summary: `${header}${map.width}×${map.height} 맵(${mapId})에 짰다(seed ${seed}) — 가로 도로 ${r.roads.horizontal.length}·세로 도로 ${r.roads.vertical.length}, 건물 ${r.buildings.length}채, 소품 ${r.props.length}개, 주행·회전 차량 노선 ${r.transit.routes.length}개${r.park ? `, 공원 (${r.park.x},${r.park.y}) ${r.park.w}×${r.park.h}` : ""}, 시작 칸 (${r.start.x},${r.start.y}) 에서 모든 문 접근칸에 닿음(엔진 통행). `
         + (r.subwayExits.length > 1 ? `지하철 출구 ${r.subwayExits.map((e) => `${e.n}번 계단(${e.stair.x},${e.stair.y})→나오는 칸(${e.step.x},${e.step.y})`).join(" · ")}. ` : "")
         + `건물: ${r.buildings.map((d) => `${d.name} 문(${d.doors[0]!.x},${d.doors[0]!.y})${d.program ? `→${d.program}` : ""}`).join(" · ")}.`
         + (r.notes.length ? ` 참고: ${r.notes.join(" / ")}.` : "") + (blocked.length ? ` 경고: 막힌 칸 위 이벤트 ${blocked.join(", ")}.` : "") + startNote
         + " 좌표는 도구 인자용이다 — NPC 대사·안내 문구에는 (x,y) 대신 건물 이름·방향(「본사 정문」 「동쪽 끝」)을 쓴다.",
-      data: { mapId, seed, district: r.district ?? null, start: r.start, roads: r.roads, park: r.park, transitRoutes: r.transit.routes.length, subwayExits: r.subwayExits, buildings: r.buildings.map((d) => ({ name: d.name, kind: d.kind, kit: d.kit, rect: d.rect, doors: d.doors, access: d.access, program: d.program ?? null })), props: r.props.length, propList: r.props },
+      data: { mapId, seed, region: r.region ?? null, district: r.district ?? null, start: r.start, roads: r.roads, park: r.park, transitRoutes: r.transit.routes.length, subwayExits: r.subwayExits, buildings: r.buildings.map((d) => ({ name: d.name, kind: d.kind, kit: d.kit, rect: d.rect, doors: d.doors, access: d.access, program: d.program ?? null })), props: r.props.length, propList: r.props },
     };
   },
 };
