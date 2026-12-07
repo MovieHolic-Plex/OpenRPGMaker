@@ -2,6 +2,7 @@ import { MULTI_HIT_LIMIT, normalizeFixedDamage } from "@/project/skillBattleRule
 import { withJosa } from "@/util/josa";
 import { starterChoiceCommands } from "@/project/starterChoice";
 import { resolveGraphic } from "./eventCompile";
+import { findCharsetAsset } from "@/assets/charsetCatalog";
 import { withNpcGraphicCatalogFilter } from "@/assets/charsetQuery";
 import { genreLockCharsetCatalogFilter } from "@/project/genreLockCharsets";
 import { ensureNamedSwitch } from "./flagHelpers";
@@ -2299,11 +2300,25 @@ const upsertActor: ToolDefinition = {
     const args = repaired.args;
     const warnings: string[] = [...repaired.notes];
     expandShortParameterCurves(args.actor, "actor", warnings);
+    const actorPatch = args.actor as Record<string, unknown>;
+    // list_npc_graphics 가 반환하는 핸들 문자열("charset:tex_oprn_charset_modern2:5") 또는 텍스처 키("tex_*")를 정본 resourceId + characterIndex 로 정규화한다(rom3-08·rom3-23).
+    if (typeof actorPatch.characterResourceId === "string" && actorPatch.characterResourceId.trim()) {
+      const rawChar = actorPatch.characterResourceId.trim();
+      const handleMatch = /^charset:([^:]+)(?::(\d+))?$/u.exec(rawChar);
+      const texOrId = handleMatch ? handleMatch[1]! : rawChar;
+      const resolved = findCharsetAsset(texOrId);
+      if (resolved) {
+        actorPatch.characterResourceId = resolved.id;
+        if (handleMatch?.[2] !== undefined && actorPatch.characterIndex === undefined) {
+          actorPatch.characterIndex = Number(handleMatch[2]);
+        }
+        warnings.push(`characterResourceId '${rawChar}' → '${resolved.id}'${handleMatch?.[2] !== undefined ? ` (index ${handleMatch[2]})` : ""} 로 정규화했습니다.`);
+      }
+    }
     const merged = mergeRecord(draft.database.actors, args.actor, "actor", actorRecordSchema, { id: "actor_new_ally", name: "새 동료", classId: "<existing class id>" }, ["name", "classId"],
       (key) => key === "classId"
         ? `classId 는 직업 id 입니다 — 지금 있는 직업: ${knownIds(draft.database.classes, 12)}. 새 직업이 필요하면 upsert_class 로 먼저 만드세요(직업이 곧 능력치 곡선·전투 명령).`
         : undefined);
-    const actorPatch = args.actor as Record<string, unknown>;
     if (typeof actorPatch.appearanceId === "string"
       && !draft.database.characterAppearances?.some((appearance) => appearance.id === actorPatch.appearanceId)) {
       throw new ToolError(`공유 캐릭터 외형을 찾을 수 없습니다: ${actorPatch.appearanceId}`, { code: "appearance-not-found" });

@@ -28,9 +28,8 @@ export const POST_FX_PRESET_IDS = [
 
 export type PostFxPresetId = (typeof POST_FX_PRESET_IDS)[number];
 
-/** 2D 벽 레이캐스트 차폐는 공포·던전 횃불 프리셋에만 기본 활성화한다 — 일반 광장·카페·사무실·도심에서 45° 삼각 그림자 쐐기 발생 방지. */
-const WALL_OCCLUSION_DEFAULT_PRESETS: ReadonlySet<PostFxPresetId> = new Set(["gothic-horror", "dungeon-torch"]);
-const defaultWallOcclusionFor = (preset: PostFxPresetId): boolean => WALL_OCCLUSION_DEFAULT_PRESETS.has(preset);
+/** 2D 벽 레이캐스트 차폐는 명시적 `wallOcclusion: true`(예: flashlight-horror 콤보)일 때만 켠다 — 일반 야외·광장·도서관·카페에서 45° 삼각 그림자 쐐기 발생 방지. */
+const defaultWallOcclusionFor = (_preset: PostFxPresetId): boolean => false;
 
 export interface MapPostFx {
   preset: PostFxPresetId;
@@ -314,18 +313,18 @@ export const CINEMATIC_COMBO_PRESETS: Readonly<Record<CinematicComboId, Cinemati
   "octopath-dusk": {
     id: "octopath-dusk",
     label: "정통 HD-2D 황혼 (옥토패스풍)",
-    summary: "황혼 필름 + 서쪽 긴 그림자 + 공기 먼지 + 상하 DoF + 캐릭터 림라이트",
+    summary: "황혼 필름 + 따뜻한 석양 조명 + 서쪽 긴 그림자 + 공기 먼지 + 상하 DoF + 캐릭터 림라이트",
     postFx: { preset: "hd2d-warm" },
     sunlight: { enabled: true, azimuth: 262, altitude: 22, opacity: 0.42, softness: 2, heightScale: 0.85 },
     atmosphereEffects: [{ kind: "dust", amount: 0.45, opacity: 0.55 }],
-    lighting: null,
+    lighting: { ambient: 0.24, color: "#3b1d12" },
     weather: { kind: "none", intensity: 0 },
   },
   "flashlight-horror": {
     id: "flashlight-horror",
     label: "칠흑 손전등 호러 (패닉 · 은신 연동)",
-    summary: "고딕 공포 + 필름 그레인·색수차·Bayer 디더링 + 손전등 + 추격 심장박동",
-    postFx: { preset: "gothic-horror", godRays: 0, vignette: 0.64, grain: 0.28, bayerDither: 0.22, horrorReactive: true },
+    summary: "고딕 공포 + 필름 그레인·색수차·Bayer 디더링 + 손전등 + 벽면 레이캐스트 차폐 + 추격 심장박동",
+    postFx: { preset: "gothic-horror", godRays: 0, vignette: 0.64, grain: 0.28, bayerDither: 0.22, horrorReactive: true, wallOcclusion: true },
     sunlight: null,
     atmosphereEffects: [{ kind: "shades", amount: 0.35, opacity: 0.45 }],
     lighting: { ambient: 0.78, color: "#070b18", playerFlashlightRadius: 3.6 },

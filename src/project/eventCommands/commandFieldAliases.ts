@@ -701,7 +701,12 @@ export function canonicalizeCommandFieldAlias(raw: unknown): string | undefined 
     for (const k of dropped) delete command[k];
     return `showPicture 의 미지원 ${dropped.join("·")} 필드를 정리했습니다(크기는 scale 사용).`;
   }
+  if (command.kind === "flash") {
+    command.kind = "flashScreen";
+    return "flash 명령을 정본 kind:\"flashScreen\" 으로 옮겼습니다.";
+  }
   if (command.kind === "changeFace") {
+    const cfFixes: string[] = [];
     const alias = (["portraitResourceId", "bustResourceId", "faceResourceId"] as const).find(
       (k) => typeof command[k] === "string" && (command[k] as string).trim(),
     );
@@ -710,8 +715,17 @@ export function canonicalizeCommandFieldAlias(raw: unknown): string | undefined 
         command.resourceId = (command[alias] as string).trim();
       }
       delete command[alias];
-      return `changeFace.${alias} 를 resourceId 로 옮겼습니다.`;
+      cfFixes.push(`${alias}→resourceId`);
     }
+    if ("slot" in command) {
+      const slotVal = typeof command.slot === "string" ? command.slot.trim() : "";
+      if (!command.presentation && (slotVal === "face" || slotVal === "bust" || slotVal === "full")) {
+        command.presentation = slotVal;
+      }
+      delete command.slot;
+      cfFixes.push("slot→presentation");
+    }
+    if (cfFixes.length > 0) return `changeFace 의 ${cfFixes.join("·")} 필드를 정리했습니다.`;
   }
   return undefined;
 }

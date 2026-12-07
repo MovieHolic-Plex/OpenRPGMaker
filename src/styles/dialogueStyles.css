@@ -799,7 +799,7 @@
 
 .dialogue-overlay.balloon-active .dialogue-box.dialogue-balloon {
   height: auto;
-  max-width: calc(168px + 28px);
+  max-width: calc(168px + 44px);
   min-height: 0;
   padding: 5px 13px 5px 9px;
   position: absolute;
@@ -827,8 +827,10 @@
   height: auto;
   left: 6px;
   line-height: 1.1;
+  max-width: none;
   padding: 1px 5px;
   top: -8px;
+  white-space: nowrap;
 }
 
 .dialogue-box.dialogue-balloon .dialogue-page-cursor {
